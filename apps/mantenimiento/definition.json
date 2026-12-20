@@ -126,6 +126,11 @@
           "label": "%{f.next}",
           "required": true
         },
+        "cita": {
+          "type": "datetime",
+          "label": "%{f.appointment}",
+          "description": "%{f.appointmentHint}"
+        },
         "cada": {
           "type": "integer",
           "label": "%{f.every}",
@@ -203,6 +208,7 @@
       "subtitle": "cosa",
       "fields": [
         "proxima",
+        "cita",
         "categoria",
         "cada"
       ],
@@ -225,6 +231,19 @@
       "colorField": "categoria"
     },
     {
+      "id": "citas",
+      "type": "calendar",
+      "label": "%{views.appointments}",
+      "icon": "clock",
+      "collection": "tareas",
+      "where": {
+        "estado": "%{v.pending}"
+      },
+      "dateField": "cita",
+      "title": "titulo",
+      "colorField": "categoria"
+    },
+    {
       "id": "porcosa",
       "type": "table",
       "label": "%{views.byThing}",
@@ -239,6 +258,7 @@
         "titulo",
         "categoria",
         "proxima",
+        "cita",
         "coste"
       ]
     },
@@ -255,6 +275,7 @@
       "title": "titulo",
       "fields": [
         "proxima",
+        "cita",
         "cosa"
       ]
     },
@@ -340,6 +361,7 @@
         "cosa",
         "categoria",
         "proxima",
+        "cita",
         "ultima",
         "cada",
         "coste",
@@ -368,7 +390,8 @@
         },
         "estado": {
           "$expr": "cada > 0 ? '%{v.pending}' : '%{v.done}'"
-        }
+        },
+        "cita": null
       },
       "condition": "estado == '%{v.pending}'"
     },

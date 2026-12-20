@@ -41,5 +41,48 @@
       },
       "priority": "high"
     }
+  },
+  {
+    "id": "appointmentDay",
+    "spec": {
+      "name": "%{rules.appointmentDay.name}",
+      "enabled": true,
+      "trigger": {
+        "kind": "date",
+        "collection": "tareas",
+        "field": "cita",
+        "offsetMinutes": -1440,
+        "when": "estado == '%{v.pending}'"
+      },
+      "recipients": {
+        "owner": true
+      },
+      "template": {
+        "title": "%{rules.appointmentDay.title}",
+        "body": "%{rules.appointmentDay.body}"
+      }
+    }
+  },
+  {
+    "id": "appointmentSoon",
+    "spec": {
+      "name": "%{rules.appointmentSoon.name}",
+      "enabled": true,
+      "trigger": {
+        "kind": "date",
+        "collection": "tareas",
+        "field": "cita",
+        "offsetMinutes": -120,
+        "when": "estado == '%{v.pending}'"
+      },
+      "recipients": {
+        "owner": true
+      },
+      "template": {
+        "title": "%{rules.appointmentSoon.title}",
+        "body": "%{rules.appointmentSoon.body}"
+      },
+      "priority": "high"
+    }
   }
 ]
