@@ -1,0 +1,104 @@
+const DAY = 86400000;
+const now = Date.now();
+const ICON = { 'vuelo': '✈️', 'tren': '🚆', 'autobús': '🚌', 'barco': '⛴️', 'coche de alquiler': '🚗', 'transfer': '🚕', 'otro': '🎫' };
+
+function madridOffset(ms) {
+  const y = new Date(ms).getUTCFullYear();
+  const lastSun = m => { const t = new Date(Date.UTC(y, m + 1, 0, 1)); return t.getTime() - t.getUTCDay() * DAY; };
+  return ms >= lastSun(2) && ms < lastSun(9) ? 2 : 1;
+}
+function fmt(ms, withTime) {
+  const s = new Date(ms + madridOffset(ms) * 3600000).toISOString();
+  const date = s.slice(8, 10) + '/' + s.slice(5, 7);
+  return withTime ? date + ' ' + s.slice(11, 16) : date;
+}
+async function all(col) {
+  const out = [];
+  let cursor;
+  do {
+    const page = await records.list(col, { limit: 200, cursor });
+    out.push(...page.items);
+    cursor = page.cursor;
+  } while (cursor);
+  return out;
+}
+async function once(key, line, list) {
+  if (await state.get(key)) return;
+  list.push(line);
+  await state.set(key, now);
+}
+
+const [viajes, transportes, alojamientos, documentos, tareas, equipaje, viajeros] = await Promise.all(
+  ['viajes', 'transportes', 'alojamientos', 'documentos', 'tareas', 'equipaje', 'viajeros'].map(all)
+);
+const nombre = new Map(viajeros.map(v => [v.id, v.data.nombre]));
+const lines = [];
+
+for (const v of viajes) {
+  const d = v.data;
+  if (!d.inicio || d.estado === 'cancelado' || d.estado === 'terminado') continue;
+  const days = Math.ceil((d.inicio - now) / DAY);
+  if (days === 7 || days === 1) {
+    const maleta = equipaje.filter(e => e.data.viaje === v.id && !e.data.hecho).length;
+    const pend = tareas.filter(t => t.data.viaje === v.id && !t.data.hecha).length;
+    await once('viaje:' + v.id + ':' + days, '🧳 ' + (days === 1 ? 'Mañana empieza ' : 'Falta una semana para ') + d.nombre + '. Maleta: ' + maleta + ' cosas sin meter. Tareas pendientes: ' + pend + '.', lines);
+  }
+}
+
+for (const t of transportes) {
+  const d = t.data;
+  if (!d.salida || d.salida < now || d.salida > now + 30 * 3600000) continue;
+  let line = (ICON[d.tipo] || '🎫') + ' ' + d.titulo + ' sale el ' + fmt(d.salida, true);
+  if (d.origen || d.destino) line += ' (' + [d.origen, d.destino].filter(Boolean).join(' → ') + ')';
+  if (d.localizador) line += '. Localizador ' + d.localizador;
+  if (d.terminal) line += '. ' + d.terminal;
+  if (d.tipo === 'vuelo' && !d.checkinHecho) line += '. ⚠️ Check-in online sin marcar';
+  await once('trans:' + t.id + ':' + d.salida, line + '.', lines);
+}
+for (const t of transportes) {
+  const d = t.data;
+  if (d.tipo !== 'vuelo' || d.checkinHecho || !d.checkinAbre) continue;
+  if (d.checkinAbre <= now && d.checkinAbre > now - DAY) await once('checkin:' + t.id + ':' + d.checkinAbre, '🛂 Ya se puede hacer el check-in online de ' + d.titulo + '.', lines);
+}
+
+for (const a of alojamientos) {
+  const d = a.data;
+  if (d.entrada && d.entrada > now && d.entrada < now + 30 * 3600000) {
+    await once('in:' + a.id + ':' + d.entrada, '🏨 Entrada en ' + d.nombre + ' el ' + fmt(d.entrada) + (d.horaEntrada ? ' desde las ' + d.horaEntrada : '') + (d.direccion ? '. ' + d.direccion : '') + (d.localizador ? '. Reserva ' + d.localizador : '') + '.', lines);
+  }
+  if (d.cancelacionHasta && d.cancelacionHasta > now && d.cancelacionHasta < now + 3 * DAY) {
+    await once('cancel:' + a.id + ':' + d.cancelacionHasta, '⏳ Cancelación gratuita de ' + d.nombre + ' hasta el ' + fmt(d.cancelacionHasta, true) + '.', lines);
+  }
+  if (d.pago === 'pendiente' && d.entrada && d.entrada > now && d.entrada < now + 7 * DAY) {
+    await once('pago:' + a.id, '💶 ' + d.nombre + ' tiene el pago pendiente.', lines);
+  }
+}
+
+for (const doc of documentos) {
+  const d = doc.data;
+  if (!d.caduca) continue;
+  const quien = d.persona ? nombre.get(d.persona) : null;
+  const label = d.titulo + (quien ? ' de ' + quien : '');
+  if (d.caduca > now && d.caduca < now + 30 * DAY) await once('cad30:' + doc.id, '🪪 ' + label + ' caduca el ' + fmt(d.caduca) + '.', lines);
+  for (const v of viajes) {
+    const vd = v.data;
+    if (!vd.inicio || vd.inicio < now || (d.viaje && d.viaje !== v.id)) continue;
+    if (d.caduca < (vd.fin || vd.inicio)) await once('cadv:' + doc.id + ':' + v.id, '⚠️ ' + label + ' caduca (' + fmt(d.caduca) + ') antes de acabar ' + vd.nombre + '.', lines);
+    else if ((d.tipo === 'pasaporte' || d.tipo === 'visado') && d.caduca < (vd.fin || vd.inicio) + 183 * DAY) await once('cad6:' + doc.id + ':' + v.id, 'ℹ️ ' + label + ' tiene menos de 6 meses de validez al volver de ' + vd.nombre + '. Algunos países lo exigen.', lines);
+  }
+}
+
+for (const t of tareas) {
+  const d = t.data;
+  if (d.hecha || !d.fechaLimite || d.fechaLimite > now + 2 * DAY) continue;
+  const quien = d.responsable ? ' (' + (nombre.get(d.responsable) || '') + ')' : '';
+  await once('tarea:' + t.id + ':' + d.fechaLimite, (d.fechaLimite < now ? '🔴 Vencida: ' : '✅ Pendiente para el ' + fmt(d.fechaLimite) + ': ') + d.tarea + quien, lines);
+}
+
+if (lines.length) {
+  const text = lines.slice(0, 30).join('\n');
+  const title = lines.length === 1 ? 'Viajes: 1 aviso' : 'Viajes: ' + lines.length + ' avisos';
+  await notify({ title, text, to: 'owner' });
+  try { await notify({ title, text, to: { role: 'adulto' } }); } catch (e) { log('Sin aviso al rol adulto', String(e)); }
+}
+return { avisos: lines.length };

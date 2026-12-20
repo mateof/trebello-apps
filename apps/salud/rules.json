@@ -1,0 +1,43 @@
+[
+  {
+    "id": "dayBefore",
+    "spec": {
+      "name": "%{rules.dayBefore.name}",
+      "enabled": true,
+      "trigger": { "kind": "date", "collection": "citas", "field": "fecha", "offsetMinutes": -1440, "when": "estado == '%{v.pending}'" },
+      "recipients": { "owner": true },
+      "template": { "title": "%{rules.dayBefore.title}", "body": "%{rules.dayBefore.body}" }
+    }
+  },
+  {
+    "id": "twoHours",
+    "spec": {
+      "name": "%{rules.twoHours.name}",
+      "enabled": true,
+      "trigger": { "kind": "date", "collection": "citas", "field": "fecha", "offsetMinutes": -120, "when": "estado == '%{v.pending}'" },
+      "recipients": { "owner": true },
+      "template": { "title": "%{rules.twoHours.title}", "body": "%{rules.twoHours.body}" },
+      "priority": "high"
+    }
+  },
+  {
+    "id": "vaccine",
+    "spec": {
+      "name": "%{rules.vaccine.name}",
+      "enabled": true,
+      "trigger": { "kind": "date", "collection": "vacunas", "field": "siguiente", "offsetMinutes": -9600 },
+      "recipients": { "owner": true },
+      "template": { "title": "%{rules.vaccine.title}", "body": "%{rules.vaccine.body}" }
+    }
+  },
+  {
+    "id": "medicine",
+    "spec": {
+      "name": "%{rules.medicine.name}",
+      "enabled": true,
+      "trigger": { "kind": "date", "collection": "medicacion", "field": "fin", "offsetMinutes": -2400, "when": "activa" },
+      "recipients": { "owner": true },
+      "template": { "title": "%{rules.medicine.title}", "body": "%{rules.medicine.body}" }
+    }
+  }
+]

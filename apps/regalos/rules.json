@@ -1,0 +1,23 @@
+[
+  {
+    "id": "week",
+    "spec": {
+      "name": "%{rules.week.name}",
+      "enabled": true,
+      "trigger": { "kind": "date", "collection": "personas", "field": "proximo", "offsetMinutes": -9600 },
+      "recipients": { "owner": true },
+      "template": { "title": "%{rules.week.title}", "body": "%{rules.week.body}" }
+    }
+  },
+  {
+    "id": "today",
+    "spec": {
+      "name": "%{rules.today.name}",
+      "enabled": true,
+      "trigger": { "kind": "date", "collection": "personas", "field": "proximo", "offsetMinutes": 480 },
+      "recipients": { "owner": true },
+      "template": { "title": "%{rules.today.title}", "body": "%{rules.today.body}" },
+      "priority": "high"
+    }
+  }
+]

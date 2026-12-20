@@ -1,0 +1,109 @@
+{
+  "collections": {
+    "prestamos": {
+      "label": "%{c.loans}",
+      "icon": "hand-helping",
+      "titleField": "objeto",
+      "fields": {
+        "objeto": { "type": "string", "label": "%{f.item}", "required": true, "maxLength": 200 },
+        "direccion": {
+          "type": "enum",
+          "label": "%{f.direction}",
+          "required": true,
+          "values": ["%{v.lent}", "%{v.borrowed}"],
+          "default": "%{v.lent}",
+          "valueColors": { "%{v.lent}": "amber", "%{v.borrowed}": "sky" },
+          "valueIcons": { "%{v.lent}": "arrow-up-right", "%{v.borrowed}": "arrow-down-left" }
+        },
+        "persona": { "type": "string", "label": "%{f.person}", "required": true, "maxLength": 120 },
+        "contacto": { "type": "string", "label": "%{f.contact}", "format": "phone", "maxLength": 60 },
+        "tipo": {
+          "type": "enum",
+          "label": "%{f.kind}",
+          "values": ["%{v.book}", "%{v.tool}", "%{v.game}", "%{v.clothes}", "%{v.money}", "%{v.other}"],
+          "default": "%{v.other}",
+          "valueIcons": { "%{v.book}": "book-open", "%{v.tool}": "wrench", "%{v.game}": "gamepad-2", "%{v.clothes}": "shirt", "%{v.money}": "banknote", "%{v.other}": "package" }
+        },
+        "importe": { "type": "money", "label": "%{f.amount}", "currency": "EUR", "min": 0 },
+        "fecha": { "type": "datetime", "format": "date", "label": "%{f.since}" },
+        "devolver": { "type": "datetime", "format": "date", "label": "%{f.due}" },
+        "estado": {
+          "type": "enum",
+          "label": "%{f.state}",
+          "required": true,
+          "values": ["%{v.out}", "%{v.back}"],
+          "default": "%{v.out}",
+          "valueColors": { "%{v.out}": "orange", "%{v.back}": "green" }
+        },
+        "devuelto_el": { "type": "datetime", "format": "date", "label": "%{f.returnedOn}" },
+        "foto": { "type": "file", "label": "%{f.photo}", "accept": ["image/*"], "maxBytes": 10485760 },
+        "notas": { "type": "text", "label": "%{f.notes}", "maxLength": 4000 }
+      },
+      "search": ["objeto", "persona", "notas"]
+    }
+  },
+  "views": [
+    {
+      "id": "fuera",
+      "type": "list",
+      "label": "%{views.lent}",
+      "icon": "arrow-up-right",
+      "collection": "prestamos",
+      "where": { "estado": "%{v.out}", "direccion": "%{v.lent}" },
+      "order": "devolver,fecha",
+      "title": "objeto",
+      "subtitle": "persona",
+      "fields": ["devolver", "tipo", "importe"],
+      "actions": ["devuelto"]
+    },
+    {
+      "id": "tengo",
+      "type": "list",
+      "label": "%{views.borrowed}",
+      "icon": "arrow-down-left",
+      "collection": "prestamos",
+      "where": { "estado": "%{v.out}", "direccion": "%{v.borrowed}" },
+      "order": "devolver,fecha",
+      "title": "objeto",
+      "subtitle": "persona",
+      "fields": ["devolver", "tipo", "importe"],
+      "actions": ["devuelto"]
+    },
+    {
+      "id": "calendario",
+      "type": "calendar",
+      "label": "%{views.calendar}",
+      "icon": "calendar-days",
+      "collection": "prestamos",
+      "where": { "estado": "%{v.out}" },
+      "dateField": "devolver",
+      "title": "objeto",
+      "colorField": "direccion"
+    },
+    {
+      "id": "historial",
+      "type": "table",
+      "label": "%{views.history}",
+      "icon": "history",
+      "collection": "prestamos",
+      "order": "-fecha",
+      "columns": ["objeto", "persona", "direccion", "tipo", "fecha", "devuelto_el", "estado"]
+    }
+  ],
+  "actions": [
+    {
+      "id": "devuelto",
+      "label": "%{actions.returned}",
+      "icon": "check",
+      "kind": "update",
+      "collection": "prestamos",
+      "values": { "estado": "%{v.back}", "devuelto_el": { "$expr": "today()" } },
+      "condition": "estado == '%{v.out}'"
+    }
+  ],
+  "computed": [
+    { "id": "fuera", "label": "%{computed.out}", "expression": "count(prestamos, estado == '%{v.out}' && direccion == '%{v.lent}')" },
+    { "id": "tarde", "label": "%{computed.late}", "expression": "count(prestamos, estado == '%{v.out}' && devolver != null && devolver < today())" }
+  ],
+  "card": { "kind": "computed", "computed": "fuera", "label": "%{card}" }
+}

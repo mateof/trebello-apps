@@ -1,0 +1,23 @@
+[
+  {
+    "id": "month",
+    "spec": {
+      "name": "%{rules.month.name}",
+      "enabled": true,
+      "trigger": { "kind": "date", "collection": "tareas", "field": "proxima", "offsetMinutes": -42720, "when": "estado == '%{v.pending}'" },
+      "recipients": { "owner": true },
+      "template": { "title": "%{rules.month.title}", "body": "%{rules.month.body}" }
+    }
+  },
+  {
+    "id": "week",
+    "spec": {
+      "name": "%{rules.week.name}",
+      "enabled": true,
+      "trigger": { "kind": "date", "collection": "tareas", "field": "proxima", "offsetMinutes": -9600, "when": "estado == '%{v.pending}'" },
+      "recipients": { "owner": true },
+      "template": { "title": "%{rules.week.title}", "body": "%{rules.week.body}" },
+      "priority": "high"
+    }
+  }
+]

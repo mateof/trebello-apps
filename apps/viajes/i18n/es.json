@@ -1,0 +1,7 @@
+{
+  "name": "Viajes en familia",
+  "summary": "Billetes, alojamientos, sitios con mapa y rutas, documentos, maleta, notas y pendientes de vuestros viajes.",
+  "description": "Elige un viaje arriba y lo tienes todo en una sola vista: el resumen con lo próximo, el itinerario día a día, el mapa con los sitios y las rutas entre ellos, los billetes, los alojamientos, los documentos de cada persona, la maleta por persona, las notas y los pendientes. Cambiar de sección no recarga la página y la dirección recuerda dónde estabas, así que puedes compartir un enlace directo a, por ejemplo, la maleta de un viaje.\n\nPega un enlace o unas coordenadas de Google Maps en un sitio o un alojamiento y se ubica solo. Cada mañana te llega un aviso con los billetes de las próximas horas, los check-in, las entradas de hotel, los pagos pendientes y los documentos que caducan.\n\nTrae roles para la familia (adulto, peque e invitado) y una tarea que se conecta a Google Maps para ubicar los alojamientos: la revisión te pedirá que lo aceptes.",
+  "changes": "Primera versión en el catálogo. Por ahora solo en castellano.",
+  "t": {}
+}

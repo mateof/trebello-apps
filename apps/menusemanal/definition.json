@@ -1,0 +1,136 @@
+{
+  "collections": {
+    "recetas": {
+      "label": "%{c.recipes}",
+      "icon": "book-open",
+      "titleField": "nombre",
+      "fields": {
+        "nombre": { "type": "string", "label": "%{f.name}", "required": true, "maxLength": 160 },
+        "tipo": {
+          "type": "enum",
+          "label": "%{f.kind}",
+          "values": ["%{v.starter}", "%{v.main}", "%{v.single}", "%{v.dessert}", "%{v.breakfast}"],
+          "default": "%{v.single}",
+          "valueColors": { "%{v.starter}": "lime", "%{v.main}": "orange", "%{v.single}": "amber", "%{v.dessert}": "pink", "%{v.breakfast}": "sky" }
+        },
+        "raciones": { "type": "integer", "label": "%{f.servings}", "default": 4, "min": 1, "max": 50 },
+        "minutos": { "type": "integer", "label": "%{f.minutes}", "min": 0, "max": 1440 },
+        "ingredientes": { "type": "text", "label": "%{f.ingredients}", "description": "%{f.ingredientsHint}", "maxLength": 4000 },
+        "pasos": { "type": "text", "label": "%{f.steps}", "format": "markdown", "maxLength": 20000 },
+        "foto": { "type": "file", "label": "%{f.photo}", "accept": ["image/*"], "maxBytes": 10485760 },
+        "favorita": { "type": "boolean", "label": "%{f.favourite}", "default": false },
+        "enlace": { "type": "string", "label": "%{f.link}", "format": "url", "maxLength": 1000 }
+      },
+      "search": ["nombre", "ingredientes"]
+    },
+    "menu": {
+      "label": "%{c.menu}",
+      "icon": "calendar-range",
+      "titleField": "plato",
+      "fields": {
+        "fecha": { "type": "datetime", "format": "date", "label": "%{f.date}", "required": true },
+        "momento": {
+          "type": "enum",
+          "label": "%{f.meal}",
+          "required": true,
+          "values": ["%{v.lunch}", "%{v.dinner}"],
+          "default": "%{v.lunch}",
+          "valueColors": { "%{v.lunch}": "amber", "%{v.dinner}": "indigo" },
+          "valueIcons": { "%{v.lunch}": "sun", "%{v.dinner}": "moon" }
+        },
+        "plato": { "type": "string", "label": "%{f.dish}", "required": true, "maxLength": 200 },
+        "receta": { "type": "relation", "label": "%{f.recipe}", "collection": "recetas" },
+        "notas": { "type": "text", "label": "%{f.notes}", "maxLength": 1000 }
+      }
+    },
+    "compra": {
+      "label": "%{c.shopping}",
+      "icon": "shopping-cart",
+      "titleField": "articulo",
+      "fields": {
+        "articulo": { "type": "string", "label": "%{f.item}", "required": true, "maxLength": 200 },
+        "cantidad": { "type": "string", "label": "%{f.quantity}", "maxLength": 60 },
+        "seccion": {
+          "type": "enum",
+          "label": "%{f.aisle}",
+          "values": ["%{v.produce}", "%{v.meat}", "%{v.dairy}", "%{v.bakery}", "%{v.pantry}", "%{v.frozen}", "%{v.drinks}", "%{v.cleaning}", "%{v.other}"],
+          "default": "%{v.other}",
+          "valueIcons": {
+            "%{v.produce}": "carrot",
+            "%{v.meat}": "beef",
+            "%{v.dairy}": "milk",
+            "%{v.bakery}": "croissant",
+            "%{v.pantry}": "wheat",
+            "%{v.frozen}": "snowflake",
+            "%{v.drinks}": "cup-soda",
+            "%{v.cleaning}": "spray-can",
+            "%{v.other}": "shopping-basket"
+          }
+        },
+        "comprado": { "type": "boolean", "label": "%{f.bought}", "default": false },
+        "para": { "type": "string", "label": "%{f.for}", "maxLength": 200 }
+      },
+      "search": ["articulo"]
+    }
+  },
+  "views": [
+    { "id": "semana", "type": "custom", "label": "%{views.week}", "icon": "calendar-range", "module": "semana" },
+    {
+      "id": "compra",
+      "type": "list",
+      "label": "%{views.shopping}",
+      "icon": "shopping-cart",
+      "collection": "compra",
+      "where": { "comprado": false },
+      "order": "seccion,articulo",
+      "title": "articulo",
+      "subtitle": "cantidad",
+      "fields": ["seccion", "para"],
+      "actions": ["comprado"]
+    },
+    {
+      "id": "recetas",
+      "type": "gallery",
+      "label": "%{views.recipes}",
+      "icon": "book-open",
+      "collection": "recetas",
+      "order": "nombre",
+      "imageField": "foto",
+      "title": "nombre",
+      "fields": ["tipo", "minutos", "favorita"]
+    },
+    {
+      "id": "calendario",
+      "type": "calendar",
+      "label": "%{views.calendar}",
+      "icon": "calendar-days",
+      "collection": "menu",
+      "dateField": "fecha",
+      "title": "plato",
+      "colorField": "momento"
+    },
+    {
+      "id": "comprado",
+      "type": "list",
+      "label": "%{views.bought}",
+      "icon": "history",
+      "collection": "compra",
+      "where": { "comprado": true },
+      "order": "-updatedAt",
+      "title": "articulo",
+      "subtitle": "cantidad",
+      "actions": ["otraVez", "borrar"]
+    }
+  ],
+  "actions": [
+    { "id": "comprado", "label": "%{actions.bought}", "icon": "check", "kind": "setField", "collection": "compra", "field": "comprado", "value": true, "condition": "!comprado" },
+    { "id": "otraVez", "label": "%{actions.again}", "icon": "rotate-ccw", "kind": "setField", "collection": "compra", "field": "comprado", "value": false, "condition": "comprado" },
+    { "id": "borrar", "label": "%{actions.delete}", "icon": "trash-2", "kind": "delete", "collection": "compra", "tone": "danger" },
+    { "id": "favorita", "label": "%{actions.favourite}", "icon": "heart", "kind": "setField", "collection": "recetas", "field": "favorita", "value": true, "condition": "!favorita" }
+  ],
+  "computed": [
+    { "id": "pendientes", "label": "%{computed.toBuy}", "expression": "count(compra, !comprado)" }
+  ],
+  "card": { "kind": "computed", "computed": "pendientes", "label": "%{card}" },
+  "code": [{ "id": "semana", "name": "%{code.week}", "file": "code/semana.js", "strings": true }]
+}

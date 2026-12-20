@@ -1,0 +1,12 @@
+[
+  {
+    "id": "saturday",
+    "spec": {
+      "name": "%{rules.saturday.name}",
+      "enabled": true,
+      "trigger": { "kind": "digest", "collection": "compra", "frequency": "weekly", "weekday": 6, "hour": 10, "where": { "comprado": false }, "metrics": [{ "op": "count" }] },
+      "recipients": { "owner": true },
+      "template": { "title": "%{rules.saturday.title}", "body": "%{rules.saturday.body}" }
+    }
+  }
+]

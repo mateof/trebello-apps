@@ -1,0 +1,138 @@
+{
+  "collections": {
+    "suscripciones": {
+      "label": "%{c.subs}",
+      "icon": "repeat",
+      "titleField": "nombre",
+      "fields": {
+        "nombre": { "type": "string", "label": "%{f.name}", "required": true, "maxLength": 120 },
+        "categoria": {
+          "type": "enum",
+          "label": "%{f.category}",
+          "values": ["%{v.streaming}", "%{v.music}", "%{v.software}", "%{v.cloud}", "%{v.news}", "%{v.games}", "%{v.phone}", "%{v.insurance}", "%{v.home}", "%{v.gym}", "%{v.other}"],
+          "default": "%{v.other}",
+          "valueIcons": {
+            "%{v.streaming}": "tv",
+            "%{v.music}": "music",
+            "%{v.software}": "app-window",
+            "%{v.cloud}": "cloud",
+            "%{v.news}": "newspaper",
+            "%{v.games}": "gamepad-2",
+            "%{v.phone}": "smartphone",
+            "%{v.insurance}": "shield",
+            "%{v.home}": "house",
+            "%{v.gym}": "dumbbell",
+            "%{v.other}": "circle-dot"
+          },
+          "valueColors": {
+            "%{v.streaming}": "rose",
+            "%{v.music}": "pink",
+            "%{v.software}": "indigo",
+            "%{v.cloud}": "sky",
+            "%{v.news}": "slate",
+            "%{v.games}": "violet",
+            "%{v.phone}": "blue",
+            "%{v.insurance}": "teal",
+            "%{v.home}": "amber",
+            "%{v.gym}": "lime",
+            "%{v.other}": "slate"
+          }
+        },
+        "importe": { "type": "money", "label": "%{f.amount}", "currency": "EUR", "required": true, "min": 0 },
+        "periodo": { "type": "integer", "label": "%{f.period}", "description": "%{f.periodHint}", "required": true, "default": 1, "min": 1, "max": 60 },
+        "proximo": { "type": "datetime", "format": "date", "label": "%{f.next}", "required": true },
+        "estado": {
+          "type": "enum",
+          "label": "%{f.state}",
+          "required": true,
+          "values": ["%{v.active}", "%{v.trial}", "%{v.cancelled}"],
+          "default": "%{v.active}",
+          "valueColors": { "%{v.active}": "green", "%{v.trial}": "amber", "%{v.cancelled}": "slate" }
+        },
+        "fin_prueba": { "type": "datetime", "format": "date", "label": "%{f.trialEnds}" },
+        "metodo": { "type": "string", "label": "%{f.method}", "maxLength": 80 },
+        "compartida": { "type": "boolean", "label": "%{f.shared}", "default": false },
+        "web": { "type": "string", "label": "%{f.web}", "format": "url", "maxLength": 500 },
+        "notas": { "type": "text", "label": "%{f.notes}", "maxLength": 4000 }
+      },
+      "search": ["nombre", "notas", "metodo"]
+    }
+  },
+  "views": [
+    {
+      "id": "proximos",
+      "type": "list",
+      "label": "%{views.next}",
+      "icon": "calendar-clock",
+      "collection": "suscripciones",
+      "where": { "estado": { "$ne": "%{v.cancelled}" } },
+      "order": "proximo",
+      "title": "nombre",
+      "subtitle": "categoria",
+      "fields": ["importe", "proximo", "estado"],
+      "actions": ["renovada"]
+    },
+    {
+      "id": "calendario",
+      "type": "calendar",
+      "label": "%{views.calendar}",
+      "icon": "calendar-days",
+      "collection": "suscripciones",
+      "where": { "estado": { "$ne": "%{v.cancelled}" } },
+      "dateField": "proximo",
+      "title": "nombre",
+      "colorField": "categoria"
+    },
+    {
+      "id": "gasto",
+      "type": "stats",
+      "label": "%{views.spend}",
+      "icon": "chart-pie",
+      "widgets": [
+        { "id": "mes", "label": "%{w.month}", "kind": "metric", "computed": "mensual", "format": "money" },
+        { "id": "anio", "label": "%{w.year}", "kind": "metric", "computed": "anual", "format": "money" },
+        { "id": "activas", "label": "%{w.active}", "kind": "metric", "computed": "activas" },
+        { "id": "categorias", "label": "%{w.byCategory}", "kind": "donut", "collection": "suscripciones", "metric": { "op": "sum", "field": "importe" }, "groupBy": "categoria", "where": { "estado": { "$ne": "%{v.cancelled}" } }, "format": "money" }
+      ]
+    },
+    {
+      "id": "todas",
+      "type": "table",
+      "label": "%{views.all}",
+      "icon": "table",
+      "collection": "suscripciones",
+      "order": "nombre",
+      "columns": ["nombre", "categoria", "importe", "periodo", "proximo", "estado", "metodo"]
+    }
+  ],
+  "actions": [
+    {
+      "id": "renovada",
+      "label": "%{actions.renewed}",
+      "icon": "refresh-cw",
+      "kind": "setField",
+      "collection": "suscripciones",
+      "field": "proximo",
+      "value": { "$expr": "addMonths(proximo, periodo)" },
+      "condition": "estado != '%{v.cancelled}'"
+    },
+    {
+      "id": "cancelar",
+      "label": "%{actions.cancel}",
+      "icon": "circle-x",
+      "kind": "setField",
+      "collection": "suscripciones",
+      "field": "estado",
+      "value": "%{v.cancelled}",
+      "condition": "estado != '%{v.cancelled}'",
+      "confirm": "%{actions.cancelConfirm}",
+      "tone": "danger"
+    }
+  ],
+  "computed": [
+    { "id": "mensual", "label": "%{computed.month}", "expression": "round(sum(suscripciones, importe / periodo, estado != '%{v.cancelled}'))", "format": "money", "currency": "EUR" },
+    { "id": "anual", "label": "%{computed.year}", "expression": "mensual * 12", "format": "money", "currency": "EUR" },
+    { "id": "activas", "label": "%{computed.active}", "expression": "count(suscripciones, estado != '%{v.cancelled}')" }
+  ],
+  "card": { "kind": "computed", "computed": "mensual", "label": "%{card}" }
+}

@@ -1,0 +1,135 @@
+import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { APP_ID, appIds, CATEGORIES, COLORS, ICON, LOCALES, loadApp, MODULE_BYTES, placeholders, readJson, SEMVER, TOTAL_CODE_BYTES, translate } from './source.mjs';
+
+const args = process.argv.slice(2);
+const base = args.includes('--base') ? args[args.indexOf('--base') + 1] : null;
+const problems = [];
+const fail = (where, message) => problems.push(`${where}: ${message}`);
+
+function compare(a, b) {
+  const left = a.split('.').map(Number);
+  const right = b.split('.').map(Number);
+  for (let i = 0; i < 3; i++) if (left[i] !== right[i]) return left[i] - right[i];
+  return 0;
+}
+
+function textKeys(value, where) {
+  for (const [key, item] of Object.entries(value ?? {})) if (typeof item !== 'string') fail(where, `"${key}" must be a string`);
+  return Object.keys(value ?? {}).sort().join();
+}
+
+const config = readJson('catalog.config.json');
+for (const locale of LOCALES) if (!config.name?.[locale]) fail('catalog.config.json', `name.${locale} is missing`);
+const published = readJson('keys/catalog.pub.json');
+if (published.kind !== 'trebello-public-key' || Buffer.from(published.publicKey ?? '', 'base64').length !== 32) fail('keys/catalog.pub.json', 'not a Trebello public key file');
+
+let deep = null;
+if (process.env.TREBELLO_DIR) {
+  const entry = join(process.env.TREBELLO_DIR, 'shared', 'dist', 'index.js');
+  if (!existsSync(entry)) fail('TREBELLO_DIR', `build the shared package first (${entry} is missing)`);
+  else deep = await import(pathToFileURL(entry).href);
+}
+
+for (const id of appIds()) {
+  const where = `apps/${id}`;
+  let entry;
+  try {
+    entry = loadApp(id);
+  } catch (error) {
+    fail(where, error.message);
+    continue;
+  }
+  const { app, definition, rules, locales, i18n } = entry;
+  if (app.id !== id || !APP_ID.test(id)) fail(where, 'app.json id must match the folder and use only a-z and 0-9');
+  if (!SEMVER.test(app.release ?? '')) fail(where, 'release must be X.Y.Z');
+  if (!SEMVER.test(app.minTrebello ?? '')) fail(where, 'minTrebello must be X.Y.Z');
+  if (!/^[a-z][a-z0-9-]{0,47}$/.test(app.type ?? '')) fail(where, 'type is missing');
+  if (!ICON.test(app.icon ?? '')) fail(where, 'icon must be a Lucide name in kebab-case');
+  if (!COLORS.includes(app.color)) fail(where, `color must be one of ${COLORS.join(', ')}`);
+  if (app.category && !CATEGORIES.includes(app.category)) fail(where, `category must be one of ${CATEGORIES.join(', ')}`);
+  if (!locales.length || locales.some((locale) => !LOCALES.includes(locale))) fail(where, `locales must be a subset of ${LOCALES.join(', ')}`);
+  if ((app.tags ?? []).length > 10) fail(where, 'at most 10 tags');
+  for (const forbidden of ['name', 'description', 'icon', 'color', 'type', 'formatVersion']) if (forbidden in definition) fail(where, `definition.json must not set ${forbidden}: it comes from app.json and the texts`);
+
+  const needed = placeholders([definition, rules.map((rule) => rule.spec)]);
+  const reference = Object.keys(i18n[locales[0]].t ?? {}).sort().join();
+  const referenceUi = Object.keys(i18n[locales[0]].ui ?? {}).sort().join();
+  for (const locale of locales) {
+    const texts = i18n[locale];
+    const lw = `${where}/i18n/${locale}.json`;
+    for (const key of ['name', 'summary']) if (!texts[key]?.trim()) fail(lw, `${key} is missing`);
+    if ((texts.name ?? '').length > 120) fail(lw, 'name is longer than 120');
+    if ((texts.summary ?? '').length > 200) fail(lw, 'summary is longer than 200');
+    if ((texts.description ?? '').length > 4000) fail(lw, 'description is longer than 4000');
+    if ((texts.changes ?? '').length > 2000) fail(lw, 'changes is longer than 2000');
+    const keys = textKeys(texts.t, lw);
+    for (const key of needed) if (!Object.prototype.hasOwnProperty.call(texts.t ?? {}, key)) fail(lw, `missing text "${key}"`);
+    if (keys !== reference) fail(lw, `the texts differ from ${locales[0]}.json`);
+    if (Object.keys(texts.ui ?? {}).sort().join() !== referenceUi) fail(lw, `the ui strings differ from ${locales[0]}.json`);
+    for (const key of Object.keys(texts.t ?? {})) if (!needed.has(key)) fail(lw, `text "${key}" is not used`);
+  }
+
+  let total = 0;
+  for (const module of definition.code ?? []) {
+    if (!module.file) continue;
+    const path = join(entry.dir, module.file);
+    if (!existsSync(path)) {
+      fail(where, `${module.file} does not exist`);
+      continue;
+    }
+    const ui = Math.max(...locales.map((locale) => JSON.stringify(i18n[locale].ui ?? {}).length + 20));
+    const size = statSync(path).size + (module.strings ? ui : 0);
+    total += size;
+    if (size > MODULE_BYTES) fail(where, `${module.file} is ${size} bytes with its texts; a module takes ${MODULE_BYTES}. Split it and use include`);
+    if (module.strings && !Object.keys(i18n[locales[0]].ui ?? {}).length) fail(where, `${module.file} asks for strings but i18n has no ui texts`);
+    const source = readFileSync(path, 'utf8');
+    if (/\beval\s*\(|new\s+Function\s*\(|\bimport\s*\(|fetch\s*\(|XMLHttpRequest|WebSocket/.test(source)) fail(where, `${module.file} uses eval, Function, import(), or a network API`);
+  }
+  if (total > TOTAL_CODE_BYTES) fail(where, `code adds up to ${total} bytes; the limit is ${TOTAL_CODE_BYTES}`);
+  const ids = new Set();
+  for (const rule of rules) {
+    if (!/^[a-zA-Z][a-zA-Z0-9_-]{0,63}$/.test(rule.id ?? '')) fail(where, `rule id "${rule.id}" is not valid`);
+    if (ids.has(rule.id)) fail(where, `rule id "${rule.id}" is repeated`);
+    ids.add(rule.id);
+    const recipients = rule.spec?.recipients ?? {};
+    if (recipients.participants || recipients.destinations) fail(where, `rule ${rule.id} cannot name participants or destinations`);
+  }
+
+  if (deep) {
+    for (const locale of locales) {
+      const texts = i18n[locale];
+      const raw = translate(definition, texts.t ?? {}, `${id}/${locale}`);
+      const code = (raw.code ?? []).map(({ file, strings, ...rest }) => (file ? { ...rest, source: `${strings ? `const T = ${JSON.stringify(texts.ui ?? {})};\n` : ''}${readFileSync(join(entry.dir, file), 'utf8')}` } : rest));
+      const full = { ...raw, formatVersion: 1, type: app.type, name: texts.name, description: texts.summary, icon: app.icon, color: app.color, ...(code.length ? { code } : {}) };
+      const result = deep.validateDefinition(full);
+      if (!result.ok) for (const issue of result.issues.slice(0, 20)) fail(`${where} (${locale})`, `${issue.path}: ${issue.message}`);
+      for (const rule of rules) {
+        const spec = translate(rule.spec, texts.t ?? {}, id);
+        const template = Object.fromEntries(Object.entries(rule.spec.template ?? {}).map(([part, value]) => [part, Object.fromEntries(locales.map((code2) => [code2, translate(value, i18n[code2].t ?? {}, id)]))]));
+        const parsed = deep.packageRuleSchema.safeParse({ id: rule.id, spec: { ...spec, template } });
+        if (!parsed.success) fail(`${where} (${locale})`, `rule ${rule.id}: ${parsed.error.issues.map((issue) => `${issue.path.join('.')} ${issue.message}`).join('; ')}`);
+      }
+    }
+  }
+
+  if (base) {
+    let before = null;
+    try {
+      before = JSON.parse(execFileSync('git', ['show', `${base}:apps/${id}/app.json`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }));
+    } catch {
+      before = null;
+    }
+    const changed = execFileSync('git', ['diff', '--name-only', base, '--', entry.dir], { encoding: 'utf8' }).trim();
+    if (before && changed && compare(app.release, before.release) <= 0) fail(where, `changed since ${base} but the release is still ${app.release}; raise it (fix, minor or major)`);
+  }
+}
+
+if (problems.length) {
+  console.error(problems.map((line) => `- ${line}`).join('\n'));
+  console.error(`\n${problems.length} problem(s)`);
+  process.exit(1);
+}
+console.log(`${appIds().length} apps checked${process.env.TREBELLO_DIR ? ' against Trebello' : ''}`);

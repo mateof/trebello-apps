@@ -1,0 +1,32 @@
+[
+  {
+    "id": "soon",
+    "spec": {
+      "name": "%{rules.soon.name}",
+      "enabled": true,
+      "trigger": { "kind": "date", "collection": "productos", "field": "caduca", "offsetMinutes": -3840, "when": "cantidad > 0" },
+      "recipients": { "owner": true },
+      "template": { "title": "%{rules.soon.title}", "body": "%{rules.soon.body}" }
+    }
+  },
+  {
+    "id": "today",
+    "spec": {
+      "name": "%{rules.today.name}",
+      "enabled": true,
+      "trigger": { "kind": "date", "collection": "productos", "field": "caduca", "offsetMinutes": 480, "when": "cantidad > 0" },
+      "recipients": { "owner": true },
+      "template": { "title": "%{rules.today.title}", "body": "%{rules.today.body}" }
+    }
+  },
+  {
+    "id": "low",
+    "spec": {
+      "name": "%{rules.low.name}",
+      "enabled": true,
+      "trigger": { "kind": "record", "collection": "productos", "on": ["update"], "when": "minimo > 0 && cantidad <= minimo", "edge": true },
+      "recipients": { "owner": true },
+      "template": { "title": "%{rules.low.title}", "body": "%{rules.low.body}" }
+    }
+  }
+]

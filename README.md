@@ -1,0 +1,79 @@
+# Apps de Trebello
+
+Catálogo oficial de apps para [Trebello](https://github.com/mateof/trebello): apps listas para instalar desde **Nuevo trebello → Catálogo**. Cada app se publica firmada en castellano, gallego e inglés, y Trebello comprueba la firma antes de enseñarla o instalarla.
+
+[English](README.en.md)
+
+## Apps
+
+| App | Para qué | Trae |
+|---|---|---|
+| Viajes en familia | Billetes, alojamientos, mapa y rutas, documentos, maleta y pendientes de cada viaje | Código, tareas de servidor (una se conecta a Google Maps), solo en castellano por ahora |
+| Menú semanal | Comidas y cenas de la semana, recetas y lista de la compra a partir del menú | Código, 1 aviso |
+| Despensa | Qué hay en casa, dónde está y cuándo caduca | 3 avisos |
+| Mantenimiento | ITV, revisiones, seguros y garantías de la casa y el coche | 2 avisos |
+| Suscripciones | Lo que pagas cada mes o cada año y cuánto suma | 2 avisos |
+| Tareas de casa | Tareas por turnos con puntos y una vista sencilla para los peques | Código, 1 aviso |
+| Salud familiar | Citas, vacunas y medicación de cada persona | 4 avisos |
+| Cumpleaños y regalos | Fechas importantes e ideas de regalo de cada persona | 2 avisos |
+| Préstamos | Qué has prestado, a quién y desde cuándo | 3 avisos |
+| Colegio | Horario, extraescolares, autorizaciones y deberes de cada peque | 2 avisos |
+
+## Añadir el catálogo a tu Trebello
+
+Necesitas Trebello 0.5.0 o posterior. Hay dos formas:
+
+- **Desde el panel**: **Nuevo trebello → Catálogo → Gestionar catálogos**, pega la dirección del catálogo y comprueba que la huella coincide con la de la página del catálogo.
+- **Como catálogo oficial del servidor**: pon en el `.env` de Trebello
+
+  ```
+  TREBELLO_CATALOG_URL=https://mateof.github.io/trebello-apps/catalog.json
+  TREBELLO_CATALOG_KEY=<el campo publicKey de keys/catalog.pub.json>
+  ```
+
+La clave pública está en [`keys/catalog.pub.json`](keys/catalog.pub.json). Su huella es `A120 5F8D B4B2 2717 6774 BD28 A139 3BB4`: tiene que coincidir con la que te enseña Trebello al añadir el catálogo.
+
+## Cómo está hecho
+
+```
+apps/<id>/
+  app.json          id, versión (X.Y.Z), versión mínima de Trebello, icono, color, categoría
+  definition.json   la definición de la app, con textos traducibles %{clave}
+  rules.json        reglas de aviso que vienen con la app (opcional)
+  code/*.js         código de las vistas a medida y de las tareas (opcional)
+  i18n/es.json      nombre, resumen, descripción, novedades y textos, uno por idioma
+catalog.config.json nombre y descripción del catálogo
+keys/catalog.pub.json clave pública con la que se firma todo
+tools/              comprobación, construcción y firma, sin dependencias
+```
+
+- `%{clave}` se sustituye en cualquier texto de `definition.json` y `rules.json`, también en los valores de los desplegables y en las condiciones. Cada idioma da un paquete propio.
+- Las plantillas de las reglas (`template.title` y `template.body`) llevan los tres idiomas en el mismo paquete, así cada persona recibe el aviso en el suyo.
+- Un módulo de código con `"strings": true` recibe arriba `const T = {...}` con los textos de `ui` de su idioma.
+- Un módulo no puede pasar de 64 KiB. Si el código es más grande, se reparte en varios módulos y la vista los junta con `include`, como hace Viajes.
+
+## Comprobar y construir
+
+```
+npm run check                          # estructura, traducciones completas, tamaños
+TREBELLO_DIR=../Trebello npm run check # además, valida cada definición y regla con Trebello
+npm run build:test                     # construye en dist/ firmando con una clave desechable
+```
+
+La CI comprueba cada PR, exige subir la versión de cada app que cambie y construye con una clave desechable. Al mezclar en `main`, firma con la clave del catálogo (secreto `CATALOG_SIGNING_KEY`) y publica `dist/` en GitHub Pages.
+
+## Versiones
+
+Cada app tiene su versión `X.Y.Z` en `app.json`. Sube la de corrección si arreglas algo, la intermedia si añades campos o vistas y la mayor si cambias algo que obligue a revisar los datos. Escribe qué cambia en `changes` de cada idioma: Trebello lo enseña antes de actualizar.
+
+## Tu propio catálogo
+
+Usa este repositorio como plantilla: borra las apps que no quieras, cambia `catalog.config.json`, genera tu clave con `npm run keygen -- ruta/privada.pem` (la pública queda en `keys/catalog.pub.json`), guarda la privada como secreto `CATALOG_SIGNING_KEY` del repositorio y activa GitHub Pages con «GitHub Actions» como origen. Comparte la dirección de tu `catalog.json` y la huella.
+
+## Contribuir
+
+Ver [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Licencia
+
+[MIT](LICENSE).

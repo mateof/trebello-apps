@@ -1,0 +1,10 @@
+{
+  "id": "despensa",
+  "release": "1.0.0",
+  "minTrebello": "0.5.0",
+  "type": "custom",
+  "icon": "refrigerator",
+  "color": "lime",
+  "category": "organize",
+  "tags": ["casa", "comida"]
+}

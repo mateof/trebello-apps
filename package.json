@@ -1,0 +1,13 @@
+{
+  "name": "trebello-apps",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "check": "node tools/check.mjs",
+    "build": "node tools/build.mjs",
+    "build:test": "node tools/build.mjs --ephemeral",
+    "keygen": "node tools/keygen.mjs"
+  }
+}

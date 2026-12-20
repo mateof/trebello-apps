@@ -1,0 +1,23 @@
+[
+  {
+    "id": "charge",
+    "spec": {
+      "name": "%{rules.charge.name}",
+      "enabled": true,
+      "trigger": { "kind": "date", "collection": "suscripciones", "field": "proximo", "offsetMinutes": -2400, "when": "estado == '%{v.active}'" },
+      "recipients": { "owner": true },
+      "template": { "title": "%{rules.charge.title}", "body": "%{rules.charge.body}" }
+    }
+  },
+  {
+    "id": "trial",
+    "spec": {
+      "name": "%{rules.trial.name}",
+      "enabled": true,
+      "trigger": { "kind": "date", "collection": "suscripciones", "field": "fin_prueba", "offsetMinutes": -2400, "when": "estado == '%{v.trial}'" },
+      "recipients": { "owner": true },
+      "template": { "title": "%{rules.trial.title}", "body": "%{rules.trial.body}" },
+      "priority": "high"
+    }
+  }
+]

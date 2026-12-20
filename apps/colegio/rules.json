@@ -1,0 +1,22 @@
+[
+  {
+    "id": "tomorrow",
+    "spec": {
+      "name": "%{rules.tomorrow.name}",
+      "enabled": true,
+      "trigger": { "kind": "date", "collection": "pendientes", "field": "fecha", "offsetMinutes": -360, "when": "estado == '%{v.pending}'" },
+      "recipients": { "owner": true },
+      "template": { "title": "%{rules.tomorrow.title}", "body": "%{rules.tomorrow.body}" }
+    }
+  },
+  {
+    "id": "sunday",
+    "spec": {
+      "name": "%{rules.sunday.name}",
+      "enabled": true,
+      "trigger": { "kind": "digest", "collection": "pendientes", "frequency": "weekly", "weekday": 0, "hour": 19, "where": { "estado": "%{v.pending}" }, "metrics": [{ "op": "count" }] },
+      "recipients": { "owner": true },
+      "template": { "title": "%{rules.sunday.title}", "body": "%{rules.sunday.body}" }
+    }
+  }
+]

@@ -1,0 +1,74 @@
+import { execFileSync } from 'node:child_process';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+export const LOCALES = ['es', 'gl', 'en'];
+export const COLORS = ['violet', 'indigo', 'blue', 'sky', 'teal', 'green', 'lime', 'amber', 'orange', 'rose', 'pink', 'slate'];
+export const CATEGORIES = ['organize', 'collect', 'money', 'team', 'build'];
+export const APP_ID = /^[a-z0-9]{1,40}$/;
+export const SEMVER = /^\d{1,6}\.\d{1,6}\.\d{1,6}$/;
+export const ICON = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+export const PLACEHOLDER = /%\{([a-zA-Z0-9_.-]+)\}/g;
+export const MODULE_BYTES = 64 * 1024;
+export const TOTAL_CODE_BYTES = 256 * 1024;
+
+export function readJson(path) {
+  return JSON.parse(readFileSync(path, 'utf8'));
+}
+
+export function appIds(root = 'apps') {
+  return readdirSync(root, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+    .sort();
+}
+
+export function loadApp(id, root = 'apps') {
+  const dir = join(root, id);
+  const app = readJson(join(dir, 'app.json'));
+  const locales = app.locales ?? LOCALES;
+  const i18n = Object.fromEntries(locales.map((locale) => [locale, readJson(join(dir, 'i18n', `${locale}.json`))]));
+  const rulesPath = join(dir, 'rules.json');
+  return {
+    id,
+    dir,
+    app,
+    locales,
+    i18n,
+    definition: readJson(join(dir, 'definition.json')),
+    rules: existsSync(rulesPath) ? readJson(rulesPath) : [],
+  };
+}
+
+export function placeholders(value, found = new Set()) {
+  if (typeof value === 'string') for (const match of value.matchAll(PLACEHOLDER)) found.add(match[1]);
+  else if (Array.isArray(value)) value.forEach((item) => placeholders(item, found));
+  else if (value && typeof value === 'object') {
+    for (const [key, item] of Object.entries(value)) {
+      placeholders(key, found);
+      placeholders(item, found);
+    }
+  }
+  return found;
+}
+
+export function translate(value, texts, where) {
+  const swap = (text) =>
+    text.replace(PLACEHOLDER, (_match, key) => {
+      if (!Object.prototype.hasOwnProperty.call(texts, key)) throw new Error(`${where}: missing text "${key}"`);
+      return texts[key];
+    });
+  if (typeof value === 'string') return swap(value);
+  if (Array.isArray(value)) return value.map((item) => translate(item, texts, where));
+  if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([key, item]) => [swap(key), translate(item, texts, where)]));
+  return value;
+}
+
+export function lastChange(path) {
+  try {
+    const seconds = execFileSync('git', ['log', '-1', '--format=%ct', '--', path], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    return seconds ? Number(seconds) * 1000 : null;
+  } catch {
+    return null;
+  }
+}

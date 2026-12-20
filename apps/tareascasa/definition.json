@@ -1,0 +1,92 @@
+{
+  "collections": {
+    "personas": {
+      "label": "%{c.people}",
+      "icon": "users",
+      "titleField": "nombre",
+      "fields": {
+        "nombre": { "type": "string", "label": "%{f.name}", "required": true, "maxLength": 60 },
+        "emoji": { "type": "string", "label": "%{f.emoji}", "maxLength": 8 },
+        "color": {
+          "type": "enum",
+          "label": "%{f.color}",
+          "values": ["violet", "indigo", "blue", "sky", "teal", "green", "lime", "amber", "orange", "rose", "pink", "slate"],
+          "default": "sky"
+        },
+        "orden": { "type": "integer", "label": "%{f.order}", "description": "%{f.orderHint}", "default": 1, "min": 0, "max": 99 }
+      }
+    },
+    "tareas": {
+      "label": "%{c.chores}",
+      "icon": "list-checks",
+      "titleField": "titulo",
+      "fields": {
+        "titulo": { "type": "string", "label": "%{f.chore}", "required": true, "maxLength": 120 },
+        "responsable": { "type": "relation", "label": "%{f.who}", "collection": "personas" },
+        "cada": { "type": "integer", "label": "%{f.every}", "description": "%{f.everyHint}", "required": true, "default": 7, "min": 0, "max": 365 },
+        "proxima": { "type": "datetime", "format": "date", "label": "%{f.next}", "required": true },
+        "rota": { "type": "boolean", "label": "%{f.rotate}", "description": "%{f.rotateHint}", "default": true },
+        "puntos": { "type": "integer", "label": "%{f.points}", "default": 1, "min": 0, "max": 100 },
+        "activa": { "type": "boolean", "label": "%{f.active}", "default": true },
+        "notas": { "type": "text", "label": "%{f.notes}", "maxLength": 1000 }
+      },
+      "search": ["titulo"]
+    },
+    "hechas": {
+      "label": "%{c.done}",
+      "icon": "circle-check",
+      "titleField": "titulo",
+      "fields": {
+        "titulo": { "type": "string", "label": "%{f.chore}", "required": true, "maxLength": 120 },
+        "tarea": { "type": "relation", "label": "%{f.choreRef}", "collection": "tareas" },
+        "persona": { "type": "relation", "label": "%{f.doneBy}", "collection": "personas" },
+        "fecha": { "type": "datetime", "format": "date", "label": "%{f.date}", "required": true },
+        "puntos": { "type": "integer", "label": "%{f.points}", "default": 0, "min": 0, "max": 100 }
+      }
+    }
+  },
+  "views": [
+    { "id": "hoy", "type": "custom", "label": "%{views.today}", "icon": "sun", "module": "hoy" },
+    {
+      "id": "tareas",
+      "type": "list",
+      "label": "%{views.chores}",
+      "icon": "list-checks",
+      "collection": "tareas",
+      "where": { "activa": true },
+      "order": "proxima",
+      "title": "titulo",
+      "subtitle": "responsable",
+      "fields": ["proxima", "cada", "puntos"]
+    },
+    {
+      "id": "personas",
+      "type": "list",
+      "label": "%{views.people}",
+      "icon": "users",
+      "collection": "personas",
+      "order": "orden,nombre",
+      "title": "nombre",
+      "subtitle": "emoji",
+      "fields": ["orden"]
+    },
+    {
+      "id": "historial",
+      "type": "table",
+      "label": "%{views.history}",
+      "icon": "history",
+      "collection": "hechas",
+      "order": "-fecha",
+      "columns": ["fecha", "titulo", "persona", "puntos"]
+    }
+  ],
+  "actions": [
+    { "id": "pausar", "label": "%{actions.pause}", "icon": "pause", "kind": "setField", "collection": "tareas", "field": "activa", "value": false, "condition": "activa" },
+    { "id": "reanudar", "label": "%{actions.resume}", "icon": "play", "kind": "update", "collection": "tareas", "values": { "activa": true, "proxima": { "$expr": "today()" } }, "condition": "!activa" }
+  ],
+  "computed": [
+    { "id": "hoy", "label": "%{computed.today}", "expression": "count(tareas, activa && proxima <= today())" }
+  ],
+  "card": { "kind": "computed", "computed": "hoy", "label": "%{card}" },
+  "code": [{ "id": "hoy", "name": "%{code.today}", "file": "code/hoy.js", "strings": true }]
+}

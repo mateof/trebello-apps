@@ -1,0 +1,101 @@
+{
+  "collections": {
+    "productos": {
+      "label": "%{c.products}",
+      "icon": "package",
+      "titleField": "nombre",
+      "fields": {
+        "nombre": { "type": "string", "label": "%{f.name}", "required": true, "maxLength": 120 },
+        "ubicacion": {
+          "type": "enum",
+          "label": "%{f.where}",
+          "required": true,
+          "values": ["%{v.pantry}", "%{v.fridge}", "%{v.freezer}", "%{v.bathroom}", "%{v.other}"],
+          "default": "%{v.pantry}",
+          "valueColors": { "%{v.pantry}": "amber", "%{v.fridge}": "sky", "%{v.freezer}": "indigo", "%{v.bathroom}": "teal", "%{v.other}": "slate" },
+          "valueIcons": { "%{v.pantry}": "archive", "%{v.fridge}": "refrigerator", "%{v.freezer}": "snowflake", "%{v.bathroom}": "bath", "%{v.other}": "box" }
+        },
+        "cantidad": { "type": "number", "label": "%{f.quantity}", "default": 1, "min": 0 },
+        "unidad": { "type": "enum", "label": "%{f.unit}", "values": ["%{v.units}", "%{v.packs}", "g", "kg", "ml", "l"], "default": "%{v.units}" },
+        "minimo": { "type": "number", "label": "%{f.minimum}", "description": "%{f.minimumHint}", "default": 0, "min": 0 },
+        "caduca": { "type": "datetime", "format": "date", "label": "%{f.expires}" },
+        "abierto": { "type": "boolean", "label": "%{f.open}", "default": false },
+        "foto": { "type": "file", "label": "%{f.photo}", "accept": ["image/*"], "maxBytes": 10485760 },
+        "notas": { "type": "text", "label": "%{f.notes}", "maxLength": 2000 }
+      },
+      "search": ["nombre", "notas"]
+    }
+  },
+  "views": [
+    {
+      "id": "caducan",
+      "type": "list",
+      "label": "%{views.expiring}",
+      "icon": "hourglass",
+      "collection": "productos",
+      "where": { "caduca": { "$ne": null }, "cantidad": { "$gt": 0 } },
+      "order": "caduca",
+      "title": "nombre",
+      "subtitle": "ubicacion",
+      "fields": ["caduca", "cantidad", "unidad", "abierto"],
+      "actions": ["usar", "abrir", "gastado"]
+    },
+    {
+      "id": "sitios",
+      "type": "kanban",
+      "label": "%{views.byPlace}",
+      "icon": "columns-3",
+      "collection": "productos",
+      "where": { "cantidad": { "$gt": 0 } },
+      "groupBy": "ubicacion",
+      "title": "nombre",
+      "fields": ["cantidad", "unidad", "caduca"]
+    },
+    {
+      "id": "reponer",
+      "type": "list",
+      "label": "%{views.restock}",
+      "icon": "shopping-cart",
+      "collection": "productos",
+      "where": { "minimo": { "$gt": 0 } },
+      "order": "nombre",
+      "title": "nombre",
+      "subtitle": "ubicacion",
+      "fields": ["cantidad", "minimo", "unidad"],
+      "actions": ["comprado"]
+    },
+    {
+      "id": "resumen",
+      "type": "stats",
+      "label": "%{views.summary}",
+      "icon": "chart-pie",
+      "widgets": [
+        { "id": "semana", "label": "%{w.week}", "kind": "metric", "computed": "semana" },
+        { "id": "caducados", "label": "%{w.expired}", "kind": "metric", "computed": "caducados" },
+        { "id": "bajo", "label": "%{w.low}", "kind": "metric", "computed": "bajo" },
+        { "id": "porSitio", "label": "%{w.byPlace}", "kind": "donut", "collection": "productos", "metric": "count", "groupBy": "ubicacion", "where": { "cantidad": { "$gt": 0 } } }
+      ]
+    },
+    {
+      "id": "todo",
+      "type": "table",
+      "label": "%{views.all}",
+      "icon": "table",
+      "collection": "productos",
+      "order": "nombre",
+      "columns": ["nombre", "ubicacion", "cantidad", "unidad", "caduca", "abierto", "minimo"]
+    }
+  ],
+  "actions": [
+    { "id": "usar", "label": "%{actions.use}", "icon": "minus", "kind": "decrement", "collection": "productos", "field": "cantidad", "amount": 1, "condition": "cantidad > 0" },
+    { "id": "abrir", "label": "%{actions.open}", "icon": "package-open", "kind": "setField", "collection": "productos", "field": "abierto", "value": true, "condition": "!abierto" },
+    { "id": "gastado", "label": "%{actions.finished}", "icon": "trash-2", "kind": "update", "collection": "productos", "values": { "cantidad": 0, "abierto": false }, "condition": "cantidad > 0" },
+    { "id": "comprado", "label": "%{actions.bought}", "icon": "shopping-bag", "kind": "update", "collection": "productos", "fields": ["cantidad", "caduca"], "values": { "abierto": false } }
+  ],
+  "computed": [
+    { "id": "semana", "label": "%{computed.week}", "expression": "count(productos, cantidad > 0 && caduca != null && caduca >= today() && caduca <= today() + 7 * 86400000)" },
+    { "id": "caducados", "label": "%{computed.expired}", "expression": "count(productos, cantidad > 0 && caduca != null && caduca < today())" },
+    { "id": "bajo", "label": "%{computed.low}", "expression": "count(productos, minimo > 0 && cantidad <= minimo)" }
+  ],
+  "card": { "kind": "computed", "computed": "semana", "label": "%{card}" }
+}

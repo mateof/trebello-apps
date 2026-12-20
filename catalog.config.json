@@ -1,0 +1,9 @@
+{
+  "name": { "es": "Catálogo oficial de Trebello", "gl": "Catálogo oficial de Trebello", "en": "Official Trebello catalogue" },
+  "description": {
+    "es": "Apps listas para instalar en tu Trebello: casa, familia, dinero y día a día.",
+    "gl": "Apps listas para instalar no teu Trebello: casa, familia, diñeiro e día a día.",
+    "en": "Ready-to-install apps for your Trebello: home, family, money and everyday life."
+  },
+  "homepage": "https://github.com/mateof/trebello-apps"
+}

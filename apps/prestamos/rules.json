@@ -1,0 +1,32 @@
+[
+  {
+    "id": "lentDue",
+    "spec": {
+      "name": "%{rules.lentDue.name}",
+      "enabled": true,
+      "trigger": { "kind": "date", "collection": "prestamos", "field": "devolver", "offsetMinutes": 480, "when": "estado == '%{v.out}' && direccion == '%{v.lent}'" },
+      "recipients": { "owner": true },
+      "template": { "title": "%{rules.lentDue.title}", "body": "%{rules.lentDue.body}" }
+    }
+  },
+  {
+    "id": "borrowedDue",
+    "spec": {
+      "name": "%{rules.borrowedDue.name}",
+      "enabled": true,
+      "trigger": { "kind": "date", "collection": "prestamos", "field": "devolver", "offsetMinutes": -1440, "when": "estado == '%{v.out}' && direccion == '%{v.borrowed}'" },
+      "recipients": { "owner": true },
+      "template": { "title": "%{rules.borrowedDue.title}", "body": "%{rules.borrowedDue.body}" }
+    }
+  },
+  {
+    "id": "weekly",
+    "spec": {
+      "name": "%{rules.weekly.name}",
+      "enabled": true,
+      "trigger": { "kind": "digest", "collection": "prestamos", "frequency": "weekly", "weekday": 1, "hour": 9, "where": { "estado": "%{v.out}" }, "metrics": [{ "op": "count" }] },
+      "recipients": { "owner": true },
+      "template": { "title": "%{rules.weekly.title}", "body": "%{rules.weekly.body}" }
+    }
+  }
+]

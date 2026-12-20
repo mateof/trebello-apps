@@ -1,0 +1,12 @@
+[
+  {
+    "id": "today",
+    "spec": {
+      "name": "%{rules.today.name}",
+      "enabled": true,
+      "trigger": { "kind": "date", "collection": "tareas", "field": "proxima", "offsetMinutes": 480, "when": "activa" },
+      "recipients": { "owner": true },
+      "template": { "title": "%{rules.today.title}", "body": "%{rules.today.body}" }
+    }
+  }
+]
