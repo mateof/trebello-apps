@@ -1,8 +1,8 @@
 {
   "name": "Mantenimiento",
   "summary": "ITV, revisiones, seguros y garantías de la casa y el coche, con aviso antes de que venzan.",
-  "description": "Da de alta lo que tienes que mantener (el coche, la caldera, la lavadora) y, para cada cosa, lo que toca hacer: la ITV, la revisión, el seguro, el fin de la garantía o el impuesto. Indica la próxima fecha y cada cuántos meses se repite (0 si es una sola vez) y adjunta la factura o la póliza.\n\nTe avisa un mes y una semana antes. Al pulsar «Hecho» se guarda la fecha y lo que costó, y la próxima fecha salta sola al siguiente periodo.",
-  "changes": "Primera versión.",
+  "description": "## Para qué sirve\nPara llevar al día todo lo que caduca o hay que revisar en casa y en el coche: la ITV, las revisiones, los seguros, las garantías y los impuestos, con las facturas a mano.\n\n## Lo que verás\n- **Próximos**: lo que toca antes, con cada cuánto se repite.\n- **Calendario**: las fechas de todo el año.\n- **Por tipo**: un tablero con una columna por categoría.\n- **Cosas**: el coche, la caldera o la lavadora, con su foto y su modelo.\n- **Gastos**: lo que vence en 30 días, lo vencido y lo gastado por categoría.\n\n## Avisos\n- Un mes antes de cada fecha, buen momento para pedir cita.\n- Una semana antes, como último recordatorio.\n\n## Para empezar\nDa de alta tus cosas y, para cada una, lo que hay que hacer con su próxima fecha y cada cuántos meses se repite (0 si es una sola vez). Adjunta la póliza o la factura. Al terminar, pulsa «Hecho»: se apuntan el coste y la fecha, y la próxima vez se calcula sola.",
+  "changes": "Capturas de pantalla y una descripción más completa.",
   "t": {
     "c.things": "Cosas",
     "c.tasks": "Mantenimientos",

@@ -1,8 +1,8 @@
 {
   "name": "Suscripciones",
   "summary": "Lo que pagas cada mes o cada año, cuándo se cobra y cuánto suma todo.",
-  "description": "Apunta cada suscripción o gasto fijo con su importe y cada cuántos meses se cobra: 1 si es mensual, 3 si es trimestral y 12 si es anual. Verás cuánto te cuesta todo al mes y al año, y por categorías.\n\nTe avisa dos días antes de cada cobro y, si estás en un periodo de prueba, dos días antes de que acabe para que decidas si la cancelas. Cuando se cobre, pulsa «Renovada» y la fecha salta al siguiente periodo.",
-  "changes": "Primera versión.",
+  "description": "## Para qué sirve\nPara saber de un vistazo cuánto pagas cada mes y cada año en suscripciones y gastos fijos, y que ningún cobro ni fin de prueba gratis te pille por sorpresa.\n\n## Lo que verás\n- **Próximos cobros**: lo que se cobra antes, con su importe y estado.\n- **Calendario**: los días de cobro del mes.\n- **Gasto**: el total al mes y al año, cuántas tienes activas y un gráfico por categoría.\n- **Todas**: una tabla con todo, también las canceladas.\n\n## Avisos\n- Dos días antes de cada cobro.\n- Dos días antes de que acabe una prueba gratis, para que decidas si la cancelas.\n\n## Para empezar\nAñade cada suscripción con su importe y cada cuántos meses se cobra: 1 si es mensual, 3 si es trimestral y 12 si es anual. Cuando se cobre, pulsa «Renovada» y la fecha salta sola al siguiente periodo. Si la das de baja, pulsa «Cancelar» y deja de contar en el gasto.",
+  "changes": "Capturas de pantalla y una descripción más completa.",
   "t": {
     "c.subs": "Suscripciones",
     "f.name": "Nombre",

@@ -1,8 +1,8 @@
 {
   "name": "Cumpleaños y regalos",
   "summary": "Cumpleaños, aniversarios e ideas de regalo de cada persona, para no repetir y no llegar tarde.",
-  "description": "Apunta a cada persona con su próximo cumpleaños, aniversario o santo, sus gustos y sus tallas. Ve guardando ideas de regalo cuando se te ocurran y muévelas de «Idea» a «Comprado» y a «Regalado»: así sabes qué le diste otros años.\n\nTe avisa una semana antes y el mismo día. Después de felicitar, pulsa «Hasta el año que viene» y la fecha pasa al año siguiente.",
-  "changes": "Primera versión.",
+  "description": "## Para qué sirve\nPara que no se te pase ningún cumpleaños ni aniversario y tener siempre a mano ideas de regalo, sin repetir lo de otros años.\n\n## Lo que verás\n- **Próximos**: las fechas que vienen, por orden.\n- **Calendario**: todas las fechas del año.\n- **Ideas**: un tablero de regalos de «Idea» a «Comprado» y «Regalado».\n- **Galería** y **Ya regalado**: las ideas con foto y lo que diste otros años.\n- **Gasto**: lo comprado pendiente de dar y lo gastado por año.\n\n## Avisos\n- Una semana antes de cada fecha, con sus gustos para inspirarte.\n- El mismo día, para que no te olvides de felicitar.\n\n## Para empezar\nAñade a cada persona con su próxima fecha, sus gustos y sus tallas. Guarda ideas cuando se te ocurran. Después de felicitar, pulsa «Hasta el año que viene» y la fecha pasa al año siguiente.",
+  "changes": "Capturas de pantalla y una descripción más completa.",
   "t": {
     "c.people": "Personas",
     "c.ideas": "Regalos",

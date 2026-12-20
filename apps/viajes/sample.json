@@ -1,0 +1,127 @@
+{
+  "shots": [
+    "viaje",
+    "costes",
+    "familia"
+  ],
+  "records": [
+    {
+      "ref": "lisboa",
+      "collection": "viajes",
+      "data": {
+        "nombre": "Escapada a Lisboa",
+        "destino": "Lisboa",
+        "inicio": {
+          "$days": 20
+        },
+        "fin": {
+          "$days": 24
+        },
+        "estado": "reservado",
+        "presupuesto": 150000
+      }
+    },
+    {
+      "collection": "viajes",
+      "data": {
+        "nombre": "Verano en Asturias",
+        "destino": "Llanes",
+        "inicio": {
+          "$days": 150
+        },
+        "fin": {
+          "$days": 160
+        },
+        "estado": "idea"
+      }
+    },
+    {
+      "ref": "mama",
+      "collection": "viajeros",
+      "data": {
+        "nombre": "Mamá"
+      }
+    },
+    {
+      "ref": "leo",
+      "collection": "viajeros",
+      "data": {
+        "nombre": "Leo"
+      }
+    },
+    {
+      "collection": "transportes",
+      "data": {
+        "titulo": "Vuelo Santiago - Lisboa",
+        "viaje": {
+          "$ref": "lisboa"
+        },
+        "tipo": "vuelo",
+        "precio": 32000,
+        "salida": {
+          "$hours": 489
+        }
+      }
+    },
+    {
+      "collection": "transportes",
+      "data": {
+        "titulo": "Vuelo Lisboa - Santiago",
+        "viaje": {
+          "$ref": "lisboa"
+        },
+        "tipo": "vuelo",
+        "precio": 29000,
+        "salida": {
+          "$hours": 594
+        }
+      }
+    },
+    {
+      "collection": "alojamientos",
+      "data": {
+        "nombre": "Apartamento en Alfama",
+        "viaje": {
+          "$ref": "lisboa"
+        },
+        "precio": 52000,
+        "entrada": {
+          "$days": 20
+        },
+        "salida": {
+          "$days": 24
+        },
+        "lat": 38.711,
+        "lng": -9.13
+      }
+    },
+    {
+      "collection": "lugares",
+      "data": {
+        "nombre": "Torre de Belém",
+        "viaje": {
+          "$ref": "lisboa"
+        },
+        "lat": 38.6916,
+        "lng": -9.216,
+        "dia": {
+          "$days": 21
+        }
+      }
+    },
+    {
+      "collection": "lugares",
+      "data": {
+        "nombre": "Oceanário",
+        "viaje": {
+          "$ref": "lisboa"
+        },
+        "lat": 38.7636,
+        "lng": -9.0938,
+        "dia": {
+          "$days": 22
+        }
+      }
+    }
+  ]
+}

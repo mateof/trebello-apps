@@ -1,8 +1,8 @@
 {
   "name": "Tarefas da casa",
   "summary": "Reparte as tarefas da casa por quendas, con puntos para cada persoa e unha vista sinxela para os cativos.",
-  "description": "Apunta quen vive na casa e as tarefas con cada cantos días tocan: 1 se é a diario, 7 se é semanal, 0 se é unha vez. En «Hoxe» cada persoa ve o seu e márcao cun só toque: apúntanse os seus puntos, a tarefa pasa á súa próxima data e, se ten quendas, tócalle á seguinte persoa.\n\nArriba está a clasificación da semana. Para que os cativos a usen desde o seu móbil, compártea con eles co rol de editor e que a abran en modo usuario.",
-  "changes": "Primeira versión.",
+  "description": "## Para que serve\nPara repartir as tarefas da casa sen discusións: cada persoa ve o que lle toca hoxe, gaña puntos ao facelo e as tarefas pasan soas dunha persoa a outra.\n\n## O que verás\n- **Hoxe**: o que lle toca a cada persoa, cun botón grande para marcalo, o que vén nos próximos días e a clasificación de puntos da semana.\n- **Tarefas**: todas as tarefas coa súa próxima data, cada canto tocan e cantos puntos dan.\n- **Persoas**: quen vive na casa, co seu emoji, a súa cor e a súa quenda.\n- **Historial**: quen fixo que e cando.\n\n## Quendas e puntos\nAo marcar unha tarefa como feita apúntanse os seus puntos a quen lle tocaba, a tarefa pasa á súa próxima data e, se vai por quendas, tócalle á seguinte persoa segundo a orde.\n\n## Avisos\n- Pola mañá, cada tarefa que toca hoxe.\n\n## Para comezar\nEngade as persoas da casa e as tarefas con cada cantos días tocan: 1 se é a diario e 7 se é semanal. Para que os cativos a usen desde o seu móbil, compártea con eles co rol de editor e que a abran en modo usuario.",
+  "changes": "Capturas de pantalla e unha descrición máis completa.",
   "t": {
     "c.people": "Persoas",
     "c.chores": "Tarefas",
@@ -46,12 +46,14 @@
     "nobody": "Sen asignar",
     "markDone": "Marcar «{chore}» como feita",
     "lateSince": "Pendente desde o {date}",
-    "worth": "{points} puntos",
+    "worth": "Puntos: {points}",
     "allDone": "Todo feito por hoxe.",
     "soon": "Próximos días",
     "wellDone": "Moi ben, {name}! +{points}",
     "done": "Feita",
     "changed": "Alguén a cambiou á vez. Volve tentalo.",
-    "failed": "Non se puido gardar."
+    "failed": "Non se puido gardar.",
+    "weekdays": "Luns,Martes,Mércores,Xoves,Venres,Sábado,Domingo",
+    "months": "xan,feb,mar,abr,mai,xuñ,xul,ago,set,out,nov,dec"
   }
 }

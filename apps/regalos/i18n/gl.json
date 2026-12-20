@@ -1,8 +1,8 @@
 {
   "name": "Aniversarios e agasallos",
   "summary": "Aniversarios, celebracións e ideas de agasallo de cada persoa, para non repetir e non chegar tarde.",
-  "description": "Apunta a cada persoa co seu próximo aniversario, celebración ou santo, os seus gustos e as súas tallas. Vai gardando ideas de agasallo cando se che ocorran e móveas de «Idea» a «Mercado» e a «Agasallado»: así sabes que lle deches outros anos.\n\nAvísate unha semana antes e o mesmo día. Despois de felicitar, preme «Ata o ano que vén» e a data pasa ao ano seguinte.",
-  "changes": "Primeira versión.",
+  "description": "## Para que serve\nPara que non se che pase ningún aniversario nin celebración e ter sempre a man ideas de agasallo, sen repetir o doutros anos.\n\n## O que verás\n- **Próximos**: as datas que veñen, por orde.\n- **Calendario**: todas as datas do ano.\n- **Ideas**: un taboleiro de agasallos de «Idea» a «Mercado» e «Agasallado».\n- **Galería** e **Xa agasallado**: as ideas con foto e o que deches outros anos.\n- **Gasto**: o mercado pendente de dar e o gastado por ano.\n\n## Avisos\n- Unha semana antes de cada data, cos seus gustos para inspirarte.\n- O mesmo día, para que non esquezas felicitar.\n\n## Para comezar\nEngade a cada persoa coa súa próxima data, os seus gustos e as súas tallas. Garda ideas cando se che ocorran. Despois de felicitar, preme «Ata o ano que vén» e a data pasa ao ano seguinte.",
+  "changes": "Capturas de pantalla e unha descrición máis completa.",
   "t": {
     "c.people": "Persoas",
     "c.ideas": "Agasallos",

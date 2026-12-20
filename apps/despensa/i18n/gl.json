@@ -1,8 +1,8 @@
 {
   "name": "Despensa",
   "summary": "Que hai na casa, onde está e cando caduca, con aviso antes de tirar nada.",
-  "description": "Apunta o que gardas na despensa, na neveira ou no conxelador coa súa data de caducidade. A lista «Caduca pronto» pon diante o primeiro que hai que gastar e a app avísate tres días antes e o mesmo día.\n\nSe a un produto lle pos un mínimo, en «Stock mínimo» ves canto queda fronte a ese mínimo e, cando baixas de aí, chégache un aviso. «Usar un» resta un, «Aberto» márcao como empezado e «Mercado» volve enchelo.",
-  "changes": "Primeira versión.",
+  "description": "## Para que serve\nPara saber que hai na despensa, na neveira e no conxelador, gastar primeiro o que caduca antes e non quedar sen o básico.\n\n## O que verás\n- **Caduca pronto**: o que hai que usar primeiro, con botóns para restar un, marcalo aberto ou dalo por acabado.\n- **Por sitio**: un taboleiro cunha columna por lugar da casa.\n- **Stock mínimo**: canto queda do que non pode faltar, fronte ao seu mínimo.\n- **Resumo**: o que caduca esta semana, o caducado e o que hai que repoñer.\n\n## Avisos\n- Tres días antes de que caduque algo, e o mesmo día.\n- Cando un produto baixa do seu mínimo.\n\n## Para comezar\nEngade os produtos con onde están, cantos hai e cando caducan. Ponlle un mínimo ao que non queres que falte. Ao usalo, preme «Usar un»; ao repoñer, «Mercado».",
+  "changes": "Capturas de pantalla e unha descrición máis completa.",
   "t": {
     "c.products": "Produtos",
     "f.name": "Produto",

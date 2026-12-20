@@ -1,8 +1,8 @@
 {
   "name": "Tareas de casa",
   "summary": "Reparte las tareas de casa por turnos, con puntos para cada persona y una vista sencilla para los peques.",
-  "description": "Apunta quién vive en casa y las tareas con cada cuántos días tocan: 1 si es a diario, 7 si es semanal, 0 si es una vez. En «Hoy» cada persona ve lo suyo y lo marca con un solo toque: se apuntan sus puntos, la tarea pasa a su próxima fecha y, si tiene turnos, le toca a la siguiente persona.\n\nArriba está la clasificación de la semana. Para que los peques la usen desde su móvil, compártela con ellos con el rol de editor y que la abran en modo usuario.",
-  "changes": "Primera versión.",
+  "description": "## Para qué sirve\nPara repartir las tareas de casa sin discusiones: cada persona ve lo que le toca hoy, gana puntos al hacerlo y las tareas pasan solas de una persona a otra.\n\n## Lo que verás\n- **Hoy**: lo que toca a cada persona, con un botón grande para marcarlo, lo que viene en los próximos días y la clasificación de puntos de la semana.\n- **Tareas**: todas las tareas con su próxima fecha, cada cuánto tocan y cuántos puntos dan.\n- **Personas**: quién vive en casa, con su emoji, su color y su turno.\n- **Historial**: quién hizo qué y cuándo.\n\n## Turnos y puntos\nAl marcar una tarea como hecha se apuntan sus puntos a quien le tocaba, la tarea pasa a su próxima fecha y, si va por turnos, le toca a la siguiente persona según el orden.\n\n## Avisos\n- Por la mañana, cada tarea que toca hoy.\n\n## Para empezar\nAñade a las personas de casa y las tareas con cada cuántos días tocan: 1 si es a diario y 7 si es semanal. Para que los peques la usen desde su móvil, compártela con ellos con el rol de editor y que la abran en modo usuario.",
+  "changes": "Capturas de pantalla y una descripción más completa.",
   "t": {
     "c.people": "Personas",
     "c.chores": "Tareas",
@@ -46,12 +46,14 @@
     "nobody": "Sin asignar",
     "markDone": "Marcar «{chore}» como hecha",
     "lateSince": "Pendiente desde el {date}",
-    "worth": "{points} puntos",
+    "worth": "Puntos: {points}",
     "allDone": "Todo hecho por hoy.",
     "soon": "Próximos días",
     "wellDone": "¡Bien, {name}! +{points}",
     "done": "Hecha",
     "changed": "Alguien la cambió a la vez. Vuelve a intentarlo.",
-    "failed": "No se pudo guardar."
+    "failed": "No se pudo guardar.",
+    "weekdays": "Lunes,Martes,Miércoles,Jueves,Viernes,Sábado,Domingo",
+    "months": "ene,feb,mar,abr,may,jun,jul,ago,sept,oct,nov,dic"
   }
 }

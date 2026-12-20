@@ -1,0 +1,16 @@
+{
+  "shots": ["pendientes", "semana", "calendario"],
+  "records": [
+    { "ref": "leo", "collection": "peques", "data": { "nombre": "Leo", "curso": { "es": "2.º de Primaria", "gl": "2.º de Primaria", "en": "Year 3" }, "colegio": "CEIP Rosalía de Castro", "tutor": "Marta" } },
+    { "ref": "sara", "collection": "peques", "data": { "nombre": "Sara", "curso": { "es": "Infantil 4 años", "gl": "Infantil 4 anos", "en": "Reception" }, "colegio": "CEIP Rosalía de Castro" } },
+    { "collection": "horario", "data": { "actividad": { "es": "Fútbol", "gl": "Fútbol", "en": "Football" }, "peque": { "$ref": "leo" }, "dia": "%{v.mon}", "inicio": "17:00", "fin": "18:00", "tipo": "%{v.extra}", "recoge": { "es": "Papá", "gl": "Papá", "en": "Dad" }, "cuota": 2500 } },
+    { "collection": "horario", "data": { "actividad": { "es": "Inglés", "gl": "Inglés", "en": "Spanish" }, "peque": { "$ref": "leo" }, "dia": "%{v.tue}", "inicio": "16:30", "fin": "17:30", "tipo": "%{v.extra}", "recoge": { "es": "Abuela", "gl": "Avoa", "en": "Grandma" }, "cuota": 4000 } },
+    { "collection": "horario", "data": { "actividad": { "es": "Comedor", "gl": "Comedor", "en": "School lunch" }, "peque": { "$ref": "leo" }, "dia": "%{v.wed}", "inicio": "14:00", "fin": "15:30", "tipo": "%{v.lunch}" } },
+    { "collection": "horario", "data": { "actividad": { "es": "Natación", "gl": "Natación", "en": "Swimming" }, "peque": { "$ref": "leo" }, "dia": "%{v.thu}", "inicio": "18:00", "fin": "19:00", "tipo": "%{v.extra}", "lleva": { "es": "Mamá", "gl": "Mamá", "en": "Mum" }, "cuota": 3200 } },
+    { "collection": "horario", "data": { "actividad": { "es": "Fútbol", "gl": "Fútbol", "en": "Football" }, "peque": { "$ref": "leo" }, "dia": "%{v.thu}", "inicio": "17:00", "fin": "18:00", "tipo": "%{v.extra}" } },
+    { "collection": "pendientes", "data": { "titulo": { "es": "Firmar la autorización de la excursión", "gl": "Asinar a autorización da excursión", "en": "Sign the school trip slip" }, "peque": { "$ref": "leo" }, "tipo": "%{v.permission}", "fecha": { "$days": 1 } } },
+    { "collection": "pendientes", "data": { "titulo": { "es": "Examen de Matemáticas", "gl": "Exame de Matemáticas", "en": "Maths test" }, "peque": { "$ref": "leo" }, "tipo": "%{v.exam}", "fecha": { "$days": 4 } } },
+    { "collection": "pendientes", "data": { "titulo": { "es": "Llevar cartulinas de colores", "gl": "Levar cartolinas de cores", "en": "Bring coloured card" }, "peque": { "$ref": "leo" }, "tipo": "%{v.supplies}", "fecha": { "$days": 2 } } },
+    { "collection": "pendientes", "data": { "titulo": { "es": "Pagar la cuota del AMPA", "gl": "Pagar a cota da ANPA", "en": "Pay the PTA fee" }, "peque": { "$ref": "leo" }, "tipo": "%{v.payment}", "fecha": { "$days": 9 } } }
+  ]
+}

@@ -1,8 +1,8 @@
 {
   "name": "Menú semanal",
   "summary": "Planifica las comidas y cenas de la semana, guarda tus recetas y saca la lista de la compra.",
-  "description": "En «Semana» ves los siete días con la comida y la cena: toca un hueco para poner un plato y, si quieres, elige una de tus recetas. Las recetas guardan ingredientes (uno por línea), pasos, tiempo y una foto.\n\nEl botón «Hacer la lista de la compra» junta los ingredientes de las recetas de la semana, te deja quitar lo que ya tienes y añade el resto a «Compra», sin repetir lo que ya estaba apuntado. Los sábados por la mañana te recuerda cuántas cosas quedan por comprar.",
-  "changes": "Primera versión.",
+  "description": "## Para qué sirve\nPara decidir qué se come cada día de la semana, tener tus recetas a mano y sacar la lista de la compra sin escribirla dos veces.\n\n## Lo que verás\n- **Semana**: los siete días con la comida y la cena. Toca un hueco libre para poner un plato o uno ocupado para verlo. Con las flechas pasas a otras semanas.\n- **Compra**: lo que falta, ordenado por secciones del súper, con un botón para marcarlo como comprado.\n- **Recetas**: tus recetas con foto, ingredientes y pasos.\n- **Calendario** y **Ya comprado**: el menú de todo el mes y lo que ya compraste, para volver a añadirlo con un toque.\n\n## La lista de la compra\nEl botón «Hacer la lista de la compra» junta los ingredientes de las recetas de la semana. Te deja quitar lo que ya tienes, no repite lo que ya estaba apuntado y añade el resto a «Compra».\n\n## Avisos\n- Los sábados por la mañana, cuántas cosas quedan por comprar.\n\n## Para empezar\nGuarda dos o tres recetas con sus ingredientes, uno por línea. Después ve a «Semana», rellena los huecos y elige la receta de cada plato.",
+  "changes": "Capturas de pantalla y una descripción más completa.",
   "t": {
     "c.recipes": "Recetas",
     "c.menu": "Menú",
@@ -74,6 +74,8 @@
     "cancel": "Cancelar",
     "added": "Añadidas a la compra: {n}",
     "adding": "Añadiendo…",
-    "failed": "No se pudo añadir. Vuelve a intentarlo."
+    "failed": "No se pudo añadir. Vuelve a intentarlo.",
+    "weekdays": "Lunes,Martes,Miércoles,Jueves,Viernes,Sábado,Domingo",
+    "months": "ene,feb,mar,abr,may,jun,jul,ago,sept,oct,nov,dic"
   }
 }

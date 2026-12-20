@@ -2,7 +2,8 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { APP_ID, appIds, CATEGORIES, COLORS, ICON, LOCALES, loadApp, MODULE_BYTES, placeholders, readJson, SEMVER, TOTAL_CODE_BYTES, translate } from './source.mjs';
+import { imageInfo } from './images.mjs';
+import { APP_ID, appIds, CATEGORIES, COLORS, ICON, LOCALES, loadApp, MODULE_BYTES, placeholders, readJson, SCREENSHOT_BYTES, SCREENSHOT_NAME, SCREENSHOTS_PER_LOCALE, screenshotsOf, SEMVER, TOTAL_CODE_BYTES, translate } from './source.mjs';
 
 const args = process.argv.slice(2);
 const base = args.includes('--base') ? args[args.indexOf('--base') + 1] : null;
@@ -70,6 +71,18 @@ for (const id of appIds()) {
     if (keys !== reference) fail(lw, `the texts differ from ${locales[0]}.json`);
     if (Object.keys(texts.ui ?? {}).sort().join() !== referenceUi) fail(lw, `the ui strings differ from ${locales[0]}.json`);
     for (const key of Object.keys(texts.t ?? {})) if (!needed.has(key)) fail(lw, `text "${key}" is not used`);
+  }
+
+  for (const locale of locales) {
+    const shots = screenshotsOf(entry.dir, locale);
+    if (shots.length > SCREENSHOTS_PER_LOCALE) fail(where, `${locale}: at most ${SCREENSHOTS_PER_LOCALE} screenshots`);
+    for (const shot of shots) {
+      if (!SCREENSHOT_NAME.test(shot.name)) fail(where, `screenshot ${locale}/${shot.name} must be named NN-<view>.webp|png|jpg`);
+      const bytes = readFileSync(shot.path);
+      if (bytes.byteLength > SCREENSHOT_BYTES) fail(where, `screenshot ${locale}/${shot.name} is larger than 1 MiB`);
+      if (!imageInfo(bytes)) fail(where, `screenshot ${locale}/${shot.name} is not a webp, png or jpeg image`);
+      if (!(definition.views ?? []).some((view) => view.id === shot.view) && !i18n[locale].shots?.[shot.view]) fail(where, `screenshot ${locale}/${shot.name} names no view and has no caption in shots`);
+    }
   }
 
   let total = 0;

@@ -1,8 +1,8 @@
 {
   "name": "Salud familiar",
   "summary": "Citas médicas, vacunas y medicación de cada persona de la familia, con avisos.",
-  "description": "Una ficha por persona con su grupo sanguíneo, alergias, tarjeta sanitaria y médico. Para cada una, sus citas (con el informe adjunto), su calendario de vacunas y la medicación que toma. Elige la persona arriba y todas las listas la siguen; la agenda enseña las citas de todos.\n\nAvisa el día antes y dos horas antes de cada cita, una semana antes de la siguiente dosis de una vacuna y dos días antes de que acabe un tratamiento.\n\nSon datos delicados: al instalarla, piensa en dejarla solo en la red de casa y comparte solo con quien haga falta.",
-  "changes": "Primera versión.",
+  "description": "## Para qué sirve\nPara tener en un solo sitio la salud de toda la familia: citas médicas con sus informes, vacunas y medicación de cada persona.\n\n## Lo que verás\n- **Próximas citas** de la persona que elijas arriba.\n- **Agenda**: las citas de todos en un calendario.\n- **Medicación**: lo que está tomando ahora, con su pauta.\n- **Vacunas**: su calendario de vacunas, con lote y siguiente dosis.\n- **Historial**: las citas pasadas con lo que dijeron y el informe.\n- **Fichas**: grupo sanguíneo, alergias, tarjeta sanitaria y médico de cada uno.\n\n## Avisos\n- El día antes y dos horas antes de cada cita.\n- Una semana antes de la siguiente dosis de una vacuna.\n- Dos días antes de que acabe un tratamiento.\n\n## Para empezar\nCrea una ficha por persona y elígela arriba: todo lo que añadas desde ahí queda a su nombre. Son datos delicados: piensa en dejar la app solo en la red de casa y compártela solo con quien la necesite.",
+  "changes": "Capturas de pantalla y una descripción más completa.",
   "t": {
     "focus": "Persona",
     "c.people": "Personas",
