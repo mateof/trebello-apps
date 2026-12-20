@@ -1,8 +1,8 @@
 {
   "name": "Mantemento",
   "summary": "ITV, revisións, seguros e garantías da casa e do coche, con aviso antes de que venzan.",
-  "description": "## Para que serve\nPara levar ao día todo o que caduca ou hai que revisar na casa e no coche: a ITV, as revisións, os seguros, as garantías e os impostos, coas facturas a man.\n\n## O que verás\n- **Próximos**: o que toca antes, con cada canto se repite.\n- **Calendario**: as datas de todo o ano.\n- **Por tipo**: un taboleiro cunha columna por categoría.\n- **Cousas**: o coche, a caldeira ou a lavadora, coa súa foto e o seu modelo.\n- **Gastos**: o que vence en 30 días, o vencido e o gastado por categoría.\n\n## Avisos\n- Un mes antes de cada data, bo momento para pedir cita.\n- Unha semana antes, como última lembranza.\n\n## Para comezar\nDá de alta as túas cousas e, para cada unha, o que hai que facer coa súa próxima data e cada cantos meses se repite (0 se é unha soa vez). Achega a póliza ou a factura. Ao rematar, preme «Feito»: apúntanse o custo e a data, e a próxima vez calcúlase soa.",
-  "changes": "Capturas de pantalla e unha descrición máis completa.",
+  "description": "## Para que serve\nPara levar ao día todo o que caduca ou hai que revisar na casa e no coche: a ITV, as revisións, os seguros, as garantías e os impostos, coas facturas a man.\n\n## O que verás\n- **Próximos**: o que toca antes, con cada canto se repite.\n- **Calendario**: as datas de todo o ano.\n- **Por tipo**: un taboleiro cunha columna por categoría.\n- **Cousas**: o coche, a caldeira ou a lavadora, coa súa foto e o seu modelo.\n- **Gastos**: o que vence en 30 días, o vencido e o gastado por categoría.\n\n## Avisos\n- Un mes antes de cada data, bo momento para pedir cita.\n- Unha semana antes, como última lembranza.\n- Podes apagalos ou cambiar cando saltan nos axustes da app, en «Avisos».\n\n## Varios vehículos\nPodes ter tantos coches, motos ou aparellos como queiras: cada mantemento vai co seu e os avisos din de cal é. «Por cousa» agrúpaos e en «Gastos» ves canto custa cada un. Para montar o segundo coche, preme «Duplicar» na ITV ou no seguro do primeiro e cambia o vehículo e a data.\n\n## Para comezar\nDá de alta as túas cousas e, para cada unha, o que hai que facer coa súa próxima data e cada cantos meses se repite (0 se é unha soa vez). Achega a póliza ou a factura. Ao rematar, preme «Feito»: apúntanse o custo e a data, e a próxima vez calcúlase soa.",
+  "changes": "Varios vehículos: vista «Por cousa», gasto por cousa, botón «Duplicar» e avisos que din de que vehículo é cada cousa.",
   "t": {
     "c.things": "Cousas",
     "c.tasks": "Mantementos",
@@ -56,10 +56,13 @@
     "computed.overdue": "Vencidos",
     "card": "en 30 días",
     "rules.month.name": "Un mes antes",
-    "rules.month.title": "{{record.titulo}}: o {{record.proxima}}",
+    "rules.month.title": "{{record.titulo}} de {{record.cosa}}: o {{record.proxima}}",
     "rules.month.body": "Queda un mes. Bo momento para pedir cita.",
     "rules.week.name": "Unha semana antes",
-    "rules.week.title": "{{record.titulo}} nunha semana",
-    "rules.week.body": "É o {{record.proxima}}."
+    "rules.week.title": "{{record.titulo}} de {{record.cosa}} nunha semana",
+    "rules.week.body": "É o {{record.proxima}}.",
+    "views.byThing": "Por cousa",
+    "w.byThing": "Gasto por cousa",
+    "actions.duplicate": "Duplicar"
   }
 }

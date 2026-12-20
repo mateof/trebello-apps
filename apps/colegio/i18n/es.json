@@ -1,8 +1,8 @@
 {
   "name": "Colegio",
   "summary": "Horario, extraescolares, autorizaciones, deberes y material de cada peque.",
-  "description": "## Para qué sirve\nPara organizar el cole y las extraescolares de cada peque: horario, quién lleva y quién recoge, y todo lo que hay que firmar, estudiar, llevar o pagar.\n\n## Lo que verás\n- **Pendientes** del peque que elijas arriba, por fecha.\n- **Semana**: su horario en una columna por día, con quién recoge.\n- **Calendario**: las fechas de todos los peques.\n- **Extraescolares**: actividades, horarios y cuotas en una tabla.\n- **Peques** y **Cuotas**: sus fichas y lo que cuestan las actividades.\n\n## Avisos\n- La tarde antes de cada cosa con fecha.\n- Los domingos a las siete, cuántas cosas quedan para la semana.\n\n## Para empezar\nCrea un peque y elígelo arriba. Añade su horario (día, hora y quién lleva y recoge) y apunta cada autorización, examen o material en cuanto llegue la nota del cole. Cuando esté hecho, pulsa «Hecho».",
-  "changes": "Capturas de pantalla y una descripción más completa.",
+  "description": "## Para qué sirve\nPara organizar el cole y las extraescolares de cada peque: horario, quién lleva y quién recoge, y todo lo que hay que firmar, estudiar, llevar o pagar.\n\n## Lo que verás\n- **Pendientes** del peque que elijas arriba, por fecha.\n- **Semana**: su horario en una columna por día, con quién recoge.\n- **Calendario**: las fechas de todos los peques.\n- **Extraescolares**: actividades, horarios y cuotas en una tabla.\n- **Peques** y **Cuotas**: sus fichas y lo que cuestan las actividades.\n\n## Avisos\n- Una semana antes de cada examen, a las seis de la tarde.\n- La tarde antes de cada cosa con fecha.\n- Puedes apagarlos o cambiar cuándo saltan en los ajustes de la app, en «Avisos».\n- Los domingos a las siete, cuántas cosas quedan para la semana.\n\n## Para empezar\nCrea un peque y elígelo arriba. Añade su horario (día, hora y quién lleva y recoge) y apunta cada autorización, examen o material en cuanto llegue la nota del cole. Cuando esté hecho, pulsa «Hecho».",
+  "changes": "Aviso de examen una semana antes y el nombre del peque en los avisos.",
   "t": {
     "focus": "Peque",
     "c.kids": "Peques",
@@ -63,11 +63,14 @@
     "computed.todo": "Cosas pendientes",
     "card": "pendientes",
     "rules.tomorrow.name": "La tarde antes",
-    "rules.tomorrow.title": "Mañana: {{record.titulo}}",
+    "rules.tomorrow.title": "Mañana ({{record.peque}}): {{record.titulo}}",
     "rules.tomorrow.body": "{{record.tipo}} para el {{record.fecha}}.",
     "rules.sunday.name": "Resumen del domingo",
     "rules.sunday.title": "Pendientes del cole: {{count}}",
     "rules.sunday.body": "Repasa la semana en {{app.name}}.",
-    "f.timeHint": "Hora con el formato 17:30."
+    "f.timeHint": "Hora con el formato 17:30.",
+    "rules.examWeek.name": "Examen en una semana",
+    "rules.examWeek.title": "Examen de {{record.peque}} el {{record.fecha}}",
+    "rules.examWeek.body": "{{record.titulo}}. Queda una semana para preparar."
   }
 }

@@ -1,8 +1,8 @@
 {
   "name": "Maintenance",
   "summary": "Car inspections, services, insurance and warranties for your home and car, with a reminder before they are due.",
-  "description": "## What it is for\nTo keep on top of everything that expires or needs checking at home and in the car: inspections, services, insurance, warranties and taxes, with the invoices at hand.\n\n## What you get\n- **Coming up**: what is due first, with how often it repeats.\n- **Calendar**: the dates of the whole year.\n- **By kind**: a board with one column per category.\n- **Things**: the car, the boiler or the washing machine, with photo and model.\n- **Costs**: what is due in 30 days, what is overdue and the spending by category.\n\n## Notices\n- A month before each date, a good time to book it.\n- A week before, as a last reminder.\n\n## Getting started\nAdd your things and, for each one, what has to be done with its next date and how many months apart it repeats (0 if it happens once). Attach the policy or the invoice. When it is done, press “Done”: the cost and the date are kept and the next date is worked out for you.",
-  "changes": "Screenshots and a fuller description.",
+  "description": "## What it is for\nTo keep on top of everything that expires or needs checking at home and in the car: inspections, services, insurance, warranties and taxes, with the invoices at hand.\n\n## What you get\n- **Coming up**: what is due first, with how often it repeats.\n- **Calendar**: the dates of the whole year.\n- **By kind**: a board with one column per category.\n- **Things**: the car, the boiler or the washing machine, with photo and model.\n- **Costs**: what is due in 30 days, what is overdue and the spending by category.\n\n## Notices\n- A month before each date, a good time to book it.\n- A week before, as a last reminder.\n- You can switch them off or change when they fire in the app settings, under “Notices”.\n\n## Several vehicles\nKeep as many cars, motorbikes or appliances as you like: each maintenance item belongs to one and notices say which. “By thing” groups them and “Costs” shows what each one costs. To set up a second car, press “Duplicate” on the first car's inspection or insurance and change the vehicle and the date.\n\n## Getting started\nAdd your things and, for each one, what has to be done with its next date and how many months apart it repeats (0 if it happens once). Attach the policy or the invoice. When it is done, press “Done”: the cost and the date are kept and the next date is worked out for you.",
+  "changes": "Several vehicles: a “By thing” view, cost by thing, a “Duplicate” button and notices that say which vehicle each item is for.",
   "t": {
     "c.things": "Things",
     "c.tasks": "Maintenance",
@@ -56,10 +56,13 @@
     "computed.overdue": "Overdue",
     "card": "in 30 days",
     "rules.month.name": "A month before",
-    "rules.month.title": "{{record.titulo}}: on {{record.proxima}}",
+    "rules.month.title": "{{record.titulo}} for {{record.cosa}}: on {{record.proxima}}",
     "rules.month.body": "One month to go. A good time to book it.",
     "rules.week.name": "A week before",
-    "rules.week.title": "{{record.titulo}} in a week",
-    "rules.week.body": "It is on {{record.proxima}}."
+    "rules.week.title": "{{record.titulo}} for {{record.cosa}} in a week",
+    "rules.week.body": "It is on {{record.proxima}}.",
+    "views.byThing": "By thing",
+    "w.byThing": "Cost by thing",
+    "actions.duplicate": "Duplicate"
   }
 }

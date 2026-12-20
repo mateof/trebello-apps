@@ -5,33 +5,99 @@
       "icon": "house",
       "titleField": "nombre",
       "fields": {
-        "nombre": { "type": "string", "label": "%{f.name}", "required": true, "maxLength": 120 },
+        "nombre": {
+          "type": "string",
+          "label": "%{f.name}",
+          "required": true,
+          "maxLength": 120
+        },
         "tipo": {
           "type": "enum",
           "label": "%{f.kind}",
-          "values": ["%{v.car}", "%{v.motorbike}", "%{v.home}", "%{v.appliance}", "%{v.boiler}", "%{v.bike}", "%{v.other}"],
+          "values": [
+            "%{v.car}",
+            "%{v.motorbike}",
+            "%{v.home}",
+            "%{v.appliance}",
+            "%{v.boiler}",
+            "%{v.bike}",
+            "%{v.other}"
+          ],
           "default": "%{v.home}",
-          "valueIcons": { "%{v.car}": "car", "%{v.motorbike}": "bike", "%{v.home}": "house", "%{v.appliance}": "washing-machine", "%{v.boiler}": "flame", "%{v.bike}": "bike", "%{v.other}": "box" }
+          "valueIcons": {
+            "%{v.car}": "car",
+            "%{v.motorbike}": "bike",
+            "%{v.home}": "house",
+            "%{v.appliance}": "washing-machine",
+            "%{v.boiler}": "flame",
+            "%{v.bike}": "bike",
+            "%{v.other}": "box"
+          }
         },
-        "modelo": { "type": "string", "label": "%{f.model}", "maxLength": 120 },
-        "matricula": { "type": "string", "label": "%{f.plate}", "maxLength": 20 },
-        "comprado": { "type": "datetime", "format": "date", "label": "%{f.bought}" },
-        "foto": { "type": "file", "label": "%{f.photo}", "accept": ["image/*"], "maxBytes": 10485760 },
-        "notas": { "type": "text", "label": "%{f.notes}", "maxLength": 4000 }
+        "modelo": {
+          "type": "string",
+          "label": "%{f.model}",
+          "maxLength": 120
+        },
+        "matricula": {
+          "type": "string",
+          "label": "%{f.plate}",
+          "maxLength": 20
+        },
+        "comprado": {
+          "type": "datetime",
+          "format": "date",
+          "label": "%{f.bought}"
+        },
+        "foto": {
+          "type": "file",
+          "label": "%{f.photo}",
+          "accept": [
+            "image/*"
+          ],
+          "maxBytes": 10485760
+        },
+        "notas": {
+          "type": "text",
+          "label": "%{f.notes}",
+          "maxLength": 4000
+        }
       },
-      "search": ["nombre", "modelo", "matricula"]
+      "search": [
+        "nombre",
+        "modelo",
+        "matricula"
+      ]
     },
     "tareas": {
       "label": "%{c.tasks}",
       "icon": "calendar-check",
       "titleField": "titulo",
       "fields": {
-        "titulo": { "type": "string", "label": "%{f.title}", "required": true, "maxLength": 160 },
-        "cosa": { "type": "relation", "label": "%{f.thing}", "collection": "cosas" },
+        "titulo": {
+          "type": "string",
+          "label": "%{f.title}",
+          "required": true,
+          "maxLength": 160
+        },
+        "cosa": {
+          "type": "relation",
+          "label": "%{f.thing}",
+          "collection": "cosas"
+        },
         "categoria": {
           "type": "enum",
           "label": "%{f.category}",
-          "values": ["%{v.inspection}", "%{v.service}", "%{v.insurance}", "%{v.warranty}", "%{v.tax}", "%{v.cleaning}", "%{v.repair}", "%{v.other}"],
+          "values": [
+            "%{v.inspection}",
+            "%{v.service}",
+            "%{v.insurance}",
+            "%{v.warranty}",
+            "%{v.tax}",
+            "%{v.cleaning}",
+            "%{v.repair}",
+            "%{v.other}"
+          ],
           "default": "%{v.service}",
           "valueColors": {
             "%{v.inspection}": "blue",
@@ -54,24 +120,72 @@
             "%{v.other}": "circle-dot"
           }
         },
-        "proxima": { "type": "datetime", "format": "date", "label": "%{f.next}", "required": true },
-        "cada": { "type": "integer", "label": "%{f.every}", "description": "%{f.everyHint}", "default": 12, "min": 0, "max": 240 },
-        "ultima": { "type": "datetime", "format": "date", "label": "%{f.last}" },
+        "proxima": {
+          "type": "datetime",
+          "format": "date",
+          "label": "%{f.next}",
+          "required": true
+        },
+        "cada": {
+          "type": "integer",
+          "label": "%{f.every}",
+          "description": "%{f.everyHint}",
+          "default": 12,
+          "min": 0,
+          "max": 240
+        },
+        "ultima": {
+          "type": "datetime",
+          "format": "date",
+          "label": "%{f.last}"
+        },
         "estado": {
           "type": "enum",
           "label": "%{f.state}",
           "required": true,
-          "values": ["%{v.pending}", "%{v.done}"],
+          "values": [
+            "%{v.pending}",
+            "%{v.done}"
+          ],
           "default": "%{v.pending}",
-          "valueColors": { "%{v.pending}": "amber", "%{v.done}": "green" }
+          "valueColors": {
+            "%{v.pending}": "amber",
+            "%{v.done}": "green"
+          }
         },
-        "coste": { "type": "money", "label": "%{f.cost}", "currency": "EUR", "min": 0 },
-        "proveedor": { "type": "string", "label": "%{f.provider}", "maxLength": 120 },
-        "telefono": { "type": "string", "label": "%{f.phone}", "format": "phone", "maxLength": 40 },
-        "documento": { "type": "file", "label": "%{f.document}", "maxBytes": 20971520 },
-        "notas": { "type": "text", "label": "%{f.notes}", "maxLength": 4000 }
+        "coste": {
+          "type": "money",
+          "label": "%{f.cost}",
+          "currency": "EUR",
+          "min": 0
+        },
+        "proveedor": {
+          "type": "string",
+          "label": "%{f.provider}",
+          "maxLength": 120
+        },
+        "telefono": {
+          "type": "string",
+          "label": "%{f.phone}",
+          "format": "phone",
+          "maxLength": 40
+        },
+        "documento": {
+          "type": "file",
+          "label": "%{f.document}",
+          "maxBytes": 20971520
+        },
+        "notas": {
+          "type": "text",
+          "label": "%{f.notes}",
+          "maxLength": 4000
+        }
       },
-      "search": ["titulo", "proveedor", "notas"]
+      "search": [
+        "titulo",
+        "proveedor",
+        "notas"
+      ]
     }
   },
   "views": [
@@ -81,12 +195,21 @@
       "label": "%{views.next}",
       "icon": "calendar-clock",
       "collection": "tareas",
-      "where": { "estado": "%{v.pending}" },
+      "where": {
+        "estado": "%{v.pending}"
+      },
       "order": "proxima",
       "title": "titulo",
       "subtitle": "cosa",
-      "fields": ["proxima", "categoria", "cada"],
-      "actions": ["hecho"]
+      "fields": [
+        "proxima",
+        "categoria",
+        "cada"
+      ],
+      "actions": [
+        "hecho",
+        "duplicar"
+      ]
     },
     {
       "id": "calendario",
@@ -94,10 +217,30 @@
       "label": "%{views.calendar}",
       "icon": "calendar-days",
       "collection": "tareas",
-      "where": { "estado": "%{v.pending}" },
+      "where": {
+        "estado": "%{v.pending}"
+      },
       "dateField": "proxima",
       "title": "titulo",
       "colorField": "categoria"
+    },
+    {
+      "id": "porcosa",
+      "type": "table",
+      "label": "%{views.byThing}",
+      "icon": "car",
+      "collection": "tareas",
+      "where": {
+        "estado": "%{v.pending}"
+      },
+      "order": "cosa,proxima",
+      "columns": [
+        "cosa",
+        "titulo",
+        "categoria",
+        "proxima",
+        "coste"
+      ]
     },
     {
       "id": "tipos",
@@ -105,10 +248,15 @@
       "label": "%{views.byCategory}",
       "icon": "columns-3",
       "collection": "tareas",
-      "where": { "estado": "%{v.pending}" },
+      "where": {
+        "estado": "%{v.pending}"
+      },
       "groupBy": "categoria",
       "title": "titulo",
-      "fields": ["proxima", "cosa"]
+      "fields": [
+        "proxima",
+        "cosa"
+      ]
     },
     {
       "id": "cosas",
@@ -119,7 +267,11 @@
       "order": "nombre",
       "imageField": "foto",
       "title": "nombre",
-      "fields": ["tipo", "modelo", "matricula"]
+      "fields": [
+        "tipo",
+        "modelo",
+        "matricula"
+      ]
     },
     {
       "id": "gastos",
@@ -127,10 +279,53 @@
       "label": "%{views.costs}",
       "icon": "chart-column",
       "widgets": [
-        { "id": "pronto", "label": "%{w.soon}", "kind": "metric", "computed": "pronto" },
-        { "id": "vencidas", "label": "%{w.overdue}", "kind": "metric", "computed": "vencidas" },
-        { "id": "total", "label": "%{w.total}", "kind": "metric", "collection": "tareas", "metric": { "op": "sum", "field": "coste" }, "format": "money" },
-        { "id": "porTipo", "label": "%{w.byCategory}", "kind": "bar", "collection": "tareas", "metric": { "op": "sum", "field": "coste" }, "groupBy": "categoria", "format": "money" }
+        {
+          "id": "pronto",
+          "label": "%{w.soon}",
+          "kind": "metric",
+          "computed": "pronto"
+        },
+        {
+          "id": "vencidas",
+          "label": "%{w.overdue}",
+          "kind": "metric",
+          "computed": "vencidas"
+        },
+        {
+          "id": "total",
+          "label": "%{w.total}",
+          "kind": "metric",
+          "collection": "tareas",
+          "metric": {
+            "op": "sum",
+            "field": "coste"
+          },
+          "format": "money"
+        },
+        {
+          "id": "porTipo",
+          "label": "%{w.byCategory}",
+          "kind": "bar",
+          "collection": "tareas",
+          "metric": {
+            "op": "sum",
+            "field": "coste"
+          },
+          "groupBy": "categoria",
+          "format": "money"
+        },
+        {
+          "id": "porCosa",
+          "label": "%{w.byThing}",
+          "kind": "bar",
+          "collection": "tareas",
+          "metric": {
+            "op": "sum",
+            "field": "coste"
+          },
+          "groupBy": "cosa",
+          "format": "money"
+        }
       ]
     },
     {
@@ -140,7 +335,16 @@
       "icon": "table",
       "collection": "tareas",
       "order": "proxima",
-      "columns": ["titulo", "cosa", "categoria", "proxima", "ultima", "cada", "coste", "estado"]
+      "columns": [
+        "titulo",
+        "cosa",
+        "categoria",
+        "proxima",
+        "ultima",
+        "cada",
+        "coste",
+        "estado"
+      ]
     }
   ],
   "actions": [
@@ -150,18 +354,47 @@
       "icon": "check",
       "kind": "update",
       "collection": "tareas",
-      "fields": ["coste", "proveedor", "notas"],
+      "fields": [
+        "coste",
+        "proveedor",
+        "notas"
+      ],
       "values": {
-        "ultima": { "$expr": "today()" },
-        "proxima": { "$expr": "cada > 0 ? addMonths(today(), cada) : proxima" },
-        "estado": { "$expr": "cada > 0 ? '%{v.pending}' : '%{v.done}'" }
+        "ultima": {
+          "$expr": "today()"
+        },
+        "proxima": {
+          "$expr": "cada > 0 ? addMonths(today(), cada) : proxima"
+        },
+        "estado": {
+          "$expr": "cada > 0 ? '%{v.pending}' : '%{v.done}'"
+        }
       },
       "condition": "estado == '%{v.pending}'"
+    },
+    {
+      "id": "duplicar",
+      "label": "%{actions.duplicate}",
+      "icon": "copy",
+      "kind": "duplicate",
+      "collection": "tareas"
     }
   ],
   "computed": [
-    { "id": "pronto", "label": "%{computed.soon}", "expression": "count(tareas, estado == '%{v.pending}' && proxima <= today() + 30 * 86400000)" },
-    { "id": "vencidas", "label": "%{computed.overdue}", "expression": "count(tareas, estado == '%{v.pending}' && proxima < today())" }
+    {
+      "id": "pronto",
+      "label": "%{computed.soon}",
+      "expression": "count(tareas, estado == '%{v.pending}' && proxima <= today() + 30 * 86400000)"
+    },
+    {
+      "id": "vencidas",
+      "label": "%{computed.overdue}",
+      "expression": "count(tareas, estado == '%{v.pending}' && proxima < today())"
+    }
   ],
-  "card": { "kind": "computed", "computed": "pronto", "label": "%{card}" }
+  "card": {
+    "kind": "computed",
+    "computed": "pronto",
+    "label": "%{card}"
+  }
 }
