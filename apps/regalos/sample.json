@@ -1,0 +1,14 @@
+{
+  "shots": ["proximos", "ideas", "gasto"],
+  "records": [
+    { "ref": "lucia", "collection": "personas", "data": { "nombre": "Lucía", "relacion": "%{v.family}", "ocasion": "%{v.birthday}", "proximo": { "$days": 6 }, "nacido": 2017, "gustos": { "es": "Dinosaurios, pintar, Lego", "gl": "Dinosauros, pintar, Lego", "en": "Dinosaurs, painting, Lego" }, "tallas": "8" } },
+    { "ref": "abuela", "collection": "personas", "data": { "nombre": { "es": "Abuela Carmen", "gl": "Avoa Carme", "en": "Grandma Carmen" }, "relacion": "%{v.family}", "ocasion": "%{v.birthday}", "proximo": { "$days": 23 }, "gustos": { "es": "Plantas y novela negra", "gl": "Plantas e novela negra", "en": "Plants and crime novels" } } },
+    { "ref": "javi", "collection": "personas", "data": { "nombre": "Javi", "relacion": "%{v.friends}", "ocasion": "%{v.birthday}", "proximo": { "$days": 48 }, "gustos": { "es": "Café de especialidad, bici", "gl": "Café de especialidade, bici", "en": "Specialty coffee, cycling" } } },
+    { "collection": "personas", "data": { "nombre": { "es": "Laura y Dani", "gl": "Laura e Dani", "en": "Laura and Dani" }, "relacion": "%{v.friends}", "ocasion": "%{v.anniversary}", "proximo": { "$days": 90 } } },
+    { "collection": "ideas", "data": { "idea": { "es": "Kit de excavación de fósiles", "gl": "Kit de escavación de fósiles", "en": "Fossil dig kit" }, "persona": { "$ref": "lucia" }, "precio": 2490, "estado": "%{v.bought}", "anio": 2026 } },
+    { "collection": "ideas", "data": { "idea": { "es": "Acuarelas", "gl": "Acuarelas", "en": "Watercolours" }, "persona": { "$ref": "lucia" }, "precio": 1800, "estado": "%{v.idea}" } },
+    { "collection": "ideas", "data": { "idea": { "es": "Monstera grande", "gl": "Monstera grande", "en": "Large monstera" }, "persona": { "$ref": "abuela" }, "precio": 3500, "estado": "%{v.idea}" } },
+    { "collection": "ideas", "data": { "idea": { "es": "Molinillo de café", "gl": "Muíño de café", "en": "Coffee grinder" }, "persona": { "$ref": "javi" }, "precio": 6500, "estado": "%{v.given}", "anio": 2025 } },
+    { "collection": "ideas", "data": { "idea": { "es": "Libro de Agatha Christie", "gl": "Libro de Agatha Christie", "en": "Agatha Christie book" }, "persona": { "$ref": "abuela" }, "precio": 2200, "estado": "%{v.given}", "anio": 2025 } }
+  ]
+}

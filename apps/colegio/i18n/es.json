@@ -1,8 +1,8 @@
 {
   "name": "Colegio",
   "summary": "Horario, extraescolares, autorizaciones, deberes y material de cada peque.",
-  "description": "Elige el peque arriba y verás su semana en columnas por día, con quién lleva y quién recoge, y lo que tiene pendiente: autorizaciones que firmar, exámenes, deberes, material o pagos.\n\nTe avisa la tarde antes de cada cosa con fecha y los domingos a las siete te manda cuántas quedan para la semana. En «Cuotas» ves lo que cuestan las extraescolares.",
-  "changes": "Primera versión.",
+  "description": "## Para qué sirve\nPara organizar el cole y las extraescolares de cada peque: horario, quién lleva y quién recoge, y todo lo que hay que firmar, estudiar, llevar o pagar.\n\n## Lo que verás\n- **Pendientes** del peque que elijas arriba, por fecha.\n- **Semana**: su horario en una columna por día, con quién recoge.\n- **Calendario**: las fechas de todos los peques.\n- **Extraescolares**: actividades, horarios y cuotas en una tabla.\n- **Peques** y **Cuotas**: sus fichas y lo que cuestan las actividades.\n\n## Avisos\n- La tarde antes de cada cosa con fecha.\n- Los domingos a las siete, cuántas cosas quedan para la semana.\n\n## Para empezar\nCrea un peque y elígelo arriba. Añade su horario (día, hora y quién lleva y recoge) y apunta cada autorización, examen o material en cuanto llegue la nota del cole. Cuando esté hecho, pulsa «Hecho».",
+  "changes": "Capturas de pantalla y una descripción más completa.",
   "t": {
     "focus": "Peque",
     "c.kids": "Peques",
@@ -17,8 +17,8 @@
     "f.activity": "Actividad",
     "f.kid": "Peque",
     "f.day": "Día",
-    "f.from": "Desde (HH:MM)",
-    "f.to": "Hasta (HH:MM)",
+    "f.from": "Desde",
+    "f.to": "Hasta",
     "f.kind": "Tipo",
     "f.place": "Dónde",
     "f.dropOff": "Lleva",
@@ -67,6 +67,7 @@
     "rules.tomorrow.body": "{{record.tipo}} para el {{record.fecha}}.",
     "rules.sunday.name": "Resumen del domingo",
     "rules.sunday.title": "Pendientes del cole: {{count}}",
-    "rules.sunday.body": "Repasa la semana en {{app.name}}."
+    "rules.sunday.body": "Repasa la semana en {{app.name}}.",
+    "f.timeHint": "Hora con el formato 17:30."
   }
 }

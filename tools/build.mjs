@@ -1,7 +1,8 @@
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { canonicalJson, fingerprintOf, generatePair, keyIdOf, publicKeyFromPem, sha256Hex, signValue } from './lib.mjs';
-import { appIds, lastChange, loadApp, readJson, translate } from './source.mjs';
+import { imageInfo } from './images.mjs';
+import { appIds, lastChange, loadApp, readJson, screenshotsOf, translate } from './source.mjs';
 
 const args = process.argv.slice(2);
 const out = args.includes('--out') ? args[args.indexOf('--out') + 1] : 'dist';
@@ -62,6 +63,7 @@ for (const id of appIds()) {
   const updatedAt = lastChange(entry.dir) ?? Date.now();
   generatedAt = Math.max(generatedAt, updatedAt);
   const packages = {};
+  const screenshots = [];
   let contents = null;
   for (const locale of entry.locales) {
     const texts = entry.i18n[locale];
@@ -103,6 +105,24 @@ for (const id of appIds()) {
     const path = `packages/${id}-${app.release}.${locale}.trebello`;
     writeFileSync(join(out, path), bytes);
     packages[locale] = { path, sha256: sha256Hex(bytes), bytes: bytes.byteLength };
+    for (const shot of screenshotsOf(entry.dir, locale)) {
+      const bytes = readFileSync(shot.path);
+      const info = imageInfo(bytes);
+      const target = `screenshots/${id}/${app.release}/${locale}-${shot.name}`;
+      mkdirSync(join(out, 'screenshots', id, app.release), { recursive: true });
+      copyFileSync(shot.path, join(out, target));
+      const view = definition.views.find((item) => item.id === shot.view);
+      const caption = texts.shots?.[shot.view] ?? view?.label;
+      screenshots.push({
+        path: target,
+        sha256: sha256Hex(bytes),
+        bytes: bytes.byteLength,
+        type: info.type,
+        ...(info.width ? { width: info.width, height: info.height } : {}),
+        locale,
+        ...(caption ? { caption: { [locale]: caption } } : {}),
+      });
+    }
     const tasks = definition.tasks ?? [];
     contents = { code: Boolean(definition.code?.length), tasks: tasks.length > 0, network: tasks.some((task) => task.hosts?.length), rules: rules.length };
   }
@@ -121,6 +141,7 @@ for (const id of appIds()) {
     tags: app.tags ?? [],
     contents,
     packages,
+    screenshots,
     updatedAt,
   });
 }

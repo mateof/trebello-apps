@@ -42,6 +42,8 @@ apps/<id>/
   rules.json        reglas de aviso que vienen con la app (opcional)
   code/*.js         código de las vistas a medida y de las tareas (opcional)
   i18n/es.json      nombre, resumen, descripción, novedades y textos, uno por idioma
+  sample.json       datos de ejemplo y vistas que se fotografían (opcional)
+  screenshots/es/   capturas NN-<vista>.jpg|png|webp de cada idioma, hasta 8 y 1 MiB cada una
 catalog.config.json nombre y descripción del catálogo
 keys/catalog.pub.json clave pública con la que se firma todo
 tools/              comprobación, construcción y firma, sin dependencias
@@ -50,6 +52,7 @@ tools/              comprobación, construcción y firma, sin dependencias
 - `%{clave}` se sustituye en cualquier texto de `definition.json` y `rules.json`, también en los valores de los desplegables y en las condiciones. Cada idioma da un paquete propio.
 - Las plantillas de las reglas (`template.title` y `template.body`) llevan los tres idiomas en el mismo paquete, así cada persona recibe el aviso en el suyo.
 - Un módulo de código con `"strings": true` recibe arriba `const T = {...}` con los textos de `ui` de su idioma.
+- La descripción admite títulos (`## `), listas (`- `) y negritas (`**...**`). El pie de cada captura es la etiqueta de su vista, o el texto de `shots.<vista>` del idioma.
 - Un módulo no puede pasar de 64 KiB. Si el código es más grande, se reparte en varios módulos y la vista los junta con `include`, como hace Viajes.
 
 ## Comprobar y construir
@@ -59,6 +62,14 @@ npm run check                          # estructura, traducciones completas, tam
 TREBELLO_DIR=../Trebello npm run check # además, valida cada definición y regla con Trebello
 npm run build:test                     # construye en dist/ firmando con una clave desechable
 ```
+
+Para rehacer las capturas hace falta un Trebello local con este catálogo como oficial y Playwright:
+
+```
+PLAYWRIGHT_CORE=<ruta a playwright-core> CHROME_EXE=<ruta a Chrome> node tools/shoot.mjs http://localhost:3000 <código de alta> es [apps]
+```
+
+Instala cada app con su `sample.json` (textos por idioma, fechas relativas a hoy con `$days`, `$hours` y `$weekday`, referencias con `$ref`) y fotografía en modo usuario las vistas de `shots`.
 
 La CI comprueba cada PR, exige subir la versión de cada app que cambie y construye con una clave desechable. Al mezclar en `main`, firma con la clave del catálogo (secreto `CATALOG_SIGNING_KEY`) y publica `dist/` en GitHub Pages.
 

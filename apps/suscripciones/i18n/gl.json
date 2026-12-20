@@ -1,8 +1,8 @@
 {
   "name": "Subscricións",
   "summary": "O que pagas cada mes ou cada ano, cando se cobra e canto suma todo.",
-  "description": "Apunta cada subscrición ou gasto fixo co seu importe e cada cantos meses se cobra: 1 se é mensual, 3 se é trimestral e 12 se é anual. Verás canto che custa todo ao mes e ao ano, e por categorías.\n\nAvísate dous días antes de cada cobro e, se estás nun período de proba, dous días antes de que remate para que decidas se a cancelas. Cando se cobre, preme «Renovada» e a data salta ao seguinte período.",
-  "changes": "Primeira versión.",
+  "description": "## Para que serve\nPara saber dunha ollada canto pagas cada mes e cada ano en subscricións e gastos fixos, e que ningún cobro nin fin de proba de balde te colla por sorpresa.\n\n## O que verás\n- **Próximos cobros**: o que se cobra antes, co seu importe e estado.\n- **Calendario**: os días de cobro do mes.\n- **Gasto**: o total ao mes e ao ano, cantas tes activas e un gráfico por categoría.\n- **Todas**: unha táboa con todo, tamén as canceladas.\n\n## Avisos\n- Dous días antes de cada cobro.\n- Dous días antes de que remate unha proba de balde, para que decidas se a cancelas.\n\n## Para comezar\nEngade cada subscrición co seu importe e cada cantos meses se cobra: 1 se é mensual, 3 se é trimestral e 12 se é anual. Cando se cobre, preme «Renovada» e a data salta soa ao seguinte período. Se a dás de baixa, preme «Cancelar» e deixa de contar no gasto.",
+  "changes": "Capturas de pantalla e unha descrición máis completa.",
   "t": {
     "c.subs": "Subscricións",
     "f.name": "Nome",

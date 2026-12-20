@@ -1,10 +1,13 @@
 {
   "id": "salud",
-  "release": "1.0.0",
+  "release": "1.0.1",
   "minTrebello": "0.5.0",
   "type": "custom",
   "icon": "heart-pulse",
   "color": "teal",
   "category": "organize",
-  "tags": ["familia", "salud"]
+  "tags": [
+    "familia",
+    "salud"
+  ]
 }

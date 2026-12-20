@@ -1,0 +1,250 @@
+{
+  "shots": [
+    "semana",
+    "compra",
+    "recetas"
+  ],
+  "records": [
+    {
+      "ref": "lentejas",
+      "collection": "recetas",
+      "data": {
+        "nombre": {
+          "es": "Lentejas con verduras",
+          "gl": "Lentellas con verduras",
+          "en": "Lentil and vegetable stew"
+        },
+        "tipo": "%{v.single}",
+        "raciones": 4,
+        "minutos": 45,
+        "favorita": true,
+        "ingredientes": {
+          "es": "300 g de lentejas\n2 zanahorias\n1 pimiento verde\n1 cebolla",
+          "gl": "300 g de lentellas\n2 cenorias\n1 pemento verde\n1 cebola",
+          "en": "300 g lentils\n2 carrots\n1 green pepper\n1 onion"
+        }
+      }
+    },
+    {
+      "ref": "tortilla",
+      "collection": "recetas",
+      "data": {
+        "nombre": {
+          "es": "Tortilla de patatas",
+          "gl": "Tortilla de patacas",
+          "en": "Spanish omelette"
+        },
+        "tipo": "%{v.single}",
+        "raciones": 4,
+        "minutos": 30,
+        "ingredientes": {
+          "es": "6 huevos\n4 patatas\n1 cebolla",
+          "gl": "6 ovos\n4 patacas\n1 cebola",
+          "en": "6 eggs\n4 potatoes\n1 onion"
+        }
+      }
+    },
+    {
+      "ref": "pasta",
+      "collection": "recetas",
+      "data": {
+        "nombre": {
+          "es": "Macarrones con tomate",
+          "gl": "Macarróns con tomate",
+          "en": "Pasta with tomato sauce"
+        },
+        "tipo": "%{v.single}",
+        "raciones": 4,
+        "minutos": 20,
+        "ingredientes": {
+          "es": "400 g de macarrones\nTomate frito\nQueso rallado",
+          "gl": "400 g de macarróns\nTomate frito\nQueixo relado",
+          "en": "400 g pasta\nTomato sauce\nGrated cheese"
+        }
+      }
+    },
+    {
+      "ref": "salmon",
+      "collection": "recetas",
+      "data": {
+        "nombre": {
+          "es": "Salmón al horno",
+          "gl": "Salmón ao forno",
+          "en": "Baked salmon"
+        },
+        "tipo": "%{v.main}",
+        "raciones": 4,
+        "minutos": 25,
+        "ingredientes": {
+          "es": "4 lomos de salmón\n1 limón\nEneldo",
+          "gl": "4 lombos de salmón\n1 limón\nAneto",
+          "en": "4 salmon fillets\n1 lemon\nDill"
+        }
+      }
+    },
+    {
+      "collection": "menu",
+      "data": {
+        "fecha": {
+          "$weekday": 0
+        },
+        "momento": "%{v.lunch}",
+        "plato": {
+          "es": "Lentejas con verduras",
+          "gl": "Lentellas con verduras",
+          "en": "Lentil and vegetable stew"
+        },
+        "receta": {
+          "$ref": "lentejas"
+        }
+      }
+    },
+    {
+      "collection": "menu",
+      "data": {
+        "fecha": {
+          "$weekday": 0
+        },
+        "momento": "%{v.dinner}",
+        "plato": {
+          "es": "Tortilla de patatas",
+          "gl": "Tortilla de patacas",
+          "en": "Spanish omelette"
+        },
+        "receta": {
+          "$ref": "tortilla"
+        }
+      }
+    },
+    {
+      "collection": "menu",
+      "data": {
+        "fecha": {
+          "$weekday": 1
+        },
+        "momento": "%{v.lunch}",
+        "plato": {
+          "es": "Macarrones con tomate",
+          "gl": "Macarróns con tomate",
+          "en": "Pasta with tomato sauce"
+        },
+        "receta": {
+          "$ref": "pasta"
+        }
+      }
+    },
+    {
+      "collection": "menu",
+      "data": {
+        "fecha": {
+          "$weekday": 1
+        },
+        "momento": "%{v.dinner}",
+        "plato": {
+          "es": "Salmón al horno",
+          "gl": "Salmón ao forno",
+          "en": "Baked salmon"
+        },
+        "receta": {
+          "$ref": "salmon"
+        }
+      }
+    },
+    {
+      "collection": "menu",
+      "data": {
+        "fecha": {
+          "$weekday": 2
+        },
+        "momento": "%{v.lunch}",
+        "plato": {
+          "es": "Lentejas con verduras",
+          "gl": "Lentellas con verduras",
+          "en": "Lentil and vegetable stew"
+        },
+        "receta": {
+          "$ref": "lentejas"
+        }
+      }
+    },
+    {
+      "collection": "menu",
+      "data": {
+        "fecha": {
+          "$weekday": 2
+        },
+        "momento": "%{v.dinner}",
+        "plato": {
+          "es": "Macarrones con tomate",
+          "gl": "Macarróns con tomate",
+          "en": "Pasta with tomato sauce"
+        },
+        "receta": {
+          "$ref": "pasta"
+        }
+      }
+    },
+    {
+      "collection": "compra",
+      "data": {
+        "articulo": {
+          "es": "Pan",
+          "gl": "Pan",
+          "en": "Bread"
+        },
+        "seccion": "%{v.bakery}"
+      }
+    },
+    {
+      "collection": "compra",
+      "data": {
+        "articulo": {
+          "es": "Leche",
+          "gl": "Leite",
+          "en": "Milk"
+        },
+        "cantidad": "6 l",
+        "seccion": "%{v.dairy}"
+      }
+    },
+    {
+      "collection": "compra",
+      "data": {
+        "articulo": {
+          "es": "Plátanos",
+          "gl": "Plátanos",
+          "en": "Bananas"
+        },
+        "cantidad": "1 kg",
+        "seccion": "%{v.produce}"
+      }
+    },
+    {
+      "collection": "compra",
+      "data": {
+        "articulo": {
+          "es": "4 lomos de salmón",
+          "gl": "4 lombos de salmón",
+          "en": "4 salmon fillets"
+        },
+        "seccion": "%{v.meat}",
+        "para": {
+          "es": "Salmón al horno",
+          "gl": "Salmón ao forno",
+          "en": "Baked salmon"
+        }
+      }
+    },
+    {
+      "collection": "compra",
+      "data": {
+        "articulo": {
+          "es": "Lavavajillas",
+          "gl": "Lavalouzas",
+          "en": "Dishwasher tablets"
+        },
+        "seccion": "%{v.cleaning}"
+      }
+    }
+  ]
+}

@@ -1,10 +1,14 @@
 {
   "id": "menusemanal",
-  "release": "1.0.0",
+  "release": "1.0.1",
   "minTrebello": "0.5.0",
   "type": "custom",
   "icon": "chef-hat",
   "color": "green",
   "category": "organize",
-  "tags": ["casa", "comida", "compra"]
+  "tags": [
+    "casa",
+    "comida",
+    "compra"
+  ]
 }

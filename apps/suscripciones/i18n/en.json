@@ -1,8 +1,8 @@
 {
   "name": "Subscriptions",
   "summary": "What you pay every month or year, when it is charged and what it all adds up to.",
-  "description": "Note down every subscription or fixed expense with its amount and how many months apart it is charged: 1 for monthly, 3 for quarterly and 12 for yearly. You see what everything costs per month and per year, and by category.\n\nIt reminds you two days before each charge and, during a free trial, two days before it ends so you can decide whether to cancel. When it is charged, press “Renewed” and the date jumps to the next period.",
-  "changes": "First version.",
+  "description": "## What it is for\nTo see at a glance what you pay every month and every year in subscriptions and fixed expenses, so no charge or end of a free trial catches you by surprise.\n\n## What you get\n- **Next charges**: what is charged first, with its amount and state.\n- **Calendar**: the charge days of the month.\n- **Spending**: the total per month and per year, how many are active and a chart by category.\n- **All**: a table with everything, cancelled ones included.\n\n## Notices\n- Two days before each charge.\n- Two days before a free trial ends, so you can decide whether to cancel.\n\n## Getting started\nAdd each subscription with its amount and how many months apart it is charged: 1 for monthly, 3 for quarterly and 12 for yearly. When it is charged, press “Renewed” and the date moves on to the next period by itself. If you cancel it, press “Cancel” and it stops counting in the spending.",
+  "changes": "Screenshots and a fuller description.",
   "t": {
     "c.subs": "Subscriptions",
     "f.name": "Name",

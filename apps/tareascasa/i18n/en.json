@@ -1,8 +1,8 @@
 {
   "name": "Chores",
   "summary": "Share the housework in turns, with points for each person and a simple view for the kids.",
-  "description": "Add who lives at home and the chores with how many days apart they come round: 1 for daily, 7 for weekly, 0 for once. In “Today” each person sees their own and ticks it off with one tap: their points are added, the chore moves to its next date and, if it goes in turns, the next person gets it.\n\nThe weekly ranking sits at the top. For the kids to use it from their phone, share it with them with the editor role and let them open it in user mode.",
-  "changes": "First version.",
+  "description": "## What it is for\nTo share out the housework without arguments: each person sees what is theirs today, earns points for doing it and chores move from one person to the next by themselves.\n\n## What you get\n- **Today**: what each person has to do, with a big button to tick it off, what comes in the next days and the week's points ranking.\n- **Chores**: every chore with its next date, how often it comes round and how many points it gives.\n- **People**: who lives at home, with their emoji, colour and turn.\n- **History**: who did what and when.\n\n## Turns and points\nTicking a chore off gives its points to whoever had it, moves it to its next date and, if it goes in turns, hands it to the next person in order.\n\n## Notices\n- In the morning, each chore due today.\n\n## Getting started\nAdd the people at home and the chores with how many days apart they come round: 1 for daily and 7 for weekly. For the kids to use it from their phone, share it with them with the editor role and let them open it in user mode.",
+  "changes": "Screenshots and a fuller description.",
   "t": {
     "c.people": "People",
     "c.chores": "Chores",
@@ -46,12 +46,14 @@
     "nobody": "Unassigned",
     "markDone": "Mark “{chore}” as done",
     "lateSince": "Pending since {date}",
-    "worth": "{points} points",
+    "worth": "Points: {points}",
     "allDone": "All done for today.",
     "soon": "Coming days",
     "wellDone": "Well done, {name}! +{points}",
     "done": "Done",
     "changed": "Someone changed it at the same time. Try again.",
-    "failed": "It could not be saved."
+    "failed": "It could not be saved.",
+    "weekdays": "Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday",
+    "months": "Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec"
   }
 }

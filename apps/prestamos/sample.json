@@ -1,0 +1,12 @@
+{
+  "shots": ["fuera", "tengo", "historial"],
+  "records": [
+    { "collection": "prestamos", "data": { "objeto": { "es": "Taladro percutor", "gl": "Trade percutor", "en": "Hammer drill" }, "persona": "Ana", "direccion": "%{v.lent}", "tipo": "%{v.tool}", "fecha": { "$days": -12 }, "devolver": { "$days": 2 } } },
+    { "collection": "prestamos", "data": { "objeto": { "es": "El nombre del viento", "gl": "O nome do vento", "en": "The Name of the Wind" }, "persona": "Luis", "direccion": "%{v.lent}", "tipo": "%{v.book}", "fecha": { "$days": -40 }, "devolver": { "$days": -5 } } },
+    { "collection": "prestamos", "data": { "objeto": { "es": "Cena del cumpleaños", "gl": "Cea do aniversario", "en": "Birthday dinner" }, "persona": "Marta", "direccion": "%{v.lent}", "tipo": "%{v.money}", "importe": 3500, "fecha": { "$days": -3 } } },
+    { "collection": "prestamos", "data": { "objeto": { "es": "Catan", "gl": "Catan", "en": "Catan" }, "persona": "Pablo", "direccion": "%{v.borrowed}", "tipo": "%{v.game}", "fecha": { "$days": -8 }, "devolver": { "$days": 6 } } },
+    { "collection": "prestamos", "data": { "objeto": { "es": "Escalera", "gl": "Escaleira", "en": "Ladder" }, "persona": "Rosa", "direccion": "%{v.borrowed}", "tipo": "%{v.tool}", "fecha": { "$days": -2 } } },
+    { "ref": "old", "collection": "prestamos", "data": { "objeto": { "es": "Tienda de campaña", "gl": "Tenda de campaña", "en": "Tent" }, "persona": "Luis", "direccion": "%{v.lent}", "tipo": "%{v.other}", "fecha": { "$days": -60 } } }
+  ],
+  "actions": [{ "action": "devuelto", "ref": "old" }]
+}

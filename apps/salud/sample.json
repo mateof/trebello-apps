@@ -1,0 +1,14 @@
+{
+  "shots": ["proximas", "agenda", "vacunas", "ficha"],
+  "records": [
+    { "ref": "leo", "collection": "personas", "data": { "nombre": "Leo", "nacimiento": { "$days": -2600 }, "sangre": "A+", "alergias": { "es": "Amoxicilina", "gl": "Amoxicilina", "en": "Amoxicillin" }, "tarjeta": "SNS 1234 5678", "medico": { "es": "Dra. Pérez", "gl": "Dra. Pérez", "en": "Dr Pérez" } } },
+    { "ref": "sara", "collection": "personas", "data": { "nombre": "Sara", "nacimiento": { "$days": -1200 }, "sangre": "0+", "medico": { "es": "Dra. Pérez", "gl": "Dra. Pérez", "en": "Dr Pérez" } } },
+    { "collection": "citas", "data": { "motivo": { "es": "Revisión del niño sano", "gl": "Revisión do neno san", "en": "Child health check" }, "persona": { "$ref": "leo" }, "fecha": { "$hours": 82 }, "especialidad": { "es": "Pediatría", "gl": "Pediatría", "en": "Paediatrics" }, "lugar": { "es": "Centro de salud", "gl": "Centro de saúde", "en": "Health centre" } } },
+    { "collection": "citas", "data": { "motivo": { "es": "Dentista", "gl": "Dentista", "en": "Dentist" }, "persona": { "$ref": "leo" }, "fecha": { "$hours": 250 }, "especialidad": { "es": "Odontología", "gl": "Odontoloxía", "en": "Dentistry" }, "lugar": "Clínica Sonrisas" } },
+    { "collection": "citas", "data": { "motivo": { "es": "Vacuna de los 4 años", "gl": "Vacina dos 4 anos", "en": "Four-year vaccine" }, "persona": { "$ref": "sara" }, "fecha": { "$hours": 130 }, "lugar": { "es": "Centro de salud", "gl": "Centro de saúde", "en": "Health centre" } } },
+    { "collection": "vacunas", "data": { "vacuna": { "es": "Triple vírica", "gl": "Triple vírica", "en": "MMR" }, "persona": { "$ref": "leo" }, "fecha": { "$days": -1900 }, "dosis": "1/2" } },
+    { "collection": "vacunas", "data": { "vacuna": { "es": "Triple vírica", "gl": "Triple vírica", "en": "MMR" }, "persona": { "$ref": "leo" }, "fecha": { "$days": -1100 }, "dosis": "2/2" } },
+    { "collection": "vacunas", "data": { "vacuna": { "es": "Gripe", "gl": "Gripe", "en": "Flu" }, "persona": { "$ref": "leo" }, "fecha": { "$days": -40 }, "siguiente": { "$days": 325 } } },
+    { "collection": "medicacion", "data": { "medicamento": { "es": "Vitamina D", "gl": "Vitamina D", "en": "Vitamin D" }, "persona": { "$ref": "leo" }, "pauta": { "es": "1 gota al día", "gl": "1 pinga ao día", "en": "1 drop a day" }, "inicio": { "$days": -20 }, "fin": { "$days": 40 } } }
+  ]
+}

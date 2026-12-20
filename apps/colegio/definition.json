@@ -1,17 +1,46 @@
 {
-  "focus": { "collection": "peques", "label": "%{focus}", "order": "nombre" },
+  "focus": {
+    "collection": "peques",
+    "label": "%{focus}",
+    "order": "nombre"
+  },
   "collections": {
     "peques": {
       "label": "%{c.kids}",
       "icon": "baby",
       "titleField": "nombre",
       "fields": {
-        "nombre": { "type": "string", "label": "%{f.name}", "required": true, "maxLength": 120 },
-        "curso": { "type": "string", "label": "%{f.grade}", "maxLength": 60 },
-        "colegio": { "type": "string", "label": "%{f.school}", "maxLength": 160 },
-        "tutor": { "type": "string", "label": "%{f.tutor}", "maxLength": 120 },
-        "contacto": { "type": "string", "label": "%{f.tutorContact}", "maxLength": 200 },
-        "notas": { "type": "text", "label": "%{f.notes}", "maxLength": 4000 }
+        "nombre": {
+          "type": "string",
+          "label": "%{f.name}",
+          "required": true,
+          "maxLength": 120
+        },
+        "curso": {
+          "type": "string",
+          "label": "%{f.grade}",
+          "maxLength": 60
+        },
+        "colegio": {
+          "type": "string",
+          "label": "%{f.school}",
+          "maxLength": 160
+        },
+        "tutor": {
+          "type": "string",
+          "label": "%{f.tutor}",
+          "maxLength": 120
+        },
+        "contacto": {
+          "type": "string",
+          "label": "%{f.tutorContact}",
+          "maxLength": 200
+        },
+        "notas": {
+          "type": "text",
+          "label": "%{f.notes}",
+          "maxLength": 4000
+        }
       }
     },
     "horario": {
@@ -19,29 +48,90 @@
       "icon": "clock",
       "titleField": "actividad",
       "fields": {
-        "actividad": { "type": "string", "label": "%{f.activity}", "required": true, "maxLength": 120 },
-        "peque": { "type": "relation", "label": "%{f.kid}", "collection": "peques", "required": true },
+        "actividad": {
+          "type": "string",
+          "label": "%{f.activity}",
+          "required": true,
+          "maxLength": 120
+        },
+        "peque": {
+          "type": "relation",
+          "label": "%{f.kid}",
+          "collection": "peques",
+          "required": true
+        },
         "dia": {
           "type": "enum",
           "label": "%{f.day}",
           "required": true,
-          "values": ["%{v.mon}", "%{v.tue}", "%{v.wed}", "%{v.thu}", "%{v.fri}", "%{v.sat}", "%{v.sun}"],
+          "values": [
+            "%{v.mon}",
+            "%{v.tue}",
+            "%{v.wed}",
+            "%{v.thu}",
+            "%{v.fri}",
+            "%{v.sat}",
+            "%{v.sun}"
+          ],
           "default": "%{v.mon}"
         },
-        "inicio": { "type": "string", "label": "%{f.from}", "maxLength": 5 },
-        "fin": { "type": "string", "label": "%{f.to}", "maxLength": 5 },
+        "inicio": {
+          "type": "string",
+          "label": "%{f.from}",
+          "maxLength": 5,
+          "description": "%{f.timeHint}"
+        },
+        "fin": {
+          "type": "string",
+          "label": "%{f.to}",
+          "maxLength": 5,
+          "description": "%{f.timeHint}"
+        },
         "tipo": {
           "type": "enum",
           "label": "%{f.kind}",
-          "values": ["%{v.class}", "%{v.extra}", "%{v.lunch}", "%{v.bus}", "%{v.other}"],
+          "values": [
+            "%{v.class}",
+            "%{v.extra}",
+            "%{v.lunch}",
+            "%{v.bus}",
+            "%{v.other}"
+          ],
           "default": "%{v.extra}",
-          "valueColors": { "%{v.class}": "blue", "%{v.extra}": "violet", "%{v.lunch}": "amber", "%{v.bus}": "teal", "%{v.other}": "slate" }
+          "valueColors": {
+            "%{v.class}": "blue",
+            "%{v.extra}": "violet",
+            "%{v.lunch}": "amber",
+            "%{v.bus}": "teal",
+            "%{v.other}": "slate"
+          }
         },
-        "lugar": { "type": "string", "label": "%{f.place}", "maxLength": 160 },
-        "lleva": { "type": "string", "label": "%{f.dropOff}", "maxLength": 80 },
-        "recoge": { "type": "string", "label": "%{f.pickUp}", "maxLength": 80 },
-        "cuota": { "type": "money", "label": "%{f.fee}", "currency": "EUR", "min": 0 },
-        "material": { "type": "text", "label": "%{f.kit}", "maxLength": 1000 }
+        "lugar": {
+          "type": "string",
+          "label": "%{f.place}",
+          "maxLength": 160
+        },
+        "lleva": {
+          "type": "string",
+          "label": "%{f.dropOff}",
+          "maxLength": 80
+        },
+        "recoge": {
+          "type": "string",
+          "label": "%{f.pickUp}",
+          "maxLength": 80
+        },
+        "cuota": {
+          "type": "money",
+          "label": "%{f.fee}",
+          "currency": "EUR",
+          "min": 0
+        },
+        "material": {
+          "type": "text",
+          "label": "%{f.kit}",
+          "maxLength": 1000
+        }
       }
     },
     "pendientes": {
@@ -49,12 +139,30 @@
       "icon": "list-todo",
       "titleField": "titulo",
       "fields": {
-        "titulo": { "type": "string", "label": "%{f.title}", "required": true, "maxLength": 200 },
-        "peque": { "type": "relation", "label": "%{f.kid}", "collection": "peques" },
+        "titulo": {
+          "type": "string",
+          "label": "%{f.title}",
+          "required": true,
+          "maxLength": 200
+        },
+        "peque": {
+          "type": "relation",
+          "label": "%{f.kid}",
+          "collection": "peques"
+        },
         "tipo": {
           "type": "enum",
           "label": "%{f.kind}",
-          "values": ["%{v.permission}", "%{v.homework}", "%{v.exam}", "%{v.supplies}", "%{v.payment}", "%{v.trip}", "%{v.meeting}", "%{v.otherTask}"],
+          "values": [
+            "%{v.permission}",
+            "%{v.homework}",
+            "%{v.exam}",
+            "%{v.supplies}",
+            "%{v.payment}",
+            "%{v.trip}",
+            "%{v.meeting}",
+            "%{v.otherTask}"
+          ],
           "default": "%{v.homework}",
           "valueColors": {
             "%{v.permission}": "rose",
@@ -77,19 +185,40 @@
             "%{v.otherTask}": "circle-dot"
           }
         },
-        "fecha": { "type": "datetime", "format": "date", "label": "%{f.due}" },
+        "fecha": {
+          "type": "datetime",
+          "format": "date",
+          "label": "%{f.due}"
+        },
         "estado": {
           "type": "enum",
           "label": "%{f.state}",
           "required": true,
-          "values": ["%{v.pending}", "%{v.done}"],
+          "values": [
+            "%{v.pending}",
+            "%{v.done}"
+          ],
           "default": "%{v.pending}",
-          "valueColors": { "%{v.pending}": "amber", "%{v.done}": "green" }
+          "valueColors": {
+            "%{v.pending}": "amber",
+            "%{v.done}": "green"
+          }
         },
-        "adjunto": { "type": "file", "label": "%{f.attachment}", "maxBytes": 20971520 },
-        "notas": { "type": "text", "label": "%{f.notes}", "maxLength": 2000 }
+        "adjunto": {
+          "type": "file",
+          "label": "%{f.attachment}",
+          "maxBytes": 20971520
+        },
+        "notas": {
+          "type": "text",
+          "label": "%{f.notes}",
+          "maxLength": 2000
+        }
       },
-      "search": ["titulo", "notas"]
+      "search": [
+        "titulo",
+        "notas"
+      ]
     }
   },
   "views": [
@@ -99,12 +228,21 @@
       "label": "%{views.todo}",
       "icon": "list-todo",
       "collection": "pendientes",
-      "where": { "peque": { "$var": "focus" }, "estado": "%{v.pending}" },
+      "where": {
+        "peque": {
+          "$var": "focus"
+        },
+        "estado": "%{v.pending}"
+      },
       "order": "fecha",
       "title": "titulo",
       "subtitle": "tipo",
-      "fields": ["fecha"],
-      "actions": ["hecho"]
+      "fields": [
+        "fecha"
+      ],
+      "actions": [
+        "hecho"
+      ]
     },
     {
       "id": "semana",
@@ -112,11 +250,20 @@
       "label": "%{views.week}",
       "icon": "columns-3",
       "collection": "horario",
-      "where": { "peque": { "$var": "focus" } },
+      "where": {
+        "peque": {
+          "$var": "focus"
+        }
+      },
       "order": "inicio",
       "groupBy": "dia",
       "title": "actividad",
-      "fields": ["inicio", "fin", "lugar", "recoge"]
+      "fields": [
+        "inicio",
+        "fin",
+        "lugar",
+        "recoge"
+      ]
     },
     {
       "id": "calendario",
@@ -124,7 +271,9 @@
       "label": "%{views.calendar}",
       "icon": "calendar-days",
       "collection": "pendientes",
-      "where": { "estado": "%{v.pending}" },
+      "where": {
+        "estado": "%{v.pending}"
+      },
       "dateField": "fecha",
       "title": "titulo",
       "colorField": "tipo"
@@ -135,9 +284,23 @@
       "label": "%{views.activities}",
       "icon": "table",
       "collection": "horario",
-      "where": { "tipo": { "$ne": "%{v.class}" } },
+      "where": {
+        "tipo": {
+          "$ne": "%{v.class}"
+        }
+      },
       "order": "dia,inicio",
-      "columns": ["actividad", "peque", "dia", "inicio", "fin", "lugar", "lleva", "recoge", "cuota"]
+      "columns": [
+        "actividad",
+        "peque",
+        "dia",
+        "inicio",
+        "fin",
+        "lugar",
+        "lleva",
+        "recoge",
+        "cuota"
+      ]
     },
     {
       "id": "peques",
@@ -148,7 +311,10 @@
       "order": "nombre",
       "title": "nombre",
       "subtitle": "curso",
-      "fields": ["colegio", "tutor"]
+      "fields": [
+        "colegio",
+        "tutor"
+      ]
     },
     {
       "id": "cuotas",
@@ -156,16 +322,54 @@
       "label": "%{views.fees}",
       "icon": "wallet",
       "widgets": [
-        { "id": "total", "label": "%{w.total}", "kind": "metric", "collection": "horario", "metric": { "op": "sum", "field": "cuota" }, "format": "money" },
-        { "id": "porPeque", "label": "%{w.byKid}", "kind": "bar", "collection": "horario", "metric": { "op": "sum", "field": "cuota" }, "groupBy": "peque", "format": "money" }
+        {
+          "id": "total",
+          "label": "%{w.total}",
+          "kind": "metric",
+          "collection": "horario",
+          "metric": {
+            "op": "sum",
+            "field": "cuota"
+          },
+          "format": "money"
+        },
+        {
+          "id": "porPeque",
+          "label": "%{w.byKid}",
+          "kind": "bar",
+          "collection": "horario",
+          "metric": {
+            "op": "sum",
+            "field": "cuota"
+          },
+          "groupBy": "peque",
+          "format": "money"
+        }
       ]
     }
   ],
   "actions": [
-    { "id": "hecho", "label": "%{actions.done}", "icon": "check", "kind": "setField", "collection": "pendientes", "field": "estado", "value": "%{v.done}", "condition": "estado == '%{v.pending}'" }
+    {
+      "id": "hecho",
+      "label": "%{actions.done}",
+      "icon": "check",
+      "kind": "setField",
+      "collection": "pendientes",
+      "field": "estado",
+      "value": "%{v.done}",
+      "condition": "estado == '%{v.pending}'"
+    }
   ],
   "computed": [
-    { "id": "pendientes", "label": "%{computed.todo}", "expression": "count(pendientes, estado == '%{v.pending}')" }
+    {
+      "id": "pendientes",
+      "label": "%{computed.todo}",
+      "expression": "count(pendientes, estado == '%{v.pending}')"
+    }
   ],
-  "card": { "kind": "computed", "computed": "pendientes", "label": "%{card}" }
+  "card": {
+    "kind": "computed",
+    "computed": "pendientes",
+    "label": "%{card}"
+  }
 }

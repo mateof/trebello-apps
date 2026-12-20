@@ -1,10 +1,13 @@
 {
   "id": "suscripciones",
-  "release": "1.0.0",
+  "release": "1.0.1",
   "minTrebello": "0.5.0",
   "type": "custom",
   "icon": "repeat",
   "color": "violet",
   "category": "money",
-  "tags": ["dinero", "casa"]
+  "tags": [
+    "dinero",
+    "casa"
+  ]
 }

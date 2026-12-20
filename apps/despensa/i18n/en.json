@@ -1,8 +1,8 @@
 {
   "name": "Pantry",
   "summary": "What you have at home, where it is and when it expires, with a reminder before anything goes to waste.",
-  "description": "Note down what you keep in the pantry, the fridge or the freezer with its best-before date. The “Expiring soon” list puts first what has to be used first, and the app reminds you three days before and on the day.\n\nGive a product a minimum and “Minimum stock” shows how much is left against it; when you go below, you get a notice. “Use one” takes one away, “Opened” marks it as started and “Bought” fills it up again.",
-  "changes": "First version.",
+  "description": "## What it is for\nTo know what is in the pantry, the fridge and the freezer, use first what expires first and never run out of the basics.\n\n## What you get\n- **Expiring soon**: what to use first, with buttons to take one away, mark it opened or finish it.\n- **By place**: a board with one column per place in the house.\n- **Minimum stock**: how much is left of what must not run out, against its minimum.\n- **Summary**: what expires this week, what has expired and what needs restocking.\n\n## Notices\n- Three days before something expires, and on the day.\n- When a product drops below its minimum.\n\n## Getting started\nAdd products with where they are, how many there are and when they expire. Give a minimum to what you never want to run out of. When you use one, press “Use one”; when you restock, “Bought”.",
+  "changes": "Screenshots and a fuller description.",
   "t": {
     "c.products": "Products",
     "f.name": "Product",

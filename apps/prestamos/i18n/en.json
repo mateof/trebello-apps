@@ -1,8 +1,8 @@
 {
   "name": "Loans",
   "summary": "What you lent, to whom and since when. And what others lent you.",
-  "description": "Note down everything you lend or borrow: a book, a tool, a game or money. The app reminds you on the day it should come back and sends you a Monday summary of what is still out.\n\n“Returned” closes the loan and keeps the date in the history.",
-  "changes": "First version.",
+  "description": "## What it is for\nSo you never forget what you lent or what you borrowed: books, tools, games, clothes or money.\n\n## What you get\n- **What I lent**: what is out, sorted by the date it should come back.\n- **What I have**: what others lent you.\n- **Dates**: a calendar with the return days.\n- **History**: every loan, with when it went out and when it came back.\n\n## Notices\n- On the day something should come back to you.\n- The day before you have to give something back.\n- Every Monday, how many loans are still open.\n\n## Getting started\nPress “Add”, write what it is, who has it and, if you like, a return date. When it comes back, press “Returned”: the date is kept and it moves to the history.",
+  "changes": "Screenshots and a fuller description.",
   "t": {
     "c.loans": "Loans",
     "f.item": "What",

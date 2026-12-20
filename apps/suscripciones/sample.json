@@ -1,0 +1,12 @@
+{
+  "shots": ["proximos", "gasto", "calendario"],
+  "records": [
+    { "collection": "suscripciones", "data": { "nombre": "Netflix", "categoria": "%{v.streaming}", "importe": 1399, "periodo": 1, "proximo": { "$days": 3 }, "metodo": { "es": "Tarjeta", "gl": "Tarxeta", "en": "Card" } } },
+    { "collection": "suscripciones", "data": { "nombre": "Spotify Familiar", "categoria": "%{v.music}", "importe": 2099, "periodo": 1, "proximo": { "$days": 9 }, "compartida": true } },
+    { "collection": "suscripciones", "data": { "nombre": "iCloud+ 200 GB", "categoria": "%{v.cloud}", "importe": 299, "periodo": 1, "proximo": { "$days": 14 } } },
+    { "collection": "suscripciones", "data": { "nombre": { "es": "Seguro del hogar", "gl": "Seguro do fogar", "en": "Home insurance" }, "categoria": "%{v.insurance}", "importe": 21500, "periodo": 12, "proximo": { "$days": 75 } } },
+    { "collection": "suscripciones", "data": { "nombre": { "es": "Fibra y móvil", "gl": "Fibra e móbil", "en": "Fibre and mobile" }, "categoria": "%{v.phone}", "importe": 4590, "periodo": 1, "proximo": { "$days": 5 } } },
+    { "collection": "suscripciones", "data": { "nombre": { "es": "Gimnasio", "gl": "Ximnasio", "en": "Gym" }, "categoria": "%{v.gym}", "importe": 9900, "periodo": 3, "proximo": { "$days": 40 } } },
+    { "collection": "suscripciones", "data": { "nombre": "Disney+", "categoria": "%{v.streaming}", "importe": 999, "periodo": 1, "estado": "%{v.trial}", "proximo": { "$days": 6 }, "fin_prueba": { "$days": 5 } } }
+  ]
+}

@@ -11,6 +11,9 @@ export const ICON = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export const PLACEHOLDER = /%\{([a-zA-Z0-9_.-]+)\}/g;
 export const MODULE_BYTES = 64 * 1024;
 export const TOTAL_CODE_BYTES = 256 * 1024;
+export const SCREENSHOT_BYTES = 1024 * 1024;
+export const SCREENSHOTS_PER_LOCALE = 8;
+export const SCREENSHOT_NAME = /^\d{2}-[a-zA-Z][a-zA-Z0-9_-]{0,63}\.(webp|png|jpe?g)$/;
 
 export function readJson(path) {
   return JSON.parse(readFileSync(path, 'utf8'));
@@ -38,6 +41,15 @@ export function loadApp(id, root = 'apps') {
     definition: readJson(join(dir, 'definition.json')),
     rules: existsSync(rulesPath) ? readJson(rulesPath) : [],
   };
+}
+
+export function screenshotsOf(dir, locale) {
+  const folder = join(dir, 'screenshots', locale);
+  if (!existsSync(folder)) return [];
+  return readdirSync(folder)
+    .filter((name) => !name.startsWith('.'))
+    .sort()
+    .map((name) => ({ name, path: join(folder, name), view: name.replace(/^\d{2}-/, '').replace(/\.[a-z]+$/, '') }));
 }
 
 export function placeholders(value, found = new Set()) {

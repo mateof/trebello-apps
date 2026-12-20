@@ -1,10 +1,14 @@
 {
   "id": "tareascasa",
-  "release": "1.0.0",
+  "release": "1.0.1",
   "minTrebello": "0.5.0",
   "type": "custom",
   "icon": "sparkles",
   "color": "pink",
   "category": "team",
-  "tags": ["casa", "familia", "peques"]
+  "tags": [
+    "casa",
+    "familia",
+    "peques"
+  ]
 }

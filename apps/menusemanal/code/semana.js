@@ -4,8 +4,23 @@ const locale = ctx.locale;
 const meals = ctx.collections.menu.fields.momento.values;
 const canPlan = ctx.collections.menu.can.create;
 const canShop = ctx.collections.compra.can.create;
-const dayName = new Intl.DateTimeFormat(locale, { weekday: 'long', timeZone: 'UTC' });
-const dayDate = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', timeZone: 'UTC' });
+function dateFormat(options) {
+  if (Intl.DateTimeFormat.supportedLocalesOf([locale]).length) return new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' });
+  const days = T.weekdays.split(',');
+  const months = T.months.split(',');
+  return {
+    format(ms) {
+      const date = new Date(ms);
+      const day = days[(date.getUTCDay() + 6) % 7];
+      const month = months[date.getUTCMonth()];
+      if (options.weekday && options.day) return `${day.slice(0, 3)}, ${date.getUTCDate()} ${month}`;
+      if (options.weekday) return day;
+      return `${date.getUTCDate()} ${month}`;
+    },
+  };
+}
+const dayName = dateFormat({ weekday: 'long' });
+const dayDate = dateFormat({ day: 'numeric', month: 'short' });
 
 const style = document.createElement('style');
 style.textContent = `
@@ -114,12 +129,13 @@ async function render() {
       const entry = entries.find((item) => item.data.fecha === date && item.data.momento === meal);
       if (entry) {
         const recipe = entry.data.receta ? byId.get(entry.data.receta) : null;
+        const note = recipe && recipe.data.nombre !== entry.data.plato ? el('small', {}, text(T.fromRecipe, { recipe: recipe.data.nombre })) : null;
         card.append(
           el(
             'button',
             { class: 'mw-slot filled', type: 'button', onclick: () => trebello.ui.openRecord({ collection: 'menu', mode: 'view', id: entry.id }) },
             trebello.ui.icon(meal === meals[0] ? 'sun' : 'moon', { size: 16 }),
-            el('span', { class: 'mw-dish' }, entry.data.plato, recipe ? el('small', {}, text(T.fromRecipe, { recipe: recipe.data.nombre })) : null),
+            el('span', { class: 'mw-dish' }, entry.data.plato, note),
           ),
         );
       } else if (canPlan) {

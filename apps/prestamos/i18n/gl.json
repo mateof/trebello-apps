@@ -1,8 +1,8 @@
 {
   "name": "Préstamos",
   "summary": "Que prestaches, a quen e desde cando. E o que che deixaron a ti.",
-  "description": "Apunta cada cousa que prestas ou que che prestan: un libro, unha ferramenta, un xogo ou diñeiro. A app lémbrache o día en que debería volver e mándache os luns un resumo do que segue fóra.\n\nCon «Devolto» péchase o préstamo e queda a data no historial.",
-  "changes": "Primeira versión.",
+  "description": "## Para que serve\nPara non esquecer nunca que prestaches nin que che deixaron: libros, ferramentas, xogos, roupa ou diñeiro.\n\n## O que verás\n- **O que prestei**: o que tes fóra, ordenado pola data na que debería volver.\n- **O que teño**: o que che prestaron a ti.\n- **Datas**: un calendario cos días de devolución.\n- **Historial**: todos os préstamos, con cando saíron e cando volveron.\n\n## Avisos\n- O día no que deberían devolverche algo.\n- A véspera do día no que tes que devolver algo ti.\n- Cada luns, cantos préstamos seguen abertos.\n\n## Para comezar\nPreme «Engadir», escribe que é, a quen llo deixas e, se queres, unha data para devolvelo. Cando volva, preme «Devolto»: gárdase a data e pasa ao historial.",
+  "changes": "Capturas de pantalla e unha descrición máis completa.",
   "t": {
     "c.loans": "Préstamos",
     "f.item": "Que",

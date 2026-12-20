@@ -1,0 +1,18 @@
+{
+  "shots": ["hoy", "tareas", "historial"],
+  "records": [
+    { "ref": "leo", "collection": "personas", "data": { "nombre": "Leo", "emoji": "🦁", "color": "amber", "orden": 1 } },
+    { "ref": "sara", "collection": "personas", "data": { "nombre": "Sara", "emoji": "🐼", "color": "teal", "orden": 2 } },
+    { "ref": "mama", "collection": "personas", "data": { "nombre": { "es": "Mamá", "gl": "Mamá", "en": "Mum" }, "emoji": "🌻", "color": "rose", "orden": 3 } },
+    { "ref": "mesa", "collection": "tareas", "data": { "titulo": { "es": "Poner la mesa", "gl": "Poñer a mesa", "en": "Set the table" }, "responsable": { "$ref": "leo" }, "cada": 1, "proxima": { "$days": 0 }, "puntos": 1 } },
+    { "collection": "tareas", "data": { "titulo": { "es": "Dar de comer al gato", "gl": "Darlle de comer ao gato", "en": "Feed the cat" }, "responsable": { "$ref": "sara" }, "cada": 1, "proxima": { "$days": 0 }, "puntos": 1 } },
+    { "collection": "tareas", "data": { "titulo": { "es": "Sacar la basura", "gl": "Sacar o lixo", "en": "Take out the rubbish" }, "responsable": { "$ref": "leo" }, "cada": 2, "proxima": { "$days": -1 }, "puntos": 2 } },
+    { "collection": "tareas", "data": { "titulo": { "es": "Ordenar la habitación", "gl": "Ordenar o cuarto", "en": "Tidy the bedroom" }, "responsable": { "$ref": "sara" }, "cada": 7, "proxima": { "$days": 0 }, "puntos": 3, "rota": false } },
+    { "collection": "tareas", "data": { "titulo": { "es": "Poner la lavadora", "gl": "Poñer a lavadora", "en": "Run the washing machine" }, "responsable": { "$ref": "mama" }, "cada": 3, "proxima": { "$days": 2 }, "puntos": 2 } },
+    { "collection": "tareas", "data": { "titulo": { "es": "Regar las plantas", "gl": "Regar as plantas", "en": "Water the plants" }, "responsable": { "$ref": "leo" }, "cada": 4, "proxima": { "$days": 3 }, "puntos": 1 } },
+    { "collection": "hechas", "data": { "titulo": { "es": "Poner la mesa", "gl": "Poñer a mesa", "en": "Set the table" }, "persona": { "$ref": "sara" }, "fecha": { "$days": -1 }, "puntos": 1 } },
+    { "collection": "hechas", "data": { "titulo": { "es": "Ordenar la habitación", "gl": "Ordenar o cuarto", "en": "Tidy the bedroom" }, "persona": { "$ref": "leo" }, "fecha": { "$days": -1 }, "puntos": 3 } },
+    { "collection": "hechas", "data": { "titulo": { "es": "Sacar la basura", "gl": "Sacar o lixo", "en": "Take out the rubbish" }, "persona": { "$ref": "sara" }, "fecha": { "$days": -2 }, "puntos": 2 } },
+    { "collection": "hechas", "data": { "titulo": { "es": "Poner la lavadora", "gl": "Poñer a lavadora", "en": "Run the washing machine" }, "persona": { "$ref": "mama" }, "fecha": { "$days": -1 }, "puntos": 2 } }
+  ]
+}

@@ -1,8 +1,8 @@
 {
   "name": "Despensa",
   "summary": "Qué hay en casa, dónde está y cuándo caduca, con aviso antes de tirar nada.",
-  "description": "Apunta lo que guardas en la despensa, la nevera o el congelador con su fecha de caducidad. La lista «Caduca pronto» pone delante lo primero que hay que gastar y la app te avisa tres días antes y el mismo día.\n\nSi a un producto le pones un mínimo, en «Stock mínimo» ves cuánto queda frente a ese mínimo y, cuando bajas de ahí, te llega un aviso. «Usar uno» resta uno, «Abierto» lo marca como empezado y «Comprado» vuelve a llenarlo.",
-  "changes": "Primera versión.",
+  "description": "## Para qué sirve\nPara saber qué hay en la despensa, la nevera y el congelador, gastar primero lo que caduca antes y no quedarte sin lo básico.\n\n## Lo que verás\n- **Caduca pronto**: lo que hay que usar primero, con botones para restar uno, marcarlo abierto o darlo por acabado.\n- **Por sitio**: un tablero con una columna por lugar de la casa.\n- **Stock mínimo**: cuánto queda de lo que no puede faltar, frente a su mínimo.\n- **Resumen**: lo que caduca esta semana, lo caducado y lo que hay que reponer.\n\n## Avisos\n- Tres días antes de que caduque algo, y el mismo día.\n- Cuando un producto baja de su mínimo.\n\n## Para empezar\nAñade los productos con dónde están, cuántos hay y cuándo caducan. Ponle un mínimo a lo que no quieres que falte. Al usarlo, pulsa «Usar uno»; al reponer, «Comprado».",
+  "changes": "Capturas de pantalla y una descripción más completa.",
   "t": {
     "c.products": "Productos",
     "f.name": "Producto",

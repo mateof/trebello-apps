@@ -1,8 +1,8 @@
 {
   "name": "Family health",
   "summary": "Doctor appointments, vaccines and medication for each person in the family, with reminders.",
-  "description": "One record per person with blood type, allergies, health card and doctor. For each of them, their appointments (with the report attached), their vaccine calendar and the medication they take. Choose the person at the top and every list follows; the agenda shows everybody's appointments.\n\nIt reminds you the day before and two hours before each appointment, a week before the next dose of a vaccine and two days before a treatment ends.\n\nThis is sensitive data: when you install it, consider keeping it on the home network only and share it only with whoever needs it.",
-  "changes": "First version.",
+  "description": "## What it is for\nTo keep the whole family's health in one place: doctor appointments with their reports, vaccines and each person's medication.\n\n## What you get\n- **Next appointments** of the person you choose at the top.\n- **Agenda**: everybody's appointments in a calendar.\n- **Medication**: what they are taking now, with the dosage.\n- **Vaccines**: their vaccine calendar, with batch and next dose.\n- **History**: past appointments with what was said and the report.\n- **Records**: blood type, allergies, health card and doctor of each person.\n\n## Notices\n- The day before and two hours before each appointment.\n- A week before the next dose of a vaccine.\n- Two days before a treatment ends.\n\n## Getting started\nCreate a record per person and choose it at the top: everything you add from there is theirs. This is sensitive data: consider keeping the app on the home network only and share it only with whoever needs it.",
+  "changes": "Screenshots and a fuller description.",
   "t": {
     "focus": "Person",
     "c.people": "People",

@@ -1,8 +1,8 @@
 {
   "name": "Menú semanal",
   "summary": "Planifica os xantares e as ceas da semana, garda as túas receitas e saca a lista da compra.",
-  "description": "En «Semana» ves os sete días co xantar e a cea: toca un oco para poñer un prato e, se queres, escolle unha das túas receitas. As receitas gardan ingredientes (un por liña), pasos, tempo e unha foto.\n\nO botón «Facer a lista da compra» xunta os ingredientes das receitas da semana, déixache quitar o que xa tes e engade o resto a «Compra», sen repetir o que xa estaba apuntado. Os sábados pola mañá lémbrache cantas cousas quedan por mercar.",
-  "changes": "Primeira versión.",
+  "description": "## Para que serve\nPara decidir que se come cada día da semana, ter as túas receitas a man e sacar a lista da compra sen escribila dúas veces.\n\n## O que verás\n- **Semana**: os sete días co xantar e a cea. Toca un oco libre para poñer un prato ou un ocupado para velo. Coas frechas pasas a outras semanas.\n- **Compra**: o que falta, ordenado por seccións do súper, cun botón para marcalo como mercado.\n- **Receitas**: as túas receitas con foto, ingredientes e pasos.\n- **Calendario** e **Xa mercado**: o menú de todo o mes e o que xa mercaches, para volver engadilo cun toque.\n\n## A lista da compra\nO botón «Facer a lista da compra» xunta os ingredientes das receitas da semana. Déixache quitar o que xa tes, non repite o que xa estaba apuntado e engade o resto a «Compra».\n\n## Avisos\n- Os sábados pola mañá, cantas cousas quedan por mercar.\n\n## Para comezar\nGarda dúas ou tres receitas cos seus ingredientes, un por liña. Despois vai a «Semana», enche os ocos e escolle a receita de cada prato.",
+  "changes": "Capturas de pantalla e unha descrición máis completa.",
   "t": {
     "c.recipes": "Receitas",
     "c.menu": "Menú",
@@ -74,6 +74,8 @@
     "cancel": "Cancelar",
     "added": "Engadidas á compra: {n}",
     "adding": "Engadindo…",
-    "failed": "Non se puido engadir. Volve tentalo."
+    "failed": "Non se puido engadir. Volve tentalo.",
+    "weekdays": "Luns,Martes,Mércores,Xoves,Venres,Sábado,Domingo",
+    "months": "xan,feb,mar,abr,mai,xuñ,xul,ago,set,out,nov,dec"
   }
 }

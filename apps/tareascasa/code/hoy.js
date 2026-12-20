@@ -2,7 +2,22 @@ const DAY = 86400000;
 const ctx = trebello.context;
 const locale = ctx.locale;
 const canDo = ctx.collections.hechas.can.create && ctx.collections.tareas.can.update;
-const dayDate = new Intl.DateTimeFormat(locale, { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+function dateFormat(options) {
+  if (Intl.DateTimeFormat.supportedLocalesOf([locale]).length) return new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' });
+  const days = T.weekdays.split(',');
+  const months = T.months.split(',');
+  return {
+    format(ms) {
+      const date = new Date(ms);
+      const day = days[(date.getUTCDay() + 6) % 7];
+      const month = months[date.getUTCMonth()];
+      if (options.weekday && options.day) return `${day.slice(0, 3)}, ${date.getUTCDate()} ${month}`;
+      if (options.weekday) return day;
+      return `${date.getUTCDate()} ${month}`;
+    },
+  };
+}
+const dayDate = dateFormat({ weekday: 'short', day: 'numeric', month: 'short' });
 
 const style = document.createElement('style');
 style.textContent = `
