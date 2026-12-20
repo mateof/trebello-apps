@@ -1,8 +1,8 @@
 {
   "name": "Colexio",
   "summary": "Horario, extraescolares, autorizacións, deberes e material de cada cativo.",
-  "description": "## Para que serve\nPara organizar o cole e as extraescolares de cada cativo: horario, quen leva e quen recolle, e todo o que hai que asinar, estudar, levar ou pagar.\n\n## O que verás\n- **Pendentes** do cativo que escollas arriba, por data.\n- **Semana**: o seu horario nunha columna por día, con quen recolle.\n- **Calendario**: as datas de todos os cativos.\n- **Extraescolares**: actividades, horarios e cotas nunha táboa.\n- **Cativos** e **Cotas**: as súas fichas e o que custan as actividades.\n\n## Avisos\n- A tarde antes de cada cousa con data.\n- Os domingos ás sete, cantas cousas quedan para a semana.\n\n## Para comezar\nCrea un cativo e escólleo arriba. Engade o seu horario (día, hora e quen leva e recolle) e apunta cada autorización, exame ou material en canto chegue a nota do cole. Cando estea feito, preme «Feito».",
-  "changes": "Capturas de pantalla e unha descrición máis completa.",
+  "description": "## Para que serve\nPara organizar o cole e as extraescolares de cada cativo: horario, quen leva e quen recolle, e todo o que hai que asinar, estudar, levar ou pagar.\n\n## O que verás\n- **Pendentes** do cativo que escollas arriba, por data.\n- **Semana**: o seu horario nunha columna por día, con quen recolle.\n- **Calendario**: as datas de todos os cativos.\n- **Extraescolares**: actividades, horarios e cotas nunha táboa.\n- **Cativos** e **Cotas**: as súas fichas e o que custan as actividades.\n\n## Avisos\n- Unha semana antes de cada exame, ás seis da tarde.\n- A tarde antes de cada cousa con data.\n- Podes apagalos ou cambiar cando saltan nos axustes da app, en «Avisos».\n- Os domingos ás sete, cantas cousas quedan para a semana.\n\n## Para comezar\nCrea un cativo e escólleo arriba. Engade o seu horario (día, hora e quen leva e recolle) e apunta cada autorización, exame ou material en canto chegue a nota do cole. Cando estea feito, preme «Feito».",
+  "changes": "Aviso de exame unha semana antes e o nome do cativo nos avisos.",
   "t": {
     "focus": "Cativo",
     "c.kids": "Cativos",
@@ -63,11 +63,14 @@
     "computed.todo": "Cousas pendentes",
     "card": "pendentes",
     "rules.tomorrow.name": "A tarde antes",
-    "rules.tomorrow.title": "Mañá: {{record.titulo}}",
+    "rules.tomorrow.title": "Mañá ({{record.peque}}): {{record.titulo}}",
     "rules.tomorrow.body": "{{record.tipo}} para o {{record.fecha}}.",
     "rules.sunday.name": "Resumo do domingo",
     "rules.sunday.title": "Pendentes do cole: {{count}}",
     "rules.sunday.body": "Repasa a semana en {{app.name}}.",
-    "f.timeHint": "Hora co formato 17:30."
+    "f.timeHint": "Hora co formato 17:30.",
+    "rules.examWeek.name": "Exame nunha semana",
+    "rules.examWeek.title": "Exame de {{record.peque}} o {{record.fecha}}",
+    "rules.examWeek.body": "{{record.titulo}}. Queda unha semana para preparar."
   }
 }

@@ -1,13 +1,211 @@
 {
-  "shots": ["proximas", "calendario", "gastos"],
+  "shots": [
+    "proximas",
+    "porcosa",
+    "gastos"
+  ],
   "records": [
-    { "ref": "car", "collection": "cosas", "data": { "nombre": { "es": "Coche familiar", "gl": "Coche familiar", "en": "Family car" }, "tipo": "%{v.car}", "modelo": "Skoda Octavia", "matricula": "1234 KLM" } },
-    { "ref": "boiler", "collection": "cosas", "data": { "nombre": { "es": "Caldera", "gl": "Caldeira", "en": "Boiler" }, "tipo": "%{v.boiler}", "modelo": "Vaillant ecoTEC" } },
-    { "ref": "wash", "collection": "cosas", "data": { "nombre": { "es": "Lavadora", "gl": "Lavadora", "en": "Washing machine" }, "tipo": "%{v.appliance}", "modelo": "Bosch Serie 6" } },
-    { "collection": "tareas", "data": { "titulo": "%{v.inspection}", "cosa": { "$ref": "car" }, "categoria": "%{v.inspection}", "proxima": { "$days": 12 }, "cada": 24, "coste": 4500 } },
-    { "collection": "tareas", "data": { "titulo": { "es": "Revisión de los 60.000 km", "gl": "Revisión dos 60.000 km", "en": "60,000 km service" }, "cosa": { "$ref": "car" }, "categoria": "%{v.service}", "proxima": { "$days": 34 }, "cada": 12, "coste": 28000, "proveedor": { "es": "Taller Hermanos García", "gl": "Taller Irmáns García", "en": "García Brothers Garage" } } },
-    { "collection": "tareas", "data": { "titulo": { "es": "Seguro del coche", "gl": "Seguro do coche", "en": "Car insurance" }, "cosa": { "$ref": "car" }, "categoria": "%{v.insurance}", "proxima": { "$days": 58 }, "cada": 12, "coste": 41000 } },
-    { "collection": "tareas", "data": { "titulo": { "es": "Revisión anual de la caldera", "gl": "Revisión anual da caldeira", "en": "Yearly boiler service" }, "cosa": { "$ref": "boiler" }, "categoria": "%{v.service}", "proxima": { "$days": 5 }, "cada": 12, "coste": 9500 } },
-    { "collection": "tareas", "data": { "titulo": { "es": "Fin de la garantía", "gl": "Fin da garantía", "en": "Warranty ends" }, "cosa": { "$ref": "wash" }, "categoria": "%{v.warranty}", "proxima": { "$days": 120 }, "cada": 0 } }
+    {
+      "ref": "car",
+      "collection": "cosas",
+      "data": {
+        "nombre": {
+          "es": "Coche familiar",
+          "gl": "Coche familiar",
+          "en": "Family car"
+        },
+        "tipo": "%{v.car}",
+        "modelo": "Skoda Octavia",
+        "matricula": "1234 KLM"
+      }
+    },
+    {
+      "ref": "moto",
+      "collection": "cosas",
+      "data": {
+        "nombre": {
+          "es": "Moto",
+          "gl": "Moto",
+          "en": "Motorbike"
+        },
+        "tipo": "%{v.motorbike}",
+        "modelo": "Honda PCX 125",
+        "matricula": "5678 MNP"
+      }
+    },
+    {
+      "ref": "boiler",
+      "collection": "cosas",
+      "data": {
+        "nombre": {
+          "es": "Caldera",
+          "gl": "Caldeira",
+          "en": "Boiler"
+        },
+        "tipo": "%{v.boiler}",
+        "modelo": "Vaillant ecoTEC"
+      }
+    },
+    {
+      "ref": "wash",
+      "collection": "cosas",
+      "data": {
+        "nombre": {
+          "es": "Lavadora",
+          "gl": "Lavadora",
+          "en": "Washing machine"
+        },
+        "tipo": "%{v.appliance}",
+        "modelo": "Bosch Serie 6"
+      }
+    },
+    {
+      "collection": "tareas",
+      "data": {
+        "titulo": "%{v.inspection}",
+        "cosa": {
+          "$ref": "car"
+        },
+        "categoria": "%{v.inspection}",
+        "proxima": {
+          "$days": 12
+        },
+        "cada": 24,
+        "coste": 4500
+      }
+    },
+    {
+      "collection": "tareas",
+      "data": {
+        "titulo": {
+          "es": "Revisión de los 60.000 km",
+          "gl": "Revisión dos 60.000 km",
+          "en": "60,000 km service"
+        },
+        "cosa": {
+          "$ref": "car"
+        },
+        "categoria": "%{v.service}",
+        "proxima": {
+          "$days": 34
+        },
+        "cada": 12,
+        "coste": 28000,
+        "proveedor": {
+          "es": "Taller Hermanos García",
+          "gl": "Taller Irmáns García",
+          "en": "García Brothers Garage"
+        }
+      }
+    },
+    {
+      "collection": "tareas",
+      "data": {
+        "titulo": {
+          "es": "Seguro del coche",
+          "gl": "Seguro do coche",
+          "en": "Car insurance"
+        },
+        "cosa": {
+          "$ref": "car"
+        },
+        "categoria": "%{v.insurance}",
+        "proxima": {
+          "$days": 58
+        },
+        "cada": 12,
+        "coste": 41000
+      }
+    },
+    {
+      "collection": "tareas",
+      "data": {
+        "titulo": {
+          "es": "Revisión anual de la caldera",
+          "gl": "Revisión anual da caldeira",
+          "en": "Yearly boiler service"
+        },
+        "cosa": {
+          "$ref": "boiler"
+        },
+        "categoria": "%{v.service}",
+        "proxima": {
+          "$days": 5
+        },
+        "cada": 12,
+        "coste": 9500
+      }
+    },
+    {
+      "collection": "tareas",
+      "data": {
+        "titulo": {
+          "es": "Fin de la garantía",
+          "gl": "Fin da garantía",
+          "en": "Warranty ends"
+        },
+        "cosa": {
+          "$ref": "wash"
+        },
+        "categoria": "%{v.warranty}",
+        "proxima": {
+          "$days": 120
+        },
+        "cada": 0
+      }
+    },
+    {
+      "collection": "tareas",
+      "data": {
+        "titulo": "%{v.inspection}",
+        "cosa": {
+          "$ref": "moto"
+        },
+        "categoria": "%{v.inspection}",
+        "proxima": {
+          "$days": 26
+        },
+        "cada": 24,
+        "coste": 3500
+      }
+    },
+    {
+      "collection": "tareas",
+      "data": {
+        "titulo": {
+          "es": "Seguro de la moto",
+          "gl": "Seguro da moto",
+          "en": "Motorbike insurance"
+        },
+        "cosa": {
+          "$ref": "moto"
+        },
+        "categoria": "%{v.insurance}",
+        "proxima": {
+          "$days": 19
+        },
+        "cada": 12,
+        "coste": 18000
+      }
+    },
+    {
+      "collection": "tareas",
+      "data": {
+        "titulo": {
+          "es": "Impuesto de circulación",
+          "gl": "Imposto de circulación",
+          "en": "Road tax"
+        },
+        "cosa": {
+          "$ref": "car"
+        },
+        "categoria": "%{v.tax}",
+        "proxima": {
+          "$days": 95
+        },
+        "cada": 12,
+        "coste": 12000
+      }
+    }
   ]
 }

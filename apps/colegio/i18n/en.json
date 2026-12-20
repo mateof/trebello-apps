@@ -1,8 +1,8 @@
 {
   "name": "School",
   "summary": "Timetable, after-school activities, permission slips, homework and supplies for each child.",
-  "description": "## What it is for\nTo organise school and after-school activities for each child: timetable, who drops off and picks up, and everything to sign, study, bring or pay.\n\n## What you get\n- **To do** for the child you choose at the top, by date.\n- **Week**: their timetable in one column per day, with who picks them up.\n- **Calendar**: the dates of all the children.\n- **After school**: activities, times and fees in a table.\n- **Children** and **Fees**: their records and what the activities cost.\n\n## Notices\n- The evening before anything with a date.\n- On Sundays at seven, how many things are left for the week.\n\n## Getting started\nCreate a child and choose it at the top. Add their timetable (day, time and who drops off and picks up) and note each permission slip, exam or supply as soon as the school note arrives. When it is done, press “Done”.",
-  "changes": "Screenshots and a fuller description.",
+  "description": "## What it is for\nTo organise school and after-school activities for each child: timetable, who drops off and picks up, and everything to sign, study, bring or pay.\n\n## What you get\n- **To do** for the child you choose at the top, by date.\n- **Week**: their timetable in one column per day, with who picks them up.\n- **Calendar**: the dates of all the children.\n- **After school**: activities, times and fees in a table.\n- **Children** and **Fees**: their records and what the activities cost.\n\n## Notices\n- A week before each exam, at six in the evening.\n- The evening before anything with a date.\n- You can switch them off or change when they fire in the app settings, under “Notices”.\n- On Sundays at seven, how many things are left for the week.\n\n## Getting started\nCreate a child and choose it at the top. Add their timetable (day, time and who drops off and picks up) and note each permission slip, exam or supply as soon as the school note arrives. When it is done, press “Done”.",
+  "changes": "Exam notice a week before and the child's name in notices.",
   "t": {
     "focus": "Child",
     "c.kids": "Children",
@@ -63,11 +63,14 @@
     "computed.todo": "Things to do",
     "card": "to do",
     "rules.tomorrow.name": "The evening before",
-    "rules.tomorrow.title": "Tomorrow: {{record.titulo}}",
+    "rules.tomorrow.title": "Tomorrow ({{record.peque}}): {{record.titulo}}",
     "rules.tomorrow.body": "{{record.tipo}} for {{record.fecha}}.",
     "rules.sunday.name": "Sunday summary",
     "rules.sunday.title": "School things to do: {{count}}",
     "rules.sunday.body": "Go over the week in {{app.name}}.",
-    "f.timeHint": "Time as 17:30."
+    "f.timeHint": "Time as 17:30.",
+    "rules.examWeek.name": "Exam in a week",
+    "rules.examWeek.title": "{{record.peque}} has an exam on {{record.fecha}}",
+    "rules.examWeek.body": "{{record.titulo}}. One week left to prepare."
   }
 }
