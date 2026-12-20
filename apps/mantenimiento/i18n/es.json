@@ -1,8 +1,8 @@
 {
   "name": "Mantenimiento",
   "summary": "ITV, revisiones, seguros y garantías de la casa y el coche, con aviso antes de que venzan.",
-  "description": "## Para qué sirve\nPara llevar al día todo lo que caduca o hay que revisar en casa y en el coche: la ITV, las revisiones, los seguros, las garantías y los impuestos, con las facturas a mano.\n\n## Lo que verás\n- **Próximos**: lo que toca antes, con cada cuánto se repite.\n- **Calendario**: las fechas de todo el año.\n- **Por tipo**: un tablero con una columna por categoría.\n- **Cosas**: el coche, la caldera o la lavadora, con su foto y su modelo.\n- **Gastos**: lo que vence en 30 días, lo vencido y lo gastado por categoría.\n\n## Avisos\n- Un mes antes de cada fecha, buen momento para pedir cita.\n- Una semana antes, como último recordatorio.\n- Puedes apagarlos o cambiar cuándo saltan en los ajustes de la app, en «Avisos».\n\n## Varios vehículos\nPuedes tener tantos coches, motos o aparatos como quieras: cada mantenimiento va con el suyo y los avisos dicen de cuál es. «Por cosa» los agrupa y en «Gastos» ves cuánto cuesta cada uno. Para montar el segundo coche, pulsa «Duplicar» en la ITV o el seguro del primero y cambia el vehículo y la fecha.\n\n## Para empezar\nDa de alta tus cosas y, para cada una, lo que hay que hacer con su próxima fecha y cada cuántos meses se repite (0 si es una sola vez). Adjunta la póliza o la factura. Al terminar, pulsa «Hecho»: se apuntan el coste y la fecha, y la próxima vez se calcula sola.",
-  "changes": "Varios vehículos: vista «Por cosa», gasto por cosa, botón «Duplicar» y avisos que dicen de qué vehículo es cada cosa.",
+  "description": "## Para qué sirve\nPara llevar al día todo lo que caduca o hay que revisar en casa y en el coche: la ITV, las revisiones, los seguros, las garantías y los impuestos, con las facturas a mano.\n\n## Lo que verás\n- **Próximos**: lo que toca antes, con cada cuánto se repite.\n- **Calendario**: las fechas de todo el año.\n- **Por tipo**: un tablero con una columna por categoría.\n- **Cosas**: el coche, la caldera o la lavadora, con su foto y su modelo.\n- **Gastos**: lo que vence en 30 días, lo vencido y lo gastado por categoría.\n\n## Avisos\n- Un mes antes de cada fecha, buen momento para pedir cita.\n- Una semana antes, como último recordatorio.\n- Si apuntas una cita con día y hora (la ITV a las 9:30, por ejemplo), el día antes y dos horas antes.\n- Puedes apagarlos o cambiar cuándo saltan en los ajustes de la app, en «Avisos».\n\n## Varios vehículos\nPuedes tener tantos coches, motos o aparatos como quieras: cada mantenimiento va con el suyo y los avisos dicen de cuál es. «Por cosa» los agrupa y en «Gastos» ves cuánto cuesta cada uno. Para montar el segundo coche, pulsa «Duplicar» en la ITV o el seguro del primero y cambia el vehículo y la fecha.\n\n## Para empezar\nDa de alta tus cosas y, para cada una, lo que hay que hacer con su próxima fecha y cada cuántos meses se repite (0 si es una sola vez). Adjunta la póliza o la factura. Al terminar, pulsa «Hecho»: se apuntan el coste y la fecha, y la próxima vez se calcula sola.",
+  "changes": "Citas con día y hora: campo «Cita», calendario de citas y avisos el día antes y dos horas antes.",
   "t": {
     "c.things": "Cosas",
     "c.tasks": "Mantenimientos",
@@ -63,6 +63,15 @@
     "rules.week.body": "Es el {{record.proxima}}.",
     "views.byThing": "Por cosa",
     "w.byThing": "Gasto por cosa",
-    "actions.duplicate": "Duplicar"
+    "actions.duplicate": "Duplicar",
+    "f.appointment": "Cita (día y hora)",
+    "f.appointmentHint": "Si tienes cita en la ITV, el taller o con la empresa. Es distinta de la fecha en que vence.",
+    "views.appointments": "Citas",
+    "rules.appointmentDay.name": "Cita mañana",
+    "rules.appointmentDay.title": "Mañana: {{record.titulo}} de {{record.cosa}}",
+    "rules.appointmentDay.body": "Cita el {{record.cita}}. {{record.proveedor}}",
+    "rules.appointmentSoon.name": "Cita en dos horas",
+    "rules.appointmentSoon.title": "En dos horas: {{record.titulo}} de {{record.cosa}}",
+    "rules.appointmentSoon.body": "Cita el {{record.cita}}. {{record.proveedor}}"
   }
 }

@@ -1,8 +1,8 @@
 {
   "name": "Maintenance",
   "summary": "Car inspections, services, insurance and warranties for your home and car, with a reminder before they are due.",
-  "description": "## What it is for\nTo keep on top of everything that expires or needs checking at home and in the car: inspections, services, insurance, warranties and taxes, with the invoices at hand.\n\n## What you get\n- **Coming up**: what is due first, with how often it repeats.\n- **Calendar**: the dates of the whole year.\n- **By kind**: a board with one column per category.\n- **Things**: the car, the boiler or the washing machine, with photo and model.\n- **Costs**: what is due in 30 days, what is overdue and the spending by category.\n\n## Notices\n- A month before each date, a good time to book it.\n- A week before, as a last reminder.\n- You can switch them off or change when they fire in the app settings, under “Notices”.\n\n## Several vehicles\nKeep as many cars, motorbikes or appliances as you like: each maintenance item belongs to one and notices say which. “By thing” groups them and “Costs” shows what each one costs. To set up a second car, press “Duplicate” on the first car's inspection or insurance and change the vehicle and the date.\n\n## Getting started\nAdd your things and, for each one, what has to be done with its next date and how many months apart it repeats (0 if it happens once). Attach the policy or the invoice. When it is done, press “Done”: the cost and the date are kept and the next date is worked out for you.",
-  "changes": "Several vehicles: a “By thing” view, cost by thing, a “Duplicate” button and notices that say which vehicle each item is for.",
+  "description": "## What it is for\nTo keep on top of everything that expires or needs checking at home and in the car: inspections, services, insurance, warranties and taxes, with the invoices at hand.\n\n## What you get\n- **Coming up**: what is due first, with how often it repeats.\n- **Calendar**: the dates of the whole year.\n- **By kind**: a board with one column per category.\n- **Things**: the car, the boiler or the washing machine, with photo and model.\n- **Costs**: what is due in 30 days, what is overdue and the spending by category.\n\n## Notices\n- A month before each date, a good time to book it.\n- A week before, as a last reminder.\n- If you note an appointment with day and time (the inspection at 9:30, for example), the day before and two hours before.\n- You can switch them off or change when they fire in the app settings, under “Notices”.\n\n## Several vehicles\nKeep as many cars, motorbikes or appliances as you like: each maintenance item belongs to one and notices say which. “By thing” groups them and “Costs” shows what each one costs. To set up a second car, press “Duplicate” on the first car's inspection or insurance and change the vehicle and the date.\n\n## Getting started\nAdd your things and, for each one, what has to be done with its next date and how many months apart it repeats (0 if it happens once). Attach the policy or the invoice. When it is done, press “Done”: the cost and the date are kept and the next date is worked out for you.",
+  "changes": "Appointments with day and time: an “Appointment” field, an appointments calendar and notices the day before and two hours before.",
   "t": {
     "c.things": "Things",
     "c.tasks": "Maintenance",
@@ -63,6 +63,15 @@
     "rules.week.body": "It is on {{record.proxima}}.",
     "views.byThing": "By thing",
     "w.byThing": "Cost by thing",
-    "actions.duplicate": "Duplicate"
+    "actions.duplicate": "Duplicate",
+    "f.appointment": "Appointment (day and time)",
+    "f.appointmentHint": "If you booked the inspection, the garage or the company. It is not the date it is due.",
+    "views.appointments": "Appointments",
+    "rules.appointmentDay.name": "Appointment tomorrow",
+    "rules.appointmentDay.title": "Tomorrow: {{record.titulo}} for {{record.cosa}}",
+    "rules.appointmentDay.body": "Appointment on {{record.cita}}. {{record.proveedor}}",
+    "rules.appointmentSoon.name": "Appointment in two hours",
+    "rules.appointmentSoon.title": "In two hours: {{record.titulo}} for {{record.cosa}}",
+    "rules.appointmentSoon.body": "Appointment on {{record.cita}}. {{record.proveedor}}"
   }
 }
