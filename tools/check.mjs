@@ -47,6 +47,7 @@ for (const id of appIds()) {
   if (app.id !== id || !APP_ID.test(id)) fail(where, 'app.json id must match the folder and use only a-z and 0-9');
   if (!SEMVER.test(app.release ?? '')) fail(where, 'release must be X.Y.Z');
   if (!SEMVER.test(app.minTrebello ?? '')) fail(where, 'minTrebello must be X.Y.Z');
+  if (app.sdk !== undefined && !/^\d{1,3}\.\d{1,3}$/.test(app.sdk)) fail(where, 'sdk must be major.minor, for example 1.0');
   if (!/^[a-z][a-z0-9-]{0,47}$/.test(app.type ?? '')) fail(where, 'type is missing');
   if (!ICON.test(app.icon ?? '')) fail(where, 'icon must be a Lucide name in kebab-case');
   if (!COLORS.includes(app.color)) fail(where, `color must be one of ${COLORS.join(', ')}`);
@@ -116,9 +117,14 @@ for (const id of appIds()) {
       const texts = i18n[locale];
       const raw = translate(definition, texts.t ?? {}, `${id}/${locale}`);
       const code = (raw.code ?? []).map(({ file, strings, ...rest }) => (file ? { ...rest, source: `${strings ? `const T = ${JSON.stringify(texts.ui ?? {})};\n` : ''}${readFileSync(join(entry.dir, file), 'utf8')}` } : rest));
-      const full = { ...raw, formatVersion: 1, type: app.type, name: texts.name, description: texts.summary, icon: app.icon, color: app.color, ...(code.length ? { code } : {}) };
+      const full = { ...raw, formatVersion: 1, type: app.type, name: texts.name, description: texts.summary, icon: app.icon, color: app.color, ...(code.length ? { code } : {}), ...(app.sdk ? { sdk: app.sdk } : {}) };
       const result = deep.validateDefinition(full);
       if (!result.ok) for (const issue of result.issues.slice(0, 20)) fail(`${where} (${locale})`, `${issue.path}: ${issue.message}`);
+      const packaged = rules.map((rule) => ({ id: rule.id, spec: translate(rule.spec, texts.t ?? {}, id) }));
+      if (result.ok && deep.requiredTrebello) {
+        const needed = deep.requiredTrebello(result.definition, packaged);
+        if (compare(app.minTrebello, needed.version) < 0) fail(`${where} (${locale})`, `minTrebello is ${app.minTrebello} but the app uses ${needed.because.map((item) => item.feature).join(', ')}, which needs ${needed.version}`);
+      }
       for (const rule of rules) {
         const spec = translate(rule.spec, texts.t ?? {}, id);
         const template = Object.fromEntries(Object.entries(rule.spec.template ?? {}).map(([part, value]) => [part, Object.fromEntries(locales.map((code2) => [code2, translate(value, i18n[code2].t ?? {}, id)]))]));

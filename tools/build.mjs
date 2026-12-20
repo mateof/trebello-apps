@@ -77,6 +77,7 @@ for (const id of appIds()) {
       icon: app.icon,
       color: app.color,
       code: codeOf({ code: raw.code, ui: texts.ui }, locale, entry.dir),
+      ...(app.sdk ? { sdk: app.sdk } : {}),
     };
     if (!definition.code.length) delete definition.code;
     const rules = rulesOf(entry, locale);
@@ -130,6 +131,7 @@ for (const id of appIds()) {
     id,
     release: app.release,
     minTrebello: app.minTrebello,
+    ...(app.sdk ? { sdk: app.sdk } : {}),
     type: app.type,
     icon: app.icon,
     color: app.color,

@@ -37,7 +37,7 @@ La clave pública está en [`keys/catalog.pub.json`](keys/catalog.pub.json). Su 
 
 ```
 apps/<id>/
-  app.json          id, versión (X.Y.Z), versión mínima de Trebello, icono, color, categoría
+  app.json          id, versión (X.Y.Z), versión mínima de Trebello, SDK que necesita (opcional), icono, color, categoría
   definition.json   la definición de la app, con textos traducibles %{clave}
   rules.json        reglas de aviso que vienen con la app (opcional)
   code/*.js         código de las vistas a medida y de las tareas (opcional)
@@ -59,7 +59,7 @@ tools/              comprobación, construcción y firma, sin dependencias
 
 ```
 npm run check                          # estructura, traducciones completas, tamaños
-TREBELLO_DIR=../Trebello npm run check # además, valida cada definición y regla con Trebello
+TREBELLO_DIR=../Trebello npm run check # además, valida cada definición y regla con Trebello y comprueba que minTrebello cubre lo que usa
 npm run build:test                     # construye en dist/ firmando con una clave desechable
 ```
 
