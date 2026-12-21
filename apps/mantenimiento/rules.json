@@ -84,5 +84,29 @@
       },
       "priority": "high"
     }
+  },
+  {
+    "id": "km",
+    "spec": {
+      "name": "%{rules.km.name}",
+      "enabled": true,
+      "trigger": {
+        "kind": "record",
+        "collection": "tareas",
+        "on": [
+          "update"
+        ],
+        "when": "estado == '%{v.pending}' && kmRestantes != null && kmRestantes <= 1000",
+        "edge": true
+      },
+      "recipients": {
+        "owner": true
+      },
+      "template": {
+        "title": "%{rules.km.title}",
+        "body": "%{rules.km.body}"
+      },
+      "priority": "high"
+    }
   }
 ]
