@@ -1,7 +1,7 @@
 {
   "id": "mantenimiento",
-  "release": "1.2.0",
-  "minTrebello": "0.5.1",
+  "release": "1.3.0",
+  "minTrebello": "0.9.0",
   "type": "custom",
   "icon": "wrench",
   "color": "orange",

@@ -2,6 +2,7 @@
   "shots": [
     "proximas",
     "porcosa",
+    "historial",
     "gastos"
   ],
   "records": [
@@ -16,7 +17,14 @@
         },
         "tipo": "%{v.car}",
         "modelo": "Skoda Octavia",
-        "matricula": "1234 KLM"
+        "matricula": "1234 KLM",
+        "kmActual": 84200,
+        "kmFecha": {
+          "$days": -20
+        },
+        "matriculacion": {
+          "$days": -2400
+        }
       }
     },
     {
@@ -30,7 +38,11 @@
         },
         "tipo": "%{v.motorbike}",
         "modelo": "Honda PCX 125",
-        "matricula": "5678 MNP"
+        "matricula": "5678 MNP",
+        "kmActual": 12650,
+        "kmFecha": {
+          "$days": -40
+        }
       }
     },
     {
@@ -74,6 +86,11 @@
         "coste": 4500,
         "cita": {
           "$hours": 248.5
+        },
+        "resultado": "%{v.passed}",
+        "km": 71300,
+        "ultima": {
+          "$days": -718
         }
       }
     },
@@ -98,7 +115,16 @@
           "es": "Taller Hermanos García",
           "gl": "Taller Irmáns García",
           "en": "García Brothers Garage"
-        }
+        },
+        "cadaKm": 15000,
+        "km": 75100,
+        "proximaKm": 90000,
+        "kmRestantes": 5800,
+        "trabajos": [
+          "Aceite",
+          "Filtros",
+          "Pastillas de freno"
+        ]
       }
     },
     {
@@ -117,7 +143,12 @@
           "$days": 58
         },
         "cada": 12,
-        "coste": 41000
+        "coste": 41000,
+        "poliza": "AU-2291-0457",
+        "modalidad": "%{v.fullExcess}",
+        "asistencia": "+34 900 100 200",
+        "renovacion": true,
+        "proveedor": "Mapfre"
       }
     },
     {
@@ -188,7 +219,10 @@
           "$days": 19
         },
         "cada": 12,
-        "coste": 18000
+        "coste": 18000,
+        "poliza": "MO-1180-3321",
+        "modalidad": "%{v.thirdPlus}",
+        "renovacion": true
       }
     },
     {
@@ -207,7 +241,171 @@
           "$days": 95
         },
         "cada": 12,
-        "coste": 12000
+        "coste": 12000,
+        "domiciliado": true,
+        "renovacion": true
+      }
+    },
+    {
+      "collection": "historial",
+      "data": {
+        "titulo": {
+          "es": "Revisión de los 45.000 km",
+          "gl": "Revisión dos 45.000 km",
+          "en": "45,000 km service"
+        },
+        "cosa": {
+          "$ref": "car"
+        },
+        "categoria": "%{v.service}",
+        "fecha": {
+          "$days": -320
+        },
+        "coste": 26500,
+        "km": 60100
+      }
+    },
+    {
+      "collection": "historial",
+      "data": {
+        "titulo": "%{v.inspection}",
+        "cosa": {
+          "$ref": "car"
+        },
+        "categoria": "%{v.inspection}",
+        "fecha": {
+          "$days": -718
+        },
+        "coste": 4500,
+        "km": 71300
+      }
+    },
+    {
+      "collection": "historial",
+      "data": {
+        "titulo": {
+          "es": "Cambio de batería",
+          "gl": "Cambio de batería",
+          "en": "New battery"
+        },
+        "cosa": {
+          "$ref": "car"
+        },
+        "categoria": "%{v.repair}",
+        "fecha": {
+          "$days": -150
+        },
+        "coste": 13900,
+        "km": 79800
+      }
+    },
+    {
+      "collection": "historial",
+      "data": {
+        "titulo": {
+          "es": "Seguro del coche",
+          "gl": "Seguro do coche",
+          "en": "Car insurance"
+        },
+        "cosa": {
+          "$ref": "car"
+        },
+        "categoria": "%{v.insurance}",
+        "fecha": {
+          "$days": -300
+        },
+        "coste": 39800
+      }
+    },
+    {
+      "collection": "historial",
+      "data": {
+        "titulo": {
+          "es": "Seguro de la moto",
+          "gl": "Seguro da moto",
+          "en": "Motorbike insurance"
+        },
+        "cosa": {
+          "$ref": "moto"
+        },
+        "categoria": "%{v.insurance}",
+        "fecha": {
+          "$days": -346
+        },
+        "coste": 17200
+      }
+    },
+    {
+      "collection": "historial",
+      "data": {
+        "titulo": {
+          "es": "Revisión de la moto",
+          "gl": "Revisión da moto",
+          "en": "Motorbike service"
+        },
+        "cosa": {
+          "$ref": "moto"
+        },
+        "categoria": "%{v.service}",
+        "fecha": {
+          "$days": -90
+        },
+        "coste": 9800,
+        "km": 11900
+      }
+    },
+    {
+      "collection": "historial",
+      "data": {
+        "titulo": {
+          "es": "Revisión anual de la caldera",
+          "gl": "Revisión anual da caldeira",
+          "en": "Yearly boiler service"
+        },
+        "cosa": {
+          "$ref": "boiler"
+        },
+        "categoria": "%{v.service}",
+        "fecha": {
+          "$days": -360
+        },
+        "coste": 9200
+      }
+    },
+    {
+      "collection": "historial",
+      "data": {
+        "titulo": {
+          "es": "Impuesto de circulación",
+          "gl": "Imposto de circulación",
+          "en": "Road tax"
+        },
+        "cosa": {
+          "$ref": "car"
+        },
+        "categoria": "%{v.tax}",
+        "fecha": {
+          "$days": -270
+        },
+        "coste": 11800
+      }
+    },
+    {
+      "collection": "historial",
+      "data": {
+        "titulo": {
+          "es": "Limpieza de la tapicería",
+          "gl": "Limpeza da tapicería",
+          "en": "Upholstery cleaning"
+        },
+        "cosa": {
+          "$ref": "car"
+        },
+        "categoria": "%{v.cleaning}",
+        "fecha": {
+          "$days": -45
+        },
+        "coste": 6000
       }
     }
   ]

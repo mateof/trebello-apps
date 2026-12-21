@@ -42,7 +42,8 @@
         "matricula": {
           "type": "string",
           "label": "%{f.plate}",
-          "maxLength": 20
+          "maxLength": 20,
+          "showWhen": "tipo == '%{v.car}' || tipo == '%{v.motorbike}'"
         },
         "comprado": {
           "type": "datetime",
@@ -61,6 +62,26 @@
           "type": "text",
           "label": "%{f.notes}",
           "maxLength": 4000
+        },
+        "kmActual": {
+          "type": "integer",
+          "label": "%{f.kmNow}",
+          "description": "%{f.kmNowHint}",
+          "min": 0,
+          "max": 2000000,
+          "showWhen": "tipo == '%{v.car}' || tipo == '%{v.motorbike}'"
+        },
+        "kmFecha": {
+          "type": "datetime",
+          "format": "date",
+          "label": "%{f.kmDate}",
+          "showWhen": "tipo == '%{v.car}' || tipo == '%{v.motorbike}'"
+        },
+        "matriculacion": {
+          "type": "datetime",
+          "format": "date",
+          "label": "%{f.registered}",
+          "showWhen": "tipo == '%{v.car}' || tipo == '%{v.motorbike}'"
         }
       },
       "search": [
@@ -139,6 +160,37 @@
           "min": 0,
           "max": 240
         },
+        "cadaKm": {
+          "type": "integer",
+          "label": "%{f.everyKm}",
+          "description": "%{f.everyKmHint}",
+          "min": 0,
+          "max": 200000,
+          "showWhen": "categoria == '%{v.service}' || categoria == '%{v.inspection}'"
+        },
+        "km": {
+          "type": "integer",
+          "label": "%{f.km}",
+          "description": "%{f.kmHint}",
+          "min": 0,
+          "max": 2000000,
+          "showWhen": "categoria == '%{v.service}' || categoria == '%{v.inspection}' || categoria == '%{v.repair}'"
+        },
+        "proximaKm": {
+          "type": "integer",
+          "label": "%{f.nextKm}",
+          "min": 0,
+          "max": 2000000,
+          "showWhen": "categoria == '%{v.service}' || categoria == '%{v.inspection}'"
+        },
+        "kmRestantes": {
+          "type": "integer",
+          "label": "%{f.kmLeft}",
+          "description": "%{f.kmLeftHint}",
+          "min": -2000000,
+          "max": 2000000,
+          "showWhen": "categoria == '%{v.service}' || categoria == '%{v.inspection}'"
+        },
         "ultima": {
           "type": "datetime",
           "format": "date",
@@ -163,6 +215,91 @@
           "label": "%{f.cost}",
           "currency": "EUR",
           "min": 0
+        },
+        "resultado": {
+          "type": "enum",
+          "label": "%{f.result}",
+          "values": [
+            "%{v.passed}",
+            "%{v.minor}",
+            "%{v.failed}",
+            "%{v.negative}"
+          ],
+          "valueColors": {
+            "%{v.passed}": "green",
+            "%{v.minor}": "amber",
+            "%{v.failed}": "orange",
+            "%{v.negative}": "rose"
+          },
+          "showWhen": "categoria == '%{v.inspection}'"
+        },
+        "defectos": {
+          "type": "text",
+          "label": "%{f.defects}",
+          "maxLength": 2000,
+          "showWhen": "categoria == '%{v.inspection}'"
+        },
+        "trabajos": {
+          "type": "array",
+          "of": "string",
+          "label": "%{f.jobs}",
+          "description": "%{f.jobsHint}",
+          "maxLength": 30,
+          "showWhen": "categoria == '%{v.service}' || categoria == '%{v.repair}'"
+        },
+        "averia": {
+          "type": "text",
+          "label": "%{f.fault}",
+          "maxLength": 2000,
+          "showWhen": "categoria == '%{v.repair}'"
+        },
+        "garantiaHasta": {
+          "type": "datetime",
+          "format": "date",
+          "label": "%{f.repairWarranty}",
+          "showWhen": "categoria == '%{v.repair}'"
+        },
+        "poliza": {
+          "type": "string",
+          "label": "%{f.policy}",
+          "maxLength": 60,
+          "showWhen": "categoria == '%{v.insurance}'"
+        },
+        "modalidad": {
+          "type": "enum",
+          "label": "%{f.cover}",
+          "values": [
+            "%{v.thirdParty}",
+            "%{v.thirdPlus}",
+            "%{v.fullCover}",
+            "%{v.fullExcess}"
+          ],
+          "showWhen": "categoria == '%{v.insurance}'"
+        },
+        "asistencia": {
+          "type": "string",
+          "format": "phone",
+          "label": "%{f.assistance}",
+          "maxLength": 40,
+          "showWhen": "categoria == '%{v.insurance}'"
+        },
+        "renovacion": {
+          "type": "boolean",
+          "label": "%{f.autoRenew}",
+          "default": false,
+          "showWhen": "categoria == '%{v.insurance}' || categoria == '%{v.tax}'"
+        },
+        "serie": {
+          "type": "string",
+          "label": "%{f.serial}",
+          "maxLength": 80,
+          "showWhen": "categoria == '%{v.warranty}'"
+        },
+        "domiciliado": {
+          "type": "boolean",
+          "label": "%{f.directDebit}",
+          "default": false,
+          "showWhen": "categoria == '%{v.tax}'"
         },
         "proveedor": {
           "type": "string",
@@ -189,8 +326,103 @@
       "search": [
         "titulo",
         "proveedor",
-        "notas"
+        "notas",
+        "cosa",
+        "categoria",
+        "poliza"
       ]
+    },
+    "historial": {
+      "label": "%{c.history}",
+      "icon": "history",
+      "titleField": "titulo",
+      "fields": {
+        "titulo": {
+          "type": "string",
+          "label": "%{f.title}",
+          "required": true,
+          "maxLength": 160
+        },
+        "tarea": {
+          "type": "relation",
+          "label": "%{f.task}",
+          "collection": "tareas"
+        },
+        "cosa": {
+          "type": "relation",
+          "label": "%{f.thing}",
+          "collection": "cosas"
+        },
+        "categoria": {
+          "type": "enum",
+          "label": "%{f.category}",
+          "values": [
+            "%{v.inspection}",
+            "%{v.service}",
+            "%{v.insurance}",
+            "%{v.warranty}",
+            "%{v.tax}",
+            "%{v.cleaning}",
+            "%{v.repair}",
+            "%{v.other}"
+          ],
+          "valueColors": {
+            "%{v.inspection}": "blue",
+            "%{v.service}": "orange",
+            "%{v.insurance}": "teal",
+            "%{v.warranty}": "violet",
+            "%{v.tax}": "rose",
+            "%{v.cleaning}": "sky",
+            "%{v.repair}": "amber",
+            "%{v.other}": "slate"
+          },
+          "valueIcons": {
+            "%{v.inspection}": "clipboard-check",
+            "%{v.service}": "wrench",
+            "%{v.insurance}": "shield",
+            "%{v.warranty}": "badge-check",
+            "%{v.tax}": "landmark",
+            "%{v.cleaning}": "sparkles",
+            "%{v.repair}": "hammer",
+            "%{v.other}": "circle-dot"
+          }
+        },
+        "fecha": {
+          "type": "datetime",
+          "format": "date",
+          "label": "%{f.date}",
+          "required": true
+        },
+        "km": {
+          "type": "integer",
+          "label": "%{f.km}",
+          "min": 0,
+          "max": 2000000
+        },
+        "coste": {
+          "type": "money",
+          "label": "%{f.cost}",
+          "currency": "EUR",
+          "min": 0
+        },
+        "proveedor": {
+          "type": "string",
+          "label": "%{f.provider}",
+          "maxLength": 120
+        },
+        "notas": {
+          "type": "text",
+          "label": "%{f.notes}",
+          "maxLength": 4000
+        }
+      },
+      "search": [
+        "titulo",
+        "proveedor",
+        "notas",
+        "cosa"
+      ],
+      "order": "-fecha"
     }
   },
   "views": [
@@ -209,12 +441,17 @@
       "fields": [
         "proxima",
         "cita",
+        "kmRestantes",
         "categoria",
         "cada"
       ],
       "actions": [
         "hecho",
         "duplicar"
+      ],
+      "filters": [
+        "categoria",
+        "cosa"
       ]
     },
     {
@@ -228,7 +465,11 @@
       },
       "dateField": "proxima",
       "title": "titulo",
-      "colorField": "categoria"
+      "colorField": "categoria",
+      "filters": [
+        "categoria",
+        "cosa"
+      ]
     },
     {
       "id": "citas",
@@ -241,7 +482,11 @@
       },
       "dateField": "cita",
       "title": "titulo",
-      "colorField": "categoria"
+      "colorField": "categoria",
+      "filters": [
+        "categoria",
+        "cosa"
+      ]
     },
     {
       "id": "porcosa",
@@ -258,8 +503,13 @@
         "titulo",
         "categoria",
         "proxima",
+        "kmRestantes",
         "cita",
         "coste"
+      ],
+      "filters": [
+        "categoria",
+        "cosa"
       ]
     },
     {
@@ -277,6 +527,9 @@
         "proxima",
         "cita",
         "cosa"
+      ],
+      "filters": [
+        "cosa"
       ]
     },
     {
@@ -291,7 +544,8 @@
       "fields": [
         "tipo",
         "modelo",
-        "matricula"
+        "matricula",
+        "kmActual"
       ]
     },
     {
@@ -316,7 +570,7 @@
           "id": "total",
           "label": "%{w.total}",
           "kind": "metric",
-          "collection": "tareas",
+          "collection": "historial",
           "metric": {
             "op": "sum",
             "field": "coste"
@@ -324,10 +578,23 @@
           "format": "money"
         },
         {
+          "id": "porMes",
+          "label": "%{w.byMonth}",
+          "kind": "line",
+          "collection": "historial",
+          "metric": {
+            "op": "sum",
+            "field": "coste"
+          },
+          "groupBy": "fecha",
+          "by": "month",
+          "format": "money"
+        },
+        {
           "id": "porTipo",
           "label": "%{w.byCategory}",
-          "kind": "bar",
-          "collection": "tareas",
+          "kind": "donut",
+          "collection": "historial",
           "metric": {
             "op": "sum",
             "field": "coste"
@@ -339,14 +606,48 @@
           "id": "porCosa",
           "label": "%{w.byThing}",
           "kind": "bar",
-          "collection": "tareas",
+          "collection": "historial",
           "metric": {
             "op": "sum",
             "field": "coste"
           },
           "groupBy": "cosa",
           "format": "money"
+        },
+        {
+          "id": "porAnio",
+          "label": "%{w.byYear}",
+          "kind": "bar",
+          "collection": "historial",
+          "metric": {
+            "op": "sum",
+            "field": "coste"
+          },
+          "groupBy": "fecha",
+          "by": "year",
+          "format": "money"
         }
+      ]
+    },
+    {
+      "id": "historial",
+      "type": "table",
+      "label": "%{views.history}",
+      "icon": "history",
+      "collection": "historial",
+      "order": "-fecha",
+      "columns": [
+        "fecha",
+        "titulo",
+        "cosa",
+        "categoria",
+        "km",
+        "coste",
+        "proveedor"
+      ],
+      "filters": [
+        "categoria",
+        "cosa"
       ]
     },
     {
@@ -361,10 +662,15 @@
         "cosa",
         "categoria",
         "proxima",
-        "cita",
+        "proximaKm",
         "ultima",
         "cada",
         "coste",
+        "estado"
+      ],
+      "filters": [
+        "categoria",
+        "cosa",
         "estado"
       ]
     }
@@ -378,6 +684,7 @@
       "collection": "tareas",
       "fields": [
         "coste",
+        "km",
         "proveedor",
         "notas"
       ],
@@ -388,8 +695,11 @@
         "proxima": {
           "$expr": "cada > 0 ? addMonths(today(), cada) : proxima"
         },
+        "proximaKm": {
+          "$expr": "cadaKm > 0 && km > 0 ? km + cadaKm : null"
+        },
         "estado": {
-          "$expr": "cada > 0 ? '%{v.pending}' : '%{v.done}'"
+          "$expr": "cada > 0 || cadaKm > 0 ? '%{v.pending}' : '%{v.done}'"
         },
         "cita": null
       },
@@ -419,5 +729,76 @@
     "kind": "computed",
     "computed": "pronto",
     "label": "%{card}"
-  }
+  },
+  "code": [
+    {
+      "id": "km",
+      "name": "%{code.km}",
+      "file": "code/km.js",
+      "strings": true
+    }
+  ],
+  "tasks": [
+    {
+      "id": "kmCosa",
+      "name": "%{tasks.kmThing}",
+      "description": "%{tasks.kmThingHint}",
+      "module": "km",
+      "triggers": {
+        "onRecord": {
+          "collection": "cosas",
+          "events": [
+            "update"
+          ]
+        }
+      },
+      "grant": {
+        "collections": {
+          "cosas": {
+            "read": "all",
+            "update": "all"
+          },
+          "tareas": {
+            "read": "all",
+            "update": "all"
+          },
+          "historial": {
+            "create": "all",
+            "read": "all"
+          }
+        }
+      }
+    },
+    {
+      "id": "kmTarea",
+      "name": "%{tasks.kmTask}",
+      "description": "%{tasks.kmTaskHint}",
+      "module": "km",
+      "triggers": {
+        "onRecord": {
+          "collection": "tareas",
+          "events": [
+            "create",
+            "update"
+          ]
+        }
+      },
+      "grant": {
+        "collections": {
+          "cosas": {
+            "read": "all",
+            "update": "all"
+          },
+          "tareas": {
+            "read": "all",
+            "update": "all"
+          },
+          "historial": {
+            "create": "all",
+            "read": "all"
+          }
+        }
+      }
+    }
+  ]
 }
