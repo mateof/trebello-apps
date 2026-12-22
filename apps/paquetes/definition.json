@@ -1,0 +1,184 @@
+{
+  "collections": {
+    "envios": {
+      "label": "%{c.parcels}",
+      "icon": "package",
+      "titleField": "descripcion",
+      "fields": {
+        "descripcion": {
+          "type": "string",
+          "label": "%{f.what}",
+          "required": true,
+          "maxLength": 160
+        },
+        "numero": {
+          "type": "string",
+          "label": "%{f.number}",
+          "required": true,
+          "maxLength": 60
+        },
+        "tienda": {
+          "type": "string",
+          "label": "%{f.shop}",
+          "maxLength": 120
+        },
+        "estado": {
+          "type": "enum",
+          "label": "%{f.status}",
+          "values": [
+            "%{v.registered}",
+            "%{v.transit}",
+            "%{v.pickup}",
+            "%{v.delivery}",
+            "%{v.delivered}",
+            "%{v.problem}",
+            "%{v.unknown}"
+          ],
+          "default": "%{v.registered}",
+          "valueColors": {
+            "%{v.registered}": "slate",
+            "%{v.transit}": "sky",
+            "%{v.pickup}": "violet",
+            "%{v.delivery}": "amber",
+            "%{v.delivered}": "green",
+            "%{v.problem}": "rose",
+            "%{v.unknown}": "slate"
+          },
+          "valueIcons": {
+            "%{v.registered}": "clipboard-list",
+            "%{v.transit}": "truck",
+            "%{v.pickup}": "store",
+            "%{v.delivery}": "map-pin",
+            "%{v.delivered}": "package-check",
+            "%{v.problem}": "triangle-alert",
+            "%{v.unknown}": "circle-help"
+          }
+        },
+        "transportista": {
+          "type": "string",
+          "label": "%{f.carrier}",
+          "maxLength": 120
+        },
+        "ultimoEvento": {
+          "type": "text",
+          "label": "%{f.lastEvent}",
+          "maxLength": 1000
+        },
+        "ultimaFecha": {
+          "type": "datetime",
+          "label": "%{f.lastDate}"
+        },
+        "entregado": {
+          "type": "datetime",
+          "label": "%{f.deliveredAt}"
+        },
+        "seguido": {
+          "type": "boolean",
+          "label": "%{f.tracked}",
+          "default": false,
+          "hidden": true
+        }
+      },
+      "search": [
+        "descripcion",
+        "numero",
+        "tienda"
+      ]
+    }
+  },
+  "views": [
+    {
+      "id": "encamino",
+      "type": "list",
+      "label": "%{views.active}",
+      "icon": "truck",
+      "collection": "envios",
+      "where": {
+        "estado": {
+          "$ne": "%{v.delivered}"
+        }
+      },
+      "order": "-ultimaFecha",
+      "title": "descripcion",
+      "subtitle": "ultimoEvento",
+      "fields": [
+        "estado",
+        "transportista",
+        "numero"
+      ]
+    },
+    {
+      "id": "entregados",
+      "type": "list",
+      "label": "%{views.delivered}",
+      "icon": "package-check",
+      "collection": "envios",
+      "where": {
+        "estado": "%{v.delivered}"
+      },
+      "order": "-entregado",
+      "title": "descripcion",
+      "subtitle": "tienda",
+      "fields": [
+        "entregado",
+        "numero"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "seguimiento",
+      "connector": "track17",
+      "label": "%{slot.track}",
+      "description": "%{slot.trackHint}",
+      "operations": [
+        "register",
+        "info"
+      ]
+    }
+  ],
+  "code": [
+    {
+      "id": "seguir",
+      "name": "%{code.track}",
+      "file": "code/seguir.js",
+      "strings": true
+    }
+  ],
+  "tasks": [
+    {
+      "id": "seguir",
+      "name": "%{task.track}",
+      "description": "%{task.trackHint}",
+      "module": "seguir",
+      "triggers": {
+        "schedule": {
+          "every": 120,
+          "window": {
+            "start": "08:00",
+            "end": "22:00"
+          },
+          "timeZone": "Europe/Madrid"
+        },
+        "manual": true,
+        "onRecord": {
+          "collection": "envios",
+          "events": [
+            "create"
+          ]
+        }
+      },
+      "grant": {
+        "collections": {
+          "envios": {
+            "read": "all",
+            "update": "all"
+          }
+        }
+      },
+      "connections": [
+        "seguimiento"
+      ]
+    }
+  ]
+}

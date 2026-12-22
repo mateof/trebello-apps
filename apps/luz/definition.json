@@ -1,0 +1,93 @@
+{
+  "collections": {
+    "precios": {
+      "label": "%{c.prices}",
+      "icon": "tag",
+      "titleField": "franja",
+      "fields": {
+        "fecha": { "type": "datetime", "label": "%{f.hour}", "required": true },
+        "franja": { "type": "string", "label": "%{f.slot}", "required": true, "maxLength": 40 },
+        "precio": { "type": "number", "label": "%{f.price}", "required": true, "min": 0 },
+        "nivel": {
+          "type": "enum",
+          "label": "%{f.level}",
+          "values": ["%{v.cheap}", "%{v.normal}", "%{v.expensive}"],
+          "valueColors": { "%{v.cheap}": "green", "%{v.normal}": "slate", "%{v.expensive}": "rose" },
+          "valueIcons": { "%{v.cheap}": "thumbs-up", "%{v.normal}": "minus", "%{v.expensive}": "triangle-alert" }
+        },
+        "hora": { "type": "integer", "label": "%{f.hourOfDay}", "min": 0, "max": 23, "hidden": true },
+        "clave": { "type": "string", "label": "%{f.key}", "maxLength": 40, "hidden": true }
+      }
+    },
+    "dias": {
+      "label": "%{c.days}",
+      "icon": "calendar-days",
+      "titleField": "fecha",
+      "fields": {
+        "fecha": { "type": "datetime", "format": "date", "label": "%{f.day}", "required": true },
+        "kwh": { "type": "number", "label": "%{f.kwh}", "min": 0 },
+        "coste": { "type": "money", "label": "%{f.cost}", "currency": "EUR", "min": 0 },
+        "precioMedio": { "type": "number", "label": "%{f.average}", "min": 0 },
+        "cups": { "type": "string", "label": "%{f.cups}", "maxLength": 30 },
+        "clave": { "type": "string", "label": "%{f.key}", "maxLength": 60, "hidden": true }
+      }
+    },
+    "horas": {
+      "label": "%{c.hours}",
+      "icon": "clock",
+      "titleField": "franja",
+      "fields": {
+        "hora": { "type": "integer", "label": "%{f.hourOfDay}", "required": true, "min": 0, "max": 23 },
+        "franja": { "type": "string", "label": "%{f.slot}", "maxLength": 40 },
+        "kwh": { "type": "number", "label": "%{f.kwhAverage}", "min": 0 },
+        "precio": { "type": "number", "label": "%{f.priceAverage}", "min": 0 }
+      }
+    }
+  },
+  "views": [
+    { "id": "proximas", "type": "list", "label": "%{views.next}", "icon": "clock", "collection": "precios", "where": { "fecha": { "$gte": { "$var": "now" } } }, "order": "fecha", "title": "franja", "subtitle": "precio", "fields": ["nivel"] },
+    { "id": "baratas", "type": "list", "label": "%{views.cheap}", "icon": "thumbs-up", "collection": "precios", "where": { "fecha": { "$gte": { "$var": "now" } }, "nivel": "%{v.cheap}" }, "order": "fecha", "title": "franja", "subtitle": "precio" },
+    {
+      "id": "consumo",
+      "type": "stats",
+      "label": "%{views.usage}",
+      "icon": "chart-column",
+      "widgets": [
+        { "id": "kwhMes", "label": "%{w.kwh}", "kind": "metric", "collection": "dias", "metric": { "op": "sum", "field": "kwh" } },
+        { "id": "costeTotal", "label": "%{w.cost}", "kind": "metric", "collection": "dias", "metric": { "op": "sum", "field": "coste" }, "format": "money" },
+        { "id": "porDia", "label": "%{w.byDay}", "kind": "line", "collection": "dias", "metric": { "op": "sum", "field": "kwh" }, "groupBy": "fecha", "by": "day" },
+        { "id": "costeMes", "label": "%{w.costByMonth}", "kind": "bar", "collection": "dias", "metric": { "op": "sum", "field": "coste" }, "groupBy": "fecha", "by": "month", "format": "money" },
+        { "id": "porHora", "label": "%{w.byHour}", "kind": "bar", "collection": "horas", "metric": { "op": "sum", "field": "kwh" }, "groupBy": "hora" }
+      ]
+    },
+    { "id": "dias", "type": "table", "label": "%{views.days}", "icon": "calendar-days", "collection": "dias", "order": "-fecha", "columns": ["fecha", "kwh", "coste", "precioMedio"] }
+  ],
+  "connections": [
+    { "id": "precios", "connector": "ree-pvpc", "label": "%{slot.prices}", "description": "%{slot.pricesHint}", "operations": ["prices"] },
+    { "id": "distribuidora", "connector": "datadis", "label": "%{slot.datadis}", "description": "%{slot.datadisHint}", "operations": ["supplies", "consumption"], "optional": true }
+  ],
+  "code": [
+    { "id": "precios", "name": "%{code.prices}", "file": "code/precios.js", "strings": true },
+    { "id": "consumo", "name": "%{code.usage}", "file": "code/consumo.js", "strings": true }
+  ],
+  "tasks": [
+    {
+      "id": "precios",
+      "name": "%{task.prices}",
+      "description": "%{task.pricesHint}",
+      "module": "precios",
+      "triggers": { "schedule": { "cron": "40 20 * * *", "timeZone": "Europe/Madrid" }, "manual": true },
+      "grant": { "collections": { "precios": { "read": "all", "create": "all", "update": "all", "delete": "all" } } },
+      "connections": ["precios"]
+    },
+    {
+      "id": "consumo",
+      "name": "%{task.usage}",
+      "description": "%{task.usageHint}",
+      "module": "consumo",
+      "triggers": { "schedule": { "cron": "15 8 * * *", "timeZone": "Europe/Madrid" }, "manual": true },
+      "grant": { "collections": { "dias": { "read": "all", "create": "all", "update": "all" }, "horas": { "read": "all", "create": "all", "update": "all" } } },
+      "connections": ["precios", "distribuidora"]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "name": "Family calendar",
+  "summary": "The whole family's calendars in one place: Google, iCloud, Nextcloud and Outlook together, with a reminder an hour before.",
+  "description": "## What it is for\nTo see in one place what everyone has on, even if some use Google, others an iPhone and others Outlook. No sharing calendars between accounts and nothing to install on the phones.\n\n## What you will see\n- **Calendar**: the week or month with everyone's events, each source in its own colour.\n- **Upcoming**: what is next, with time, place and the calendar it comes from. Filter by source.\n\n## Notifications\n- One hour before every timed event.\n\n## What it needs\nAt least one of these connections, all optional:\n- **Google Calendar**: the calendars you have selected in Google.\n- **CalDAV calendar**: iCloud (with an app-specific password), Nextcloud, Fastmail or any CalDAV server. Repeating events are expanded in the app.\n- **Microsoft 365**: the Outlook calendar.\n\nCreate the connections in Administration, Connections, and choose each one in the app administration. It updates every half hour, from 6 in the morning to 11:30 at night, with events from yesterday to 45 days ahead. It is read only: changes are made in each calendar.",
+  "changes": "First version.",
+  "t": {
+    "c.events": "Events",
+    "f.title": "What",
+    "f.start": "Starts",
+    "f.end": "Ends",
+    "f.allDay": "All day",
+    "f.place": "Where",
+    "f.calendar": "Calendar",
+    "f.source": "Source",
+    "f.key": "Key",
+    "v.google": "Google",
+    "v.caldav": "CalDAV",
+    "v.outlook": "Outlook",
+    "views.calendar": "Calendar",
+    "views.next": "Upcoming",
+    "slot.google": "Google Calendar",
+    "slot.googleHint": "The calendars of a Google account. Optional.",
+    "slot.caldav": "iCloud, Nextcloud or another CalDAV",
+    "slot.caldavHint": "A CalDAV account, such as iCloud or Nextcloud. Optional.",
+    "slot.outlook": "Outlook (Microsoft 365)",
+    "slot.outlookHint": "The calendar of a Microsoft account. Optional.",
+    "code.sync": "Gather the calendars",
+    "task.sync": "Gather the calendars",
+    "task.syncHint": "Brings the events from yesterday to 45 days ahead from each connected calendar and removes the deleted ones.",
+    "rules.soon.name": "One hour before",
+    "rules.soon.title": "In one hour: {{record.titulo}}",
+    "rules.soon.body": "{{record.lugar}}"
+  },
+  "ui": {
+    "untitled": "Untitled",
+    "google": "Google",
+    "caldav": "CalDAV",
+    "outlook": "Outlook"
+  }
+}

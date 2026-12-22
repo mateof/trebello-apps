@@ -1,0 +1,10 @@
+{
+  "id": "quevemos",
+  "release": "1.0.0",
+  "minTrebello": "0.15.0",
+  "type": "custom",
+  "icon": "popcorn",
+  "color": "rose",
+  "category": "collect",
+  "tags": ["familia", "cine", "series", "jellyfin", "plex"]
+}

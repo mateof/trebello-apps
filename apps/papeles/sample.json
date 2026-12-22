@@ -1,0 +1,187 @@
+{
+  "shots": [
+    "documentos",
+    "reglas"
+  ],
+  "records": [
+    {
+      "ref": "luz",
+      "collection": "reglas",
+      "data": {
+        "nombre": {
+          "es": "Facturas de la luz",
+          "gl": "Facturas da luz",
+          "en": "Electricity bills"
+        },
+        "busqueda": "from:facturas@example.org",
+        "etiquetas": {
+          "es": "Facturas, Luz",
+          "gl": "Facturas, Luz",
+          "en": "Bills, Electricity"
+        },
+        "activa": true
+      }
+    },
+    {
+      "ref": "nomina",
+      "collection": "reglas",
+      "data": {
+        "nombre": {
+          "es": "Nóminas",
+          "gl": "Nóminas",
+          "en": "Payslips"
+        },
+        "busqueda": "from:rrhh@example.org subject:nómina",
+        "etiquetas": {
+          "es": "Nóminas",
+          "gl": "Nóminas",
+          "en": "Payslips"
+        },
+        "activa": true
+      }
+    },
+    {
+      "ref": "seguro",
+      "collection": "reglas",
+      "data": {
+        "nombre": {
+          "es": "Seguro del coche",
+          "gl": "Seguro do coche",
+          "en": "Car insurance"
+        },
+        "busqueda": "from:seguros@example.org",
+        "etiquetas": {
+          "es": "Seguros",
+          "gl": "Seguros",
+          "en": "Insurance"
+        },
+        "activa": false
+      }
+    },
+    {
+      "collection": "documentos",
+      "data": {
+        "asunto": {
+          "es": "Tu factura de diciembre",
+          "gl": "A túa factura de decembro",
+          "en": "Your December bill"
+        },
+        "remitente": "Luz <facturas@example.org>",
+        "fecha": {
+          "$days": -2
+        },
+        "fichero": "factura-2026-12.pdf",
+        "regla": {
+          "$ref": "luz"
+        },
+        "estado": "%{v.sent}",
+        "detalle": {
+          "es": "En la cola de Paperless (3f2a…).",
+          "gl": "Na cola de Paperless (3f2a…).",
+          "en": "Queued in Paperless (3f2a…)."
+        },
+        "clave": "m0|0"
+      }
+    },
+    {
+      "collection": "documentos",
+      "data": {
+        "asunto": {
+          "es": "Nómina diciembre",
+          "gl": "Nómina decembro",
+          "en": "December payslip"
+        },
+        "remitente": "RRHH <rrhh@example.org>",
+        "fecha": {
+          "$days": -6
+        },
+        "fichero": "nomina_12.pdf",
+        "regla": {
+          "$ref": "nomina"
+        },
+        "estado": "%{v.sent}",
+        "detalle": {
+          "es": "En la cola de Paperless (91bc…).",
+          "gl": "Na cola de Paperless (91bc…).",
+          "en": "Queued in Paperless (91bc…)."
+        },
+        "clave": "m1|0"
+      }
+    },
+    {
+      "collection": "documentos",
+      "data": {
+        "asunto": {
+          "es": "Tu factura de noviembre",
+          "gl": "A túa factura de novembro",
+          "en": "Your November bill"
+        },
+        "remitente": "Luz <facturas@example.org>",
+        "fecha": {
+          "$days": -33
+        },
+        "fichero": "factura-2026-11.pdf",
+        "regla": {
+          "$ref": "luz"
+        },
+        "estado": "%{v.sent}",
+        "detalle": {
+          "es": "En la cola de Paperless (77d0…).",
+          "gl": "Na cola de Paperless (77d0…).",
+          "en": "Queued in Paperless (77d0…)."
+        },
+        "clave": "m2|0"
+      }
+    },
+    {
+      "collection": "documentos",
+      "data": {
+        "asunto": {
+          "es": "Tu factura de noviembre",
+          "gl": "A túa factura de novembro",
+          "en": "Your November bill"
+        },
+        "remitente": "Luz <facturas@example.org>",
+        "fecha": {
+          "$days": -33
+        },
+        "fichero": "logo.png",
+        "regla": {
+          "$ref": "luz"
+        },
+        "estado": "%{v.skipped}",
+        "detalle": {
+          "es": "No es un documento (image/x-icon).",
+          "gl": "Non é un documento (image/x-icon).",
+          "en": "Not a document (image/x-icon)."
+        },
+        "clave": "m3|0"
+      }
+    },
+    {
+      "collection": "documentos",
+      "data": {
+        "asunto": {
+          "es": "Nómina noviembre",
+          "gl": "Nómina novembro",
+          "en": "November payslip"
+        },
+        "remitente": "RRHH <rrhh@example.org>",
+        "fecha": {
+          "$days": -36
+        },
+        "fichero": "nomina_11.pdf",
+        "regla": {
+          "$ref": "nomina"
+        },
+        "estado": "%{v.failed}",
+        "detalle": {
+          "es": "paperless_503",
+          "gl": "paperless_503",
+          "en": "paperless_503"
+        },
+        "clave": "m4|0"
+      }
+    }
+  ]
+}

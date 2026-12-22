@@ -1,0 +1,296 @@
+{
+  "collections": {
+    "ajustes": {
+      "label": "%{c.settings}",
+      "icon": "settings",
+      "titleField": "nombre",
+      "fields": {
+        "nombre": {
+          "type": "string",
+          "label": "%{f.placeName}",
+          "required": true,
+          "maxLength": 120
+        },
+        "municipio": {
+          "type": "string",
+          "label": "%{f.town}",
+          "description": "%{f.townHint}",
+          "required": true,
+          "maxLength": 5,
+          "minLength": 5
+        },
+        "lluvia": {
+          "type": "integer",
+          "label": "%{f.rainLimit}",
+          "description": "%{f.rainLimitHint}",
+          "default": 40,
+          "min": 0,
+          "max": 100
+        },
+        "calor": {
+          "type": "integer",
+          "label": "%{f.heat}",
+          "description": "%{f.heatHint}",
+          "default": 20,
+          "min": -10,
+          "max": 45
+        },
+        "minutos": {
+          "type": "integer",
+          "label": "%{f.minutes}",
+          "default": 15,
+          "min": 1,
+          "max": 120
+        },
+        "automatico": {
+          "type": "boolean",
+          "label": "%{f.auto}",
+          "description": "%{f.autoHint}",
+          "default": false
+        },
+        "salida": {
+          "type": "integer",
+          "label": "%{f.output}",
+          "description": "%{f.outputHint}",
+          "default": 0,
+          "min": 0,
+          "max": 7
+        }
+      }
+    },
+    "dias": {
+      "label": "%{c.forecast}",
+      "icon": "cloud-sun",
+      "titleField": "cielo",
+      "fields": {
+        "fecha": {
+          "type": "datetime",
+          "format": "date",
+          "label": "%{f.day}",
+          "required": true
+        },
+        "cielo": {
+          "type": "string",
+          "label": "%{f.sky}",
+          "maxLength": 120
+        },
+        "maxima": {
+          "type": "integer",
+          "label": "%{f.max}"
+        },
+        "minima": {
+          "type": "integer",
+          "label": "%{f.min}"
+        },
+        "lluvia": {
+          "type": "integer",
+          "label": "%{f.rain}",
+          "min": 0,
+          "max": 100
+        },
+        "regar": {
+          "type": "boolean",
+          "label": "%{f.water}",
+          "default": false
+        },
+        "motivo": {
+          "type": "string",
+          "label": "%{f.why}",
+          "maxLength": 300
+        },
+        "clave": {
+          "type": "string",
+          "label": "%{f.key}",
+          "maxLength": 20,
+          "hidden": true
+        }
+      }
+    },
+    "riegos": {
+      "label": "%{c.waterings}",
+      "icon": "droplets",
+      "titleField": "resultado",
+      "fields": {
+        "fecha": {
+          "type": "datetime",
+          "label": "%{f.when}",
+          "required": true
+        },
+        "minutos": {
+          "type": "integer",
+          "label": "%{f.minutes}",
+          "min": 0
+        },
+        "modo": {
+          "type": "enum",
+          "label": "%{f.mode}",
+          "values": [
+            "%{v.auto}",
+            "%{v.manual}"
+          ],
+          "valueColors": {
+            "%{v.auto}": "green",
+            "%{v.manual}": "sky"
+          },
+          "valueIcons": {
+            "%{v.auto}": "timer",
+            "%{v.manual}": "hand"
+          }
+        },
+        "resultado": {
+          "type": "string",
+          "label": "%{f.result}",
+          "maxLength": 300
+        }
+      }
+    }
+  },
+  "views": [
+    {
+      "id": "prevision",
+      "type": "list",
+      "label": "%{views.forecast}",
+      "icon": "cloud-sun",
+      "collection": "dias",
+      "where": {
+        "fecha": {
+          "$gte": {
+            "$var": "today"
+          }
+        }
+      },
+      "order": "fecha",
+      "title": "cielo",
+      "subtitle": "motivo",
+      "fields": [
+        "fecha",
+        "lluvia",
+        "maxima",
+        "minima",
+        "regar"
+      ]
+    },
+    {
+      "id": "riegos",
+      "type": "table",
+      "label": "%{views.waterings}",
+      "icon": "droplets",
+      "collection": "riegos",
+      "order": "-fecha",
+      "columns": [
+        "fecha",
+        "minutos",
+        "modo",
+        "resultado"
+      ]
+    },
+    {
+      "id": "ajustes",
+      "type": "list",
+      "label": "%{views.settings}",
+      "icon": "settings",
+      "collection": "ajustes",
+      "title": "nombre",
+      "subtitle": "municipio",
+      "fields": [
+        "lluvia",
+        "calor",
+        "minutos",
+        "automatico"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "tiempo",
+      "connector": "aemet",
+      "label": "%{slot.weather}",
+      "description": "%{slot.weatherHint}",
+      "operations": [
+        "forecast.daily",
+        "data"
+      ]
+    },
+    {
+      "id": "valvula",
+      "connector": "shelly",
+      "label": "%{slot.valve}",
+      "description": "%{slot.valveHint}",
+      "operations": [
+        "switch.set"
+      ],
+      "optional": true
+    }
+  ],
+  "code": [
+    {
+      "id": "prevision",
+      "name": "%{code.forecast}",
+      "file": "code/prevision.js",
+      "strings": true
+    },
+    {
+      "id": "regar",
+      "name": "%{code.water}",
+      "file": "code/regar.js",
+      "strings": true
+    }
+  ],
+  "tasks": [
+    {
+      "id": "prevision",
+      "name": "%{task.forecast}",
+      "description": "%{task.forecastHint}",
+      "module": "prevision",
+      "triggers": {
+        "schedule": {
+          "cron": "30 6 * * *",
+          "timeZone": "Europe/Madrid"
+        },
+        "manual": true
+      },
+      "grant": {
+        "collections": {
+          "ajustes": {
+            "read": "all"
+          },
+          "dias": {
+            "read": "all",
+            "create": "all",
+            "update": "all",
+            "delete": "all"
+          },
+          "riegos": {
+            "create": "all"
+          }
+        }
+      },
+      "connections": [
+        "tiempo",
+        "valvula"
+      ]
+    },
+    {
+      "id": "regar",
+      "name": "%{task.water}",
+      "description": "%{task.waterHint}",
+      "module": "regar",
+      "triggers": {
+        "manual": true
+      },
+      "grant": {
+        "collections": {
+          "ajustes": {
+            "read": "all"
+          },
+          "riegos": {
+            "create": "all"
+          }
+        }
+      },
+      "connections": [
+        "valvula"
+      ]
+    }
+  ]
+}

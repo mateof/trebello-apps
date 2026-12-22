@@ -1,0 +1,10 @@
+{
+  "id": "luz",
+  "release": "1.0.0",
+  "minTrebello": "0.15.0",
+  "type": "custom",
+  "icon": "zap",
+  "color": "amber",
+  "category": "money",
+  "tags": ["casa", "luz", "energía", "datadis", "pvpc"]
+}

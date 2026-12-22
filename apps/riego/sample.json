@@ -1,0 +1,199 @@
+{
+  "shots": [
+    "prevision",
+    "riegos"
+  ],
+  "records": [
+    {
+      "collection": "ajustes",
+      "data": {
+        "nombre": {
+          "es": "Jardín",
+          "gl": "Xardín",
+          "en": "Garden"
+        },
+        "municipio": "28079",
+        "lluvia": 40,
+        "calor": 20,
+        "minutos": 15,
+        "automatico": true,
+        "salida": 0
+      }
+    },
+    {
+      "collection": "dias",
+      "data": {
+        "fecha": {
+          "$days": 0
+        },
+        "cielo": {
+          "es": "Despejado",
+          "gl": "Despexado",
+          "en": "Clear"
+        },
+        "maxima": 29,
+        "minima": 16,
+        "lluvia": 5,
+        "regar": true,
+        "motivo": {
+          "es": "Lluvia 5 %, máxima 29 °C.",
+          "gl": "Chuvia 5 %, máxima 29 °C.",
+          "en": "Rain 5 %, high 29 °C."
+        },
+        "clave": "d0"
+      }
+    },
+    {
+      "collection": "dias",
+      "data": {
+        "fecha": {
+          "$days": 1
+        },
+        "cielo": {
+          "es": "Poco nuboso",
+          "gl": "Pouco nubrado",
+          "en": "Partly cloudy"
+        },
+        "maxima": 27,
+        "minima": 15,
+        "lluvia": 10,
+        "regar": true,
+        "motivo": {
+          "es": "Lluvia 10 %, máxima 27 °C.",
+          "gl": "Chuvia 10 %, máxima 27 °C.",
+          "en": "Rain 10 %, high 27 °C."
+        },
+        "clave": "d1"
+      }
+    },
+    {
+      "collection": "dias",
+      "data": {
+        "fecha": {
+          "$days": 2
+        },
+        "cielo": {
+          "es": "Nuboso",
+          "gl": "Nubrado",
+          "en": "Cloudy"
+        },
+        "maxima": 24,
+        "minima": 14,
+        "lluvia": 35,
+        "regar": false,
+        "motivo": {
+          "es": "Mañana hay un 70 % de probabilidad de lluvia.",
+          "gl": "Mañá hai un 70 % de probabilidade de chuvia.",
+          "en": "There is a 70 % chance of rain tomorrow."
+        },
+        "clave": "d2"
+      }
+    },
+    {
+      "collection": "dias",
+      "data": {
+        "fecha": {
+          "$days": 3
+        },
+        "cielo": {
+          "es": "Lluvia",
+          "gl": "Chuvia",
+          "en": "Rain"
+        },
+        "maxima": 19,
+        "minima": 12,
+        "lluvia": 70,
+        "regar": false,
+        "motivo": {
+          "es": "Hoy hay un 70 % de probabilidad de lluvia.",
+          "gl": "Hoxe hai un 70 % de probabilidade de chuvia.",
+          "en": "There is a 70 % chance of rain today."
+        },
+        "clave": "d3"
+      }
+    },
+    {
+      "collection": "dias",
+      "data": {
+        "fecha": {
+          "$days": 4
+        },
+        "cielo": {
+          "es": "Intervalos nubosos",
+          "gl": "Intervalos nubrados",
+          "en": "Cloudy spells"
+        },
+        "maxima": 22,
+        "minima": 11,
+        "lluvia": 20,
+        "regar": true,
+        "motivo": {
+          "es": "Lluvia 20 %, máxima 22 °C.",
+          "gl": "Chuvia 20 %, máxima 22 °C.",
+          "en": "Rain 20 %, high 22 °C."
+        },
+        "clave": "d4"
+      }
+    },
+    {
+      "collection": "riegos",
+      "data": {
+        "fecha": {
+          "$hours": 7
+        },
+        "minutos": 15,
+        "modo": "%{v.auto}",
+        "resultado": {
+          "es": "Riego abierto 15 minutos.",
+          "gl": "Rega aberta 15 minutos.",
+          "en": "Watering on for 15 minutes."
+        }
+      }
+    },
+    {
+      "collection": "riegos",
+      "data": {
+        "fecha": {
+          "$hours": -17
+        },
+        "minutos": 15,
+        "modo": "%{v.auto}",
+        "resultado": {
+          "es": "Riego abierto 15 minutos.",
+          "gl": "Rega aberta 15 minutos.",
+          "en": "Watering on for 15 minutes."
+        }
+      }
+    },
+    {
+      "collection": "riegos",
+      "data": {
+        "fecha": {
+          "$hours": -41
+        },
+        "minutos": 10,
+        "modo": "%{v.manual}",
+        "resultado": {
+          "es": "Riego abierto 10 minutos.",
+          "gl": "Rega aberta 10 minutos.",
+          "en": "Watering on for 10 minutes."
+        }
+      }
+    },
+    {
+      "collection": "riegos",
+      "data": {
+        "fecha": {
+          "$hours": -89
+        },
+        "minutos": 15,
+        "modo": "%{v.auto}",
+        "resultado": {
+          "es": "Riego abierto 15 minutos.",
+          "gl": "Rega aberta 15 minutos.",
+          "en": "Watering on for 15 minutes."
+        }
+      }
+    }
+  ]
+}

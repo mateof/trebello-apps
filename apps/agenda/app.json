@@ -1,0 +1,10 @@
+{
+  "id": "agenda",
+  "release": "1.0.0",
+  "minTrebello": "0.15.0",
+  "type": "custom",
+  "icon": "calendar-heart",
+  "color": "violet",
+  "category": "organize",
+  "tags": ["familia", "calendario", "google", "icloud", "outlook"]
+}

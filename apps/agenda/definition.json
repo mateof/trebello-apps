@@ -1,0 +1,187 @@
+{
+  "collections": {
+    "eventos": {
+      "label": "%{c.events}",
+      "icon": "calendar-days",
+      "titleField": "titulo",
+      "fields": {
+        "titulo": {
+          "type": "string",
+          "label": "%{f.title}",
+          "required": true,
+          "maxLength": 300
+        },
+        "inicio": {
+          "type": "datetime",
+          "label": "%{f.start}",
+          "required": true
+        },
+        "fin": {
+          "type": "datetime",
+          "label": "%{f.end}"
+        },
+        "todoElDia": {
+          "type": "boolean",
+          "label": "%{f.allDay}",
+          "default": false
+        },
+        "lugar": {
+          "type": "string",
+          "label": "%{f.place}",
+          "maxLength": 300
+        },
+        "calendario": {
+          "type": "string",
+          "label": "%{f.calendar}",
+          "maxLength": 120
+        },
+        "origen": {
+          "type": "enum",
+          "label": "%{f.source}",
+          "values": [
+            "%{v.google}",
+            "%{v.caldav}",
+            "%{v.outlook}"
+          ],
+          "valueColors": {
+            "%{v.google}": "blue",
+            "%{v.caldav}": "slate",
+            "%{v.outlook}": "sky"
+          },
+          "valueIcons": {
+            "%{v.google}": "calendar",
+            "%{v.caldav}": "cloud",
+            "%{v.outlook}": "mail"
+          }
+        },
+        "clave": {
+          "type": "string",
+          "label": "%{f.key}",
+          "maxLength": 300,
+          "hidden": true
+        }
+      },
+      "search": [
+        "titulo",
+        "lugar",
+        "calendario"
+      ]
+    }
+  },
+  "views": [
+    {
+      "id": "semana",
+      "type": "calendar",
+      "label": "%{views.calendar}",
+      "icon": "calendar-days",
+      "collection": "eventos",
+      "dateField": "inicio",
+      "endField": "fin",
+      "title": "titulo",
+      "colorField": "origen"
+    },
+    {
+      "id": "proximos",
+      "type": "list",
+      "label": "%{views.next}",
+      "icon": "calendar-clock",
+      "collection": "eventos",
+      "where": {
+        "fin": {
+          "$gte": {
+            "$var": "now"
+          }
+        }
+      },
+      "order": "inicio",
+      "title": "titulo",
+      "subtitle": "lugar",
+      "fields": [
+        "inicio",
+        "calendario",
+        "origen"
+      ],
+      "filters": [
+        "origen"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "google",
+      "connector": "google-calendar",
+      "label": "%{slot.google}",
+      "description": "%{slot.googleHint}",
+      "operations": [
+        "calendars",
+        "events.list"
+      ],
+      "optional": true
+    },
+    {
+      "id": "caldav",
+      "connector": "caldav",
+      "label": "%{slot.caldav}",
+      "description": "%{slot.caldavHint}",
+      "operations": [
+        "principal",
+        "home",
+        "calendars",
+        "events"
+      ],
+      "optional": true
+    },
+    {
+      "id": "outlook",
+      "connector": "microsoft-graph",
+      "label": "%{slot.outlook}",
+      "description": "%{slot.outlookHint}",
+      "operations": [
+        "calendar.view"
+      ],
+      "optional": true
+    }
+  ],
+  "code": [
+    {
+      "id": "sincronizar",
+      "name": "%{code.sync}",
+      "file": "code/sincronizar.js",
+      "strings": true
+    }
+  ],
+  "tasks": [
+    {
+      "id": "sincronizar",
+      "name": "%{task.sync}",
+      "description": "%{task.syncHint}",
+      "module": "sincronizar",
+      "triggers": {
+        "schedule": {
+          "every": 30,
+          "window": {
+            "start": "06:00",
+            "end": "23:30"
+          },
+          "timeZone": "Europe/Madrid"
+        },
+        "manual": true
+      },
+      "grant": {
+        "collections": {
+          "eventos": {
+            "read": "all",
+            "create": "all",
+            "update": "all",
+            "delete": "all"
+          }
+        }
+      },
+      "connections": [
+        "google",
+        "caldav",
+        "outlook"
+      ]
+    }
+  ]
+}

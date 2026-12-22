@@ -1,0 +1,24 @@
+[
+  {
+    "id": "failed",
+    "spec": {
+      "name": "%{rules.failed.name}",
+      "enabled": true,
+      "trigger": {
+        "kind": "record",
+        "collection": "documentos",
+        "on": [
+          "create"
+        ],
+        "when": "estado == '%{v.failed}'"
+      },
+      "recipients": {
+        "owner": true
+      },
+      "template": {
+        "title": "%{rules.failed.title}",
+        "body": "%{rules.failed.body}"
+      }
+    }
+  }
+]

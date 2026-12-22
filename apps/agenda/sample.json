@@ -1,0 +1,250 @@
+{
+  "shots": [
+    "semana",
+    "proximos"
+  ],
+  "records": [
+    {
+      "collection": "eventos",
+      "data": {
+        "titulo": {
+          "es": "Dentista de Leo",
+          "gl": "Dentista do Leo",
+          "en": "Leo's dentist"
+        },
+        "inicio": {
+          "$hours": 33
+        },
+        "fin": {
+          "$hours": 34
+        },
+        "todoElDia": false,
+        "calendario": "Mateo",
+        "origen": "%{v.google}",
+        "clave": "google33",
+        "lugar": {
+          "es": "Clínica Sonrisas",
+          "gl": "Clínica Sonrisas",
+          "en": "Sonrisas clinic"
+        }
+      }
+    },
+    {
+      "collection": "eventos",
+      "data": {
+        "titulo": {
+          "es": "Reunión de equipo",
+          "gl": "Reunión de equipo",
+          "en": "Team meeting"
+        },
+        "inicio": {
+          "$hours": 34
+        },
+        "fin": {
+          "$hours": 35
+        },
+        "todoElDia": false,
+        "calendario": "Outlook",
+        "origen": "%{v.outlook}",
+        "clave": "outlook34",
+        "lugar": "Teams"
+      }
+    },
+    {
+      "collection": "eventos",
+      "data": {
+        "titulo": {
+          "es": "Fútbol",
+          "gl": "Fútbol",
+          "en": "Football"
+        },
+        "inicio": {
+          "$hours": 42
+        },
+        "fin": {
+          "$hours": 43.5
+        },
+        "todoElDia": false,
+        "calendario": {
+          "es": "Casa",
+          "gl": "Casa",
+          "en": "Home"
+        },
+        "origen": "%{v.caldav}",
+        "clave": "caldav42",
+        "lugar": {
+          "es": "Polideportivo",
+          "gl": "Polideportivo",
+          "en": "Sports centre"
+        }
+      }
+    },
+    {
+      "collection": "eventos",
+      "data": {
+        "titulo": {
+          "es": "Excursión del cole",
+          "gl": "Excursión do cole",
+          "en": "School trip"
+        },
+        "inicio": {
+          "$hours": 48
+        },
+        "fin": {
+          "$hours": 72
+        },
+        "todoElDia": true,
+        "calendario": {
+          "es": "Colegio",
+          "gl": "Colexio",
+          "en": "School"
+        },
+        "origen": "%{v.google}",
+        "clave": "google48"
+      }
+    },
+    {
+      "collection": "eventos",
+      "data": {
+        "titulo": {
+          "es": "Cena con los abuelos",
+          "gl": "Cea cos avós",
+          "en": "Dinner with the grandparents"
+        },
+        "inicio": {
+          "$hours": 68
+        },
+        "fin": {
+          "$hours": 70.5
+        },
+        "todoElDia": false,
+        "calendario": {
+          "es": "Casa",
+          "gl": "Casa",
+          "en": "Home"
+        },
+        "origen": "%{v.caldav}",
+        "clave": "caldav68",
+        "lugar": "A Coruña"
+      }
+    },
+    {
+      "collection": "eventos",
+      "data": {
+        "titulo": {
+          "es": "Yoga",
+          "gl": "Ioga",
+          "en": "Yoga"
+        },
+        "inicio": {
+          "$hours": 81
+        },
+        "fin": {
+          "$hours": 82
+        },
+        "todoElDia": false,
+        "calendario": "Sara",
+        "origen": "%{v.google}",
+        "clave": "google81"
+      }
+    },
+    {
+      "collection": "eventos",
+      "data": {
+        "titulo": {
+          "es": "Revisión del coche",
+          "gl": "Revisión do coche",
+          "en": "Car service"
+        },
+        "inicio": {
+          "$hours": 82
+        },
+        "fin": {
+          "$hours": 84
+        },
+        "todoElDia": false,
+        "calendario": "Outlook",
+        "origen": "%{v.outlook}",
+        "clave": "outlook82",
+        "lugar": {
+          "es": "Taller Ruiz",
+          "gl": "Taller Ruiz",
+          "en": "Ruiz garage"
+        }
+      }
+    },
+    {
+      "collection": "eventos",
+      "data": {
+        "titulo": {
+          "es": "Fútbol",
+          "gl": "Fútbol",
+          "en": "Football"
+        },
+        "inicio": {
+          "$hours": 90
+        },
+        "fin": {
+          "$hours": 91.5
+        },
+        "todoElDia": false,
+        "calendario": {
+          "es": "Casa",
+          "gl": "Casa",
+          "en": "Home"
+        },
+        "origen": "%{v.caldav}",
+        "clave": "caldav90",
+        "lugar": {
+          "es": "Polideportivo",
+          "gl": "Polideportivo",
+          "en": "Sports centre"
+        }
+      }
+    },
+    {
+      "collection": "eventos",
+      "data": {
+        "titulo": {
+          "es": "Cumpleaños de Sara",
+          "gl": "Aniversario de Sara",
+          "en": "Sara's birthday"
+        },
+        "inicio": {
+          "$hours": 120
+        },
+        "fin": {
+          "$hours": 144
+        },
+        "todoElDia": true,
+        "calendario": "Sara",
+        "origen": "%{v.google}",
+        "clave": "google120"
+      }
+    },
+    {
+      "collection": "eventos",
+      "data": {
+        "titulo": {
+          "es": "Tutoría",
+          "gl": "Titoría",
+          "en": "Parent-teacher meeting"
+        },
+        "inicio": {
+          "$hours": 105
+        },
+        "fin": {
+          "$hours": 106
+        },
+        "todoElDia": false,
+        "calendario": {
+          "es": "Colegio",
+          "gl": "Colexio",
+          "en": "School"
+        },
+        "origen": "%{v.google}",
+        "clave": "google105"
+      }
+    }
+  ]
+}

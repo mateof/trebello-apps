@@ -1,0 +1,163 @@
+{
+  "shots": [
+    "novedades",
+    "estanoche"
+  ],
+  "records": [
+    {
+      "collection": "titulos",
+      "data": {
+        "titulo": {
+          "es": "Dune: parte dos",
+          "gl": "Dune: parte dous",
+          "en": "Dune: Part Two"
+        },
+        "tipo": "%{v.movie}",
+        "anio": 2024,
+        "generos": "Ciencia ficción, Aventura",
+        "servidor": "%{v.jellyfin}",
+        "anadido": {
+          "$days": -1
+        },
+        "votos": 3,
+        "visto": false,
+        "clave": "t0",
+        "resumen": {
+          "es": "Lista para ver en casa.",
+          "gl": "Lista para ver na casa.",
+          "en": "Ready to watch at home."
+        },
+        "minutos": 166
+      }
+    },
+    {
+      "collection": "titulos",
+      "data": {
+        "titulo": {
+          "es": "Coco",
+          "gl": "Coco",
+          "en": "Coco"
+        },
+        "tipo": "%{v.movie}",
+        "anio": 2017,
+        "generos": "Animación, Familia",
+        "servidor": "%{v.plex}",
+        "anadido": {
+          "$days": -2
+        },
+        "votos": 4,
+        "visto": false,
+        "clave": "t1",
+        "resumen": {
+          "es": "Lista para ver en casa.",
+          "gl": "Lista para ver na casa.",
+          "en": "Ready to watch at home."
+        },
+        "minutos": 105
+      }
+    },
+    {
+      "collection": "titulos",
+      "data": {
+        "titulo": {
+          "es": "Bluey: Ladrones",
+          "gl": "Bluey: Ladróns",
+          "en": "Bluey: Robbers"
+        },
+        "tipo": "%{v.episode}",
+        "anio": 2023,
+        "generos": "Animación, Infantil",
+        "servidor": "%{v.jellyfin}",
+        "anadido": {
+          "$days": -1
+        },
+        "votos": 2,
+        "visto": false,
+        "clave": "t2",
+        "resumen": {
+          "es": "Lista para ver en casa.",
+          "gl": "Lista para ver na casa.",
+          "en": "Ready to watch at home."
+        },
+        "minutos": 7
+      }
+    },
+    {
+      "collection": "titulos",
+      "data": {
+        "titulo": {
+          "es": "El robot salvaje",
+          "gl": "O robot salvaxe",
+          "en": "The Wild Robot"
+        },
+        "tipo": "%{v.movie}",
+        "anio": 2024,
+        "generos": "Animación, Aventura",
+        "servidor": "%{v.plex}",
+        "anadido": {
+          "$days": -3
+        },
+        "votos": 1,
+        "visto": false,
+        "clave": "t3",
+        "resumen": {
+          "es": "Lista para ver en casa.",
+          "gl": "Lista para ver na casa.",
+          "en": "Ready to watch at home."
+        },
+        "minutos": 102
+      }
+    },
+    {
+      "collection": "titulos",
+      "data": {
+        "titulo": {
+          "es": "Paddington en Perú",
+          "gl": "Paddington no Perú",
+          "en": "Paddington in Peru"
+        },
+        "tipo": "%{v.movie}",
+        "anio": 2024,
+        "generos": "Familia, Comedia",
+        "servidor": "%{v.jellyfin}",
+        "anadido": {
+          "$days": -4
+        },
+        "votos": 0,
+        "visto": false,
+        "clave": "t4",
+        "resumen": {
+          "es": "Lista para ver en casa.",
+          "gl": "Lista para ver na casa.",
+          "en": "Ready to watch at home."
+        },
+        "minutos": 106
+      }
+    },
+    {
+      "collection": "titulos",
+      "data": {
+        "titulo": {
+          "es": "Severance: Temporada 2",
+          "gl": "Severance: Tempada 2",
+          "en": "Severance: Season 2"
+        },
+        "tipo": "%{v.series}",
+        "anio": 2025,
+        "generos": "Drama, Misterio",
+        "servidor": "%{v.plex}",
+        "anadido": {
+          "$days": -5
+        },
+        "votos": 0,
+        "visto": false,
+        "clave": "t5",
+        "resumen": {
+          "es": "Lista para ver en casa.",
+          "gl": "Lista para ver na casa.",
+          "en": "Ready to watch at home."
+        }
+      }
+    }
+  ]
+}
