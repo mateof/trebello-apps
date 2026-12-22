@@ -1,5 +1,5 @@
-const CATS = ['documentación', 'ropa', 'calzado', 'aseo', 'botiquín', 'electrónica', 'niños', 'playa y piscina', 'comida y viaje', 'otros'];
-const CICON = { 'documentación': '🪪', 'ropa': '👕', 'calzado': '👟', 'aseo': '🧴', 'botiquín': '💊', 'electrónica': '🔌', 'niños': '🧸', 'playa y piscina': '🩱', 'comida y viaje': '🥪', 'otros': '📦' };
+const CATS = SCHEMA.equipaje.categoria.values;
+const CICON = { [T.vPapers]: '🪪', [T.vClothes]: '👕', [T.vShoes]: '👟', [T.vToiletries]: '🧴', [T.vFirstAid]: '💊', [T.vElectronics]: '🔌', [T.vKids]: '🧸', [T.vSwim]: '🩱', [T.vSnacks]: '🥪', [T.vOthers]: '📦' };
 const mlCss = el('style', {}, `
   .ml-bar{height:10px;border-radius:999px;background:var(--t-surface-sunken);overflow:hidden;margin:6px 0 14px}
   .ml-bar>div{height:100%;background:var(--t-accent);transition:width .3s}
@@ -23,59 +23,59 @@ async function renderMaleta(box, viaje) {
   const mine = items.filter(r => who === 'all' || (who === 'shared' ? !r.data.persona : r.data.persona === who));
   const done = mine.filter(r => r.data.hecho).length;
   const pct = mine.length ? Math.round(done / mine.length * 100) : 0;
-  const canWrite = T.context.collections.equipaje?.can?.create;
+  const canWrite = tb.context.collections.equipaje?.can?.create;
 
-  const head = el('div', { class: 'v-muted' }, done + ' de ' + mine.length + ' metidas (' + pct + ' %)');
+  const head = el('div', { class: 'v-muted' }, say(T.packedOf, { done, total: mine.length, pct }));
   const bar = el('div', { class: 'ml-bar' }, el('div', { style: 'width:' + pct + '%' }));
   const tabs = el('div', { class: 'ml-tabs' },
-    [['all', 'Todos'], ['shared', 'Común'], ...people.map(p => [p.id, p.data.nombre])].map(([id, label]) => el('button', { class: 'ml-tab' + (who === id ? ' on' : ''), onclick: () => { who = id; rerender(); } }, label)),
-    el('label', { class: 'v-muted', style: 'margin-left:auto;display:flex;gap:6px;align-items:center' }, el('input', { type: 'checkbox', checked: hideDone, onchange: e => { hideDone = e.target.checked; rerender(); } }), 'Ocultar lo ya metido'));
+    [['all', T.everyone], ['shared', T.shared], ...people.map(p => [p.id, p.data.nombre])].map(([id, label]) => el('button', { class: 'ml-tab' + (who === id ? ' on' : ''), onclick: () => { who = id; rerender(); } }, label)),
+    el('label', { class: 'v-muted', style: 'margin-left:auto;display:flex;gap:6px;align-items:center' }, el('input', { type: 'checkbox', checked: hideDone, onchange: e => { hideDone = e.target.checked; rerender(); } }), T.hidePacked));
 
   let add = null;
   if (canWrite) {
-    const obj = el('input', { class: 'v-input', placeholder: 'Añadir objeto…' });
+    const obj = el('input', { class: 'v-input', placeholder: T.addItem });
     const cat = el('select', { class: 'v-input' }, CATS.map(c => el('option', { value: c }, c)));
-    const per = el('select', { class: 'v-input' }, el('option', { value: '' }, 'Común'), people.map(p => el('option', { value: p.id, selected: who === p.id }, p.data.nombre)));
+    const per = el('select', { class: 'v-input' }, el('option', { value: '' }, T.shared), people.map(p => el('option', { value: p.id, selected: who === p.id }, p.data.nombre)));
     const save = async () => {
       const v = obj.value.trim();
       if (!v) return;
-      try { await T.records.create('equipaje', { objeto: v, categoria: cat.value, persona: per.value || null, viaje: viaje.id, hecho: false, cantidad: 1, plantilla: false }); obj.value = ''; obj.focus(); }
-      catch (e) { T.ui.toast(e.message, 'danger'); }
+      try { await tb.records.create('equipaje', { objeto: v, categoria: cat.value, persona: per.value || null, viaje: viaje.id, hecho: false, cantidad: 1, plantilla: false }); obj.value = ''; obj.focus(); }
+      catch (e) { tb.ui.toast(e.message, 'danger'); }
     };
     obj.addEventListener('keydown', e => { if (e.key === 'Enter') save(); });
-    add = el('div', { class: 'ml-add' }, obj, cat, per, el('button', { class: 'v-btn primary', onclick: save }, 'Añadir'));
+    add = el('div', { class: 'ml-add' }, obj, cat, per, el('button', { class: 'v-btn primary', onclick: save }, T.add));
   }
 
   const actions = el('div', { class: 't-row', style: 'gap:8px;flex-wrap:wrap;margin-bottom:12px' });
   if (canWrite && base.length) actions.append(el('button', { class: 'v-btn', onclick: async e => {
     const have = new Set(items.map(r => (r.data.objeto || '').toLowerCase() + '|' + (r.data.persona || '')));
     const todo = base.filter(r => !have.has((r.data.objeto || '').toLowerCase() + '|' + (r.data.persona || '')));
-    if (!todo.length) { T.ui.toast('La lista base ya está entera en este viaje', 'info'); return; }
+    if (!todo.length) { tb.ui.toast(T.baseComplete, 'info'); return; }
     e.target.disabled = true;
-    for (const r of todo) await T.records.create('equipaje', { objeto: r.data.objeto, categoria: r.data.categoria, persona: r.data.persona || null, cantidad: r.data.cantidad || 1, notas: r.data.notas || null, viaje: viaje.id, hecho: false, plantilla: false });
-    T.ui.toast('Copiadas ' + todo.length + ' cosas de la lista base', 'success');
-  } }, '📋 Cargar lista base (' + base.length + ')'));
+    for (const r of todo) await tb.records.create('equipaje', { objeto: r.data.objeto, categoria: r.data.categoria, persona: r.data.persona || null, cantidad: r.data.cantidad || 1, notas: r.data.notas || null, viaje: viaje.id, hecho: false, plantilla: false });
+    tb.ui.toast(say(T.baseCopied, { n: todo.length }), 'success');
+  } }, '📋 ' + say(T.loadBase, { n: base.length })));
   if (canWrite && done) actions.append(el('button', { class: 'v-btn', onclick: async e => {
     const b = e.target;
-    if (!b.dataset.armed) { b.dataset.armed = '1'; b.textContent = '¿Seguro? Pulsa otra vez'; setTimeout(() => { delete b.dataset.armed; b.textContent = '↩️ Maleta de vuelta (desmarcar)'; }, 4000); return; }
+    if (!b.dataset.armed) { b.dataset.armed = '1'; b.textContent = T.sureAgain; setTimeout(() => { delete b.dataset.armed; b.textContent = '↩️ ' + T.unpackAll; }, 4000); return; }
     b.disabled = true;
-    for (const r of mine.filter(r => r.data.hecho)) await T.records.update('equipaje', r.id, { hecho: false });
-  } }, '↩️ Maleta de vuelta (desmarcar)'));
+    for (const r of mine.filter(r => r.data.hecho)) await tb.records.update('equipaje', r.id, { hecho: false });
+  } }, '↩️ ' + T.unpackAll));
 
   const byCat = new Map();
-  for (const r of mine) { if (hideDone && r.data.hecho) continue; const c = r.data.categoria || 'otros'; if (!byCat.has(c)) byCat.set(c, []); byCat.get(c).push(r); }
+  for (const r of mine) { if (hideDone && r.data.hecho) continue; const c = r.data.categoria || T.vOthers; if (!byCat.has(c)) byCat.set(c, []); byCat.get(c).push(r); }
   const cards = [...byCat.keys()].sort((a, b) => CATS.indexOf(a) - CATS.indexOf(b)).map(c => {
     const list = byCat.get(c).sort((a, b) => Number(a.data.hecho) - Number(b.data.hecho) || (a.data.objeto || '').localeCompare(b.data.objeto || '', 'es'));
     return el('div', { class: 't-card', style: 'padding:12px 14px' },
       el('div', { style: 'font-weight:600;margin-bottom:4px' }, (CICON[c] || '📦') + ' ' + c, el('span', { class: 'v-muted' }, '  ' + list.filter(r => r.data.hecho).length + '/' + list.length)),
       list.map(r => {
-        const cb = el('input', { type: 'checkbox', checked: !!r.data.hecho, disabled: !T.context.collections.equipaje?.can?.update });
-        cb.addEventListener('change', async () => { try { await T.records.update('equipaje', r.id, { hecho: cb.checked }); } catch (e) { cb.checked = !cb.checked; T.ui.toast(e.message, 'danger'); } });
-        const extra = [r.data.cantidad > 1 ? '×' + r.data.cantidad : null, who === 'all' ? (r.data.persona ? pname.get(r.data.persona) : 'común') : null, r.data.notas].filter(Boolean).join(' · ');
+        const cb = el('input', { type: 'checkbox', checked: !!r.data.hecho, disabled: !tb.context.collections.equipaje?.can?.update });
+        cb.addEventListener('change', async () => { try { await tb.records.update('equipaje', r.id, { hecho: cb.checked }); } catch (e) { cb.checked = !cb.checked; tb.ui.toast(e.message, 'danger'); } });
+        const extra = [r.data.cantidad > 1 ? '×' + r.data.cantidad : null, who === 'all' ? (r.data.persona ? pname.get(r.data.persona) : T.sharedLower) : null, r.data.notas].filter(Boolean).join(' · ');
         return el('label', { class: 'ml-item' + (r.data.hecho ? ' done' : '') }, cb, el('span', {}, r.data.objeto, extra ? el('span', { class: 'v-muted' }, ' · ' + extra) : null));
       }));
   });
-  const empty = !mine.length ? emptyState(base.length ? 'Lista vacía. Pulsa «Cargar lista base» o añade cosas arriba.' : 'Lista vacía. Añade cosas arriba. Marca «Lista base» en las que repitas en todos los viajes (pestaña «Equipaje (tabla)»).') : null;
+  const empty = !mine.length ? emptyState(base.length ? T.packEmptyBase : T.packEmpty) : null;
   box.replaceChildren(mlCss, head, bar, tabs, add || '', actions, empty || el('div', { class: 'ml-grid' }, cards));
 }
 

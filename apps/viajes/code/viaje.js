@@ -9,26 +9,26 @@ const FORM = {
   tareas: ['tarea', 'responsable', 'fechaLimite', 'hecha', 'notas'],
   contactos: ['nombre', 'tipo', 'telefono', 'email', 'direccion', 'web', 'viaje', 'notas'],
 };
-const FILES = { transportes: ['billete', 'Billetes'], alojamientos: ['reserva', 'Alojamientos'], lugares: ['entradas', 'Sitios'], documentos: ['archivo', 'Documentos'], notas: ['foto', 'Notas'] };
+const FILES = { transportes: ['billete', T.viewsBilletes], alojamientos: ['reserva', T.viewsAlojamientos], lugares: ['entradas', T.viewsSitios], documentos: ['archivo', T.viewsDocumentos], notas: ['foto', T.viewsNotas] };
 const SECTIONS = [
-  ['resumen', '🏠', 'Resumen', ['viajes']],
-  ['itinerario', '📅', 'Itinerario', ['transportes', 'alojamientos', 'lugares']],
-  ['billetes', '🎫', 'Billetes', ['transportes']],
-  ['alojamientos', '🏨', 'Alojamientos', ['alojamientos']],
-  ['sitios', '📍', 'Sitios', ['lugares']],
-  ['mapa', '🗺️', 'Mapa', ['lugares', 'alojamientos']],
-  ['rutas', '🧭', 'Rutas', ['rutas']],
-  ['maleta', '🧳', 'Maleta', ['equipaje']],
-  ['documentos', '🪪', 'Documentos', ['documentos']],
-  ['notas', '📝', 'Notas', ['notas']],
-  ['pendientes', '✅', 'Pendientes', ['tareas']],
-  ['contactos', '☎️', 'Contactos', ['contactos']],
+  ['resumen', '🏠', T.secResumen, ['viajes']],
+  ['itinerario', '📅', T.secItinerario, ['transportes', 'alojamientos', 'lugares']],
+  ['billetes', '🎫', T.secBilletes, ['transportes']],
+  ['alojamientos', '🏨', T.secAlojamientos, ['alojamientos']],
+  ['sitios', '📍', T.secSitios, ['lugares']],
+  ['mapa', '🗺️', T.secMapa, ['lugares', 'alojamientos']],
+  ['rutas', '🧭', T.secRutas, ['rutas']],
+  ['maleta', '🧳', T.secMaleta, ['equipaje']],
+  ['documentos', '🪪', T.secDocumentos, ['documentos']],
+  ['notas', '📝', T.secNotas, ['notas']],
+  ['pendientes', '✅', T.secPendientes, ['tareas']],
+  ['contactos', '☎️', T.secContactos, ['contactos']],
 ];
-const ESTADO = { 'idea': '💡', 'planificando': '🗒️', 'reservado': '✅', 'en curso': '🧭', 'terminado': '🏁', 'cancelado': '✖️' };
-const NOTA = { 'idea': '💡', 'info': 'ℹ️', 'importante': '❗', 'recuerdo': '📸' };
-const CONTACTO = { 'emergencias': '🚑', 'embajada o consulado': '🏛️', 'seguro de viaje': '🛡️', 'alojamiento': '🏨', 'médico': '🩺', 'guía': '🧑‍🏫', 'taxi': '🚕', 'alquiler de coche': '🚗', 'familia': '👪', 'otro': '☎️' };
-const NOMBRE = { viajes: 'viaje', transportes: 'billete', alojamientos: 'alojamiento', lugares: 'sitio', rutas: 'ruta', documentos: 'documento', notas: 'nota', tareas: 'tarea', contactos: 'contacto' };
-const MODOS = ['andando', 'coche', 'transporte público', 'bici'];
+const ESTADO = { [T.vIdea]: '💡', [T.vPlanning]: '🗒️', [T.vBooked]: '✅', [T.vOngoing]: '🧭', [T.vFinished]: '🏁', [T.vCancelled]: '✖️' };
+const NOTA = { [T.vIdea]: '💡', [T.vInfo]: 'ℹ️', [T.vImportant]: '❗', [T.vMemory]: '📸' };
+const CONTACTO = { [T.vEmergency]: '🚑', [T.vEmbassy]: '🏛️', [T.vTravelInsurance]: '🛡️', [T.vLodging]: '🏨', [T.vDoctor]: '🩺', [T.vGuide]: '🧑‍🏫', [T.vTaxi]: '🚕', [T.vCarHire]: '🚗', [T.vFamily]: '👪', [T.vOther]: '☎️' };
+const NOMBRE = { viajes: T.nounViaje, transportes: T.nounBillete, alojamientos: T.nounAlojamiento, lugares: T.nounSitio, rutas: T.nounRuta, documentos: T.nounDocumento, notas: T.nounNota, tareas: T.nounTarea, contactos: T.nounContacto };
+const MODOS = SCHEMA.rutas.modo.values;
 const hubCss = el('style', {}, `
   .h-top{display:grid;gap:10px;margin-bottom:12px}
   .h-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -67,27 +67,27 @@ const hubCss = el('style', {}, `
 `);
 
 const sectionOf = nav => (nav?.path || '').split('/')[0] || 'resumen';
-let tab = sectionOf(T.context.nav);
-let focusId = T.context.nav?.focus?.id ?? null;
+let tab = sectionOf(tb.context.nav);
+let focusId = tb.context.nav?.focus?.id ?? null;
 let shell = null;
 let editing = null;
 let dirty = false;
-const can = (c, op) => !!T.context.collections?.[c]?.can?.[op];
+const can = (c, op) => !!tb.context.collections?.[c]?.can?.[op];
 const cents = v => v == null ? null : typeof v === 'object' ? (v.amount ?? null) : v;
-const euros = v => cents(v) == null ? '' : (cents(v) / 100).toLocaleString(LOC, { style: 'currency', currency: 'EUR' });
+const euros = v => cents(v) == null ? '' : (cents(v) / 100).toLocaleString(NUM_LOC, { style: 'currency', currency: 'EUR' });
 const pad = n => String(n).padStart(2, '0');
 const localDT = ms => { const d = new Date(ms); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes()); };
 const fmtDT = ms => fmtDate(ms, { weekday: 'short', day: 'numeric', month: 'short' }) + ', ' + fmtTime(ms);
 const fmtD = ms => fmtDate(ms, { weekday: 'short', day: 'numeric', month: 'short' });
-const fileName = v => v ? (typeof v === 'object' ? (v.name || v.filename || 'adjunto') : 'adjunto') : null;
+const fileName = v => v ? (typeof v === 'object' ? (v.name || v.filename || T.attachment) : T.attachment) : null;
 const linkBox = (label, url) => url ? el('label', { class: 'v-muted', style: 'display:grid;gap:2px;font-size:.82em' }, label, el('input', { class: 'v-input h-link', readOnly: true, value: url, onfocus: e => e.target.select() })) : null;
 const pill = (text, color) => text ? el('span', { class: 'v-pill', style: color ? 'background:' + color + ';color:#fff' : null }, text) : null;
 const line = (...parts) => { const t = parts.filter(Boolean).join(' · '); return t ? el('div', { class: 'v-muted' }, t) : null; };
-const toastErr = e => T.ui.toast(e.message || String(e), 'danger');
+const toastErr = e => tb.ui.toast(e.message || String(e), 'danger');
 
 function armed(label, fn) {
   const b = el('button', { class: 'v-btn', onclick: async () => {
-    if (!b.dataset.armed) { b.dataset.armed = '1'; b.textContent = '¿Seguro? Otra vez'; setTimeout(() => { delete b.dataset.armed; b.textContent = label; }, 4000); return; }
+    if (!b.dataset.armed) { b.dataset.armed = '1'; b.textContent = T.sureAgainShort; setTimeout(() => { delete b.dataset.armed; b.textContent = label; }, 4000); return; }
     b.disabled = true;
     try { await fn(); } catch (e) { toastErr(e); b.disabled = false; }
   } }, label);
@@ -104,7 +104,7 @@ async function forTrip(col, viaje, general) {
   return [...own, ...gen];
 }
 
-function openEditor(col, rec, preset) { editing = { col, rec, preset: preset || {} }; rerender(); T.root.scrollIntoView?.({ block: 'start' }); }
+function openEditor(col, rec, preset) { editing = { col, rec, preset: preset || {} }; rerender(); tb.root.scrollIntoView?.({ block: 'start' }); }
 
 function editorView(viaje, refs) {
   const { col, rec, preset } = editing;
@@ -125,7 +125,7 @@ function editorView(viaje, refs) {
     else if (d.type === 'integer' || d.type === 'number') inp = el('input', { class: 'v-input', type: 'number', step: d.type === 'integer' ? '1' : 'any', value: v ?? '' });
     else if (d.type === 'relation') {
       const opts = d.to === 'viajes' ? refs.viajes.map(r => [r.id, r.data.nombre]) : refs.viajeros.map(r => [r.id, r.data.nombre]);
-      const empty = d.to === 'viajes' ? 'General (todos los viajes)' : 'Nadie en concreto';
+      const empty = d.to === 'viajes' ? T.generalAll : T.nobody;
       inp = el('select', { class: 'v-input' }, el('option', { value: '' }, empty), opts.map(([id, n]) => el('option', { value: id, selected: v === id }, n)));
     }
     else inp = el('input', { class: 'v-input', type: d.format === 'url' ? 'url' : d.format === 'email' ? 'email' : d.format === 'phone' ? 'tel' : 'text', value: v ?? '' });
@@ -150,45 +150,45 @@ function editorView(viaje, refs) {
     const data = {};
     for (const f of Object.keys(inputs)) {
       const v = read(f);
-      if (v === null && S[f].required) { T.ui.toast('Falta «' + S[f].label + '»', 'info'); inputs[f].focus(); return; }
-      if (Number.isNaN(v)) { T.ui.toast('«' + S[f].label + '» no es un número', 'info'); inputs[f].focus(); return; }
+      if (v === null && S[f].required) { tb.ui.toast(say(T.missingField, { label: S[f].label }), 'info'); inputs[f].focus(); return; }
+      if (Number.isNaN(v)) { tb.ui.toast(say(T.notNumber, { label: S[f].label }), 'info'); inputs[f].focus(); return; }
       data[f] = v;
     }
     if (!rec && col !== 'viajes' && !('viaje' in data)) data.viaje = viaje.id;
     if ((col === 'lugares' || col === 'alojamientos') && data.pegarMaps && data.pegarMaps !== (rec?.data.pegarMaps ?? null)) {
       const p = parseMaps(data.pegarMaps);
-      if (p.lat != null) { data.lat = p.lat; data.lng = p.lng; data.estadoMapa = 'ubicado'; }
+      if (p.lat != null) { data.lat = p.lat; data.lng = p.lng; data.estadoMapa = T.vLocated; }
       if (p.address && !data.direccion) data.direccion = p.address;
       if (p.url || p.lat != null) data.mapsUrl = p.url || `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`;
       if (!data.nombre && p.name) data.nombre = p.name;
     }
-    if (col === 'lugares' && !rec && !data.estado) data.estado = 'pendiente';
+    if (col === 'lugares' && !rec && !data.estado) data.estado = T.vToVisit;
     save.disabled = true;
     try {
-      const out = rec ? await T.records.update(col, rec.id, data) : await T.records.create(col, data);
-      if (col === 'viajes' && !rec && out?.id) { focusId = out.id; T.nav.focus(out.id).catch(() => undefined); }
-      T.ui.toast('Guardado', 'success');
+      const out = rec ? await tb.records.update(col, rec.id, data) : await tb.records.create(col, data);
+      if (col === 'viajes' && !rec && out?.id) { focusId = out.id; tb.nav.focus(out.id).catch(() => undefined); }
+      tb.ui.toast(T.saved, 'success');
       editing = null;
       rerender();
     } catch (e) { toastErr(e); save.disabled = false; }
-  } }, rec ? 'Guardar cambios' : 'Añadir');
-  const cancel = el('button', { class: 'v-btn', onclick: () => { editing = null; rerender(); } }, 'Cancelar');
+  } }, rec ? T.saveChanges : T.add);
+  const cancel = el('button', { class: 'v-btn', onclick: () => { editing = null; rerender(); } }, T.cancel);
   const acts = el('div', { class: 'h-acts' }, save, cancel);
-  if (rec && can(col, 'delete')) acts.append(armed('🗑️ Borrar', async () => { await T.records.delete(col, rec.id); editing = null; rerender(); }));
-  const fileHint = FILES[col] ? el('div', { class: 'v-muted' }, '📎 Para adjuntar el ' + S[FILES[col][0]].label.toLowerCase() + ' usa la pestaña «' + FILES[col][1] + '» de la barra de la app.') : null;
-  const title = col === 'viajes' && !rec ? 'Nuevo viaje' : (rec ? 'Editar ' : 'Añadir ') + (NOMBRE[col] || col);
+  if (rec && can(col, 'delete')) acts.append(armed('🗑️ ' + T.delete, async () => { await tb.records.delete(col, rec.id); editing = null; rerender(); }));
+  const fileHint = FILES[col] ? el('div', { class: 'v-muted' }, '📎 ' + say(T.attachHint, { what: S[FILES[col][0]].label.toLowerCase(), tab: FILES[col][1] })) : null;
+  const title = col === 'viajes' && !rec ? T.newTrip : say(rec ? T.editX : T.addX, { x: NOMBRE[col] || col });
   return el('div', { class: 't-card h-card' }, el('h3', { style: 'margin:0 0 6px' }, title), form, fileHint, acts);
 }
 
 function recCard(col, rec, { icon, title, pills, lines, links, extra, dim }) {
   const acts = el('div', { class: 'h-acts' });
   for (const x of extra || []) if (x) acts.append(x);
-  if (can(col, 'update')) acts.append(el('button', { class: 'v-btn', onclick: () => openEditor(col, rec) }, '✏️ Editar'));
+  if (can(col, 'update')) acts.append(el('button', { class: 'v-btn', onclick: () => openEditor(col, rec) }, '✏️ ' + T.edit));
   const f = FILES[col] && fileName(rec.data[FILES[col][0]]);
   return el('div', { class: 't-card h-card' + (dim ? ' dim' : '') },
     el('div', { class: 'h-ttl' }, icon ? el('span', {}, icon) : null, el('b', {}, title), ...(pills || [])),
     ...(lines || []),
-    f ? el('div', { class: 'v-muted' }, '📎 ' + f + ' (se abre desde la pestaña «' + FILES[col][1] + '»)') : null,
+    f ? el('div', { class: 'v-muted' }, '📎 ' + say(T.fileOpens, { file: f, tab: FILES[col][1] })) : null,
     ...(links || []),
     acts.childElementCount ? acts : null);
 }
@@ -201,7 +201,7 @@ function goTab(id) {
   if (id === tab && !editing) return;
   tab = id;
   editing = null;
-  T.nav.set({ path: id === 'resumen' ? '' : id, push: true }).catch(() => undefined);
+  tb.nav.set({ path: id === 'resumen' ? '' : id, push: true }).catch(() => undefined);
   rerender();
 }
 
@@ -223,12 +223,12 @@ function header(viaje, visible) {
   const d = viaje.data;
   const now = Date.now(), today = dayKey(now);
   let status = '';
-  if (d.inicio && now < d.inicio) { const n = Math.round((keyToDate(dayKey(d.inicio)) - keyToDate(today)) / DAY); status = n === 1 ? 'Mañana' : n === 0 ? 'Hoy' : 'Faltan ' + n + ' días'; }
-  else if (d.inicio && d.fin && now <= d.fin + DAY) status = 'Día ' + (Math.round((keyToDate(today) - keyToDate(dayKey(d.inicio))) / DAY) + 1) + ' de ' + (Math.round((keyToDate(dayKey(d.fin)) - keyToDate(dayKey(d.inicio))) / DAY) + 1);
+  if (d.inicio && now < d.inicio) { const n = Math.round((keyToDate(dayKey(d.inicio)) - keyToDate(today)) / DAY); status = n === 1 ? T.tomorrow : n === 0 ? T.today : say(T.daysLeft, { n }); }
+  else if (d.inicio && d.fin && now <= d.fin + DAY) status = say(T.dayOf, { n: Math.round((keyToDate(today) - keyToDate(dayKey(d.inicio))) / DAY) + 1, total: Math.round((keyToDate(dayKey(d.fin)) - keyToDate(dayKey(d.inicio))) / DAY) + 1 });
   const hero = el('div', { class: 'h-hero' }, el('h2', { class: 'v-title' }, d.nombre),
     el('span', { class: 'v-muted' }, [d.destino, d.inicio && fmtDate(d.inicio, { day: 'numeric', month: 'long' }) + (d.fin ? ' – ' + fmtDate(d.fin, { day: 'numeric', month: 'long', year: 'numeric' }) : '')].filter(Boolean).join(' · ')),
     d.estado ? pill((ESTADO[d.estado] || '') + ' ' + d.estado) : null, status ? pill(status) : null,
-    can('viajes', 'update') ? el('button', { class: 'v-btn h-edit', onclick: () => openEditor('viajes', viaje) }, '✏️ Editar') : null);
+    can('viajes', 'update') ? el('button', { class: 'v-btn h-edit', onclick: () => openEditor('viajes', viaje) }, '✏️ ' + T.edit) : null);
   const buttons = new Map();
   const tabs = el('div', { class: 'h-tabs', role: 'tablist' }, SECTIONS.filter(s => visible.includes(s[0])).map(([id, ico, label]) => {
     const b = el('button', { class: 'h-tab', role: 'tab', onclick: () => goTab(id) }, ico + ' ' + label);
@@ -243,90 +243,90 @@ async function renderResumen(box, viaje, refs) {
     forTrip('transportes', viaje), forTrip('alojamientos', viaje), forTrip('lugares', viaje), forTrip('tareas', viaje),
     forTrip('equipaje', viaje), forTrip('notas', viaje, true), forTrip('documentos', viaje, true)]);
   const d = viaje.data, now = Date.now();
-  const coste = [...trans, ...alo, ...lug.filter(r => r.data.estado !== 'descartado')].reduce((a, r) => a + (cents(r.data.precio) || 0), 0);
+  const coste = [...trans, ...alo, ...lug.filter(r => r.data.estado !== T.vDiscarded)].reduce((a, r) => a + (cents(r.data.precio) || 0), 0);
   const metidas = eq.filter(r => r.data.hecho).length;
   const abiertas = tar.filter(r => !r.data.hecha);
   const tile = (id, n, label, sub) => el('button', { class: 't-card h-tile', onclick: () => goTab(id) }, el('div', { class: 'n' }, n), el('div', {}, label), sub ? el('div', { class: 'v-muted' }, sub) : null);
   const tiles = el('div', { class: 'h-tiles' },
-    can('transportes', 'read') ? tile('billetes', trans.length, 'Billetes', trans.filter(r => r.data.tipo === 'vuelo' && !r.data.checkinHecho).length ? '⚠️ check-in pendiente' : null) : null,
-    can('alojamientos', 'read') ? tile('alojamientos', alo.length, 'Alojamientos', alo.filter(r => r.data.pago === 'pendiente').length ? '💳 pago pendiente' : null) : null,
-    can('lugares', 'read') ? tile('sitios', lug.filter(r => r.data.estado !== 'descartado').length, 'Sitios', lug.filter(r => r.data.estado === 'visitado').length + ' visitados') : null,
-    can('equipaje', 'read') ? tile('maleta', eq.length ? Math.round(metidas / eq.length * 100) + ' %' : '—', 'Maleta', metidas + ' de ' + eq.length) : null,
-    can('tareas', 'read') ? tile('pendientes', abiertas.length, 'Pendientes', abiertas.filter(r => r.data.fechaLimite && r.data.fechaLimite < now).length ? '⏰ alguno vencido' : null) : null,
-    el('div', { class: 't-card h-tile', style: 'cursor:default' }, el('div', { class: 'n', style: 'font-size:1.2em' }, euros(coste) || '0 €'), el('div', {}, 'Reservado'), cents(d.presupuesto) ? el('div', { class: 'v-muted' }, 'de ' + euros(d.presupuesto) + ' de presupuesto') : null));
+    can('transportes', 'read') ? tile('billetes', trans.length, T.secBilletes, trans.filter(r => r.data.tipo === T.vFlight && !r.data.checkinHecho).length ? '⚠️ ' + T.checkinPending : null) : null,
+    can('alojamientos', 'read') ? tile('alojamientos', alo.length, T.secAlojamientos, alo.filter(r => r.data.pago === T.vPayPending).length ? '💳 ' + T.paymentPending : null) : null,
+    can('lugares', 'read') ? tile('sitios', lug.filter(r => r.data.estado !== T.vDiscarded).length, T.secSitios, say(T.visitedN, { n: lug.filter(r => r.data.estado === T.vVisited).length })) : null,
+    can('equipaje', 'read') ? tile('maleta', eq.length ? Math.round(metidas / eq.length * 100) + ' %' : '—', T.secMaleta, say(T.nOfTotal, { n: metidas, total: eq.length })) : null,
+    can('tareas', 'read') ? tile('pendientes', abiertas.length, T.secPendientes, abiertas.filter(r => r.data.fechaLimite && r.data.fechaLimite < now).length ? '⏰ ' + T.someOverdue : null) : null,
+    el('div', { class: 't-card h-tile', style: 'cursor:default' }, el('div', { class: 'n', style: 'font-size:1.2em' }, euros(coste) || T.zeroEuros), el('div', {}, T.bookedTotal), cents(d.presupuesto) ? el('div', { class: 'v-muted' }, say(T.ofBudget, { amount: euros(d.presupuesto) })) : null));
   const alerts = [];
   for (const r of trans) {
     const x = r.data;
-    if (x.salida && x.salida > now && !x.checkinHecho && x.tipo === 'vuelo' && ((x.checkinAbre && x.checkinAbre <= now) || x.salida - now < 2 * DAY)) alerts.push('✈️ Check-in pendiente: ' + x.titulo + ' (' + fmtDT(x.salida) + ')');
-    else if (x.checkinAbre && x.checkinAbre > now && x.checkinAbre - now < 3 * DAY && !x.checkinHecho) alerts.push('🕑 El check-in de ' + x.titulo + ' abre ' + fmtDT(x.checkinAbre));
+    if (x.salida && x.salida > now && !x.checkinHecho && x.tipo === T.vFlight && ((x.checkinAbre && x.checkinAbre <= now) || x.salida - now < 2 * DAY)) alerts.push('✈️ ' + say(T.alertCheckin, { title: x.titulo, when: fmtDT(x.salida) }));
+    else if (x.checkinAbre && x.checkinAbre > now && x.checkinAbre - now < 3 * DAY && !x.checkinHecho) alerts.push('🕑 ' + say(T.alertCheckinOpens, { title: x.titulo, when: fmtDT(x.checkinAbre) }));
   }
   for (const r of alo) {
     const x = r.data;
-    if (x.pago === 'pendiente') alerts.push('💳 Pago pendiente: ' + x.nombre);
-    if (x.cancelacionHasta && x.cancelacionHasta > now && x.cancelacionHasta - now < 7 * DAY) alerts.push('↩️ Cancelación gratis de ' + x.nombre + ' hasta ' + fmtDT(x.cancelacionHasta));
+    if (x.pago === T.vPayPending) alerts.push('💳 ' + say(T.alertPayment, { name: x.nombre }));
+    if (x.cancelacionHasta && x.cancelacionHasta > now && x.cancelacionHasta - now < 7 * DAY) alerts.push('↩️ ' + say(T.alertCancel, { name: x.nombre, when: fmtDT(x.cancelacionHasta) }));
   }
   const pname = new Map(refs.viajeros.map(p => [p.id, p.data.nombre]));
   for (const r of docs) {
     const x = r.data;
     if (!x.caduca) continue;
-    const limite = (d.fin || d.inicio || now) + (x.tipo === 'pasaporte' ? 183 * DAY : 0);
-    if (x.caduca < limite) alerts.push('🪪 ' + x.titulo + (x.persona ? ' (' + (pname.get(x.persona) || '') + ')' : '') + ' caduca el ' + fmtDate(x.caduca, { day: 'numeric', month: 'short', year: 'numeric' }) + (x.tipo === 'pasaporte' ? ': muchos países piden 6 meses de validez' : ''));
+    const limite = (d.fin || d.inicio || now) + (x.tipo === T.vPassport ? 183 * DAY : 0);
+    if (x.caduca < limite) alerts.push('🪪 ' + say(T.alertExpires, { doc: x.titulo + (x.persona ? ' (' + (pname.get(x.persona) || '') + ')' : ''), date: fmtDate(x.caduca, { day: 'numeric', month: 'short', year: 'numeric' }) }) + (x.tipo === T.vPassport ? T.sixMonths : ''));
   }
-  for (const r of abiertas) if (r.data.fechaLimite && r.data.fechaLimite < now + 2 * DAY) alerts.push('✅ ' + r.data.tarea + ' (antes del ' + fmtD(r.data.fechaLimite) + ')');
+  for (const r of abiertas) if (r.data.fechaLimite && r.data.fechaLimite < now + 2 * DAY) alerts.push('✅ ' + say(T.alertTask, { task: r.data.tarea, date: fmtD(r.data.fechaLimite) }));
   const next = [];
   const nt = trans.filter(r => r.data.salida && r.data.salida > now).sort((a, b) => a.data.salida - b.data.salida)[0];
-  if (nt) next.push((ICON[nt.data.tipo] || '🎫') + ' ' + nt.data.titulo + ': ' + fmtDT(nt.data.salida) + (nt.data.localizador ? ' · loc. ' + nt.data.localizador : ''));
+  if (nt) next.push((ICON[nt.data.tipo] || '🎫') + ' ' + nt.data.titulo + ': ' + fmtDT(nt.data.salida) + (nt.data.localizador ? ' · ' + say(T.locLower, { code: nt.data.localizador }) : ''));
   const na = alo.filter(r => r.data.entrada && r.data.entrada + DAY > now).sort((a, b) => a.data.entrada - b.data.entrada)[0];
-  if (na) next.push('🏨 ' + na.data.nombre + ': entrada ' + fmtD(na.data.entrada) + (na.data.horaEntrada ? ' desde las ' + na.data.horaEntrada : ''));
+  if (na) next.push('🏨 ' + say(T.nextStay, { name: na.data.nombre, date: fmtD(na.data.entrada) }) + (na.data.horaEntrada ? ' ' + say(T.fromHour, { time: na.data.horaEntrada }) : ''));
   const fijadas = notas.filter(r => r.data.fijada);
   box.replaceChildren(tiles,
-    alerts.length ? el('div', { class: 't-card h-card' }, el('b', {}, 'Ojo con esto'), alerts.map(a => el('div', {}, a))) : null,
-    next.length ? el('div', { class: 't-card h-card', style: 'margin-top:10px' }, el('b', {}, 'Lo próximo'), next.map(a => el('div', {}, a))) : null,
-    d.infoUtil ? el('div', { class: 't-card h-card', style: 'margin-top:10px' }, el('b', {}, 'Info útil del destino'), el('div', { class: 'h-pre' }, d.infoUtil)) : null,
-    d.notas ? el('div', { class: 't-card h-card', style: 'margin-top:10px' }, el('b', {}, 'Notas del viaje'), el('div', { class: 'h-pre' }, d.notas)) : null,
-    fijadas.length ? el('div', { class: 't-card h-card', style: 'margin-top:10px' }, el('b', {}, '📌 Notas fijadas'), fijadas.map(r => el('div', {}, el('b', {}, (NOTA[r.data.tipo] || '') + ' ' + r.data.titulo), r.data.texto ? el('div', { class: 'h-pre v-muted' }, r.data.texto.slice(0, 400)) : null))) : null,
-    !d.infoUtil && can('viajes', 'update') ? el('div', { class: 'v-muted', style: 'margin-top:10px' }, 'Consejo: en «Editar viaje» puedes apuntar la info útil del destino (moneda, enchufes, n.º de emergencias…) y saldrá aquí.') : null);
+    alerts.length ? el('div', { class: 't-card h-card' }, el('b', {}, T.watchOut), alerts.map(a => el('div', {}, a))) : null,
+    next.length ? el('div', { class: 't-card h-card', style: 'margin-top:10px' }, el('b', {}, T.comingUp), next.map(a => el('div', {}, a))) : null,
+    d.infoUtil ? el('div', { class: 't-card h-card', style: 'margin-top:10px' }, el('b', {}, T.fInfoUtil), el('div', { class: 'h-pre' }, d.infoUtil)) : null,
+    d.notas ? el('div', { class: 't-card h-card', style: 'margin-top:10px' }, el('b', {}, T.tripNotes), el('div', { class: 'h-pre' }, d.notas)) : null,
+    fijadas.length ? el('div', { class: 't-card h-card', style: 'margin-top:10px' }, el('b', {}, '📌 ' + T.pinnedNotes), fijadas.map(r => el('div', {}, el('b', {}, (NOTA[r.data.tipo] || '') + ' ' + r.data.titulo), r.data.texto ? el('div', { class: 'h-pre v-muted' }, r.data.texto.slice(0, 400)) : null))) : null,
+    !d.infoUtil && can('viajes', 'update') ? el('div', { class: 'v-muted', style: 'margin-top:10px' }, T.tipInfo) : null);
 }
 
 async function renderBilletes(box, viaje) {
   const list = (await forTrip('transportes', viaje)).sort((a, b) => (a.data.salida || 9e15) - (b.data.salida || 9e15));
   const now = Date.now();
-  box.replaceChildren(el('div', { class: 'h-bar', style: 'margin-bottom:10px' }, addBtn('transportes', 'Añadir billete', { tipo: 'vuelo' })),
+  box.replaceChildren(el('div', { class: 'h-bar', style: 'margin-bottom:10px' }, addBtn('transportes', T.addTicket, { tipo: T.vFlight })),
     list.length ? el('div', { class: 'h-list' }, list.map(r => {
       const x = r.data;
-      const ck = x.tipo === 'vuelo' || x.checkinAbre ? (x.checkinHecho ? pill('✅ check-in hecho') : pill('⚠️ check-in pendiente' + (x.checkinAbre && x.checkinAbre > now ? ' (abre ' + fmtDT(x.checkinAbre) + ')' : ''))) : null;
+      const ck = x.tipo === T.vFlight || x.checkinAbre ? (x.checkinHecho ? pill('✅ ' + T.checkinDone) : pill('⚠️ ' + T.checkinPending + (x.checkinAbre && x.checkinAbre > now ? ' ' + say(T.opensAt, { when: fmtDT(x.checkinAbre) }) : ''))) : null;
       return recCard('transportes', r, {
         icon: ICON[x.tipo] || '🎫', title: x.titulo, pills: [ck], dim: x.llegada && x.llegada < now,
         lines: [line([x.origen, x.destino].filter(Boolean).join(' → '), [x.compania, x.numero].filter(Boolean).join(' ')),
-          line(x.salida && 'Sale ' + fmtDT(x.salida), x.llegada && 'llega ' + (x.salida && dayKey(x.llegada) === dayKey(x.salida) ? fmtTime(x.llegada) : fmtDT(x.llegada))),
-          line(x.localizador && 'Localizador ' + x.localizador, x.terminal, x.asientos && 'Asientos ' + x.asientos),
+          line(x.salida && say(T.departs, { when: fmtDT(x.salida) }), x.llegada && say(T.arrivesLower, { when: x.salida && dayKey(x.llegada) === dayKey(x.salida) ? fmtTime(x.llegada) : fmtDT(x.llegada) })),
+          line(x.localizador && say(T.locator, { code: x.localizador }), x.terminal, x.asientos && say(T.seatsN, { seats: x.asientos })),
           line(x.pasajeros, x.equipaje && '🧳 ' + x.equipaje, euros(x.precio)),
           x.notas ? el('div', { class: 'h-pre v-muted' }, x.notas) : null],
-        links: [linkBox('Enlace a la reserva', x.enlace)],
-        extra: [!x.checkinHecho && (x.tipo === 'vuelo' || x.checkinAbre) && can('transportes', 'update') ? el('button', { class: 'v-btn', onclick: () => T.records.update('transportes', r.id, { checkinHecho: true }).catch(toastErr) }, '✅ Check-in hecho') : null],
+        links: [linkBox(T.fTransportesEnlace, x.enlace)],
+        extra: [!x.checkinHecho && (x.tipo === T.vFlight || x.checkinAbre) && can('transportes', 'update') ? el('button', { class: 'v-btn', onclick: () => tb.records.update('transportes', r.id, { checkinHecho: true }).catch(toastErr) }, '✅ ' + T.actionsCheckin) : null],
       });
-    })) : emptyState('Aún no hay billetes en este viaje.'));
+    })) : emptyState(T.noTickets));
 }
 
 async function renderAlojamientos(box, viaje) {
   const list = (await forTrip('alojamientos', viaje)).sort((a, b) => (a.data.entrada || 9e15) - (b.data.entrada || 9e15));
   const now = Date.now();
-  const PAGO = { 'pagado': '#2f9e44', 'pendiente': '#f08c00', 'pagar en destino': '#1c7ed6' };
-  box.replaceChildren(el('div', { class: 'h-bar', style: 'margin-bottom:10px' }, addBtn('alojamientos', 'Añadir alojamiento', { tipo: 'hotel', pago: 'pagado' })),
+  const PAGO = { [T.vPaid]: '#2f9e44', [T.vPayPending]: '#f08c00', [T.vPayThere]: '#1c7ed6' };
+  box.replaceChildren(el('div', { class: 'h-bar', style: 'margin-bottom:10px' }, addBtn('alojamientos', T.addStay, { tipo: T.vHotel, pago: T.vPaid })),
     list.length ? el('div', { class: 'h-list' }, list.map(r => {
       const x = r.data;
       const noches = x.entrada && x.salida ? Math.round((keyToDate(dayKey(x.salida)) - keyToDate(dayKey(x.entrada))) / DAY) : null;
       return recCard('alojamientos', r, {
-        icon: '🏨', title: x.nombre || 'Alojamiento', pills: [x.pago ? pill(x.pago, PAGO[x.pago]) : null, x.tipo && x.tipo !== 'hotel' ? pill(x.tipo) : null], dim: x.salida && x.salida + DAY < now,
-        lines: [line(x.entrada && fmtD(x.entrada) + (x.horaEntrada ? ' desde ' + x.horaEntrada : ''), x.salida && 'hasta ' + fmtD(x.salida) + (x.horaSalida ? ' a las ' + x.horaSalida : ''), noches != null && noches + (noches === 1 ? ' noche' : ' noches')),
-          line(x.direccion, x.lat == null && x.pegarMaps ? 'ubicando…' : null),
-          line(x.localizador && 'Reserva ' + x.localizador, x.telefono && '📞 ' + x.telefono, x.email),
+        icon: '🏨', title: x.nombre || T.stayFallback, pills: [x.pago ? pill(x.pago, PAGO[x.pago]) : null, x.tipo && x.tipo !== T.vHotel ? pill(x.tipo) : null], dim: x.salida && x.salida + DAY < now,
+        lines: [line(x.entrada && fmtD(x.entrada) + (x.horaEntrada ? ' ' + say(T.fromLower, { time: x.horaEntrada }) : ''), x.salida && say(T.untilDate, { date: fmtD(x.salida) }) + (x.horaSalida ? ' ' + say(T.atTime, { time: x.horaSalida }) : ''), noches != null && say(noches === 1 ? T.night : T.nights, { n: noches })),
+          line(x.direccion, x.lat == null && x.pegarMaps ? T.locating : null),
+          line(x.localizador && say(T.bookingRef, { code: x.localizador }), x.telefono && '📞 ' + x.telefono, x.email),
           line(x.regimen, x.wifi && '📶 ' + x.wifi, euros(x.precio)),
-          x.cancelacionHasta ? el('div', { class: 'v-muted' + (x.cancelacionHasta > now && x.cancelacionHasta - now < 7 * DAY ? ' h-warn' : '') }, 'Cancelación gratis hasta ' + fmtDT(x.cancelacionHasta)) : null,
+          x.cancelacionHasta ? el('div', { class: 'v-muted' + (x.cancelacionHasta > now && x.cancelacionHasta - now < 7 * DAY ? ' h-warn' : '') }, say(T.freeCancel, { when: fmtDT(x.cancelacionHasta) })) : null,
           x.notas ? el('div', { class: 'h-pre v-muted' }, x.notas) : null],
-        links: [linkBox('Google Maps', x.mapsUrl), linkBox('Reserva', x.enlace), linkBox('Web', x.web)],
+        links: [linkBox('Google Maps', x.mapsUrl), linkBox(T.bookingShort, x.enlace), linkBox(T.web, x.web)],
       });
-    })) : emptyState('Aún no hay alojamientos en este viaje.'));
+    })) : emptyState(T.noStays));
 }
 
 async function renderSitios(box, viaje) {
@@ -335,7 +335,7 @@ async function renderSitios(box, viaje) {
   const groups = new Map();
   const descartados = [];
   for (const r of list) {
-    if (r.data.estado === 'descartado') { descartados.push(r); continue; }
+    if (r.data.estado === T.vDiscarded) { descartados.push(r); continue; }
     const k = r.data.dia ? dayKey(r.data.dia) : '';
     if (!groups.has(k)) groups.set(k, []);
     groups.get(k).push(r);
@@ -346,67 +346,67 @@ async function renderSitios(box, viaje) {
     if (j < 0 || j >= l.length) return;
     const arr = [...l];
     [arr[i], arr[j]] = [arr[j], arr[i]];
-    try { for (let n = 0; n < arr.length; n++) if (arr[n].data.orden !== n + 1) await T.records.update('lugares', arr[n].id, { orden: n + 1 }); }
+    try { for (let n = 0; n < arr.length; n++) if (arr[n].data.orden !== n + 1) await tb.records.update('lugares', arr[n].id, { orden: n + 1 }); }
     catch (e) { toastErr(e); }
   };
   const row = (r, l, i) => {
-    const x = r.data, done = x.estado === 'visitado';
+    const x = r.data, done = x.estado === T.vVisited;
     return el('div', { class: 'h-row' + (done ? ' done' : '') },
       el('div', { style: 'font-size:1.2em' }, CAT[x.categoria] || '📍'),
-      el('div', { class: 'h-main' }, el('b', {}, x.nombre || 'Sitio sin nombre'), x.prioridad === 'imprescindible' ? el('span', { class: 'v-pill', style: 'margin-left:6px' }, '⭐') : null,
-        line(x.cuando && fmtTime(x.cuando), x.horario, x.duracion, euros(x.precio), x.reservaNecesaria && '🎟️ reservar', x.lat == null && 'sin ubicación'),
+      el('div', { class: 'h-main' }, el('b', {}, x.nombre || T.unnamedPlace), x.prioridad === T.vMustSee ? el('span', { class: 'v-pill', style: 'margin-left:6px' }, '⭐') : null,
+        line(x.cuando && fmtTime(x.cuando), x.horario, x.duracion, euros(x.precio), x.reservaNecesaria && '🎟️ ' + T.toBook, x.lat == null && T.noLocation),
         x.mapsUrl ? el('input', { class: 'v-input h-link', readOnly: true, value: x.mapsUrl, onfocus: e => e.target.select() }) : null),
       el('div', { class: 'h-mini' },
-        canU && l ? el('button', { title: 'Subir', onclick: () => move(l, i, -1), disabled: i === 0 }, '↑') : null,
-        canU && l ? el('button', { title: 'Bajar', onclick: () => move(l, i, 1), disabled: i === l.length - 1 }, '↓') : null,
-        canU ? el('button', { title: done ? 'Marcar pendiente' : 'Marcar visitado', onclick: () => T.records.update('lugares', r.id, { estado: done ? 'pendiente' : 'visitado' }).catch(toastErr) }, done ? '↺' : '✓') : null,
-        canU ? el('button', { title: 'Editar', onclick: () => openEditor('lugares', r) }, '✏️') : null));
+        canU && l ? el('button', { title: T.moveUp, onclick: () => move(l, i, -1), disabled: i === 0 }, '↑') : null,
+        canU && l ? el('button', { title: T.moveDown, onclick: () => move(l, i, 1), disabled: i === l.length - 1 }, '↓') : null,
+        canU ? el('button', { title: done ? T.markToVisit : T.markVisited, onclick: () => tb.records.update('lugares', r.id, { estado: done ? T.vToVisit : T.vVisited }).catch(toastErr) }, done ? '↺' : '✓') : null,
+        canU ? el('button', { title: T.edit, onclick: () => openEditor('lugares', r) }, '✏️') : null));
   };
   const out = [];
   for (const k of [...groups.keys()].sort((a, b) => (a || 'z').localeCompare(b || 'z'))) {
     const l = sortDay(groups.get(k));
-    out.push(el('div', { class: 'h-group' }, k ? keyToDate(k).toLocaleDateString(LOC, { weekday: 'long', day: 'numeric', month: 'long' }) : 'Sin día asignado'));
+    out.push(el('div', { class: 'h-group' }, k ? fmtDate(keyToDate(k), { weekday: 'long', day: 'numeric', month: 'long' }) : T.noDay));
     out.push(el('div', { class: 'h-list', style: 'gap:6px' }, l.map((r, i) => row(r, k ? l : null, i))));
   }
-  if (descartados.length) out.push(el('details', { style: 'margin-top:14px' }, el('summary', { class: 'v-muted', style: 'cursor:pointer' }, 'Descartados (' + descartados.length + ')'), el('div', { class: 'h-list', style: 'gap:6px;margin-top:6px' }, descartados.map(r => row(r)))));
-  box.replaceChildren(el('div', { class: 'h-bar', style: 'margin-bottom:10px' }, addBtn('lugares', 'Añadir sitio con todos los datos', { prioridad: 'si da tiempo', categoria: 'otro' })),
+  if (descartados.length) out.push(el('details', { style: 'margin-top:14px' }, el('summary', { class: 'v-muted', style: 'cursor:pointer' }, say(T.discardedN, { n: descartados.length })), el('div', { class: 'h-list', style: 'gap:6px;margin-top:6px' }, descartados.map(r => row(r)))));
+  box.replaceChildren(el('div', { class: 'h-bar', style: 'margin-bottom:10px' }, addBtn('lugares', T.addPlaceFull, { prioridad: T.vIfTime, categoria: T.vOther })),
     addForm(viaje, [...groups.keys()].filter(Boolean)) || '',
-    out.length ? el('div', {}, out) : emptyState('Aún no hay sitios. Pega uno de Google Maps arriba.'));
+    out.length ? el('div', {}, out) : emptyState(T.noPlaces));
 }
 
 async function renderRutas(box, viaje) {
   const list = (await forTrip('rutas', viaje)).sort((a, b) => (a.data.fecha || 0) - (b.data.fecha || 0));
-  box.replaceChildren(el('div', { class: 'v-muted', style: 'margin-bottom:10px' }, 'Se crean solas con los sitios que tienen día y ubicación. Cambia el modo y el enlace se recalcula en unos segundos.'),
+  box.replaceChildren(el('div', { class: 'v-muted', style: 'margin-bottom:10px' }, T.routesHint),
     list.length ? el('div', { class: 'h-list' }, list.map(r => {
       const x = r.data;
-      const modo = el('select', { class: 'v-input', style: 'width:auto', disabled: !can('rutas', 'update'), onchange: e => T.records.update('rutas', r.id, { modo: e.target.value }).catch(toastErr) }, MODOS.map(m => el('option', { value: m, selected: x.modo === m }, m)));
+      const modo = el('select', { class: 'v-input', style: 'width:auto', disabled: !can('rutas', 'update'), onchange: e => tb.records.update('rutas', r.id, { modo: e.target.value }).catch(toastErr) }, MODOS.map(m => el('option', { value: m, selected: x.modo === m }, m)));
       return recCard('rutas', r, {
-        icon: '🧭', title: x.fecha ? keyToDate(dayKey(x.fecha)).toLocaleDateString(LOC, { weekday: 'long', day: 'numeric', month: 'long' }) : x.titulo,
-        lines: [line(x.numParadas && x.numParadas + ' paradas', x.distanciaKm && String(x.distanciaKm).replace('.', ',') + ' km en línea recta'),
-          x.paradas ? el('div', { class: 'h-pre' }, x.paradas) : null, el('div', { class: 'h-bar' }, el('span', { class: 'v-muted' }, 'Cómo:'), modo),
-          x.modo === 'transporte público' ? el('div', { class: 'v-muted' }, 'Con transporte público Google Maps solo usa el origen y el destino.') : null,
+        icon: '🧭', title: x.fecha ? fmtDate(keyToDate(dayKey(x.fecha)), { weekday: 'long', day: 'numeric', month: 'long' }) : x.titulo,
+        lines: [line(x.numParadas && say(T.stopsN, { n: x.numParadas }), x.distanciaKm && say(T.kmStraight, { km: String(x.distanciaKm).replace('.', T.decimal) })),
+          x.paradas ? el('div', { class: 'h-pre' }, x.paradas) : null, el('div', { class: 'h-bar' }, el('span', { class: 'v-muted' }, T.how), modo),
+          x.modo === T.vTransit ? el('div', { class: 'v-muted' }, T.transitHint) : null,
           x.notas ? el('div', { class: 'h-pre v-muted' }, x.notas) : null],
-        links: [linkBox('Abrir en Google Maps', x.enlaceMaps)],
+        links: [linkBox(T.fEnlaceMaps, x.enlaceMaps)],
       });
-    })) : emptyState('Aún no hay rutas. Pon día y ubicación a los sitios y aparecerán aquí.'));
+    })) : emptyState(T.noRoutes));
 }
 
 async function renderDocumentos(box, viaje, refs) {
   const list = (await forTrip('documentos', viaje, true)).sort((a, b) => (a.data.caduca || 9e15) - (b.data.caduca || 9e15));
   const pname = new Map(refs.viajeros.map(p => [p.id, p.data.nombre]));
   const limite = viaje.data.fin || viaje.data.inicio || Date.now();
-  box.replaceChildren(el('div', { class: 'h-bar', style: 'margin-bottom:10px' }, addBtn('documentos', 'Añadir documento', { viaje: viaje.id, tipo: 'otro' }), el('span', { class: 'v-muted' }, 'Se ven los de este viaje y los generales (DNI, pasaportes…).')),
+  box.replaceChildren(el('div', { class: 'h-bar', style: 'margin-bottom:10px' }, addBtn('documentos', T.addDocument, { viaje: viaje.id, tipo: T.vOther }), el('span', { class: 'v-muted' }, T.docsHint)),
     list.length ? el('div', { class: 'h-list' }, list.map(r => {
       const x = r.data;
-      const malo = x.caduca && x.caduca < limite + (x.tipo === 'pasaporte' ? 183 * DAY : 0);
+      const malo = x.caduca && x.caduca < limite + (x.tipo === T.vPassport ? 183 * DAY : 0);
       return recCard('documentos', r, {
-        icon: '🪪', title: x.titulo, pills: [pill(x.tipo), x.viaje ? null : pill('general')],
+        icon: '🪪', title: x.titulo, pills: [pill(x.tipo), x.viaje ? null : pill(T.generalTag)],
         lines: [line(x.persona && '👤 ' + (pname.get(x.persona) || '')),
-          x.caduca ? el('div', { class: 'v-muted' + (malo ? ' h-warn' : '') }, (malo ? '⚠️ ' : '') + 'Caduca el ' + fmtDate(x.caduca, { day: 'numeric', month: 'long', year: 'numeric' })) : null,
+          x.caduca ? el('div', { class: 'v-muted' + (malo ? ' h-warn' : '') }, (malo ? '⚠️ ' : '') + say(T.expiresOn, { date: fmtDate(x.caduca, { day: 'numeric', month: 'long', year: 'numeric' }) })) : null,
           x.notas ? el('div', { class: 'h-pre v-muted' }, x.notas) : null],
-        links: [linkBox('Enlace', x.enlace)],
+        links: [linkBox(T.fDocumentosEnlace, x.enlace)],
       });
-    })) : emptyState('No hay documentos para este viaje.'));
+    })) : emptyState(T.noDocs));
 }
 
 async function renderNotas(box, viaje) {
@@ -414,26 +414,26 @@ async function renderNotas(box, viaje) {
   list.reverse().sort((a, b) => Number(!!b.data.fijada) - Number(!!a.data.fijada));
   let quick = null;
   if (can('notas', 'create')) {
-    const tit = el('input', { class: 'v-input', placeholder: 'Título de la nota' });
-    const tipo = el('select', { class: 'v-input' }, ['info', 'idea', 'importante', 'recuerdo'].map(t => el('option', { value: t }, (NOTA[t] || '') + ' ' + t)));
-    const txt = el('textarea', { class: 'v-input', placeholder: 'Escribe aquí… (se avisa a toda la familia)', style: 'grid-column:1/-1;min-height:60px' });
+    const tit = el('input', { class: 'v-input', placeholder: T.noteTitle });
+    const tipo = el('select', { class: 'v-input' }, [T.vInfo, T.vIdea, T.vImportant, T.vMemory].map(t => el('option', { value: t }, (NOTA[t] || '') + ' ' + t)));
+    const txt = el('textarea', { class: 'v-input', placeholder: T.noteText, style: 'grid-column:1/-1;min-height:60px' });
     const go = el('button', { class: 'v-btn primary', onclick: async () => {
-      if (!tit.value.trim()) { T.ui.toast('Ponle un título', 'info'); tit.focus(); return; }
+      if (!tit.value.trim()) { tb.ui.toast(T.needTitle, 'info'); tit.focus(); return; }
       go.disabled = true;
-      try { await T.records.create('notas', { titulo: tit.value.trim(), tipo: tipo.value, texto: txt.value.trim() || null, viaje: viaje.id, fijada: false }); tit.value = ''; txt.value = ''; }
+      try { await tb.records.create('notas', { titulo: tit.value.trim(), tipo: tipo.value, texto: txt.value.trim() || null, viaje: viaje.id, fijada: false }); tit.value = ''; txt.value = ''; }
       catch (e) { toastErr(e); }
       go.disabled = false;
-    } }, 'Publicar');
+    } }, T.publish);
     quick = el('div', { class: 'h-quick', style: 'grid-template-columns:2fr 1fr auto' }, tit, tipo, go, txt);
   }
   box.replaceChildren(quick || '', list.length ? el('div', { class: 'h-list' }, list.map(r => {
     const x = r.data;
     return recCard('notas', r, {
-      icon: NOTA[x.tipo] || '📝', title: x.titulo, pills: [x.fijada ? pill('📌 fijada') : null, x.viaje ? null : pill('general')],
+      icon: NOTA[x.tipo] || '📝', title: x.titulo, pills: [x.fijada ? pill('📌 ' + T.pinned) : null, x.viaje ? null : pill(T.generalTag)],
       lines: [x.texto ? el('div', { class: 'h-pre' }, x.texto) : null],
-      extra: [can('notas', 'update') ? el('button', { class: 'v-btn', onclick: () => T.records.update('notas', r.id, { fijada: !x.fijada }).catch(toastErr) }, x.fijada ? 'Desfijar' : '📌 Fijar') : null],
+      extra: [can('notas', 'update') ? el('button', { class: 'v-btn', onclick: () => tb.records.update('notas', r.id, { fijada: !x.fijada }).catch(toastErr) }, x.fijada ? T.actionsDesfijar : '📌 ' + T.actionsFijar) : null],
     });
-  })) : emptyState('Aún no hay notas.'));
+  })) : emptyState(T.noNotes));
 }
 
 async function renderPendientes(box, viaje, refs) {
@@ -442,39 +442,39 @@ async function renderPendientes(box, viaje, refs) {
   const now = Date.now();
   let quick = null;
   if (can('tareas', 'create')) {
-    const t = el('input', { class: 'v-input', placeholder: 'Nueva tarea (renovar DNI, reservar parking…)' });
-    const who = el('select', { class: 'v-input' }, el('option', { value: '' }, 'Quién'), refs.viajeros.map(p => el('option', { value: p.id }, p.data.nombre)));
+    const t = el('input', { class: 'v-input', placeholder: T.newTask });
+    const who = el('select', { class: 'v-input' }, el('option', { value: '' }, T.fResponsable), refs.viajeros.map(p => el('option', { value: p.id }, p.data.nombre)));
     const when = el('input', { class: 'v-input', type: 'date' });
     const go = async () => {
       if (!t.value.trim()) return;
-      try { await T.records.create('tareas', { tarea: t.value.trim(), responsable: who.value || null, fechaLimite: when.value ? keyToDate(when.value).getTime() : null, viaje: viaje.id, hecha: false }); t.value = ''; when.value = ''; t.focus(); }
+      try { await tb.records.create('tareas', { tarea: t.value.trim(), responsable: who.value || null, fechaLimite: when.value ? keyToDate(when.value).getTime() : null, viaje: viaje.id, hecha: false }); t.value = ''; when.value = ''; t.focus(); }
       catch (e) { toastErr(e); }
     };
     t.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
-    quick = el('div', { class: 'h-quick' }, t, who, when, el('button', { class: 'v-btn primary', onclick: go }, 'Añadir'));
+    quick = el('div', { class: 'h-quick' }, t, who, when, el('button', { class: 'v-btn primary', onclick: go }, T.add));
   }
   box.replaceChildren(quick || '', list.length ? el('div', { class: 'h-list', style: 'gap:6px' }, list.map(r => {
     const x = r.data;
     const late = !x.hecha && x.fechaLimite && x.fechaLimite < now;
     const cb = el('input', { type: 'checkbox', checked: !!x.hecha, disabled: !can('tareas', 'update'), style: 'width:20px;height:20px;accent-color:var(--t-accent)' });
-    cb.addEventListener('change', () => T.records.update('tareas', r.id, { hecha: cb.checked }).catch(e => { cb.checked = !cb.checked; toastErr(e); }));
+    cb.addEventListener('change', () => tb.records.update('tareas', r.id, { hecha: cb.checked }).catch(e => { cb.checked = !cb.checked; toastErr(e); }));
     return el('div', { class: 'h-row' + (x.hecha ? ' done' : '') }, cb,
-      el('div', { class: 'h-main' }, el('b', {}, x.tarea), el('div', { class: 'v-muted' + (late ? ' h-warn' : '') }, [x.responsable && '👤 ' + (pname.get(x.responsable) || ''), x.fechaLimite && (late ? '⏰ ' : '') + 'antes del ' + fmtD(x.fechaLimite), x.notas].filter(Boolean).join(' · '))),
-      can('tareas', 'update') ? el('div', { class: 'h-mini' }, el('button', { title: 'Editar', onclick: () => openEditor('tareas', r) }, '✏️')) : el('span'));
-  })) : emptyState('Nada pendiente para este viaje.'));
+      el('div', { class: 'h-main' }, el('b', {}, x.tarea), el('div', { class: 'v-muted' + (late ? ' h-warn' : '') }, [x.responsable && '👤 ' + (pname.get(x.responsable) || ''), x.fechaLimite && (late ? '⏰ ' : '') + say(T.beforeDate, { date: fmtD(x.fechaLimite) }), x.notas].filter(Boolean).join(' · '))),
+      can('tareas', 'update') ? el('div', { class: 'h-mini' }, el('button', { title: T.edit, onclick: () => openEditor('tareas', r) }, '✏️')) : el('span'));
+  })) : emptyState(T.nothingPending));
 }
 
 async function renderContactos(box, viaje) {
-  const list = (await forTrip('contactos', viaje, true)).sort((a, b) => (a.data.tipo === 'emergencias' ? -1 : 0) - (b.data.tipo === 'emergencias' ? -1 : 0) || (a.data.nombre || '').localeCompare(b.data.nombre || '', 'es'));
-  box.replaceChildren(el('div', { class: 'h-bar', style: 'margin-bottom:10px' }, addBtn('contactos', 'Añadir contacto', { viaje: viaje.id, tipo: 'otro' })),
+  const list = (await forTrip('contactos', viaje, true)).sort((a, b) => (a.data.tipo === T.vEmergency ? -1 : 0) - (b.data.tipo === T.vEmergency ? -1 : 0) || (a.data.nombre || '').localeCompare(b.data.nombre || '', 'es'));
+  box.replaceChildren(el('div', { class: 'h-bar', style: 'margin-bottom:10px' }, addBtn('contactos', T.addContact, { viaje: viaje.id, tipo: T.vOther })),
     list.length ? el('div', { class: 'h-list' }, list.map(r => {
       const x = r.data;
       return recCard('contactos', r, {
-        icon: CONTACTO[x.tipo] || '☎️', title: x.nombre, pills: [pill(x.tipo), x.viaje ? null : pill('general')],
+        icon: CONTACTO[x.tipo] || '☎️', title: x.nombre, pills: [pill(x.tipo), x.viaje ? null : pill(T.generalTag)],
         lines: [line(x.telefono && '📞 ' + x.telefono, x.email && '✉️ ' + x.email), line(x.direccion), x.notas ? el('div', { class: 'h-pre v-muted' }, x.notas) : null],
-        links: [linkBox('Web', x.web)],
+        links: [linkBox(T.web, x.web)],
       });
-    })) : emptyState('No hay contactos para este viaje.'));
+    })) : emptyState(T.noContacts));
 }
 
 const RENDER = { resumen: renderResumen, itinerario: renderItinerario, billetes: renderBilletes, alojamientos: renderAlojamientos, sitios: renderSitios, mapa: renderMapa, rutas: renderRutas, maleta: renderMaleta, documentos: renderDocumentos, notas: renderNotas, pendientes: renderPendientes, contactos: renderContactos };
@@ -488,9 +488,9 @@ async function draw() {
     shell = null;
     const box = el('div');
     if (editing) box.append(editorView(null, refs));
-    else if (!viajes.length) box.append(emptyState('Todavía no hay viajes.'), can('viajes', 'create') ? el('div', { style: 'text-align:center;margin-top:12px' }, el('button', { class: 'v-btn primary', onclick: () => openEditor('viajes', null, { estado: 'planificando' }) }, '＋ Crear el primer viaje')) : null);
-    else box.append(emptyState('Elige un viaje en el selector de arriba.'));
-    T.root.replaceChildren(STYLE, hubCss, box);
+    else if (!viajes.length) box.append(emptyState(T.noTrips), can('viajes', 'create') ? el('div', { style: 'text-align:center;margin-top:12px' }, el('button', { class: 'v-btn primary', onclick: () => openEditor('viajes', null, { estado: T.vPlanning }) }, '＋ ' + T.firstTrip)) : null);
+    else box.append(emptyState(T.pickTrip));
+    tb.root.replaceChildren(STYLE, hubCss, box);
     return;
   }
   const visible = SECTIONS.filter(s => s[3].every(c => can(c, 'read'))).map(s => s[0]);
@@ -503,7 +503,7 @@ async function draw() {
     const keep = shell && shell.id === viaje.id ? shell.tabs.scrollLeft : 0;
     const h = header(viaje, visible);
     shell = { sig, id: viaje.id, ...h, content: el('div') };
-    T.root.replaceChildren(STYLE, hubCss, shell.top, shell.content);
+    tb.root.replaceChildren(STYLE, hubCss, shell.top, shell.content);
     shell.tabs.scrollLeft = keep;
   }
   shell.content.replaceChildren(body);
@@ -519,23 +519,23 @@ async function rerender() {
   if (busy) { again = true; return; }
   busy = true;
   try { await draw(); }
-  catch (e) { T.root.replaceChildren(STYLE, hubCss, emptyState('No se pudo cargar: ' + (e.message || e))); }
+  catch (e) { tb.root.replaceChildren(STYLE, hubCss, emptyState(say(T.loadFailed, { error: e.message || e }))); }
   busy = false;
   if (again) { again = false; await rerender(); }
 }
 
 function typing() {
   const a = document.activeElement;
-  return a && T.root.contains(a) && (a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && !a.readOnly && a.type !== 'checkbox')) && a.value;
+  return a && tb.root.contains(a) && (a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && !a.readOnly && a.type !== 'checkbox')) && a.value;
 }
 let pending;
-T.on('change', () => {
+tb.on('change', () => {
   if (editing) { dirty = true; return; }
   if (typing()) { if (!dirty) { dirty = true; document.activeElement.addEventListener('blur', () => { dirty = false; rerender(); }, { once: true }); } return; }
   clearTimeout(pending);
   pending = setTimeout(() => void rerender(), 250);
 });
-T.on('nav', nav => {
+tb.on('nav', nav => {
   const nextTab = sectionOf(nav), nextFocus = nav?.focus?.id ?? null;
   if (nextTab === tab && nextFocus === focusId) return;
   if (nextFocus !== focusId) editing = null;

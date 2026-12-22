@@ -1,54 +1,54 @@
 {
   "collections": {
     "viajes": {
-      "label": "Viajes",
+      "label": "%{c.viajes}",
       "icon": "luggage",
       "fields": {
         "nombre": {
           "type": "string",
-          "label": "Nombre",
+          "label": "%{f.nombre}",
           "required": true,
           "maxLength": 120
         },
         "destino": {
           "type": "string",
-          "label": "Destino",
+          "label": "%{f.destino}",
           "maxLength": 200
         },
         "inicio": {
           "type": "datetime",
-          "label": "Ida",
+          "label": "%{f.inicio}",
           "format": "date"
         },
         "fin": {
           "type": "datetime",
-          "label": "Vuelta",
+          "label": "%{f.fin}",
           "format": "date"
         },
         "estado": {
           "type": "enum",
-          "label": "Estado",
-          "default": "planificando",
+          "label": "%{f.estado}",
+          "default": "%{v.planning}",
           "values": [
-            "idea",
-            "planificando",
-            "reservado",
-            "en curso",
-            "terminado",
-            "cancelado"
+            "%{v.idea}",
+            "%{v.planning}",
+            "%{v.booked}",
+            "%{v.ongoing}",
+            "%{v.finished}",
+            "%{v.cancelled}"
           ],
           "valueColors": {
-            "idea": "slate",
-            "planificando": "amber",
-            "reservado": "blue",
-            "en curso": "green",
-            "terminado": "violet",
-            "cancelado": "rose"
+            "%{v.idea}": "slate",
+            "%{v.planning}": "amber",
+            "%{v.booked}": "blue",
+            "%{v.ongoing}": "green",
+            "%{v.finished}": "violet",
+            "%{v.cancelled}": "rose"
           }
         },
         "portada": {
           "type": "file",
-          "label": "Foto de portada",
+          "label": "%{f.portada}",
           "accept": [
             "image/*"
           ],
@@ -56,19 +56,19 @@
         },
         "presupuesto": {
           "type": "money",
-          "label": "Presupuesto",
+          "label": "%{f.presupuesto}",
           "currency": "EUR"
         },
         "infoUtil": {
           "type": "text",
-          "label": "Info útil del destino",
-          "description": "Moneda, enchufes, idioma, prefijo, n.º de emergencias, propinas, horarios…",
+          "label": "%{f.infoUtil}",
+          "description": "%{f.infoUtil.hint}",
           "maxLength": 20000,
           "format": "markdown"
         },
         "notas": {
           "type": "text",
-          "label": "Notas",
+          "label": "%{f.notas}",
           "maxLength": 20000,
           "format": "markdown"
         }
@@ -80,163 +80,163 @@
       ]
     },
     "viajeros": {
-      "label": "Familia",
+      "label": "%{c.viajeros}",
       "icon": "users",
       "fields": {
         "nombre": {
           "type": "string",
-          "label": "Nombre",
+          "label": "%{f.nombre}",
           "required": true,
           "maxLength": 80
         },
         "nacimiento": {
           "type": "datetime",
-          "label": "Fecha de nacimiento",
+          "label": "%{f.nacimiento}",
           "format": "date"
         },
         "telefono": {
           "type": "string",
-          "label": "Teléfono",
+          "label": "%{f.telefono}",
           "maxLength": 40,
           "format": "phone"
         },
         "alergias": {
           "type": "text",
-          "label": "Alergias e intolerancias",
+          "label": "%{f.alergias}",
           "maxLength": 2000
         },
         "medicacion": {
           "type": "text",
-          "label": "Medicación",
+          "label": "%{f.medicacion}",
           "maxLength": 2000
         },
         "tallas": {
           "type": "string",
-          "label": "Tallas (ropa, calzado)",
+          "label": "%{f.tallas}",
           "maxLength": 200
         },
         "color": {
           "type": "string",
-          "label": "Color",
+          "label": "%{f.color}",
           "maxLength": 20,
           "format": "color"
         },
         "notas": {
           "type": "text",
-          "label": "Notas",
+          "label": "%{f.notas}",
           "maxLength": 4000
         }
       },
       "titleField": "nombre"
     },
     "transportes": {
-      "label": "Billetes",
+      "label": "%{c.transportes}",
       "icon": "ticket",
       "fields": {
         "titulo": {
           "type": "string",
-          "label": "Título",
-          "description": "Ej.: Vuelo ida Madrid → Roma",
+          "label": "%{f.transportes.titulo}",
+          "description": "%{f.transportes.titulo.hint}",
           "required": true,
           "maxLength": 120
         },
         "viaje": {
           "type": "relation",
-          "label": "Viaje",
+          "label": "%{f.transportes.viaje}",
           "required": true,
           "collection": "viajes"
         },
         "tipo": {
           "type": "enum",
-          "label": "Tipo",
-          "default": "vuelo",
+          "label": "%{f.tipo}",
+          "default": "%{v.flight}",
           "values": [
-            "vuelo",
-            "tren",
-            "autobús",
-            "barco",
-            "coche de alquiler",
-            "transfer",
-            "otro"
+            "%{v.flight}",
+            "%{v.train}",
+            "%{v.bus}",
+            "%{v.boat}",
+            "%{v.rentalCar}",
+            "%{v.transfer}",
+            "%{v.other}"
           ],
           "valueColors": {
-            "vuelo": "sky",
-            "tren": "indigo",
-            "autobús": "amber",
-            "barco": "teal",
-            "coche de alquiler": "orange",
-            "transfer": "lime",
-            "otro": "slate"
+            "%{v.flight}": "sky",
+            "%{v.train}": "indigo",
+            "%{v.bus}": "amber",
+            "%{v.boat}": "teal",
+            "%{v.rentalCar}": "orange",
+            "%{v.transfer}": "lime",
+            "%{v.other}": "slate"
           }
         },
         "compania": {
           "type": "string",
-          "label": "Compañía",
+          "label": "%{f.compania}",
           "maxLength": 120
         },
         "numero": {
           "type": "string",
-          "label": "N.º de vuelo / tren",
+          "label": "%{f.numero}",
           "maxLength": 40
         },
         "origen": {
           "type": "string",
-          "label": "Origen",
+          "label": "%{f.origen}",
           "maxLength": 120
         },
         "destino": {
           "type": "string",
-          "label": "Destino",
+          "label": "%{f.destino}",
           "maxLength": 120
         },
         "salida": {
           "type": "datetime",
-          "label": "Salida",
+          "label": "%{f.salida}",
           "format": "datetime"
         },
         "llegada": {
           "type": "datetime",
-          "label": "Llegada",
+          "label": "%{f.llegada}",
           "format": "datetime"
         },
         "localizador": {
           "type": "string",
-          "label": "Localizador",
+          "label": "%{f.transportes.localizador}",
           "maxLength": 40
         },
         "terminal": {
           "type": "string",
-          "label": "Terminal / estación / puerta",
+          "label": "%{f.terminal}",
           "maxLength": 120
         },
         "asientos": {
           "type": "string",
-          "label": "Asientos",
+          "label": "%{f.asientos}",
           "maxLength": 120
         },
         "pasajeros": {
           "type": "string",
-          "label": "Pasajeros",
+          "label": "%{f.pasajeros}",
           "maxLength": 300
         },
         "equipaje": {
           "type": "string",
-          "label": "Equipaje incluido",
+          "label": "%{f.equipaje}",
           "maxLength": 200
         },
         "checkinAbre": {
           "type": "datetime",
-          "label": "Abre el check-in online",
+          "label": "%{f.checkinAbre}",
           "format": "datetime"
         },
         "checkinHecho": {
           "type": "boolean",
-          "label": "Check-in hecho",
+          "label": "%{f.checkinHecho}",
           "default": false
         },
         "billete": {
           "type": "file",
-          "label": "Billete / tarjeta de embarque",
+          "label": "%{f.billete}",
           "accept": [
             "application/pdf",
             "image/*"
@@ -245,18 +245,18 @@
         },
         "enlace": {
           "type": "string",
-          "label": "Enlace a la reserva",
+          "label": "%{f.transportes.enlace}",
           "maxLength": 2000,
           "format": "url"
         },
         "precio": {
           "type": "money",
-          "label": "Precio",
+          "label": "%{f.transportes.precio}",
           "currency": "EUR"
         },
         "notas": {
           "type": "text",
-          "label": "Notas",
+          "label": "%{f.notas}",
           "maxLength": 4000
         }
       },
@@ -270,133 +270,133 @@
       ]
     },
     "alojamientos": {
-      "label": "Alojamientos",
+      "label": "%{c.alojamientos}",
       "icon": "bed-double",
       "fields": {
         "nombre": {
           "type": "string",
-          "label": "Nombre",
+          "label": "%{f.nombre}",
           "maxLength": 160
         },
         "viaje": {
           "type": "relation",
-          "label": "Viaje",
+          "label": "%{f.alojamientos.viaje}",
           "required": true,
           "collection": "viajes"
         },
         "tipo": {
           "type": "enum",
-          "label": "Tipo",
-          "default": "hotel",
+          "label": "%{f.tipo}",
+          "default": "%{v.hotel}",
           "values": [
-            "hotel",
-            "apartamento",
-            "casa rural",
-            "camping",
-            "albergue",
-            "familia o amigos",
-            "otro"
+            "%{v.hotel}",
+            "%{v.apartment}",
+            "%{v.cottage}",
+            "%{v.campsite}",
+            "%{v.hostel}",
+            "%{v.friends}",
+            "%{v.other}"
           ]
         },
         "entrada": {
           "type": "datetime",
-          "label": "Entrada",
+          "label": "%{f.checkIn}",
           "format": "date"
         },
         "salida": {
           "type": "datetime",
-          "label": "Salida",
+          "label": "%{f.checkOut}",
           "format": "date"
         },
         "horaEntrada": {
           "type": "string",
-          "label": "Hora de entrada",
+          "label": "%{f.horaEntrada}",
           "maxLength": 20
         },
         "horaSalida": {
           "type": "string",
-          "label": "Hora de salida",
+          "label": "%{f.horaSalida}",
           "maxLength": 20
         },
         "pegarMaps": {
           "type": "text",
-          "label": "Pegar de Google Maps",
-          "description": "Coordenadas, enlace del sitio o texto de «Compartir». Se rellenan solas la ubicación y el enlace.",
+          "label": "%{f.pegarMaps}",
+          "description": "%{f.pegarMaps.hint}",
           "maxLength": 2000
         },
         "direccion": {
           "type": "string",
-          "label": "Dirección",
+          "label": "%{f.direccion}",
           "maxLength": 300
         },
         "mapsUrl": {
           "type": "string",
-          "label": "Enlace a Google Maps",
+          "label": "%{f.mapsUrl}",
           "maxLength": 2000,
           "format": "url"
         },
         "lat": {
           "type": "number",
-          "label": "Latitud",
+          "label": "%{f.lat}",
           "min": -90,
           "max": 90
         },
         "lng": {
           "type": "number",
-          "label": "Longitud",
+          "label": "%{f.lng}",
           "min": -180,
           "max": 180
         },
         "estadoMapa": {
           "type": "enum",
-          "label": "Ubicación",
+          "label": "%{f.estadoMapa}",
           "values": [
-            "ubicado",
-            "sin coordenadas"
+            "%{v.located}",
+            "%{v.noCoords}"
           ],
           "valueColors": {
-            "ubicado": "green",
-            "sin coordenadas": "amber"
+            "%{v.located}": "green",
+            "%{v.noCoords}": "amber"
           }
         },
         "importado": {
           "type": "text",
-          "label": "Último pegado procesado",
+          "label": "%{f.importado}",
           "maxLength": 2000,
           "hidden": true
         },
         "localizador": {
           "type": "string",
-          "label": "N.º de reserva",
+          "label": "%{f.alojamientos.localizador}",
           "maxLength": 60
         },
         "telefono": {
           "type": "string",
-          "label": "Teléfono",
+          "label": "%{f.telefono}",
           "maxLength": 40,
           "format": "phone"
         },
         "email": {
           "type": "string",
-          "label": "Email",
+          "label": "%{f.email}",
           "maxLength": 160,
           "format": "email"
         },
         "enlace": {
           "type": "string",
-          "label": "Enlace a la reserva",
+          "label": "%{f.alojamientos.enlace}",
           "maxLength": 2000,
           "format": "url"
         },
         "web": {
           "type": "string",
-          "label": "Web",
+          "label": "%{f.web}",
           "maxLength": 2000,
           "format": "url"
         },
         "reserva": {
           "type": "file",
-          "label": "Confirmación (PDF)",
+          "label": "%{f.reserva}",
           "accept": [
             "application/pdf",
             "image/*"
@@ -405,48 +405,48 @@
         },
         "precio": {
           "type": "money",
-          "label": "Precio total",
+          "label": "%{f.alojamientos.precio}",
           "currency": "EUR"
         },
         "pago": {
           "type": "enum",
-          "label": "Pago",
-          "default": "pagado",
+          "label": "%{f.pago}",
+          "default": "%{v.paid}",
           "values": [
-            "pagado",
-            "pendiente",
-            "pagar en destino"
+            "%{v.paid}",
+            "%{v.payPending}",
+            "%{v.payThere}"
           ],
           "valueColors": {
-            "pagado": "green",
-            "pendiente": "amber",
-            "pagar en destino": "sky"
+            "%{v.paid}": "green",
+            "%{v.payPending}": "amber",
+            "%{v.payThere}": "sky"
           }
         },
         "cancelacionHasta": {
           "type": "datetime",
-          "label": "Cancelación gratis hasta",
+          "label": "%{f.cancelacionHasta}",
           "format": "datetime"
         },
         "regimen": {
           "type": "enum",
-          "label": "Régimen",
+          "label": "%{f.regimen}",
           "values": [
-            "solo alojamiento",
-            "desayuno",
-            "media pensión",
-            "pensión completa",
-            "todo incluido"
+            "%{v.roomOnly}",
+            "%{v.breakfast}",
+            "%{v.halfBoard}",
+            "%{v.fullBoard}",
+            "%{v.allInclusive}"
           ]
         },
         "wifi": {
           "type": "string",
-          "label": "Wifi (red y clave)",
+          "label": "%{f.wifi}",
           "maxLength": 200
         },
         "notas": {
           "type": "text",
-          "label": "Notas",
+          "label": "%{f.notas}",
           "maxLength": 4000
         }
       },
@@ -458,154 +458,154 @@
       ]
     },
     "lugares": {
-      "label": "Sitios",
+      "label": "%{c.lugares}",
       "icon": "map-pin",
       "fields": {
         "nombre": {
           "type": "string",
-          "label": "Nombre",
+          "label": "%{f.nombre}",
           "maxLength": 160
         },
         "viaje": {
           "type": "relation",
-          "label": "Viaje",
+          "label": "%{f.lugares.viaje}",
           "required": true,
           "collection": "viajes"
         },
         "categoria": {
           "type": "enum",
-          "label": "Categoría",
-          "default": "otro",
+          "label": "%{f.categoria}",
+          "default": "%{v.other}",
           "values": [
-            "monumento",
-            "museo",
-            "naturaleza",
-            "playa",
-            "restaurante",
-            "compras",
-            "actividad",
-            "mirador",
-            "parque infantil",
-            "espectáculo",
-            "otro"
+            "%{v.monument}",
+            "%{v.museum}",
+            "%{v.nature}",
+            "%{v.beach}",
+            "%{v.restaurant}",
+            "%{v.shopping}",
+            "%{v.activity}",
+            "%{v.viewpoint}",
+            "%{v.playground}",
+            "%{v.show}",
+            "%{v.other}"
           ]
         },
         "dia": {
           "type": "datetime",
-          "label": "Día",
+          "label": "%{f.dia}",
           "format": "date"
         },
         "cuando": {
           "type": "datetime",
-          "label": "Hora (si tiene)",
+          "label": "%{f.cuando}",
           "format": "datetime"
         },
         "orden": {
           "type": "integer",
-          "label": "Orden en el día",
+          "label": "%{f.orden}",
           "min": 0,
           "max": 999
         },
         "prioridad": {
           "type": "enum",
-          "label": "Prioridad",
-          "default": "si da tiempo",
+          "label": "%{f.prioridad}",
+          "default": "%{v.ifTime}",
           "values": [
-            "imprescindible",
-            "si da tiempo",
-            "opcional"
+            "%{v.mustSee}",
+            "%{v.ifTime}",
+            "%{v.optional}"
           ],
           "valueColors": {
-            "imprescindible": "rose",
-            "si da tiempo": "amber",
-            "opcional": "slate"
+            "%{v.mustSee}": "rose",
+            "%{v.ifTime}": "amber",
+            "%{v.optional}": "slate"
           }
         },
         "estado": {
           "type": "enum",
-          "label": "Estado",
-          "default": "pendiente",
+          "label": "%{f.estado}",
+          "default": "%{v.toVisit}",
           "values": [
-            "pendiente",
-            "visitado",
-            "descartado"
+            "%{v.toVisit}",
+            "%{v.visited}",
+            "%{v.discarded}"
           ],
           "valueColors": {
-            "pendiente": "sky",
-            "visitado": "green",
-            "descartado": "slate"
+            "%{v.toVisit}": "sky",
+            "%{v.visited}": "green",
+            "%{v.discarded}": "slate"
           }
         },
         "pegarMaps": {
           "type": "text",
-          "label": "Pegar de Google Maps",
-          "description": "Coordenadas, enlace del sitio o texto de «Compartir». Se rellenan solas la ubicación y el enlace.",
+          "label": "%{f.pegarMaps}",
+          "description": "%{f.pegarMaps.hint}",
           "maxLength": 2000
         },
         "direccion": {
           "type": "string",
-          "label": "Dirección",
+          "label": "%{f.direccion}",
           "maxLength": 300
         },
         "mapsUrl": {
           "type": "string",
-          "label": "Enlace a Google Maps",
+          "label": "%{f.mapsUrl}",
           "maxLength": 2000,
           "format": "url"
         },
         "lat": {
           "type": "number",
-          "label": "Latitud",
+          "label": "%{f.lat}",
           "min": -90,
           "max": 90
         },
         "lng": {
           "type": "number",
-          "label": "Longitud",
+          "label": "%{f.lng}",
           "min": -180,
           "max": 180
         },
         "estadoMapa": {
           "type": "enum",
-          "label": "Ubicación",
+          "label": "%{f.estadoMapa}",
           "values": [
-            "ubicado",
-            "sin coordenadas"
+            "%{v.located}",
+            "%{v.noCoords}"
           ],
           "valueColors": {
-            "ubicado": "green",
-            "sin coordenadas": "amber"
+            "%{v.located}": "green",
+            "%{v.noCoords}": "amber"
           }
         },
         "importado": {
           "type": "text",
-          "label": "Último pegado procesado",
+          "label": "%{f.importado}",
           "maxLength": 2000,
           "hidden": true
         },
         "horario": {
           "type": "string",
-          "label": "Horario",
+          "label": "%{f.horario}",
           "maxLength": 200
         },
         "duracion": {
           "type": "string",
-          "label": "Duración aprox.",
+          "label": "%{f.duracion}",
           "maxLength": 60
         },
         "precio": {
           "type": "money",
-          "label": "Precio entradas",
+          "label": "%{f.lugares.precio}",
           "currency": "EUR"
         },
         "reservaNecesaria": {
           "type": "boolean",
-          "label": "Hay que reservar",
+          "label": "%{f.reservaNecesaria}",
           "default": false
         },
         "entradas": {
           "type": "file",
-          "label": "Entradas",
+          "label": "%{f.entradas}",
           "accept": [
             "application/pdf",
             "image/*"
@@ -614,13 +614,13 @@
         },
         "web": {
           "type": "string",
-          "label": "Web",
+          "label": "%{f.web}",
           "maxLength": 2000,
           "format": "url"
         },
         "foto": {
           "type": "file",
-          "label": "Foto",
+          "label": "%{f.foto}",
           "accept": [
             "image/*"
           ],
@@ -628,7 +628,7 @@
         },
         "notas": {
           "type": "text",
-          "label": "Notas",
+          "label": "%{f.notas}",
           "maxLength": 4000
         }
       },
@@ -640,116 +640,116 @@
       ]
     },
     "rutas": {
-      "label": "Rutas por día",
-      "description": "Se generan solas a partir de los sitios con día y ubicación. Cambia el modo y el enlace se recalcula.",
+      "label": "%{c.rutas}",
+      "description": "%{c.rutas.hint}",
       "icon": "route",
       "fields": {
         "titulo": {
           "type": "string",
-          "label": "Ruta",
+          "label": "%{f.rutas.titulo}",
           "required": true,
           "maxLength": 300
         },
         "viaje": {
           "type": "relation",
-          "label": "Viaje",
+          "label": "%{f.rutas.viaje}",
           "collection": "viajes"
         },
         "fecha": {
           "type": "datetime",
-          "label": "Día",
+          "label": "%{f.fecha}",
           "format": "date"
         },
         "modo": {
           "type": "enum",
-          "label": "Cómo",
-          "default": "andando",
+          "label": "%{f.modo}",
+          "default": "%{v.walking}",
           "values": [
-            "andando",
-            "coche",
-            "transporte público",
-            "bici"
+            "%{v.walking}",
+            "%{v.driving}",
+            "%{v.transit}",
+            "%{v.cycling}"
           ]
         },
         "enlaceMaps": {
           "type": "string",
-          "label": "Abrir en Google Maps",
+          "label": "%{f.enlaceMaps}",
           "maxLength": 4000,
           "format": "url"
         },
         "paradas": {
           "type": "text",
-          "label": "Paradas",
+          "label": "%{f.paradas}",
           "maxLength": 4000
         },
         "numParadas": {
           "type": "integer",
-          "label": "N.º de paradas"
+          "label": "%{f.numParadas}"
         },
         "distanciaKm": {
           "type": "number",
-          "label": "Km en línea recta"
+          "label": "%{f.distanciaKm}"
         },
         "clave": {
           "type": "string",
-          "label": "Clave",
+          "label": "%{f.clave}",
           "maxLength": 200,
           "hidden": true
         },
         "notas": {
           "type": "text",
-          "label": "Notas",
+          "label": "%{f.notas}",
           "maxLength": 4000
         }
       },
       "titleField": "titulo"
     },
     "documentos": {
-      "label": "Documentos",
+      "label": "%{c.documentos}",
       "icon": "file-text",
       "fields": {
         "titulo": {
           "type": "string",
-          "label": "Título",
+          "label": "%{f.documentos.titulo}",
           "required": true,
           "maxLength": 160
         },
         "tipo": {
           "type": "enum",
-          "label": "Tipo",
-          "default": "otro",
+          "label": "%{f.tipo}",
+          "default": "%{v.other}",
           "values": [
-            "DNI",
-            "pasaporte",
-            "visado",
-            "seguro de viaje",
-            "tarjeta sanitaria europea",
-            "carné de conducir",
-            "reserva de coche",
-            "entradas",
-            "vacunas",
-            "autorización de menores",
-            "otro"
+            "%{v.idCard}",
+            "%{v.passport}",
+            "%{v.visa}",
+            "%{v.travelInsurance}",
+            "%{v.ehic}",
+            "%{v.drivingLicence}",
+            "%{v.carBooking}",
+            "%{v.tickets}",
+            "%{v.vaccines}",
+            "%{v.minorConsent}",
+            "%{v.other}"
           ]
         },
         "viaje": {
           "type": "relation",
-          "label": "Viaje (vacío = vale para todos)",
+          "label": "%{f.documentos.viaje}",
           "collection": "viajes"
         },
         "persona": {
           "type": "relation",
-          "label": "De quién",
+          "label": "%{f.documentos.persona}",
           "collection": "viajeros"
         },
         "caduca": {
           "type": "datetime",
-          "label": "Caduca",
+          "label": "%{f.caduca}",
           "format": "date"
         },
         "archivo": {
           "type": "file",
-          "label": "Archivo",
+          "label": "%{f.archivo}",
           "accept": [
             "application/pdf",
             "image/*"
@@ -758,13 +758,13 @@
         },
         "enlace": {
           "type": "string",
-          "label": "Enlace",
+          "label": "%{f.documentos.enlace}",
           "maxLength": 2000,
           "format": "url"
         },
         "notas": {
           "type": "text",
-          "label": "Notas",
+          "label": "%{f.notas}",
           "maxLength": 4000
         }
       },
@@ -775,62 +775,62 @@
       ]
     },
     "equipaje": {
-      "label": "Equipaje",
+      "label": "%{c.equipaje}",
       "icon": "backpack",
       "fields": {
         "objeto": {
           "type": "string",
-          "label": "Objeto",
+          "label": "%{f.objeto}",
           "required": true,
           "maxLength": 120
         },
         "categoria": {
           "type": "enum",
-          "label": "Categoría",
-          "default": "otros",
+          "label": "%{f.categoria}",
+          "default": "%{v.others}",
           "values": [
-            "documentación",
-            "ropa",
-            "calzado",
-            "aseo",
-            "botiquín",
-            "electrónica",
-            "niños",
-            "playa y piscina",
-            "comida y viaje",
-            "otros"
+            "%{v.papers}",
+            "%{v.clothes}",
+            "%{v.shoes}",
+            "%{v.toiletries}",
+            "%{v.firstAid}",
+            "%{v.electronics}",
+            "%{v.kids}",
+            "%{v.swim}",
+            "%{v.snacks}",
+            "%{v.others}"
           ]
         },
         "persona": {
           "type": "relation",
-          "label": "Para quién (vacío = común)",
+          "label": "%{f.equipaje.persona}",
           "collection": "viajeros"
         },
         "cantidad": {
           "type": "integer",
-          "label": "Cantidad",
+          "label": "%{f.cantidad}",
           "default": 1,
           "min": 1,
           "max": 99
         },
         "hecho": {
           "type": "boolean",
-          "label": "En la maleta",
+          "label": "%{f.hecho}",
           "default": false
         },
         "viaje": {
           "type": "relation",
-          "label": "Viaje",
+          "label": "%{f.equipaje.viaje}",
           "collection": "viajes"
         },
         "plantilla": {
           "type": "boolean",
-          "label": "Lista base (se repite en cada viaje)",
+          "label": "%{f.plantilla}",
           "default": false
         },
         "notas": {
           "type": "string",
-          "label": "Notas",
+          "label": "%{f.notas}",
           "maxLength": 200
         }
       },
@@ -840,51 +840,51 @@
       ]
     },
     "notas": {
-      "label": "Notas",
+      "label": "%{c.notas}",
       "icon": "sticky-note",
       "fields": {
         "titulo": {
           "type": "string",
-          "label": "Título",
+          "label": "%{f.notas.titulo}",
           "required": true,
           "maxLength": 160
         },
         "viaje": {
           "type": "relation",
-          "label": "Viaje (vacío = general)",
+          "label": "%{f.notas.viaje}",
           "collection": "viajes"
         },
         "texto": {
           "type": "text",
-          "label": "Texto",
+          "label": "%{f.texto}",
           "maxLength": 50000,
           "format": "markdown"
         },
         "tipo": {
           "type": "enum",
-          "label": "Tipo",
-          "default": "info",
+          "label": "%{f.tipo}",
+          "default": "%{v.info}",
           "values": [
-            "idea",
-            "info",
-            "importante",
-            "recuerdo"
+            "%{v.idea}",
+            "%{v.info}",
+            "%{v.important}",
+            "%{v.memory}"
           ],
           "valueColors": {
-            "idea": "amber",
-            "info": "sky",
-            "importante": "rose",
-            "recuerdo": "violet"
+            "%{v.idea}": "amber",
+            "%{v.info}": "sky",
+            "%{v.important}": "rose",
+            "%{v.memory}": "violet"
           }
         },
         "fijada": {
           "type": "boolean",
-          "label": "Fijada",
+          "label": "%{f.fijada}",
           "default": false
         },
         "foto": {
           "type": "file",
-          "label": "Foto",
+          "label": "%{f.foto}",
           "accept": [
             "image/*"
           ],
@@ -898,101 +898,101 @@
       ]
     },
     "tareas": {
-      "label": "Pendientes",
+      "label": "%{c.tareas}",
       "icon": "list-checks",
       "fields": {
         "tarea": {
           "type": "string",
-          "label": "Tarea",
+          "label": "%{f.tarea}",
           "required": true,
           "maxLength": 200
         },
         "viaje": {
           "type": "relation",
-          "label": "Viaje",
+          "label": "%{f.tareas.viaje}",
           "collection": "viajes"
         },
         "responsable": {
           "type": "relation",
-          "label": "Quién",
+          "label": "%{f.responsable}",
           "collection": "viajeros"
         },
         "fechaLimite": {
           "type": "datetime",
-          "label": "Antes del",
+          "label": "%{f.fechaLimite}",
           "format": "date"
         },
         "hecha": {
           "type": "boolean",
-          "label": "Hecha",
+          "label": "%{f.hecha}",
           "default": false
         },
         "notas": {
           "type": "text",
-          "label": "Notas",
+          "label": "%{f.notas}",
           "maxLength": 2000
         }
       },
       "titleField": "tarea"
     },
     "contactos": {
-      "label": "Contactos",
+      "label": "%{c.contactos}",
       "icon": "phone",
       "fields": {
         "nombre": {
           "type": "string",
-          "label": "Nombre",
+          "label": "%{f.nombre}",
           "required": true,
           "maxLength": 160
         },
         "tipo": {
           "type": "enum",
-          "label": "Tipo",
-          "default": "otro",
+          "label": "%{f.tipo}",
+          "default": "%{v.other}",
           "values": [
-            "emergencias",
-            "embajada o consulado",
-            "seguro de viaje",
-            "alojamiento",
-            "médico",
-            "guía",
-            "taxi",
-            "alquiler de coche",
-            "familia",
-            "otro"
+            "%{v.emergency}",
+            "%{v.embassy}",
+            "%{v.travelInsurance}",
+            "%{v.lodging}",
+            "%{v.doctor}",
+            "%{v.guide}",
+            "%{v.taxi}",
+            "%{v.carHire}",
+            "%{v.family}",
+            "%{v.other}"
           ]
         },
         "viaje": {
           "type": "relation",
-          "label": "Viaje (vacío = siempre)",
+          "label": "%{f.contactos.viaje}",
           "collection": "viajes"
         },
         "telefono": {
           "type": "string",
-          "label": "Teléfono",
+          "label": "%{f.telefono}",
           "maxLength": 40,
           "format": "phone"
         },
         "email": {
           "type": "string",
-          "label": "Email",
+          "label": "%{f.email}",
           "maxLength": 160,
           "format": "email"
         },
         "direccion": {
           "type": "string",
-          "label": "Dirección",
+          "label": "%{f.direccion}",
           "maxLength": 300
         },
         "web": {
           "type": "string",
-          "label": "Web",
+          "label": "%{f.web}",
           "maxLength": 2000,
           "format": "url"
         },
         "notas": {
           "type": "text",
-          "label": "Notas",
+          "label": "%{f.notas}",
           "maxLength": 2000
         }
       },
@@ -1002,7 +1002,7 @@
   "views": [
     {
       "id": "viaje",
-      "label": "Viaje",
+      "label": "%{views.viaje}",
       "icon": "luggage",
       "type": "custom",
       "module": "viaje",
@@ -1015,13 +1015,13 @@
     },
     {
       "id": "costes",
-      "label": "Costes",
+      "label": "%{views.costes}",
       "icon": "piggy-bank",
       "type": "stats",
       "widgets": [
         {
           "id": "trans",
-          "label": "Transporte",
+          "label": "%{w.trans}",
           "kind": "metric",
           "collection": "transportes",
           "metric": {
@@ -1037,7 +1037,7 @@
         },
         {
           "id": "aloj",
-          "label": "Alojamiento",
+          "label": "%{w.aloj}",
           "kind": "metric",
           "collection": "alojamientos",
           "metric": {
@@ -1053,7 +1053,7 @@
         },
         {
           "id": "act",
-          "label": "Entradas y actividades",
+          "label": "%{w.act}",
           "kind": "metric",
           "collection": "lugares",
           "metric": {
@@ -1065,14 +1065,14 @@
               "$var": "focus"
             },
             "estado": {
-              "$ne": "descartado"
+              "$ne": "%{v.discarded}"
             }
           },
           "format": "money"
         },
         {
           "id": "porTipo",
-          "label": "Transporte por tipo",
+          "label": "%{w.porTipo}",
           "kind": "donut",
           "collection": "transportes",
           "metric": {
@@ -1089,7 +1089,7 @@
         },
         {
           "id": "porPago",
-          "label": "Alojamiento por estado de pago",
+          "label": "%{w.porPago}",
           "kind": "bar",
           "collection": "alojamientos",
           "metric": {
@@ -1106,7 +1106,7 @@
         },
         {
           "id": "sitiosCat",
-          "label": "Sitios por categoría",
+          "label": "%{w.sitiosCat}",
           "kind": "bar",
           "collection": "lugares",
           "metric": "count",
@@ -1121,7 +1121,7 @@
     },
     {
       "id": "familia",
-      "label": "Familia",
+      "label": "%{views.familia}",
       "icon": "users",
       "collection": "viajeros",
       "type": "list",
@@ -1135,7 +1135,7 @@
     },
     {
       "id": "viajes",
-      "label": "Todos los viajes",
+      "label": "%{views.viajes}",
       "icon": "luggage",
       "collection": "viajes",
       "order": "-inicio",
@@ -1150,7 +1150,7 @@
     },
     {
       "id": "billetes",
-      "label": "Billetes",
+      "label": "%{views.billetes}",
       "icon": "ticket",
       "collection": "transportes",
       "order": "salida",
@@ -1178,7 +1178,7 @@
     },
     {
       "id": "nuevoBillete",
-      "label": "Añadir billete",
+      "label": "%{views.nuevoBillete}",
       "icon": "plus",
       "hidden": true,
       "type": "form",
@@ -1204,11 +1204,11 @@
         "precio",
         "notas"
       ],
-      "submitLabel": "Guardar billete"
+      "submitLabel": "%{views.nuevoBillete.submit}"
     },
     {
       "id": "alojamientos",
-      "label": "Alojamientos",
+      "label": "%{views.alojamientos}",
       "icon": "bed-double",
       "collection": "alojamientos",
       "order": "entrada",
@@ -1234,7 +1234,7 @@
     },
     {
       "id": "nuevoAlojamiento",
-      "label": "Añadir alojamiento",
+      "label": "%{views.nuevoAlojamiento}",
       "icon": "plus",
       "hidden": true,
       "type": "form",
@@ -1262,11 +1262,11 @@
         "wifi",
         "notas"
       ],
-      "submitLabel": "Guardar alojamiento"
+      "submitLabel": "%{views.nuevoAlojamiento.submit}"
     },
     {
       "id": "sitios",
-      "label": "Sitios",
+      "label": "%{views.sitios}",
       "icon": "map-pin",
       "collection": "lugares",
       "order": "dia",
@@ -1294,7 +1294,7 @@
     },
     {
       "id": "nuevoSitio",
-      "label": "Añadir sitio",
+      "label": "%{views.nuevoSitio}",
       "icon": "plus",
       "hidden": true,
       "type": "form",
@@ -1315,12 +1315,12 @@
         "web",
         "notas"
       ],
-      "submitLabel": "Guardar sitio",
-      "successMessage": "Guardado. Si pegaste un enlace de Google Maps, la ubicación aparece en unos segundos."
+      "submitLabel": "%{views.nuevoSitio.submit}",
+      "successMessage": "%{views.nuevoSitio.success}"
     },
     {
       "id": "porEstado",
-      "label": "Sitios por estado",
+      "label": "%{views.porEstado}",
       "icon": "columns-3",
       "collection": "lugares",
       "type": "kanban",
@@ -1340,7 +1340,7 @@
     },
     {
       "id": "rutas",
-      "label": "Rutas",
+      "label": "%{views.rutas}",
       "icon": "route",
       "collection": "rutas",
       "order": "fecha",
@@ -1361,7 +1361,7 @@
     },
     {
       "id": "calendario",
-      "label": "Calendario de sitios",
+      "label": "%{views.calendario}",
       "icon": "calendar",
       "collection": "lugares",
       "type": "calendar",
@@ -1376,7 +1376,7 @@
     },
     {
       "id": "calBilletes",
-      "label": "Calendario de billetes",
+      "label": "%{views.calBilletes}",
       "icon": "calendar-clock",
       "collection": "transportes",
       "type": "calendar",
@@ -1392,7 +1392,7 @@
     },
     {
       "id": "calHoteles",
-      "label": "Calendario de alojamientos",
+      "label": "%{views.calHoteles}",
       "icon": "calendar-range",
       "collection": "alojamientos",
       "type": "calendar",
@@ -1408,7 +1408,7 @@
     },
     {
       "id": "equipaje",
-      "label": "Equipaje (tabla)",
+      "label": "%{views.equipaje}",
       "icon": "table",
       "collection": "equipaje",
       "order": "categoria",
@@ -1435,7 +1435,7 @@
     },
     {
       "id": "documentos",
-      "label": "Documentos",
+      "label": "%{views.documentos}",
       "icon": "file-text",
       "collection": "documentos",
       "order": "caduca",
@@ -1458,7 +1458,7 @@
     },
     {
       "id": "notas",
-      "label": "Notas",
+      "label": "%{views.notas}",
       "icon": "sticky-note",
       "collection": "notas",
       "order": "-fijada",
@@ -1484,7 +1484,7 @@
     },
     {
       "id": "nuevaNota",
-      "label": "Nueva nota",
+      "label": "%{views.nuevaNota}",
       "icon": "plus",
       "hidden": true,
       "type": "form",
@@ -1497,11 +1497,11 @@
         "foto",
         "fijada"
       ],
-      "submitLabel": "Publicar nota"
+      "submitLabel": "%{views.nuevaNota.submit}"
     },
     {
       "id": "pendientes",
-      "label": "Pendientes",
+      "label": "%{views.pendientes}",
       "icon": "list-checks",
       "collection": "tareas",
       "order": "fechaLimite",
@@ -1527,7 +1527,7 @@
     },
     {
       "id": "contactos",
-      "label": "Contactos",
+      "label": "%{views.contactos}",
       "icon": "phone",
       "collection": "contactos",
       "type": "list",
@@ -1550,7 +1550,7 @@
   "actions": [
     {
       "id": "checkin",
-      "label": "Check-in hecho",
+      "label": "%{actions.checkin}",
       "icon": "badge-check",
       "kind": "setField",
       "collection": "transportes",
@@ -1560,27 +1560,27 @@
     },
     {
       "id": "visitado",
-      "label": "Visitado",
+      "label": "%{actions.visitado}",
       "icon": "check",
       "kind": "setField",
       "collection": "lugares",
       "field": "estado",
-      "value": "visitado",
-      "condition": "estado != 'visitado'"
+      "value": "%{v.visited}",
+      "condition": "estado != '%{v.visited}'"
     },
     {
       "id": "descartar",
-      "label": "Descartar",
+      "label": "%{actions.descartar}",
       "icon": "x",
       "kind": "setField",
       "collection": "lugares",
       "field": "estado",
-      "value": "descartado",
-      "condition": "estado == 'pendiente'"
+      "value": "%{v.discarded}",
+      "condition": "estado == '%{v.toVisit}'"
     },
     {
       "id": "meter",
-      "label": "Meter en la maleta",
+      "label": "%{actions.meter}",
       "icon": "check",
       "kind": "setField",
       "collection": "equipaje",
@@ -1590,7 +1590,7 @@
     },
     {
       "id": "sacar",
-      "label": "Sacar",
+      "label": "%{actions.sacar}",
       "icon": "undo-2",
       "kind": "setField",
       "collection": "equipaje",
@@ -1600,7 +1600,7 @@
     },
     {
       "id": "fijar",
-      "label": "Fijar",
+      "label": "%{actions.fijar}",
       "icon": "pin",
       "kind": "setField",
       "collection": "notas",
@@ -1610,7 +1610,7 @@
     },
     {
       "id": "desfijar",
-      "label": "Desfijar",
+      "label": "%{actions.desfijar}",
       "icon": "pin-off",
       "kind": "setField",
       "collection": "notas",
@@ -1620,7 +1620,7 @@
     },
     {
       "id": "hecha",
-      "label": "Hecha",
+      "label": "%{actions.hecha}",
       "icon": "check",
       "kind": "setField",
       "collection": "tareas",
@@ -1630,7 +1630,7 @@
     },
     {
       "id": "reabrir",
-      "label": "Reabrir",
+      "label": "%{actions.reabrir}",
       "icon": "undo-2",
       "kind": "setField",
       "collection": "tareas",
@@ -1640,7 +1640,7 @@
     },
     {
       "id": "duplicarSitio",
-      "label": "Duplicar",
+      "label": "%{actions.duplicarSitio}",
       "icon": "copy",
       "kind": "duplicate",
       "collection": "lugares"
@@ -1649,53 +1649,53 @@
   "computed": [
     {
       "id": "costeTransporte",
-      "label": "Transporte",
+      "label": "%{computed.costeTransporte}",
       "expression": "sum(transportes, precio)",
       "format": "money",
       "currency": "EUR"
     },
     {
       "id": "costeAlojamiento",
-      "label": "Alojamiento",
+      "label": "%{computed.costeAlojamiento}",
       "expression": "sum(alojamientos, precio)",
       "format": "money",
       "currency": "EUR"
     },
     {
       "id": "costeActividades",
-      "label": "Actividades",
-      "expression": "sum(lugares, precio, estado != 'descartado')",
+      "label": "%{computed.costeActividades}",
+      "expression": "sum(lugares, precio, estado != '%{v.discarded}')",
       "format": "money",
       "currency": "EUR"
     },
     {
       "id": "costeTotal",
-      "label": "Total",
-      "expression": "sum(transportes, precio) + sum(alojamientos, precio) + sum(lugares, precio, estado != 'descartado')",
+      "label": "%{computed.costeTotal}",
+      "expression": "sum(transportes, precio) + sum(alojamientos, precio) + sum(lugares, precio, estado != '%{v.discarded}')",
       "format": "money",
       "currency": "EUR"
     },
     {
       "id": "maletaHecha",
-      "label": "En la maleta",
+      "label": "%{computed.maletaHecha}",
       "expression": "count(equipaje, hecho && viaje != null)"
     },
     {
       "id": "pendientes",
-      "label": "Tareas pendientes",
+      "label": "%{computed.pendientes}",
       "expression": "count(tareas, !hecha)"
     },
     {
       "id": "proximoViaje",
-      "label": "Próximo viaje",
-      "expression": "min(viajes, inicio, inicio > now() && estado != 'cancelado')",
+      "label": "%{computed.proximoViaje}",
+      "expression": "min(viajes, inicio, inicio > now() && estado != '%{v.cancelled}')",
       "format": "date"
     }
   ],
   "roles": {
     "adulto": {
-      "label": "Adulto",
-      "description": "Ve y edita todo, documentos incluidos.",
+      "label": "%{roles.adulto}",
+      "description": "%{roles.adulto.hint}",
       "color": "blue",
       "icon": "user-round-cog",
       "collections": {
@@ -1710,8 +1710,8 @@
       "views": "*"
     },
     "peque": {
-      "label": "Peque / adolescente",
-      "description": "Ve el plan, marca su maleta, propone sitios y escribe notas. No ve documentos.",
+      "label": "%{roles.peque}",
+      "description": "%{roles.peque.hint}",
       "color": "amber",
       "icon": "baby",
       "collections": {
@@ -1766,8 +1766,8 @@
       "views": "*"
     },
     "invitado": {
-      "label": "Invitado (solo ver)",
-      "description": "Abuelos y amigos: ven el itinerario, el mapa y las notas.",
+      "label": "%{roles.invitado}",
+      "description": "%{roles.invitado.hint}",
       "color": "slate",
       "icon": "eye",
       "collections": {
@@ -1801,8 +1801,8 @@
       "id": "notaNueva",
       "on": "create",
       "collection": "notas",
-      "title": "📝 {titulo}",
-      "body": "Nueva nota en {app}",
+      "title": "%{n.notaNueva.title}",
+      "body": "%{n.notaNueva.body}",
       "recipients": [
         "owner",
         {
@@ -1820,9 +1820,9 @@
       "id": "notaImportante",
       "on": "update",
       "collection": "notas",
-      "when": "tipo == 'importante'",
-      "title": "❗ {titulo}",
-      "body": "Nota importante actualizada en {app}",
+      "when": "tipo == '%{v.important}'",
+      "title": "%{n.notaImportante.title}",
+      "body": "%{n.notaImportante.body}",
       "recipients": [
         "owner",
         {
@@ -1835,50 +1835,53 @@
   "card": {
     "kind": "computed",
     "computed": "proximoViaje",
-    "label": "próximo viaje"
+    "label": "%{card}"
   },
   "code": [
     {
       "id": "base",
-      "name": "Viaje: datos y utilidades",
-      "file": "code/base.js"
+      "name": "%{code.base}",
+      "file": "code/base.js",
+      "strings": true
     },
     {
       "id": "itinerario",
-      "name": "Viaje: itinerario",
+      "name": "%{code.itinerario}",
       "file": "code/itinerario.js"
     },
     {
       "id": "mapa",
-      "name": "Viaje: mapa y rutas",
+      "name": "%{code.mapa}",
       "file": "code/mapa.js"
     },
     {
       "id": "maleta",
-      "name": "Viaje: maleta",
+      "name": "%{code.maleta}",
       "file": "code/maleta.js"
     },
     {
       "id": "viaje",
-      "name": "Viaje: todo de un viaje",
+      "name": "%{code.viaje}",
       "file": "code/viaje.js"
     },
     {
       "id": "geo",
-      "name": "Ubicación y rutas",
-      "file": "code/geo.js"
+      "name": "%{code.geo}",
+      "file": "code/geo.js",
+      "strings": true
     },
     {
       "id": "avisos",
-      "name": "Avisos diarios",
-      "file": "code/avisos.js"
+      "name": "%{code.avisos}",
+      "file": "code/avisos.js",
+      "strings": true
     }
   ],
   "tasks": [
     {
       "id": "avisos",
-      "name": "Avisos diarios del viaje",
-      "description": "Cada mañana: billetes de las próximas 30 h, check-in, entradas de hotel, cancelaciones, pagos, documentos que caducan y pendientes.",
+      "name": "%{tasks.avisos}",
+      "description": "%{tasks.avisos.hint}",
       "module": "avisos",
       "triggers": {
         "schedule": {
@@ -1918,8 +1921,8 @@
     },
     {
       "id": "geoRutas",
-      "name": "Recalcular ruta al cambiar el modo",
-      "description": "Rehace el enlace de la ruta cuando cambias andando, coche, transporte público o bici.",
+      "name": "%{tasks.geoRutas}",
+      "description": "%{tasks.geoRutas.hint}",
       "module": "geo",
       "triggers": {
         "onRecord": {
@@ -1953,8 +1956,8 @@
     },
     {
       "id": "geoSitios",
-      "name": "Ubicar sitios y rehacer rutas",
-      "description": "Convierte lo pegado de Google Maps en coordenadas y enlace, y regenera las rutas de cada día.",
+      "name": "%{tasks.geoSitios}",
+      "description": "%{tasks.geoSitios.hint}",
       "module": "geo",
       "triggers": {
         "manual": true,
@@ -1995,8 +1998,8 @@
     },
     {
       "id": "geoAlojamientos",
-      "name": "Ubicar alojamientos",
-      "description": "Convierte lo pegado de Google Maps en coordenadas y enlace del alojamiento.",
+      "name": "%{tasks.geoAlojamientos}",
+      "description": "%{tasks.geoAlojamientos.hint}",
       "module": "geo",
       "triggers": {
         "onRecord": {
@@ -2050,7 +2053,7 @@
   },
   "focus": {
     "collection": "viajes",
-    "label": "Viaje",
+    "label": "%{focus}",
     "order": "inicio",
     "prefer": {
       "fin": {
@@ -2059,7 +2062,7 @@
         }
       },
       "estado": {
-        "$ne": "cancelado"
+        "$ne": "%{v.cancelled}"
       }
     }
   }
