@@ -1,5 +1,5 @@
-const ICON = { 'vuelo': '✈️', 'tren': '🚆', 'autobús': '🚌', 'barco': '⛴️', 'coche de alquiler': '🚗', 'transfer': '🚕', 'otro': '🎫' };
-const CAT = { 'monumento': '🏛️', 'museo': '🖼️', 'naturaleza': '🌲', 'playa': '🏖️', 'restaurante': '🍽️', 'compras': '🛍️', 'actividad': '🎢', 'mirador': '🌄', 'parque infantil': '🛝', 'espectáculo': '🎭', 'otro': '📍' };
+const ICON = { [T.vFlight]: '✈️', [T.vTrain]: '🚆', [T.vBus]: '🚌', [T.vBoat]: '⛴️', [T.vRentalCar]: '🚗', [T.vTransfer]: '🚕', [T.vOther]: '🎫' };
+const CAT = { [T.vMonument]: '🏛️', [T.vMuseum]: '🖼️', [T.vNature]: '🌲', [T.vBeach]: '🏖️', [T.vRestaurant]: '🍽️', [T.vShopping]: '🛍️', [T.vActivity]: '🎢', [T.vViewpoint]: '🌄', [T.vPlayground]: '🛝', [T.vShow]: '🎭', [T.vOther]: '📍' };
 const itCss = el('style', {}, `
   .it-day{margin:0 0 14px;padding:12px 14px}
   .it-day.today{outline:2px solid var(--t-accent)}
@@ -27,7 +27,7 @@ async function renderItinerario(box, viaje) {
   }
   const sinFecha = [];
   for (const r of lug) {
-    if (r.data.estado === 'descartado') continue;
+    if (r.data.estado === T.vDiscarded) continue;
     const when = r.data.cuando || r.data.dia;
     if (when) add(dayKey(when), { t: r.data.cuando || null, kind: 'lugar', r, o: r.data.orden ?? 999 });
     else sinFecha.push(r);
@@ -41,19 +41,19 @@ async function renderItinerario(box, viaje) {
       if (b.t != null) return 1;
       return (a.o ?? 0) - (b.o ?? 0);
     });
-    const label = keyToDate(k).toLocaleDateString(LOC, { weekday: 'long', day: 'numeric', month: 'long' });
+    const label = fmtDate(keyToDate(k), { weekday: 'long', day: 'numeric', month: 'long' });
     const box = el('div', { class: 't-card it-day' + (k === today ? ' today' : ''), id: 'd' + k },
-      el('h3', {}, el('span', {}, label), el('span', { class: 'v-muted' }, inicio ? 'Día ' + (Math.round((keyToDate(k) - keyToDate(dayKey(inicio))) / DAY) + 1) : '')));
-    if (!items.length) box.append(el('div', { class: 'v-muted' }, 'Día libre. Añade sitios en «Sitios» o en «Mapa».'));
+      el('h3', {}, el('span', {}, label), el('span', { class: 'v-muted' }, inicio ? say(T.dayN, { n: Math.round((keyToDate(k) - keyToDate(dayKey(inicio))) / DAY) + 1 }) : '')));
+    if (!items.length) box.append(el('div', { class: 'v-muted' }, T.freeDay));
     for (const it of items) box.append(row(it));
     return box;
   });
   if (sinFecha.length) {
-    const box = el('div', { class: 't-card it-day' }, el('h3', {}, 'Sin día asignado', el('span', { class: 'v-muted' }, sinFecha.length)));
+    const box = el('div', { class: 't-card it-day' }, el('h3', {}, T.noDay, el('span', { class: 'v-muted' }, sinFecha.length)));
     for (const r of sinFecha) box.append(row({ kind: 'lugar', r, t: null }));
     sections.push(box);
   }
-  if (!sections.length) sections.push(emptyState('Pon fechas al viaje o añade billetes, alojamientos y sitios.'));
+  if (!sections.length) sections.push(emptyState(T.itEmpty));
   box.replaceChildren(itCss, ...sections);
 }
 
@@ -63,31 +63,31 @@ function row(it) {
   if (it.kind === 'trans') {
     ico = ICON[d.tipo] || '🎫';
     main = [el('b', {}, d.titulo), ' ', el('span', { class: 'v-muted' }, [d.origen, d.destino].filter(Boolean).join(' → '))];
-    if (d.llegada) extra.push('Llega ' + fmtTime(d.llegada) + (dayKey(d.llegada) !== dayKey(d.salida) ? ' (' + fmtDate(d.llegada) + ')' : ''));
-    if (d.localizador) extra.push('Loc. ' + d.localizador);
+    if (d.llegada) extra.push(say(T.arrives, { time: fmtTime(d.llegada) }) + (dayKey(d.llegada) !== dayKey(d.salida) ? ' (' + fmtDate(d.llegada) + ')' : ''));
+    if (d.localizador) extra.push(say(T.locShort, { code: d.localizador }));
     if (d.terminal) extra.push(d.terminal);
-    if (d.asientos) extra.push('Asientos ' + d.asientos);
-    if (d.tipo === 'vuelo' && !d.checkinHecho) extra.push('⚠️ check-in pendiente');
+    if (d.asientos) extra.push(say(T.seatsN, { seats: d.asientos }));
+    if (d.tipo === T.vFlight && !d.checkinHecho) extra.push('⚠️ ' + T.checkinPending);
   } else if (it.kind === 'in' || it.kind === 'out') {
     ico = it.kind === 'in' ? '🏨' : '🧳';
-    main = [el('b', {}, (it.kind === 'in' ? 'Entrada: ' : 'Salida: ') + d.nombre)];
-    if (it.kind === 'in' && d.horaEntrada) extra.push('Desde ' + d.horaEntrada);
-    if (it.kind === 'out' && d.horaSalida) extra.push('Hasta ' + d.horaSalida);
+    main = [el('b', {}, say(it.kind === 'in' ? T.checkInName : T.checkOutName, { name: d.nombre }))];
+    if (it.kind === 'in' && d.horaEntrada) extra.push(say(T.fromTime, { time: d.horaEntrada }));
+    if (it.kind === 'out' && d.horaSalida) extra.push(say(T.untilTime, { time: d.horaSalida }));
     if (d.direccion) extra.push(d.direccion);
-    if (d.localizador) extra.push('Reserva ' + d.localizador);
+    if (d.localizador) extra.push(say(T.bookingRef, { code: d.localizador }));
   } else {
     ico = CAT[d.categoria] || '📍';
-    main = [el('b', {}, d.nombre || 'Sitio sin nombre')];
-    if (d.prioridad === 'imprescindible') main.push(' ', el('span', { class: 'v-pill' }, '⭐ imprescindible'));
+    main = [el('b', {}, d.nombre || T.unnamedPlace)];
+    if (d.prioridad === T.vMustSee) main.push(' ', el('span', { class: 'v-pill' }, '⭐ ' + T.vMustSee));
     if (d.horario) extra.push(d.horario);
     if (d.duracion) extra.push(d.duracion);
-    if (d.reservaNecesaria) extra.push('🎟️ reserva necesaria');
-    if (d.lat == null) extra.push('sin ubicación');
+    if (d.reservaNecesaria) extra.push('🎟️ ' + T.bookingNeeded);
+    if (d.lat == null) extra.push(T.noLocation);
   }
-  const done = it.kind === 'lugar' && d.estado === 'visitado';
-  const check = it.kind === 'lugar' && T.context.collections.lugares?.can?.update
-    ? el('button', { class: 'it-check', title: done ? 'Marcar pendiente' : 'Marcar visitado', onclick: async () => {
-        try { await T.records.update('lugares', it.r.id, { estado: done ? 'pendiente' : 'visitado' }); } catch (e) { T.ui.toast(e.message, 'danger'); }
+  const done = it.kind === 'lugar' && d.estado === T.vVisited;
+  const check = it.kind === 'lugar' && tb.context.collections.lugares?.can?.update
+    ? el('button', { class: 'it-check', title: done ? T.markToVisit : T.markVisited, onclick: async () => {
+        try { await tb.records.update('lugares', it.r.id, { estado: done ? T.vToVisit : T.vVisited }); } catch (e) { tb.ui.toast(e.message, 'danger'); }
       } }, done ? '↺' : '✓')
     : el('span');
   return el('div', { class: 'it-row' + (done ? ' it-done' : '') },

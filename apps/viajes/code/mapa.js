@@ -27,21 +27,21 @@ let filterDay = 'all';
 async function renderMapa(box, viaje) {
   const where = { viaje: viaje.id };
   const [lug, alo] = await Promise.all([all('lugares', { where }), all('alojamientos', { where })]);
-  const places = lug.filter(r => r.data.lat != null && r.data.lng != null && r.data.estado !== 'descartado');
+  const places = lug.filter(r => r.data.lat != null && r.data.lng != null && r.data.estado !== T.vDiscarded);
   const hotels = alo.filter(r => r.data.lat != null && r.data.lng != null);
   const dayKeys = [...new Set(places.filter(r => r.data.dia).map(r => dayKey(r.data.dia)))].sort();
   const colorOf = k => k ? COLORS[dayKeys.indexOf(k) % COLORS.length] : '#868e96';
   const shown = places.filter(r => filterDay === 'all' || (filterDay === 'none' ? !r.data.dia : r.data.dia && dayKey(r.data.dia) === filterDay));
   const pts = [...shown.map(r => r.data), ...hotels.map(r => r.data)];
 
-  const head = el('div', { class: 'v-muted' }, 'Croquis sin conexión: abre cada sitio en Google Maps para navegar.');
+  const head = el('div', { class: 'v-muted' }, T.sketchHint);
   const dayFilter = el('select', { class: 'v-input', style: 'width:auto', onchange: e => { filterDay = e.target.value; rerender(); } },
-    el('option', { value: 'all', selected: filterDay === 'all' }, 'Todos los días'),
-    dayKeys.map(k => el('option', { value: k, selected: filterDay === k }, keyToDate(k).toLocaleDateString(LOC, { weekday: 'short', day: 'numeric', month: 'short' }))),
-    places.some(r => !r.data.dia) ? el('option', { value: 'none', selected: filterDay === 'none' }, 'Sin día') : null);
+    el('option', { value: 'all', selected: filterDay === 'all' }, T.allDays),
+    dayKeys.map(k => el('option', { value: k, selected: filterDay === k }, fmtDate(keyToDate(k), { weekday: 'short', day: 'numeric', month: 'short' }))),
+    places.some(r => !r.data.dia) ? el('option', { value: 'none', selected: filterDay === 'none' }, T.noDayShort) : null);
 
   const W = 800, H = 520, PAD = 40;
-  const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, class: 'mp-svg', role: 'img', 'aria-label': 'Croquis de los sitios del viaje' });
+  const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, class: 'mp-svg', role: 'img', 'aria-label': T.sketchLabel });
   if (pts.length) {
     let minX = Math.min(...pts.map(p => p.lng)), maxX = Math.max(...pts.map(p => p.lng));
     let minY = Math.min(...pts.map(p => mercY(p.lat))), maxY = Math.max(...pts.map(p => mercY(p.lat)));
@@ -73,21 +73,21 @@ async function renderMapa(box, viaje) {
       const [x, y] = P(r.data);
       const hl = highlight === r.id;
       const node = svgEl('g', { transform: `translate(${x},${y})`, style: 'cursor:pointer' },
-        svgEl('circle', { r: hl ? 15 : 12, fill: colorOf(k), stroke: '#fff', 'stroke-width': 2.5, opacity: r.data.estado === 'visitado' ? 0.5 : 1 }),
+        svgEl('circle', { r: hl ? 15 : 12, fill: colorOf(k), stroke: '#fff', 'stroke-width': 2.5, opacity: r.data.estado === T.vVisited ? 0.5 : 1 }),
         svgEl('text', { 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 12, 'font-weight': 700, fill: '#fff' }, k ? String(i + 1) : '·'),
         svgEl('text', { y: -19, 'text-anchor': 'middle', 'font-size': hl ? 14 : 12, 'font-weight': hl ? 700 : 500, fill: 'var(--t-fg)', 'paint-order': 'stroke', stroke: 'var(--t-surface-sunken)', 'stroke-width': 4 }, (r.data.nombre || '').slice(0, 28)));
       node.addEventListener('click', () => { highlight = r.id; rerender().then(() => box.querySelector('[data-id="' + r.id + '"]')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })); });
       svg.append(node);
     });
   } else {
-    svg.append(svgEl('text', { x: W / 2, y: H / 2, 'text-anchor': 'middle', fill: 'var(--t-muted)', 'font-size': 16 }, 'Aún no hay sitios con ubicación. Pega uno de Google Maps aquí abajo.'));
+    svg.append(svgEl('text', { x: W / 2, y: H / 2, 'text-anchor': 'middle', fill: 'var(--t-muted)', 'font-size': 16 }, T.mapEmpty));
   }
 
   const legend = el('div', { class: 'mp-legend' }, dayKeys.map(k => {
     const list = places.filter(r => r.data.dia && dayKey(r.data.dia) === k).sort((a, b) => (a.data.orden ?? 999) - (b.data.orden ?? 999) || (a.data.cuando ?? 0) - (b.data.cuando ?? 0));
     let d = 0;
     for (let i = 1; i < list.length; i++) d += km(list[i - 1].data, list[i].data);
-    return el('span', {}, el('span', { class: 'mp-dot', style: 'background:' + colorOf(k) }), keyToDate(k).toLocaleDateString(LOC, { weekday: 'short', day: 'numeric' }), el('span', { class: 'v-muted' }, ' · ' + list.length + ' sitios' + (d ? ' · ' + d.toFixed(1).replace('.', ',') + ' km en línea recta' : '')));
+    return el('span', {}, el('span', { class: 'mp-dot', style: 'background:' + colorOf(k) }), fmtDate(keyToDate(k), { weekday: 'short', day: 'numeric' }), el('span', { class: 'v-muted' }, ' · ' + say(T.placesN, { n: list.length }) + (d ? ' · ' + say(T.kmStraight, { km: d.toFixed(1).replace('.', T.decimal) }) : '')));
   }));
 
   const listBox = el('div', { class: 'mp-list' });
@@ -99,43 +99,43 @@ async function renderMapa(box, viaje) {
     const link = r.data.mapsUrl || `https://www.google.com/maps/search/?api=1&query=${r.data.lat},${r.data.lng}`;
     listBox.append(el('div', { class: 'mp-item' + (highlight === r.id ? ' hl' : ''), 'data-id': r.id },
       el('div', { class: 'mp-n', style: 'background:' + colorOf(k) }, k ? counter.get(k) : '·'),
-      el('div', {}, el('b', {}, r.data.nombre || 'Sin nombre'),
-        el('div', { class: 'v-muted' }, [k && keyToDate(k).toLocaleDateString(LOC, { weekday: 'short', day: 'numeric', month: 'short' }), r.data.cuando && fmtTime(r.data.cuando), r.data.direccion].filter(Boolean).join(' · ')),
-        el('input', { class: 'v-input mp-link', readOnly: true, value: link, title: 'Toca para seleccionar y copia el enlace', onfocus: e => e.target.select() }))));
+      el('div', {}, el('b', {}, r.data.nombre || T.unnamed),
+        el('div', { class: 'v-muted' }, [k && fmtDate(keyToDate(k), { weekday: 'short', day: 'numeric', month: 'short' }), r.data.cuando && fmtTime(r.data.cuando), r.data.direccion].filter(Boolean).join(' · ')),
+        el('input', { class: 'v-input mp-link', readOnly: true, value: link, title: T.copyHint, onfocus: e => e.target.select() }))));
   }
-  const missing = lug.filter(r => r.data.lat == null && r.data.estado !== 'descartado');
-  if (missing.length) listBox.append(el('div', { class: 'v-muted' }, 'Sin ubicación todavía: ' + missing.map(r => r.data.nombre || 'sin nombre').join(', ') + '. Pega su enlace de Google Maps en el campo «Pegar de Google Maps».'));
+  const missing = lug.filter(r => r.data.lat == null && r.data.estado !== T.vDiscarded);
+  if (missing.length) listBox.append(el('div', { class: 'v-muted' }, say(T.stillMissing, { names: missing.map(r => r.data.nombre || T.unnamedLower).join(', ') })));
 
   box.replaceChildren(mpCss, el('div', { class: 'mp-wrap' }, head, addForm(viaje, dayKeys), el('div', { class: 't-row', style: 'gap:10px;align-items:center;flex-wrap:wrap' }, dayFilter, legend), svg, listBox));
 }
 
 function addForm(viaje, dayKeys) {
-  if (!T.context.collections.lugares?.can?.create) return null;
-  const txt = el('textarea', { class: 'v-input', placeholder: 'Pega aquí lo que copies de Google Maps: coordenadas (40.4138, -3.6921), el enlace del sitio o el texto de «Compartir» del móvil.' });
-  const name = el('input', { class: 'v-input', placeholder: 'Nombre (opcional, se detecta solo)' });
+  if (!tb.context.collections.lugares?.can?.create) return null;
+  const txt = el('textarea', { class: 'v-input', placeholder: T.pastePlaceholder });
+  const name = el('input', { class: 'v-input', placeholder: T.namePlaceholder });
   const day = el('input', { class: 'v-input', type: 'date', value: filterDay !== 'all' && filterDay !== 'none' ? filterDay : '' });
   if (viaje.data.inicio) day.min = dayKey(viaje.data.inicio);
   if (viaje.data.fin) day.max = dayKey(viaje.data.fin);
-  const cat = el('select', { class: 'v-input' }, ['monumento', 'museo', 'naturaleza', 'playa', 'restaurante', 'compras', 'actividad', 'mirador', 'parque infantil', 'espectáculo', 'otro'].map(c => el('option', { value: c, selected: c === 'otro' }, c)));
+  const cat = el('select', { class: 'v-input' }, SCHEMA.lugares.categoria.values.map(c => el('option', { value: c, selected: c === T.vOther }, c)));
   const btn = el('button', { class: 'v-btn primary', onclick: async () => {
     const raw = txt.value.trim();
-    if (!raw && !name.value.trim()) { T.ui.toast('Pega algo de Google Maps o escribe un nombre', 'info'); return; }
+    if (!raw && !name.value.trim()) { tb.ui.toast(T.pasteSomething, 'info'); return; }
     const p = parseMaps(raw);
-    const data = { viaje: viaje.id, pegarMaps: raw || null, nombre: name.value.trim() || p.name || null, categoria: cat.value, estado: 'pendiente', prioridad: 'si da tiempo' };
-    if (p.lat != null) { data.lat = p.lat; data.lng = p.lng; data.estadoMapa = 'ubicado'; }
+    const data = { viaje: viaje.id, pegarMaps: raw || null, nombre: name.value.trim() || p.name || null, categoria: cat.value, estado: T.vToVisit, prioridad: T.vIfTime };
+    if (p.lat != null) { data.lat = p.lat; data.lng = p.lng; data.estadoMapa = T.vLocated; }
     if (p.address) data.direccion = p.address;
     if (p.url || p.lat != null) data.mapsUrl = p.url || `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`;
     if (day.value) data.dia = keyToDate(day.value).getTime();
     btn.disabled = true;
     try {
-      await T.records.create('lugares', data);
-      T.ui.toast(p.lat != null ? 'Sitio añadido al mapa' : p.short ? 'Añadido. La ubicación del enlace corto llega en unos segundos' : 'Añadido sin coordenadas', 'success');
+      await tb.records.create('lugares', data);
+      tb.ui.toast(p.lat != null ? T.placeAdded : p.short ? T.addedShort : T.addedNoCoords, 'success');
       txt.value = ''; name.value = '';
-    } catch (e) { T.ui.toast(e.message, 'danger'); }
+    } catch (e) { tb.ui.toast(e.message, 'danger'); }
     btn.disabled = false;
-  } }, 'Añadir sitio');
+  } }, T.addPlace);
   return el('details', { class: 't-card', style: 'padding:12px 14px', open: true },
-    el('summary', { style: 'cursor:pointer;font-weight:600;margin-bottom:8px' }, '📍 Añadir desde Google Maps'),
+    el('summary', { style: 'cursor:pointer;font-weight:600;margin-bottom:8px' }, '📍 ' + T.addFromMaps),
     el('div', { class: 'mp-form' }, txt, name, cat, day, btn));
 }
 

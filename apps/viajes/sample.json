@@ -9,22 +9,34 @@
       "ref": "lisboa",
       "collection": "viajes",
       "data": {
-        "nombre": "Escapada a Lisboa",
-        "destino": "Lisboa",
+        "nombre": {
+          "es": "Escapada a Lisboa",
+          "gl": "Escapada a Lisboa",
+          "en": "Lisbon getaway"
+        },
+        "destino": {
+          "es": "Lisboa",
+          "gl": "Lisboa",
+          "en": "Lisbon"
+        },
         "inicio": {
           "$days": 20
         },
         "fin": {
           "$days": 24
         },
-        "estado": "reservado",
+        "estado": "%{v.booked}",
         "presupuesto": 150000
       }
     },
     {
       "collection": "viajes",
       "data": {
-        "nombre": "Verano en Asturias",
+        "nombre": {
+          "es": "Verano en Asturias",
+          "gl": "Verán en Asturias",
+          "en": "Summer in Asturias"
+        },
         "destino": "Llanes",
         "inicio": {
           "$days": 150
@@ -32,14 +44,18 @@
         "fin": {
           "$days": 160
         },
-        "estado": "idea"
+        "estado": "%{v.idea}"
       }
     },
     {
       "ref": "mama",
       "collection": "viajeros",
       "data": {
-        "nombre": "Mamá"
+        "nombre": {
+          "es": "Mamá",
+          "gl": "Mamá",
+          "en": "Mum"
+        }
       }
     },
     {
@@ -52,11 +68,15 @@
     {
       "collection": "transportes",
       "data": {
-        "titulo": "Vuelo Santiago - Lisboa",
+        "titulo": {
+          "es": "Vuelo Santiago - Lisboa",
+          "gl": "Voo Santiago - Lisboa",
+          "en": "Flight Santiago - Lisbon"
+        },
         "viaje": {
           "$ref": "lisboa"
         },
-        "tipo": "vuelo",
+        "tipo": "%{v.flight}",
         "precio": 32000,
         "salida": {
           "$hours": 489
@@ -66,11 +86,15 @@
     {
       "collection": "transportes",
       "data": {
-        "titulo": "Vuelo Lisboa - Santiago",
+        "titulo": {
+          "es": "Vuelo Lisboa - Santiago",
+          "gl": "Voo Lisboa - Santiago",
+          "en": "Flight Lisbon - Santiago"
+        },
         "viaje": {
           "$ref": "lisboa"
         },
-        "tipo": "vuelo",
+        "tipo": "%{v.flight}",
         "precio": 29000,
         "salida": {
           "$hours": 594
@@ -80,7 +104,11 @@
     {
       "collection": "alojamientos",
       "data": {
-        "nombre": "Apartamento en Alfama",
+        "nombre": {
+          "es": "Apartamento en Alfama",
+          "gl": "Apartamento en Alfama",
+          "en": "Apartment in Alfama"
+        },
         "viaje": {
           "$ref": "lisboa"
         },

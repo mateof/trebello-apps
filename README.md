@@ -8,7 +8,7 @@ Catálogo oficial de apps para [Trebello](https://github.com/mateof/trebello): a
 
 | App | Para qué | Trae |
 |---|---|---|
-| Viajes en familia | Billetes, alojamientos, mapa y rutas, documentos, maleta y pendientes de cada viaje | Código, tareas de servidor (una se conecta a Google Maps), solo en castellano por ahora |
+| Viajes en familia | Billetes, alojamientos, mapa y rutas, documentos, maleta y pendientes de cada viaje | Código, tareas de servidor (una se conecta a Google Maps) |
 | Menú semanal | Comidas y cenas de la semana, recetas y lista de la compra a partir del menú | Código, 1 aviso |
 | Despensa | Qué hay en casa, dónde está y cuándo caduca | 3 avisos |
 | Mantenimiento | ITV, revisiones, seguros y garantías de la casa y el coche | 2 avisos |
