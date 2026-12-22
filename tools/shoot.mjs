@@ -45,7 +45,7 @@ function resolve(value, texts, refs) {
   return value;
 }
 
-const browser = await chromium.launch({ executablePath: process.env.CHROME_EXE });
+const browser = await chromium.launch({ executablePath: process.env.CHROME_EXE, args: ['--force-device-scale-factor=2'] });
 const context = await browser.newContext({ locale, viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, colorScheme: 'light' });
 const page = await context.newPage();
 const headers = { Origin: base, 'Content-Type': 'application/json' };
