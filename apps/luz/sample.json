@@ -1,0 +1,1369 @@
+{
+  "shots": [
+    "proximas",
+    "consumo",
+    "dias"
+  ],
+  "records": [
+    {
+      "collection": "precios",
+      "data": {
+        "fecha": {
+          "$hours": -1
+        },
+        "franja": "00:00-01:00",
+        "precio": 0.162,
+        "nivel": "%{v.normal}",
+        "hora": 0,
+        "clave": "d0h0"
+      }
+    },
+    {
+      "collection": "precios",
+      "data": {
+        "fecha": {
+          "$hours": 0
+        },
+        "franja": "01:00-02:00",
+        "precio": 0.136,
+        "nivel": "%{v.normal}",
+        "hora": 1,
+        "clave": "d0h1"
+      }
+    },
+    {
+      "collection": "precios",
+      "data": {
+        "fecha": {
+          "$hours": 1
+        },
+        "franja": "02:00-03:00",
+        "precio": 0.112,
+        "nivel": "%{v.cheap}",
+        "hora": 2,
+        "clave": "d0h2"
+      }
+    },
+    {
+      "collection": "precios",
+      "data": {
+        "fecha": {
+          "$hours": 2
+        },
+        "franja": "03:00-04:00",
+        "precio": 0.098,
+        "nivel": "%{v.cheap}",
+        "hora": 3,
+        "clave": "d0h3"
+      }
+    },
+    {
+      "collection": "precios",
+      "data": {
+        "fecha": {
+          "$hours": 3
+        },
+        "franja": "04:00-05:00",
+        "precio": 0.095,
+        "nivel": "%{v.cheap}",
+        "hora": 4,
+        "clave": "d0h4"
+      }
+    },
+    {
+      "collection": "precios",
+      "data": {
+        "fecha": {
+          "$hours": 4
+        },
+        "franja": "05:00-06:00",
+        "precio": 0.101,
+        "nivel": "%{v.cheap}",
+        "hora": 5,
+        "clave": "d0h5"
+      }
+    },
+    {
+      "collection": "precios",
+      "data": {
+        "fecha": {
+          "$hours": 5
+        },
+        "franja": "06:00-07:00",
+        "precio": 0.128,
+        "nivel": "%{v.normal}",
+        "hora": 6,
+        "clave": "d0h6"
+      }
+    },
+    {
+      "collection": "precios",
+      "data": {
+        "fecha": {
+          "$hours": 6
+        },
+        "franja": "07:00-08:00",
+        "precio": 0.171,
+        "nivel": "%{v.normal}",
+        "hora": 7,
+        "clave": "d0h7"
+      }
+    },
+    {
+      "collection": "precios",
+      "data": {
+        "fecha": {
+          "$hours": 7
+        },
+        "franja": "08:00-09:00",
+        "precio": 0.205,
+        "nivel": "%{v.expensive}",
+        "hora": 8,
+        "clave": "d0h8"
+      }
+    },
+    {
+      "collection": "precios",
+      "data": {
+        "fecha": {
+          "$hours": 8
+        },
+        "franja": "09:00-10:00",
+        "precio": 0.188,
+        "nivel": "%{v.expensive}",
+        "hora": 9,
+        "clave": "d0h9"
+      }
+    },
+    {
+      "collection": "precios",
+      "data": {
+        "fecha": {
+          "$hours": 9
+        },
+        "franja": "10:00-11:00",
+        "precio": 0.142,
+        "nivel": "%{v.normal}",
+        "hora": 10,
+        "clave": "d0h10"
+      }
+    },
+    {
+      "collection": "precios",
+      "data": {
+        "fecha": {
+          "$hours": 10
+        },
+        "franja": "11:00-12:00",
+        "precio": 0.121,
+        "nivel": "%{v.cheap}",
+        "hora": 11,
+        "clave": "d0h11"
+      }
+    },
+    {
+      "collection": "precios",
+      "data": {
+        "fecha": {
+          "$hours": 11
+        },
+        "franja": "12:00-13:00",
+        "precio": 0.109,
+        "nivel": "%{v.cheap}",
+        "hora": 12,
+        "clave": "d0h12"
+      }
+    },
+    {
+      "collection": "precios",
+      "data": {
+        "fecha": {
+          "$hours": 12
+        },
+        "franja": "13:00-14:00",
+        "precio": 0.104,
+        "nivel": "%{v.cheap}",
+        "hora": 13,
+        "clave": "d0h13"
+      }
+    },
+    {
+      "collection": "precios",
+      "data": {
+        "fecha": {
+          "$hours": 13
+        },
+        "franja": "14:00-15:00",
+        "precio": 0.112,
+        "nivel": "%{v.cheap}",
+        "hora": 14,
+        "clave": "d0h14"
+      }
+    },
+    {
+      "collection": "precios",
+      "data": {
+        "fecha": {
+          "$hours": 14
+        },
+        "franja": "15:00-16:00",
+        "precio": 0.131,
+        "nivel": "%{v.normal}",
+        "hora": 15,
+        "clave": "d0h15"
+      }
+    },
+    {
+      "collection": "precios",
+      "data": {
+        "fecha": {
+          "$hours": 15
+        },
+        "franja": "16:00-17:00",
+        "precio": 0.158,
+        "nivel": "%{v.normal}",
+        "hora": 16,
+        "clave": "d0h16"
+      }
+    },
+    {
+      "collection": "precios",
+      "data": {
+        "fecha": {
+          "$hours": 16
+        },
+        "franja": "17:00-18:00",
+        "precio": 0.214,
+        "nivel": "%{v.expensive}",
+        "hora": 17,
+        "clave": "d0h17"
+      }
+    },
+    {
+      "collection": "precios",
+      "data": {
+        "fecha": {
+          "$hours": 17
+        },
+        "franja": "18:00-19:00",
+        "precio": 0.247,
+        "nivel": "%{v.expensive}",
+        "hora": 18,
+        "clave": "d0h18"
+      }
+    },
+    {
+      "collection": "precios",
+      "data": {
+        "fecha": {
+          "$hours": 18
+        },
+        "franja": "19:00-20:00",
+        "precio": 0.262,
+        "nivel": "%{v.expensive}",
+        "hora": 19,
+        "clave": "d0h19"
+      }
+    },
+    {
+      "collection": "precios",
+      "data": {
+        "fecha": {
+          "$hours": 19
+        },
+        "franja": "20:00-21:00",
+        "precio": 0.239,
+        "nivel": "%{v.expensive}",
+        "hora": 20,
+        "clave": "d0h20"
+      }
+    },
+    {
+      "collection": "precios",
+      "data": {
+        "fecha": {
+          "$hours": 20
+        },
+        "franja": "21:00-22:00",
+        "precio": 0.201,
+        "nivel": "%{v.expensive}",
+        "hora": 21,
+        "clave": "d0h21"
+      }
+    },
+    {
+      "collection": "precios",
+      "data": {
+        "fecha": {
+          "$hours": 21
+        },
+        "franja": "22:00-23:00",
+        "precio": 0.183,
+        "nivel": "%{v.expensive}",
+        "hora": 22,
+        "clave": "d0h22"
+      }
+    },
+    {
+      "collection": "precios",
+      "data": {
+        "fecha": {
+          "$hours": 22
+        },
+        "franja": "23:00-00:00",
+        "precio": 0.17,
+        "nivel": "%{v.normal}",
+        "hora": 23,
+        "clave": "d0h23"
+      }
+    },
+    {
+      "collection": "precios",
+      "data": {
+        "fecha": {
+          "$hours": 23
+        },
+        "franja": "00:00-01:00",
+        "precio": 0.155,
+        "nivel": "%{v.normal}",
+        "hora": 0,
+        "clave": "d1h0"
+      }
+    },
+    {
+      "collection": "precios",
+      "data": {
+        "fecha": {
+          "$hours": 24
+        },
+        "franja": "01:00-02:00",
+        "precio": 0.13,
+        "nivel": "%{v.normal}",
+        "hora": 1,
+        "clave": "d1h1"
+      }
+    },
+    {
+      "collection": "precios",
+      "data": {
+        "fecha": {
+          "$hours": 25
+        },
+        "franja": "02:00-03:00",
+        "precio": 0.108,
+        "nivel": "%{v.cheap}",
+        "hora": 2,
+        "clave": "d1h2"
+      }
+    },
+    {
+      "collection": "precios",
+      "data": {
+        "fecha": {
+          "$hours": 26
+        },
+        "franja": "03:00-04:00",
+        "precio": 0.095,
+        "nivel": "%{v.cheap}",
+        "hora": 3,
+        "clave": "d1h3"
+      }
+    },
+    {
+      "collection": "precios",
+      "data": {
+        "fecha": {
+          "$hours": 27
+        },
+        "franja": "04:00-05:00",
+        "precio": 0.092,
+        "nivel": "%{v.cheap}",
+        "hora": 4,
+        "clave": "d1h4"
+      }
+    },
+    {
+      "collection": "precios",
+      "data": {
+        "fecha": {
+          "$hours": 28
+        },
+        "franja": "05:00-06:00",
+        "precio": 0.098,
+        "nivel": "%{v.cheap}",
+        "hora": 5,
+        "clave": "d1h5"
+      }
+    },
+    {
+      "collection": "precios",
+      "data": {
+        "fecha": {
+          "$hours": 29
+        },
+        "franja": "06:00-07:00",
+        "precio": 0.123,
+        "nivel": "%{v.normal}",
+        "hora": 6,
+        "clave": "d1h6"
+      }
+    },
+    {
+      "collection": "precios",
+      "data": {
+        "fecha": {
+          "$hours": 30
+        },
+        "franja": "07:00-08:00",
+        "precio": 0.163,
+        "nivel": "%{v.normal}",
+        "hora": 7,
+        "clave": "d1h7"
+      }
+    },
+    {
+      "collection": "precios",
+      "data": {
+        "fecha": {
+          "$hours": 31
+        },
+        "franja": "08:00-09:00",
+        "precio": 0.195,
+        "nivel": "%{v.expensive}",
+        "hora": 8,
+        "clave": "d1h8"
+      }
+    },
+    {
+      "collection": "precios",
+      "data": {
+        "fecha": {
+          "$hours": 32
+        },
+        "franja": "09:00-10:00",
+        "precio": 0.179,
+        "nivel": "%{v.expensive}",
+        "hora": 9,
+        "clave": "d1h9"
+      }
+    },
+    {
+      "collection": "precios",
+      "data": {
+        "fecha": {
+          "$hours": 33
+        },
+        "franja": "10:00-11:00",
+        "precio": 0.136,
+        "nivel": "%{v.normal}",
+        "hora": 10,
+        "clave": "d1h10"
+      }
+    },
+    {
+      "collection": "precios",
+      "data": {
+        "fecha": {
+          "$hours": 34
+        },
+        "franja": "11:00-12:00",
+        "precio": 0.117,
+        "nivel": "%{v.cheap}",
+        "hora": 11,
+        "clave": "d1h11"
+      }
+    },
+    {
+      "collection": "precios",
+      "data": {
+        "fecha": {
+          "$hours": 35
+        },
+        "franja": "12:00-13:00",
+        "precio": 0.105,
+        "nivel": "%{v.cheap}",
+        "hora": 12,
+        "clave": "d1h12"
+      }
+    },
+    {
+      "collection": "precios",
+      "data": {
+        "fecha": {
+          "$hours": 36
+        },
+        "franja": "13:00-14:00",
+        "precio": 0.101,
+        "nivel": "%{v.cheap}",
+        "hora": 13,
+        "clave": "d1h13"
+      }
+    },
+    {
+      "collection": "precios",
+      "data": {
+        "fecha": {
+          "$hours": 37
+        },
+        "franja": "14:00-15:00",
+        "precio": 0.108,
+        "nivel": "%{v.cheap}",
+        "hora": 14,
+        "clave": "d1h14"
+      }
+    },
+    {
+      "collection": "precios",
+      "data": {
+        "fecha": {
+          "$hours": 38
+        },
+        "franja": "15:00-16:00",
+        "precio": 0.126,
+        "nivel": "%{v.normal}",
+        "hora": 15,
+        "clave": "d1h15"
+      }
+    },
+    {
+      "collection": "precios",
+      "data": {
+        "fecha": {
+          "$hours": 39
+        },
+        "franja": "16:00-17:00",
+        "precio": 0.151,
+        "nivel": "%{v.normal}",
+        "hora": 16,
+        "clave": "d1h16"
+      }
+    },
+    {
+      "collection": "precios",
+      "data": {
+        "fecha": {
+          "$hours": 40
+        },
+        "franja": "17:00-18:00",
+        "precio": 0.203,
+        "nivel": "%{v.expensive}",
+        "hora": 17,
+        "clave": "d1h17"
+      }
+    },
+    {
+      "collection": "precios",
+      "data": {
+        "fecha": {
+          "$hours": 41
+        },
+        "franja": "18:00-19:00",
+        "precio": 0.234,
+        "nivel": "%{v.expensive}",
+        "hora": 18,
+        "clave": "d1h18"
+      }
+    },
+    {
+      "collection": "precios",
+      "data": {
+        "fecha": {
+          "$hours": 42
+        },
+        "franja": "19:00-20:00",
+        "precio": 0.248,
+        "nivel": "%{v.expensive}",
+        "hora": 19,
+        "clave": "d1h19"
+      }
+    },
+    {
+      "collection": "precios",
+      "data": {
+        "fecha": {
+          "$hours": 43
+        },
+        "franja": "20:00-21:00",
+        "precio": 0.226,
+        "nivel": "%{v.expensive}",
+        "hora": 20,
+        "clave": "d1h20"
+      }
+    },
+    {
+      "collection": "precios",
+      "data": {
+        "fecha": {
+          "$hours": 44
+        },
+        "franja": "21:00-22:00",
+        "precio": 0.191,
+        "nivel": "%{v.expensive}",
+        "hora": 21,
+        "clave": "d1h21"
+      }
+    },
+    {
+      "collection": "precios",
+      "data": {
+        "fecha": {
+          "$hours": 45
+        },
+        "franja": "22:00-23:00",
+        "precio": 0.174,
+        "nivel": "%{v.expensive}",
+        "hora": 22,
+        "clave": "d1h22"
+      }
+    },
+    {
+      "collection": "precios",
+      "data": {
+        "fecha": {
+          "$hours": 46
+        },
+        "franja": "23:00-00:00",
+        "precio": 0.162,
+        "nivel": "%{v.normal}",
+        "hora": 23,
+        "clave": "d1h23"
+      }
+    },
+    {
+      "collection": "dias",
+      "data": {
+        "fecha": {
+          "$days": -1
+        },
+        "kwh": 8.22,
+        "coste": 131,
+        "precioMedio": 0.1596,
+        "cups": "ES0021000000000001AB",
+        "clave": "c1"
+      }
+    },
+    {
+      "collection": "dias",
+      "data": {
+        "fecha": {
+          "$days": -2
+        },
+        "kwh": 8.86,
+        "coste": 140,
+        "precioMedio": 0.1584,
+        "cups": "ES0021000000000001AB",
+        "clave": "c2"
+      }
+    },
+    {
+      "collection": "dias",
+      "data": {
+        "fecha": {
+          "$days": -3
+        },
+        "kwh": 9.35,
+        "coste": 146,
+        "precioMedio": 0.1565,
+        "cups": "ES0021000000000001AB",
+        "clave": "c3"
+      }
+    },
+    {
+      "collection": "dias",
+      "data": {
+        "fecha": {
+          "$days": -4
+        },
+        "kwh": 9.64,
+        "coste": 148,
+        "precioMedio": 0.1539,
+        "cups": "ES0021000000000001AB",
+        "clave": "c4"
+      }
+    },
+    {
+      "collection": "dias",
+      "data": {
+        "fecha": {
+          "$days": -5
+        },
+        "kwh": 9.69,
+        "coste": 146,
+        "precioMedio": 0.1508,
+        "cups": "ES0021000000000001AB",
+        "clave": "c5"
+      }
+    },
+    {
+      "collection": "dias",
+      "data": {
+        "fecha": {
+          "$days": -6
+        },
+        "kwh": 11.0,
+        "coste": 162,
+        "precioMedio": 0.1472,
+        "cups": "ES0021000000000001AB",
+        "clave": "c6"
+      }
+    },
+    {
+      "collection": "dias",
+      "data": {
+        "fecha": {
+          "$days": -7
+        },
+        "kwh": 10.59,
+        "coste": 152,
+        "precioMedio": 0.1434,
+        "cups": "ES0021000000000001AB",
+        "clave": "c7"
+      }
+    },
+    {
+      "collection": "dias",
+      "data": {
+        "fecha": {
+          "$days": -8
+        },
+        "kwh": 8.51,
+        "coste": 119,
+        "precioMedio": 0.1394,
+        "cups": "ES0021000000000001AB",
+        "clave": "c8"
+      }
+    },
+    {
+      "collection": "dias",
+      "data": {
+        "fecha": {
+          "$days": -9
+        },
+        "kwh": 7.81,
+        "coste": 106,
+        "precioMedio": 0.1355,
+        "cups": "ES0021000000000001AB",
+        "clave": "c9"
+      }
+    },
+    {
+      "collection": "dias",
+      "data": {
+        "fecha": {
+          "$days": -10
+        },
+        "kwh": 7.08,
+        "coste": 93,
+        "precioMedio": 0.1317,
+        "cups": "ES0021000000000001AB",
+        "clave": "c10"
+      }
+    },
+    {
+      "collection": "dias",
+      "data": {
+        "fecha": {
+          "$days": -11
+        },
+        "kwh": 6.4,
+        "coste": 82,
+        "precioMedio": 0.1282,
+        "cups": "ES0021000000000001AB",
+        "clave": "c11"
+      }
+    },
+    {
+      "collection": "dias",
+      "data": {
+        "fecha": {
+          "$days": -12
+        },
+        "kwh": 5.84,
+        "coste": 73,
+        "precioMedio": 0.1253,
+        "cups": "ES0021000000000001AB",
+        "clave": "c12"
+      }
+    },
+    {
+      "collection": "dias",
+      "data": {
+        "fecha": {
+          "$days": -13
+        },
+        "kwh": 6.96,
+        "coste": 86,
+        "precioMedio": 0.1229,
+        "cups": "ES0021000000000001AB",
+        "clave": "c13"
+      }
+    },
+    {
+      "collection": "dias",
+      "data": {
+        "fecha": {
+          "$days": -14
+        },
+        "kwh": 6.8,
+        "coste": 82,
+        "precioMedio": 0.1212,
+        "cups": "ES0021000000000001AB",
+        "clave": "c14"
+      }
+    },
+    {
+      "collection": "dias",
+      "data": {
+        "fecha": {
+          "$days": -15
+        },
+        "kwh": 5.39,
+        "coste": 65,
+        "precioMedio": 0.1202,
+        "cups": "ES0021000000000001AB",
+        "clave": "c15"
+      }
+    },
+    {
+      "collection": "dias",
+      "data": {
+        "fecha": {
+          "$days": -16
+        },
+        "kwh": 5.71,
+        "coste": 69,
+        "precioMedio": 0.12,
+        "cups": "ES0021000000000001AB",
+        "clave": "c16"
+      }
+    },
+    {
+      "collection": "dias",
+      "data": {
+        "fecha": {
+          "$days": -17
+        },
+        "kwh": 6.23,
+        "coste": 75,
+        "precioMedio": 0.1207,
+        "cups": "ES0021000000000001AB",
+        "clave": "c17"
+      }
+    },
+    {
+      "collection": "dias",
+      "data": {
+        "fecha": {
+          "$days": -18
+        },
+        "kwh": 6.89,
+        "coste": 84,
+        "precioMedio": 0.1221,
+        "cups": "ES0021000000000001AB",
+        "clave": "c18"
+      }
+    },
+    {
+      "collection": "dias",
+      "data": {
+        "fecha": {
+          "$days": -19
+        },
+        "kwh": 7.61,
+        "coste": 95,
+        "precioMedio": 0.1242,
+        "cups": "ES0021000000000001AB",
+        "clave": "c19"
+      }
+    },
+    {
+      "collection": "dias",
+      "data": {
+        "fecha": {
+          "$days": -20
+        },
+        "kwh": 9.82,
+        "coste": 125,
+        "precioMedio": 0.1269,
+        "cups": "ES0021000000000001AB",
+        "clave": "c20"
+      }
+    },
+    {
+      "collection": "dias",
+      "data": {
+        "fecha": {
+          "$days": -21
+        },
+        "kwh": 10.45,
+        "coste": 136,
+        "precioMedio": 0.1302,
+        "cups": "ES0021000000000001AB",
+        "clave": "c21"
+      }
+    },
+    {
+      "collection": "dias",
+      "data": {
+        "fecha": {
+          "$days": -22
+        },
+        "kwh": 9.41,
+        "coste": 126,
+        "precioMedio": 0.1339,
+        "cups": "ES0021000000000001AB",
+        "clave": "c22"
+      }
+    },
+    {
+      "collection": "dias",
+      "data": {
+        "fecha": {
+          "$days": -23
+        },
+        "kwh": 9.66,
+        "coste": 133,
+        "precioMedio": 0.1378,
+        "cups": "ES0021000000000001AB",
+        "clave": "c23"
+      }
+    },
+    {
+      "collection": "dias",
+      "data": {
+        "fecha": {
+          "$days": -24
+        },
+        "kwh": 9.68,
+        "coste": 137,
+        "precioMedio": 0.1417,
+        "cups": "ES0021000000000001AB",
+        "clave": "c24"
+      }
+    },
+    {
+      "collection": "dias",
+      "data": {
+        "fecha": {
+          "$days": -25
+        },
+        "kwh": 9.45,
+        "coste": 138,
+        "precioMedio": 0.1457,
+        "cups": "ES0021000000000001AB",
+        "clave": "c25"
+      }
+    },
+    {
+      "collection": "dias",
+      "data": {
+        "fecha": {
+          "$days": -26
+        },
+        "kwh": 9.01,
+        "coste": 135,
+        "precioMedio": 0.1494,
+        "cups": "ES0021000000000001AB",
+        "clave": "c26"
+      }
+    },
+    {
+      "collection": "dias",
+      "data": {
+        "fecha": {
+          "$days": -27
+        },
+        "kwh": 9.91,
+        "coste": 151,
+        "precioMedio": 0.1527,
+        "cups": "ES0021000000000001AB",
+        "clave": "c27"
+      }
+    },
+    {
+      "collection": "dias",
+      "data": {
+        "fecha": {
+          "$days": -28
+        },
+        "kwh": 9.2,
+        "coste": 143,
+        "precioMedio": 0.1555,
+        "cups": "ES0021000000000001AB",
+        "clave": "c28"
+      }
+    },
+    {
+      "collection": "dias",
+      "data": {
+        "fecha": {
+          "$days": -29
+        },
+        "kwh": 6.97,
+        "coste": 110,
+        "precioMedio": 0.1577,
+        "cups": "ES0021000000000001AB",
+        "clave": "c29"
+      }
+    },
+    {
+      "collection": "dias",
+      "data": {
+        "fecha": {
+          "$days": -30
+        },
+        "kwh": 6.3,
+        "coste": 100,
+        "precioMedio": 0.1592,
+        "cups": "ES0021000000000001AB",
+        "clave": "c30"
+      }
+    },
+    {
+      "collection": "dias",
+      "data": {
+        "fecha": {
+          "$days": -31
+        },
+        "kwh": 5.77,
+        "coste": 92,
+        "precioMedio": 0.1599,
+        "cups": "ES0021000000000001AB",
+        "clave": "c31"
+      }
+    },
+    {
+      "collection": "dias",
+      "data": {
+        "fecha": {
+          "$days": -32
+        },
+        "kwh": 5.42,
+        "coste": 87,
+        "precioMedio": 0.1599,
+        "cups": "ES0021000000000001AB",
+        "clave": "c32"
+      }
+    },
+    {
+      "collection": "dias",
+      "data": {
+        "fecha": {
+          "$days": -33
+        },
+        "kwh": 5.3,
+        "coste": 84,
+        "precioMedio": 0.159,
+        "cups": "ES0021000000000001AB",
+        "clave": "c33"
+      }
+    },
+    {
+      "collection": "dias",
+      "data": {
+        "fecha": {
+          "$days": -34
+        },
+        "kwh": 6.92,
+        "coste": 109,
+        "precioMedio": 0.1574,
+        "cups": "ES0021000000000001AB",
+        "clave": "c34"
+      }
+    },
+    {
+      "collection": "dias",
+      "data": {
+        "fecha": {
+          "$days": -35
+        },
+        "kwh": 7.28,
+        "coste": 113,
+        "precioMedio": 0.1551,
+        "cups": "ES0021000000000001AB",
+        "clave": "c35"
+      }
+    },
+    {
+      "collection": "dias",
+      "data": {
+        "fecha": {
+          "$days": -36
+        },
+        "kwh": 6.32,
+        "coste": 96,
+        "precioMedio": 0.1522,
+        "cups": "ES0021000000000001AB",
+        "clave": "c36"
+      }
+    },
+    {
+      "collection": "dias",
+      "data": {
+        "fecha": {
+          "$days": -37
+        },
+        "kwh": 6.99,
+        "coste": 104,
+        "precioMedio": 0.1488,
+        "cups": "ES0021000000000001AB",
+        "clave": "c37"
+      }
+    },
+    {
+      "collection": "dias",
+      "data": {
+        "fecha": {
+          "$days": -38
+        },
+        "kwh": 7.72,
+        "coste": 112,
+        "precioMedio": 0.145,
+        "cups": "ES0021000000000001AB",
+        "clave": "c38"
+      }
+    },
+    {
+      "collection": "dias",
+      "data": {
+        "fecha": {
+          "$days": -39
+        },
+        "kwh": 8.42,
+        "coste": 119,
+        "precioMedio": 0.1411,
+        "cups": "ES0021000000000001AB",
+        "clave": "c39"
+      }
+    },
+    {
+      "collection": "dias",
+      "data": {
+        "fecha": {
+          "$days": -40
+        },
+        "kwh": 9.03,
+        "coste": 124,
+        "precioMedio": 0.1371,
+        "cups": "ES0021000000000001AB",
+        "clave": "c40"
+      }
+    },
+    {
+      "collection": "horas",
+      "data": {
+        "hora": 0,
+        "franja": "00:00-01:00",
+        "kwh": 0.18,
+        "precio": 0.162
+      }
+    },
+    {
+      "collection": "horas",
+      "data": {
+        "hora": 1,
+        "franja": "01:00-02:00",
+        "kwh": 0.15,
+        "precio": 0.136
+      }
+    },
+    {
+      "collection": "horas",
+      "data": {
+        "hora": 2,
+        "franja": "02:00-03:00",
+        "kwh": 0.13,
+        "precio": 0.112
+      }
+    },
+    {
+      "collection": "horas",
+      "data": {
+        "hora": 3,
+        "franja": "03:00-04:00",
+        "kwh": 0.12,
+        "precio": 0.098
+      }
+    },
+    {
+      "collection": "horas",
+      "data": {
+        "hora": 4,
+        "franja": "04:00-05:00",
+        "kwh": 0.12,
+        "precio": 0.095
+      }
+    },
+    {
+      "collection": "horas",
+      "data": {
+        "hora": 5,
+        "franja": "05:00-06:00",
+        "kwh": 0.13,
+        "precio": 0.101
+      }
+    },
+    {
+      "collection": "horas",
+      "data": {
+        "hora": 6,
+        "franja": "06:00-07:00",
+        "kwh": 0.2,
+        "precio": 0.128
+      }
+    },
+    {
+      "collection": "horas",
+      "data": {
+        "hora": 7,
+        "franja": "07:00-08:00",
+        "kwh": 0.35,
+        "precio": 0.171
+      }
+    },
+    {
+      "collection": "horas",
+      "data": {
+        "hora": 8,
+        "franja": "08:00-09:00",
+        "kwh": 0.42,
+        "precio": 0.205
+      }
+    },
+    {
+      "collection": "horas",
+      "data": {
+        "hora": 9,
+        "franja": "09:00-10:00",
+        "kwh": 0.3,
+        "precio": 0.188
+      }
+    },
+    {
+      "collection": "horas",
+      "data": {
+        "hora": 10,
+        "franja": "10:00-11:00",
+        "kwh": 0.25,
+        "precio": 0.142
+      }
+    },
+    {
+      "collection": "horas",
+      "data": {
+        "hora": 11,
+        "franja": "11:00-12:00",
+        "kwh": 0.28,
+        "precio": 0.121
+      }
+    },
+    {
+      "collection": "horas",
+      "data": {
+        "hora": 12,
+        "franja": "12:00-13:00",
+        "kwh": 0.33,
+        "precio": 0.109
+      }
+    },
+    {
+      "collection": "horas",
+      "data": {
+        "hora": 13,
+        "franja": "13:00-14:00",
+        "kwh": 0.45,
+        "precio": 0.104
+      }
+    },
+    {
+      "collection": "horas",
+      "data": {
+        "hora": 14,
+        "franja": "14:00-15:00",
+        "kwh": 0.4,
+        "precio": 0.112
+      }
+    },
+    {
+      "collection": "horas",
+      "data": {
+        "hora": 15,
+        "franja": "15:00-16:00",
+        "kwh": 0.26,
+        "precio": 0.131
+      }
+    },
+    {
+      "collection": "horas",
+      "data": {
+        "hora": 16,
+        "franja": "16:00-17:00",
+        "kwh": 0.24,
+        "precio": 0.158
+      }
+    },
+    {
+      "collection": "horas",
+      "data": {
+        "hora": 17,
+        "franja": "17:00-18:00",
+        "kwh": 0.3,
+        "precio": 0.214
+      }
+    },
+    {
+      "collection": "horas",
+      "data": {
+        "hora": 18,
+        "franja": "18:00-19:00",
+        "kwh": 0.42,
+        "precio": 0.247
+      }
+    },
+    {
+      "collection": "horas",
+      "data": {
+        "hora": 19,
+        "franja": "19:00-20:00",
+        "kwh": 0.55,
+        "precio": 0.262
+      }
+    },
+    {
+      "collection": "horas",
+      "data": {
+        "hora": 20,
+        "franja": "20:00-21:00",
+        "kwh": 0.62,
+        "precio": 0.239
+      }
+    },
+    {
+      "collection": "horas",
+      "data": {
+        "hora": 21,
+        "franja": "21:00-22:00",
+        "kwh": 0.58,
+        "precio": 0.201
+      }
+    },
+    {
+      "collection": "horas",
+      "data": {
+        "hora": 22,
+        "franja": "22:00-23:00",
+        "kwh": 0.44,
+        "precio": 0.183
+      }
+    },
+    {
+      "collection": "horas",
+      "data": {
+        "hora": 23,
+        "franja": "23:00-00:00",
+        "kwh": 0.28,
+        "precio": 0.17
+      }
+    }
+  ]
+}

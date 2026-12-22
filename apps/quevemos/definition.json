@@ -1,0 +1,256 @@
+{
+  "collections": {
+    "titulos": {
+      "label": "%{c.titles}",
+      "icon": "clapperboard",
+      "titleField": "titulo",
+      "fields": {
+        "titulo": {
+          "type": "string",
+          "label": "%{f.title}",
+          "required": true,
+          "maxLength": 300
+        },
+        "tipo": {
+          "type": "enum",
+          "label": "%{f.kind}",
+          "values": [
+            "%{v.movie}",
+            "%{v.series}",
+            "%{v.episode}"
+          ],
+          "valueColors": {
+            "%{v.movie}": "rose",
+            "%{v.series}": "violet",
+            "%{v.episode}": "indigo"
+          },
+          "valueIcons": {
+            "%{v.movie}": "film",
+            "%{v.series}": "tv",
+            "%{v.episode}": "list-video"
+          }
+        },
+        "serie": {
+          "type": "string",
+          "label": "%{f.series}",
+          "maxLength": 300
+        },
+        "anio": {
+          "type": "integer",
+          "label": "%{f.year}",
+          "min": 1880,
+          "max": 2200
+        },
+        "generos": {
+          "type": "string",
+          "label": "%{f.genres}",
+          "maxLength": 300
+        },
+        "minutos": {
+          "type": "integer",
+          "label": "%{f.minutes}",
+          "min": 0
+        },
+        "resumen": {
+          "type": "text",
+          "label": "%{f.summary}",
+          "maxLength": 4000
+        },
+        "servidor": {
+          "type": "enum",
+          "label": "%{f.server}",
+          "values": [
+            "%{v.jellyfin}",
+            "%{v.plex}"
+          ],
+          "valueColors": {
+            "%{v.jellyfin}": "violet",
+            "%{v.plex}": "amber"
+          }
+        },
+        "anadido": {
+          "type": "datetime",
+          "label": "%{f.added}"
+        },
+        "votos": {
+          "type": "integer",
+          "label": "%{f.votes}",
+          "default": 0,
+          "min": 0
+        },
+        "visto": {
+          "type": "boolean",
+          "label": "%{f.seen}",
+          "default": false
+        },
+        "clave": {
+          "type": "string",
+          "label": "%{f.key}",
+          "maxLength": 120,
+          "hidden": true
+        }
+      },
+      "search": [
+        "titulo",
+        "serie",
+        "generos"
+      ]
+    }
+  },
+  "views": [
+    {
+      "id": "novedades",
+      "type": "list",
+      "label": "%{views.new}",
+      "icon": "sparkles",
+      "collection": "titulos",
+      "where": {
+        "visto": false
+      },
+      "order": "-anadido",
+      "title": "titulo",
+      "subtitle": "generos",
+      "fields": [
+        "tipo",
+        "anio",
+        "minutos",
+        "votos"
+      ],
+      "actions": [
+        "apetece",
+        "vista"
+      ],
+      "filters": [
+        "tipo",
+        "servidor"
+      ]
+    },
+    {
+      "id": "estanoche",
+      "type": "list",
+      "label": "%{views.tonight}",
+      "icon": "popcorn",
+      "collection": "titulos",
+      "where": {
+        "visto": false,
+        "votos": {
+          "$gt": 0
+        }
+      },
+      "order": "-votos,-anadido",
+      "title": "titulo",
+      "subtitle": "resumen",
+      "fields": [
+        "votos",
+        "minutos",
+        "tipo"
+      ],
+      "actions": [
+        "apetece",
+        "vista"
+      ]
+    },
+    {
+      "id": "vistas",
+      "type": "list",
+      "label": "%{views.seen}",
+      "icon": "eye",
+      "collection": "titulos",
+      "where": {
+        "visto": true
+      },
+      "order": "-anadido",
+      "title": "titulo",
+      "subtitle": "generos",
+      "fields": [
+        "tipo",
+        "anio"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "apetece",
+      "label": "%{actions.want}",
+      "icon": "heart",
+      "kind": "update",
+      "collection": "titulos",
+      "fields": [],
+      "values": {
+        "votos": {
+          "$expr": "votos + 1"
+        }
+      },
+      "condition": "!visto"
+    },
+    {
+      "id": "vista",
+      "label": "%{actions.seen}",
+      "icon": "eye",
+      "kind": "setField",
+      "collection": "titulos",
+      "field": "visto",
+      "value": true,
+      "condition": "!visto"
+    }
+  ],
+  "connections": [
+    {
+      "id": "jellyfin",
+      "connector": "jellyfin",
+      "label": "%{slot.jellyfin}",
+      "description": "%{slot.jellyfinHint}",
+      "operations": [
+        "users",
+        "latest"
+      ],
+      "optional": true
+    },
+    {
+      "id": "plex",
+      "connector": "plex",
+      "label": "%{slot.plex}",
+      "description": "%{slot.plexHint}",
+      "operations": [
+        "recent"
+      ],
+      "optional": true
+    }
+  ],
+  "code": [
+    {
+      "id": "novedades",
+      "name": "%{code.new}",
+      "file": "code/novedades.js",
+      "strings": true
+    }
+  ],
+  "tasks": [
+    {
+      "id": "novedades",
+      "name": "%{task.new}",
+      "description": "%{task.newHint}",
+      "module": "novedades",
+      "triggers": {
+        "schedule": {
+          "cron": "0 18 * * *",
+          "timeZone": "Europe/Madrid"
+        },
+        "manual": true
+      },
+      "grant": {
+        "collections": {
+          "titulos": {
+            "read": "all",
+            "create": "all",
+            "update": "all"
+          }
+        }
+      },
+      "connections": [
+        "jellyfin",
+        "plex"
+      ]
+    }
+  ]
+}

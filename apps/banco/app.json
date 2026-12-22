@@ -1,0 +1,10 @@
+{
+  "id": "banco",
+  "release": "1.0.0",
+  "minTrebello": "0.15.0",
+  "type": "custom",
+  "icon": "landmark",
+  "color": "teal",
+  "category": "money",
+  "tags": ["dinero", "banco", "gastos", "ing", "openbank"]
+}

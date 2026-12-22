@@ -1,0 +1,202 @@
+{
+  "collections": {
+    "reglas": {
+      "label": "%{c.rules}",
+      "icon": "filter",
+      "titleField": "nombre",
+      "fields": {
+        "nombre": {
+          "type": "string",
+          "label": "%{f.name}",
+          "required": true,
+          "maxLength": 120
+        },
+        "busqueda": {
+          "type": "string",
+          "label": "%{f.search}",
+          "description": "%{f.searchHint}",
+          "required": true,
+          "maxLength": 300
+        },
+        "etiquetas": {
+          "type": "string",
+          "label": "%{f.tags}",
+          "description": "%{f.tagsHint}",
+          "maxLength": 300
+        },
+        "activa": {
+          "type": "boolean",
+          "label": "%{f.active}",
+          "default": true
+        }
+      }
+    },
+    "documentos": {
+      "label": "%{c.documents}",
+      "icon": "file-text",
+      "titleField": "asunto",
+      "fields": {
+        "asunto": {
+          "type": "string",
+          "label": "%{f.subject}",
+          "required": true,
+          "maxLength": 300
+        },
+        "remitente": {
+          "type": "string",
+          "label": "%{f.from}",
+          "maxLength": 300
+        },
+        "fecha": {
+          "type": "datetime",
+          "label": "%{f.date}"
+        },
+        "fichero": {
+          "type": "string",
+          "label": "%{f.file}",
+          "maxLength": 200
+        },
+        "regla": {
+          "type": "relation",
+          "label": "%{f.rule}",
+          "collection": "reglas"
+        },
+        "estado": {
+          "type": "enum",
+          "label": "%{f.status}",
+          "values": [
+            "%{v.sent}",
+            "%{v.skipped}",
+            "%{v.failed}"
+          ],
+          "valueColors": {
+            "%{v.sent}": "green",
+            "%{v.skipped}": "slate",
+            "%{v.failed}": "rose"
+          },
+          "valueIcons": {
+            "%{v.sent}": "check",
+            "%{v.skipped}": "minus",
+            "%{v.failed}": "triangle-alert"
+          }
+        },
+        "detalle": {
+          "type": "string",
+          "label": "%{f.detail}",
+          "maxLength": 300
+        },
+        "clave": {
+          "type": "string",
+          "label": "%{f.key}",
+          "maxLength": 200,
+          "hidden": true
+        }
+      },
+      "search": [
+        "asunto",
+        "remitente",
+        "fichero"
+      ]
+    }
+  },
+  "views": [
+    {
+      "id": "documentos",
+      "type": "list",
+      "label": "%{views.documents}",
+      "icon": "file-text",
+      "collection": "documentos",
+      "order": "-fecha",
+      "title": "asunto",
+      "subtitle": "fichero",
+      "fields": [
+        "remitente",
+        "estado",
+        "regla"
+      ],
+      "filters": [
+        "estado",
+        "regla"
+      ]
+    },
+    {
+      "id": "reglas",
+      "type": "list",
+      "label": "%{views.rules}",
+      "icon": "filter",
+      "collection": "reglas",
+      "order": "nombre",
+      "title": "nombre",
+      "subtitle": "busqueda",
+      "fields": [
+        "etiquetas",
+        "activa"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "correo",
+      "connector": "gmail",
+      "label": "%{slot.mail}",
+      "description": "%{slot.mailHint}",
+      "operations": [
+        "messages",
+        "message",
+        "attachment"
+      ]
+    },
+    {
+      "id": "archivo",
+      "connector": "paperless-ngx",
+      "label": "%{slot.archive}",
+      "description": "%{slot.archiveHint}",
+      "operations": [
+        "tags",
+        "upload"
+      ]
+    }
+  ],
+  "code": [
+    {
+      "id": "revisar",
+      "name": "%{code.check}",
+      "file": "code/revisar.js",
+      "strings": true
+    }
+  ],
+  "tasks": [
+    {
+      "id": "revisar",
+      "name": "%{task.check}",
+      "description": "%{task.checkHint}",
+      "module": "revisar",
+      "triggers": {
+        "schedule": {
+          "every": 60,
+          "window": {
+            "start": "07:00",
+            "end": "23:00"
+          },
+          "timeZone": "Europe/Madrid"
+        },
+        "manual": true
+      },
+      "grant": {
+        "collections": {
+          "reglas": {
+            "read": "all"
+          },
+          "documentos": {
+            "read": "all",
+            "create": "all"
+          }
+        }
+      },
+      "connections": [
+        "correo",
+        "archivo"
+      ]
+    }
+  ]
+}

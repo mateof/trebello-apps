@@ -18,10 +18,17 @@ Catálogo oficial de apps para [Trebello](https://github.com/mateof/trebello): a
 | Cumpleaños y regalos | Fechas importantes e ideas de regalo de cada persona | 2 avisos |
 | Préstamos | Qué has prestado, a quién y desde cuándo | 3 avisos |
 | Colegio | Horario, extraescolares, autorizaciones y deberes de cada peque | 2 avisos |
+| Luz de casa | Precio de la luz hora a hora, las horas baratas y tu consumo real de Datadis | Tareas con conexiones (REE y Datadis), 1 aviso |
+| Cuentas del banco | Movimientos y saldo de ING, Openbank y otros bancos, con categorías y gráficas | Tarea con conexión (Enable Banking), 2 avisos |
+| Paquetes | Dónde está cada pedido y cuándo llega, de cualquier transportista | Tarea con conexión (17TRACK), 4 avisos |
+| Agenda familiar | Los calendarios de Google, iCloud, Nextcloud y Outlook en una sola agenda | Tarea con conexiones opcionales, 1 aviso |
+| Riego y tiempo | La previsión de AEMET, si toca regar y el riego automático con un Shelly | Tareas con conexiones (AEMET y Shelly), 1 aviso |
+| Qué vemos | Lo último de tu Jellyfin o tu Plex, con votos para elegir qué ver | Tarea con conexiones opcionales, 1 aviso |
+| Papeles del correo | Los adjuntos de Gmail que cumplen tus reglas, guardados en Paperless-ngx | Tarea con conexiones (Gmail y Paperless), 1 aviso |
 
 ## Añadir el catálogo a tu Trebello
 
-Necesitas Trebello 0.5.0 o posterior. Hay dos formas:
+Necesitas Trebello 0.5.0 o posterior; las apps que usan conexiones con otros servicios piden la 0.15.0. Hay dos formas:
 
 - **Desde el panel**: **Nuevo trebello → Catálogo → Gestionar catálogos**, pega la dirección del catálogo y comprueba que la huella coincide con la de la página del catálogo.
 - **Como catálogo oficial del servidor**: pon en el `.env` de Trebello

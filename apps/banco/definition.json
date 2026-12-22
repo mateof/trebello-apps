@@ -1,0 +1,385 @@
+{
+  "collections": {
+    "cuentas": {
+      "label": "%{c.accounts}",
+      "icon": "wallet",
+      "titleField": "nombre",
+      "fields": {
+        "nombre": {
+          "type": "string",
+          "label": "%{f.name}",
+          "required": true,
+          "maxLength": 120
+        },
+        "iban": {
+          "type": "string",
+          "label": "%{f.iban}",
+          "maxLength": 40
+        },
+        "saldo": {
+          "type": "money",
+          "label": "%{f.balance}",
+          "currency": "EUR"
+        },
+        "actualizada": {
+          "type": "datetime",
+          "label": "%{f.updated}"
+        },
+        "uid": {
+          "type": "string",
+          "label": "%{f.key}",
+          "maxLength": 80,
+          "hidden": true
+        }
+      }
+    },
+    "movimientos": {
+      "label": "%{c.moves}",
+      "icon": "receipt-euro",
+      "titleField": "concepto",
+      "fields": {
+        "fecha": {
+          "type": "datetime",
+          "format": "date",
+          "label": "%{f.date}",
+          "required": true
+        },
+        "concepto": {
+          "type": "string",
+          "label": "%{f.concept}",
+          "required": true,
+          "maxLength": 300
+        },
+        "importe": {
+          "type": "money",
+          "label": "%{f.amount}",
+          "currency": "EUR",
+          "required": true
+        },
+        "gasto": {
+          "type": "money",
+          "label": "%{f.spent}",
+          "description": "%{f.spentHint}",
+          "currency": "EUR",
+          "min": 0
+        },
+        "categoria": {
+          "type": "enum",
+          "label": "%{f.category}",
+          "values": [
+            "%{v.housing}",
+            "%{v.groceries}",
+            "%{v.eating}",
+            "%{v.transport}",
+            "%{v.utilities}",
+            "%{v.subscriptions}",
+            "%{v.health}",
+            "%{v.leisure}",
+            "%{v.shopping}",
+            "%{v.income}",
+            "%{v.transfers}",
+            "%{v.taxes}",
+            "%{v.other}"
+          ],
+          "default": "%{v.other}",
+          "valueColors": {
+            "%{v.housing}": "indigo",
+            "%{v.groceries}": "green",
+            "%{v.eating}": "orange",
+            "%{v.transport}": "sky",
+            "%{v.utilities}": "amber",
+            "%{v.subscriptions}": "violet",
+            "%{v.health}": "rose",
+            "%{v.leisure}": "pink",
+            "%{v.shopping}": "lime",
+            "%{v.income}": "teal",
+            "%{v.transfers}": "slate",
+            "%{v.taxes}": "blue",
+            "%{v.other}": "slate"
+          },
+          "valueIcons": {
+            "%{v.housing}": "house",
+            "%{v.groceries}": "shopping-cart",
+            "%{v.eating}": "utensils",
+            "%{v.transport}": "car",
+            "%{v.utilities}": "zap",
+            "%{v.subscriptions}": "repeat",
+            "%{v.health}": "heart-pulse",
+            "%{v.leisure}": "party-popper",
+            "%{v.shopping}": "shopping-bag",
+            "%{v.income}": "piggy-bank",
+            "%{v.transfers}": "arrow-left-right",
+            "%{v.taxes}": "landmark",
+            "%{v.other}": "circle-dot"
+          }
+        },
+        "cuenta": {
+          "type": "relation",
+          "label": "%{f.account}",
+          "collection": "cuentas"
+        },
+        "pendiente": {
+          "type": "boolean",
+          "label": "%{f.pending}",
+          "default": false
+        },
+        "notas": {
+          "type": "text",
+          "label": "%{f.notes}",
+          "maxLength": 2000
+        },
+        "clave": {
+          "type": "string",
+          "label": "%{f.key}",
+          "maxLength": 120,
+          "hidden": true
+        }
+      },
+      "search": [
+        "concepto",
+        "notas"
+      ]
+    },
+    "reglas": {
+      "label": "%{c.rules}",
+      "icon": "tags",
+      "titleField": "texto",
+      "fields": {
+        "texto": {
+          "type": "string",
+          "label": "%{f.contains}",
+          "description": "%{f.containsHint}",
+          "required": true,
+          "maxLength": 120
+        },
+        "categoria": {
+          "type": "enum",
+          "label": "%{f.category}",
+          "values": [
+            "%{v.housing}",
+            "%{v.groceries}",
+            "%{v.eating}",
+            "%{v.transport}",
+            "%{v.utilities}",
+            "%{v.subscriptions}",
+            "%{v.health}",
+            "%{v.leisure}",
+            "%{v.shopping}",
+            "%{v.income}",
+            "%{v.transfers}",
+            "%{v.taxes}",
+            "%{v.other}"
+          ],
+          "default": "%{v.other}",
+          "valueColors": {
+            "%{v.housing}": "indigo",
+            "%{v.groceries}": "green",
+            "%{v.eating}": "orange",
+            "%{v.transport}": "sky",
+            "%{v.utilities}": "amber",
+            "%{v.subscriptions}": "violet",
+            "%{v.health}": "rose",
+            "%{v.leisure}": "pink",
+            "%{v.shopping}": "lime",
+            "%{v.income}": "teal",
+            "%{v.transfers}": "slate",
+            "%{v.taxes}": "blue",
+            "%{v.other}": "slate"
+          },
+          "valueIcons": {
+            "%{v.housing}": "house",
+            "%{v.groceries}": "shopping-cart",
+            "%{v.eating}": "utensils",
+            "%{v.transport}": "car",
+            "%{v.utilities}": "zap",
+            "%{v.subscriptions}": "repeat",
+            "%{v.health}": "heart-pulse",
+            "%{v.leisure}": "party-popper",
+            "%{v.shopping}": "shopping-bag",
+            "%{v.income}": "piggy-bank",
+            "%{v.transfers}": "arrow-left-right",
+            "%{v.taxes}": "landmark",
+            "%{v.other}": "circle-dot"
+          },
+          "required": true
+        }
+      }
+    }
+  },
+  "views": [
+    {
+      "id": "movimientos",
+      "type": "list",
+      "label": "%{views.moves}",
+      "icon": "receipt-euro",
+      "collection": "movimientos",
+      "order": "-fecha",
+      "title": "concepto",
+      "subtitle": "importe",
+      "fields": [
+        "fecha",
+        "categoria",
+        "cuenta"
+      ],
+      "filters": [
+        "categoria",
+        "cuenta"
+      ]
+    },
+    {
+      "id": "gastos",
+      "type": "stats",
+      "label": "%{views.spending}",
+      "icon": "chart-pie",
+      "widgets": [
+        {
+          "id": "saldo",
+          "label": "%{w.balance}",
+          "kind": "metric",
+          "collection": "cuentas",
+          "metric": {
+            "op": "sum",
+            "field": "saldo"
+          },
+          "format": "money"
+        },
+        {
+          "id": "porCategoria",
+          "label": "%{w.byCategory}",
+          "kind": "donut",
+          "collection": "movimientos",
+          "where": {
+            "gasto": {
+              "$gt": 0
+            }
+          },
+          "metric": {
+            "op": "sum",
+            "field": "gasto"
+          },
+          "groupBy": "categoria",
+          "format": "money"
+        },
+        {
+          "id": "gastoMes",
+          "label": "%{w.spentByMonth}",
+          "kind": "bar",
+          "collection": "movimientos",
+          "where": {
+            "gasto": {
+              "$gt": 0
+            }
+          },
+          "metric": {
+            "op": "sum",
+            "field": "gasto"
+          },
+          "groupBy": "fecha",
+          "by": "month",
+          "format": "money"
+        },
+        {
+          "id": "ingresoMes",
+          "label": "%{w.incomeByMonth}",
+          "kind": "bar",
+          "collection": "movimientos",
+          "where": {
+            "importe": {
+              "$gt": 0
+            }
+          },
+          "metric": {
+            "op": "sum",
+            "field": "importe"
+          },
+          "groupBy": "fecha",
+          "by": "month",
+          "format": "money"
+        }
+      ]
+    },
+    {
+      "id": "cuentas",
+      "type": "list",
+      "label": "%{views.accounts}",
+      "icon": "wallet",
+      "collection": "cuentas",
+      "order": "nombre",
+      "title": "nombre",
+      "subtitle": "saldo",
+      "fields": [
+        "iban",
+        "actualizada"
+      ]
+    },
+    {
+      "id": "reglas",
+      "type": "table",
+      "label": "%{views.rules}",
+      "icon": "tags",
+      "collection": "reglas",
+      "order": "texto",
+      "columns": [
+        "texto",
+        "categoria"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "banco",
+      "connector": "enable-banking",
+      "label": "%{slot.bank}",
+      "description": "%{slot.bankHint}",
+      "operations": [
+        "session",
+        "details",
+        "balances",
+        "transactions"
+      ]
+    }
+  ],
+  "code": [
+    {
+      "id": "sincronizar",
+      "name": "%{code.sync}",
+      "file": "code/sincronizar.js",
+      "strings": true
+    }
+  ],
+  "tasks": [
+    {
+      "id": "sincronizar",
+      "name": "%{task.sync}",
+      "description": "%{task.syncHint}",
+      "module": "sincronizar",
+      "triggers": {
+        "schedule": {
+          "cron": "0 7,13,19 * * *",
+          "timeZone": "Europe/Madrid"
+        },
+        "manual": true
+      },
+      "grant": {
+        "collections": {
+          "cuentas": {
+            "read": "all",
+            "create": "all",
+            "update": "all"
+          },
+          "movimientos": {
+            "read": "all",
+            "create": "all",
+            "update": "all"
+          },
+          "reglas": {
+            "read": "all"
+          }
+        }
+      },
+      "connections": [
+        "banco"
+      ]
+    }
+  ]
+}

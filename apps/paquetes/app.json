@@ -1,0 +1,10 @@
+{
+  "id": "paquetes",
+  "release": "1.0.0",
+  "minTrebello": "0.15.0",
+  "type": "custom",
+  "icon": "package",
+  "color": "orange",
+  "category": "organize",
+  "tags": ["casa", "compras", "envíos", "paquetes"]
+}

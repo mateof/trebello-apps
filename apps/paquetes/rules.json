@@ -1,0 +1,82 @@
+[
+  {
+    "id": "todelivery",
+    "spec": {
+      "name": "%{rules.delivery.name}",
+      "enabled": true,
+      "trigger": {
+        "kind": "field",
+        "collection": "envios",
+        "field": "estado",
+        "to": "%{v.delivery}"
+      },
+      "recipients": {
+        "owner": true
+      },
+      "template": {
+        "title": "%{rules.delivery.title}",
+        "body": "%{rules.delivery.body}"
+      }
+    }
+  },
+  {
+    "id": "topickup",
+    "spec": {
+      "name": "%{rules.pickup.name}",
+      "enabled": true,
+      "trigger": {
+        "kind": "field",
+        "collection": "envios",
+        "field": "estado",
+        "to": "%{v.pickup}"
+      },
+      "recipients": {
+        "owner": true
+      },
+      "template": {
+        "title": "%{rules.pickup.title}",
+        "body": "%{rules.pickup.body}"
+      }
+    }
+  },
+  {
+    "id": "todelivered",
+    "spec": {
+      "name": "%{rules.delivered.name}",
+      "enabled": true,
+      "trigger": {
+        "kind": "field",
+        "collection": "envios",
+        "field": "estado",
+        "to": "%{v.delivered}"
+      },
+      "recipients": {
+        "owner": true
+      },
+      "template": {
+        "title": "%{rules.delivered.title}",
+        "body": "%{rules.delivered.body}"
+      }
+    }
+  },
+  {
+    "id": "toproblem",
+    "spec": {
+      "name": "%{rules.problem.name}",
+      "enabled": true,
+      "trigger": {
+        "kind": "field",
+        "collection": "envios",
+        "field": "estado",
+        "to": "%{v.problem}"
+      },
+      "recipients": {
+        "owner": true
+      },
+      "template": {
+        "title": "%{rules.problem.title}",
+        "body": "%{rules.problem.body}"
+      }
+    }
+  }
+]

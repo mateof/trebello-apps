@@ -1,0 +1,24 @@
+[
+  {
+    "id": "bigExpense",
+    "spec": {
+      "name": "%{rules.big.name}",
+      "enabled": true,
+      "trigger": {
+        "kind": "record",
+        "collection": "movimientos",
+        "on": [
+          "create"
+        ],
+        "when": "importe <= -20000"
+      },
+      "recipients": {
+        "owner": true
+      },
+      "template": {
+        "title": "%{rules.big.title}",
+        "body": "%{rules.big.body}"
+      }
+    }
+  }
+]

@@ -1,0 +1,486 @@
+{
+  "shots": [
+    "movimientos",
+    "gastos",
+    "cuentas"
+  ],
+  "records": [
+    {
+      "ref": "nomina",
+      "collection": "cuentas",
+      "data": {
+        "nombre": {
+          "es": "Cuenta Nómina",
+          "gl": "Conta Nómina",
+          "en": "Payroll account"
+        },
+        "iban": "ES12 1465 0100 9912 3456 7890",
+        "saldo": 245318,
+        "actualizada": {
+          "$hours": 7
+        }
+      }
+    },
+    {
+      "ref": "ahorro",
+      "collection": "cuentas",
+      "data": {
+        "nombre": {
+          "es": "Cuenta Ahorro",
+          "gl": "Conta Aforro",
+          "en": "Savings account"
+        },
+        "iban": "ES34 0073 0100 5512 3456 7891",
+        "saldo": 812000,
+        "actualizada": {
+          "$hours": 7
+        }
+      }
+    },
+    {
+      "collection": "movimientos",
+      "data": {
+        "fecha": {
+          "$days": -1
+        },
+        "concepto": "MERCADONA COMPRA",
+        "importe": -6342,
+        "categoria": "%{v.groceries}",
+        "cuenta": {
+          "$ref": "nomina"
+        },
+        "pendiente": true,
+        "clave": "s0",
+        "gasto": 6342
+      }
+    },
+    {
+      "collection": "movimientos",
+      "data": {
+        "fecha": {
+          "$days": -2
+        },
+        "concepto": "REPSOL ESTACION 2231",
+        "importe": -5810,
+        "categoria": "%{v.transport}",
+        "cuenta": {
+          "$ref": "nomina"
+        },
+        "pendiente": false,
+        "clave": "s1",
+        "gasto": 5810
+      }
+    },
+    {
+      "collection": "movimientos",
+      "data": {
+        "fecha": {
+          "$days": -3
+        },
+        "concepto": "NETFLIX.COM",
+        "importe": -1399,
+        "categoria": "%{v.subscriptions}",
+        "cuenta": {
+          "$ref": "nomina"
+        },
+        "pendiente": false,
+        "clave": "s2",
+        "gasto": 1399
+      }
+    },
+    {
+      "collection": "movimientos",
+      "data": {
+        "fecha": {
+          "$days": -4
+        },
+        "concepto": "BAR LA ESQUINA",
+        "importe": -2450,
+        "categoria": "%{v.eating}",
+        "cuenta": {
+          "$ref": "nomina"
+        },
+        "pendiente": false,
+        "clave": "s3",
+        "gasto": 2450
+      }
+    },
+    {
+      "collection": "movimientos",
+      "data": {
+        "fecha": {
+          "$days": -6
+        },
+        "concepto": "RECIBO IBERDROLA",
+        "importe": -7820,
+        "categoria": "%{v.utilities}",
+        "cuenta": {
+          "$ref": "nomina"
+        },
+        "pendiente": false,
+        "clave": "s4",
+        "gasto": 7820
+      }
+    },
+    {
+      "collection": "movimientos",
+      "data": {
+        "fecha": {
+          "$days": -7
+        },
+        "concepto": "FARMACIA CENTRAL",
+        "importe": -1265,
+        "categoria": "%{v.health}",
+        "cuenta": {
+          "$ref": "nomina"
+        },
+        "pendiente": false,
+        "clave": "s5",
+        "gasto": 1265
+      }
+    },
+    {
+      "collection": "movimientos",
+      "data": {
+        "fecha": {
+          "$days": -9
+        },
+        "concepto": "AMAZON EU",
+        "importe": -3499,
+        "categoria": "%{v.shopping}",
+        "cuenta": {
+          "$ref": "nomina"
+        },
+        "pendiente": false,
+        "clave": "s6",
+        "gasto": 3499
+      }
+    },
+    {
+      "collection": "movimientos",
+      "data": {
+        "fecha": {
+          "$days": -10
+        },
+        "concepto": "CINES YELMO",
+        "importe": -2400,
+        "categoria": "%{v.leisure}",
+        "cuenta": {
+          "$ref": "nomina"
+        },
+        "pendiente": false,
+        "clave": "s7",
+        "gasto": 2400
+      }
+    },
+    {
+      "collection": "movimientos",
+      "data": {
+        "fecha": {
+          "$days": -12
+        },
+        "concepto": "LIDL",
+        "importe": -4120,
+        "categoria": "%{v.groceries}",
+        "cuenta": {
+          "$ref": "nomina"
+        },
+        "pendiente": false,
+        "clave": "s8",
+        "gasto": 4120
+      }
+    },
+    {
+      "collection": "movimientos",
+      "data": {
+        "fecha": {
+          "$days": -14
+        },
+        "concepto": "NOMINA DICIEMBRE",
+        "importe": 245000,
+        "categoria": "%{v.income}",
+        "cuenta": {
+          "$ref": "nomina"
+        },
+        "pendiente": false,
+        "clave": "s9"
+      }
+    },
+    {
+      "collection": "movimientos",
+      "data": {
+        "fecha": {
+          "$days": -15
+        },
+        "concepto": "ALQUILER PISO",
+        "importe": -85000,
+        "categoria": "%{v.housing}",
+        "cuenta": {
+          "$ref": "nomina"
+        },
+        "pendiente": false,
+        "clave": "s10",
+        "gasto": 85000
+      }
+    },
+    {
+      "collection": "movimientos",
+      "data": {
+        "fecha": {
+          "$days": -18
+        },
+        "concepto": "RECIBO AGUA",
+        "importe": -3214,
+        "categoria": "%{v.utilities}",
+        "cuenta": {
+          "$ref": "nomina"
+        },
+        "pendiente": false,
+        "clave": "s11",
+        "gasto": 3214
+      }
+    },
+    {
+      "collection": "movimientos",
+      "data": {
+        "fecha": {
+          "$days": -20
+        },
+        "concepto": "SPOTIFY",
+        "importe": -1099,
+        "categoria": "%{v.subscriptions}",
+        "cuenta": {
+          "$ref": "nomina"
+        },
+        "pendiente": false,
+        "clave": "s12",
+        "gasto": 1099
+      }
+    },
+    {
+      "collection": "movimientos",
+      "data": {
+        "fecha": {
+          "$days": -24
+        },
+        "concepto": "GADIS",
+        "importe": -5530,
+        "categoria": "%{v.groceries}",
+        "cuenta": {
+          "$ref": "nomina"
+        },
+        "pendiente": false,
+        "clave": "s13",
+        "gasto": 5530
+      }
+    },
+    {
+      "collection": "movimientos",
+      "data": {
+        "fecha": {
+          "$days": -28
+        },
+        "concepto": "RENFE BILLETES",
+        "importe": -6280,
+        "categoria": "%{v.transport}",
+        "cuenta": {
+          "$ref": "nomina"
+        },
+        "pendiente": false,
+        "clave": "s14",
+        "gasto": 6280
+      }
+    },
+    {
+      "collection": "movimientos",
+      "data": {
+        "fecha": {
+          "$days": -35
+        },
+        "concepto": "MERCADONA COMPRA",
+        "importe": -7105,
+        "categoria": "%{v.groceries}",
+        "cuenta": {
+          "$ref": "nomina"
+        },
+        "pendiente": false,
+        "clave": "s15",
+        "gasto": 7105
+      }
+    },
+    {
+      "collection": "movimientos",
+      "data": {
+        "fecha": {
+          "$days": -40
+        },
+        "concepto": "RESTAURANTE O PORTO",
+        "importe": -6400,
+        "categoria": "%{v.eating}",
+        "cuenta": {
+          "$ref": "nomina"
+        },
+        "pendiente": false,
+        "clave": "s16",
+        "gasto": 6400
+      }
+    },
+    {
+      "collection": "movimientos",
+      "data": {
+        "fecha": {
+          "$days": -45
+        },
+        "concepto": "NOMINA NOVIEMBRE",
+        "importe": 245000,
+        "categoria": "%{v.income}",
+        "cuenta": {
+          "$ref": "nomina"
+        },
+        "pendiente": false,
+        "clave": "s17"
+      }
+    },
+    {
+      "collection": "movimientos",
+      "data": {
+        "fecha": {
+          "$days": -46
+        },
+        "concepto": "ALQUILER PISO",
+        "importe": -85000,
+        "categoria": "%{v.housing}",
+        "cuenta": {
+          "$ref": "nomina"
+        },
+        "pendiente": false,
+        "clave": "s18",
+        "gasto": 85000
+      }
+    },
+    {
+      "collection": "movimientos",
+      "data": {
+        "fecha": {
+          "$days": -52
+        },
+        "concepto": "RECIBO IBERDROLA",
+        "importe": -9150,
+        "categoria": "%{v.utilities}",
+        "cuenta": {
+          "$ref": "nomina"
+        },
+        "pendiente": false,
+        "clave": "s19",
+        "gasto": 9150
+      }
+    },
+    {
+      "collection": "movimientos",
+      "data": {
+        "fecha": {
+          "$days": -60
+        },
+        "concepto": "DECATHLON",
+        "importe": -4599,
+        "categoria": "%{v.shopping}",
+        "cuenta": {
+          "$ref": "nomina"
+        },
+        "pendiente": false,
+        "clave": "s20",
+        "gasto": 4599
+      }
+    },
+    {
+      "collection": "movimientos",
+      "data": {
+        "fecha": {
+          "$days": -75
+        },
+        "concepto": "NOMINA OCTUBRE",
+        "importe": 245000,
+        "categoria": "%{v.income}",
+        "cuenta": {
+          "$ref": "nomina"
+        },
+        "pendiente": false,
+        "clave": "s21"
+      }
+    },
+    {
+      "collection": "movimientos",
+      "data": {
+        "fecha": {
+          "$days": -76
+        },
+        "concepto": "ALQUILER PISO",
+        "importe": -85000,
+        "categoria": "%{v.housing}",
+        "cuenta": {
+          "$ref": "nomina"
+        },
+        "pendiente": false,
+        "clave": "s22",
+        "gasto": 85000
+      }
+    },
+    {
+      "collection": "movimientos",
+      "data": {
+        "fecha": {
+          "$days": -80
+        },
+        "concepto": "MERCADONA COMPRA",
+        "importe": -6890,
+        "categoria": "%{v.groceries}",
+        "cuenta": {
+          "$ref": "nomina"
+        },
+        "pendiente": false,
+        "clave": "s23",
+        "gasto": 6890
+      }
+    },
+    {
+      "collection": "movimientos",
+      "data": {
+        "fecha": {
+          "$days": -30
+        },
+        "concepto": {
+          "es": "TRASPASO A AHORRO",
+          "gl": "TRASPASO A AFORRO",
+          "en": "TRANSFER TO SAVINGS"
+        },
+        "importe": 30000,
+        "categoria": "%{v.transfers}",
+        "cuenta": {
+          "$ref": "ahorro"
+        },
+        "clave": "s99"
+      }
+    },
+    {
+      "collection": "reglas",
+      "data": {
+        "texto": "mercadona",
+        "categoria": "%{v.groceries}"
+      }
+    },
+    {
+      "collection": "reglas",
+      "data": {
+        "texto": "iberdrola",
+        "categoria": "%{v.utilities}"
+      }
+    },
+    {
+      "collection": "reglas",
+      "data": {
+        "texto": "netflix",
+        "categoria": "%{v.subscriptions}"
+      }
+    }
+  ]
+}

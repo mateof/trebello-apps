@@ -1,0 +1,23 @@
+[
+  {
+    "id": "soon",
+    "spec": {
+      "name": "%{rules.soon.name}",
+      "enabled": true,
+      "trigger": {
+        "kind": "date",
+        "collection": "eventos",
+        "field": "inicio",
+        "offsetMinutes": -60,
+        "when": "!todoElDia"
+      },
+      "recipients": {
+        "owner": true
+      },
+      "template": {
+        "title": "%{rules.soon.title}",
+        "body": "%{rules.soon.body}"
+      }
+    }
+  }
+]

@@ -1,0 +1,151 @@
+{
+  "shots": [
+    "encamino",
+    "entregados"
+  ],
+  "records": [
+    {
+      "collection": "envios",
+      "data": {
+        "descripcion": {
+          "es": "Zapatillas de running",
+          "gl": "Zapatillas de correr",
+          "en": "Running shoes"
+        },
+        "numero": "RR123456785ES",
+        "tienda": "Decathlon",
+        "estado": "%{v.delivery}",
+        "transportista": "Correos",
+        "ultimoEvento": {
+          "es": "En reparto · Madrid",
+          "gl": "En reparto · Madrid",
+          "en": "Out for delivery · Madrid"
+        },
+        "ultimaFecha": {
+          "$hours": 8
+        },
+        "seguido": true
+      }
+    },
+    {
+      "collection": "envios",
+      "data": {
+        "descripcion": {
+          "es": "Libros del cole",
+          "gl": "Libros do cole",
+          "en": "School books"
+        },
+        "numero": "1Z999AA10123456784",
+        "tienda": "Amazon",
+        "estado": "%{v.transit}",
+        "transportista": "UPS",
+        "ultimoEvento": {
+          "es": "En tránsito · Zaragoza",
+          "gl": "En tránsito · Zaragoza",
+          "en": "In transit · Zaragoza"
+        },
+        "ultimaFecha": {
+          "$hours": -6
+        },
+        "seguido": true
+      }
+    },
+    {
+      "collection": "envios",
+      "data": {
+        "descripcion": {
+          "es": "Cargador del portátil",
+          "gl": "Cargador do portátil",
+          "en": "Laptop charger"
+        },
+        "numero": "LX402118957CN",
+        "tienda": "AliExpress",
+        "estado": "%{v.pickup}",
+        "transportista": "Cainiao",
+        "ultimoEvento": {
+          "es": "Disponible en el punto de recogida",
+          "gl": "Dispoñible no punto de recollida",
+          "en": "Ready at the pickup point"
+        },
+        "ultimaFecha": {
+          "$hours": -20
+        },
+        "seguido": true
+      }
+    },
+    {
+      "collection": "envios",
+      "data": {
+        "descripcion": {
+          "es": "Regalo de cumpleaños",
+          "gl": "Agasallo de aniversario",
+          "en": "Birthday present"
+        },
+        "numero": "JD014600006281940211",
+        "tienda": "Etsy",
+        "estado": "%{v.registered}",
+        "ultimoEvento": {
+          "es": "Etiqueta creada",
+          "gl": "Etiqueta creada",
+          "en": "Label created"
+        },
+        "ultimaFecha": {
+          "$hours": -30
+        },
+        "seguido": true
+      }
+    },
+    {
+      "collection": "envios",
+      "data": {
+        "descripcion": {
+          "es": "Auriculares",
+          "gl": "Auriculares",
+          "en": "Headphones"
+        },
+        "numero": "0034043211234567",
+        "tienda": "PcComponentes",
+        "estado": "%{v.delivered}",
+        "transportista": "SEUR",
+        "ultimoEvento": {
+          "es": "Entregado",
+          "gl": "Entregado",
+          "en": "Delivered"
+        },
+        "ultimaFecha": {
+          "$days": -3
+        },
+        "entregado": {
+          "$days": -3
+        },
+        "seguido": true
+      }
+    },
+    {
+      "collection": "envios",
+      "data": {
+        "descripcion": {
+          "es": "Sartenes",
+          "gl": "Tixolas",
+          "en": "Frying pans"
+        },
+        "numero": "MRW0034881",
+        "tienda": "El Corte Inglés",
+        "estado": "%{v.delivered}",
+        "transportista": "MRW",
+        "ultimoEvento": {
+          "es": "Entregado",
+          "gl": "Entregado",
+          "en": "Delivered"
+        },
+        "ultimaFecha": {
+          "$days": -9
+        },
+        "entregado": {
+          "$days": -9
+        },
+        "seguido": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "name": "Agenda familiar",
+  "summary": "Los calendarios de toda la familia en una sola agenda: Google, iCloud, Nextcloud y Outlook juntos, con aviso una hora antes.",
+  "description": "## Para qué sirve\nPara ver en un solo sitio lo que tiene cada uno, aunque unos usen Google, otros el iPhone y otros Outlook. Sin compartir calendarios entre cuentas ni instalar nada en los móviles.\n\n## Lo que verás\n- **Calendario**: la semana o el mes con los eventos de todos, cada origen de un color.\n- **Próximos**: lo que viene, con hora, lugar y de qué calendario sale. Filtra por origen.\n\n## Avisos\n- Una hora antes de cada evento con hora.\n\n## Lo que necesita\nAl menos una de estas conexiones, todas opcionales:\n- **Google Calendar**: los calendarios que tengas marcados en Google.\n- **Calendario CalDAV**: iCloud (con una contraseña de aplicación), Nextcloud, Fastmail o cualquier servidor CalDAV. Los eventos que se repiten se despliegan en la app.\n- **Microsoft 365**: el calendario de Outlook.\n\nCrea las conexiones en Administración, Conexiones, y elige cada una en la administración de la app. Se pone al día cada media hora, de 6 de la mañana a 11 y media de la noche, con los eventos de ayer a 45 días vista. Es de solo lectura: los cambios se hacen en cada calendario.",
+  "changes": "Primera versión.",
+  "t": {
+    "c.events": "Eventos",
+    "f.title": "Qué",
+    "f.start": "Empieza",
+    "f.end": "Termina",
+    "f.allDay": "Todo el día",
+    "f.place": "Dónde",
+    "f.calendar": "Calendario",
+    "f.source": "Origen",
+    "f.key": "Clave",
+    "v.google": "Google",
+    "v.caldav": "CalDAV",
+    "v.outlook": "Outlook",
+    "views.calendar": "Calendario",
+    "views.next": "Próximos",
+    "slot.google": "Google Calendar",
+    "slot.googleHint": "Los calendarios de una cuenta de Google. Opcional.",
+    "slot.caldav": "iCloud, Nextcloud u otro CalDAV",
+    "slot.caldavHint": "Una cuenta CalDAV, como iCloud o Nextcloud. Opcional.",
+    "slot.outlook": "Outlook (Microsoft 365)",
+    "slot.outlookHint": "El calendario de una cuenta de Microsoft. Opcional.",
+    "code.sync": "Juntar los calendarios",
+    "task.sync": "Juntar los calendarios",
+    "task.syncHint": "Trae los eventos de ayer a 45 días vista de cada calendario conectado y quita los que se han borrado.",
+    "rules.soon.name": "Una hora antes",
+    "rules.soon.title": "En una hora: {{record.titulo}}",
+    "rules.soon.body": "{{record.lugar}}"
+  },
+  "ui": {
+    "untitled": "Sin título",
+    "google": "Google",
+    "caldav": "CalDAV",
+    "outlook": "Outlook"
+  }
+}
