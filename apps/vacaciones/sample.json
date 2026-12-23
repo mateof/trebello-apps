@@ -1,0 +1,577 @@
+{
+  "shots": [
+    "mis",
+    "equipo",
+    "ajustes",
+    "todas"
+  ],
+  "records": [
+    {
+      "ref": "lucia",
+      "collection": "personas",
+      "data": {
+        "nombre": "Lucía",
+        "color": "teal",
+        "computo": "%{v.natural}",
+        "dias": 30,
+        "semana": "%{v.monFri}",
+        "devengo": "%{v.yearly}",
+        "asuntos": 2,
+        "empresa": 1,
+        "usuario": "owner"
+      }
+    },
+    {
+      "ref": "marcos",
+      "collection": "personas",
+      "data": {
+        "nombre": "Marcos",
+        "color": "indigo",
+        "computo": "%{v.working}",
+        "dias": 23,
+        "semana": "%{v.monFri}",
+        "devengo": "%{v.yearly}",
+        "asuntos": 3,
+        "empresa": 0
+      }
+    },
+    {
+      "ref": "irene",
+      "collection": "personas",
+      "data": {
+        "nombre": "Irene",
+        "color": "pink",
+        "computo": "%{v.working}",
+        "dias": 22,
+        "semana": "%{v.monFri}",
+        "devengo": "%{v.monthly}",
+        "asuntos": 2,
+        "empresa": 0
+      }
+    },
+    {
+      "ref": "dani",
+      "collection": "personas",
+      "data": {
+        "nombre": "Dani",
+        "color": "amber",
+        "computo": "%{v.hours}",
+        "dias": 176,
+        "semana": "%{v.everyDay}",
+        "devengo": "%{v.yearly}",
+        "asuntos": 0,
+        "empresa": 0,
+        "horasDia": 8
+      }
+    },
+    {
+      "ref": "sara",
+      "collection": "personas",
+      "data": {
+        "nombre": "Sara",
+        "color": "green",
+        "computo": "%{v.natural}",
+        "dias": 30,
+        "semana": "%{v.monFri}",
+        "devengo": "%{v.yearly}",
+        "asuntos": 1,
+        "empresa": 0,
+        "alta": {
+          "$days": -200
+        }
+      }
+    },
+    {
+      "collection": "anios",
+      "data": {
+        "persona": {
+          "$ref": "lucia"
+        },
+        "anio": {
+          "$year": 0
+        },
+        "arrastre": 4,
+        "caduca": {
+          "$date": "03-31"
+        }
+      }
+    },
+    {
+      "collection": "ausencias",
+      "data": {
+        "persona": {
+          "$ref": "lucia"
+        },
+        "tipo": "%{v.vacation}",
+        "inicio": {
+          "$days": -300
+        },
+        "fin": {
+          "$days": -298
+        },
+        "medio": "%{v.fullDay}",
+        "estado": "%{v.confirmed}",
+        "nombre": {
+          "es": "Esquí en Sierra Nevada",
+          "gl": "Esquí en Serra Nevada",
+          "en": "Skiing in Sierra Nevada"
+        }
+      }
+    },
+    {
+      "collection": "ausencias",
+      "data": {
+        "persona": {
+          "$ref": "lucia"
+        },
+        "tipo": "%{v.vacation}",
+        "inicio": {
+          "$days": -190
+        },
+        "fin": {
+          "$days": -176
+        },
+        "medio": "%{v.fullDay}",
+        "estado": "%{v.confirmed}",
+        "nombre": {
+          "es": "Menorca",
+          "gl": "Menorca",
+          "en": "Menorca"
+        }
+      }
+    },
+    {
+      "collection": "ausencias",
+      "data": {
+        "persona": {
+          "$ref": "lucia"
+        },
+        "tipo": "%{v.personal}",
+        "inicio": {
+          "$days": -120
+        },
+        "fin": {
+          "$days": -120
+        },
+        "medio": "%{v.fullDay}",
+        "estado": "%{v.confirmed}",
+        "nombre": {
+          "es": "Mudanza",
+          "gl": "Mudanza",
+          "en": "Moving house"
+        }
+      }
+    },
+    {
+      "collection": "ausencias",
+      "data": {
+        "persona": {
+          "$ref": "lucia"
+        },
+        "tipo": "%{v.holiday}",
+        "inicio": {
+          "$days": -182
+        },
+        "fin": {
+          "$days": -182
+        },
+        "medio": "%{v.fullDay}",
+        "estado": "%{v.confirmed}",
+        "nombre": {
+          "es": "San Juan",
+          "gl": "San Xoán",
+          "en": "Midsummer"
+        }
+      }
+    },
+    {
+      "collection": "ausencias",
+      "data": {
+        "persona": {
+          "$ref": "lucia"
+        },
+        "tipo": "%{v.absence}",
+        "inicio": {
+          "$days": -60
+        },
+        "fin": {
+          "$days": -60
+        },
+        "medio": "%{v.morning}",
+        "estado": "%{v.confirmed}",
+        "nombre": {
+          "es": "Médico",
+          "gl": "Médico",
+          "en": "Doctor"
+        }
+      }
+    },
+    {
+      "collection": "ausencias",
+      "data": {
+        "persona": {
+          "$ref": "lucia"
+        },
+        "tipo": "%{v.company}",
+        "inicio": {
+          "$days": -5
+        },
+        "fin": {
+          "$days": -5
+        },
+        "medio": "%{v.fullDay}",
+        "estado": "%{v.confirmed}",
+        "nombre": {
+          "es": "Día de empresa",
+          "gl": "Día de empresa",
+          "en": "Company day"
+        }
+      }
+    },
+    {
+      "collection": "ausencias",
+      "data": {
+        "persona": {
+          "$ref": "lucia"
+        },
+        "tipo": "%{v.vacation}",
+        "inicio": {
+          "$days": 2
+        },
+        "fin": {
+          "$days": 9
+        },
+        "medio": "%{v.fullDay}",
+        "estado": "%{v.confirmed}",
+        "nombre": {
+          "es": "Navidad en Lugo",
+          "gl": "Nadal en Lugo",
+          "en": "Christmas in Lugo"
+        }
+      }
+    },
+    {
+      "collection": "ausencias",
+      "data": {
+        "persona": {
+          "$ref": "lucia"
+        },
+        "tipo": "%{v.vacation}",
+        "inicio": {
+          "$days": 63
+        },
+        "fin": {
+          "$days": 67
+        },
+        "medio": "%{v.fullDay}",
+        "estado": "%{v.planned}",
+        "nombre": {
+          "es": "Carnaval",
+          "gl": "Entroido",
+          "en": "Carnival"
+        }
+      }
+    },
+    {
+      "collection": "ausencias",
+      "data": {
+        "persona": {
+          "$ref": "marcos"
+        },
+        "tipo": "%{v.vacation}",
+        "inicio": {
+          "$days": -2
+        },
+        "fin": {
+          "$days": 6
+        },
+        "medio": "%{v.fullDay}",
+        "estado": "%{v.confirmed}",
+        "nombre": {
+          "es": "Navidad",
+          "gl": "Nadal",
+          "en": "Christmas"
+        }
+      }
+    },
+    {
+      "collection": "ausencias",
+      "data": {
+        "persona": {
+          "$ref": "marcos"
+        },
+        "tipo": "%{v.vacation}",
+        "inicio": {
+          "$days": -170
+        },
+        "fin": {
+          "$days": -156
+        },
+        "medio": "%{v.fullDay}",
+        "estado": "%{v.confirmed}",
+        "nombre": {
+          "es": "Verano",
+          "gl": "Verán",
+          "en": "Summer"
+        }
+      }
+    },
+    {
+      "collection": "ausencias",
+      "data": {
+        "persona": {
+          "$ref": "marcos"
+        },
+        "tipo": "%{v.personal}",
+        "inicio": {
+          "$days": -30
+        },
+        "fin": {
+          "$days": -30
+        },
+        "medio": "%{v.fullDay}",
+        "estado": "%{v.confirmed}"
+      }
+    },
+    {
+      "collection": "ausencias",
+      "data": {
+        "persona": {
+          "$ref": "irene"
+        },
+        "tipo": "%{v.vacation}",
+        "inicio": {
+          "$days": 3
+        },
+        "fin": {
+          "$days": 12
+        },
+        "medio": "%{v.fullDay}",
+        "estado": "%{v.confirmed}",
+        "nombre": {
+          "es": "Japón",
+          "gl": "Xapón",
+          "en": "Japan"
+        }
+      }
+    },
+    {
+      "collection": "ausencias",
+      "data": {
+        "persona": {
+          "$ref": "irene"
+        },
+        "tipo": "%{v.vacation}",
+        "inicio": {
+          "$days": -100
+        },
+        "fin": {
+          "$days": -91
+        },
+        "medio": "%{v.fullDay}",
+        "estado": "%{v.confirmed}",
+        "nombre": {
+          "es": "Interrail",
+          "gl": "Interrail",
+          "en": "Interrail"
+        }
+      }
+    },
+    {
+      "collection": "ausencias",
+      "data": {
+        "persona": {
+          "$ref": "irene"
+        },
+        "tipo": "%{v.absence}",
+        "inicio": {
+          "$days": -12
+        },
+        "fin": {
+          "$days": -12
+        },
+        "medio": "%{v.afternoon}",
+        "estado": "%{v.confirmed}",
+        "nombre": {
+          "es": "Revisión",
+          "gl": "Revisión",
+          "en": "Check-up"
+        }
+      }
+    },
+    {
+      "collection": "ausencias",
+      "data": {
+        "persona": {
+          "$ref": "dani"
+        },
+        "tipo": "%{v.vacation}",
+        "inicio": {
+          "$days": -8
+        },
+        "fin": {
+          "$days": -1
+        },
+        "medio": "%{v.fullDay}",
+        "estado": "%{v.confirmed}",
+        "nombre": {
+          "es": "Escapada",
+          "gl": "Escapada",
+          "en": "Short break"
+        }
+      }
+    },
+    {
+      "collection": "ausencias",
+      "data": {
+        "persona": {
+          "$ref": "dani"
+        },
+        "tipo": "%{v.other}",
+        "inicio": {
+          "$days": 7
+        },
+        "fin": {
+          "$days": 7
+        },
+        "medio": "%{v.fullDay}",
+        "estado": "%{v.confirmed}",
+        "nombre": {
+          "es": "Formación",
+          "gl": "Formación",
+          "en": "Training course"
+        }
+      }
+    },
+    {
+      "collection": "ausencias",
+      "data": {
+        "persona": {
+          "$ref": "sara"
+        },
+        "tipo": "%{v.absence}",
+        "inicio": {
+          "$days": -20
+        },
+        "fin": {
+          "$days": -19
+        },
+        "medio": "%{v.fullDay}",
+        "estado": "%{v.confirmed}",
+        "nombre": {
+          "es": "Gripe",
+          "gl": "Gripe",
+          "en": "Flu"
+        }
+      }
+    },
+    {
+      "collection": "ausencias",
+      "data": {
+        "persona": {
+          "$ref": "sara"
+        },
+        "tipo": "%{v.vacation}",
+        "inicio": {
+          "$days": 5
+        },
+        "fin": {
+          "$days": 15
+        },
+        "medio": "%{v.fullDay}",
+        "estado": "%{v.planned}",
+        "nombre": {
+          "es": "Ruta por Asturias",
+          "gl": "Ruta por Asturias",
+          "en": "Asturias road trip"
+        }
+      }
+    },
+    {
+      "collection": "calendario",
+      "data": {
+        "fecha": {
+          "$date": "12-08"
+        },
+        "nombre": {
+          "es": "Inmaculada Concepción",
+          "gl": "Inmaculada Concepción",
+          "en": "Immaculate Conception"
+        },
+        "tipo": "%{v.dayHoliday}"
+      }
+    },
+    {
+      "collection": "calendario",
+      "data": {
+        "fecha": {
+          "$date": "12-24"
+        },
+        "nombre": {
+          "es": "Nochebuena",
+          "gl": "Noiteboa",
+          "en": "Christmas Eve"
+        },
+        "tipo": "%{v.dayClosed}"
+      }
+    },
+    {
+      "collection": "calendario",
+      "data": {
+        "fecha": {
+          "$date": "12-25"
+        },
+        "nombre": {
+          "es": "Navidad",
+          "gl": "Nadal",
+          "en": "Christmas Day"
+        },
+        "tipo": "%{v.dayHoliday}"
+      }
+    },
+    {
+      "collection": "calendario",
+      "data": {
+        "fecha": {
+          "$date": "12-31"
+        },
+        "nombre": {
+          "es": "Nochevieja",
+          "gl": "Noitevella",
+          "en": "New Year's Eve"
+        },
+        "tipo": "%{v.dayFree}"
+      }
+    },
+    {
+      "collection": "calendario",
+      "data": {
+        "fecha": {
+          "$date": "01-01",
+          "years": 1
+        },
+        "nombre": {
+          "es": "Año Nuevo",
+          "gl": "Aninovo",
+          "en": "New Year's Day"
+        },
+        "tipo": "%{v.dayHoliday}"
+      }
+    },
+    {
+      "collection": "calendario",
+      "data": {
+        "fecha": {
+          "$date": "01-06",
+          "years": 1
+        },
+        "nombre": {
+          "es": "Reyes",
+          "gl": "Reis",
+          "en": "Epiphany"
+        },
+        "tipo": "%{v.dayHoliday}"
+      }
+    }
+  ]
+}

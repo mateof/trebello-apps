@@ -25,6 +25,7 @@ Catálogo oficial de apps para [Trebello](https://github.com/mateof/trebello): a
 | Riego y tiempo | La previsión de AEMET, si toca regar y el riego automático con un Shelly | Tareas con conexiones (AEMET y Shelly), 1 aviso |
 | Qué vemos | Lo último de tu Jellyfin o tu Plex, con votos para elegir qué ver | Tarea con conexiones opcionales, 1 aviso |
 | Papeles del correo | Los adjuntos de Gmail que cumplen tus reglas, guardados en Paperless-ngx | Tarea con conexiones (Gmail y Paperless), 1 aviso |
+| Vacaciones | Las vacaciones, asuntos propios y ausencias de cada persona, con el calendario del equipo por meses y años | Código (SDK 1.8), 3 avisos |
 
 ## Añadir el catálogo a tu Trebello
 
