@@ -170,8 +170,9 @@ function daySheet(day) {
     el(
       'div',
       { class: 'vc-sheet' },
-      shared ? el('div', { class: 'vc-alert', style: `--vc-c:${colorVar(DAY_KINDS[shared.kind].color)}` }, icon(DAY_KINDS[shared.kind].icon), el('span', {}, `${V.dia[shared.kind]}: ${shared.name}`)) : null,
-      ...towns.map((item) => el('div', { class: 'vc-alert', style: `--vc-c:${colorVar(DAY_KINDS[item.kind].color)}` }, icon(DAY_KINDS[item.kind].icon), el('span', {}, fill(T.townDay, { town: item.townName, name: item.name })))),
+      historyOf(data, day) ? saintButton(historyOf(data, day), day) : null,
+      shared ? holidayCard(shared, day) : null,
+      ...towns.map((item) => holidayCard(item, day)),
       rows.length ? el('div', { class: 'vc-list' }, rows) : el('div', { class: 'vc-empty' }, T.everyoneIn),
       data.mine && ctx.collections.ausencias.can.create ? el('div', { class: 'vc-actions' }, el('button', { type: 'button', class: 'vc-btn vc-primary', onclick: () => { sheet.close(); setTimeout(() => void entrySheet(data, { date: day }), 50); } }, icon('calendar-plus'), T.addThatDay)) : null,
     ),
@@ -337,6 +338,7 @@ function listView() {
 
 async function render() {
   data = await loadData();
+  await loadHistory(data);
   navRow.hidden = mode === 'lista';
   title.textContent = mode === 'mes' ? capital(fmtMonth.format(monthStart(cursorYear, cursorMonth))) : String(cursorYear);
   const body = mode === 'mes' ? monthView() : mode === 'anio' ? yearView() : listView();

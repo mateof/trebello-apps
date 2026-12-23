@@ -190,6 +190,7 @@ function yearCalendar(persona, bal) {
           title: label.join(', '),
           onclick: () => {
             if (mark && canEditEntry(data, mark.entry)) void entrySheet(data, { persona, entry: mark.entry });
+            else if (shared) void holidaySheet(data, persona, shared, day);
             else if (ctx.collections.ausencias.can.create) void entrySheet(data, { persona, date: day });
           },
         },
@@ -297,6 +298,7 @@ async function wizard() {
 
 async function render() {
   data = await loadData();
+  await loadHistory(data);
   const persona = currentPersona();
   fab.hidden = !persona || !ctx.collections.ausencias.can.create;
   if (!persona) {
@@ -316,6 +318,7 @@ async function render() {
         'section',
         { class: 'vc', style: 'gap:.75rem;padding:0' },
         personPicker(),
+        historyOf(data, todayUtc()) ? saintButton(historyOf(data, todayUtc()), todayUtc()) : null,
         sticky,
         balanceCard(persona, bal),
         toolsRow(
