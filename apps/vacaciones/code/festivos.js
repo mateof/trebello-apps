@@ -39,16 +39,23 @@ const year = Number(request.data.anio);
 const ccaa = String(request.data.ccaa || '');
 const province = String(request.data.provincia || '');
 const typed = plain(request.data.municipio);
+const chosen = SLUG.test(String(request.data.slug || '')) ? String(request.data.slug) : null;
+const listing = Boolean(params.input && params.input.mode === 'towns');
 
 try {
-  if (!SLUG.test(ccaa) || !SLUG.test(province) || !typed || !Number.isInteger(year)) throw new Error(T.importBadRequest);
+  if (!SLUG.test(ccaa) || !SLUG.test(province) || (!listing && !typed && !chosen) || !Number.isInteger(year)) throw new Error(T.importBadRequest);
   const list = await getJson(`${BASE}${year}/regiones/${ccaa}/provincias/${province}/localidades.json`);
   if (!list || !Array.isArray(list.municipalities)) {
     await finish(request, { estado: T.vImportError, mensaje: say(T.importNoYear, { year }), sugerencias: [] });
     return { ok: false };
   }
   const towns = list.municipalities.filter((item) => item && SLUG.test(String(item.slug)));
-  const exact = towns.filter((item) => variants(item.name).has(typed));
+  if (listing) {
+    const names = towns.slice(0, 1000).map((item) => [String(item.slug), display(String(item.name || item.slug)).slice(0, 120), String(item.ine || '').slice(0, 10)]);
+    await finish(request, { estado: T.vImportDone, mensaje: say(T.townsLoaded, { n: names.length }), municipios: names, sugerencias: [] });
+    return { ok: true, towns: names.length };
+  }
+  const exact = chosen ? towns.filter((item) => item.slug === chosen) : towns.filter((item) => variants(item.name).has(typed));
   const found = exact.length === 1 ? exact[0] : null;
   if (!found) {
     const close = towns
@@ -104,7 +111,8 @@ try {
   await finish(request, { estado: T.vImportDone, mensaje: pending ? `${text} ${T.importLocalPending}` : text, sugerencias: [], ine, nombre: name.slice(0, 120), creados: created });
   return { ok: true, created };
 } catch (error) {
-  const blocked = error && (error.name === 'host_not_allowed' || error.name === 'blocked_destination');
-  await finish(request, { estado: T.vImportError, mensaje: blocked ? T.importHostPending : String(error && error.message ? error.message : error).slice(0, 900), sugerencias: [] });
+  const code = error && error.name;
+  const known = { host_not_allowed: T.importHostPending, blocked_destination: T.importBlocked, unresolvable_host: T.importUnreachable, request_timeout: T.importUnreachable };
+  await finish(request, { estado: T.vImportError, mensaje: known[code] || String(error && error.message ? error.message : error).slice(0, 900), sugerencias: [], codigo: code ? String(code).slice(0, 40) : null });
   throw error;
 }

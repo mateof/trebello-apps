@@ -247,6 +247,8 @@
             "%{v.vacation}",
             "%{v.personal}",
             "%{v.company}",
+            "%{v.permit}",
+            "%{v.sick}",
             "%{v.holiday}",
             "%{v.absence}",
             "%{v.other}"
@@ -256,19 +258,39 @@
             "%{v.personal}": "violet",
             "%{v.company}": "indigo",
             "%{v.holiday}": "amber",
-            "%{v.absence}": "rose",
-            "%{v.other}": "slate"
+            "%{v.absence}": "orange",
+            "%{v.other}": "slate",
+            "%{v.permit}": "sky",
+            "%{v.sick}": "rose"
           },
           "valueIcons": {
             "%{v.vacation}": "tree-palm",
             "%{v.personal}": "coffee",
             "%{v.company}": "building",
             "%{v.holiday}": "party-popper",
-            "%{v.absence}": "stethoscope",
-            "%{v.other}": "circle-dot"
+            "%{v.absence}": "user-round-x",
+            "%{v.other}": "circle-dot",
+            "%{v.permit}": "heart-handshake",
+            "%{v.sick}": "thermometer"
           },
           "default": "%{v.vacation}",
           "required": true
+        },
+        "permiso": {
+          "type": "enum",
+          "label": "%{f.permit}",
+          "description": "%{f.permitHint}",
+          "values": [
+            "%{v.permMarriage}",
+            "%{v.permFamily}",
+            "%{v.permDeath}",
+            "%{v.permMove}",
+            "%{v.permForce}",
+            "%{v.permDuty}",
+            "%{v.permPrenatal}",
+            "%{v.permOther}"
+          ],
+          "showWhen": "tipo == \"%{v.permit}\""
         },
         "nombre": {
           "type": "string",
@@ -428,7 +450,6 @@
         "municipio": {
           "type": "string",
           "label": "%{f.town}",
-          "required": true,
           "maxLength": 120
         },
         "persona": {
@@ -477,6 +498,86 @@
           "label": "%{f.created}",
           "min": 0,
           "max": 1000
+        },
+        "slug": {
+          "type": "string",
+          "label": "%{f.townSlug}",
+          "maxLength": 80
+        },
+        "municipios": {
+          "type": "json",
+          "label": "%{f.towns}",
+          "hidden": true
+        },
+        "codigo": {
+          "type": "string",
+          "label": "%{f.errorCode}",
+          "maxLength": 40
+        }
+      }
+    },
+    "sincros": {
+      "label": "%{c.syncs}",
+      "icon": "refresh-cw",
+      "titleField": "calendario",
+      "fields": {
+        "calendario": {
+          "type": "string",
+          "label": "%{f.calendarId}",
+          "description": "%{f.calendarIdHint}",
+          "maxLength": 300,
+          "default": "primary"
+        },
+        "alcance": {
+          "type": "enum",
+          "label": "%{f.syncScope}",
+          "values": [
+            "%{v.syncMine}",
+            "%{v.syncTeam}"
+          ],
+          "default": "%{v.syncMine}"
+        },
+        "persona": {
+          "type": "relation",
+          "label": "%{f.person}",
+          "collection": "personas"
+        },
+        "auto": {
+          "type": "boolean",
+          "label": "%{f.syncAuto}",
+          "description": "%{f.syncAutoHint}",
+          "default": true
+        },
+        "estado": {
+          "type": "enum",
+          "label": "%{f.status}",
+          "values": [
+            "%{v.importPending}",
+            "%{v.importDone}",
+            "%{v.importError}"
+          ],
+          "valueColors": {
+            "%{v.importPending}": "amber",
+            "%{v.importDone}": "green",
+            "%{v.importError}": "rose"
+          },
+          "default": "%{v.importPending}"
+        },
+        "mensaje": {
+          "type": "text",
+          "label": "%{f.message}",
+          "maxLength": 1000
+        },
+        "eventos": {
+          "type": "array",
+          "of": "string",
+          "label": "%{f.syncEvents}",
+          "maxLength": 3000,
+          "hidden": true
+        },
+        "hecho": {
+          "type": "datetime",
+          "label": "%{f.syncAt}"
         }
       }
     }
@@ -489,7 +590,8 @@
       "icon": "tree-palm",
       "module": "mis",
       "include": [
-        "base"
+        "base",
+        "informes"
       ]
     },
     {
@@ -499,7 +601,8 @@
       "icon": "users",
       "module": "equipo",
       "include": [
-        "base"
+        "base",
+        "informes"
       ]
     },
     {
@@ -629,6 +732,11 @@
       "strings": true
     },
     {
+      "id": "informes",
+      "name": "%{code.reports}",
+      "file": "code/informes.js"
+    },
+    {
       "id": "mis",
       "name": "%{code.mine}",
       "file": "code/mis.js"
@@ -647,6 +755,12 @@
       "id": "festivos",
       "name": "%{code.import}",
       "file": "code/festivos.js",
+      "strings": true
+    },
+    {
+      "id": "sincronizar",
+      "name": "%{code.sync}",
+      "file": "code/sincronizar.js",
       "strings": true
     }
   ],
@@ -682,6 +796,57 @@
         "responsable",
         "miembro"
       ]
+    },
+    {
+      "id": "sincronizar",
+      "name": "%{task.sync}",
+      "description": "%{task.syncHint}",
+      "module": "sincronizar",
+      "triggers": {
+        "manual": true,
+        "onRecord": {
+          "collection": "ausencias",
+          "events": [
+            "create",
+            "update",
+            "delete"
+          ]
+        }
+      },
+      "grant": {
+        "collections": {
+          "sincros": {
+            "read": "all",
+            "update": "all"
+          },
+          "ausencias": {
+            "read": "all"
+          },
+          "personas": {
+            "read": "all"
+          }
+        }
+      },
+      "connections": [
+        "google"
+      ],
+      "runRoles": [
+        "responsable"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "google",
+      "connector": "google-calendar",
+      "label": "%{conn.google}",
+      "description": "%{conn.googleHint}",
+      "operations": [
+        "events.create",
+        "events.update",
+        "events.delete"
+      ],
+      "optional": true
     }
   ]
 }

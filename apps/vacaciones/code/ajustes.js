@@ -22,6 +22,12 @@ style.textContent = `
 .va-help p{margin:.2rem 0 .7rem;line-height:1.5}
 .va-help dt{font-weight:650}
 .va-help dd{margin:0 0 .6rem;color:var(--t-muted);line-height:1.45}
+.va-combo{position:relative;display:flex;flex-direction:column;gap:.35rem}
+.va-towns{display:flex;flex-direction:column;border-radius:calc(var(--t-radius) * .8);border:1px solid var(--t-border);background:var(--t-surface-strong);overflow:hidden;box-shadow:0 12px 30px -18px rgba(0,0,0,.45)}
+.va-towns button{display:flex;align-items:center;gap:.55rem;min-height:2.75rem;padding:.45rem .8rem;border:0;border-bottom:1px solid var(--t-border);background:transparent;color:var(--t-fg);font:inherit;text-align:start;cursor:pointer}
+.va-towns button:last-child{border-bottom:0}
+.va-towns button[aria-selected="true"],.va-towns button:hover{background:var(--t-accent-soft)}
+.va-towns mark{background:none;color:var(--t-accent);font-weight:700}
 `;
 document.head.append(style);
 
@@ -251,6 +257,142 @@ const SOURCE_URL = 'https://calendariosnacionales.com/es/api/';
 let holidayScope = '';
 let importDraft = null;
 let lastImport = null;
+const townCache = new Map();
+
+function plainText(text) {
+  return String(text || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
+
+function matchTowns(towns, text) {
+  const query = plainText(text);
+  if (query.length < 3) return [];
+  const scored = [];
+  for (const town of towns) {
+    const name = plainText(town[1]);
+    const index = name.indexOf(query);
+    if (index < 0) continue;
+    scored.push([index === 0 ? 0 : name.charAt(index - 1) === ' ' ? 1 : 2, name, town]);
+  }
+  scored.sort((a, b) => a[0] - b[0] || a[1].localeCompare(b[1]));
+  return scored.slice(0, 8).map((item) => item[2]);
+}
+
+async function loadTowns(draft) {
+  const page = await trebello.records.list('importaciones', { where: { provincia: draft.province, anio: draft.year }, limit: 50 });
+  const ready = page.items.find((item) => item.data.ccaa === draft.region && Array.isArray(item.data.municipios) && item.data.municipios.length);
+  if (ready) return ready.data.municipios;
+  const request = await trebello.records.create('importaciones', { anio: draft.year, ccaa: draft.region, provincia: draft.province });
+  await trebello.tasks.run('festivos', { id: request.id, mode: 'towns' }, { wait: true, timeoutMs: 60000 });
+  const result = await trebello.records.get('importaciones', request.id);
+  if (Array.isArray(result.data.municipios) && result.data.municipios.length) return result.data.municipios;
+  const failure = new Error(result.data.mensaje || T.importFailed);
+  failure.code = result.data.codigo || null;
+  throw failure;
+}
+
+function townsFor(draft) {
+  const key = `${draft.year}/${draft.region}/${draft.province}`;
+  if (!townCache.has(key)) {
+    townCache.set(
+      key,
+      loadTowns(draft).catch((error) => {
+        townCache.delete(key);
+        throw error;
+      }),
+    );
+  }
+  return townCache.get(key);
+}
+
+function townPicker(draft) {
+  const input = el('input', { type: 'text', maxlength: '120', value: draft.town, placeholder: T.townPlaceholder, autocomplete: 'off', role: 'combobox', 'aria-autocomplete': 'list', 'aria-expanded': 'false', 'aria-controls': 'va-towns' });
+  const list = el('div', { id: 'va-towns', class: 'va-towns', role: 'listbox', 'aria-label': T.town, hidden: true });
+  const hint = el('small', { class: 'vc-muted', 'aria-live': 'polite' });
+  let shown = [];
+  let active = -1;
+  let timer = null;
+  let asked = 0;
+  const close = () => {
+    list.hidden = true;
+    input.setAttribute('aria-expanded', 'false');
+    input.removeAttribute('aria-activedescendant');
+    shown = [];
+    active = -1;
+  };
+  const pick = (town) => {
+    draft.town = town[1];
+    draft.slug = town[0];
+    input.value = town[1];
+    hint.textContent = '';
+    close();
+  };
+  const mark = (name) => {
+    const query = plainText(input.value);
+    const index = plainText(name).indexOf(query);
+    if (index < 0 || plainText(name).length !== name.length) return [name];
+    return [name.slice(0, index), el('mark', {}, name.slice(index, index + query.length)), name.slice(index + query.length)];
+  };
+  const paint = () => {
+    for (const [index, button] of [...list.children].entries()) button.setAttribute('aria-selected', index === active ? 'true' : 'false');
+    if (active >= 0) input.setAttribute('aria-activedescendant', `va-town-${active}`);
+  };
+  const show = (towns) => {
+    shown = towns;
+    active = -1;
+    list.replaceChildren(...towns.map((town, index) => el('button', { type: 'button', role: 'option', id: `va-town-${index}`, 'aria-selected': 'false', onmousedown: (event) => event.preventDefault(), onclick: () => pick(town) }, icon('map-pin', 16), el('span', {}, mark(town[1])))));
+    list.hidden = !towns.length;
+    input.setAttribute('aria-expanded', towns.length ? 'true' : 'false');
+    hint.textContent = towns.length ? '' : plainText(input.value).length >= 3 ? T.townsNone : '';
+  };
+  const search = () => {
+    const ticket = ++asked;
+    if (plainText(input.value).length < 3) {
+      close();
+      hint.textContent = input.value.trim() ? T.townsTypeMore : '';
+      return;
+    }
+    hint.textContent = townCache.has(`${draft.year}/${draft.region}/${draft.province}`) ? '' : T.townsLoading;
+    townsFor(draft).then(
+      (towns) => {
+        if (ticket === asked) show(matchTowns(towns, input.value));
+      },
+      (error) => {
+        if (ticket !== asked) return;
+        close();
+        hint.textContent = error && error.code === 'blocked_destination' ? T.importBlocked : (error && error.message) || T.importFailed;
+      },
+    );
+  };
+  input.addEventListener('input', () => {
+    draft.town = input.value;
+    draft.slug = null;
+    clearTimeout(timer);
+    timer = setTimeout(search, 300);
+  });
+  input.addEventListener('focus', () => {
+    if (draft.province) townsFor(draft).catch(() => null);
+  });
+  input.addEventListener('blur', () => setTimeout(close, 150));
+  input.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !list.hidden) {
+      event.preventDefault();
+      close();
+    } else if ((event.key === 'ArrowDown' || event.key === 'ArrowUp') && shown.length) {
+      event.preventDefault();
+      active = (active + (event.key === 'ArrowDown' ? 1 : -1) + shown.length) % shown.length;
+      paint();
+    } else if (event.key === 'Enter' && active >= 0 && shown[active]) {
+      event.preventDefault();
+      pick(shown[active]);
+    }
+  });
+  return el('div', { class: 'vc-field va-combo' }, T.town, input, list, hint);
+}
 
 function regionOf(slug) {
   return REGIONS.find((region) => region[0] === slug) ?? null;
@@ -369,22 +511,55 @@ function scopes() {
   return [['', T.wholeTeam], ...[...towns.entries()].sort((a, b) => a[1].localeCompare(b[1], locale))];
 }
 
+const FILE_TYPES = ['.csv', '.ics', '.json', '.txt'];
+const FILE_BYTES = 512 * 1024;
+
+function holidayName(text) {
+  return String(text || '').replace(/^\s*\[[^\]]{1,40}\]\s*/, '').trim();
+}
+
+async function pickHolidayFile(fallback) {
+  if (trebello.files && typeof trebello.files.pickText === 'function') {
+    try {
+      const picked = await trebello.files.pickText({ accept: FILE_TYPES, maxBytes: FILE_BYTES });
+      if (picked) await importHolidayText(picked.name, picked.text, picked.size);
+    } catch (error) {
+      trebello.ui.toast(error && error.code === 'too_large' ? T.fileTooBig : fill(T.fileFailed, { error: (error && error.message) || '' }), 'danger');
+    }
+    return;
+  }
+  fallback.click();
+}
+
 async function addFromFile(input) {
   const file = input.files && input.files[0];
   input.value = '';
   if (!file) return;
-  if (file.size > 512 * 1024) {
+  try {
+    if (file.size > FILE_BYTES) {
+      trebello.ui.toast(T.fileTooBig, 'danger');
+      return;
+    }
+    await importHolidayText(file.name, await file.text(), file.size);
+  } catch (error) {
+    trebello.ui.toast(fill(T.fileFailed, { error: (error && error.message) || '' }), 'danger');
+  }
+}
+
+async function importHolidayText(name, text, size) {
+  if (size > FILE_BYTES || text.length > FILE_BYTES) {
     trebello.ui.toast(T.fileTooBig, 'danger');
     return;
   }
   let found;
   try {
-    found = parseHolidayFile(file.name, await file.text());
+    found = parseHolidayFile(name, text);
   } catch {
     found = [];
   }
+  const file = { name };
   const unique = new Map();
-  for (const item of found) if (item.day !== null && !unique.has(item.day)) unique.set(item.day, { day: item.day, name: (item.name || V.dia.festivo).slice(0, 80) });
+  for (const item of found) if (item.day !== null && !unique.has(item.day)) unique.set(item.day, { day: item.day, name: (holidayName(item.name) || V.dia.festivo).slice(0, 80) });
   const rows = [...unique.values()].sort((a, b) => a.day - b.day);
   if (!rows.length) {
     trebello.ui.toast(T.fileNothing, 'danger');
@@ -440,7 +615,7 @@ async function runImport(draft, button) {
   const persona = currentPersona();
   button.disabled = true;
   try {
-    const request = await trebello.records.create('importaciones', { anio: draft.year, ccaa: draft.region, provincia: draft.province, municipio: draft.town.trim(), ...(draft.forPerson && persona ? { persona: persona.id } : {}) });
+    const request = await trebello.records.create('importaciones', { anio: draft.year, ccaa: draft.region, provincia: draft.province, municipio: draft.town.trim(), ...(draft.slug ? { slug: draft.slug } : {}), ...(draft.forPerson && persona ? { persona: persona.id } : {}) });
     const run = await trebello.tasks.run('festivos', { id: request.id }, { wait: true, timeoutMs: 90000 });
     const result = await trebello.records.get('importaciones', request.id);
     lastImport = { ...result.data, run: run.status, error: run.error };
@@ -465,19 +640,18 @@ function importCard() {
   const persona = currentPersona();
   if (!importDraft) {
     const route = persona && persona.data.municipioRuta ? String(persona.data.municipioRuta).split('/') : [];
-    importDraft = { region: route[0] || 'gal', province: route[1] || '', town: persona && persona.data.municipioNombre ? String(persona.data.municipioNombre) : '', year: holidayYear, forPerson: Boolean(persona && canEditPerson(data, persona)) };
+    importDraft = { region: route[0] || 'gal', province: route[1] || '', slug: route[2] || null, town: persona && persona.data.municipioNombre ? String(persona.data.municipioNombre) : '', year: holidayYear, forPerson: Boolean(persona && canEditPerson(data, persona)) };
   }
   const draft = importDraft;
   draft.year = holidayYear;
   const region = regionOf(draft.region) ?? REGIONS[0];
   if (!region[2].some(([slug]) => slug === draft.province)) draft.province = region[2][0][0];
   const card = el('div', { class: 'va-year' });
-  const town = el('input', { type: 'text', maxlength: '120', value: draft.town, placeholder: T.townPlaceholder, autocomplete: 'off' });
-  town.addEventListener('input', () => (draft.town = town.value));
+  const town = townPicker(draft);
   const go = el('button', { type: 'button', class: 'vc-btn vc-primary' }, icon('download'), fill(T.importYear, { year: holidayYear }));
   go.addEventListener('click', () => {
     if (!draft.town.trim()) {
-      town.focus();
+      town.querySelector('input').focus();
       return;
     }
     void runImport(draft, go);
@@ -492,12 +666,15 @@ function importCard() {
           'div',
           { class: 'vc-grow' },
           el('div', {}, lastImport.mensaje || ''),
+          lastImport.codigo === 'blocked_destination' || lastImport.codigo === 'host_not_allowed'
+            ? el('div', { class: 'vc-actions', style: 'justify-content:flex-start;margin-top:.5rem' }, el('button', { type: 'button', class: 'vc-btn', onclick: () => trebello.ui.openUrl(draft.slug && draft.province ? `https://calendariosnacionales.com/es/v1/${draft.year}/localidades/${draft.region}/${draft.province}/${draft.slug}.json` : SOURCE_URL) }, icon('external-link', 16), draft.slug ? T.openTownJson : T.openSourceSite))
+            : null,
           Array.isArray(lastImport.sugerencias) && lastImport.sugerencias.length
             ? el(
                 'div',
                 { class: 'vc-who', style: 'margin-top:.5rem' },
                 lastImport.sugerencias.map((name) =>
-                  el('button', { type: 'button', class: 'vc-btn', style: 'min-height:2.4rem;padding:0 .8rem', onclick: (event) => { draft.town = name; void runImport(draft, event.currentTarget); } }, name),
+                  el('button', { type: 'button', class: 'vc-btn', style: 'min-height:2.4rem;padding:0 .8rem', onclick: (event) => { draft.town = name; draft.slug = null; void runImport(draft, event.currentTarget); } }, name),
                 ),
               )
             : null,
@@ -513,14 +690,16 @@ function importCard() {
       selectBox(T.region, REGIONS.map(([slug, name]) => [slug, name]), region[0], (value) => {
         draft.region = value;
         draft.province = '';
+        draft.slug = null;
         openSections.add('days');
         void render();
       }),
-      selectBox(T.province, region[2], draft.province, (value) => (draft.province = value)),
+      selectBox(T.province, region[2], draft.province, (value) => {
+        draft.province = value;
+        draft.slug = null;
+      }),
     ),
-    el('label', { class: 'vc-field' }, T.town, town),
-    forPerson,
-    result,
+    ...[town, forPerson, result].filter(Boolean),
     el('div', { class: 'vc-actions' }, go),
     el('small', { class: 'vc-muted' }, T.attribution, ' ', el('button', { type: 'button', class: 'va-link', onclick: () => trebello.ui.openUrl(SOURCE_URL) }, 'Calendarios Nacionales'), '.'),
   );
@@ -636,7 +815,7 @@ function holidaysSection() {
   });
   const fileInput = el('input', { type: 'file', accept: '.csv,.ics,.json,.txt,text/csv,text/calendar,application/json,text/plain', hidden: true });
   fileInput.addEventListener('change', () => void addFromFile(fileInput));
-  const fileButton = canAdd ? el('button', { type: 'button', class: 'vc-btn', onclick: () => fileInput.click() }, icon('upload'), T.fromFile) : null;
+  const fileButton = canAdd ? el('button', { type: 'button', class: 'vc-btn', onclick: () => void pickHolidayFile(fileInput) }, icon('upload'), T.fromFile) : null;
   const canImport = Boolean(trebello.tasks) && (data.tasks ?? []).some((task) => task.id === 'festivos');
   return section(
     'days',
@@ -650,6 +829,53 @@ function holidaysSection() {
     canAdd ? el('div', { class: 'va-year' }, el('div', { class: 'vc-two' }, el('label', { class: 'vc-field' }, T.date, date), el('label', { class: 'vc-field' }, T.name, name)), el('div', { class: 'vc-field' }, T.dayKind, kind), el('div', { class: 'vc-actions' }, national, add)) : null,
     canAdd ? el('div', { class: 'va-year' }, el('b', {}, T.fileTitleShort), el('small', { class: 'vc-muted' }, T.fileHint), fileInput, el('div', { class: 'vc-actions', style: 'justify-content:flex-start' }, fileButton)) : null,
     canImport ? importCard() : null,
+  );
+}
+
+function syncSection() {
+  const config = data.sincros && data.sincros[0] ? data.sincros[0] : null;
+  const persona = currentPersona();
+  const draft = { scope: config ? codeOf('alcance', config.data.alcance, 'mias') : 'mias', calendar: config ? String(config.data.calendario || 'primary') : 'primary', auto: config ? config.data.auto !== false : true };
+  const scope = el('t-segmented', { label: T.syncScope, value: draft.scope, block: true });
+  scope.options = [
+    { value: 'mias', label: V.alcance.mias, icon: 'user-round' },
+    { value: 'equipo', label: V.alcance.equipo, icon: 'users' },
+  ];
+  scope.addEventListener('change', (event) => (draft.scope = event.detail.value || 'mias'));
+  const calendar = el('input', { type: 'text', maxlength: '300', value: draft.calendar, autocomplete: 'off', oninput: (event) => (draft.calendar = event.target.value) });
+  const auto = el('label', { class: 'vc-row', style: 'gap:.5rem;font-size:.9rem' }, el('input', { type: 'checkbox', checked: draft.auto, onchange: (event) => (draft.auto = event.target.checked) }), T.syncAutoLabel);
+  const go = el('button', { type: 'button', class: 'vc-btn vc-primary' }, icon('refresh-cw'), T.syncNow);
+  go.addEventListener('click', async () => {
+    go.disabled = true;
+    try {
+      const values = { calendario: draft.calendar.trim() || 'primary', alcance: V.alcance[draft.scope], auto: draft.auto, ...(persona ? { persona: persona.id } : {}) };
+      const saved = config ? await trebello.records.update('sincros', config.id, values, { expectedVersion: config.version }) : await trebello.records.create('sincros', values);
+      await trebello.tasks.run('sincronizar', { id: saved.id }, { wait: true, timeoutMs: 120000 });
+      const result = await trebello.records.get('sincros', saved.id);
+      const ok = codeOfImport(result.data.estado) === 'done';
+      trebello.ui.toast(result.data.mensaje || (ok ? T.syncOk : T.importFailed), ok ? 'success' : 'danger');
+    } catch (error) {
+      trebello.ui.toast(failMessage(error), 'danger');
+    } finally {
+      go.disabled = false;
+      openSections.add('sync');
+      await render();
+    }
+  });
+  const last = config && config.data.mensaje
+    ? el('div', { class: 'vc-alert', style: `--vc-c:${codeOfImport(config.data.estado) === 'done' ? 'var(--t-success)' : 'var(--t-danger)'}` }, icon(codeOfImport(config.data.estado) === 'done' ? 'calendar-check' : 'triangle-alert'), el('span', {}, config.data.mensaje, typeof config.data.hecho === 'number' ? el('small', { class: 'vc-muted', style: 'display:block' }, trebello.format.dateTime(config.data.hecho)) : null))
+    : null;
+  return section(
+    'sync',
+    T.sectionSync,
+    'calendar-sync',
+    el('small', { class: 'vc-muted' }, T.syncHint),
+    el('div', { class: 'vc-field' }, T.syncScope, scope),
+    el('label', { class: 'vc-field' }, T.calendarId, calendar),
+    el('small', { class: 'vc-muted' }, T.calendarIdHint),
+    auto,
+    last,
+    el('div', { class: 'vc-actions' }, go),
   );
 }
 
@@ -673,6 +899,10 @@ function helpSection() {
       el('dd', {}, T.helpCarry),
       el('dt', {}, T.sectionDays),
       el('dd', {}, T.helpDays),
+      el('dt', {}, V.tipo.permiso),
+      el('dd', {}, T.helpPermits),
+      el('dt', {}, V.tipo.baja),
+      el('dd', {}, T.helpSick),
     ),
   );
 }
@@ -680,6 +910,7 @@ function helpSection() {
 async function render() {
   data = await loadData();
   data.tasks = trebello.tasks ? await trebello.tasks.list().catch(() => []) : [];
+  data.sincros = canManageAll() && ctx.collections.sincros && data.tasks.some((task) => task.id === 'sincronizar') ? (await trebello.records.list('sincros', { order: '-hecho', limit: 5 }).catch(() => ({ items: [] }))).items : null;
   const persona = currentPersona();
   const accordion = el('t-accordion', { multiple: true });
   accordion.addEventListener('toggle', (event) => {
@@ -690,7 +921,7 @@ async function render() {
     const editable = canEditPerson(data, persona);
     accordion.append(countSection(persona, editable), otherSection(persona, editable), yearsSection(persona, editable), profileSection(persona, editable));
   }
-  accordion.append(holidaysSection(), helpSection());
+  accordion.append(holidaysSection(), ...(data.sincros ? [syncSection()] : []), helpSection());
   const header = persona
     ? el('div', { class: 'va-head' }, avatar(persona, 'lg'), el('div', { class: 'vc-grow' }, el('b', {}, persona.data.nombre), el('div', { class: 'vc-muted', style: 'font-size:.85rem' }, `${V.computo[settingsOf(persona).mode]} · ${amount(settingsOf(persona).allowance, unitOf(settingsOf(persona)))}`)))
     : el('div', { class: 'vc-alert', style: '--vc-c:var(--t-accent)' }, icon('user-round'), el('span', {}, T.noProfileYet));

@@ -3,7 +3,9 @@ const ctx = trebello.context;
 const locale = ctx.locale;
 
 const V = {
-  tipo: { vacaciones: T.vVacation, asuntos: T.vPersonal, empresa: T.vCompany, festivo: T.vHoliday, ausencia: T.vAbsence, otro: T.vOther },
+  tipo: { vacaciones: T.vVacation, asuntos: T.vPersonal, empresa: T.vCompany, permiso: T.vPermit, baja: T.vSick, festivo: T.vHoliday, ausencia: T.vAbsence, otro: T.vOther },
+  permiso: { matrimonio: T.vPermMarriage, familiar: T.vPermFamily, fallecimiento: T.vPermDeath, mudanza: T.vPermMove, fuerza: T.vPermForce, deber: T.vPermDuty, prenatal: T.vPermPrenatal, otro: T.vPermOther },
+  alcance: { mias: T.vSyncMine, equipo: T.vSyncTeam },
   computo: { naturales: T.vNatural, laborables: T.vWorking, horas: T.vHours },
   semana: { lv: T.vMonFri, ls: T.vMonSat, ld: T.vEveryDay },
   devengo: { anual: T.vYearly, mensual: T.vMonthly },
@@ -19,11 +21,24 @@ const KINDS = {
   vacaciones: { color: 'teal', icon: 'tree-palm' },
   asuntos: { color: 'violet', icon: 'coffee' },
   empresa: { color: 'indigo', icon: 'building' },
+  permiso: { color: 'sky', icon: 'heart-handshake' },
+  baja: { color: 'rose', icon: 'thermometer' },
   festivo: { color: 'amber', icon: 'party-popper' },
-  ausencia: { color: 'rose', icon: 'stethoscope' },
+  ausencia: { color: 'orange', icon: 'user-round-x' },
   otro: { color: 'slate', icon: 'circle-dot' },
 };
 const KIND_ORDER = Object.keys(KINDS);
+const PERMITS = {
+  matrimonio: { days: 15, natural: true, law: T.lawMarriage, icon: 'heart' },
+  familiar: { days: 5, law: T.lawFamily, icon: 'hospital' },
+  fallecimiento: { days: 2, travel: 4, law: T.lawDeath, icon: 'flower-2' },
+  mudanza: { days: 1, law: T.lawMove, icon: 'truck' },
+  fuerza: { days: null, yearCap: 4, law: T.lawForce, icon: 'siren' },
+  deber: { days: null, law: T.lawDuty, icon: 'landmark' },
+  prenatal: { days: null, law: T.lawPrenatal, icon: 'baby' },
+  otro: { days: null, law: null, icon: 'circle-dot' },
+};
+const PERMIT_ORDER = Object.keys(PERMITS);
 const DAY_KINDS = { festivo: { color: 'amber', icon: 'party-popper' }, libre: { color: 'indigo', icon: 'gift' }, cierre: { color: 'teal', icon: 'building' } };
 
 function codeOf(group, value, fallback) {
@@ -237,6 +252,7 @@ function entryInfo(entry) {
     hours: typeof d.horas === 'number' && d.horas > 0 ? d.horas : null,
     planned: codeOf('estado', d.estado, 'confirmada') === 'prevista',
     person: d.persona,
+    permit: codeOf('permiso', d.permiso, null),
   };
 }
 
@@ -251,22 +267,45 @@ function personalHolidays(data, personId) {
   return set;
 }
 
-function spread(data, persona, info, own) {
+function sickSet(data, personId) {
+  if (!data.sickMemo) data.sickMemo = new Map();
+  if (data.sickMemo.has(personId)) return data.sickMemo.get(personId);
+  const set = new Set();
+  for (const entry of data.ausencias) {
+    if (entry.data.persona !== personId) continue;
+    const info = entryInfo(entry);
+    if (info.kind !== 'baja' || info.start === null) continue;
+    for (let day = info.start; day <= info.end && set.size < 2000; day += DAY) set.add(day);
+  }
+  data.sickMemo.set(personId, set);
+  return set;
+}
+
+function countsNatural(settings, info) {
+  if (info.kind === 'vacaciones') return settings.mode === 'naturales';
+  if (info.kind === 'baja') return true;
+  return info.kind === 'permiso' && Boolean(PERMITS[info.permit] && PERMITS[info.permit].natural);
+}
+
+function spread(data, persona, info, own, keepSick) {
   const settings = settingsOf(persona);
   const out = [];
   if (info.start === null) return out;
   const factor = info.half !== 'completo' ? 0.5 : 1;
   const holidays = own ?? personalHolidays(data, persona ? persona.id : null);
   const vacation = info.kind === 'vacaciones';
+  const natural = countsNatural(settings, info);
+  const sick = vacation && !keepSick ? sickSet(data, persona ? persona.id : null) : null;
   const working = [];
   for (let day = info.start, guard = 0; day <= info.end && guard < 800; day += DAY, guard += 1) {
+    if (sick && sick.has(day)) continue;
     const shared = dayFor(data, persona, day);
     if (vacation && shared && shared.kind === 'cierre') continue;
     const isWorking = worksOn(settings, day) && !shared && !(info.kind !== 'festivo' && holidays.has(day));
-    if (vacation && settings.mode === 'naturales') out.push([day, factor]);
+    if (natural) out.push([day, factor]);
     else if (isWorking) working.push(day);
   }
-  if (vacation && settings.mode === 'naturales') return out;
+  if (natural) return out;
   if (vacation && settings.mode === 'horas') {
     if (info.hours !== null && working.length) return working.map((day) => [day, info.hours / working.length]);
     return working.map((day) => [day, settings.hoursPerDay * factor]);
@@ -306,11 +345,13 @@ function daysFor(data, persona) {
   return merged;
 }
 
-function closures(data, persona, year) {
+function closures(data, persona, year, keepSick) {
   const settings = settingsOf(persona);
+  const sick = keepSick ? null : sickSet(data, persona.id);
   const out = [];
   for (const [day, info] of daysFor(data, persona)) {
     if (info.kind !== 'cierre' || yearOf(day) !== year) continue;
+    if (sick && sick.has(day)) continue;
     if (settings.start !== null && day < settings.start) continue;
     if (settings.mode === 'naturales') out.push([day, 1]);
     else if (worksOn(settings, day)) out.push([day, settings.mode === 'horas' ? settings.hoursPerDay : 1]);
@@ -406,6 +447,9 @@ function computeBalance(data, persona, year, depth) {
   const entries = [];
   let planned = 0;
   let taken = 0;
+  let sickReturned = 0;
+  const permits = {};
+  const sick = sickSet(data, persona.id);
   for (const entry of data.ausencias) {
     if (entry.data.persona !== persona.id) continue;
     const info = entryInfo(entry);
@@ -413,7 +457,13 @@ function computeBalance(data, persona, year, depth) {
     if (!parts.length && !(info.start !== null && yearOf(info.start) <= year && yearOf(info.end) >= year)) continue;
     const total = parts.reduce((sum, [, value]) => sum + value, 0);
     byKind[info.kind] += total;
-    entries.push({ entry, info, total });
+    let returned = 0;
+    if (info.kind === 'vacaciones' && sick.size) {
+      returned = spread(data, persona, info, own, true).filter(([day]) => yearOf(day) === year).reduce((sum, [, value]) => sum + value, 0) - total;
+      sickReturned += returned;
+    }
+    if (info.kind === 'permiso') permits[info.permit || 'otro'] = (permits[info.permit || 'otro'] ?? 0) + total;
+    entries.push({ entry, info, total, returned });
     if (info.kind === 'vacaciones') {
       vacationDays.push(...parts);
       for (const [day, value] of parts) {
@@ -424,6 +474,7 @@ function computeBalance(data, persona, year, depth) {
   }
   const closed = closures(data, persona, year);
   const closedTotal = closed.reduce((sum, [, value]) => sum + value, 0);
+  if (sick.size) sickReturned += closures(data, persona, year, true).reduce((sum, [, value]) => sum + value, 0) - closedTotal;
   for (const [day, value] of closed) if (day <= today) taken += value;
   vacationDays.push(...closed);
   vacationDays.sort((a, b) => a[0] - b[0]);
@@ -463,6 +514,9 @@ function computeBalance(data, persona, year, depth) {
     remaining,
     byKind,
     entries,
+    sickReturned,
+    permits,
+    forceUsed: permits.fuerza ?? 0,
     personal: { total: settings.personal, used: byKind.asuntos },
     company: { total: settings.company, used: byKind.empresa },
   };
@@ -500,7 +554,35 @@ function kindChip(kind, extra) {
 
 function entryTitle(entry, info) {
   const name = String(entry.data.nombre ?? '').trim();
-  return name || V.tipo[info.kind] || '';
+  if (name) return name;
+  if (info.kind === 'permiso' && info.permit && info.permit !== 'otro') return V.permiso[info.permit];
+  return V.tipo[info.kind] || '';
+}
+
+function permitEnd(data, persona, start, permit, travel) {
+  const rule = PERMITS[permit];
+  const days = rule && rule.days ? (travel && rule.travel ? rule.travel : rule.days) : null;
+  if (!days || start === null || !persona) return null;
+  if (rule.natural) return start + (days - 1) * DAY;
+  const settings = settingsOf(persona);
+  const own = personalHolidays(data, persona.id);
+  let count = 0;
+  for (let day = start, guard = 0; guard < 60; day += DAY, guard += 1) {
+    if (worksOn(settings, day) && !dayFor(data, persona, day) && !own.has(day)) count += 1;
+    if (count >= days) return day;
+  }
+  return null;
+}
+
+function sickOverlap(data, persona, start, end, skipEntry) {
+  let total = 0;
+  for (const entry of data.ausencias) {
+    if (entry.data.persona !== persona.id || (skipEntry && entry.id === skipEntry.id)) continue;
+    const info = entryInfo(entry);
+    if (info.kind !== 'vacaciones' || info.start === null || info.end < start || info.start > end) continue;
+    for (const [day, value] of spread(data, persona, info, undefined, true)) if (day >= start && day <= end) total += value;
+  }
+  return total;
 }
 
 function shell() {
@@ -582,6 +664,7 @@ body{margin:0}
 .vc-swatch[aria-checked="true"]{box-shadow:0 0 0 3px var(--vc-c);transform:scale(1.06)}
 .vc-swatch:focus-visible{outline:2px solid var(--t-fg);outline-offset:3px}
 t-sheet{--t-surface-strong:var(--t-canvas,Canvas)}
+input[type=checkbox]{width:1.3rem;height:1.3rem;min-width:0;min-height:0;flex:none;margin:0;padding:0;accent-color:var(--t-accent)}
 .vc-who{display:flex;flex-wrap:wrap;gap:.4rem}
 .vc-who span{display:inline-flex;align-items:center;gap:.35rem;padding:.2rem .55rem .2rem .2rem;border-radius:999px;background:var(--t-surface-sunken);font-size:.82rem}
 @media (prefers-reduced-motion:reduce){.vc-bar i{transition:none}}
@@ -668,6 +751,15 @@ async function entrySheet(data, options = {}) {
     { value: 'confirmada', label: V.estado.confirmada, icon: 'calendar-check' },
     { value: 'prevista', label: V.estado.prevista, icon: 'hourglass' },
   ];
+  let permit = base && base.permit ? base.permit : 'matrimonio';
+  let endTouched = editing;
+  const permits = el('t-chips', { label: T.permitReason, value: permit, scroll: true });
+  permits.options = PERMIT_ORDER.map((key) => ({ value: key, label: V.permiso[key], icon: PERMITS[key].icon }));
+  const travel = el('input', { type: 'checkbox' });
+  const travelField = el('label', { class: 'vc-row', style: 'gap:.5rem;font-size:.9rem' }, travel, T.permitTravel);
+  const law = el('small', { class: 'vc-muted' });
+  const permitField = el('div', { class: 'vc-field' }, T.permitReason, permits, travelField, law);
+  const kindNote = el('div', { class: 'vc-alert', style: '--vc-c:var(--t-accent)' });
   const halfField = el('div', { class: 'vc-field' }, T.halfDay, half);
   const hoursField = el('label', { class: 'vc-field' }, T.hoursOptional, hoursInput);
   const preview = el('div', { class: 'vc-preview', 'aria-live': 'polite' });
@@ -679,21 +771,44 @@ async function entrySheet(data, options = {}) {
     const start = parseInput(startInput.value);
     let end = parseInput(endInput.value);
     if (start !== null && (end === null || end < start)) end = start;
-    return { start, end, kind, half: start === end ? half.value || 'completo' : 'completo', hours: hoursInput.value ? Number(hoursInput.value) : null, planned: status.value === 'prevista', person: persona ? persona.id : null };
+    return { start, end, kind, half: start === end ? half.value || 'completo' : 'completo', hours: hoursInput.value ? Number(hoursInput.value) : null, planned: status.value === 'prevista', person: persona ? persona.id : null, permit: kind === 'permiso' ? permit : null };
+  }
+
+  function propose() {
+    if (kind !== 'permiso') return;
+    const end = permitEnd(data, persona, parseInput(startInput.value), permit, travel.checked);
+    if (end !== null) endInput.value = fmtInput(end);
   }
 
   function update() {
     const info = current();
     halfField.hidden = info.start === null || info.start !== info.end;
     nameInput.placeholder = fill(T.namePlaceholderKind, { kind: V.tipo[kind] });
+    permitField.hidden = kind !== 'permiso';
+    travelField.hidden = !PERMITS[permit].travel;
+    law.replaceChildren(...(PERMITS[permit].law ? [PERMITS[permit].law, ' ', T.lawNote] : []));
     preview.replaceChildren();
     overlap.replaceChildren();
+    kindNote.replaceChildren();
+    kindNote.hidden = true;
     if (!persona || info.start === null) return;
+    if (kind === 'baja') {
+      const back = sickOverlap(data, persona, info.start, info.end, null);
+      kindNote.hidden = false;
+      kindNote.append(icon('thermometer'), el('span', {}, back > 0 ? fill(T.sickGivesBack, { n: amount(back, unitOf(settingsOf(persona))) }) : T.sickNote));
+    }
+    if (kind === 'permiso' && PERMITS[permit].yearCap) {
+      const used = balance(data, persona, yearOf(info.start)).forceUsed - (entry && base && base.kind === 'permiso' && base.permit === permit ? countEntry(data, persona, entry, yearOf(info.start)) : 0);
+      const after = used + spread(data, persona, info).reduce((sum, [, value]) => sum + value, 0);
+      kindNote.hidden = false;
+      kindNote.style.setProperty('--vc-c', after > PERMITS[permit].yearCap ? 'var(--t-danger)' : 'var(--t-accent)');
+      kindNote.append(icon('siren'), el('span', {}, fill(T.forceUsage, { used: num(after), cap: PERMITS[permit].yearCap })));
+    }
     const settings = settingsOf(persona);
     const unit = unitOf(settings, kind);
     const count = spread(data, persona, info).reduce((sum, [, value]) => sum + value, 0);
     const one = count === 1;
-    const what = kind === 'vacaciones' && settings.mode === 'naturales' ? (one ? T.naturalDayOne : T.naturalDays) : kind === 'vacaciones' && settings.mode === 'horas' ? (one ? T.workingHourOne : T.workingHours) : one ? T.workingDayOne : T.workingDays;
+    const what = countsNatural(settings, info) ? (one ? T.naturalDayOne : T.naturalDays) : kind === 'vacaciones' && settings.mode === 'horas' ? (one ? T.workingHourOne : T.workingHours) : one ? T.workingDayOne : T.workingDays;
     preview.append(icon('calculator', 20), el('span', { class: 'vc-grow' }, el('b', {}, num(count)), ' ', what));
     if (kind === 'vacaciones') {
       const bal = balance(data, persona, yearOf(info.start));
@@ -710,9 +825,21 @@ async function entrySheet(data, options = {}) {
 
   kinds.addEventListener('change', (event) => {
     kind = event.detail.value || kind;
+    if (!endTouched) propose();
     update();
   });
+  permits.addEventListener('change', (event) => {
+    permit = event.detail.value || permit;
+    propose();
+    update();
+  });
+  travel.addEventListener('change', () => {
+    propose();
+    update();
+  });
+  endInput.addEventListener('input', () => (endTouched = true));
   for (const input of [startInput, endInput, hoursInput]) input.addEventListener('input', () => {
+    if (input === startInput && !endTouched) propose();
     if (input === startInput && parseInput(endInput.value) !== null && parseInput(endInput.value) < parseInput(startInput.value)) endInput.value = startInput.value;
     update();
   });
@@ -734,6 +861,7 @@ async function entrySheet(data, options = {}) {
       medio: V.medio[info.half],
       horas: info.hours,
       estado: info.planned ? V.estado.prevista : V.estado.confirmada,
+      permiso: info.kind === 'permiso' ? V.permiso[info.permit] : null,
       notas: notes.value.trim() || null,
     };
     save.disabled = true;
@@ -761,7 +889,9 @@ async function entrySheet(data, options = {}) {
       { class: 'vc-sheet' },
       persona && options.persona && options.persona !== data.mine ? el('div', { class: 'vc-row' }, avatar(persona), el('b', {}, persona.data.nombre)) : null,
       kinds,
+      permitField,
       el('div', { class: 'vc-two' }, el('label', { class: 'vc-field' }, T.fromDate, startInput), el('label', { class: 'vc-field' }, T.to, endInput)),
+      kindNote,
       halfField,
       el('label', { class: 'vc-field' }, T.name, nameInput),
       preview,

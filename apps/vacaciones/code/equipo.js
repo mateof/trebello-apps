@@ -340,7 +340,13 @@ async function render() {
   navRow.hidden = mode === 'lista';
   title.textContent = mode === 'mes' ? capital(fmtMonth.format(monthStart(cursorYear, cursorMonth))) : String(cursorYear);
   const body = mode === 'mes' ? monthView() : mode === 'anio' ? yearView() : listView();
-  content.replaceChildren(todayCard(), toolbar, ...body);
+  const tools = data.personas.length
+    ? toolsRow(
+        toolButton('calendar-arrow-down', T.exportTeam, () => exportIcs(data, data.personas, true, fill(T.icsTeamName, { app: ctx.app.name }))),
+        toolButton('printer', fill(T.printTeamYear, { year: cursorYear }), () => printSummary(data, data.personas, cursorYear, true)),
+      )
+    : null;
+  content.replaceChildren(...[todayCard(), toolbar, ...body, tools].filter(Boolean));
 }
 
 await render();
