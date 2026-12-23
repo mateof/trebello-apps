@@ -1,7 +1,7 @@
 {
   "id": "viajes",
   "release": "1.2.0",
-  "minTrebello": "0.5.0",
+  "minTrebello": "0.27.0",
   "type": "custom",
   "icon": "plane-takeoff",
   "color": "sky",

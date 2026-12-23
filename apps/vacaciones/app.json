@@ -1,7 +1,7 @@
 {
   "id": "vacaciones",
   "release": "1.5.0",
-  "minTrebello": "0.20.0",
+  "minTrebello": "0.27.0",
   "sdk": "1.8",
   "type": "custom",
   "icon": "tree-palm",

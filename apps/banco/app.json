@@ -1,7 +1,7 @@
 {
   "id": "banco",
   "release": "1.1.0",
-  "minTrebello": "0.15.0",
+  "minTrebello": "0.27.0",
   "type": "custom",
   "icon": "landmark",
   "color": "teal",
