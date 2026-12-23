@@ -203,7 +203,8 @@ function yearsSection(persona, editable) {
     { class: 'va-year' },
     el('b', {}, T.carryRules),
     control('t-toggle', 'personas', persona, 'pasaSobrante', dis),
-    settings.carryOn ? el('div', { class: 'vc-two' }, control('t-number', 'personas', persona, 'topeArrastre', { step: '0.5', placeholder: T.noCap, ...dis }), control('t-select', 'personas', persona, 'caducaArrastre', { appearance: 'menu', ...dis })) : null,
+    settings.carryOn ? control('t-number', 'personas', persona, 'topeArrastre', { step: '0.5', placeholder: T.noCap, ...dis }) : null,
+    settings.carryOn ? control('t-select', 'personas', persona, 'caducaArrastre', { appearance: 'menu', ...dis }) : null,
   );
   const cards = [];
   const years = new Set([thisYear, thisYear + 1, ...data.anios.filter((item) => item.data.persona === persona.id).map((item) => Number(item.data.anio))]);
