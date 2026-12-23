@@ -89,7 +89,7 @@ function tiles(bal) {
   if (bal.company.total > 0 || bal.company.used > 0) out.push(tile('empresa', `${num(Math.max(0, bal.company.total - bal.company.used))}`, fill(T.leftOf, { used: num(bal.company.used), total: num(bal.company.total) }), bal.company.total ? bal.company.used / bal.company.total : 1));
   if (bal.carry > 0) {
     const caption = bal.carryLost > 0 ? fill(T.carryLost, { n: num(bal.carryLost) }) : bal.carryUntil ? fill(T.carryUntil, { n: num(bal.carryLeft), date: fmtDay.format(bal.carryUntil) }) : T.carryNoLimit;
-    out.push(el('div', { class: 'vc-tile', style: `--vc-c:${colorVar('sky')}` }, el('div', { class: 'vc-row' }, el('span', { class: 'vc-ic' }, icon('rotate-ccw', 17)), el('span', { style: 'font-size:.85rem;font-weight:600' }, T.carryTitle)), el('b', {}, num(bal.carry)), el('small', {}, caption)));
+    out.push(el('div', { class: 'vc-tile', style: `--vc-c:${colorVar('sky')}` }, el('div', { class: 'vc-row' }, el('span', { class: 'vc-ic' }, icon('rotate-ccw', 17)), el('span', { style: 'font-size:.85rem;font-weight:600' }, fill(T.carryFromYear, { year: year - 1 }))), el('b', {}, num(bal.carry)), el('small', {}, [bal.carrySource === 'auto' ? T.carryAutoNote : null, caption].filter(Boolean).join(' · '))));
   }
   for (const kind of ['festivo', 'ausencia', 'otro']) if (bal.byKind[kind] > 0) out.push(tile(kind, num(bal.byKind[kind]), plural(bal.byKind[kind], T.dayOne, T.dayMany), null));
   if (bal.closed > 0) out.push(el('div', { class: 'vc-tile', style: `--vc-c:${colorVar('teal')}` }, el('div', { class: 'vc-row' }, el('span', { class: 'vc-ic' }, icon('building', 17)), el('span', { style: 'font-size:.85rem;font-weight:600' }, V.dia.cierre)), el('b', {}, num(bal.closed)), el('small', {}, T.closedCaption)));

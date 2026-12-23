@@ -111,6 +111,35 @@
           "default": 0,
           "min": 0,
           "max": 60
+        },
+        "pasaSobrante": {
+          "type": "boolean",
+          "label": "%{f.carryOn}",
+          "description": "%{f.carryOnHint}",
+          "default": true
+        },
+        "topeArrastre": {
+          "type": "number",
+          "label": "%{f.carryCap}",
+          "description": "%{f.carryCapHint}",
+          "min": 0,
+          "max": 3000
+        },
+        "caducaArrastre": {
+          "type": "enum",
+          "label": "%{f.carryDeadline}",
+          "description": "%{f.carryDeadlineHint}",
+          "values": [
+            "%{v.noDeadline}",
+            "%{v.jan31}",
+            "%{v.feb28}",
+            "%{v.mar31}",
+            "%{v.apr30}",
+            "%{v.jun30}",
+            "%{v.sep30}",
+            "%{v.dec31}"
+          ],
+          "default": "%{v.noDeadline}"
         }
       },
       "search": [
@@ -168,6 +197,19 @@
           "type": "string",
           "label": "%{f.adjustReason}",
           "maxLength": 120
+        },
+        "pasan": {
+          "type": "number",
+          "label": "%{f.sendOn}",
+          "description": "%{f.sendOnHint}",
+          "min": 0,
+          "max": 3000
+        },
+        "pasanHasta": {
+          "type": "datetime",
+          "format": "date",
+          "label": "%{f.sendOnUntil}",
+          "description": "%{f.sendOnUntilHint}"
         }
       }
     },
