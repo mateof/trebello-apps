@@ -10,7 +10,9 @@ const V = {
   medio: { completo: T.vFullDay, manana: T.vMorning, tarde: T.vAfternoon },
   estado: { prevista: T.vPlanned, confirmada: T.vConfirmed },
   dia: { festivo: T.vDayHoliday, libre: T.vDayFree, cierre: T.vDayClosed },
+  caduca: { none: T.vNoDeadline, m1: T.vJan31, m2: T.vFeb28, m3: T.vMar31, m4: T.vApr30, m6: T.vJun30, m9: T.vSep30, m12: T.vDec31 },
 };
+const DEADLINES = { m1: [0, 31], m2: [1, 28], m3: [2, 31], m4: [3, 30], m6: [5, 30], m9: [8, 30], m12: [11, 31] };
 
 const KINDS = {
   vacaciones: { color: 'teal', icon: 'tree-palm' },
@@ -201,6 +203,9 @@ function settingsOf(persona) {
     start: typeof d.alta === 'number' ? utcDay(d.alta) : null,
     personal: Number(d.asuntos ?? 0) || 0,
     company: Number(d.empresa ?? 0) || 0,
+    carryOn: d.pasaSobrante !== false,
+    carryCap: typeof d.topeArrastre === 'number' && d.topeArrastre >= 0 ? d.topeArrastre : null,
+    carryDeadline: codeOf('caduca', d.caducaArrastre, 'none'),
   };
 }
 
@@ -292,7 +297,56 @@ function yearRecord(data, persona, year) {
   return data.anios.find((item) => item.data.persona === persona.id && Number(item.data.anio) === year) ?? null;
 }
 
-function balance(data, persona, year) {
+function outgoingOf(record, year) {
+  if (!record) return null;
+  const r = record.data;
+  if (typeof r.pasan === 'number') return { amount: Math.max(0, r.pasan), until: typeof r.pasanHasta === 'number' ? utcDay(r.pasanHasta) : null };
+  if (isLegacyOutgoing(record, year)) return { amount: Number(r.arrastre) || 0, until: utcDay(r.caduca) };
+  return null;
+}
+
+function isLegacyOutgoing(record, year) {
+  const r = record.data;
+  return Number(r.arrastre ?? 0) > 0 && typeof r.caduca === 'number' && utcDay(r.caduca) > yearEnd(year) && typeof r.pasan !== 'number';
+}
+
+function firstYear(data, persona) {
+  const years = [yearOf(todayUtc())];
+  const settings = settingsOf(persona);
+  if (settings.start !== null) years.push(yearOf(settings.start));
+  for (const item of data.anios) if (item.data.persona === persona.id) years.push(Number(item.data.anio));
+  for (const entry of data.ausencias) if (entry.data.persona === persona.id && typeof entry.data.inicio === 'number') years.push(yearOf(entry.data.inicio));
+  return Math.min(...years.filter((value) => Number.isFinite(value)));
+}
+
+function deadlineIn(settings, year) {
+  const pick = DEADLINES[settings.carryDeadline];
+  return pick ? Date.UTC(year, pick[0], pick[1]) : null;
+}
+
+function carryIn(data, persona, year, depth) {
+  const own = yearRecord(data, persona, year);
+  if (own && Number(own.data.arrastre ?? 0) > 0 && !isLegacyOutgoing(own, year)) return { amount: Number(own.data.arrastre), until: typeof own.data.caduca === 'number' ? utcDay(own.data.caduca) : null, source: 'manual' };
+  const sent = outgoingOf(yearRecord(data, persona, year - 1), year - 1);
+  if (sent) return { amount: sent.amount, until: sent.until, source: 'previous' };
+  const settings = settingsOf(persona);
+  if (!settings.carryOn || depth > 5 || year - 1 < firstYear(data, persona)) return { amount: 0, until: null, source: 'none' };
+  const before = balance(data, persona, year - 1, depth + 1);
+  let amount = Math.max(0, before.remaining);
+  if (settings.carryCap !== null) amount = Math.min(amount, settings.carryCap);
+  return { amount, until: deadlineIn(settings, year), source: amount > 0 ? 'auto' : 'none' };
+}
+
+function balance(data, persona, year, depth = 0) {
+  if (!data.memo) data.memo = new Map();
+  const key = `${persona.id}:${year}`;
+  if (data.memo.has(key)) return data.memo.get(key);
+  const value = computeBalance(data, persona, year, depth);
+  data.memo.set(key, value);
+  return value;
+}
+
+function computeBalance(data, persona, year, depth) {
   const settings = settingsOf(persona);
   const unit = unitOf(settings);
   const record = yearRecord(data, persona, year);
@@ -317,8 +371,9 @@ function balance(data, persona, year) {
     if (today < accrualFrom) generated = 0;
     else if (today <= last) generated = roundHalf((base * ((today - accrualFrom) / DAY + 1)) / ((last - accrualFrom) / DAY + 1));
   }
-  const carry = Number(r.arrastre ?? 0) || 0;
-  const carryUntil = typeof r.caduca === 'number' ? utcDay(r.caduca) : null;
+  const incoming = carryIn(data, persona, year, depth);
+  const carry = incoming.amount;
+  const carryUntil = incoming.until;
   const adjust = Number(r.ajuste ?? 0) || 0;
   const own = personalHolidays(data, persona.id);
   const byKind = Object.fromEntries(KIND_ORDER.map((kind) => [kind, 0]));
@@ -370,6 +425,8 @@ function balance(data, persona, year) {
     generated,
     carry,
     carryUntil,
+    carrySource: incoming.source,
+    outgoing: outgoingOf(record, year),
     carryLeft,
     carryLost,
     adjust,

@@ -197,31 +197,32 @@ async function createYear(persona, year, values = {}) {
 
 function yearsSection(persona, editable) {
   const dis = editable ? {} : { disabled: true };
+  const settings = settingsOf(persona);
+  const rules = el(
+    'div',
+    { class: 'va-year' },
+    el('b', {}, T.carryRules),
+    control('t-toggle', 'personas', persona, 'pasaSobrante', dis),
+    settings.carryOn ? el('div', { class: 'vc-two' }, control('t-number', 'personas', persona, 'topeArrastre', { step: '0.5', placeholder: T.noCap, ...dis }), control('t-select', 'personas', persona, 'caducaArrastre', { appearance: 'menu', ...dis })) : null,
+  );
   const cards = [];
-  const years = new Set([thisYear, ...data.anios.filter((item) => item.data.persona === persona.id).map((item) => Number(item.data.anio))]);
+  const years = new Set([thisYear, thisYear + 1, ...data.anios.filter((item) => item.data.persona === persona.id).map((item) => Number(item.data.anio))]);
   for (const year of [...years].sort((a, b) => b - a)) {
     const record = yearRecord(data, persona, year);
     const bal = balance(data, persona, year);
-    const prev = balance(data, persona, year - 1);
-    const suggestion = Math.max(0, prev.remaining);
-    const head = el('header', {}, el('b', {}, String(year)), el('span', { class: 'vc-kind', style: `--vc-c:${colorVar(bal.remaining < 0 ? 'rose' : 'teal')}` }, fill(T.leftShort, { n: amount(bal.remaining, bal.unit) })));
+    const unit = bal.unit;
+    const out = bal.outgoing;
+    const next = years.has(year + 1) || year + 1 <= thisYear + 1 ? balance(data, persona, year + 1) : null;
+    const sentAmount = out ? out.amount : next && next.carrySource === 'auto' ? next.carry : 0;
+    const head = el('header', {}, el('b', {}, String(year)), el('span', { class: 'vc-kind', style: `--vc-c:${colorVar(bal.remaining < 0 ? 'rose' : 'teal')}` }, fill(T.leftShort, { n: amount(bal.remaining, unit) })));
+    const lines = el(
+      'div',
+      { class: 'vc-list', style: 'gap:.35rem' },
+      el('div', { class: 'vc-row' }, icon('rotate-ccw', 16), el('span', { class: 'vc-grow' }, fill(T.incomingLine, { year: year - 1, n: amount(bal.carry, unit) })), el('small', { class: 'vc-muted' }, T[`source_${bal.carrySource}`] ?? '')),
+      el('div', { class: 'vc-row' }, icon('calendar-plus', 16), el('span', { class: 'vc-grow' }, fill(T.outgoingLine, { year: year + 1, n: amount(sentAmount, unit) })), el('small', { class: 'vc-muted' }, out ? T.source_set : settings.carryOn ? T.source_auto : T.source_off)),
+    );
     if (!record) {
-      cards.push(
-        el(
-          'div',
-          { class: 'va-year' },
-          head,
-          el('small', { class: 'vc-muted' }, T.yearDefault),
-          editable
-            ? el(
-                'div',
-                { class: 'vc-actions', style: 'justify-content:flex-start' },
-                suggestion > 0 ? el('button', { type: 'button', class: 'vc-btn vc-primary', onclick: () => createYear(persona, year, { arrastre: suggestion, caduca: Date.UTC(year, 2, 31) }) }, icon('rotate-ccw'), fill(T.carryFrom, { n: amount(suggestion, prev.unit), year: year - 1 })) : null,
-                el('button', { type: 'button', class: 'vc-btn', onclick: () => createYear(persona, year) }, icon('sliders-horizontal'), fill(T.customizeYear, { year })),
-              )
-            : null,
-        ),
-      );
+      cards.push(el('div', { class: 'va-year' }, head, lines, editable ? el('div', { class: 'vc-actions', style: 'justify-content:flex-start' }, el('button', { type: 'button', class: 'vc-btn', onclick: () => createYear(persona, year) }, icon('sliders-horizontal'), fill(T.customizeYear, { year }))) : null));
       continue;
     }
     cards.push(
@@ -229,16 +230,17 @@ function yearsSection(persona, editable) {
         'div',
         { class: 'va-year' },
         head,
-        suggestion > 0 && Number(record.data.arrastre ?? 0) === 0 && editable ? el('button', { type: 'button', class: 'vc-btn', style: 'align-self:flex-start', onclick: () => trebello.records.update('anios', record.id, { arrastre: suggestion, caduca: record.data.caduca ?? Date.UTC(year, 2, 31) }).catch((error) => trebello.ui.toast(failMessage(error), 'danger')) }, icon('rotate-ccw'), fill(T.carryFrom, { n: amount(suggestion, prev.unit), year: year - 1 })) : null,
-        el('div', { class: 'vc-two' }, control('t-number', 'anios', record, 'arrastre', { step: '0.5', ...dis }), control('t-date', 'anios', record, 'caduca', dis)),
-        el('div', { class: 'vc-two' }, control('t-number', 'anios', record, 'ajuste', { step: '0.5', ...dis }), control('t-number', 'anios', record, 'dias', { step: '0.5', placeholder: num(settingsOf(persona).allowance), ...dis })),
+        lines,
+        el('div', { class: 'vc-two' }, control('t-number', 'anios', record, 'pasan', { step: '0.5', placeholder: T.automatic, ...dis }), control('t-date', 'anios', record, 'pasanHasta', dis)),
+        el('div', { class: 'vc-two' }, control('t-number', 'anios', record, 'ajuste', { step: '0.5', ...dis }), control('t-number', 'anios', record, 'dias', { step: '0.5', placeholder: num(settings.allowance), ...dis })),
         control('t-text', 'anios', record, 'motivo', dis),
+        el('t-accordion', {}, el('div', { 'data-title': T.manualIncoming, 'data-icon': 'rotate-ccw' }, el('div', { class: 'va-stack' }, el('small', { class: 'vc-muted' }, T.manualIncomingHint), el('div', { class: 'vc-two' }, control('t-number', 'anios', record, 'arrastre', { step: '0.5', ...dis }), control('t-date', 'anios', record, 'caduca', dis))))),
         bal.carryLost > 0 ? el('div', { class: 'vc-alert' }, icon('hourglass'), el('span', {}, fill(T.carryLost, { n: num(bal.carryLost) }))) : null,
         editable ? el('button', { type: 'button', class: 'vc-btn vc-danger', style: 'align-self:flex-end', onclick: async () => { if (await trebello.ui.confirm(fill(T.resetYearConfirm, { year }), { tone: 'danger', confirm: T.reset })) await trebello.records.delete('anios', record.id).catch((error) => trebello.ui.toast(failMessage(error), 'danger')); } }, icon('undo-2'), T.reset) : null,
       ),
     );
   }
-  return section('years', T.sectionYears, 'calendar-range', el('small', { class: 'vc-muted' }, T.yearsHint), cards);
+  return section('years', T.sectionYears, 'calendar-range', el('small', { class: 'vc-muted' }, T.yearsHint), rules, cards);
 }
 
 function holidaysSection() {
