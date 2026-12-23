@@ -279,7 +279,7 @@
     "icsTeamName": "{app}, equipo",
     "importAdded": "{n} festivos de {name} para {year}.",
     "importBadRequest": "Faltan a comunidade, a provincia ou o concello.",
-    "importBlocked": "Trebello non deixa que as súas tarefas chamen a calendariosnacionales.com porque ese dominio comparte enderezo IP con este Trebello: os dous están detrás de Cloudflare. Non é un permiso pendente. Mentres tanto, descarga o ficheiro do teu concello e impórtao con «Escoller ficheiro».",
+    "importBlocked": "Trebello non deixa que as súas tarefas chamen a calendariosnacionales.com. Adoita pasar cando ese dominio comparte enderezo IP con este Trebello, por exemplo se os dous usan a mesma CDN; desde Trebello 0.23.0 xa está permitido. Non é un permiso pendente. Mentres tanto, descarga o ficheiro do teu concello e impórtao con «Escoller ficheiro».",
     "importChoose": "Cal destes é?",
     "importFailed": "Non se puido importar. Téntao máis tarde.",
     "importHint": "Nacionais, autonómicos e locais, co seu boletín oficial.",

@@ -279,7 +279,7 @@
     "icsTeamName": "{app}, team",
     "importAdded": "{n} holidays for {name} in {year}.",
     "importBadRequest": "The region, province or town is missing.",
-    "importBlocked": "Trebello does not let its tasks call calendariosnacionales.com because that domain shares an IP address with this Trebello: both are behind Cloudflare. Nothing is waiting for approval. Meanwhile, download your town file and import it with «Choose a file».",
+    "importBlocked": "Trebello does not let its tasks call calendariosnacionales.com. This usually happens when that domain shares an IP address with this Trebello, for example when both use the same CDN; Trebello 0.23.0 allows it. Nothing is waiting for approval. Meanwhile, download your town file and import it with «Choose a file».",
     "importChoose": "Which one is it?",
     "importFailed": "Could not import. Try again later.",
     "importHint": "National, regional and local, with their official gazette.",
