@@ -16,9 +16,40 @@ Las propuestas de apps nuevas y las mejoras son bienvenidas. Abre una PR con la 
 ```
 npm run check
 npm run build:test
+TREBELLO_DIR=../Trebello npm run test:app -- <id>
 ```
 
 Si tienes el código de Trebello a mano, `TREBELLO_DIR=../Trebello npm run check` valida también cada definición y cada regla igual que lo hará Trebello al instalarla. Pruébala en tu Trebello: añade tu `dist/` como catálogo local o importa el `.trebello` desde **Importar**.
+
+## Pruebas
+
+```
+TREBELLO_DIR=../Trebello npm test
+TREBELLO_DIR=../Trebello npm run test:app -- <id>
+```
+
+Toda app pasa sin escribir nada la prueba general (`tests/smoke.spec.mjs`), en castellano, gallego e inglés: se instala desde el catálogo, carga `sample.json` sin errores de validación, abre cada vista con datos y sin datos y comprueba que no hay errores en la consola, textos `%{clave}` sin traducir ni `null`, `undefined`, `NaN` o `[object Object]` en pantalla, que las vistas enseñan los registros de ejemplo, que cada acción deja los valores que dice sobre un registro de ejemplo que cumple su condición y que se instalan sus tareas y reglas.
+
+Además, cada app lleva sus propias pruebas en `apps/<id>/tests/<id>.spec.mjs`, de dos a cinco comprobaciones de lo que hace de verdad (cálculos, acciones con fechas, la vista a medida), con al menos una pulsando en el panel:
+
+```js
+import { expect, test } from '../../../tests/harness/fixtures.mjs';
+
+test.describe('<id>', () => {
+  test('Done moves the next date by its months', async ({ trebello }) => {
+    const slug = await trebello.install('<id>');
+    await trebello.seed('<id>', slug);
+    const { page, frame } = await trebello.open(slug, '<vista>');
+    expect(trebello.errors).toEqual([]);
+  });
+});
+```
+
+- El nombre de cada prueba, en inglés, dice el comportamiento: es su documentación.
+- `trebello` da `install`, `seed`, `create`, `update`, `records`, `action`, `api`, `open`, `tap`, `visibleText`, `expectNoJunkText`, `errors` y `texts(id).t(clave)` / `.ui(clave)` para leer los textos del idioma en vez de escribirlos a mano.
+- `tests/harness/modules.mjs` carga el código de las vistas en Node para probar funciones sueltas y `tests/harness/task-runtime.mjs` ejecuta una tarea de servidor con conexiones falsas, sin red.
+- Cambiar solo `tests/` no obliga a subir la versión de la app.
+- Una app sin pruebas propias tiene que aparecer en `tests/smoke-only.json` con el motivo; si no, falla `tests/layout.spec.mjs`. Un fallo conocido de una vista se apunta en `tests/known-issues.json`, y la prueba avisa cuando deja de pasar para que se quite.
 
 ## Revisión
 

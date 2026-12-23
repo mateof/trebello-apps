@@ -141,7 +141,7 @@ for (const id of appIds()) {
     } catch {
       before = null;
     }
-    const changed = execFileSync('git', ['diff', '--name-only', base, '--', entry.dir], { encoding: 'utf8' }).trim();
+    const changed = execFileSync('git', ['diff', '--name-only', base, '--', entry.dir, `:(exclude)${join(entry.dir, 'tests')}`], { encoding: 'utf8' }).trim();
     if (before && changed && compare(app.release, before.release) <= 0) fail(where, `changed since ${base} but the release is still ${app.release}; raise it (fix, minor or major)`);
   }
 }
