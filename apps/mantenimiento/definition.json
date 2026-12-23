@@ -442,12 +442,15 @@
         "proxima",
         "cita",
         "kmRestantes",
-        "categoria",
-        "cada"
+        "ultima",
+        "categoria"
       ],
       "actions": [
         "hecho",
-        "duplicar"
+        "hechoKm",
+        "terminado",
+        "cita",
+        "posponer"
       ],
       "filters": [
         "categoria",
@@ -651,6 +654,32 @@
       ]
     },
     {
+      "id": "hechos",
+      "type": "list",
+      "label": "%{views.done}",
+      "icon": "circle-check-big",
+      "collection": "tareas",
+      "where": {
+        "estado": "%{v.done}"
+      },
+      "order": "-ultima",
+      "title": "titulo",
+      "subtitle": "cosa",
+      "fields": [
+        "ultima",
+        "categoria",
+        "coste"
+      ],
+      "actions": [
+        "reabrir",
+        "duplicar"
+      ],
+      "filters": [
+        "categoria",
+        "cosa"
+      ]
+    },
+    {
       "id": "todo",
       "type": "table",
       "label": "%{views.all}",
@@ -693,17 +722,100 @@
           "$expr": "today()"
         },
         "proxima": {
-          "$expr": "cada > 0 ? addMonths(today(), cada) : proxima"
+          "$expr": "addMonths(today(), cada)"
         },
         "proximaKm": {
           "$expr": "cadaKm > 0 && km > 0 ? km + cadaKm : null"
         },
-        "estado": {
-          "$expr": "cada > 0 || cadaKm > 0 ? '%{v.pending}' : '%{v.done}'"
+        "cita": null
+      },
+      "condition": "estado == '%{v.pending}' && cada > 0",
+      "done": "%{actions.done.next}"
+    },
+    {
+      "id": "hechoKm",
+      "label": "%{actions.done}",
+      "icon": "check",
+      "kind": "update",
+      "collection": "tareas",
+      "fields": [
+        "coste",
+        "km",
+        "proveedor",
+        "notas"
+      ],
+      "values": {
+        "ultima": {
+          "$expr": "today()"
+        },
+        "proximaKm": {
+          "$expr": "km > 0 ? km + cadaKm : proximaKm"
         },
         "cita": null
       },
-      "condition": "estado == '%{v.pending}'"
+      "condition": "estado == '%{v.pending}' && !(cada > 0) && cadaKm > 0",
+      "done": "%{actions.done.km}"
+    },
+    {
+      "id": "terminado",
+      "label": "%{actions.done}",
+      "icon": "check",
+      "kind": "update",
+      "collection": "tareas",
+      "fields": [
+        "coste",
+        "km",
+        "proveedor",
+        "notas"
+      ],
+      "values": {
+        "ultima": {
+          "$expr": "today()"
+        },
+        "estado": "%{v.done}",
+        "cita": null
+      },
+      "condition": "estado == '%{v.pending}' && !(cada > 0) && !(cadaKm > 0)",
+      "done": "%{actions.done.once}"
+    },
+    {
+      "id": "cita",
+      "label": "%{actions.appointment}",
+      "icon": "clock",
+      "kind": "update",
+      "collection": "tareas",
+      "fields": [
+        "cita",
+        "proveedor",
+        "telefono"
+      ],
+      "condition": "estado == '%{v.pending}'",
+      "done": "%{actions.appointment.done}"
+    },
+    {
+      "id": "posponer",
+      "label": "%{actions.postpone}",
+      "icon": "calendar-plus",
+      "kind": "update",
+      "collection": "tareas",
+      "values": {
+        "proxima": {
+          "$expr": "addMonths(proxima, 1)"
+        }
+      },
+      "condition": "estado == '%{v.pending}'",
+      "done": "%{actions.postpone.done}"
+    },
+    {
+      "id": "reabrir",
+      "label": "%{actions.reopen}",
+      "icon": "rotate-ccw",
+      "kind": "setField",
+      "collection": "tareas",
+      "field": "estado",
+      "value": "%{v.pending}",
+      "condition": "estado == '%{v.done}'",
+      "done": "%{actions.reopen.done}"
     },
     {
       "id": "duplicar",
@@ -711,6 +823,23 @@
       "icon": "copy",
       "kind": "duplicate",
       "collection": "tareas"
+    },
+    {
+      "id": "km",
+      "label": "%{actions.km}",
+      "icon": "gauge",
+      "kind": "update",
+      "collection": "cosas",
+      "fields": [
+        "kmActual"
+      ],
+      "values": {
+        "kmFecha": {
+          "$expr": "today()"
+        }
+      },
+      "condition": "tipo == '%{v.car}' || tipo == '%{v.motorbike}'",
+      "done": "%{actions.km.done}"
     }
   ],
   "computed": [
