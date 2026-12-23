@@ -3,11 +3,19 @@
   "private": true,
   "type": "module",
   "license": "MIT",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "check": "node tools/check.mjs",
     "build": "node tools/build.mjs",
     "build:test": "node tools/build.mjs --ephemeral",
-    "keygen": "node tools/keygen.mjs"
+    "keygen": "node tools/keygen.mjs",
+    "test": "playwright test",
+    "test:app": "node tools/test-app.mjs",
+    "test:smoke": "playwright test tests/smoke.spec.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
   }
 }

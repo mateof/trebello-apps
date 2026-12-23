@@ -2,7 +2,7 @@
   "name": "Viajes en familia",
   "summary": "Billetes, alojamientos, sitios con mapa y rutas, documentos, maleta, notas y pendientes de vuestros viajes.",
   "description": "## Para qué sirve\nPara tener todo lo de cada viaje en un solo sitio, compartido con la familia: billetes, alojamientos, sitios que ver, documentos, maleta y pendientes.\n\n## Lo que verás\n- **Viaje**: elige el viaje arriba y tendrás sus secciones sin salir de la página: resumen con lo próximo, itinerario día a día, mapa con los sitios y las rutas, billetes, alojamientos, documentos de cada persona, maleta por persona, notas, pendientes y contactos. La dirección recuerda la sección, así que puedes compartir un enlace directo.\n- **Costes**: lo reservado de ese viaje por billetes, alojamientos y sitios.\n- **Familia**: quién viaja, con sus datos, alergias y tallas.\n- **Todos los viajes**: la lista completa, de ideas a terminados.\n\n## Mapas\nPega un enlace o unas coordenadas de Google Maps en un sitio o un alojamiento y se ubica solo. Las rutas de cada día se rehacen solas.\n\n## Avisos\n- Cada mañana, un resumen con los billetes de las próximas horas, los check-in, las entradas de hotel, los pagos pendientes y los documentos que caducan.\n\n## Antes de instalar\nTrae roles para la familia (adulto, peque e invitado) y una tarea que se conecta a Google Maps para ubicar los alojamientos a partir de enlaces cortos. La revisión te enseñará a qué direcciones se conecta y te pedirá que lo aceptes.",
-  "changes": "Disponible en gallego e inglés.",
+  "changes": "El resumen del viaje ya no muestra la palabra «null» entre las tarjetas.",
   "t": {
     "c.viajes": "Viajes",
     "f.nombre": "Nombre",

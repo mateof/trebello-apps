@@ -2,7 +2,7 @@
   "name": "Family trips",
   "summary": "Tickets, accommodation, places with a map and routes, documents, suitcase, notes and to-dos for your trips.",
   "description": "## What it is for\nTo keep everything about each trip in one place, shared with the family: tickets, accommodation, places to see, documents, suitcase and to-dos.\n\n## What you get\n- **Trip**: pick the trip at the top and you have all its sections without leaving the page: an overview with what is coming up, a day-by-day itinerary, a map with the places and the routes, tickets, accommodation, each person's documents, a suitcase per person, notes, to-dos and contacts. The address remembers the section, so you can share a direct link.\n- **Costs**: what is booked for that trip in tickets, accommodation and places.\n- **Family**: who is travelling, with their details, allergies and sizes.\n- **All trips**: the full list, from ideas to finished ones.\n\n## Maps\nPaste a Google Maps link or coordinates into a place or an accommodation and it finds its own spot. Each day's routes rebuild themselves.\n\n## Notices\n- Every morning, a summary with the tickets for the next few hours, check-ins, hotel arrivals, pending payments and documents about to expire.\n\n## Before installing\nIt comes with roles for the family (adult, kid and guest) and a task that connects to Google Maps to locate accommodation from short links. The review will show you which addresses it connects to and ask you to accept it.",
-  "changes": "Available in Galician and English.",
+  "changes": "The trip summary no longer shows the word \"null\" between its cards.",
   "t": {
     "c.viajes": "Trips",
     "f.nombre": "Name",

@@ -2,7 +2,7 @@
   "name": "Viaxes en familia",
   "summary": "Billetes, aloxamentos, sitios con mapa e rutas, documentos, maleta, notas e pendentes das vosas viaxes.",
   "description": "## Para que serve\nPara ter todo o de cada viaxe nun só sitio, compartido coa familia: billetes, aloxamentos, sitios que ver, documentos, maleta e pendentes.\n\n## O que verás\n- **Viaxe**: escolle a viaxe arriba e terás as súas seccións sen saír da páxina: resumo co próximo, itinerario día a día, mapa cos sitios e as rutas, billetes, aloxamentos, documentos de cada persoa, maleta por persoa, notas, pendentes e contactos. O enderezo lembra a sección, así que podes compartir unha ligazón directa.\n- **Custos**: o reservado desa viaxe en billetes, aloxamentos e sitios.\n- **Familia**: quen viaxa, cos seus datos, alerxias e tallas.\n- **Todas as viaxes**: a lista completa, desde as ideas ata as rematadas.\n\n## Mapas\nPega unha ligazón ou unhas coordenadas de Google Maps nun sitio ou nun aloxamento e sitúase só. As rutas de cada día refanse soas.\n\n## Avisos\n- Cada mañá, un resumo cos billetes das próximas horas, os check-in, as entradas no hotel, os pagamentos pendentes e os documentos que caducan.\n\n## Antes de instalar\nTrae roles para a familia (adulto, cativo e convidado) e unha tarefa que se conecta a Google Maps para localizar os aloxamentos a partir de ligazóns curtas. A revisión ensinarache a que enderezos se conecta e pedirache que o aceptes.",
-  "changes": "Dispoñible en galego e inglés.",
+  "changes": "O resumo da viaxe xa non amosa a palabra «null» entre as tarxetas.",
   "t": {
     "c.viajes": "Viaxes",
     "f.nombre": "Nome",

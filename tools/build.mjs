@@ -60,7 +60,7 @@ let generatedAt = 0;
 for (const id of appIds()) {
   const entry = loadApp(id);
   const { app } = entry;
-  const updatedAt = lastChange(entry.dir) ?? Date.now();
+  const updatedAt = lastChange(entry.dir, [join(entry.dir, 'tests')]) ?? Date.now();
   generatedAt = Math.max(generatedAt, updatedAt);
   const packages = {};
   const screenshots = [];

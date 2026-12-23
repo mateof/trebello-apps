@@ -76,9 +76,9 @@ export function translate(value, texts, where) {
   return value;
 }
 
-export function lastChange(path) {
+export function lastChange(path, exclude = []) {
   try {
-    const seconds = execFileSync('git', ['log', '-1', '--format=%ct', '--', path], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    const seconds = execFileSync('git', ['log', '-1', '--format=%ct', '--', path, ...exclude.map((item) => `:(exclude)${item}`)], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
     return seconds ? Number(seconds) * 1000 : null;
   } catch {
     return null;

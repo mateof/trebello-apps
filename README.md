@@ -51,10 +51,12 @@ apps/<id>/
   code/*.js         código de las vistas a medida y de las tareas (opcional)
   i18n/es.json      nombre, resumen, descripción, novedades y textos, uno por idioma
   sample.json       datos de ejemplo y vistas que se fotografían (opcional)
+  tests/*.spec.mjs  pruebas propias de la app (no cuentan como cambio de versión)
   screenshots/es/   capturas NN-<vista>.jpg|png|webp de cada idioma, hasta 8 y 1 MiB cada una
 catalog.config.json nombre y descripción del catálogo
 keys/catalog.pub.json clave pública con la que se firma todo
 tools/              comprobación, construcción y firma, sin dependencias
+tests/              pruebas de todas las apps con Playwright y un Trebello desechable
 ```
 
 - `%{clave}` se sustituye en cualquier texto de `definition.json` y `rules.json`, también en los valores de los desplegables y en las condiciones. Cada idioma da un paquete propio.
@@ -71,6 +73,18 @@ TREBELLO_DIR=../Trebello npm run check # además, valida cada definición y regl
 npm run build:test                     # construye en dist/ firmando con una clave desechable
 ```
 
+## Pruebas
+
+Las pruebas arrancan un Trebello en memoria por cada worker, en puertos libres y con datos que se borran al acabar. Instalan las apps desde un catálogo firmado con una clave desechable y las abren en Chrome a tamaño de móvil:
+
+```
+TREBELLO_DIR=../Trebello npm test                      # todas las apps; la pasada general, en es, gl y en
+TREBELLO_DIR=../Trebello npm run test:app -- viajes    # una o varias apps
+TREBELLO_DIR=../Trebello npm run test:smoke            # solo la pasada general
+```
+
+Necesitan Trebello construido en `TREBELLO_DIR` (`npm ci && npm run build` allí) y Google Chrome instalado. Para usar el Chromium de Playwright: `npx playwright install chromium` y `PLAYWRIGHT_CHANNEL=chromium`. Con `TREBELLO_KEEP_LOGS=1` se queda el registro de cada servidor. Cómo añadir pruebas a una app, en [CONTRIBUTING.md](CONTRIBUTING.md#pruebas).
+
 Para rehacer las capturas hace falta un Trebello local con este catálogo como oficial y Playwright:
 
 ```
@@ -79,7 +93,7 @@ PLAYWRIGHT_CORE=<ruta a playwright-core> CHROME_EXE=<ruta a Chrome> node tools/s
 
 Instala cada app con su `sample.json` (textos por idioma, fechas relativas a hoy con `$days`, `$hours` y `$weekday`, referencias con `$ref`) y fotografía en modo usuario las vistas de `shots`.
 
-La CI comprueba cada PR, exige subir la versión de cada app que cambie y construye con una clave desechable. Al mezclar en `main`, firma con la clave del catálogo (secreto `CATALOG_SIGNING_KEY`) y publica `dist/` en GitHub Pages.
+La CI comprueba cada PR, exige subir la versión de cada app que cambie, construye con una clave desechable y pasa las pruebas contra Trebello (si el repositorio tiene el secreto `TREBELLO_REPO_TOKEN` con acceso de lectura a `mateof/trebello`; sin él, ese paso se salta). Al mezclar en `main`, firma con la clave del catálogo (secreto `CATALOG_SIGNING_KEY`) y publica `dist/` en GitHub Pages.
 
 ## Versiones
 

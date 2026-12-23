@@ -279,13 +279,13 @@ async function renderResumen(box, viaje, refs) {
   const na = alo.filter(r => r.data.entrada && r.data.entrada + DAY > now).sort((a, b) => a.data.entrada - b.data.entrada)[0];
   if (na) next.push('🏨 ' + say(T.nextStay, { name: na.data.nombre, date: fmtD(na.data.entrada) }) + (na.data.horaEntrada ? ' ' + say(T.fromHour, { time: na.data.horaEntrada }) : ''));
   const fijadas = notas.filter(r => r.data.fijada);
-  box.replaceChildren(tiles,
+  box.replaceChildren(...[tiles,
     alerts.length ? el('div', { class: 't-card h-card' }, el('b', {}, T.watchOut), alerts.map(a => el('div', {}, a))) : null,
     next.length ? el('div', { class: 't-card h-card', style: 'margin-top:10px' }, el('b', {}, T.comingUp), next.map(a => el('div', {}, a))) : null,
     d.infoUtil ? el('div', { class: 't-card h-card', style: 'margin-top:10px' }, el('b', {}, T.fInfoUtil), el('div', { class: 'h-pre' }, d.infoUtil)) : null,
     d.notas ? el('div', { class: 't-card h-card', style: 'margin-top:10px' }, el('b', {}, T.tripNotes), el('div', { class: 'h-pre' }, d.notas)) : null,
     fijadas.length ? el('div', { class: 't-card h-card', style: 'margin-top:10px' }, el('b', {}, '📌 ' + T.pinnedNotes), fijadas.map(r => el('div', {}, el('b', {}, (NOTA[r.data.tipo] || '') + ' ' + r.data.titulo), r.data.texto ? el('div', { class: 'h-pre v-muted' }, r.data.texto.slice(0, 400)) : null))) : null,
-    !d.infoUtil && can('viajes', 'update') ? el('div', { class: 'v-muted', style: 'margin-top:10px' }, T.tipInfo) : null);
+    !d.infoUtil && can('viajes', 'update') ? el('div', { class: 'v-muted', style: 'margin-top:10px' }, T.tipInfo) : null].filter(Boolean));
 }
 
 async function renderBilletes(box, viaje) {
@@ -488,7 +488,7 @@ async function draw() {
     shell = null;
     const box = el('div');
     if (editing) box.append(editorView(null, refs));
-    else if (!viajes.length) box.append(emptyState(T.noTrips), can('viajes', 'create') ? el('div', { style: 'text-align:center;margin-top:12px' }, el('button', { class: 'v-btn primary', onclick: () => openEditor('viajes', null, { estado: T.vPlanning }) }, '＋ ' + T.firstTrip)) : null);
+    else if (!viajes.length) box.append(...[emptyState(T.noTrips), can('viajes', 'create') ? el('div', { style: 'text-align:center;margin-top:12px' }, el('button', { class: 'v-btn primary', onclick: () => openEditor('viajes', null, { estado: T.vPlanning }) }, '＋ ' + T.firstTrip)) : null].filter(Boolean));
     else box.append(emptyState(T.pickTrip));
     tb.root.replaceChildren(STYLE, hubCss, box);
     return;
