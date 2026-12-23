@@ -521,7 +521,7 @@ function holidayName(text) {
 async function pickHolidayFile(fallback) {
   if (trebello.files && typeof trebello.files.pickText === 'function') {
     try {
-      const picked = await trebello.files.pickText({ accept: FILE_TYPES, maxBytes: FILE_BYTES });
+      const picked = await trebello.files.pickText({ accept: FILE_TYPES, maxChars: 120 * 1024 });
       if (picked) await importHolidayText(picked.name, picked.text, picked.size);
     } catch (error) {
       trebello.ui.toast(error && error.code === 'too_large' ? T.fileTooBig : fill(T.fileFailed, { error: (error && error.message) || '' }), 'danger');
