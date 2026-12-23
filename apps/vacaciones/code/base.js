@@ -39,6 +39,24 @@ const PERMITS = {
   otro: { days: null, law: null, icon: 'circle-dot' },
 };
 const PERMIT_ORDER = Object.keys(PERMITS);
+const KIND_FIELDS = {
+  vacaciones: { half: true, status: true, hours: 'mode' },
+  asuntos: { half: true, status: true, hours: true },
+  empresa: { half: true, status: true, hours: true },
+  permiso: { half: false, status: true, hours: 'permit' },
+  baja: { half: false, status: false, hours: false },
+  festivo: { half: false, status: false, hours: false },
+  ausencia: { half: true, status: true, hours: true },
+  otro: { half: true, status: true, hours: true },
+};
+
+function fieldsFor(kind, persona, permit) {
+  const rule = KIND_FIELDS[kind] ?? KIND_FIELDS.otro;
+  let hours = rule.hours === true;
+  if (rule.hours === 'mode') hours = Boolean(persona) && settingsOf(persona).mode === 'horas';
+  if (rule.hours === 'permit') hours = !(PERMITS[permit] && PERMITS[permit].days);
+  return { half: rule.half, status: rule.status, hours };
+}
 const DAY_KINDS = { festivo: { color: 'amber', icon: 'party-popper' }, libre: { color: 'indigo', icon: 'gift' }, cierre: { color: 'teal', icon: 'building' } };
 
 function codeOf(group, value, fallback) {
@@ -591,6 +609,7 @@ function shell() {
   style.textContent = `
 :root{color-scheme:light dark}
 html{contain:none!important}
+[hidden]{display:none!important}
 body{margin:0}
 .vc{display:flex;flex-direction:column;gap:1.1rem;padding-bottom:5.5rem;font-family:var(--t-font)}
 .vc h2{margin:0;font-size:1.05rem;letter-spacing:-.01em}
@@ -762,6 +781,7 @@ async function entrySheet(data, options = {}) {
   const kindNote = el('div', { class: 'vc-alert', style: '--vc-c:var(--t-accent)' });
   const halfField = el('div', { class: 'vc-field' }, T.halfDay, half);
   const hoursField = el('label', { class: 'vc-field' }, T.hoursOptional, hoursInput);
+  const statusField = el('div', { class: 'vc-field' }, T.status, status);
   const preview = el('div', { class: 'vc-preview', 'aria-live': 'polite' });
   const overlap = el('div', { class: 'vc-who' });
   const save = el('button', { type: 'button', class: 'vc-btn vc-primary' }, icon('calendar-check'), editing ? T.save : T.add);
@@ -771,7 +791,8 @@ async function entrySheet(data, options = {}) {
     const start = parseInput(startInput.value);
     let end = parseInput(endInput.value);
     if (start !== null && (end === null || end < start)) end = start;
-    return { start, end, kind, half: start === end ? half.value || 'completo' : 'completo', hours: hoursInput.value ? Number(hoursInput.value) : null, planned: status.value === 'prevista', person: persona ? persona.id : null, permit: kind === 'permiso' ? permit : null };
+    const shown = fieldsFor(kind, persona, permit);
+    return { start, end, kind, half: shown.half && start === end ? half.value || 'completo' : 'completo', hours: shown.hours && hoursInput.value ? Number(hoursInput.value) : null, planned: shown.status && status.value === 'prevista', person: persona ? persona.id : null, permit: kind === 'permiso' ? permit : null };
   }
 
   function propose() {
@@ -782,8 +803,11 @@ async function entrySheet(data, options = {}) {
 
   function update() {
     const info = current();
-    halfField.hidden = info.start === null || info.start !== info.end;
-    nameInput.placeholder = fill(T.namePlaceholderKind, { kind: V.tipo[kind] });
+    const shown = fieldsFor(kind, persona, permit);
+    halfField.hidden = !shown.half || info.start === null || info.start !== info.end;
+    statusField.hidden = !shown.status;
+    hoursField.hidden = !shown.hours;
+    nameInput.placeholder = kind === 'permiso' && permit !== 'otro' ? V.permiso[permit] : T[`namePh_${kind}`] || T.namePlaceholder;
     permitField.hidden = kind !== 'permiso';
     travelField.hidden = !PERMITS[permit].travel;
     law.replaceChildren(...(PERMITS[permit].law ? [PERMITS[permit].law, ' ', T.lawNote] : []));
@@ -896,7 +920,7 @@ async function entrySheet(data, options = {}) {
       el('label', { class: 'vc-field' }, T.name, nameInput),
       preview,
       overlap,
-      el('t-accordion', {}, el('div', { 'data-title': T.more, 'data-icon': 'sliders-horizontal' }, el('div', { class: 'vc-sheet' }, el('div', { class: 'vc-field' }, T.status, status), hoursField, el('label', { class: 'vc-field' }, T.notes, notes)))),
+      el('t-accordion', {}, el('div', { 'data-title': T.more, 'data-icon': 'sliders-horizontal' }, el('div', { class: 'vc-sheet' }, statusField, hoursField, el('label', { class: 'vc-field' }, T.notes, notes)))),
       el('div', { class: 'vc-actions' }, remove, save),
     ),
   );

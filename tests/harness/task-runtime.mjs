@@ -84,7 +84,7 @@ class FakeRecords {
   }
 }
 
-export function fakeTask(id, moduleId, { locale = 'es', connections = {}, now, input } = {}) {
+export function fakeTask(id, moduleId, { locale = 'es', connections = {}, now, input, web = {} } = {}) {
   const entry = loadApp(id);
   const texts = entry.i18n[locale];
   const definition = translate(entry.definition, texts.t ?? {}, `${id}/${locale}`);
@@ -121,8 +121,23 @@ export function fakeTask(id, moduleId, { locale = 'es', connections = {}, now, i
       return clock;
     }
   };
+  const http = {
+    async get(url) {
+      calls.push({ http: 'GET', url });
+      const handler = Object.entries(web).find(([prefix]) => url.startsWith(prefix));
+      if (!handler) {
+        const error = new Error(`no fake answer for ${url}`);
+        error.name = 'host_not_allowed';
+        throw error;
+      }
+      const body = await handler[1](url);
+      const status = body === null ? 404 : 200;
+      return { status, ok: status === 200, json: async () => body, text: async () => JSON.stringify(body) };
+    },
+  };
   const runtime = {
     T: texts.ui ?? {},
+    http,
     connection,
     records,
     state: { get: async (key) => state.get(key) ?? null, set: async (key, value) => void state.set(key, value), delete: async (key) => void state.delete(key) },

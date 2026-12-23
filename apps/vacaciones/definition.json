@@ -580,6 +580,45 @@
           "label": "%{f.syncAt}"
         }
       }
+    },
+    "efemerides": {
+      "label": "%{c.history}",
+      "icon": "history",
+      "titleField": "santo",
+      "fields": {
+        "fecha": {
+          "type": "datetime",
+          "format": "date",
+          "label": "%{f.date}",
+          "required": true
+        },
+        "santo": {
+          "type": "string",
+          "label": "%{f.saint}",
+          "maxLength": 200
+        },
+        "santos": {
+          "type": "json",
+          "label": "%{f.saints}"
+        },
+        "eventos": {
+          "type": "json",
+          "label": "%{f.events}"
+        },
+        "idioma": {
+          "type": "string",
+          "label": "%{f.language}",
+          "maxLength": 5
+        }
+      },
+      "indexes": [
+        {
+          "fields": [
+            "fecha"
+          ]
+        }
+      ],
+      "order": "fecha"
     }
   },
   "views": [
@@ -591,7 +630,8 @@
       "module": "mis",
       "include": [
         "base",
-        "informes"
+        "informes",
+        "dias"
       ]
     },
     {
@@ -602,7 +642,8 @@
       "module": "equipo",
       "include": [
         "base",
-        "informes"
+        "informes",
+        "dias"
       ]
     },
     {
@@ -695,6 +736,9 @@
         "importaciones": {
           "read": "own",
           "create": "all"
+        },
+        "efemerides": {
+          "read": "all"
         }
       },
       "views": "*"
@@ -737,6 +781,11 @@
       "file": "code/informes.js"
     },
     {
+      "id": "dias",
+      "name": "%{code.days}",
+      "file": "code/dias.js"
+    },
+    {
       "id": "mis",
       "name": "%{code.mine}",
       "file": "code/mis.js"
@@ -761,6 +810,12 @@
       "id": "sincronizar",
       "name": "%{code.sync}",
       "file": "code/sincronizar.js",
+      "strings": true
+    },
+    {
+      "id": "efemerides",
+      "name": "%{code.history}",
+      "file": "code/efemerides.js",
       "strings": true
     }
   ],
@@ -833,6 +888,36 @@
       "runRoles": [
         "responsable"
       ]
+    },
+    {
+      "id": "efemerides",
+      "name": "%{task.history}",
+      "description": "%{task.historyHint}",
+      "module": "efemerides",
+      "triggers": {
+        "manual": true,
+        "schedule": {
+          "cron": "10 4 * * *",
+          "timeZone": "Europe/Madrid"
+        }
+      },
+      "grant": {
+        "collections": {
+          "efemerides": {
+            "read": "all",
+            "create": "all",
+            "update": "all",
+            "delete": "all"
+          }
+        }
+      },
+      "hosts": [
+        "api.wikimedia.org"
+      ],
+      "runRoles": [
+        "responsable"
+      ],
+      "userAgent": "Trebello Vacaciones (https://github.com/mateof/trebello-apps)"
     }
   ],
   "connections": [
