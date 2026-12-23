@@ -38,6 +38,11 @@ function resolve(value, texts, refs) {
     if ('$days' in value) return today + value.$days * DAY;
     if ('$weekday' in value) return today - ((new Date(today).getUTCDay() + 6) % 7) * DAY + value.$weekday * DAY;
     if ('$hours' in value) return today + value.$hours * 3600000;
+    if ('$year' in value) return new Date(today).getUTCFullYear() + value.$year;
+    if ('$date' in value) {
+      const [month, day] = value.$date.split('-').map(Number);
+      return Date.UTC(new Date(today).getUTCFullYear() + (value.years ?? 0), month - 1, day);
+    }
     if ('$ref' in value) return refs.get(value.$ref) ?? null;
     if (Object.keys(value).every((key) => ['es', 'gl', 'en'].includes(key))) return value[locale] ?? value.es;
     return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, resolve(item, texts, refs)]));

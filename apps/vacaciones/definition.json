@@ -1,0 +1,483 @@
+{
+  "collections": {
+    "personas": {
+      "label": "%{c.people}",
+      "icon": "users",
+      "titleField": "nombre",
+      "fields": {
+        "nombre": {
+          "type": "string",
+          "label": "%{f.name}",
+          "required": true,
+          "maxLength": 60
+        },
+        "usuario": {
+          "type": "string",
+          "format": "person",
+          "label": "%{f.user}",
+          "description": "%{f.userHint}"
+        },
+        "color": {
+          "type": "enum",
+          "label": "%{f.color}",
+          "values": [
+            "teal",
+            "sky",
+            "blue",
+            "indigo",
+            "violet",
+            "pink",
+            "rose",
+            "orange",
+            "amber",
+            "lime",
+            "green",
+            "slate"
+          ],
+          "default": "teal"
+        },
+        "computo": {
+          "type": "enum",
+          "label": "%{f.mode}",
+          "values": [
+            "%{v.natural}",
+            "%{v.working}",
+            "%{v.hours}"
+          ],
+          "valueIcons": {
+            "%{v.natural}": "calendar-days",
+            "%{v.working}": "briefcase",
+            "%{v.hours}": "clock"
+          },
+          "default": "%{v.natural}",
+          "required": true
+        },
+        "dias": {
+          "type": "number",
+          "label": "%{f.allowance}",
+          "description": "%{f.allowanceHint}",
+          "default": 30,
+          "min": 0,
+          "max": 3000,
+          "required": true
+        },
+        "horasDia": {
+          "type": "number",
+          "label": "%{f.hoursPerDay}",
+          "default": 8,
+          "min": 0.5,
+          "max": 24,
+          "showWhen": "computo == '%{v.hours}'"
+        },
+        "semana": {
+          "type": "enum",
+          "label": "%{f.week}",
+          "description": "%{f.weekHint}",
+          "values": [
+            "%{v.monFri}",
+            "%{v.monSat}",
+            "%{v.everyDay}"
+          ],
+          "default": "%{v.monFri}"
+        },
+        "devengo": {
+          "type": "enum",
+          "label": "%{f.accrual}",
+          "description": "%{f.accrualHint}",
+          "values": [
+            "%{v.yearly}",
+            "%{v.monthly}"
+          ],
+          "default": "%{v.yearly}"
+        },
+        "alta": {
+          "type": "datetime",
+          "format": "date",
+          "label": "%{f.start}",
+          "description": "%{f.startHint}"
+        },
+        "asuntos": {
+          "type": "number",
+          "label": "%{f.personalDays}",
+          "description": "%{f.personalDaysHint}",
+          "default": 0,
+          "min": 0,
+          "max": 60
+        },
+        "empresa": {
+          "type": "number",
+          "label": "%{f.companyDays}",
+          "description": "%{f.companyDaysHint}",
+          "default": 0,
+          "min": 0,
+          "max": 60
+        }
+      },
+      "search": [
+        "nombre"
+      ]
+    },
+    "anios": {
+      "label": "%{c.years}",
+      "icon": "calendar-range",
+      "titleField": "anio",
+      "fields": {
+        "persona": {
+          "type": "relation",
+          "label": "%{f.person}",
+          "collection": "personas",
+          "required": true
+        },
+        "anio": {
+          "type": "integer",
+          "label": "%{f.year}",
+          "required": true,
+          "min": 2000,
+          "max": 2100
+        },
+        "dias": {
+          "type": "number",
+          "label": "%{f.yearAllowance}",
+          "description": "%{f.yearAllowanceHint}",
+          "min": 0,
+          "max": 3000
+        },
+        "arrastre": {
+          "type": "number",
+          "label": "%{f.carry}",
+          "description": "%{f.carryHint}",
+          "default": 0,
+          "min": 0,
+          "max": 3000
+        },
+        "caduca": {
+          "type": "datetime",
+          "format": "date",
+          "label": "%{f.carryUntil}",
+          "description": "%{f.carryUntilHint}"
+        },
+        "ajuste": {
+          "type": "number",
+          "label": "%{f.adjust}",
+          "description": "%{f.adjustHint}",
+          "default": 0,
+          "min": -3000,
+          "max": 3000
+        },
+        "motivo": {
+          "type": "string",
+          "label": "%{f.adjustReason}",
+          "maxLength": 120
+        }
+      }
+    },
+    "ausencias": {
+      "label": "%{c.absences}",
+      "icon": "calendar-days",
+      "titleField": "nombre",
+      "fields": {
+        "persona": {
+          "type": "relation",
+          "label": "%{f.person}",
+          "collection": "personas",
+          "required": true
+        },
+        "tipo": {
+          "type": "enum",
+          "label": "%{f.kind}",
+          "values": [
+            "%{v.vacation}",
+            "%{v.personal}",
+            "%{v.company}",
+            "%{v.holiday}",
+            "%{v.absence}",
+            "%{v.other}"
+          ],
+          "valueColors": {
+            "%{v.vacation}": "teal",
+            "%{v.personal}": "violet",
+            "%{v.company}": "indigo",
+            "%{v.holiday}": "amber",
+            "%{v.absence}": "rose",
+            "%{v.other}": "slate"
+          },
+          "valueIcons": {
+            "%{v.vacation}": "tree-palm",
+            "%{v.personal}": "coffee",
+            "%{v.company}": "building",
+            "%{v.holiday}": "party-popper",
+            "%{v.absence}": "stethoscope",
+            "%{v.other}": "circle-dot"
+          },
+          "default": "%{v.vacation}",
+          "required": true
+        },
+        "nombre": {
+          "type": "string",
+          "label": "%{f.label}",
+          "description": "%{f.labelHint}",
+          "maxLength": 80
+        },
+        "inicio": {
+          "type": "datetime",
+          "format": "date",
+          "label": "%{f.from}",
+          "required": true
+        },
+        "fin": {
+          "type": "datetime",
+          "format": "date",
+          "label": "%{f.to}",
+          "required": true
+        },
+        "medio": {
+          "type": "enum",
+          "label": "%{f.half}",
+          "values": [
+            "%{v.fullDay}",
+            "%{v.morning}",
+            "%{v.afternoon}"
+          ],
+          "default": "%{v.fullDay}"
+        },
+        "horas": {
+          "type": "number",
+          "label": "%{f.hours}",
+          "description": "%{f.hoursHint}",
+          "min": 0,
+          "max": 2000
+        },
+        "estado": {
+          "type": "enum",
+          "label": "%{f.status}",
+          "values": [
+            "%{v.planned}",
+            "%{v.confirmed}"
+          ],
+          "valueColors": {
+            "%{v.planned}": "amber",
+            "%{v.confirmed}": "green"
+          },
+          "valueIcons": {
+            "%{v.planned}": "hourglass",
+            "%{v.confirmed}": "calendar-check"
+          },
+          "default": "%{v.confirmed}"
+        },
+        "notas": {
+          "type": "text",
+          "label": "%{f.notes}",
+          "maxLength": 1000
+        }
+      },
+      "search": [
+        "nombre",
+        "tipo",
+        "persona"
+      ]
+    },
+    "calendario": {
+      "label": "%{c.calendar}",
+      "icon": "party-popper",
+      "titleField": "nombre",
+      "fields": {
+        "nombre": {
+          "type": "string",
+          "label": "%{f.name}",
+          "required": true,
+          "maxLength": 80
+        },
+        "fecha": {
+          "type": "datetime",
+          "format": "date",
+          "label": "%{f.date}",
+          "required": true
+        },
+        "tipo": {
+          "type": "enum",
+          "label": "%{f.dayKind}",
+          "description": "%{f.dayKindHint}",
+          "values": [
+            "%{v.dayHoliday}",
+            "%{v.dayFree}",
+            "%{v.dayClosed}"
+          ],
+          "valueColors": {
+            "%{v.dayHoliday}": "amber",
+            "%{v.dayFree}": "indigo",
+            "%{v.dayClosed}": "teal"
+          },
+          "valueIcons": {
+            "%{v.dayHoliday}": "party-popper",
+            "%{v.dayFree}": "gift",
+            "%{v.dayClosed}": "building"
+          },
+          "default": "%{v.dayHoliday}",
+          "required": true
+        }
+      },
+      "search": [
+        "nombre"
+      ]
+    }
+  },
+  "views": [
+    {
+      "id": "mis",
+      "type": "custom",
+      "label": "%{views.mine}",
+      "icon": "tree-palm",
+      "module": "mis",
+      "include": [
+        "base"
+      ]
+    },
+    {
+      "id": "equipo",
+      "type": "custom",
+      "label": "%{views.team}",
+      "icon": "users",
+      "module": "equipo",
+      "include": [
+        "base"
+      ]
+    },
+    {
+      "id": "ajustes",
+      "type": "custom",
+      "label": "%{views.settings}",
+      "icon": "settings-2",
+      "module": "ajustes",
+      "include": [
+        "base"
+      ]
+    },
+    {
+      "id": "todas",
+      "type": "table",
+      "label": "%{views.all}",
+      "icon": "list",
+      "collection": "ausencias",
+      "order": "-inicio",
+      "columns": [
+        "inicio",
+        "fin",
+        "persona",
+        "tipo",
+        "nombre",
+        "estado"
+      ],
+      "filters": [
+        "tipo",
+        "persona",
+        "estado"
+      ]
+    }
+  ],
+  "computed": [
+    {
+      "id": "fuera",
+      "label": "%{computed.outToday}",
+      "expression": "count(ausencias, inicio <= today() && fin >= today())"
+    }
+  ],
+  "card": {
+    "kind": "computed",
+    "computed": "fuera",
+    "label": "%{card}"
+  },
+  "roles": {
+    "responsable": {
+      "label": "%{roles.manager}",
+      "description": "%{roles.manager.hint}",
+      "color": "teal",
+      "icon": "user-round",
+      "collections": {
+        "*": {
+          "read": "all",
+          "create": "all",
+          "update": "all",
+          "delete": "all"
+        }
+      },
+      "views": "*"
+    },
+    "miembro": {
+      "label": "%{roles.member}",
+      "description": "%{roles.member.hint}",
+      "color": "sky",
+      "icon": "users",
+      "collections": {
+        "personas": {
+          "read": "all",
+          "create": "all",
+          "update": "own",
+          "delete": "own"
+        },
+        "anios": {
+          "read": "all",
+          "create": "all",
+          "update": "own",
+          "delete": "own"
+        },
+        "ausencias": {
+          "read": "all",
+          "create": "all",
+          "update": "own",
+          "delete": "own"
+        },
+        "calendario": {
+          "read": "all"
+        }
+      },
+      "views": "*"
+    },
+    "consulta": {
+      "label": "%{roles.viewer}",
+      "description": "%{roles.viewer.hint}",
+      "color": "slate",
+      "icon": "calendar-days",
+      "collections": {
+        "*": {
+          "read": "all"
+        }
+      },
+      "views": [
+        "equipo",
+        "todas"
+      ]
+    }
+  },
+  "navigation": "bottom",
+  "style": {
+    "tokens": {
+      "accent": "teal",
+      "radius": "large",
+      "header": "hero",
+      "surface": "solid"
+    }
+  },
+  "code": [
+    {
+      "id": "base",
+      "name": "%{code.base}",
+      "file": "code/base.js",
+      "strings": true
+    },
+    {
+      "id": "mis",
+      "name": "%{code.mine}",
+      "file": "code/mis.js"
+    },
+    {
+      "id": "equipo",
+      "name": "%{code.team}",
+      "file": "code/equipo.js"
+    },
+    {
+      "id": "ajustes",
+      "name": "%{code.settings}",
+      "file": "code/ajustes.js"
+    }
+  ]
+}

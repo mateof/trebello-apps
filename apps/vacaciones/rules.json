@@ -1,0 +1,33 @@
+[
+  {
+    "id": "nueva",
+    "spec": {
+      "name": "%{rules.new.name}",
+      "enabled": true,
+      "trigger": { "kind": "record", "collection": "ausencias", "on": ["create"] },
+      "recipients": { "owner": true, "roles": ["responsable"] },
+      "template": { "title": "%{rules.new.title}", "body": "%{rules.new.body}" },
+      "groupMinutes": 30
+    }
+  },
+  {
+    "id": "empieza",
+    "spec": {
+      "name": "%{rules.starts.name}",
+      "enabled": true,
+      "trigger": { "kind": "date", "collection": "ausencias", "field": "inicio", "offsetMinutes": -600, "when": "tipo == '%{v.vacation}'" },
+      "recipients": { "author": true },
+      "template": { "title": "%{rules.starts.title}", "body": "%{rules.starts.body}" }
+    }
+  },
+  {
+    "id": "arrastre",
+    "spec": {
+      "name": "%{rules.carry.name}",
+      "enabled": true,
+      "trigger": { "kind": "date", "collection": "anios", "field": "caduca", "offsetMinutes": -43200, "when": "arrastre > 0" },
+      "recipients": { "author": true },
+      "template": { "title": "%{rules.carry.title}", "body": "%{rules.carry.body}" }
+    }
+  }
+]
