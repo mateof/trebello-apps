@@ -140,6 +140,22 @@
             "%{v.dec31}"
           ],
           "default": "%{v.noDeadline}"
+        },
+        "municipio": {
+          "type": "string",
+          "label": "%{f.town}",
+          "description": "%{f.townHint}",
+          "maxLength": 10
+        },
+        "municipioNombre": {
+          "type": "string",
+          "label": "%{f.townName}",
+          "maxLength": 120
+        },
+        "municipioRuta": {
+          "type": "string",
+          "label": "%{f.townPath}",
+          "maxLength": 200
         }
       },
       "search": [
@@ -356,11 +372,113 @@
           },
           "default": "%{v.dayHoliday}",
           "required": true
+        },
+        "municipio": {
+          "type": "string",
+          "label": "%{f.town}",
+          "description": "%{f.dayTownHint}",
+          "maxLength": 10
+        },
+        "municipioNombre": {
+          "type": "string",
+          "label": "%{f.townName}",
+          "maxLength": 120
+        },
+        "origen": {
+          "type": "string",
+          "label": "%{f.source}",
+          "maxLength": 200
+        },
+        "enlace": {
+          "type": "string",
+          "format": "url",
+          "label": "%{f.sourceUrl}",
+          "maxLength": 500
         }
       },
       "search": [
-        "nombre"
+        "nombre",
+        "municipioNombre"
       ]
+    },
+    "importaciones": {
+      "label": "%{c.imports}",
+      "icon": "download",
+      "titleField": "municipio",
+      "fields": {
+        "anio": {
+          "type": "integer",
+          "label": "%{f.year}",
+          "required": true,
+          "min": 2000,
+          "max": 2100
+        },
+        "ccaa": {
+          "type": "string",
+          "label": "%{f.region}",
+          "required": true,
+          "maxLength": 10
+        },
+        "provincia": {
+          "type": "string",
+          "label": "%{f.province}",
+          "required": true,
+          "maxLength": 80
+        },
+        "municipio": {
+          "type": "string",
+          "label": "%{f.town}",
+          "required": true,
+          "maxLength": 120
+        },
+        "persona": {
+          "type": "relation",
+          "label": "%{f.person}",
+          "collection": "personas"
+        },
+        "estado": {
+          "type": "enum",
+          "label": "%{f.status}",
+          "values": [
+            "%{v.importPending}",
+            "%{v.importDone}",
+            "%{v.importError}"
+          ],
+          "valueColors": {
+            "%{v.importPending}": "amber",
+            "%{v.importDone}": "green",
+            "%{v.importError}": "rose"
+          },
+          "default": "%{v.importPending}"
+        },
+        "mensaje": {
+          "type": "text",
+          "label": "%{f.message}",
+          "maxLength": 1000
+        },
+        "sugerencias": {
+          "type": "array",
+          "of": "string",
+          "label": "%{f.suggestions}",
+          "maxLength": 12
+        },
+        "ine": {
+          "type": "string",
+          "label": "%{f.ine}",
+          "maxLength": 10
+        },
+        "nombre": {
+          "type": "string",
+          "label": "%{f.townName}",
+          "maxLength": 120
+        },
+        "creados": {
+          "type": "integer",
+          "label": "%{f.created}",
+          "min": 0,
+          "max": 1000
+        }
+      }
     }
   },
   "views": [
@@ -470,6 +588,10 @@
         },
         "calendario": {
           "read": "all"
+        },
+        "importaciones": {
+          "read": "own",
+          "create": "all"
         }
       },
       "views": "*"
@@ -520,6 +642,46 @@
       "id": "ajustes",
       "name": "%{code.settings}",
       "file": "code/ajustes.js"
+    },
+    {
+      "id": "festivos",
+      "name": "%{code.import}",
+      "file": "code/festivos.js",
+      "strings": true
+    }
+  ],
+  "tasks": [
+    {
+      "id": "festivos",
+      "name": "%{task.import}",
+      "description": "%{task.importHint}",
+      "module": "festivos",
+      "triggers": {
+        "manual": true
+      },
+      "grant": {
+        "collections": {
+          "importaciones": {
+            "read": "all",
+            "update": "all"
+          },
+          "calendario": {
+            "read": "all",
+            "create": "all"
+          },
+          "personas": {
+            "read": "all",
+            "update": "all"
+          }
+        }
+      },
+      "hosts": [
+        "calendariosnacionales.com"
+      ],
+      "runRoles": [
+        "responsable",
+        "miembro"
+      ]
     }
   ]
 }
