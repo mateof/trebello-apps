@@ -146,7 +146,7 @@
         "persona": {
           "$ref": "lucia"
         },
-        "tipo": "%{v.personal}",
+        "tipo": "%{v.permit}",
         "inicio": {
           "$days": -120
         },
@@ -155,11 +155,7 @@
         },
         "medio": "%{v.fullDay}",
         "estado": "%{v.confirmed}",
-        "nombre": {
-          "es": "Mudanza",
-          "gl": "Mudanza",
-          "en": "Moving house"
-        }
+        "permiso": "%{v.permMove}"
       }
     },
     {
@@ -484,6 +480,28 @@
           "es": "Ruta por Asturias",
           "gl": "Ruta por Asturias",
           "en": "Asturias road trip"
+        }
+      }
+    },
+    {
+      "collection": "ausencias",
+      "data": {
+        "persona": {
+          "$ref": "lucia"
+        },
+        "tipo": "%{v.sick}",
+        "inicio": {
+          "$days": -182
+        },
+        "fin": {
+          "$days": -179
+        },
+        "medio": "%{v.fullDay}",
+        "estado": "%{v.confirmed}",
+        "nombre": {
+          "es": "Gripe",
+          "gl": "Gripe",
+          "en": "Flu"
         }
       }
     },

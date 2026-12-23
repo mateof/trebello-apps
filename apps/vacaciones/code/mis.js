@@ -91,6 +91,8 @@ function tiles(bal) {
     const caption = bal.carryLost > 0 ? fill(T.carryLost, { n: num(bal.carryLost) }) : bal.carryUntil ? fill(T.carryUntil, { n: num(bal.carryLeft), date: fmtDay.format(bal.carryUntil) }) : T.carryNoLimit;
     out.push(el('div', { class: 'vc-tile', style: `--vc-c:${colorVar('sky')}` }, el('div', { class: 'vc-row' }, el('span', { class: 'vc-ic' }, icon('rotate-ccw', 17)), el('span', { style: 'font-size:.85rem;font-weight:600' }, fill(T.carryFromYear, { year: year - 1 }))), el('b', {}, num(bal.carry)), el('small', {}, [bal.carrySource === 'auto' ? T.carryAutoNote : null, caption].filter(Boolean).join(' · '))));
   }
+  if (bal.byKind.permiso > 0) out.push(tile('permiso', num(bal.byKind.permiso), Object.entries(bal.permits).map(([key, value]) => `${V.permiso[key] ?? key} ${num(value)}`).join(' · '), null));
+  if (bal.byKind.baja > 0) out.push(tile('baja', num(bal.byKind.baja), bal.sickReturned > 0 ? fill(T.sickReturnedShort, { n: amount(bal.sickReturned, bal.unit) }) : T.sickNaturalDays, null));
   for (const kind of ['festivo', 'ausencia', 'otro']) if (bal.byKind[kind] > 0) out.push(tile(kind, num(bal.byKind[kind]), plural(bal.byKind[kind], T.dayOne, T.dayMany), null));
   if (bal.closed > 0) out.push(el('div', { class: 'vc-tile', style: `--vc-c:${colorVar('teal')}` }, el('div', { class: 'vc-row' }, el('span', { class: 'vc-ic' }, icon('building', 17)), el('span', { style: 'font-size:.85rem;font-weight:600' }, V.dia.cierre)), el('b', {}, num(bal.closed)), el('small', {}, T.closedCaption)));
   return out.length ? el('div', { class: 'vc-tiles' }, out) : null;
@@ -102,12 +104,14 @@ function alerts(bal) {
   if (bal.remaining < 0) out.push(el('div', { class: 'vc-alert', style: `--vc-c:var(--t-danger)` }, icon('triangle-alert'), el('span', {}, fill(T.overBy, { n: amount(-bal.remaining, bal.unit) }))));
   if (bal.carryLeft > 0 && bal.carryUntil && bal.carryUntil - today <= 60 * DAY) out.push(el('div', { class: 'vc-alert' }, icon('hourglass'), el('span', {}, fill(T.carrySoon, { n: amount(bal.carryLeft, bal.unit), date: fmtDayLong.format(bal.carryUntil) }))));
   if (bal.settings.accrual === 'mensual' && year === thisYear && bal.used > bal.generated + bal.carry + bal.adjust) out.push(el('div', { class: 'vc-alert' }, icon('triangle-alert'), el('span', {}, fill(T.aheadOfAccrual, { n: amount(bal.used - bal.generated - bal.carry - bal.adjust, bal.unit) }))));
+  if (bal.sickReturned > 0) out.push(el('div', { class: 'vc-alert', style: `--vc-c:${colorVar('rose')}` }, icon('thermometer'), el('span', {}, fill(T.sickReturnedAlert, { n: amount(bal.sickReturned, bal.unit) }))));
+  if (bal.forceUsed > PERMITS.fuerza.yearCap) out.push(el('div', { class: 'vc-alert', style: `--vc-c:var(--t-danger)` }, icon('siren'), el('span', {}, fill(T.forceOver, { used: num(bal.forceUsed), cap: PERMITS.fuerza.yearCap }))));
   if (bal.prorated) out.push(el('div', { class: 'vc-alert', style: `--vc-c:var(--t-accent)` }, icon('calculator'), el('span', {}, fill(T.proratedNote, { n: amount(bal.base, bal.unit), date: fmtDayYear.format(bal.settings.start) }))));
   return out;
 }
 
 function entryRow(persona, item) {
-  const { entry, info, total } = item;
+  const { entry, info, total, returned } = item;
   const meta = KINDS[info.kind] ?? KINDS.otro;
   const unit = unitOf(settingsOf(persona), info.kind);
   const editable = canEditEntry(data, entry);
@@ -115,7 +119,7 @@ function entryRow(persona, item) {
     'button',
     { type: 'button', class: `vc-item${info.planned ? ' vc-plan' : ''}`, style: `--vc-c:${colorVar(meta.color)}`, onclick: () => (editable ? entrySheet(data, { persona, entry }) : trebello.ui.openRecord ? trebello.ui.openRecord('ausencias', entry.id) : null) },
     el('span', { class: 'vc-ic' }, icon(meta.icon, 20)),
-    el('span', { class: 'vc-grow' }, el('div', { class: 'vc-t' }, entryTitle(entry, info)), el('div', { class: 'vc-s' }, [rangeText(info.start, info.end), info.half !== 'completo' ? V.medio[info.half] : null, info.planned ? V.estado.prevista : null, elsewhere(persona, entry, total)].filter(Boolean).join(' · '))),
+    el('span', { class: 'vc-grow' }, el('div', { class: 'vc-t' }, entryTitle(entry, info)), el('div', { class: 'vc-s' }, [rangeText(info.start, info.end), info.half !== 'completo' ? V.medio[info.half] : null, info.planned ? V.estado.prevista : null, returned > 0 ? fill(T.returnedBySick, { n: amount(returned, unit) }) : null, elsewhere(persona, entry, total)].filter(Boolean).join(' · '))),
     el('span', { class: 'vc-n' }, amount(total, unit), relativeText(info.start, info.end) ? el('small', {}, relativeText(info.start, info.end)) : null),
   );
   if (!editable) return row;
@@ -308,7 +312,17 @@ async function render() {
   const pastList = past.length ? el('t-accordion', {}, el('div', { 'data-title': fill(T.pastN, { n: past.length }), 'data-icon': 'calendar-check' }, el('div', { class: 'vc-list' }, past.map((item) => entryRow(persona, item))))) : null;
   content.replaceChildren(
     ...[
-      el('section', { class: 'vc', style: 'gap:.75rem;padding:0' }, personPicker(), sticky, balanceCard(persona, bal)),
+      el(
+        'section',
+        { class: 'vc', style: 'gap:.75rem;padding:0' },
+        personPicker(),
+        sticky,
+        balanceCard(persona, bal),
+        toolsRow(
+          toolButton('calendar-arrow-down', T.exportMine, () => exportIcs(data, [persona], false, fill(T.icsMineName, { name: persona.data.nombre }))),
+          toolButton('printer', fill(T.printYear, { year }), () => printSummary(data, [persona], year, false)),
+        ),
+      ),
       ...alerts(bal),
       tiles(bal),
       el('section', { class: 'vc', style: 'gap:.6rem;padding:0' }, el('h3', {}, year >= thisYear ? T.upcoming : T.thisYear), list),
