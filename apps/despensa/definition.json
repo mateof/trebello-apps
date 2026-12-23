@@ -97,5 +97,16 @@
     { "id": "caducados", "label": "%{computed.expired}", "expression": "count(productos, cantidad > 0 && caduca != null && caduca < today())" },
     { "id": "bajo", "label": "%{computed.low}", "expression": "count(productos, minimo > 0 && cantidad <= minimo)" }
   ],
-  "card": { "kind": "computed", "computed": "semana", "label": "%{card}" }
+  "card": { "kind": "computed", "computed": "semana", "label": "%{card}" },
+  "agent": {
+    "description": "%{agent.description}",
+    "instructions": "Pantry: what is at home, where it is and when it expires.\nproductos: nombre, ubicacion (pantry, fridge, freezer, bathroom or elsewhere), cantidad, unidad, minimo (restock when cantidad reaches it), caduca, abierto, foto, notas.\nPrefer the declared actions: usar takes one away, abrir marks it opened, gastado sets cantidad to 0, comprado clears abierto; after comprado, update cantidad and caduca with what was bought.\nRunning low means minimo > 0 and cantidad <= minimo. Expired means caduca is before today and cantidad > 0.\nBefore adding a product, look for one with the same name and place and update its cantidad instead of creating a duplicate.\nShow the changes and ask before touching more than three products at once.\nDo not judge whether expired food is safe to eat; just say how long ago it expired.\nDatetimes are epoch milliseconds; fields with format date hold UTC midnight of their day. Speak to the person in their local time and language.\nOption fields store the exact values that trebello_describe_app lists, in the language the app was installed in: copy them, never translate them.",
+    "skills": [
+      { "id": "expiring", "label": "%{agent.skill.expiring.label}", "prompt": "%{agent.skill.expiring.prompt}", "icon": "alarm-clock" },
+      { "id": "restock", "label": "%{agent.skill.restock.label}", "prompt": "%{agent.skill.restock.prompt}", "icon": "shopping-cart" },
+      { "id": "shopping", "label": "%{agent.skill.shopping.label}", "prompt": "%{agent.skill.shopping.prompt}", "icon": "package-plus" },
+      { "id": "summary", "label": "%{agent.skill.summary.label}", "prompt": "%{agent.skill.summary.prompt}", "icon": "refrigerator" }
+    ],
+    "tools": "write"
+  }
 }

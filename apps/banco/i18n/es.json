@@ -2,7 +2,7 @@
   "name": "Cuentas del banco",
   "summary": "Los movimientos y el saldo de tus cuentas de ING, Openbank y otros bancos, con categorías y gráficas de en qué se va el dinero.",
   "description": "## Para qué sirve\nPara ver juntos los movimientos de tus cuentas, saber en qué se va el dinero cada mes y enterarte de los gastos grandes, sin abrir la app de cada banco.\n\n## Lo que verás\n- **Movimientos**: todos, del más reciente al más antiguo, con su categoría. Filtra por categoría o por cuenta y añade notas.\n- **Gastos**: saldo total, gasto por categoría y gastos e ingresos de cada mes.\n- **Cuentas**: saldo e IBAN de cada cuenta.\n- **Categorías**: reglas como «si el concepto contiene MERCADONA, es Supermercado». Se aplican a los movimientos nuevos.\n\n## Avisos\n- Cada gasto de 200 € o más.\n- Una semana antes de que caduque el permiso del banco.\n\n## Lo que necesita\nUna conexión **Banco (Enable Banking)**: es gratis para uso personal y vale para ING, Openbank y otros bancos europeos. En Administración, Conexiones, tienes los pasos; después elígela en la administración de la app.\n\nLa primera sincronización trae el historial más largo que dé el banco (si son muchos movimientos, termina en las siguientes). Después se actualiza a las 7, a las 13 y a las 19. El banco pide renovar el permiso como mucho cada 180 días.\n\nSon datos delicados: comparte la app solo con quien deba verlos.",
-  "changes": "Primera versión.",
+  "changes": "Un asistente que conoce la app: pregúntale o pídele que apunte cosas por ti, con atajos para lo más habitual.",
   "t": {
     "c.accounts": "Cuentas",
     "c.moves": "Movimientos",
@@ -51,7 +51,18 @@
     "w.balance": "Saldo total",
     "w.byCategory": "Gasto por categoría",
     "w.incomeByMonth": "Ingresos por mes",
-    "w.spentByMonth": "Gastos por mes"
+    "w.spentByMonth": "Gastos por mes",
+    "agent.description": "Te explica en qué se va el dinero, revisa las categorías de los movimientos y crea reglas para que se pongan solas.",
+    "agent.skill.month.label": "Gasto del mes",
+    "agent.skill.month.prompt": "¿Cuánto he gastado este mes y en qué categorías? Compáralo con el mes pasado.",
+    "agent.skill.uncategorised.label": "Ordenar categorías",
+    "agent.skill.uncategorised.prompt": "Busca los movimientos de los últimos 30 días en «Otros» o sin categoría y propón una para cada uno. No cambies nada hasta que te lo confirme.",
+    "agent.skill.rule.label": "Crear una regla",
+    "agent.skill.rule.prompt": "Mira los movimientos que se repiten y propón reglas para que se categoricen solos.",
+    "agent.skill.big.label": "Cargos grandes",
+    "agent.skill.big.prompt": "Enséñame los cargos de más de 100 € de los últimos dos meses.",
+    "agent.skill.balances.label": "Saldo de las cuentas",
+    "agent.skill.balances.prompt": "¿Qué saldo tiene cada cuenta y cuándo se actualizó por última vez?"
   },
   "ui": {
     "account": "Cuenta",

@@ -2,7 +2,7 @@
   "name": "Vacacións",
   "summary": "Cada persoa leva as súas vacacións, asuntos propios e ausencias, e todo o equipo ve quen libra cada día.",
   "description": "## Para que serve\nPara que cada persoa saiba cantos días lle quedan e para que o equipo vexa dunha ollada quen está fóra, sen follas de cálculo.\n\n## O que verás\n- **As miñas vacacións**: os días que che quedan en grande, o gozado e o apuntado, os teus asuntos propios e días de empresa, os días arrastrados do ano anterior, o próximo e todo o teu ano nun calendario. Esvara unha ausencia para editala ou borrala, ou toca un día para apuntalo.\n- **Equipo**: un cadrante por meses cunha fila por persoa, o ano enteiro cos días de máis xente fóra e unha lista do que vén. Cantos faltan hoxe e a próxima semana.\n- **Axustes**: como contas as túas vacacións, os días de cada ano, o que arrastras e os festivos e días de empresa comúns.\n- **Todas**: a táboa con todas as ausencias, con filtros.\n\n## Cada persoa, á súa maneira\nCada persoa escolle como se contan as súas vacacións:\n- **Días naturais**, por exemplo os 30 do Estatuto dos Traballadores.\n- **Días laborables**, por exemplo 22 ou 23 de luns a venres, ou 26 de luns a sábado.\n- **Horas**, para quendas ou xornadas irregulares.\n\nTamén podes indicar se se xeran cada mes, prorratear o primeiro ano desde a data de alta e sumar os días arrastrados do ano anterior coa súa data límite. Ademais podes levar asuntos propios, días de empresa, festivos locais, ausencias e outros, cada un co seu nome.\n\n## Festivos do teu concello\nEn Axustes escolles comunidade, provincia e concello, e a app trae de [Calendarios Nacionales](https://calendariosnacionales.com/es/api/) os festivos nacionais, autonómicos e locais do ano, cada un co seu boletín oficial. Cada persoa desconta só os do seu concello. Para isto a app conéctase a calendariosnacionales.com, e quen leva Trebello ten que aceptalo ao instalala. Tamén podes importar un ficheiro CSV, iCalendar ou JSON: lese no teu dispositivo e non sae del.\n\n## Permisos e baixas\nApunta os permisos retribuídos do Estatuto dos Traballadores (matrimonio, familiar enfermo, falecemento, mudanza, forza maior...) e a app propón a súa duración. Se causas baixa durante as vacacións, eses días non se descontan.\n\n## Exportar, imprimir e Google Calendar\nDescarga os teus días ou os do equipo nun .ics, imprime ou garda en PDF o resumo do ano e, se quen leva Trebello conecta Google Calendar, os días envíanse sós ao teu calendario.\n\n## Avisos\n- A quen leva a app, cando alguén apunta días.\n- A cada persoa, o día antes de empezar as súas vacacións.\n- Un mes antes de que caduquen os días arrastrados.\n\n## Para empezar\nCompártea co teu equipo co rol **Membro**: cada persoa configura as súas vacacións a primeira vez que entra. Quen leve o calendario, co rol **Responsable**, engade os festivos desde Axustes (os nacionais cun toque).",
-  "changes": "O formulario só amosa o que ten sentido para cada tipo de día. Ao tocar un festivo no calendario ves o seu nome, o seu ámbito e o seu boletín. Arriba aparece «Un día coma hoxe» co santo do día: ao tocalo ves os acontecementos históricos dese día e o santoral, desde a Wikipedia.",
+  "changes": "Un asistente que coñece a app: pregúntalle ou pídelle que apunte cousas por ti, con atallos para o máis habitual.",
   "t": {
     "c.imports": "Importacións de festivos",
     "f.town": "Concello",
@@ -174,7 +174,18 @@
     "f.events": "Un día coma hoxe",
     "f.language": "Idioma",
     "task.history": "Santoral e efemérides",
-    "task.historyHint": "Cada mañá trae da Wikipedia o santoral e o que pasou un día coma hoxe, para hoxe e os dous días seguintes."
+    "task.historyHint": "Cada mañá trae da Wikipedia o santoral e o que pasou un día coma hoxe, para hoxe e os dous días seguintes.",
+    "agent.description": "Diche cantos días che quedan e quen falta, e axúdache a apuntar vacacións e ausencias sen coincidir con ninguén.",
+    "agent.skill.balance.label": "Os meus días",
+    "agent.skill.balance.prompt": "Cantos días de vacacións e asuntos propios me quedan este ano, máis ou menos?",
+    "agent.skill.away.label": "Quen falta",
+    "agent.skill.away.prompt": "Quen está fóra esta semana e a que vén?",
+    "agent.skill.request.label": "Apuntar días",
+    "agent.skill.request.prompt": "Quero collerme uns días de vacacións: axúdame a apuntalos e dime se coincido con alguén.",
+    "agent.skill.holidays.label": "Festivos",
+    "agent.skill.holidays.prompt": "Que festivos quedan este ano no meu calendario?",
+    "agent.skill.month.label": "O mes do equipo",
+    "agent.skill.month.prompt": "Resúmeme o mes que vén: quen falta cada día e que días hai pouca xente."
   },
   "ui": {
     "accrual": "Cando se teñen",

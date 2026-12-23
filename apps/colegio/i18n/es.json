@@ -2,7 +2,7 @@
   "name": "Colegio",
   "summary": "Horario, extraescolares, autorizaciones, deberes y material de cada peque.",
   "description": "## Para qué sirve\nPara organizar el cole y las extraescolares de cada peque: horario, quién lleva y quién recoge, y todo lo que hay que firmar, estudiar, llevar o pagar.\n\n## Lo que verás\n- **Pendientes** del peque que elijas arriba, por fecha.\n- **Semana**: su horario en una columna por día, con quién recoge.\n- **Calendario**: las fechas de todos los peques.\n- **Extraescolares**: actividades, horarios y cuotas en una tabla.\n- **Peques** y **Cuotas**: sus fichas y lo que cuestan las actividades.\n\n## Avisos\n- Una semana antes de cada examen, a las seis de la tarde.\n- La tarde antes de cada cosa con fecha.\n- Puedes apagarlos o cambiar cuándo saltan en los ajustes de la app, en «Avisos».\n- Los domingos a las siete, cuántas cosas quedan para la semana.\n\n## Para empezar\nCrea un peque y elígelo arriba. Añade su horario (día, hora y quién lleva y recoge) y apunta cada autorización, examen o material en cuanto llegue la nota del cole. Cuando esté hecho, pulsa «Hecho».",
-  "changes": "Aviso de examen una semana antes y el nombre del peque en los avisos.",
+  "changes": "Un asistente que conoce la app: pregúntale o pídele que apunte cosas por ti, con atajos para lo más habitual.",
   "t": {
     "focus": "Peque",
     "c.kids": "Peques",
@@ -71,6 +71,15 @@
     "f.timeHint": "Hora con el formato 17:30.",
     "rules.examWeek.name": "Examen en una semana",
     "rules.examWeek.title": "Examen de {{record.peque}} el {{record.fecha}}",
-    "rules.examWeek.body": "{{record.titulo}}. Queda una semana para preparar."
+    "rules.examWeek.body": "{{record.titulo}}. Queda una semana para preparar.",
+    "agent.description": "Te dice qué tienen los peques cada día, qué queda pendiente y apunta circulares, deberes y exámenes.",
+    "agent.skill.tomorrow.label": "¿Qué hay mañana?",
+    "agent.skill.tomorrow.prompt": "¿Qué tienen mañana los peques: clases, extraescolares, quién los lleva y quién los recoge?",
+    "agent.skill.pending.label": "Pendientes de la semana",
+    "agent.skill.pending.prompt": "¿Qué hay pendiente esta semana (autorizaciones, deberes, exámenes, pagos)? Ordénalo por fecha.",
+    "agent.skill.letter.label": "Apuntar una circular",
+    "agent.skill.letter.prompt": "Te voy a pasar una circular del cole: saca las fechas y lo que hay que hacer y apúntalo como pendientes. Enséñamelos antes de guardar.",
+    "agent.skill.fees.label": "Cuotas",
+    "agent.skill.fees.prompt": "¿Cuánto pagamos al mes en extraescolares y comedor, por peque?"
   }
 }

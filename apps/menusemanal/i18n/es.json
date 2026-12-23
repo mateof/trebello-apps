@@ -2,7 +2,7 @@
   "name": "Menú semanal",
   "summary": "Planifica las comidas y cenas de la semana, guarda tus recetas y saca la lista de la compra.",
   "description": "## Para qué sirve\nPara decidir qué se come cada día de la semana, tener tus recetas a mano y sacar la lista de la compra sin escribirla dos veces.\n\n## Lo que verás\n- **Semana**: los siete días con la comida y la cena. Toca un hueco libre para poner un plato o uno ocupado para verlo. Con las flechas pasas a otras semanas.\n- **Compra**: lo que falta, ordenado por secciones del súper, con un botón para marcarlo como comprado.\n- **Recetas**: tus recetas con foto, ingredientes y pasos.\n- **Calendario** y **Ya comprado**: el menú de todo el mes y lo que ya compraste, para volver a añadirlo con un toque.\n\n## La lista de la compra\nEl botón «Hacer la lista de la compra» junta los ingredientes de las recetas de la semana. Te deja quitar lo que ya tienes, no repite lo que ya estaba apuntado y añade el resto a «Compra».\n\n## Avisos\n- Los sábados por la mañana, cuántas cosas quedan por comprar.\n\n## Para empezar\nGuarda dos o tres recetas con sus ingredientes, uno por línea. Después ve a «Semana», rellena los huecos y elige la receta de cada plato.",
-  "changes": "Capturas de pantalla y una descripción más completa.",
+  "changes": "Un asistente que conoce la app: pregúntale o pídele que apunte cosas por ti, con atajos para lo más habitual.",
   "t": {
     "c.recipes": "Recetas",
     "c.menu": "Menú",
@@ -57,7 +57,16 @@
     "code.week": "Semana",
     "rules.saturday.name": "Recordatorio de la compra",
     "rules.saturday.title": "Lista de la compra: {{count}}",
-    "rules.saturday.body": "Repasa lo que falta en {{app.name}}."
+    "rules.saturday.body": "Repasa lo que falta en {{app.name}}.",
+    "agent.description": "Planifica las comidas y cenas con tus recetas, guarda recetas nuevas y hace la lista de la compra.",
+    "agent.skill.plan.label": "Planificar la semana",
+    "agent.skill.plan.prompt": "Planifica las comidas y cenas de la semana que viene con mis recetas, sin repetir plato. Enséñamelo antes de guardarlo.",
+    "agent.skill.shopping.label": "Lista de la compra",
+    "agent.skill.shopping.prompt": "Añade a la lista de la compra lo que hace falta para el menú de esta semana, sin repetir lo que ya está apuntado.",
+    "agent.skill.today.label": "¿Qué comemos hoy?",
+    "agent.skill.today.prompt": "¿Qué hay hoy para comer y para cenar? Si tiene receta, dime los pasos.",
+    "agent.skill.recipe.label": "Guardar una receta",
+    "agent.skill.recipe.prompt": "Te voy a pasar una receta: guárdala con sus ingredientes, pasos, raciones y tiempo."
   },
   "ui": {
     "weekOf": "Semana del {date}",

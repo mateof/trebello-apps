@@ -2,7 +2,7 @@
   "name": "Aniversarios e agasallos",
   "summary": "Aniversarios, celebracións e ideas de agasallo de cada persoa, para non repetir e non chegar tarde.",
   "description": "## Para que serve\nPara que non se che pase ningún aniversario nin celebración e ter sempre a man ideas de agasallo, sen repetir o doutros anos.\n\n## O que verás\n- **Próximos**: as datas que veñen, por orde.\n- **Calendario**: todas as datas do ano.\n- **Ideas**: un taboleiro de agasallos de «Idea» a «Mercado» e «Agasallado».\n- **Galería** e **Xa agasallado**: as ideas con foto e o que deches outros anos.\n- **Gasto**: o mercado pendente de dar e o gastado por ano.\n\n## Avisos\n- Unha semana antes de cada data, cos seus gustos para inspirarte.\n- O mesmo día, para que non esquezas felicitar.\n\n## Para comezar\nEngade a cada persoa coa súa próxima data, os seus gustos e as súas tallas. Garda ideas cando se che ocorran. Despois de felicitar, preme «Ata o ano que vén» e a data pasa ao ano seguinte.",
-  "changes": "Capturas de pantalla e unha descrición máis completa.",
+  "changes": "Un asistente que coñece a app: pregúntalle ou pídelle que apunte cousas por ti, con atallos para o máis habitual.",
   "t": {
     "c.people": "Persoas",
     "c.ideas": "Agasallos",
@@ -54,6 +54,15 @@
     "rules.week.body": "É o {{record.proximo}}. Gustos: {{record.gustos}}",
     "rules.today.name": "O mesmo día",
     "rules.today.title": "Hoxe: {{record.ocasion}} de {{record.nombre}}",
-    "rules.today.body": "Non esquezas felicitar."
+    "rules.today.body": "Non esquezas felicitar.",
+    "agent.description": "Lémbrache as próximas datas, propón agasallos sen repetir e leva a conta do gastado.",
+    "agent.skill.upcoming.label": "Próximas datas",
+    "agent.skill.upcoming.prompt": "Que aniversarios e datas importantes hai nos próximos 30 días?",
+    "agent.skill.ideas.label": "Ideas de agasallo",
+    "agent.skill.ideas.prompt": "Dáme ideas de agasallo para a próxima persoa que celebra algo, segundo os seus gustos, o seu orzamento e o que xa lle regalamos.",
+    "agent.skill.spent.label": "O gastado",
+    "agent.skill.spent.prompt": "Canto levo gastado en agasallos este ano e que teño mercado sen regalar?",
+    "agent.skill.note.label": "Apuntar unha idea",
+    "agent.skill.note.prompt": "Ocorréuseme unha idea de agasallo: apúntaa para a persoa que che diga."
   }
 }

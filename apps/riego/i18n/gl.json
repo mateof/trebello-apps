@@ -2,7 +2,7 @@
   "name": "Rega e tempo",
   "summary": "A previsión de AEMET para a túa vila, se toca regar hoxe e, cun Shelly, a rega automática cando non vai chover.",
   "description": "## Para que serve\nPara non regar o día que vai chover nin esquecerte cando fai calor. Cada mañá mira a previsión de AEMET do teu concello e dite se toca regar; se tes un Shelly na electroválvula, ábrea só.\n\n## O que verás\n- **Previsión**: os próximos días co ceo, a probabilidade de chuvia, as temperaturas e se toca regar e por que.\n- **Regas**: cando se regou, cantos minutos, se foi automática ou a man e como foi.\n- **Axustes**: o teu concello e as regras.\n\n## Como decide\nNon rega se a probabilidade de chuvia de hoxe ou de mañá chega ao límite que poñas (40 % ao principio) nin se a máxima de hoxe non chega á temperatura mínima (20 °C). Se non, toca regar.\n\n## Avisos\n- Cada mañá ás 6:30, se toca regar ou non, co motivo.\n\n## O que precisa\n- **AEMET OpenData**: unha clave gratuíta de opendata.aemet.es.\n- **Shelly** (opcional): o relé da electroválvula, na túa rede. Sen el, a app só avisa.\n\nPara comezar, crea unha ficha en «Axustes» co código INE de 5 cifras do teu concello (Santiago é 15078; atópalo na web do INE) e, se queres que regue soa, marca «Regar só». «Regar agora», nas tarefas, abre a rega a man.",
-  "changes": "Primeira versión.",
+  "changes": "Un asistente que coñece a app: pregúntalle ou pídelle que apunte cousas por ti, con atallos para o máis habitual.",
   "t": {
     "c.settings": "Axustes",
     "c.forecast": "Previsión",
@@ -44,7 +44,16 @@
     "task.forecast": "Previsión e rega",
     "task.forecastHint": "Trae a previsión de AEMET, decide se toca regar, abre a rega se está en automático e avisa.",
     "task.water": "Regar agora",
-    "task.waterHint": "Abre a rega os minutos dos axustes."
+    "task.waterHint": "Abre a rega os minutos dos axustes.",
+    "agent.description": "Diche que toca regar e por que, resúmeche a previsión e axúdache a axustar cando se rega.",
+    "agent.skill.today.label": "Rego hoxe?",
+    "agent.skill.today.prompt": "Toca regar hoxe? Explícame por que segundo a previsión.",
+    "agent.skill.forecast.label": "Previsión",
+    "agent.skill.forecast.prompt": "Que tempo vai facer os próximos días e que días tocaría regar?",
+    "agent.skill.history.label": "Últimos regos",
+    "agent.skill.history.prompt": "Cando se regou por última vez e canto tempo? Fallou algún rego?",
+    "agent.skill.tune.label": "Axustar limiares",
+    "agent.skill.tune.prompt": "Explícame os limiares actuais e propón cambios para esta época do ano. Non cambies nada sen preguntarme."
   },
   "ui": {
     "rainToday": "Hoxe hai un {rain} % de probabilidade de chuvia.",

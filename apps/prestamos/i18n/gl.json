@@ -2,7 +2,7 @@
   "name": "Préstamos",
   "summary": "Que prestaches, a quen e desde cando. E o que che deixaron a ti.",
   "description": "## Para que serve\nPara non esquecer nunca que prestaches nin que che deixaron: libros, ferramentas, xogos, roupa ou diñeiro.\n\n## O que verás\n- **O que prestei**: o que tes fóra, ordenado pola data na que debería volver.\n- **O que teño**: o que che prestaron a ti.\n- **Datas**: un calendario cos días de devolución.\n- **Historial**: todos os préstamos, con cando saíron e cando volveron.\n\n## Avisos\n- O día no que deberían devolverche algo.\n- A véspera do día no que tes que devolver algo ti.\n- Cada luns, cantos préstamos seguen abertos.\n\n## Para comezar\nPreme «Engadir», escribe que é, a quen llo deixas e, se queres, unha data para devolvelo. Cando volva, preme «Devolto»: gárdase a data e pasa ao historial.",
-  "changes": "Capturas de pantalla e unha descrición máis completa.",
+  "changes": "Un asistente que coñece a app: pregúntalle ou pídelle que apunte cousas por ti, con atallos para o máis habitual.",
   "t": {
     "c.loans": "Préstamos",
     "f.item": "Que",
@@ -43,6 +43,15 @@
     "rules.borrowedDue.body": "Prestouche {{record.persona}}.",
     "rules.weekly.name": "Resumo semanal de préstamos",
     "rules.weekly.title": "Préstamos sen pechar: {{count}}",
-    "rules.weekly.body": "Revisa que segue fóra en {{app.name}}."
+    "rules.weekly.body": "Revisa que segue fóra en {{app.name}}.",
+    "agent.description": "Diche que tes emprestado e que che emprestaron, que vai con atraso, e apunta préstamos e devolucións.",
+    "agent.skill.out.label": "Que teño emprestado",
+    "agent.skill.out.prompt": "Que teño emprestado agora mesmo, a quen e desde cando?",
+    "agent.skill.late.label": "Con atraso",
+    "agent.skill.late.prompt": "Que préstamos xa deberían ter volto? Ordénaos por atraso.",
+    "agent.skill.add.label": "Apuntar un préstamo",
+    "agent.skill.add.prompt": "Quero apuntar algo que emprestei ou que me emprestaron.",
+    "agent.skill.returned.label": "Devolvéronmo",
+    "agent.skill.returned.prompt": "Devolvéronme algo: búscao e márcao como devolto."
   }
 }

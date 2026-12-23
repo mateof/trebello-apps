@@ -1,7 +1,7 @@
 {
   "id": "salud",
-  "release": "1.0.1",
-  "minTrebello": "0.5.0",
+  "release": "1.1.0",
+  "minTrebello": "0.27.0",
   "type": "custom",
   "icon": "heart-pulse",
   "color": "teal",

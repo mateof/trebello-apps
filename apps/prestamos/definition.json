@@ -105,5 +105,16 @@
     { "id": "fuera", "label": "%{computed.out}", "expression": "count(prestamos, estado == '%{v.out}' && direccion == '%{v.lent}')" },
     { "id": "tarde", "label": "%{computed.late}", "expression": "count(prestamos, estado == '%{v.out}' && devolver != null && devolver < today())" }
   ],
-  "card": { "kind": "computed", "computed": "fuera", "label": "%{card}" }
+  "card": { "kind": "computed", "computed": "fuera", "label": "%{card}" },
+  "agent": {
+    "description": "%{agent.description}",
+    "instructions": "Loans: what the family lent to others and what others lent to them.\nprestamos: objeto, direccion (\"%{v.lent}\" or \"%{v.borrowed}\"), persona, contacto, tipo, importe (only for money), fecha (since), devolver (return by), estado (\"%{v.out}\" or \"%{v.back}\"), devuelto_el, foto, notas.\nWhen something comes back, run the devuelto action: it sets estado and devuelto_el to today. Do not edit those fields by hand.\nLate means estado \"%{v.out}\" and devolver before today.\nWhen adding a loan ask for direccion and persona if they are not clear; fecha defaults to today.\nMoney is integer cents in EUR. Do not repeat phone numbers unless asked.\nDatetimes are epoch milliseconds; fields with format date hold UTC midnight of their day. Speak to the person in their local time and language.\nOption fields store the exact values that trebello_describe_app lists, in the language the app was installed in: copy them, never translate them.",
+    "skills": [
+      { "id": "out", "label": "%{agent.skill.out.label}", "prompt": "%{agent.skill.out.prompt}", "icon": "arrow-up-right" },
+      { "id": "late", "label": "%{agent.skill.late.label}", "prompt": "%{agent.skill.late.prompt}", "icon": "clock-exclamation-point" },
+      { "id": "add", "label": "%{agent.skill.add.label}", "prompt": "%{agent.skill.add.prompt}", "icon": "hand-helping" },
+      { "id": "returned", "label": "%{agent.skill.returned.label}", "prompt": "%{agent.skill.returned.prompt}", "icon": "undo-2" }
+    ],
+    "tools": "write"
+  }
 }

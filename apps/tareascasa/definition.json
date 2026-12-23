@@ -88,5 +88,16 @@
     { "id": "hoy", "label": "%{computed.today}", "expression": "count(tareas, activa && proxima <= today())" }
   ],
   "card": { "kind": "computed", "computed": "hoy", "label": "%{card}" },
-  "code": [{ "id": "hoy", "name": "%{code.today}", "file": "code/hoy.js", "strings": true }]
+  "code": [{ "id": "hoy", "name": "%{code.today}", "file": "code/hoy.js", "strings": true }],
+  "agent": {
+    "description": "%{agent.description}",
+    "instructions": "Chores: housework shared in turns, with points for each person.\npersonas: nombre, emoji, color, orden (turn order). tareas: titulo, responsable (relation to personas), cada (days between: 1 daily, 7 weekly, 0 once), proxima (due date), rota (passes to the next person once done), puntos, activa, notas. hechas: titulo, tarea, persona, fecha, puntos.\nA chore is due when activa is true and proxima is today or earlier.\nTo mark a chore done, do what the Today view does: create a hechas record with titulo, tarea, persona (the responsable), fecha today and puntos; then update the chore with proxima = today + cada days, or activa false if cada is 0; if rota is true and there are several people, responsable becomes the next person by orden.\nActions: pausar stops a chore, reanudar starts it again from today.\nPoints for a period are the sum of hechas.puntos by persona; weeks start on Monday.\nChildren may use this app: keep answers short, kind and encouraging, and never take points away.\nDatetimes are epoch milliseconds; fields with format date hold UTC midnight of their day. Speak to the person in their local time and language.\nOption fields store the exact values that trebello_describe_app lists, in the language the app was installed in: copy them, never translate them.",
+    "skills": [
+      { "id": "today", "label": "%{agent.skill.today.label}", "prompt": "%{agent.skill.today.prompt}", "icon": "list-checks" },
+      { "id": "points", "label": "%{agent.skill.points.label}", "prompt": "%{agent.skill.points.prompt}", "icon": "trophy" },
+      { "id": "done", "label": "%{agent.skill.done.label}", "prompt": "%{agent.skill.done.prompt}", "icon": "circle-check" },
+      { "id": "fair", "label": "%{agent.skill.fair.label}", "prompt": "%{agent.skill.fair.prompt}", "icon": "scale" }
+    ],
+    "tools": "write"
+  }
 }

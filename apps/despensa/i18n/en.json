@@ -2,7 +2,7 @@
   "name": "Pantry",
   "summary": "What you have at home, where it is and when it expires, with a reminder before anything goes to waste.",
   "description": "## What it is for\nTo know what is in the pantry, the fridge and the freezer, use first what expires first and never run out of the basics.\n\n## What you get\n- **Expiring soon**: what to use first, with buttons to take one away, mark it opened or finish it.\n- **By place**: a board with one column per place in the house.\n- **Minimum stock**: how much is left of what must not run out, against its minimum.\n- **Summary**: what expires this week, what has expired and what needs restocking.\n\n## Notices\n- Three days before something expires, and on the day.\n- When a product drops below its minimum.\n\n## Getting started\nAdd products with where they are, how many there are and when they expire. Give a minimum to what you never want to run out of. When you use one, press “Use one”; when you restock, “Bought”.",
-  "changes": "Screenshots and a fuller description.",
+  "changes": "An assistant that knows this app: ask it questions or have it note things down for you, with shortcuts for the usual requests.",
   "t": {
     "c.products": "Products",
     "f.name": "Product",
@@ -47,6 +47,15 @@
     "rules.today.body": "It is in: {{record.ubicacion}}.",
     "rules.low.name": "Running low",
     "rules.low.title": "Running low on {{record.nombre}}",
-    "rules.low.body": "{{record.cantidad}} {{record.unidad}} left."
+    "rules.low.body": "{{record.cantidad}} {{record.unidad}} left.",
+    "agent.description": "Warns you about what expires, makes the list of what to restock and puts the shopping away in its place.",
+    "agent.skill.expiring.label": "Expiring soon",
+    "agent.skill.expiring.prompt": "What expires in the next 7 days? Suggest what to cook to use it up.",
+    "agent.skill.restock.label": "What to restock",
+    "agent.skill.restock.prompt": "Make me a shopping list with what is below its minimum or has run out.",
+    "agent.skill.shopping.label": "Put the shopping away",
+    "agent.skill.shopping.prompt": "I have just done the shopping. I will tell you what I bought and you note it with its quantity, place and expiry date; ask me for anything missing.",
+    "agent.skill.summary.label": "Summary by place",
+    "agent.skill.summary.prompt": "Give me a summary of the pantry by place: how many products, which are opened and which have expired."
   }
 }

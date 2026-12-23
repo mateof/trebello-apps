@@ -2,7 +2,7 @@
   "name": "Subscriptions",
   "summary": "What you pay every month or year, when it is charged and what it all adds up to.",
   "description": "## What it is for\nTo see at a glance what you pay every month and every year in subscriptions and fixed expenses, so no charge or end of a free trial catches you by surprise.\n\n## What you get\n- **Next charges**: what is charged first, with its amount and state.\n- **Calendar**: the charge days of the month.\n- **Spending**: the total per month and per year, how many are active and a chart by category.\n- **All**: a table with everything, cancelled ones included.\n\n## Notices\n- Two days before each charge.\n- Two days before a free trial ends, so you can decide whether to cancel.\n\n## Getting started\nAdd each subscription with its amount and how many months apart it is charged: 1 for monthly, 3 for quarterly and 12 for yearly. When it is charged, press “Renewed” and the date moves on to the next period by itself. If you cancel it, press “Cancel” and it stops counting in the spending.",
-  "changes": "Screenshots and a fuller description.",
+  "changes": "An assistant that knows this app: ask it questions or have it note things down for you, with shortcuts for the usual requests.",
   "t": {
     "c.subs": "Subscriptions",
     "f.name": "Name",
@@ -51,6 +51,15 @@
     "rules.charge.body": "Amount: {{record.importe}}.",
     "rules.trial.name": "The free trial is ending",
     "rules.trial.title": "The {{record.nombre}} trial ends on {{record.fin_prueba}}",
-    "rules.trial.body": "If you do not want it, cancel before so you are not charged {{record.importe}}."
+    "rules.trial.body": "If you do not want it, cancel before so you are not charged {{record.importe}}.",
+    "agent.description": "Tells you what you pay a month and a year, what is charged soon and where you could save.",
+    "agent.skill.total.label": "What I pay",
+    "agent.skill.total.prompt": "How much do I pay a month and a year in active subscriptions, by category?",
+    "agent.skill.upcoming.label": "Next charges",
+    "agent.skill.upcoming.prompt": "What is charged in the next 15 days and how much does it add up to?",
+    "agent.skill.trials.label": "Trials ending",
+    "agent.skill.trials.prompt": "Which trials end soon and what will they cost afterwards?",
+    "agent.skill.save.label": "Where to save",
+    "agent.skill.save.prompt": "Review my subscriptions and tell me which overlap or which I could cancel to save money."
   }
 }

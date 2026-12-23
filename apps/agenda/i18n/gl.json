@@ -2,7 +2,7 @@
   "name": "Axenda familiar",
   "summary": "Os calendarios de toda a familia nunha soa axenda: Google, iCloud, Nextcloud e Outlook xuntos, con aviso unha hora antes.",
   "description": "## Para que serve\nPara ver nun só sitio o que ten cada un, aínda que uns usen Google, outros o iPhone e outros Outlook. Sen compartir calendarios entre contas nin instalar nada nos móbiles.\n\n## O que verás\n- **Calendario**: a semana ou o mes cos eventos de todos, cada orixe dunha cor.\n- **Próximos**: o que vén, con hora, lugar e de que calendario sae. Filtra por orixe.\n\n## Avisos\n- Unha hora antes de cada evento con hora.\n\n## O que precisa\nPolo menos unha destas conexións, todas opcionais:\n- **Google Calendar**: os calendarios que teñas marcados en Google.\n- **Calendario CalDAV**: iCloud (cun contrasinal de aplicación), Nextcloud, Fastmail ou calquera servidor CalDAV. Os eventos que se repiten despréganse na app.\n- **Microsoft 365**: o calendario de Outlook.\n\nCrea as conexións en Administración, Conexións, e escolle cada unha na administración da app. Ponse ao día cada media hora, das 6 da mañá ás 11 e media da noite, cos eventos de onte a 45 días vista. É só de lectura: os cambios fanse en cada calendario.",
-  "changes": "Primeira versión.",
+  "changes": "Un asistente que coñece a app e responde ás túas preguntas sobre os seus datos, con atallos para o máis habitual.",
   "t": {
     "c.events": "Eventos",
     "f.title": "Que",
@@ -29,7 +29,16 @@
     "task.syncHint": "Trae os eventos de onte a 45 días vista de cada calendario conectado e quita os que se borraron.",
     "rules.soon.name": "Unha hora antes",
     "rules.soon.title": "Nunha hora: {{record.titulo}}",
-    "rules.soon.body": "{{record.lugar}}"
+    "rules.soon.body": "{{record.lugar}}",
+    "agent.description": "Cóntache que hai na axenda familiar, busca ocos libres e avisa do que se solapa.",
+    "agent.skill.today.label": "Que hai hoxe?",
+    "agent.skill.today.prompt": "Que temos hoxe na axenda? Dimo por horas.",
+    "agent.skill.week.label": "Resumo da semana",
+    "agent.skill.week.prompt": "Fai un resumo desta semana día a día, co máis importante de cada día.",
+    "agent.skill.free.label": "Buscar un oco",
+    "agent.skill.free.prompt": "Busca un oco libre de polo menos unha hora esta semana pola tarde no que non haxa nada en ningún calendario.",
+    "agent.skill.overlaps.label": "O que se solapa",
+    "agent.skill.overlaps.prompt": "Hai eventos que se solapen nos próximos 14 días? Dime cales e de que calendario é cada un."
   },
   "ui": {
     "untitled": "Sen título",

@@ -371,5 +371,16 @@
     "kind": "computed",
     "computed": "pendientes",
     "label": "%{card}"
+  },
+  "agent": {
+    "description": "%{agent.description}",
+    "instructions": "School: timetable, after-school activities and to-dos for each child.\npeques: nombre, curso, colegio, tutor, contacto, notas. horario: actividad, peque (relation, required), dia (weekday), inicio and fin as \"HH:MM\" text, tipo, lugar, lleva (who drops them off), recoge (who picks them up), cuota (monthly fee), material.\npendientes: titulo, peque, tipo (permission slip, homework, exam, supplies, payment, trip, meeting or other), fecha, estado (\"%{v.pending}\" or \"%{v.done}\"), adjunto, notas.\nMark a to-do as done with the hecho action rather than editing estado.\nEvery horario row and most to-dos belong to one child: link it with the id from peques, and ask which child when it is not clear. One activity on several days is one horario row per day.\nWhen the person pastes a school letter, pull out each date and task, show them as a list and save them only after they agree.\nMoney is integer cents in EUR. Keep children's contact details and notes to what the question needs.\nDatetimes are epoch milliseconds; fields with format date hold UTC midnight of their day. Speak to the person in their local time and language.\nOption fields store the exact values that trebello_describe_app lists, in the language the app was installed in: copy them, never translate them.",
+    "skills": [
+      { "id": "tomorrow", "label": "%{agent.skill.tomorrow.label}", "prompt": "%{agent.skill.tomorrow.prompt}", "icon": "backpack" },
+      { "id": "pending", "label": "%{agent.skill.pending.label}", "prompt": "%{agent.skill.pending.prompt}", "icon": "list-todo" },
+      { "id": "letter", "label": "%{agent.skill.letter.label}", "prompt": "%{agent.skill.letter.prompt}", "icon": "clipboard-list" },
+      { "id": "fees", "label": "%{agent.skill.fees.label}", "prompt": "%{agent.skill.fees.prompt}", "icon": "piggy-bank" }
+    ],
+    "tools": "write"
   }
 }

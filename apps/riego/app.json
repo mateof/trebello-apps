@@ -1,7 +1,7 @@
 {
   "id": "riego",
-  "release": "1.0.0",
-  "minTrebello": "0.15.0",
+  "release": "1.1.0",
+  "minTrebello": "0.27.0",
   "type": "custom",
   "icon": "sprout",
   "color": "green",

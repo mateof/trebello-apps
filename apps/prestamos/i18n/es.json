@@ -2,7 +2,7 @@
   "name": "Préstamos",
   "summary": "Qué has prestado, a quién y desde cuándo. Y lo que te han dejado a ti.",
   "description": "## Para qué sirve\nPara no olvidar nunca qué has prestado ni qué te han dejado: libros, herramientas, juegos, ropa o dinero.\n\n## Lo que verás\n- **Lo que presté**: lo que tienes fuera, ordenado por la fecha en que debería volver.\n- **Lo que tengo**: lo que te han prestado a ti.\n- **Fechas**: un calendario con los días de devolución.\n- **Historial**: todos los préstamos, con cuándo salieron y cuándo volvieron.\n\n## Avisos\n- El día en que te deberían devolver algo.\n- La víspera del día en que tienes que devolver algo tú.\n- Cada lunes, cuántos préstamos siguen abiertos.\n\n## Para empezar\nPulsa «Añadir», escribe qué es, a quién se lo dejas y, si quieres, una fecha para devolverlo. Cuando vuelva, pulsa «Devuelto»: se guarda la fecha y pasa al historial.",
-  "changes": "Capturas de pantalla y una descripción más completa.",
+  "changes": "Un asistente que conoce la app: pregúntale o pídele que apunte cosas por ti, con atajos para lo más habitual.",
   "t": {
     "c.loans": "Préstamos",
     "f.item": "Qué",
@@ -43,6 +43,15 @@
     "rules.borrowedDue.body": "Te lo prestó {{record.persona}}.",
     "rules.weekly.name": "Resumen semanal de préstamos",
     "rules.weekly.title": "Préstamos sin cerrar: {{count}}",
-    "rules.weekly.body": "Revisa qué sigue fuera en {{app.name}}."
+    "rules.weekly.body": "Revisa qué sigue fuera en {{app.name}}.",
+    "agent.description": "Te dice qué tienes prestado y qué te han prestado, qué va con retraso, y apunta préstamos y devoluciones.",
+    "agent.skill.out.label": "Qué tengo prestado",
+    "agent.skill.out.prompt": "¿Qué tengo prestado ahora mismo, a quién y desde cuándo?",
+    "agent.skill.late.label": "Con retraso",
+    "agent.skill.late.prompt": "¿Qué préstamos ya deberían haber vuelto? Ordénalos por retraso.",
+    "agent.skill.add.label": "Apuntar un préstamo",
+    "agent.skill.add.prompt": "Quiero apuntar algo que he prestado o que me han prestado.",
+    "agent.skill.returned.label": "Me lo han devuelto",
+    "agent.skill.returned.prompt": "Me han devuelto algo: búscalo y márcalo como devuelto."
   }
 }

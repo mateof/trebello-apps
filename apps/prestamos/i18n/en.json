@@ -2,7 +2,7 @@
   "name": "Loans",
   "summary": "What you lent, to whom and since when. And what others lent you.",
   "description": "## What it is for\nSo you never forget what you lent or what you borrowed: books, tools, games, clothes or money.\n\n## What you get\n- **What I lent**: what is out, sorted by the date it should come back.\n- **What I have**: what others lent you.\n- **Dates**: a calendar with the return days.\n- **History**: every loan, with when it went out and when it came back.\n\n## Notices\n- On the day something should come back to you.\n- The day before you have to give something back.\n- Every Monday, how many loans are still open.\n\n## Getting started\nPress “Add”, write what it is, who has it and, if you like, a return date. When it comes back, press “Returned”: the date is kept and it moves to the history.",
-  "changes": "Screenshots and a fuller description.",
+  "changes": "An assistant that knows this app: ask it questions or have it note things down for you, with shortcuts for the usual requests.",
   "t": {
     "c.loans": "Loans",
     "f.item": "What",
@@ -43,6 +43,15 @@
     "rules.borrowedDue.body": "{{record.persona}} lent it to you.",
     "rules.weekly.name": "Weekly loans summary",
     "rules.weekly.title": "Open loans: {{count}}",
-    "rules.weekly.body": "Check what is still out in {{app.name}}."
+    "rules.weekly.body": "Check what is still out in {{app.name}}.",
+    "agent.description": "Tells you what you lent and what you borrowed, what is late, and notes loans and returns.",
+    "agent.skill.out.label": "What I lent",
+    "agent.skill.out.prompt": "What have I lent right now, to whom and since when?",
+    "agent.skill.late.label": "Overdue",
+    "agent.skill.late.prompt": "Which loans should already be back? Sort them by how late they are.",
+    "agent.skill.add.label": "Note a loan",
+    "agent.skill.add.prompt": "I want to note something I lent or borrowed.",
+    "agent.skill.returned.label": "It came back",
+    "agent.skill.returned.prompt": "Something came back: find it and mark it as returned."
   }
 }

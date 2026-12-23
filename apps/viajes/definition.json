@@ -2065,5 +2065,17 @@
         "$ne": "%{v.cancelled}"
       }
     }
+  },
+  "agent": {
+    "description": "%{agent.description}",
+    "instructions": "Family trips: tickets, accommodation, places, routes, documents, luggage, notes, to-dos and contacts. Almost every record points to its trip through viaje.\nviajes: nombre, destino, inicio, fin, estado, presupuesto, infoUtil, notas. viajeros: the family members. transportes: titulo, tipo, compania, numero, origen, destino, salida and llegada (date and time), localizador, checkinAbre, checkinHecho, precio. alojamientos: nombre, tipo, entrada, salida, horaEntrada and horaSalida (\"HH:MM\"), direccion, pegarMaps, precio, pago, cancelacionHasta.\nlugares: nombre, categoria, dia, cuando, orden, prioridad, estado, direccion, pegarMaps, horario, precio, reservaNecesaria. equipaje: objeto, categoria, persona, cantidad, hecho, viaje, plantilla (template items have plantilla true and no viaje). tareas: tarea, responsable, fechaLimite, hecha. documentos: titulo, tipo, persona, caduca. notas and contactos.\nFind the trip first by estado and dates and pass its id in viaje; ask when several trips fit.\nPrefer the actions: checkin, visitado, descartar, meter, sacar, fijar, desfijar, hecha, reabrir, duplicarSitio.\nlat, lng and estadoMapa are filled by the geo server tasks: to place something on the map write direccion or paste a maps link in pegarMaps, never coordinates.\nMoney is integer cents in EUR. Booking codes and document numbers are private: show them only when asked. Roles peque and invitado can do less; if a write is refused, say so.\nDatetimes are epoch milliseconds; fields with format date hold UTC midnight of their day. Speak to the person in their local time and language.\nOption fields store the exact values that trebello_describe_app lists, in the language the app was installed in: copy them, never translate them.",
+    "skills": [
+      { "id": "next", "label": "%{agent.skill.next.label}", "prompt": "%{agent.skill.next.prompt}", "icon": "plane" },
+      { "id": "luggage", "label": "%{agent.skill.luggage.label}", "prompt": "%{agent.skill.luggage.prompt}", "icon": "luggage" },
+      { "id": "documents", "label": "%{agent.skill.documents.label}", "prompt": "%{agent.skill.documents.prompt}", "icon": "id-card" },
+      { "id": "plan", "label": "%{agent.skill.plan.label}", "prompt": "%{agent.skill.plan.prompt}", "icon": "map" },
+      { "id": "costs", "label": "%{agent.skill.costs.label}", "prompt": "%{agent.skill.costs.prompt}", "icon": "wallet" }
+    ],
+    "tools": "write"
   }
 }

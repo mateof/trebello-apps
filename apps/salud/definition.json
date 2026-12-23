@@ -148,5 +148,16 @@
   "computed": [
     { "id": "citas", "label": "%{computed.upcoming}", "expression": "count(citas, estado == '%{v.pending}' && fecha >= now())" }
   ],
-  "card": { "kind": "computed", "computed": "citas", "label": "%{card}" }
+  "card": { "kind": "computed", "computed": "citas", "label": "%{card}" },
+  "agent": {
+    "description": "%{agent.description}",
+    "instructions": "Family health: appointments, vaccines and medication of each person.\npersonas: nombre, nacimiento, sangre, alergias, cronico, tarjeta, seguro, medico, centro, notas. citas: motivo, persona, fecha (date and time), especialidad, lugar, estado (\"%{v.pending}\", \"%{v.done}\" or \"%{v.cancelled}\"), resultado, informe. vacunas: vacuna, persona, fecha, dosis, siguiente, lote, notas. medicacion: medicamento, persona, pauta, inicio, fin, activa, notas.\nEvery appointment, vaccine and medication belongs to one person: link it with the id from personas and ask who when it is not clear.\nActions: hecha marks an appointment done, terminada ends a treatment. Prefer them over editing estado or activa.\nNever give medical advice, diagnose or suggest changing a dose: repeat pauta exactly as written and refer to the doctor or pharmacist.\nThis is sensitive data: answer about the person asked about, and do not list health card numbers or allergies of others unless asked.\nDatetimes are epoch milliseconds; fields with format date hold UTC midnight of their day. Speak to the person in their local time and language.\nOption fields store the exact values that trebello_describe_app lists, in the language the app was installed in: copy them, never translate them.",
+    "skills": [
+      { "id": "appointments", "label": "%{agent.skill.appointments.label}", "prompt": "%{agent.skill.appointments.prompt}", "icon": "stethoscope" },
+      { "id": "medication", "label": "%{agent.skill.medication.label}", "prompt": "%{agent.skill.medication.prompt}", "icon": "pill" },
+      { "id": "vaccines", "label": "%{agent.skill.vaccines.label}", "prompt": "%{agent.skill.vaccines.prompt}", "icon": "syringe" },
+      { "id": "add", "label": "%{agent.skill.add.label}", "prompt": "%{agent.skill.add.prompt}", "icon": "calendar-plus" }
+    ],
+    "tools": "write"
+  }
 }

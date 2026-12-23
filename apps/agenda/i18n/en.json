@@ -2,7 +2,7 @@
   "name": "Family calendar",
   "summary": "The whole family's calendars in one place: Google, iCloud, Nextcloud and Outlook together, with a reminder an hour before.",
   "description": "## What it is for\nTo see in one place what everyone has on, even if some use Google, others an iPhone and others Outlook. No sharing calendars between accounts and nothing to install on the phones.\n\n## What you will see\n- **Calendar**: the week or month with everyone's events, each source in its own colour.\n- **Upcoming**: what is next, with time, place and the calendar it comes from. Filter by source.\n\n## Notifications\n- One hour before every timed event.\n\n## What it needs\nAt least one of these connections, all optional:\n- **Google Calendar**: the calendars you have selected in Google.\n- **CalDAV calendar**: iCloud (with an app-specific password), Nextcloud, Fastmail or any CalDAV server. Repeating events are expanded in the app.\n- **Microsoft 365**: the Outlook calendar.\n\nCreate the connections in Administration, Connections, and choose each one in the app administration. It updates every half hour, from 6 in the morning to 11:30 at night, with events from yesterday to 45 days ahead. It is read only: changes are made in each calendar.",
-  "changes": "First version.",
+  "changes": "An assistant that knows this app and answers your questions about its data, with shortcuts for the usual requests.",
   "t": {
     "c.events": "Events",
     "f.title": "What",
@@ -29,7 +29,16 @@
     "task.syncHint": "Brings the events from yesterday to 45 days ahead from each connected calendar and removes the deleted ones.",
     "rules.soon.name": "One hour before",
     "rules.soon.title": "In one hour: {{record.titulo}}",
-    "rules.soon.body": "{{record.lugar}}"
+    "rules.soon.body": "{{record.lugar}}",
+    "agent.description": "Tells you what is on the family calendar, finds free slots and spots overlaps.",
+    "agent.skill.today.label": "What is on today?",
+    "agent.skill.today.prompt": "What is on the calendar today? Tell me hour by hour.",
+    "agent.skill.week.label": "Week at a glance",
+    "agent.skill.week.prompt": "Give me a day-by-day summary of this week with the main things each day.",
+    "agent.skill.free.label": "Find a free slot",
+    "agent.skill.free.prompt": "Find a free slot of at least an hour this week in the afternoon with nothing on any calendar.",
+    "agent.skill.overlaps.label": "Overlaps",
+    "agent.skill.overlaps.prompt": "Are there overlapping events in the next 14 days? Tell me which ones and which calendar each comes from."
   },
   "ui": {
     "untitled": "Untitled",
