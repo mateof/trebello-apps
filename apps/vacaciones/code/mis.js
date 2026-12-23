@@ -153,7 +153,7 @@ function yearCalendar(persona, bal) {
     let count = 0;
     const grid = monthGrid(year, month, (day) => {
       const mark = byDay.get(day);
-      const shared = data.days.get(day);
+      const shared = dayFor(data, persona, day);
       const classes = ['vc-d'];
       let style = '';
       const label = [fmtDayLong.format(day)];

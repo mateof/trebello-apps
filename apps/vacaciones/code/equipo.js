@@ -32,6 +32,7 @@ style.textContent = `
 .vt-pill.vc-plan{background:repeating-linear-gradient(135deg,var(--vc-c) 0 6px,color-mix(in oklab,var(--vc-c) 55%,transparent) 6px 12px)}
 .vt-pill:focus-visible{outline:2px solid var(--t-fg);outline-offset:1px}
 .vt-foot .vt-cell{height:2.2rem;font-weight:700}
+.vt-local{position:absolute;top:.45rem;height:2rem;border-radius:.7rem;border:1.5px dashed var(--vc-c);color:var(--vc-c);display:grid;place-items:center;box-sizing:border-box;background:color-mix(in oklab,var(--vc-c) 10%,transparent)}
 .vt-heat{width:1.5rem;height:1.5rem;border-radius:.45rem;display:grid;place-items:center;color:var(--t-fg)}
 .vt-heat.vt-hot{background:color-mix(in oklab,var(--t-warning) 30%,transparent);color:var(--t-warning)}
 .vt-heat.vt-warm{background:var(--t-accent-soft)}
@@ -154,6 +155,7 @@ function detailSheet(entry) {
 function daySheet(day) {
   const out = outOn(data, day).filter((item) => visible(item.info));
   const shared = data.days.get(day);
+  const towns = [...data.local.values()].map((days) => days.get(day)).filter(Boolean);
   const sheet = sheetFor(fmtDayLong.format(day));
   const rows = out.map((item) =>
     el(
@@ -169,6 +171,7 @@ function daySheet(day) {
       'div',
       { class: 'vc-sheet' },
       shared ? el('div', { class: 'vc-alert', style: `--vc-c:${colorVar(DAY_KINDS[shared.kind].color)}` }, icon(DAY_KINDS[shared.kind].icon), el('span', {}, `${V.dia[shared.kind]}: ${shared.name}`)) : null,
+      ...towns.map((item) => el('div', { class: 'vc-alert', style: `--vc-c:${colorVar(DAY_KINDS[item.kind].color)}` }, icon(DAY_KINDS[item.kind].icon), el('span', {}, fill(T.townDay, { town: item.townName, name: item.name })))),
       rows.length ? el('div', { class: 'vc-list' }, rows) : el('div', { class: 'vc-empty' }, T.everyoneIn),
       data.mine && ctx.collections.ausencias.can.create ? el('div', { class: 'vc-actions' }, el('button', { type: 'button', class: 'vc-btn vc-primary', onclick: () => { sheet.close(); setTimeout(() => void entrySheet(data, { date: day }), 50); } }, icon('calendar-plus'), T.addThatDay)) : null,
     ),
@@ -226,8 +229,13 @@ function monthView() {
         ),
       );
     }
-    for (const [day, item] of data.days) {
-      if (item.kind !== 'cierre' || day < first || day > last || !kinds.has('vacaciones')) continue;
+    for (const [day, item] of daysFor(data, persona)) {
+      if (day < first || day > last) continue;
+      if (item.town && item.kind !== 'cierre') {
+        lane.append(el('div', { class: 'vt-local', style: `--vc-c:${colorVar(DAY_KINDS[item.kind].color)};left:calc(${(day - first) / DAY} * ${cell}rem + 3px);width:calc(${cell}rem - 6px)`, title: `${item.townName}: ${item.name}` }, icon(DAY_KINDS[item.kind].icon, 12)));
+        continue;
+      }
+      if (item.kind !== 'cierre' || !kinds.has('vacaciones')) continue;
       if (settings.mode !== 'naturales' && !worksOn(settings, day)) continue;
       lane.append(el('div', { class: 'vt-pill', style: `--vc-c:${colorVar('teal')};left:calc(${(day - first) / DAY} * ${cell}rem + 2px);width:calc(${cell}rem - 4px);opacity:.75;cursor:default`, title: `${V.dia.cierre}: ${item.name}` }, icon('building', 13)));
     }

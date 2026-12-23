@@ -10,6 +10,7 @@ const V = {
   medio: { completo: T.vFullDay, manana: T.vMorning, tarde: T.vAfternoon },
   estado: { prevista: T.vPlanned, confirmada: T.vConfirmed },
   dia: { festivo: T.vDayHoliday, libre: T.vDayFree, cierre: T.vDayClosed },
+  importe: { pending: T.vImportPending, done: T.vImportDone, error: T.vImportError },
   caduca: { none: T.vNoDeadline, m1: T.vJan31, m2: T.vFeb28, m3: T.vMar31, m4: T.vApr30, m6: T.vJun30, m9: T.vSep30, m12: T.vDec31 },
 };
 const DEADLINES = { m1: [0, 31], m2: [1, 28], m3: [2, 31], m4: [3, 30], m6: [5, 30], m9: [8, 30], m12: [11, 31] };
@@ -163,11 +164,17 @@ async function loadData() {
   ]);
   personas.sort((a, b) => String(a.data.nombre ?? '').localeCompare(String(b.data.nombre ?? ''), locale));
   const days = new Map();
+  const local = new Map();
   for (const item of calendario) {
     if (typeof item.data.fecha !== 'number') continue;
-    days.set(utcDay(item.data.fecha), { id: item.id, record: item, kind: codeOf('dia', item.data.tipo, 'festivo'), name: item.data.nombre ?? '' });
+    const info = { id: item.id, record: item, kind: codeOf('dia', item.data.tipo, 'festivo'), name: item.data.nombre ?? '', town: item.data.municipio || null, townName: item.data.municipioNombre || '' };
+    if (!info.town) days.set(utcDay(item.data.fecha), info);
+    else {
+      if (!local.has(info.town)) local.set(info.town, new Map());
+      local.get(info.town).set(utcDay(item.data.fecha), info);
+    }
   }
-  const data = { personas, anios, ausencias, calendario, days, me, byId: new Map(personas.map((item) => [item.id, item])) };
+  const data = { personas, anios, ausencias, calendario, days, local, me, byId: new Map(personas.map((item) => [item.id, item])) };
   data.mine = findMine(data);
   return data;
 }
@@ -253,7 +260,7 @@ function spread(data, persona, info, own) {
   const vacation = info.kind === 'vacaciones';
   const working = [];
   for (let day = info.start, guard = 0; day <= info.end && guard < 800; day += DAY, guard += 1) {
-    const shared = data.days.get(day);
+    const shared = dayFor(data, persona, day);
     if (vacation && shared && shared.kind === 'cierre') continue;
     const isWorking = worksOn(settings, day) && !shared && !(info.kind !== 'festivo' && holidays.has(day));
     if (vacation && settings.mode === 'naturales') out.push([day, factor]);
@@ -281,10 +288,28 @@ function amount(value, unit) {
   return unit === 'h' ? fill(T.hoursShort, { n: num(value) }) : plural(value, T.dayOne, T.dayMany);
 }
 
+function townOf(persona) {
+  return persona && persona.data.municipio ? String(persona.data.municipio) : null;
+}
+
+function dayFor(data, persona, day) {
+  const town = townOf(persona);
+  return data.days.get(day) ?? (town && data.local.has(town) ? data.local.get(town).get(day) ?? null : null);
+}
+
+function daysFor(data, persona) {
+  const town = townOf(persona);
+  const own = town ? data.local.get(town) : null;
+  if (!own) return data.days;
+  const merged = new Map(own);
+  for (const [day, info] of data.days) merged.set(day, info);
+  return merged;
+}
+
 function closures(data, persona, year) {
   const settings = settingsOf(persona);
   const out = [];
-  for (const [day, info] of data.days) {
+  for (const [day, info] of daysFor(data, persona)) {
     if (info.kind !== 'cierre' || yearOf(day) !== year) continue;
     if (settings.start !== null && day < settings.start) continue;
     if (settings.mode === 'naturales') out.push([day, 1]);
