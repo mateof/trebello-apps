@@ -2,7 +2,7 @@
   "name": "Watering and weather",
   "summary": "The AEMET forecast for your town, whether to water today and, with a Shelly, automatic watering when it is not going to rain.",
   "description": "## What it is for\nTo avoid watering on a day it will rain, or forgetting when it is hot. Every morning it checks the AEMET forecast for your Spanish municipality and tells you whether to water; with a Shelly on the valve, it opens it by itself.\n\n## What you will see\n- **Forecast**: the next days with the sky, chance of rain, temperatures and whether to water and why.\n- **Waterings**: when it watered, for how many minutes, whether automatically or by hand, and how it went.\n- **Settings**: your municipality and the rules.\n\n## How it decides\nIt does not water if the chance of rain today or tomorrow reaches your limit (40 % to start with) or if today's high does not reach the minimum temperature (20 °C). Otherwise it is time to water.\n\n## Notifications\n- Every morning at 6:30, whether to water, with the reason.\n\n## What it needs\n- **AEMET OpenData**: a free key from opendata.aemet.es.\n- **Shelly** (optional): the relay on the valve, on your network. Without it the app only tells you.\n\nTo start, create an entry in Settings with the 5 digit INE code of your municipality (Madrid is 28079; the INE website lists them) and, if you want it to water by itself, tick Water by itself. Water now, in the tasks, opens the watering by hand.",
-  "changes": "First version.",
+  "changes": "An assistant that knows this app: ask it questions or have it note things down for you, with shortcuts for the usual requests.",
   "t": {
     "c.settings": "Settings",
     "c.forecast": "Forecast",
@@ -44,7 +44,16 @@
     "task.forecast": "Forecast and watering",
     "task.forecastHint": "Brings the AEMET forecast, decides whether to water, opens the watering when automatic and tells you.",
     "task.water": "Water now",
-    "task.waterHint": "Opens the watering for the minutes in the settings."
+    "task.waterHint": "Opens the watering for the minutes in the settings.",
+    "agent.description": "Tells you whether to water and why, sums up the forecast and helps you tune when it waters.",
+    "agent.skill.today.label": "Water today?",
+    "agent.skill.today.prompt": "Should I water today? Explain why from the forecast.",
+    "agent.skill.forecast.label": "Forecast",
+    "agent.skill.forecast.prompt": "What is the weather for the next few days and which days would need watering?",
+    "agent.skill.history.label": "Last waterings",
+    "agent.skill.history.prompt": "When was the last watering and how long was it? Did any fail?",
+    "agent.skill.tune.label": "Tune thresholds",
+    "agent.skill.tune.prompt": "Explain the current thresholds and suggest changes for this time of year. Do not change anything without asking me."
   },
   "ui": {
     "rainToday": "There is a {rain} % chance of rain today.",

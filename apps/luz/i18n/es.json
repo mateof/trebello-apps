@@ -2,7 +2,7 @@
   "name": "Luz de casa",
   "summary": "El precio de la luz hora a hora, cuándo sale más barato poner la lavadora y lo que gastas cada día según tu distribuidora.",
   "description": "## Para qué sirve\nPara saber cuándo es más barato usar la luz y cuánto te está costando de verdad, sin entrar cada día en la web de tu distribuidora.\n\n## Lo que verás\n- **Próximas horas**: el precio PVPC de hoy y mañana, hora a hora, con las horas baratas en verde y las caras en rojo.\n- **Horas baratas**: solo las mejores, para programar la lavadora o el lavavajillas.\n- **Consumo**: kWh de cada día, coste de cada mes y a qué horas gastas más (media de los últimos 30 días).\n- **Días**: la tabla con el consumo, el coste y el precio medio de cada día.\n\n## Avisos\n- Cada tarde, cuando Red Eléctrica publica los precios de mañana, las tres horas seguidas más baratas y la hora más cara.\n\n## Lo que necesita\n- **Precio de la luz (REE)**: no pide cuenta. Créalo en Administración, Conexiones, y elígelo en la administración de la app.\n- **Datadis** (opcional): con tu NIF y tu contraseña de datadis.es, para traer tu consumo real. El coste se calcula con el precio PVPC de cada hora, sin impuestos ni término de potencia.\n\nLas tareas se ejecutan solas: los precios a las 20:40 y el consumo a las 8:15. La primera vez, pulsa «Ejecutar ahora» en cada una.",
-  "changes": "Primera versión.",
+  "changes": "Un asistente que conoce la app y responde a tus preguntas sobre sus datos, con atajos para lo más habitual.",
   "t": {
     "c.prices": "Precios",
     "c.days": "Días",
@@ -41,7 +41,16 @@
     "task.prices": "Precios de hoy y mañana",
     "task.pricesHint": "Trae el precio PVPC de hoy y de mañana, marca las horas baratas y caras y avisa de la mejor franja de mañana.",
     "task.usage": "Consumo de Datadis",
-    "task.usageHint": "Trae el consumo por horas del mes pasado y de este, y calcula el coste de cada día con el precio de cada hora."
+    "task.usageHint": "Trae el consumo por horas del mes pasado y de este, y calcula el coste de cada día con el precio de cada hora.",
+    "agent.description": "Te dice las horas más baratas de la luz, cuándo poner la lavadora y cuánto consumes.",
+    "agent.skill.cheapest.label": "Horas más baratas",
+    "agent.skill.cheapest.prompt": "¿Cuáles son las horas más baratas de hoy y de mañana?",
+    "agent.skill.washer.label": "¿Cuándo pongo la lavadora?",
+    "agent.skill.washer.prompt": "¿Cuál es el mejor momento para poner la lavadora, unas dos horas, entre ahora y mañana por la noche?",
+    "agent.skill.month.label": "Consumo del mes",
+    "agent.skill.month.prompt": "¿Cuánto he consumido y gastado este mes? Compáralo con el mes pasado.",
+    "agent.skill.peaks.label": "Cuándo gasto más",
+    "agent.skill.peaks.prompt": "¿A qué horas consumo más y cuánto ahorraría pasando parte a las horas baratas?"
   },
   "ui": {
     "cheap": "Barata",

@@ -2,7 +2,7 @@
   "name": "Salud familiar",
   "summary": "Citas médicas, vacunas y medicación de cada persona de la familia, con avisos.",
   "description": "## Para qué sirve\nPara tener en un solo sitio la salud de toda la familia: citas médicas con sus informes, vacunas y medicación de cada persona.\n\n## Lo que verás\n- **Próximas citas** de la persona que elijas arriba.\n- **Agenda**: las citas de todos en un calendario.\n- **Medicación**: lo que está tomando ahora, con su pauta.\n- **Vacunas**: su calendario de vacunas, con lote y siguiente dosis.\n- **Historial**: las citas pasadas con lo que dijeron y el informe.\n- **Fichas**: grupo sanguíneo, alergias, tarjeta sanitaria y médico de cada uno.\n\n## Avisos\n- El día antes y dos horas antes de cada cita.\n- Una semana antes de la siguiente dosis de una vacuna.\n- Dos días antes de que acabe un tratamiento.\n\n## Para empezar\nCrea una ficha por persona y elígela arriba: todo lo que añadas desde ahí queda a su nombre. Son datos delicados: piensa en dejar la app solo en la red de casa y compártela solo con quien la necesite.",
-  "changes": "Capturas de pantalla y una descripción más completa.",
+  "changes": "Un asistente que conoce la app: pregúntale o pídele que apunte cosas por ti, con atajos para lo más habitual.",
   "t": {
     "focus": "Persona",
     "c.people": "Personas",
@@ -61,6 +61,15 @@
     "rules.vaccine.body": "Pide cita si hace falta.",
     "rules.medicine.name": "Se acaba un tratamiento",
     "rules.medicine.title": "{{record.medicamento}} termina el {{record.fin}}",
-    "rules.medicine.body": "Pauta: {{record.pauta}}."
+    "rules.medicine.body": "Pauta: {{record.pauta}}.",
+    "agent.description": "Te recuerda las citas, la medicación y las vacunas de cada persona y apunta citas nuevas.",
+    "agent.skill.appointments.label": "Próximas citas",
+    "agent.skill.appointments.prompt": "¿Qué citas médicas tenemos en las próximas dos semanas?",
+    "agent.skill.medication.label": "Medicación activa",
+    "agent.skill.medication.prompt": "¿Qué medicación está tomando cada persona ahora mismo y con qué pauta?",
+    "agent.skill.vaccines.label": "Vacunas pendientes",
+    "agent.skill.vaccines.prompt": "¿Hay alguna vacuna o dosis pendiente en los próximos meses?",
+    "agent.skill.add.label": "Apuntar una cita",
+    "agent.skill.add.prompt": "Apunta una cita médica: te digo para quién, cuándo y dónde."
   }
 }

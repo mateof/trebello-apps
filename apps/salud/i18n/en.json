@@ -2,7 +2,7 @@
   "name": "Family health",
   "summary": "Doctor appointments, vaccines and medication for each person in the family, with reminders.",
   "description": "## What it is for\nTo keep the whole family's health in one place: doctor appointments with their reports, vaccines and each person's medication.\n\n## What you get\n- **Next appointments** of the person you choose at the top.\n- **Agenda**: everybody's appointments in a calendar.\n- **Medication**: what they are taking now, with the dosage.\n- **Vaccines**: their vaccine calendar, with batch and next dose.\n- **History**: past appointments with what was said and the report.\n- **Records**: blood type, allergies, health card and doctor of each person.\n\n## Notices\n- The day before and two hours before each appointment.\n- A week before the next dose of a vaccine.\n- Two days before a treatment ends.\n\n## Getting started\nCreate a record per person and choose it at the top: everything you add from there is theirs. This is sensitive data: consider keeping the app on the home network only and share it only with whoever needs it.",
-  "changes": "Screenshots and a fuller description.",
+  "changes": "An assistant that knows this app: ask it questions or have it note things down for you, with shortcuts for the usual requests.",
   "t": {
     "focus": "Person",
     "c.people": "People",
@@ -61,6 +61,15 @@
     "rules.vaccine.body": "Book an appointment if needed.",
     "rules.medicine.name": "A treatment is ending",
     "rules.medicine.title": "{{record.medicamento}} ends on {{record.fin}}",
-    "rules.medicine.body": "Dosage: {{record.pauta}}."
+    "rules.medicine.body": "Dosage: {{record.pauta}}.",
+    "agent.description": "Reminds you of each person's appointments, medication and vaccines and notes new appointments.",
+    "agent.skill.appointments.label": "Next appointments",
+    "agent.skill.appointments.prompt": "Which medical appointments do we have in the next two weeks?",
+    "agent.skill.medication.label": "Current medication",
+    "agent.skill.medication.prompt": "What medication is each person taking right now and how?",
+    "agent.skill.vaccines.label": "Vaccines due",
+    "agent.skill.vaccines.prompt": "Is any vaccine or dose due in the coming months?",
+    "agent.skill.add.label": "Add an appointment",
+    "agent.skill.add.prompt": "Add a medical appointment: I will tell you who it is for, when and where."
   }
 }

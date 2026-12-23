@@ -2,7 +2,7 @@
   "name": "What shall we watch",
   "summary": "The latest arrivals on your Jellyfin or Plex, with family votes to decide what to watch tonight.",
   "description": "## What it is for\nTo end the «what shall we watch?» on the sofa. The app gathers the latest arrivals on your film and series server, everyone marks what they fancy and the most voted wins.\n\n## What you will see\n- **New**: what has arrived and you have not watched yet, with year, length and genres. I fancy it adds a vote and Watched takes it off the list. Filter by kind or server.\n- **Tonight**: what has votes, most voted first.\n- **Watched**: what you have already seen.\n\n## Notifications\n- Every evening at 6, if something new has arrived.\n\n## What it needs\nAt least one connection, both optional:\n- **Jellyfin**: with an API key of your server.\n- **Plex**: with your X-Plex-Token.\n\nCreate the connection in Administration, Connections (if the server is on your network, Trebello allows it for that connection only) and choose it in the app administration. Share the app with the family so they can vote.",
-  "changes": "First version.",
+  "changes": "An assistant that knows this app: ask it questions or have it note things down for you, with shortcuts for the usual requests.",
   "t": {
     "c.titles": "Titles",
     "f.title": "Title",
@@ -33,7 +33,16 @@
     "slot.plexHint": "Your Plex server. Optional.",
     "code.new": "Look for new arrivals",
     "task.new": "Look for new arrivals",
-    "task.newHint": "Checks the latest arrivals on Jellyfin and Plex and adds what is not on the list yet."
+    "task.newHint": "Checks the latest arrivals on Jellyfin and Plex and adds what is not on the list yet.",
+    "agent.description": "Suggests what to watch tonight from the time you have, the votes and what is still unwatched.",
+    "agent.skill.tonight.label": "What shall we watch?",
+    "agent.skill.tonight.prompt": "Suggest three unwatched films or series for tonight, with their length and why.",
+    "agent.skill.short.label": "Something short",
+    "agent.skill.short.prompt": "I want something under 100 minutes that we have not watched. What do you recommend?",
+    "agent.skill.new.label": "New arrivals",
+    "agent.skill.new.prompt": "What arrived on the server this week?",
+    "agent.skill.votes.label": "Most voted",
+    "agent.skill.votes.prompt": "Which titles have the most votes and are still unwatched?"
   },
   "ui": {
     "untitled": "Untitled",

@@ -2,7 +2,7 @@
   "name": "Paquetes",
   "summary": "Apunta el número de seguimiento de lo que esperas y Trebello te dice por dónde va y cuándo llega.",
   "description": "## Para qué sirve\nPara no ir de web en web mirando dónde está cada pedido. Apuntas el número de seguimiento y la app lo sigue sola, sea del transportista que sea.\n\n## Lo que verás\n- **En camino**: lo que aún no ha llegado, con su estado, el último movimiento y el transportista.\n- **Entregados**: lo que ya tienes, con la fecha de entrega.\n\n## Avisos\n- Cuando sale a reparto, cuando está listo para recoger, cuando se entrega y cuando hay una incidencia.\n\n## Lo que necesita\nUna conexión **17TRACK**, que reconoce más de 3.000 transportistas. La cuenta gratuita sigue 100 envíos al mes. Créala en Administración, Conexiones, y elígela en la administración de la app.\n\nLa app mira el estado cada dos horas, de 8 a 22, y también en cuanto añades un envío.",
-  "changes": "Primera versión.",
+  "changes": "Un asistente que conoce la app: pregúntale o pídele que apunte cosas por ti, con atajos para lo más habitual.",
   "t": {
     "c.parcels": "Envíos",
     "f.what": "Qué es",
@@ -39,7 +39,16 @@
     "v.delivery": "En reparto",
     "v.delivered": "Entregado",
     "v.problem": "Incidencia",
-    "v.unknown": "Sin noticias"
+    "v.unknown": "Sin noticias",
+    "agent.description": "Te dice dónde está cada paquete y cuándo llega, y apunta los nuevos para seguirlos.",
+    "agent.skill.where.label": "¿Dónde están?",
+    "agent.skill.where.prompt": "¿Qué paquetes están en camino y cuándo llegan?",
+    "agent.skill.track.label": "Seguir un paquete",
+    "agent.skill.track.prompt": "Quiero seguir un paquete nuevo: te doy el número y la tienda y lo apuntas.",
+    "agent.skill.problems.label": "Con problemas",
+    "agent.skill.problems.prompt": "¿Hay algún paquete con problemas o sin noticias desde hace días?",
+    "agent.skill.pickup.label": "Para recoger",
+    "agent.skill.pickup.prompt": "¿Tengo algo listo para recoger? Dime dónde según el último evento."
   },
   "ui": {
     "registered": "Registrado",

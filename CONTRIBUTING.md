@@ -9,6 +9,7 @@ Las propuestas de apps nuevas y las mejoras son bienvenidas. Abre una PR con la 
 - **Sin red desde las vistas**: el código de las vistas corre aislado y sin red. Si la app necesita datos de internet, usa una tarea de servidor con sus `hosts` declarados: Trebello lo enseña en la revisión y la persona tiene que aceptarlo al instalar. Explica en la PR a qué se conecta y por qué.
 - **Sin datos personales** en la definición, los textos ni el código.
 - **Avisos razonables**: las reglas solo pueden avisar al dueño, al autor, a roles de la app o a la persona de un campo.
+- **Un asistente** en `agent`: instrucciones en inglés de 4 a 10 líneas con las colecciones y campos por su nombre, las acciones que debe preferir y qué confirmar antes de escribir; de 3 a 5 `skills` con id estable, icono de Lucide y textos `%{agent.*}` en cada idioma; `tools` en `read` si los datos los escribe una tarea. Lo comprueba `tests/agents.spec.mjs`.
 - **Código legible**: sin minificar, sin `eval`, `Function` ni `import()`. Cada módulo hasta 64 KiB; si hace falta más, repártelo con `include`.
 
 ## Antes de abrir la PR

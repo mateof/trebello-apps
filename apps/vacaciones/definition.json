@@ -933,5 +933,17 @@
       ],
       "optional": true
     }
-  ]
+  ],
+  "agent": {
+    "description": "%{agent.description}",
+    "instructions": "Holidays: each person records holidays, personal days, leave, sick leave and absences, and the team sees who is off each day.\npersonas: nombre, usuario (the Trebello person it belongs to), computo (\"%{v.natural}\", \"%{v.working}\" or \"%{v.hours}\"), dias (per year; hours if computo is hours), semana, devengo, alta, asuntos, empresa, pasaSobrante, topeArrastre, caducaArrastre, municipio (INE code). anios: per person and year: dias, arrastre, caduca, ajuste, motivo.\nausencias: persona, tipo, permiso (only for paid leave), nombre, inicio and fin (both days included), medio (half day), horas, estado (\"%{v.planned}\" or \"%{v.confirmed}\"), notas. calendario: public holidays and company days; an empty municipio applies to the whole team.\nRoles: responsable manages everyone, miembro changes only their own records, consulta only reads. You act with the person's role: if a write is refused, say so plainly.\nBalances depend on computo, semana, devengo, carry-over and the holidays of each municipio; the \"%{views.mine}\" view computes them exactly. If you estimate, count only working days per semana, skip public holidays from calendario, and say it is an estimate.\nBefore creating an absence, confirm person, tipo and dates, check that it does not overlap one of that person's absences and tell who else in the team is off those days.\nNever change another person's absences unless the person asks you to and their role allows it. The festivos, sincronizar and efemerides server tasks run from the app, not from you.\nDatetimes are epoch milliseconds; fields with format date hold UTC midnight of their day. Speak to the person in their local time and language.\nOption fields store the exact values that trebello_describe_app lists, in the language the app was installed in: copy them, never translate them.",
+    "skills": [
+      { "id": "balance", "label": "%{agent.skill.balance.label}", "prompt": "%{agent.skill.balance.prompt}", "icon": "calendar-check" },
+      { "id": "away", "label": "%{agent.skill.away.label}", "prompt": "%{agent.skill.away.prompt}", "icon": "users" },
+      { "id": "request", "label": "%{agent.skill.request.label}", "prompt": "%{agent.skill.request.prompt}", "icon": "plane" },
+      { "id": "holidays", "label": "%{agent.skill.holidays.label}", "prompt": "%{agent.skill.holidays.prompt}", "icon": "party-popper" },
+      { "id": "month", "label": "%{agent.skill.month.label}", "prompt": "%{agent.skill.month.prompt}", "icon": "calendar-days" }
+    ],
+    "tools": "write"
+  }
 }

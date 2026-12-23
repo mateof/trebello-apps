@@ -2,7 +2,7 @@
   "name": "Birthdays and gifts",
   "summary": "Birthdays, anniversaries and gift ideas for each person, so you never repeat a gift or arrive late.",
   "description": "## What it is for\nSo you never miss a birthday or an anniversary and always have gift ideas at hand, without repeating what you gave in other years.\n\n## What you get\n- **Coming up**: the next dates, in order.\n- **Calendar**: every date of the year.\n- **Ideas**: a gift board from “Idea” to “Bought” and “Given”.\n- **Gallery** and **Already given**: ideas with photos and what you gave before.\n- **Spending**: what is bought but not given yet and what you spent each year.\n\n## Notices\n- A week before each date, with what they like to inspire you.\n- On the day, so you do not forget to send your wishes.\n\n## Getting started\nAdd each person with their next date, what they like and their sizes. Save ideas whenever they come to you. After you send your wishes, press “Until next year” and the date moves to the following year.",
-  "changes": "Screenshots and a fuller description.",
+  "changes": "An assistant that knows this app: ask it questions or have it note things down for you, with shortcuts for the usual requests.",
   "t": {
     "c.people": "People",
     "c.ideas": "Gifts",
@@ -54,6 +54,15 @@
     "rules.week.body": "It is on {{record.proximo}}. Likes: {{record.gustos}}",
     "rules.today.name": "On the day",
     "rules.today.title": "Today: {{record.nombre}}, {{record.ocasion}}",
-    "rules.today.body": "Do not forget to send your wishes."
+    "rules.today.body": "Do not forget to send your wishes.",
+    "agent.description": "Reminds you of upcoming dates, suggests gifts without repeats and keeps track of what you spend.",
+    "agent.skill.upcoming.label": "Upcoming dates",
+    "agent.skill.upcoming.prompt": "Which birthdays and important dates are in the next 30 days?",
+    "agent.skill.ideas.label": "Gift ideas",
+    "agent.skill.ideas.prompt": "Give me gift ideas for the next person who celebrates something, from their tastes, their budget and what we already gave them.",
+    "agent.skill.spent.label": "What I spent",
+    "agent.skill.spent.prompt": "How much have I spent on gifts this year and what have I bought but not given yet?",
+    "agent.skill.note.label": "Note an idea",
+    "agent.skill.note.prompt": "I have a gift idea: note it for the person I tell you."
   }
 }

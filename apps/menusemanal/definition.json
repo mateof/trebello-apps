@@ -132,5 +132,16 @@
     { "id": "pendientes", "label": "%{computed.toBuy}", "expression": "count(compra, !comprado)" }
   ],
   "card": { "kind": "computed", "computed": "pendientes", "label": "%{card}" },
-  "code": [{ "id": "semana", "name": "%{code.week}", "file": "code/semana.js", "strings": true }]
+  "code": [{ "id": "semana", "name": "%{code.week}", "file": "code/semana.js", "strings": true }],
+  "agent": {
+    "description": "%{agent.description}",
+    "instructions": "Weekly menu: lunches and dinners, recipes and the shopping list.\nrecetas: nombre, tipo, raciones, minutos, ingredientes (text, one per line), pasos (markdown), foto, favorita, enlace. menu: fecha, momento (\"%{v.lunch}\" or \"%{v.dinner}\"), plato (what is shown), receta (optional relation), notas. compra: articulo, cantidad (free text), seccion, comprado, para.\nThere is one menu record per day and momento: look before creating one and update it if it exists.\nWhen planning, prefer saved recipes and link them in receta, favour favourites, avoid repeating a dish in the same week and ask about portions or dietary needs when they matter.\nFor the shopping list, read the ingredients of the planned recipes, skip what is already on the list with comprado false, and fill seccion.\nActions: comprado and otraVez on shopping items, favorita on recipes, borrar deletes a shopping item (ask first).\nShow the plan or the list and ask before creating more than three records.\nDatetimes are epoch milliseconds; fields with format date hold UTC midnight of their day. Speak to the person in their local time and language.\nOption fields store the exact values that trebello_describe_app lists, in the language the app was installed in: copy them, never translate them.",
+    "skills": [
+      { "id": "plan", "label": "%{agent.skill.plan.label}", "prompt": "%{agent.skill.plan.prompt}", "icon": "chef-hat" },
+      { "id": "shopping", "label": "%{agent.skill.shopping.label}", "prompt": "%{agent.skill.shopping.prompt}", "icon": "shopping-basket" },
+      { "id": "today", "label": "%{agent.skill.today.label}", "prompt": "%{agent.skill.today.prompt}", "icon": "utensils" },
+      { "id": "recipe", "label": "%{agent.skill.recipe.label}", "prompt": "%{agent.skill.recipe.prompt}", "icon": "book-open" }
+    ],
+    "tools": "write"
+  }
 }

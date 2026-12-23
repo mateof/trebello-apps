@@ -2,7 +2,7 @@
   "name": "Papeles del correo",
   "summary": "Las facturas, recibos y documentos que te llegan por Gmail, guardados solos en tu Paperless con su título y sus etiquetas.",
   "description": "## Para qué sirve\nPara que la factura de la luz, el recibo del seguro o la nómina acaben en tu archivo de Paperless sin descargarlos y subirlos a mano.\n\n## Cómo funciona\nCreas reglas con una búsqueda de Gmail, por ejemplo `from:facturas@example.org` o `subject:recibo`, y las etiquetas de Paperless que quieres ponerles. Cada hora, de 7 a 23, la app busca los correos de los últimos 14 días que cumplen cada regla, coge los adjuntos (PDF, imágenes y documentos de oficina de hasta 950 KB) y los sube a Paperless con el asunto como título.\n\n## Lo que verás\n- **Documentos**: cada adjunto revisado, con su correo, la regla y si se subió, se saltó o falló. Filtra por estado o por regla.\n- **Reglas**: tus búsquedas y sus etiquetas. Apágalas sin borrarlas.\n\n## Avisos\n- Cuando un adjunto no se ha podido subir.\n\n## Lo que necesita\n- **Gmail**, con permiso para leer el correo. Es un permiso restringido de Google: para uso personal deja tu app de Google Cloud en modo de prueba, con tu cuenta como usuario de prueba.\n- **Paperless-ngx**, con tu token.\n\nLas etiquetas se escriben por su nombre, separadas por comas, y tienen que existir ya en Paperless. Cada correo se revisa una sola vez.",
-  "changes": "Primera versión.",
+  "changes": "Un asistente que conoce la app: pregúntale o pídele que apunte cosas por ti, con atajos para lo más habitual.",
   "t": {
     "c.rules": "Reglas",
     "c.documents": "Documentos",
@@ -34,7 +34,16 @@
     "task.checkHint": "Busca los correos de cada regla y sube sus adjuntos a Paperless.",
     "rules.failed.name": "Un adjunto no se subió",
     "rules.failed.title": "No se pudo subir {{record.fichero}}",
-    "rules.failed.body": "{{record.asunto}}: {{record.detalle}}"
+    "rules.failed.body": "{{record.asunto}}: {{record.detalle}}",
+    "agent.description": "Te ayuda a escribir las reglas que guardan los adjuntos del correo y te explica qué se ha guardado y qué ha fallado.",
+    "agent.skill.rule.label": "Nueva regla",
+    "agent.skill.rule.prompt": "Ayúdame a crear una regla para guardar en Paperless las facturas que me llegan de una empresa.",
+    "agent.skill.failed.label": "Qué ha fallado",
+    "agent.skill.failed.prompt": "¿Qué documentos han fallado o se han saltado últimamente y por qué?",
+    "agent.skill.recent.label": "Lo último guardado",
+    "agent.skill.recent.prompt": "¿Qué documentos se han subido esta semana y con qué regla?",
+    "agent.skill.review.label": "Revisar las reglas",
+    "agent.skill.review.prompt": "Revisa mis reglas: dime si alguna es demasiado amplia, se solapa con otra o no ha guardado nada en el último mes."
   },
   "ui": {
     "noSubject": "Sin asunto",

@@ -93,10 +93,11 @@ for (const id of selected) {
       const slug = installed.slug;
       const detail = await trebello.api('GET', `/api/a/${slug}`);
       const definition = detail.definition;
-      await test.step('the installed definition keeps every view, action and task of the package', async () => {
+      await test.step('the installed definition keeps every view, action, task and agent skill of the package', async () => {
         expect(definition.views.map((view) => view.id)).toEqual(entry.definition.views.map((view) => view.id));
         expect((definition.actions ?? []).map((action) => action.id)).toEqual((entry.definition.actions ?? []).map((action) => action.id));
         expect((definition.tasks ?? []).map((task) => task.id)).toEqual((entry.definition.tasks ?? []).map((task) => task.id));
+        expect((definition.agent?.skills ?? []).map((skill) => skill.id)).toEqual((entry.definition.agent?.skills ?? []).map((skill) => skill.id));
       });
       await test.step('the sample data is accepted without validation errors', async () => {
         const seeded = await trebello.seed(id, slug);

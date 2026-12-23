@@ -18,7 +18,7 @@ The catalogue fingerprint is `A120 5F8D B4B2 2717 6774 BD28 A139 3BB4`: it must 
 
 ## Layout
 
-Each app lives in `apps/<id>/` with `app.json` (id, version, minimum Trebello, icon, colour, category), `definition.json` with translatable `%{key}` texts, optional `rules.json` (notice rules) and `code/*.js`, and one `i18n/<language>.json` per language. `tools/` checks, builds and signs without dependencies. `TREBELLO_DIR=../Trebello npm test` runs the Playwright tests of every app against a throwaway in-memory Trebello (`npm run test:app -- <id>` for one app). See the Spanish [README](README.md) for the details and [CONTRIBUTING.md](CONTRIBUTING.md) to propose an app.
+Each app lives in `apps/<id>/` with `app.json` (id, version, minimum Trebello, icon, colour, category), `definition.json` with translatable `%{key}` texts, optional `rules.json` (notice rules) and `code/*.js`, and one `i18n/<language>.json` per language. The optional `agent` in `definition.json` is the app's assistant: English `instructions` for the model, and a description and skills whose texts are `%{agent.*}` keys translated in every language. `tools/` checks, builds and signs without dependencies. `TREBELLO_DIR=../Trebello npm test` runs the Playwright tests of every app against a throwaway in-memory Trebello (`npm run test:app -- <id>` for one app). See the Spanish [README](README.md) for the details and [CONTRIBUTING.md](CONTRIBUTING.md) to propose an app.
 
 ## Your own catalogue
 

@@ -2,7 +2,7 @@
   "name": "Cumpleaños y regalos",
   "summary": "Cumpleaños, aniversarios e ideas de regalo de cada persona, para no repetir y no llegar tarde.",
   "description": "## Para qué sirve\nPara que no se te pase ningún cumpleaños ni aniversario y tener siempre a mano ideas de regalo, sin repetir lo de otros años.\n\n## Lo que verás\n- **Próximos**: las fechas que vienen, por orden.\n- **Calendario**: todas las fechas del año.\n- **Ideas**: un tablero de regalos de «Idea» a «Comprado» y «Regalado».\n- **Galería** y **Ya regalado**: las ideas con foto y lo que diste otros años.\n- **Gasto**: lo comprado pendiente de dar y lo gastado por año.\n\n## Avisos\n- Una semana antes de cada fecha, con sus gustos para inspirarte.\n- El mismo día, para que no te olvides de felicitar.\n\n## Para empezar\nAñade a cada persona con su próxima fecha, sus gustos y sus tallas. Guarda ideas cuando se te ocurran. Después de felicitar, pulsa «Hasta el año que viene» y la fecha pasa al año siguiente.",
-  "changes": "Capturas de pantalla y una descripción más completa.",
+  "changes": "Un asistente que conoce la app: pregúntale o pídele que apunte cosas por ti, con atajos para lo más habitual.",
   "t": {
     "c.people": "Personas",
     "c.ideas": "Regalos",
@@ -54,6 +54,15 @@
     "rules.week.body": "Es el {{record.proximo}}. Gustos: {{record.gustos}}",
     "rules.today.name": "El mismo día",
     "rules.today.title": "Hoy: {{record.ocasion}} de {{record.nombre}}",
-    "rules.today.body": "No te olvides de felicitar."
+    "rules.today.body": "No te olvides de felicitar.",
+    "agent.description": "Te recuerda las próximas fechas, propone regalos sin repetir y lleva la cuenta de lo gastado.",
+    "agent.skill.upcoming.label": "Próximas fechas",
+    "agent.skill.upcoming.prompt": "¿Qué cumpleaños y fechas importantes hay en los próximos 30 días?",
+    "agent.skill.ideas.label": "Ideas de regalo",
+    "agent.skill.ideas.prompt": "Dame ideas de regalo para la próxima persona que celebra algo, según sus gustos, su presupuesto y lo que ya le regalamos.",
+    "agent.skill.spent.label": "Lo gastado",
+    "agent.skill.spent.prompt": "¿Cuánto llevo gastado en regalos este año y qué tengo comprado sin regalar?",
+    "agent.skill.note.label": "Apuntar una idea",
+    "agent.skill.note.prompt": "Se me ha ocurrido una idea de regalo: apúntala para la persona que te diga."
   }
 }

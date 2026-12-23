@@ -2,7 +2,7 @@
   "name": "Menú semanal",
   "summary": "Planifica os xantares e as ceas da semana, garda as túas receitas e saca a lista da compra.",
   "description": "## Para que serve\nPara decidir que se come cada día da semana, ter as túas receitas a man e sacar a lista da compra sen escribila dúas veces.\n\n## O que verás\n- **Semana**: os sete días co xantar e a cea. Toca un oco libre para poñer un prato ou un ocupado para velo. Coas frechas pasas a outras semanas.\n- **Compra**: o que falta, ordenado por seccións do súper, cun botón para marcalo como mercado.\n- **Receitas**: as túas receitas con foto, ingredientes e pasos.\n- **Calendario** e **Xa mercado**: o menú de todo o mes e o que xa mercaches, para volver engadilo cun toque.\n\n## A lista da compra\nO botón «Facer a lista da compra» xunta os ingredientes das receitas da semana. Déixache quitar o que xa tes, non repite o que xa estaba apuntado e engade o resto a «Compra».\n\n## Avisos\n- Os sábados pola mañá, cantas cousas quedan por mercar.\n\n## Para comezar\nGarda dúas ou tres receitas cos seus ingredientes, un por liña. Despois vai a «Semana», enche os ocos e escolle a receita de cada prato.",
-  "changes": "Capturas de pantalla e unha descrición máis completa.",
+  "changes": "Un asistente que coñece a app: pregúntalle ou pídelle que apunte cousas por ti, con atallos para o máis habitual.",
   "t": {
     "c.recipes": "Receitas",
     "c.menu": "Menú",
@@ -57,7 +57,16 @@
     "code.week": "Semana",
     "rules.saturday.name": "Lembranza da compra",
     "rules.saturday.title": "Lista da compra: {{count}}",
-    "rules.saturday.body": "Repasa o que falta en {{app.name}}."
+    "rules.saturday.body": "Repasa o que falta en {{app.name}}.",
+    "agent.description": "Planifica as comidas e ceas coas túas receitas, garda receitas novas e fai a lista da compra.",
+    "agent.skill.plan.label": "Planificar a semana",
+    "agent.skill.plan.prompt": "Planifica as comidas e ceas da semana que vén coas miñas receitas, sen repetir prato. Amósamo antes de gardalo.",
+    "agent.skill.shopping.label": "Lista da compra",
+    "agent.skill.shopping.prompt": "Engade á lista da compra o que fai falta para o menú desta semana, sen repetir o que xa está apuntado.",
+    "agent.skill.today.label": "Que comemos hoxe?",
+    "agent.skill.today.prompt": "Que hai hoxe para comer e para cear? Se ten receita, dime os pasos.",
+    "agent.skill.recipe.label": "Gardar unha receita",
+    "agent.skill.recipe.prompt": "Vouche pasar unha receita: gárdaa cos seus ingredientes, pasos, racións e tempo."
   },
   "ui": {
     "weekOf": "Semana do {date}",

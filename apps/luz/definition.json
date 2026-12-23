@@ -89,5 +89,16 @@
       "grant": { "collections": { "dias": { "read": "all", "create": "all", "update": "all" }, "horas": { "read": "all", "create": "all", "update": "all" } } },
       "connections": ["precios", "distribuidora"]
     }
-  ]
+  ],
+  "agent": {
+    "description": "%{agent.description}",
+    "instructions": "Home electricity: the regulated hourly price and the real consumption from the distributor.\nprecios: fecha (start of the hour), franja (\"HH:00-HH:00\"), precio in €/kWh as a decimal number (not cents), nivel (\"%{v.cheap}\", \"%{v.normal}\" or \"%{v.expensive}\", thirds of that day). It holds today and, from about 20:40, tomorrow.\ndias: fecha, kwh, coste (integer cents in EUR), precioMedio (€/kWh), cups. horas: hora 0-23, franja, kwh and precio: the average use of each hour over the last 30 days.\nThe precios and consumo server tasks write every record: never create or edit them. You cannot run them; if data is missing, tell the person to run them from the app.\nTo say when to run an appliance, find the cheapest consecutive hours for its duration that are still ahead, and give the average price of that window.\ncups identifies the supply point: do not repeat it unless asked.\nDatetimes are epoch milliseconds; fields with format date hold UTC midnight of their day. Speak to the person in their local time and language.\nOption fields store the exact values that trebello_describe_app lists, in the language the app was installed in: copy them, never translate them.",
+    "skills": [
+      { "id": "cheapest", "label": "%{agent.skill.cheapest.label}", "prompt": "%{agent.skill.cheapest.prompt}", "icon": "zap" },
+      { "id": "washer", "label": "%{agent.skill.washer.label}", "prompt": "%{agent.skill.washer.prompt}", "icon": "washing-machine" },
+      { "id": "month", "label": "%{agent.skill.month.label}", "prompt": "%{agent.skill.month.prompt}", "icon": "chart-column" },
+      { "id": "peaks", "label": "%{agent.skill.peaks.label}", "prompt": "%{agent.skill.peaks.prompt}", "icon": "lightbulb" }
+    ],
+    "tools": "read"
+  }
 }

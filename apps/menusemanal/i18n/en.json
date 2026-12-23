@@ -2,7 +2,7 @@
   "name": "Weekly menu",
   "summary": "Plan the lunches and dinners of the week, keep your recipes and get the shopping list.",
   "description": "## What it is for\nTo decide what you eat each day of the week, keep your recipes at hand and get the shopping list without writing it twice.\n\n## What you get\n- **Week**: the seven days with lunch and dinner. Tap an empty slot to add a dish or a filled one to see it. The arrows move to other weeks.\n- **Shopping**: what is missing, sorted by supermarket aisle, with a button to tick it off.\n- **Recipes**: your recipes with photo, ingredients and steps.\n- **Calendar** and **Already bought**: the menu for the whole month and what you already bought, to add it again with one tap.\n\n## The shopping list\nThe “Make the shopping list” button gathers the ingredients of the week's recipes. It lets you untick what you already have, does not repeat what was already there and adds the rest to “Shopping”.\n\n## Notices\n- On Saturday mornings, how many things are left to buy.\n\n## Getting started\nSave two or three recipes with their ingredients, one per line. Then go to “Week”, fill the slots and choose the recipe of each dish.",
-  "changes": "Screenshots and a fuller description.",
+  "changes": "An assistant that knows this app: ask it questions or have it note things down for you, with shortcuts for the usual requests.",
   "t": {
     "c.recipes": "Recipes",
     "c.menu": "Menu",
@@ -57,7 +57,16 @@
     "code.week": "Week",
     "rules.saturday.name": "Shopping reminder",
     "rules.saturday.title": "Shopping list: {{count}}",
-    "rules.saturday.body": "Check what is missing in {{app.name}}."
+    "rules.saturday.body": "Check what is missing in {{app.name}}.",
+    "agent.description": "Plans lunches and dinners with your recipes, saves new recipes and makes the shopping list.",
+    "agent.skill.plan.label": "Plan the week",
+    "agent.skill.plan.prompt": "Plan next week's lunches and dinners with my recipes, without repeating a dish. Show it to me before saving.",
+    "agent.skill.shopping.label": "Shopping list",
+    "agent.skill.shopping.prompt": "Add what this week's menu needs to the shopping list, without repeating what is already on it.",
+    "agent.skill.today.label": "What is for lunch?",
+    "agent.skill.today.prompt": "What is for lunch and dinner today? If there is a recipe, tell me the steps.",
+    "agent.skill.recipe.label": "Save a recipe",
+    "agent.skill.recipe.prompt": "I am going to give you a recipe: save it with its ingredients, steps, portions and time."
   },
   "ui": {
     "weekOf": "Week of {date}",

@@ -137,5 +137,16 @@
     { "id": "mes", "label": "%{computed.month}", "expression": "count(personas, proximo >= today() && proximo <= today() + 30 * 86400000)" },
     { "id": "pendiente", "label": "%{computed.pending}", "expression": "sum(ideas, precio, estado == '%{v.bought}')", "format": "money", "currency": "EUR" }
   ],
-  "card": { "kind": "computed", "computed": "mes", "label": "%{card}" }
+  "card": { "kind": "computed", "computed": "mes", "label": "%{card}" },
+  "agent": {
+    "description": "%{agent.description}",
+    "instructions": "Birthdays and gifts: important dates and gift ideas for each person.\npersonas: nombre, relacion, ocasion, proximo (the next date to celebrate, required), nacido (birth year), gustos, tallas, direccion, presupuesto. ideas: idea, persona (relation, required), estado (\"%{v.idea}\", \"%{v.bought}\" or \"%{v.given}\"), precio, enlace, anio, foto, notas.\nActions: felicitado moves proximo one year on once the date has passed or is within 30 days; comprado and regalado move an idea forward. When an idea is given, also set anio to the current year if it is empty.\nBefore suggesting a gift, read the ideas already given to that person so you never repeat one, and keep to presupuesto when it is set.\nAges come from nacido; say \"turns\" only for birthdays.\nMoney is integer cents in EUR. Addresses and sizes are personal: share them only when asked.\nDatetimes are epoch milliseconds; fields with format date hold UTC midnight of their day. Speak to the person in their local time and language.\nOption fields store the exact values that trebello_describe_app lists, in the language the app was installed in: copy them, never translate them.",
+    "skills": [
+      { "id": "upcoming", "label": "%{agent.skill.upcoming.label}", "prompt": "%{agent.skill.upcoming.prompt}", "icon": "cake" },
+      { "id": "ideas", "label": "%{agent.skill.ideas.label}", "prompt": "%{agent.skill.ideas.prompt}", "icon": "gift" },
+      { "id": "spent", "label": "%{agent.skill.spent.label}", "prompt": "%{agent.skill.spent.prompt}", "icon": "wallet" },
+      { "id": "note", "label": "%{agent.skill.note.label}", "prompt": "%{agent.skill.note.prompt}", "icon": "lightbulb" }
+    ],
+    "tools": "write"
+  }
 }

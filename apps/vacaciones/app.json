@@ -1,6 +1,6 @@
 {
   "id": "vacaciones",
-  "release": "1.4.0",
+  "release": "1.5.0",
   "minTrebello": "0.20.0",
   "sdk": "1.8",
   "type": "custom",

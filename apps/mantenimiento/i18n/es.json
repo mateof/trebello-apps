@@ -2,7 +2,7 @@
   "name": "Mantenimiento",
   "summary": "ITV, revisiones, seguros y garantías de la casa y el coche, con aviso antes de que venzan.",
   "description": "## Para qué sirve\nPara llevar al día todo lo que caduca o hay que revisar en casa y en el coche: la ITV, las revisiones, los seguros, las garantías y los impuestos, con las facturas a mano.\n\n## Lo que verás\n- **Próximos**: lo que toca antes, con cada cuánto se repite.\n- **Calendario**: las fechas de todo el año.\n- **Por tipo**: un tablero con una columna por categoría.\n- **Cosas**: el coche, la caldera o la lavadora, con su foto y su modelo.\n- **Gastos**: lo que vence en 30 días, lo vencido y lo gastado por categoría.\n\n## Avisos\n- Un mes antes de cada fecha, buen momento para pedir cita.\n- Una semana antes, como último recordatorio.\n- Si apuntas una cita con día y hora (la ITV a las 9:30, por ejemplo), el día antes y dos horas antes.\n- En cada mantenimiento, la ficha enseña cuándo llegará cada aviso y te deja apagarlos solo para ese.\n- Puedes apagarlos o cambiar cuándo saltan en los ajustes de la app, en «Avisos».\n\n## Varios vehículos\nPuedes tener tantos coches, motos o aparatos como quieras: cada mantenimiento va con el suyo y los avisos dicen de cuál es. «Por cosa» los agrupa y en «Gastos» ves cuánto cuesta cada uno. Para montar el segundo coche, pulsa «Duplicar» en la ITV o el seguro del primero y cambia el vehículo y la fecha.\n\n## Kilómetros\nEn la ITV, las revisiones y las reparaciones apuntas los km que marcaba el vehículo. Si una revisión toca cada 15.000 km, al marcarla como hecha se calcula a qué km toca la siguiente, el vehículo guarda sus km actuales y la lista enseña cuántos faltan. Cuando quedan 1.000 km te llega un aviso.\n\n## Cada categoría con sus datos\nEl formulario solo pide lo que tiene sentido: la póliza, la modalidad y el teléfono de asistencia en un seguro; el resultado y los defectos en la ITV; qué se hizo en una revisión; la avería y su garantía en una reparación; el número de serie en una garantía.\n\n## Botones de cada mantenimiento\nEn «Próximos» y arriba del todo en la ficha de cada uno:\n- **Hecho** lo apunta en el historial. Si se repite, pasa a la próxima fecha o a los próximos km y el aviso te dice cuándo; si era de una sola vez, pasa a «Hechos».\n- **Pedir cita** guarda el día y la hora, el taller y su teléfono.\n- **Posponer un mes** mueve la fecha si te viene mal.\n- **Volver a pendiente** recupera uno de «Hechos».\n- **Apuntar km**, en la ficha del coche o la moto, actualiza los kilómetros sin esperar a un mantenimiento.\n\n## Historial y gráficas\nCada vez que marcas algo como hecho queda en «Historial», con su fecha, km, coste y taller. «Gastos» enseña lo gastado por mes, por año, por tipo y por vehículo.\n\n## Encontrar las cosas\nLas listas se filtran por categoría y por vehículo, y el buscador encuentra los mantenimientos por el nombre del vehículo, el taller o la póliza.\n\n## Para empezar\nDa de alta tus cosas y, para cada una, lo que hay que hacer con su próxima fecha y cada cuántos meses se repite (0 si es una sola vez). Adjunta la póliza o la factura. Al terminar, pulsa «Hecho»: se apuntan el coste y la fecha, y la próxima vez se calcula sola.",
-  "changes": "Al pulsar Hecho, el aviso dice cuándo toca la próxima vez (o a qué kilómetros) y los mantenimientos de una sola vez pasan a Hechos. Nuevas acciones: Pedir cita, Posponer un mes, Volver a pendiente y Apuntar km. Nueva vista Hechos.",
+  "changes": "Un asistente que conoce la app: pregúntale o pídele que apunte cosas por ti, con atajos para lo más habitual.",
   "t": {
     "c.things": "Cosas",
     "c.tasks": "Mantenimientos",
@@ -129,7 +129,18 @@
     "actions.reopen.done": "De vuelta en Próximos",
     "actions.km": "Apuntar km",
     "actions.km.done": "Km apuntados: {kmActual}",
-    "views.done": "Hechos"
+    "views.done": "Hechos",
+    "agent.description": "Te dice qué revisiones, ITV y seguros tocan, los marca como hechos y lleva la cuenta de lo gastado.",
+    "agent.skill.soon.label": "Qué toca pronto",
+    "agent.skill.soon.prompt": "¿Qué revisiones, seguros o ITV vencen en los próximos 60 días?",
+    "agent.skill.overdue.label": "Vencidas",
+    "agent.skill.overdue.prompt": "¿Hay algo vencido? Dime qué es y desde cuándo.",
+    "agent.skill.done.label": "Marcar como hecho",
+    "agent.skill.done.prompt": "Acabo de hacer un mantenimiento: márcalo como hecho y apunta en el historial lo que costó y los km.",
+    "agent.skill.spend.label": "Gasto del año",
+    "agent.skill.spend.prompt": "¿Cuánto llevo gastado este año en mantenimiento, por cosa y por categoría?",
+    "agent.skill.insurance.label": "Seguros",
+    "agent.skill.insurance.prompt": "Enséñame los seguros con su póliza, modalidad y fecha de renovación."
   },
   "ui": {
     "pending": "Pendiente",

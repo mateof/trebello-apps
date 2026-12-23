@@ -2,7 +2,7 @@
   "name": "Mail to paperwork",
   "summary": "The invoices, receipts and documents that reach your Gmail, filed by themselves in your Paperless with their title and tags.",
   "description": "## What it is for\nSo the electricity bill, the insurance receipt or the payslip end up in your Paperless archive without downloading and uploading them by hand.\n\n## How it works\nYou create rules with a Gmail search, for example `from:billing@example.org` or `subject:receipt`, and the Paperless tags to give them. Every hour, from 7 to 23, the app looks for mail from the last 14 days that matches each rule, takes the attachments (PDF, images and office documents up to 950 KB) and uploads them to Paperless with the subject as title.\n\n## What you will see\n- **Documents**: every attachment checked, with its mail, the rule and whether it was uploaded, skipped or failed. Filter by status or rule.\n- **Rules**: your searches and their tags. Turn them off without deleting them.\n\n## Notifications\n- When an attachment could not be uploaded.\n\n## What it needs\n- **Gmail**, allowed to read mail. Google treats it as a restricted scope: for personal use keep your Google Cloud app in testing mode, with your account as a test user.\n- **Paperless-ngx**, with your token.\n\nTags go by name, separated by commas, and must already exist in Paperless. Each mail is checked only once.",
-  "changes": "First version.",
+  "changes": "An assistant that knows this app: ask it questions or have it note things down for you, with shortcuts for the usual requests.",
   "t": {
     "c.rules": "Rules",
     "c.documents": "Documents",
@@ -34,7 +34,16 @@
     "task.checkHint": "Looks for the mail of each rule and uploads its attachments to Paperless.",
     "rules.failed.name": "An attachment was not uploaded",
     "rules.failed.title": "Could not upload {{record.fichero}}",
-    "rules.failed.body": "{{record.asunto}}: {{record.detalle}}"
+    "rules.failed.body": "{{record.asunto}}: {{record.detalle}}",
+    "agent.description": "Helps you write the rules that file your mail attachments and explains what was filed and what failed.",
+    "agent.skill.rule.label": "New rule",
+    "agent.skill.rule.prompt": "Help me create a rule that files the invoices I get from a company in Paperless.",
+    "agent.skill.failed.label": "What failed",
+    "agent.skill.failed.prompt": "Which documents failed or were skipped lately, and why?",
+    "agent.skill.recent.label": "Recently filed",
+    "agent.skill.recent.prompt": "Which documents were uploaded this week and by which rule?",
+    "agent.skill.review.label": "Review the rules",
+    "agent.skill.review.prompt": "Review my rules: tell me if any is too broad, overlaps another or has not filed anything in the last month."
   },
   "ui": {
     "noSubject": "No subject",

@@ -2,7 +2,7 @@
   "name": "Subscricións",
   "summary": "O que pagas cada mes ou cada ano, cando se cobra e canto suma todo.",
   "description": "## Para que serve\nPara saber dunha ollada canto pagas cada mes e cada ano en subscricións e gastos fixos, e que ningún cobro nin fin de proba de balde te colla por sorpresa.\n\n## O que verás\n- **Próximos cobros**: o que se cobra antes, co seu importe e estado.\n- **Calendario**: os días de cobro do mes.\n- **Gasto**: o total ao mes e ao ano, cantas tes activas e un gráfico por categoría.\n- **Todas**: unha táboa con todo, tamén as canceladas.\n\n## Avisos\n- Dous días antes de cada cobro.\n- Dous días antes de que remate unha proba de balde, para que decidas se a cancelas.\n\n## Para comezar\nEngade cada subscrición co seu importe e cada cantos meses se cobra: 1 se é mensual, 3 se é trimestral e 12 se é anual. Cando se cobre, preme «Renovada» e a data salta soa ao seguinte período. Se a dás de baixa, preme «Cancelar» e deixa de contar no gasto.",
-  "changes": "Capturas de pantalla e unha descrición máis completa.",
+  "changes": "Un asistente que coñece a app: pregúntalle ou pídelle que apunte cousas por ti, con atallos para o máis habitual.",
   "t": {
     "c.subs": "Subscricións",
     "f.name": "Nome",
@@ -51,6 +51,15 @@
     "rules.charge.body": "Importe: {{record.importe}}.",
     "rules.trial.name": "A proba de balde remata",
     "rules.trial.title": "A proba de {{record.nombre}} remata o {{record.fin_prueba}}",
-    "rules.trial.body": "Se non a queres, cancélaa antes para que non che cobren {{record.importe}}."
+    "rules.trial.body": "Se non a queres, cancélaa antes para que non che cobren {{record.importe}}.",
+    "agent.description": "Diche canto pagas ao mes e ao ano, que se cobra pronto e onde poderías aforrar.",
+    "agent.skill.total.label": "Canto pago",
+    "agent.skill.total.prompt": "Canto pago ao mes e ao ano en subscricións activas, por categoría?",
+    "agent.skill.upcoming.label": "Próximos cobros",
+    "agent.skill.upcoming.prompt": "Que se cobra nos próximos 15 días e canto suma?",
+    "agent.skill.trials.label": "Probas que rematan",
+    "agent.skill.trials.prompt": "Que períodos de proba rematan pronto e canto custarán despois?",
+    "agent.skill.save.label": "Onde aforrar",
+    "agent.skill.save.prompt": "Revisa as miñas subscricións e dime cales se solapan ou podería cancelar para aforrar."
   }
 }

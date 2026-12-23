@@ -2,7 +2,7 @@
   "name": "Papeis do correo",
   "summary": "As facturas, recibos e documentos que che chegan por Gmail, gardados sós no teu Paperless co seu título e as súas etiquetas.",
   "description": "## Para que serve\nPara que a factura da luz, o recibo do seguro ou a nómina rematen no teu arquivo de Paperless sen descargalos e subilos a man.\n\n## Como funciona\nCreas regras cunha busca de Gmail, por exemplo `from:facturas@example.org` ou `subject:recibo`, e as etiquetas de Paperless que queres poñerlles. Cada hora, das 7 ás 23, a app busca os correos dos últimos 14 días que cumpren cada regra, colle os anexos (PDF, imaxes e documentos de oficina de ata 950 KB) e súbeos a Paperless co asunto como título.\n\n## O que verás\n- **Documentos**: cada anexo revisado, co seu correo, a regra e se se subiu, se saltou ou fallou. Filtra por estado ou por regra.\n- **Regras**: as túas buscas e as súas etiquetas. Apágaas sen borralas.\n\n## Avisos\n- Cando un anexo non se puido subir.\n\n## O que precisa\n- **Gmail**, con permiso para ler o correo. É un permiso restrinxido de Google: para uso persoal deixa a túa app de Google Cloud en modo de proba, coa túa conta como usuario de proba.\n- **Paperless-ngx**, co teu token.\n\nAs etiquetas escríbense polo seu nome, separadas por comas, e teñen que existir xa en Paperless. Cada correo revísase unha soa vez.",
-  "changes": "Primeira versión.",
+  "changes": "Un asistente que coñece a app: pregúntalle ou pídelle que apunte cousas por ti, con atallos para o máis habitual.",
   "t": {
     "c.rules": "Regras",
     "c.documents": "Documentos",
@@ -34,7 +34,16 @@
     "task.checkHint": "Busca os correos de cada regra e sobe os seus anexos a Paperless.",
     "rules.failed.name": "Un anexo non se subiu",
     "rules.failed.title": "Non se puido subir {{record.fichero}}",
-    "rules.failed.body": "{{record.asunto}}: {{record.detalle}}"
+    "rules.failed.body": "{{record.asunto}}: {{record.detalle}}",
+    "agent.description": "Axúdache a escribir as regras que gardan os adxuntos do correo e explícache que se gardou e que fallou.",
+    "agent.skill.rule.label": "Nova regra",
+    "agent.skill.rule.prompt": "Axúdame a crear unha regra para gardar en Paperless as facturas que me chegan dunha empresa.",
+    "agent.skill.failed.label": "Que fallou",
+    "agent.skill.failed.prompt": "Que documentos fallaron ou se saltaron ultimamente e por que?",
+    "agent.skill.recent.label": "O último gardado",
+    "agent.skill.recent.prompt": "Que documentos se subiron esta semana e con que regra?",
+    "agent.skill.review.label": "Revisar as regras",
+    "agent.skill.review.prompt": "Revisa as miñas regras: dime se algunha é demasiado ampla, se solapa con outra ou non gardou nada no último mes."
   },
   "ui": {
     "noSubject": "Sen asunto",

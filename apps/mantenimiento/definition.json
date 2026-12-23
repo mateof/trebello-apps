@@ -929,5 +929,17 @@
         }
       }
     }
-  ]
+  ],
+  "agent": {
+    "description": "%{agent.description}",
+    "instructions": "Maintenance of the home and vehicles: inspections, services, insurance, warranties, taxes and repairs.\ncosas: nombre, tipo, modelo, matricula, comprado, matriculacion, kmActual, kmFecha. tareas: titulo, cosa (relation), categoria, proxima (due date, required), cita (a booked appointment, not the due date), cada (months between, 0 once), cadaKm, km, proximaKm, ultima, estado (\"%{v.pending}\" or \"%{v.done}\"), coste, resultado (inspection result), poliza, modalidad, renovacion, garantiaHasta, proveedor, telefono, notas. historial: titulo, tarea, cosa, categoria, fecha, km, coste, proveedor, notas.\nComplete a task with the action whose condition it meets: hecho (repeats by months, moves proxima), hechoKm (repeats by mileage only) or terminado (one-off). Never move proxima by hand to complete it.\nOther actions: posponer (a month later), cita (record an appointment), reabrir, duplicar, and km on a vehicle to log its mileage.\nkmActual and kmRestantes are kept by the kmCosa and kmTarea server tasks: do not write them.\nAfter completing a task, offer to add a historial entry with its date, km and coste, and ask for anything missing.\nMoney is integer cents in EUR. Confirm before running an action or writing on more than one task.\nDatetimes are epoch milliseconds; fields with format date hold UTC midnight of their day. Speak to the person in their local time and language.\nOption fields store the exact values that trebello_describe_app lists, in the language the app was installed in: copy them, never translate them.",
+    "skills": [
+      { "id": "soon", "label": "%{agent.skill.soon.label}", "prompt": "%{agent.skill.soon.prompt}", "icon": "wrench" },
+      { "id": "overdue", "label": "%{agent.skill.overdue.label}", "prompt": "%{agent.skill.overdue.prompt}", "icon": "triangle-exclamation-point" },
+      { "id": "done", "label": "%{agent.skill.done.label}", "prompt": "%{agent.skill.done.prompt}", "icon": "circle-check" },
+      { "id": "spend", "label": "%{agent.skill.spend.label}", "prompt": "%{agent.skill.spend.prompt}", "icon": "receipt" },
+      { "id": "insurance", "label": "%{agent.skill.insurance.label}", "prompt": "%{agent.skill.insurance.prompt}", "icon": "shield-check" }
+    ],
+    "tools": "write"
+  }
 }

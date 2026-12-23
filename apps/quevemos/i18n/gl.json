@@ -2,7 +2,7 @@
   "name": "Que vemos",
   "summary": "O último que chegou ao teu Jellyfin ou ao teu Plex, con votos da familia para decidir que ver esta noite.",
   "description": "## Para que serve\nPara rematar co «que vemos?» do sofá. A app xunta o último que entrou no teu servidor de películas e series, cada un marca o que lle apetece e a máis votada gaña.\n\n## O que verás\n- **Novidades**: o que entrou e aínda non vistes, con ano, duración e xéneros. «Apetéceme» suma un voto e «Vista» quítaa da lista. Filtra por tipo ou servidor.\n- **Esta noite**: o que ten votos, de máis a menos.\n- **Vistas**: o que xa vistes.\n\n## Avisos\n- Cada tarde ás 6, se entrou algo novo.\n\n## O que precisa\nPolo menos unha conexión, as dúas opcionais:\n- **Jellyfin**: cunha clave de API do teu servidor.\n- **Plex**: co teu X-Plex-Token.\n\nCrea a conexión en Administración, Conexións (se o servidor está na túa rede, Trebello autorízao só para esa conexión) e escóllea na administración da app. Comparte a app coa familia para que voten.",
-  "changes": "Primeira versión.",
+  "changes": "Un asistente que coñece a app: pregúntalle ou pídelle que apunte cousas por ti, con atallos para o máis habitual.",
   "t": {
     "c.titles": "Títulos",
     "f.title": "Título",
@@ -33,7 +33,16 @@
     "slot.plexHint": "O teu servidor Plex. Opcional.",
     "code.new": "Buscar novidades",
     "task.new": "Buscar novidades",
-    "task.newHint": "Mira o último que entrou en Jellyfin e Plex e engade o que aínda non está na lista."
+    "task.newHint": "Mira o último que entrou en Jellyfin e Plex e engade o que aínda non está na lista.",
+    "agent.description": "Propónche que ver esta noite segundo o tempo que teñades, os votos e o que queda por ver.",
+    "agent.skill.tonight.label": "Que vemos esta noite?",
+    "agent.skill.tonight.prompt": "Propónme tres películas ou series sen ver para esta noite, coa súa duración e por que.",
+    "agent.skill.short.label": "Algo curto",
+    "agent.skill.short.prompt": "Quero algo de menos de 100 minutos que non vísemos. Que me recomendas?",
+    "agent.skill.new.label": "Novidades",
+    "agent.skill.new.prompt": "Que chegou novo esta semana ao servidor?",
+    "agent.skill.votes.label": "Os máis votados",
+    "agent.skill.votes.prompt": "Que títulos teñen máis votos e seguen sen verse?"
   },
   "ui": {
     "untitled": "Sen título",

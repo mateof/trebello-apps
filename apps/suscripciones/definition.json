@@ -134,5 +134,16 @@
     { "id": "anual", "label": "%{computed.year}", "expression": "mensual * 12", "format": "money", "currency": "EUR" },
     { "id": "activas", "label": "%{computed.active}", "expression": "count(suscripciones, estado != '%{v.cancelled}')" }
   ],
-  "card": { "kind": "computed", "computed": "mensual", "label": "%{card}" }
+  "card": { "kind": "computed", "computed": "mensual", "label": "%{card}" },
+  "agent": {
+    "description": "%{agent.description}",
+    "instructions": "Subscriptions: what the family pays regularly and when it is charged.\nsuscripciones: nombre, categoria, importe (charged each period), periodo (months between charges: 1 monthly, 3 quarterly, 12 yearly), proximo (next charge), estado (\"%{v.active}\", \"%{v.trial}\" or \"%{v.cancelled}\"), fin_prueba, metodo, compartida, web, notas.\nMonthly cost is importe / periodo and yearly cost is importe * 12 / periodo; leave out cancelled ones.\nActions: renovada moves proximo on by periodo after a charge; cancelar marks it cancelled. Prefer them over editing those fields.\nWarn about trials whose fin_prueba is close, since they turn into charges.\nMoney is integer cents in EUR. Confirm before cancelling or changing an amount.\nDatetimes are epoch milliseconds; fields with format date hold UTC midnight of their day. Speak to the person in their local time and language.\nOption fields store the exact values that trebello_describe_app lists, in the language the app was installed in: copy them, never translate them.",
+    "skills": [
+      { "id": "total", "label": "%{agent.skill.total.label}", "prompt": "%{agent.skill.total.prompt}", "icon": "calculator" },
+      { "id": "upcoming", "label": "%{agent.skill.upcoming.label}", "prompt": "%{agent.skill.upcoming.prompt}", "icon": "calendar-clock" },
+      { "id": "trials", "label": "%{agent.skill.trials.label}", "prompt": "%{agent.skill.trials.prompt}", "icon": "hourglass" },
+      { "id": "save", "label": "%{agent.skill.save.label}", "prompt": "%{agent.skill.save.prompt}", "icon": "piggy-bank" }
+    ],
+    "tools": "write"
+  }
 }

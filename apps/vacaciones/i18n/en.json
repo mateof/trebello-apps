@@ -2,7 +2,7 @@
   "name": "Holidays",
   "summary": "Each person keeps their holidays, personal days and absences, and the whole team sees who is off each day.",
   "description": "## What it is for\nSo everyone knows how many days they have left and the team can see at a glance who is out, without spreadsheets.\n\n## What you will see\n- **My holidays**: the days you have left in big numbers, what you have taken and booked, your personal and company days, days carried over from last year, what is coming up and your whole year in a calendar. Swipe an absence to edit or delete it, or tap a day to book it.\n- **Team**: a monthly planner with one row per person, the whole year with the busiest days highlighted and a list of what is coming. How many are out today and next week.\n- **Settings**: how you count your holiday, the days for each year, what you carry over, and the shared public holidays and company days.\n- **All**: the table with every absence, with filters.\n\n## Everyone their own way\nEach person chooses how their holiday is counted:\n- **Calendar days**, for example the 30 that Spanish law sets.\n- **Working days**, for example 22 or 23 Monday to Friday, or 26 Monday to Saturday.\n- **Hours**, for shifts or irregular hours.\n\nYou can also say whether days are earned month by month, prorate the first year from your start date and add the days carried over from last year with their deadline. On top of that you can keep personal days, company days, local holidays, absences and anything else, each with its own name.\n\n## Your town holidays\nIn Settings you pick the region, province and town, and the app brings the year's national, regional and local holidays from [Calendarios Nacionales](https://calendariosnacionales.com/es/api/), each with its official gazette. Each person only counts the ones of their own town. For this the app connects to calendariosnacionales.com, and whoever runs Trebello has to accept that when installing it. You can also import a CSV, iCalendar or JSON file: it is read on your device and never leaves it.\n\n## Leave and sick leave\nBook the paid leave of the Spanish Workers' Statute (marriage, ill relative, death, moving house, family emergency...) and the app suggests how long it is. If you fall ill during your holiday, those days are not deducted.\n\n## Export, print and Google Calendar\nDownload your days or the team's as an .ics file, print or save the yearly summary as a PDF and, if whoever runs Trebello connects Google Calendar, the days are sent to your calendar by themselves.\n\n## Notices\n- To whoever runs the app, when someone books days.\n- To each person, the day before their holiday starts.\n- A month before carried-over days expire.\n\n## Getting started\nShare it with your team with the **Member** role: each person sets up their holiday the first time they open it. Whoever runs the calendar, with the **Manager** role, adds the public holidays from Settings (the Spanish national ones with one tap).",
-  "changes": "The form only shows what makes sense for each kind of day. Tapping a public holiday in the calendar shows its name, scope and official gazette. At the top you see «On this day» with the saint of the day: tap it to see the historical events of that day and the saints, from Wikipedia.",
+  "changes": "An assistant that knows this app: ask it questions or have it note things down for you, with shortcuts for the usual requests.",
   "t": {
     "c.imports": "Holiday imports",
     "f.town": "Town",
@@ -174,7 +174,18 @@
     "f.events": "On this day",
     "f.language": "Language",
     "task.history": "Saints and history",
-    "task.historyHint": "Every morning brings from Wikipedia the saints and what happened on this day, for today and the next two days."
+    "task.historyHint": "Every morning brings from Wikipedia the saints and what happened on this day, for today and the next two days.",
+    "agent.description": "Tells you how many days you have left and who is off, and helps you book holidays and absences without clashing.",
+    "agent.skill.balance.label": "My days",
+    "agent.skill.balance.prompt": "Roughly how many holiday and personal days do I have left this year?",
+    "agent.skill.away.label": "Who is off",
+    "agent.skill.away.prompt": "Who is off this week and next week?",
+    "agent.skill.request.label": "Book days",
+    "agent.skill.request.prompt": "I want to take some days off: help me book them and tell me if I clash with anyone.",
+    "agent.skill.holidays.label": "Public holidays",
+    "agent.skill.holidays.prompt": "Which public holidays are left this year for me?",
+    "agent.skill.month.label": "Team month",
+    "agent.skill.month.prompt": "Sum up next month: who is off each day and which days are short of people."
   },
   "ui": {
     "accrual": "When you get them",

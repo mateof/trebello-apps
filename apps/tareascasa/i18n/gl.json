@@ -2,7 +2,7 @@
   "name": "Tarefas da casa",
   "summary": "Reparte as tarefas da casa por quendas, con puntos para cada persoa e unha vista sinxela para os cativos.",
   "description": "## Para que serve\nPara repartir as tarefas da casa sen discusións: cada persoa ve o que lle toca hoxe, gaña puntos ao facelo e as tarefas pasan soas dunha persoa a outra.\n\n## O que verás\n- **Hoxe**: o que lle toca a cada persoa, cun botón grande para marcalo, o que vén nos próximos días e a clasificación de puntos da semana.\n- **Tarefas**: todas as tarefas coa súa próxima data, cada canto tocan e cantos puntos dan.\n- **Persoas**: quen vive na casa, co seu emoji, a súa cor e a súa quenda.\n- **Historial**: quen fixo que e cando.\n\n## Quendas e puntos\nAo marcar unha tarefa como feita apúntanse os seus puntos a quen lle tocaba, a tarefa pasa á súa próxima data e, se vai por quendas, tócalle á seguinte persoa segundo a orde.\n\n## Avisos\n- Pola mañá, cada tarefa que toca hoxe.\n\n## Para comezar\nEngade as persoas da casa e as tarefas con cada cantos días tocan: 1 se é a diario e 7 se é semanal. Para que os cativos a usen desde o seu móbil, compártea con eles co rol de editor e que a abran en modo usuario.",
-  "changes": "Capturas de pantalla e unha descrición máis completa.",
+  "changes": "Un asistente que coñece a app: pregúntalle ou pídelle que apunte cousas por ti, con atallos para o máis habitual.",
   "t": {
     "c.people": "Persoas",
     "c.chores": "Tarefas",
@@ -36,7 +36,16 @@
     "code.today": "Hoxe",
     "rules.today.name": "Hoxe toca",
     "rules.today.title": "Hoxe toca: {{record.titulo}}",
-    "rules.today.body": "Mira a quen lle toca en {{app.name}}."
+    "rules.today.body": "Mira a quen lle toca en {{app.name}}.",
+    "agent.description": "Diche que tarefas tocan hoxe e a quen, márcaas como feitas pasando a quenda e conta os puntos.",
+    "agent.skill.today.label": "Tarefas de hoxe",
+    "agent.skill.today.prompt": "Que tarefas tocan hoxe e a quen?",
+    "agent.skill.points.label": "Puntos da semana",
+    "agent.skill.points.prompt": "Quen leva máis puntos esta semana?",
+    "agent.skill.done.label": "Fixen unha tarefa",
+    "agent.skill.done.prompt": "Fixen unha tarefa da casa: márcaa como feita e pasa a quenda se toca.",
+    "agent.skill.fair.label": "Reparto xusto",
+    "agent.skill.fair.prompt": "Está ben repartido o traballo? Mira as tarefas e os puntos do último mes e propón cambios."
   },
   "ui": {
     "weekScores": "Puntos da semana",

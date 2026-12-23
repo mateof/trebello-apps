@@ -2,7 +2,7 @@
   "name": "Despensa",
   "summary": "Qué hay en casa, dónde está y cuándo caduca, con aviso antes de tirar nada.",
   "description": "## Para qué sirve\nPara saber qué hay en la despensa, la nevera y el congelador, gastar primero lo que caduca antes y no quedarte sin lo básico.\n\n## Lo que verás\n- **Caduca pronto**: lo que hay que usar primero, con botones para restar uno, marcarlo abierto o darlo por acabado.\n- **Por sitio**: un tablero con una columna por lugar de la casa.\n- **Stock mínimo**: cuánto queda de lo que no puede faltar, frente a su mínimo.\n- **Resumen**: lo que caduca esta semana, lo caducado y lo que hay que reponer.\n\n## Avisos\n- Tres días antes de que caduque algo, y el mismo día.\n- Cuando un producto baja de su mínimo.\n\n## Para empezar\nAñade los productos con dónde están, cuántos hay y cuándo caducan. Ponle un mínimo a lo que no quieres que falte. Al usarlo, pulsa «Usar uno»; al reponer, «Comprado».",
-  "changes": "Capturas de pantalla y una descripción más completa.",
+  "changes": "Un asistente que conoce la app: pregúntale o pídele que apunte cosas por ti, con atajos para lo más habitual.",
   "t": {
     "c.products": "Productos",
     "f.name": "Producto",
@@ -47,6 +47,15 @@
     "rules.today.body": "Está en: {{record.ubicacion}}.",
     "rules.low.name": "Queda poco",
     "rules.low.title": "Queda poco de {{record.nombre}}",
-    "rules.low.body": "Quedan {{record.cantidad}} {{record.unidad}}."
+    "rules.low.body": "Quedan {{record.cantidad}} {{record.unidad}}.",
+    "agent.description": "Te avisa de lo que caduca, hace la lista de lo que hay que reponer y apunta la compra en su sitio.",
+    "agent.skill.expiring.label": "Caduca pronto",
+    "agent.skill.expiring.prompt": "¿Qué caduca en los próximos 7 días? Sugiéreme qué cocinar para aprovecharlo.",
+    "agent.skill.restock.label": "Qué reponer",
+    "agent.skill.restock.prompt": "Hazme la lista de la compra con lo que está por debajo del mínimo o se ha acabado.",
+    "agent.skill.shopping.label": "Guardar la compra",
+    "agent.skill.shopping.prompt": "Acabo de hacer la compra. Te digo lo que he traído y lo apuntas con su cantidad, sitio y caducidad; pregúntame lo que falte.",
+    "agent.skill.summary.label": "Resumen por sitios",
+    "agent.skill.summary.prompt": "Hazme un resumen de la despensa por sitios: cuántos productos hay, cuáles están abiertos y cuáles caducados."
   }
 }

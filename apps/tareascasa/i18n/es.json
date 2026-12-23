@@ -2,7 +2,7 @@
   "name": "Tareas de casa",
   "summary": "Reparte las tareas de casa por turnos, con puntos para cada persona y una vista sencilla para los peques.",
   "description": "## Para qué sirve\nPara repartir las tareas de casa sin discusiones: cada persona ve lo que le toca hoy, gana puntos al hacerlo y las tareas pasan solas de una persona a otra.\n\n## Lo que verás\n- **Hoy**: lo que toca a cada persona, con un botón grande para marcarlo, lo que viene en los próximos días y la clasificación de puntos de la semana.\n- **Tareas**: todas las tareas con su próxima fecha, cada cuánto tocan y cuántos puntos dan.\n- **Personas**: quién vive en casa, con su emoji, su color y su turno.\n- **Historial**: quién hizo qué y cuándo.\n\n## Turnos y puntos\nAl marcar una tarea como hecha se apuntan sus puntos a quien le tocaba, la tarea pasa a su próxima fecha y, si va por turnos, le toca a la siguiente persona según el orden.\n\n## Avisos\n- Por la mañana, cada tarea que toca hoy.\n\n## Para empezar\nAñade a las personas de casa y las tareas con cada cuántos días tocan: 1 si es a diario y 7 si es semanal. Para que los peques la usen desde su móvil, compártela con ellos con el rol de editor y que la abran en modo usuario.",
-  "changes": "Capturas de pantalla y una descripción más completa.",
+  "changes": "Un asistente que conoce la app: pregúntale o pídele que apunte cosas por ti, con atajos para lo más habitual.",
   "t": {
     "c.people": "Personas",
     "c.chores": "Tareas",
@@ -36,7 +36,16 @@
     "code.today": "Hoy",
     "rules.today.name": "Hoy toca",
     "rules.today.title": "Hoy toca: {{record.titulo}}",
-    "rules.today.body": "Mira a quién le toca en {{app.name}}."
+    "rules.today.body": "Mira a quién le toca en {{app.name}}.",
+    "agent.description": "Te dice qué tareas tocan hoy y a quién, las marca como hechas pasando el turno y cuenta los puntos.",
+    "agent.skill.today.label": "Tareas de hoy",
+    "agent.skill.today.prompt": "¿Qué tareas tocan hoy y a quién?",
+    "agent.skill.points.label": "Puntos de la semana",
+    "agent.skill.points.prompt": "¿Quién lleva más puntos esta semana?",
+    "agent.skill.done.label": "He hecho una tarea",
+    "agent.skill.done.prompt": "He hecho una tarea de casa: márcala como hecha y pasa el turno si toca.",
+    "agent.skill.fair.label": "Reparto justo",
+    "agent.skill.fair.prompt": "¿Está bien repartido el trabajo? Mira las tareas y los puntos del último mes y propón cambios."
   },
   "ui": {
     "weekScores": "Puntos de la semana",

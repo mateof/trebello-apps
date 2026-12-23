@@ -6,6 +6,8 @@ Catálogo oficial de apps para [Trebello](https://github.com/mateof/trebello): a
 
 ## Apps
 
+Todas traen un asistente que conoce sus datos, con atajos para lo más habitual.
+
 | App | Para qué | Trae |
 |---|---|---|
 | Viajes en familia | Billetes, alojamientos, mapa y rutas, documentos, maleta y pendientes de cada viaje | Código, tareas de servidor (una se conecta a Google Maps) |
@@ -62,6 +64,7 @@ tests/              pruebas de todas las apps con Playwright y un Trebello desec
 - `%{clave}` se sustituye en cualquier texto de `definition.json` y `rules.json`, también en los valores de los desplegables y en las condiciones. Cada idioma da un paquete propio.
 - Las plantillas de las reglas (`template.title` y `template.body`) llevan los tres idiomas en el mismo paquete, así cada persona recibe el aviso en el suyo.
 - Un módulo de código con `"strings": true` recibe arriba `const T = {...}` con los textos de `ui` de su idioma.
+- `agent` en `definition.json` es el asistente de la app: `instructions` en inglés para el modelo (para qué sirve, colecciones y campos por su nombre, acciones que usar, qué confirmar), y `description` y las `label` y `prompt` de cada `skills` como `%{agent.*}`, traducidos en cada idioma. `tools` dice si puede leer (`read`) o también escribir (`write`) con los permisos de la persona.
 - La descripción admite títulos (`## `), listas (`- `) y negritas (`**...**`). El pie de cada captura es la etiqueta de su vista, o el texto de `shots.<vista>` del idioma.
 - Un módulo no puede pasar de 64 KiB. Si el código es más grande, se reparte en varios módulos y la vista los junta con `include`, como hace Viajes.
 
