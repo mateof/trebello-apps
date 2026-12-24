@@ -1,0 +1,23 @@
+[
+  {
+    "id": "growth",
+    "spec": {
+      "name": "%{rules.growth.name}",
+      "enabled": false,
+      "trigger": {
+        "kind": "record",
+        "collection": "crecimiento",
+        "on": [
+          "create"
+        ]
+      },
+      "recipients": {
+        "owner": true
+      },
+      "template": {
+        "title": "%{rules.growth.title}",
+        "body": "%{rules.growth.body}"
+      }
+    }
+  }
+]

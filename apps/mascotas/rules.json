@@ -1,0 +1,62 @@
+[
+  {
+    "id": "week",
+    "spec": {
+      "name": "%{rules.week.name}",
+      "enabled": true,
+      "trigger": {
+        "kind": "date",
+        "collection": "cuidados",
+        "field": "proxima",
+        "offsetMinutes": -10080
+      },
+      "recipients": {
+        "owner": true
+      },
+      "template": {
+        "title": "%{rules.week.title}",
+        "body": "%{rules.week.body}"
+      }
+    }
+  },
+  {
+    "id": "day",
+    "spec": {
+      "name": "%{rules.day.name}",
+      "enabled": true,
+      "trigger": {
+        "kind": "date",
+        "collection": "cuidados",
+        "field": "proxima",
+        "offsetMinutes": -1440
+      },
+      "recipients": {
+        "owner": true
+      },
+      "template": {
+        "title": "%{rules.day.title}",
+        "body": "%{rules.day.body}"
+      }
+    }
+  },
+  {
+    "id": "visit",
+    "spec": {
+      "name": "%{rules.visit.name}",
+      "enabled": true,
+      "trigger": {
+        "kind": "date",
+        "collection": "visitas",
+        "field": "proxima",
+        "offsetMinutes": -1440
+      },
+      "recipients": {
+        "owner": true
+      },
+      "template": {
+        "title": "%{rules.visit.title}",
+        "body": "%{rules.visit.body}"
+      }
+    }
+  }
+]

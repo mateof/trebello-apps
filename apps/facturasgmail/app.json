@@ -1,0 +1,15 @@
+{
+  "id": "facturasgmail",
+  "release": "1.0.0",
+  "minTrebello": "0.27.0",
+  "type": "custom",
+  "icon": "mail-open",
+  "color": "rose",
+  "category": "money",
+  "tags": [
+    "facturas",
+    "gmail",
+    "correo",
+    "recibos"
+  ]
+}

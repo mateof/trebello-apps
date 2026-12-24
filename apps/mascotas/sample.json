@@ -1,0 +1,269 @@
+{
+  "shots": [
+    "ficha",
+    "proximos",
+    "visitas"
+  ],
+  "records": [
+    {
+      "ref": "nala",
+      "collection": "mascotas",
+      "data": {
+        "nombre": "Nala",
+        "especie": "%{v.dog}",
+        "raza": {
+          "es": "Mestiza",
+          "gl": "Mestiza",
+          "en": "Mixed breed"
+        },
+        "nacimiento": {
+          "$days": -1300
+        },
+        "chip": "941000024680135",
+        "veterinario": {
+          "es": "Clínica Os Castros",
+          "gl": "Clínica Os Castros",
+          "en": "Os Castros clinic"
+        }
+      }
+    },
+    {
+      "ref": "misha",
+      "collection": "mascotas",
+      "data": {
+        "nombre": "Misha",
+        "especie": "%{v.cat}",
+        "raza": {
+          "es": "Europeo común",
+          "gl": "Europeo común",
+          "en": "Domestic shorthair"
+        },
+        "nacimiento": {
+          "$days": -500
+        }
+      }
+    },
+    {
+      "collection": "cuidados",
+      "data": {
+        "nombre": {
+          "es": "Rabia",
+          "gl": "Rabia",
+          "en": "Rabies"
+        },
+        "mascota": {
+          "$ref": "nala"
+        },
+        "tipo": "%{v.vaccine}",
+        "fecha": {
+          "$days": -350
+        },
+        "proxima": {
+          "$days": 15
+        },
+        "cada": 12
+      }
+    },
+    {
+      "collection": "cuidados",
+      "data": {
+        "nombre": {
+          "es": "Pipeta",
+          "gl": "Pipeta",
+          "en": "Flea treatment"
+        },
+        "mascota": {
+          "$ref": "nala"
+        },
+        "tipo": "%{v.external}",
+        "fecha": {
+          "$days": -32
+        },
+        "proxima": {
+          "$days": -2
+        },
+        "cada": 1
+      }
+    },
+    {
+      "collection": "cuidados",
+      "data": {
+        "nombre": {
+          "es": "Pastilla antiparasitaria",
+          "gl": "Pastilla antiparasitaria",
+          "en": "Worming tablet"
+        },
+        "mascota": {
+          "$ref": "misha"
+        },
+        "tipo": "%{v.internal}",
+        "fecha": {
+          "$days": -80
+        },
+        "proxima": {
+          "$days": 10
+        },
+        "cada": 3
+      }
+    },
+    {
+      "collection": "cuidados",
+      "data": {
+        "nombre": {
+          "es": "Trivalente felina",
+          "gl": "Trivalente felina",
+          "en": "Feline core vaccine"
+        },
+        "mascota": {
+          "$ref": "misha"
+        },
+        "tipo": "%{v.vaccine}",
+        "fecha": {
+          "$days": -200
+        },
+        "proxima": {
+          "$days": 165
+        },
+        "cada": 12
+      }
+    },
+    {
+      "collection": "pesos",
+      "data": {
+        "mascota": {
+          "$ref": "nala"
+        },
+        "fecha": {
+          "$days": -120
+        },
+        "kilos": 11.8
+      }
+    },
+    {
+      "collection": "pesos",
+      "data": {
+        "mascota": {
+          "$ref": "nala"
+        },
+        "fecha": {
+          "$days": -90
+        },
+        "kilos": 12.1
+      }
+    },
+    {
+      "collection": "pesos",
+      "data": {
+        "mascota": {
+          "$ref": "nala"
+        },
+        "fecha": {
+          "$days": -60
+        },
+        "kilos": 12.4
+      }
+    },
+    {
+      "collection": "pesos",
+      "data": {
+        "mascota": {
+          "$ref": "nala"
+        },
+        "fecha": {
+          "$days": -30
+        },
+        "kilos": 12.2
+      }
+    },
+    {
+      "collection": "pesos",
+      "data": {
+        "mascota": {
+          "$ref": "nala"
+        },
+        "fecha": {
+          "$days": 0
+        },
+        "kilos": 12.6
+      }
+    },
+    {
+      "collection": "pesos",
+      "data": {
+        "mascota": {
+          "$ref": "misha"
+        },
+        "fecha": {
+          "$days": -70
+        },
+        "kilos": 3.6
+      }
+    },
+    {
+      "collection": "pesos",
+      "data": {
+        "mascota": {
+          "$ref": "misha"
+        },
+        "fecha": {
+          "$days": -40
+        },
+        "kilos": 3.9
+      }
+    },
+    {
+      "collection": "pesos",
+      "data": {
+        "mascota": {
+          "$ref": "misha"
+        },
+        "fecha": {
+          "$days": -10
+        },
+        "kilos": 4.1
+      }
+    },
+    {
+      "collection": "visitas",
+      "data": {
+        "motivo": {
+          "es": "Cojea de la pata trasera",
+          "gl": "Coxea da pata traseira",
+          "en": "Limping on the back leg"
+        },
+        "mascota": {
+          "$ref": "nala"
+        },
+        "fecha": {
+          "$days": -20
+        },
+        "diagnostico": {
+          "es": "Esguince leve. Antiinflamatorio cinco días.",
+          "gl": "Escordadura leve. Antiinflamatorio cinco días.",
+          "en": "Mild sprain. Anti-inflammatory for five days."
+        },
+        "coste": 4500,
+        "proxima": {
+          "$days": 4
+        }
+      }
+    },
+    {
+      "collection": "visitas",
+      "data": {
+        "motivo": {
+          "es": "Revisión anual",
+          "gl": "Revisión anual",
+          "en": "Yearly check-up"
+        },
+        "mascota": {
+          "$ref": "misha"
+        },
+        "fecha": {
+          "$days": -200
+        },
+        "coste": 3500
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "due",
+    "spec": {
+      "name": "%{rules.due.name}",
+      "enabled": true,
+      "trigger": {
+        "kind": "date",
+        "collection": "facturas",
+        "field": "vence",
+        "offsetMinutes": -4320,
+        "when": "estado == '%{v.pending}'"
+      },
+      "recipients": {
+        "owner": true
+      },
+      "template": {
+        "title": "%{rules.due.title}",
+        "body": "%{rules.due.body}"
+      }
+    }
+  },
+  {
+    "id": "new",
+    "spec": {
+      "name": "%{rules.new.name}",
+      "enabled": true,
+      "trigger": {
+        "kind": "record",
+        "collection": "facturas",
+        "on": [
+          "create"
+        ]
+      },
+      "recipients": {
+        "owner": true
+      },
+      "template": {
+        "title": "%{rules.new.title}",
+        "body": "%{rules.new.body}"
+      }
+    }
+  }
+]

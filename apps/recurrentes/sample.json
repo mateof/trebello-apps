@@ -1,0 +1,113 @@
+{
+  "shots": [
+    "revisar",
+    "activas",
+    "resumen"
+  ],
+  "records": [
+    {
+      "collection": "suscripciones",
+      "data": {
+        "nombre": "Netflix",
+        "clave": "netflix",
+        "importe": 1399,
+        "anterior": 1299,
+        "frecuencia": "%{v.monthly}",
+        "ultimo": {
+          "$days": -6
+        },
+        "proximo": {
+          "$days": 24
+        },
+        "cargos": 12,
+        "estado": "%{v.confirmed}",
+        "subida": true
+      }
+    },
+    {
+      "collection": "suscripciones",
+      "data": {
+        "nombre": "Spotify",
+        "clave": "spotify",
+        "importe": 1199,
+        "frecuencia": "%{v.monthly}",
+        "ultimo": {
+          "$days": -28
+        },
+        "proximo": {
+          "$days": 2
+        },
+        "cargos": 12,
+        "estado": "%{v.confirmed}"
+      }
+    },
+    {
+      "collection": "suscripciones",
+      "data": {
+        "nombre": "Seguro hogar",
+        "clave": "seguro hogar",
+        "importe": 21000,
+        "frecuencia": "%{v.yearly}",
+        "ultimo": {
+          "$days": -100
+        },
+        "proximo": {
+          "$days": 265
+        },
+        "cargos": 2,
+        "estado": "%{v.confirmed}"
+      }
+    },
+    {
+      "collection": "suscripciones",
+      "data": {
+        "nombre": "Gimnasio Zen",
+        "clave": "gimnasio zen",
+        "importe": 3500,
+        "frecuencia": "%{v.monthly}",
+        "ultimo": {
+          "$days": -3
+        },
+        "proximo": {
+          "$days": 27
+        },
+        "cargos": 7,
+        "estado": "%{v.proposed}"
+      }
+    },
+    {
+      "collection": "suscripciones",
+      "data": {
+        "nombre": "iCloud",
+        "clave": "icloud",
+        "importe": 299,
+        "frecuencia": "%{v.monthly}",
+        "ultimo": {
+          "$days": -12
+        },
+        "proximo": {
+          "$days": 18
+        },
+        "cargos": 11,
+        "estado": "%{v.proposed}"
+      }
+    },
+    {
+      "collection": "suscripciones",
+      "data": {
+        "nombre": "Mercadona",
+        "clave": "mercadona",
+        "importe": 6230,
+        "frecuencia": "%{v.weekly}",
+        "ultimo": {
+          "$days": -2
+        },
+        "proximo": {
+          "$days": 5
+        },
+        "cargos": 40,
+        "estado": "%{v.discarded}"
+      }
+    }
+  ]
+}

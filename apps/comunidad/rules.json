@@ -1,0 +1,80 @@
+[
+  {
+    "id": "urgent",
+    "spec": {
+      "name": "%{rules.urgent.name}",
+      "enabled": true,
+      "trigger": {
+        "kind": "record",
+        "collection": "incidencias",
+        "on": [
+          "create",
+          "update"
+        ],
+        "when": "prioridad == '%{v.urgent}' && estado != '%{v.solved}'",
+        "edge": true
+      },
+      "recipients": {
+        "owner": true
+      },
+      "template": {
+        "title": "%{rules.urgent.title}",
+        "body": "%{rules.urgent.body}"
+      }
+    }
+  },
+  {
+    "id": "poll",
+    "spec": {
+      "name": "%{rules.poll.name}",
+      "enabled": true,
+      "trigger": {
+        "kind": "date",
+        "collection": "votaciones",
+        "field": "cierra",
+        "offsetMinutes": -1440,
+        "when": "estado == '%{v.open}'"
+      },
+      "recipients": {
+        "owner": true
+      },
+      "template": {
+        "title": "%{rules.poll.title}",
+        "body": "%{rules.poll.body}"
+      }
+    }
+  },
+  {
+    "id": "unpaid",
+    "spec": {
+      "name": "%{rules.unpaid.name}",
+      "enabled": true,
+      "trigger": {
+        "kind": "digest",
+        "collection": "cuotas",
+        "frequency": "weekly",
+        "weekday": 1,
+        "hour": 9,
+        "where": {
+          "pagada": false
+        },
+        "metrics": [
+          {
+            "op": "count"
+          },
+          {
+            "op": "sum",
+            "field": "importe"
+          }
+        ]
+      },
+      "recipients": {
+        "owner": true
+      },
+      "template": {
+        "title": "%{rules.unpaid.title}",
+        "body": "%{rules.unpaid.body}"
+      }
+    }
+  }
+]

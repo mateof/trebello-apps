@@ -1,0 +1,22 @@
+[
+  {
+    "id": "warranty",
+    "spec": {
+      "name": "%{rules.warranty.name}",
+      "enabled": true,
+      "trigger": {
+        "kind": "date",
+        "collection": "objetos",
+        "field": "garantia",
+        "offsetMinutes": -43200
+      },
+      "recipients": {
+        "owner": true
+      },
+      "template": {
+        "title": "%{rules.warranty.title}",
+        "body": "%{rules.warranty.body}"
+      }
+    }
+  }
+]
