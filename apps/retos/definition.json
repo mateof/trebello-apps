@@ -1,0 +1,273 @@
+{
+  "collections": {
+    "actividades": {
+      "label": "%{c.activities}",
+      "icon": "footprints",
+      "titleField": "nombre",
+      "fields": {
+        "persona": {
+          "type": "string",
+          "label": "%{f.person}",
+          "required": true,
+          "maxLength": 80
+        },
+        "fecha": {
+          "type": "datetime",
+          "label": "%{f.date}",
+          "required": true
+        },
+        "km": {
+          "type": "number",
+          "label": "%{f.km}",
+          "min": 0,
+          "required": true
+        },
+        "minutos": {
+          "type": "integer",
+          "label": "%{f.minutes}",
+          "min": 0
+        },
+        "deporte": {
+          "type": "string",
+          "label": "%{f.sport}",
+          "description": "%{f.sportHint}",
+          "maxLength": 40
+        },
+        "nombre": {
+          "type": "string",
+          "label": "%{f.name}",
+          "maxLength": 120
+        },
+        "origen": {
+          "type": "enum",
+          "label": "%{f.source}",
+          "values": [
+            "%{v.fromStrava}",
+            "%{v.fromClub}",
+            "%{v.manual}"
+          ],
+          "default": "%{v.manual}",
+          "valueColors": {
+            "%{v.fromStrava}": "orange",
+            "%{v.fromClub}": "amber",
+            "%{v.manual}": "slate"
+          }
+        },
+        "clave": {
+          "type": "string",
+          "label": "%{f.key}",
+          "maxLength": 200,
+          "hidden": true
+        }
+      },
+      "search": [
+        "persona",
+        "nombre",
+        "deporte"
+      ]
+    },
+    "retos": {
+      "label": "%{c.challenges}",
+      "icon": "trophy",
+      "titleField": "nombre",
+      "fields": {
+        "nombre": {
+          "type": "string",
+          "label": "%{f.challenge}",
+          "required": true,
+          "maxLength": 120
+        },
+        "objetivoKm": {
+          "type": "number",
+          "label": "%{f.goal}",
+          "min": 1,
+          "required": true
+        },
+        "deporte": {
+          "type": "string",
+          "label": "%{f.sport}",
+          "description": "%{f.challengeSportHint}",
+          "maxLength": 40
+        },
+        "desde": {
+          "type": "datetime",
+          "label": "%{f.from}",
+          "format": "date"
+        },
+        "hasta": {
+          "type": "datetime",
+          "label": "%{f.to}",
+          "format": "date"
+        }
+      }
+    },
+    "ajustes": {
+      "label": "%{c.settings}",
+      "icon": "settings",
+      "titleField": "clubId",
+      "fields": {
+        "clubId": {
+          "type": "string",
+          "label": "%{f.club}",
+          "description": "%{f.clubHint}",
+          "maxLength": 40
+        }
+      }
+    }
+  },
+  "views": [
+    {
+      "id": "ranking",
+      "type": "custom",
+      "label": "%{views.ranking}",
+      "icon": "trophy",
+      "module": "ranking",
+      "include": [
+        "calculo"
+      ]
+    },
+    {
+      "id": "actividades",
+      "type": "list",
+      "label": "%{views.activities}",
+      "icon": "footprints",
+      "collection": "actividades",
+      "order": "-fecha",
+      "title": "persona",
+      "subtitle": "nombre",
+      "fields": [
+        "km",
+        "minutos",
+        "deporte",
+        "fecha"
+      ]
+    },
+    {
+      "id": "retos",
+      "type": "list",
+      "label": "%{views.challenges}",
+      "icon": "flag",
+      "collection": "retos",
+      "order": "-desde",
+      "title": "nombre",
+      "fields": [
+        "objetivoKm",
+        "deporte",
+        "desde",
+        "hasta"
+      ]
+    },
+    {
+      "id": "ajustes",
+      "type": "list",
+      "label": "%{views.settings}",
+      "icon": "settings",
+      "collection": "ajustes",
+      "title": "clubId"
+    }
+  ],
+  "computed": [
+    {
+      "id": "km",
+      "label": "%{computed.km}",
+      "expression": "sum(actividades, km)",
+      "format": "number"
+    }
+  ],
+  "card": {
+    "kind": "computed",
+    "computed": "km",
+    "label": "%{card}"
+  },
+  "connections": [
+    {
+      "id": "strava",
+      "connector": "strava",
+      "label": "%{slot.strava}",
+      "description": "%{slot.stravaHint}",
+      "operations": [
+        "athlete",
+        "activities",
+        "club.activities"
+      ],
+      "optional": true
+    }
+  ],
+  "code": [
+    {
+      "id": "calculo",
+      "name": "%{code.calc}",
+      "file": "code/calculo.js"
+    },
+    {
+      "id": "ranking",
+      "name": "%{code.ranking}",
+      "file": "code/ranking.js",
+      "strings": true
+    },
+    {
+      "id": "sincronizar",
+      "name": "%{code.sync}",
+      "file": "code/sincronizar.js",
+      "strings": true
+    }
+  ],
+  "tasks": [
+    {
+      "id": "sincronizar",
+      "name": "%{task.sync}",
+      "description": "%{task.syncHint}",
+      "module": "sincronizar",
+      "triggers": {
+        "schedule": {
+          "every": 60,
+          "window": {
+            "start": "06:00",
+            "end": "23:59"
+          },
+          "timeZone": "Europe/Madrid"
+        },
+        "manual": true
+      },
+      "grant": {
+        "collections": {
+          "actividades": {
+            "read": "all",
+            "create": "all"
+          },
+          "ajustes": {
+            "read": "all"
+          }
+        }
+      },
+      "connections": [
+        "strava"
+      ]
+    }
+  ],
+  "agent": {
+    "description": "%{agent.description}",
+    "instructions": "Family challenges: kilometres each person moves, weekly ranking and shared goals.\nactividades: persona, fecha, km, minutos, deporte, nombre, origen (Strava, Strava club or by hand), clave. retos: nombre, objetivoKm, deporte (empty means every sport), desde, hasta. ajustes: clubId (Strava club).\nThe sincronizar server task adds the activities of the connected Strava account and of the club: never change or delete those. You may create activities by hand with origen \"%{v.manual}\" when the person tells you one, and create or change retos.\nWeeks start on Monday. The ranking adds up km per persona for the week; ties go to more minutes. Club activities carry the moment Trebello first saw them, not the exact time they were done.\nBe encouraging and never shame whoever is last.\nDatetimes are epoch milliseconds; fields with format date hold UTC midnight of their day. Speak to the person in their local time and language.\nOption fields store the exact values that trebello_describe_app lists, in the language the app was installed in: copy them, never translate them.",
+    "skills": [
+      {
+        "id": "ranking",
+        "label": "%{agent.skill.ranking.label}",
+        "prompt": "%{agent.skill.ranking.prompt}",
+        "icon": "trophy"
+      },
+      {
+        "id": "add",
+        "label": "%{agent.skill.add.label}",
+        "prompt": "%{agent.skill.add.prompt}",
+        "icon": "plus"
+      },
+      {
+        "id": "challenge",
+        "label": "%{agent.skill.challenge.label}",
+        "prompt": "%{agent.skill.challenge.prompt}",
+        "icon": "flag"
+      }
+    ],
+    "tools": "write"
+  }
+}

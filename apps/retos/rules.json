@@ -1,0 +1,24 @@
+[
+  {
+    "id": "long",
+    "spec": {
+      "name": "%{rules.long.name}",
+      "enabled": true,
+      "trigger": {
+        "kind": "record",
+        "collection": "actividades",
+        "on": [
+          "create"
+        ],
+        "when": "km >= 20"
+      },
+      "recipients": {
+        "owner": true
+      },
+      "template": {
+        "title": "%{rules.long.title}",
+        "body": "%{rules.long.body}"
+      }
+    }
+  }
+]

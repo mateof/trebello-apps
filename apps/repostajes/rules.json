@@ -1,0 +1,32 @@
+[
+  {
+    "id": "weekly",
+    "spec": {
+      "name": "%{rules.weekly.name}",
+      "enabled": true,
+      "trigger": {
+        "kind": "digest",
+        "collection": "repostajes",
+        "frequency": "weekly",
+        "weekday": 1,
+        "hour": 9,
+        "metrics": [
+          {
+            "op": "sum",
+            "field": "importe"
+          },
+          {
+            "op": "count"
+          }
+        ]
+      },
+      "recipients": {
+        "owner": true
+      },
+      "template": {
+        "title": "%{rules.weekly.title}",
+        "body": "%{rules.weekly.body}"
+      }
+    }
+  }
+]

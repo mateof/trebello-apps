@@ -33,6 +33,12 @@ Todas traen un asistente que conoce sus datos, con atajos para lo más habitual.
 | Registro de jornada | Fichaje de entrada, salida y pausas con ubicación opcional, correcciones que no borran nada e informe mensual en CSV para la inspección | Código (SDK 1.8), tarea, roles con lo de cada persona, 2 avisos |
 | Citas | Agenda de un negocio con servicios, horario y cierres, reservas desde un enlace público sin solapes, anulación y recordatorios | Código (SDK 1.8), formulario público, tareas con conexiones opcionales (WhatsApp Cloud y Outlook), 2 avisos |
 | Cuadrante de turnos | Turnos del equipo por semana o mes, horas frente a contrato, cambios con aprobación y exportación a .ics | Código (SDK 1.8), tarea, 2 avisos |
+| Biblioteca y ludoteca | Libros y juegos de mesa de casa escaneando el ISBN o el código, con préstamos y fecha de devolución | Código (SDK 1.8), tarea con conexiones opcionales (Open Library y BoardGameGeek), 1 aviso |
+| Qué gasta cada aparato | Lo que cuesta cada aparato con enchufes Shelly y el precio de la luz de cada hora, y las horas caras | Tarea con conexiones (REE y hasta cuatro Shelly), 1 aviso |
+| Repostajes y gasolineras | Repostajes, consumo cada 100 km y las gasolineras más baratas cerca con los precios del Ministerio | Código (SDK 1.8), tarea con conexión opcional (precios de carburantes), 1 aviso |
+| Recuerdos de Immich | Las fotos y vídeos de un día como hoy en otros años | Código, tarea con conexión (Immich), 1 aviso |
+| Mi servidor | El estado de Uptime Kuma, Frigate, Immich y Paperless en un solo sitio, con las detecciones de las cámaras | Tarea con conexiones opcionales, 2 avisos |
+| Retos familiares | Clasificación semanal de kilómetros de la familia y retos compartidos, con Strava o a mano | Código (SDK 1.8), tarea con conexión opcional (Strava), 1 aviso |
 | Control de stock | Recuentos de inventario de una tienda escaneando códigos de barras o QR con el móvil, regularización del stock con motivos y exportación en CSV o JSON | Código (SDK 1.8), tarea que busca el nombre en Open Products Facts y UPCitemdb, 2 avisos |
 
 ## Añadir el catálogo a tu Trebello

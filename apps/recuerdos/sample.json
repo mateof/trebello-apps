@@ -1,0 +1,96 @@
+{
+  "shots": [
+    "hoy",
+    "lista"
+  ],
+  "records": [
+    {
+      "collection": "ajustes",
+      "data": {
+        "urlImmich": "https://fotos.example.org",
+        "porAnio": 4,
+        "anios": 10
+      }
+    },
+    {
+      "collection": "recuerdos",
+      "data": {
+        "dia": "12-24",
+        "fecha": {
+          "$days": -365
+        },
+        "anios": 1,
+        "titulo": {
+          "es": "Hace 1 año",
+          "gl": "Hai 1 ano",
+          "en": "1 year ago"
+        },
+        "lugar": "Lugo, España",
+        "archivo": "IMG_20251224_201512.jpg",
+        "assetId": "asset-1-IMG_",
+        "tipo": "%{v.photo}",
+        "favorito": true
+      }
+    },
+    {
+      "collection": "recuerdos",
+      "data": {
+        "dia": "12-24",
+        "fecha": {
+          "$days": -365
+        },
+        "anios": 1,
+        "titulo": {
+          "es": "Hace 1 año",
+          "gl": "Hai 1 ano",
+          "en": "1 year ago"
+        },
+        "lugar": "Lugo, España",
+        "archivo": "VID_20251224_203001.mp4",
+        "assetId": "asset-1-VID_",
+        "tipo": "%{v.video}",
+        "favorito": false
+      }
+    },
+    {
+      "collection": "recuerdos",
+      "data": {
+        "dia": "12-24",
+        "fecha": {
+          "$days": -1095
+        },
+        "anios": 3,
+        "titulo": {
+          "es": "Hace 3 años",
+          "gl": "Hai 3 anos",
+          "en": "3 years ago"
+        },
+        "lugar": "Santiago de Compostela, España",
+        "archivo": "IMG_20231224_131045.jpg",
+        "assetId": "asset-3-IMG_",
+        "tipo": "%{v.photo}",
+        "favorito": true
+      }
+    },
+    {
+      "collection": "recuerdos",
+      "data": {
+        "dia": "12-24",
+        "fecha": {
+          "$days": -2190
+        },
+        "anios": 6,
+        "titulo": {
+          "es": "Hace 6 años",
+          "gl": "Hai 6 anos",
+          "en": "6 years ago"
+        },
+        "lugar": "Lisboa, Portugal",
+        "archivo": "DSC_0412.JPG",
+        "assetId": "asset-6-DSC_",
+        "tipo": "%{v.photo}",
+        "favorito": false
+      }
+    }
+  ]
+}
