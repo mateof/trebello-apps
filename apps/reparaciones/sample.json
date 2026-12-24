@@ -1,0 +1,201 @@
+{
+  "shots": [
+    "mostrador",
+    "taller",
+    "rma"
+  ],
+  "records": [
+    {
+      "ref": "lucia",
+      "collection": "clientes",
+      "data": {
+        "nombre": {
+          "es": "Lucía Pérez",
+          "gl": "Lucía Pérez",
+          "en": "Lucy Parker"
+        },
+        "telefono": "600111222",
+        "canal": "%{v.whatsapp}",
+        "consentimiento": true
+      }
+    },
+    {
+      "ref": "tomas",
+      "collection": "clientes",
+      "data": {
+        "nombre": {
+          "es": "Tomás Varela",
+          "gl": "Tomás Varela",
+          "en": "Tom Walsh"
+        },
+        "telefono": "600333444",
+        "canal": "%{v.noNotices}",
+        "consentimiento": false
+      }
+    },
+    {
+      "ref": "r0",
+      "collection": "reparaciones",
+      "data": {
+        "numero": "R-2026-0001",
+        "codigo": "K7P2QA",
+        "cliente": {
+          "$ref": "lucia"
+        },
+        "equipo": {
+          "es": "Portátil",
+          "gl": "Portátil",
+          "en": "Laptop"
+        },
+        "marca": "Lenovo",
+        "modelo": "IdeaPad 5",
+        "serie": "PF3XK2LM",
+        "averia": {
+          "es": "No enciende tras una caída de líquido.",
+          "gl": "Non acende tras unha caída de líquido.",
+          "en": "Does not power on after a liquid spill."
+        },
+        "estado": "%{v.waitingApproval}",
+        "aprobacion": "%{v.pendingApproval}",
+        "garantia": false,
+        "entrada": {
+          "$days": -3
+        },
+        "prevista": {
+          "$days": 2
+        },
+        "avisado": "%{v.waitingApproval}",
+        "presupuesto": 14900
+      }
+    },
+    {
+      "ref": "r1",
+      "collection": "reparaciones",
+      "data": {
+        "numero": "R-2026-0002",
+        "codigo": "M4XH8D",
+        "cliente": {
+          "$ref": "tomas"
+        },
+        "equipo": {
+          "es": "Móvil",
+          "gl": "Móbil",
+          "en": "Phone"
+        },
+        "marca": "Samsung",
+        "modelo": "Galaxy S23",
+        "serie": "R5CW20ABC",
+        "averia": {
+          "es": "Pantalla rota.",
+          "gl": "Pantalla rota.",
+          "en": "Broken screen."
+        },
+        "estado": "%{v.waitingParts}",
+        "aprobacion": "%{v.accepted}",
+        "garantia": false,
+        "entrada": {
+          "$days": -5
+        },
+        "prevista": {
+          "$days": 1
+        },
+        "avisado": "%{v.waitingParts}",
+        "presupuesto": 18900
+      }
+    },
+    {
+      "ref": "r2",
+      "collection": "reparaciones",
+      "data": {
+        "numero": "R-2026-0003",
+        "codigo": "Q9ZT3B",
+        "cliente": {
+          "$ref": "lucia"
+        },
+        "equipo": {
+          "es": "Tarjeta gráfica",
+          "gl": "Tarxeta gráfica",
+          "en": "Graphics card"
+        },
+        "marca": "ASUS",
+        "modelo": "RTX 4070 Dual",
+        "serie": "N4LMCS012345",
+        "averia": {
+          "es": "Artefactos en pantalla. En garantía.",
+          "gl": "Artefactos en pantalla. En garantía.",
+          "en": "Screen artefacts. Under warranty."
+        },
+        "estado": "%{v.diagnosing}",
+        "aprobacion": "%{v.noEstimate}",
+        "garantia": true,
+        "entrada": {
+          "$days": -2
+        },
+        "prevista": {
+          "$days": 10
+        },
+        "avisado": "%{v.diagnosing}",
+        "rma": "RMA-88231",
+        "rmaEstado": "%{v.rmaRequested}"
+      }
+    },
+    {
+      "ref": "r3",
+      "collection": "reparaciones",
+      "data": {
+        "numero": "R-2026-0004",
+        "codigo": "W2RF6N",
+        "cliente": {
+          "$ref": "tomas"
+        },
+        "equipo": {
+          "es": "Ordenador de sobremesa",
+          "gl": "Ordenador de sobremesa",
+          "en": "Desktop computer"
+        },
+        "marca": "HP",
+        "modelo": "Pavilion",
+        "serie": "CZC1234XYZ",
+        "averia": {
+          "es": "Muy lento, limpieza y SSD.",
+          "gl": "Moi lento, limpeza e SSD.",
+          "en": "Very slow, cleaning and SSD."
+        },
+        "estado": "%{v.delivered}",
+        "aprobacion": "%{v.accepted}",
+        "garantia": false,
+        "entrada": {
+          "$days": -12
+        },
+        "prevista": {
+          "$days": -6
+        },
+        "avisado": "%{v.delivered}",
+        "presupuesto": 7900,
+        "entregada": {
+          "$days": -6
+        },
+        "total": 7900
+      }
+    },
+    {
+      "collection": "avisos",
+      "data": {
+        "reparacion": {
+          "$ref": "r0"
+        },
+        "canal": "%{v.whatsapp}",
+        "destino": "600111222",
+        "texto": {
+          "es": "Hola. Ya tenemos el presupuesto de tu Portátil Lenovo IdeaPad 5 (reparación R-2026-0001): 149,00 €.",
+          "gl": "Ola. Xa temos o orzamento do teu Portátil Lenovo IdeaPad 5 (reparación R-2026-0001): 149,00 €.",
+          "en": "Hello. We have the estimate for your Laptop Lenovo IdeaPad 5 (repair R-2026-0001): €149.00."
+        },
+        "estado": "%{v.sent}",
+        "fecha": {
+          "$days": -1
+        }
+      }
+    }
+  ]
+}

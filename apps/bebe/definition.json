@@ -1,0 +1,275 @@
+{
+  "collections": {
+    "bebes": {
+      "label": "%{c.babies}",
+      "icon": "baby",
+      "titleField": "nombre",
+      "fields": {
+        "nombre": {
+          "type": "string",
+          "label": "%{f.name}",
+          "required": true,
+          "maxLength": 80
+        },
+        "nacimiento": {
+          "type": "datetime",
+          "format": "date",
+          "label": "%{f.birth}"
+        },
+        "foto": {
+          "type": "file",
+          "label": "%{f.photo}",
+          "accept": [
+            "image/*"
+          ]
+        }
+      }
+    },
+    "registros": {
+      "label": "%{c.log}",
+      "icon": "list-checks",
+      "titleField": "nota",
+      "fields": {
+        "bebe": {
+          "type": "relation",
+          "label": "%{f.baby}",
+          "collection": "bebes",
+          "required": true
+        },
+        "tipo": {
+          "type": "enum",
+          "label": "%{f.kind}",
+          "values": [
+            "%{v.breast}",
+            "%{v.bottle}",
+            "%{v.nappy}",
+            "%{v.sleep}",
+            "%{v.otherKind}"
+          ],
+          "required": true,
+          "valueColors": {
+            "%{v.breast}": "pink",
+            "%{v.bottle}": "sky",
+            "%{v.nappy}": "amber",
+            "%{v.sleep}": "indigo",
+            "%{v.otherKind}": "slate"
+          },
+          "valueIcons": {
+            "%{v.breast}": "heart",
+            "%{v.bottle}": "milk",
+            "%{v.nappy}": "droplet",
+            "%{v.sleep}": "moon",
+            "%{v.otherKind}": "circle-dot"
+          }
+        },
+        "inicio": {
+          "type": "datetime",
+          "label": "%{f.start}",
+          "required": true
+        },
+        "fin": {
+          "type": "datetime",
+          "label": "%{f.end}"
+        },
+        "ml": {
+          "type": "integer",
+          "label": "%{f.ml}",
+          "min": 0,
+          "max": 1000
+        },
+        "lado": {
+          "type": "enum",
+          "label": "%{f.side}",
+          "values": [
+            "%{v.left}",
+            "%{v.right}",
+            "%{v.both}"
+          ]
+        },
+        "panal": {
+          "type": "enum",
+          "label": "%{f.nappy}",
+          "values": [
+            "%{v.wet}",
+            "%{v.dirty}",
+            "%{v.mixed}"
+          ]
+        },
+        "nota": {
+          "type": "string",
+          "label": "%{f.note}",
+          "maxLength": 200
+        }
+      }
+    },
+    "crecimiento": {
+      "label": "%{c.growth}",
+      "icon": "ruler",
+      "titleField": "nota",
+      "fields": {
+        "bebe": {
+          "type": "relation",
+          "label": "%{f.baby}",
+          "collection": "bebes",
+          "required": true
+        },
+        "fecha": {
+          "type": "datetime",
+          "format": "date",
+          "label": "%{f.date}",
+          "required": true
+        },
+        "peso": {
+          "type": "number",
+          "label": "%{f.weight}",
+          "min": 0,
+          "max": 50
+        },
+        "talla": {
+          "type": "number",
+          "label": "%{f.length}",
+          "min": 0,
+          "max": 150
+        },
+        "perimetro": {
+          "type": "number",
+          "label": "%{f.head}",
+          "min": 0,
+          "max": 70
+        },
+        "nota": {
+          "type": "string",
+          "label": "%{f.note}",
+          "maxLength": 200
+        }
+      }
+    }
+  },
+  "views": [
+    {
+      "id": "hoy",
+      "type": "custom",
+      "label": "%{views.today}",
+      "icon": "baby",
+      "module": "hoy",
+      "include": [
+        "calculos"
+      ]
+    },
+    {
+      "id": "historial",
+      "type": "table",
+      "label": "%{views.log}",
+      "icon": "clock",
+      "collection": "registros",
+      "order": "-inicio",
+      "columns": [
+        "inicio",
+        "tipo",
+        "fin",
+        "ml",
+        "lado",
+        "panal",
+        "nota"
+      ]
+    },
+    {
+      "id": "crecimiento",
+      "type": "table",
+      "label": "%{views.growth}",
+      "icon": "ruler",
+      "collection": "crecimiento",
+      "order": "-fecha",
+      "columns": [
+        "fecha",
+        "peso",
+        "talla",
+        "perimetro",
+        "nota"
+      ]
+    },
+    {
+      "id": "bebes",
+      "type": "list",
+      "label": "%{views.babies}",
+      "icon": "baby",
+      "collection": "bebes",
+      "order": "nombre",
+      "title": "nombre",
+      "fields": [
+        "nacimiento"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "despertar",
+      "label": "%{actions.wake}",
+      "icon": "sun",
+      "kind": "setField",
+      "collection": "registros",
+      "field": "fin",
+      "value": {
+        "$expr": "now()"
+      },
+      "condition": "tipo == '%{v.sleep}' && fin == null",
+      "done": "%{actions.wake.done}"
+    }
+  ],
+  "computed": [
+    {
+      "id": "hoy",
+      "label": "%{computed.today}",
+      "expression": "count(registros, inicio >= today())"
+    }
+  ],
+  "card": {
+    "kind": "computed",
+    "computed": "hoy",
+    "label": "%{card}"
+  },
+  "code": [
+    {
+      "id": "calculos",
+      "name": "%{code.calc}",
+      "file": "code/calculos.js"
+    },
+    {
+      "id": "hoy",
+      "name": "%{code.today}",
+      "file": "code/hoy.js",
+      "strings": true
+    }
+  ],
+  "agent": {
+    "description": "%{agent.description}",
+    "instructions": "Baby log: feeds, nappies, sleep and growth.\nbebes: nombre, nacimiento, foto. registros: bebe, tipo, inicio, fin (sleep and breastfeeds), ml (bottle), lado (breast side), panal (wet, dirty or both), nota.\ncrecimiento: bebe, fecha, peso (kg), talla (cm), perimetro (cm), nota.\nAn open sleep is a registros record of tipo sleep without fin; use the despertar action to end it instead of editing fin by hand.\nNever give medical advice: report what the records say and suggest asking the paediatrician when the person is worried.\nDatetimes are epoch milliseconds. Speak to the person in their local time and language.\nOption fields store the exact values that trebello_describe_app lists, in the language the app was installed in: copy them, never translate them.",
+    "skills": [
+      {
+        "id": "today",
+        "label": "%{agent.skill.today.label}",
+        "prompt": "%{agent.skill.today.prompt}",
+        "icon": "sun"
+      },
+      {
+        "id": "last",
+        "label": "%{agent.skill.last.label}",
+        "prompt": "%{agent.skill.last.prompt}",
+        "icon": "milk"
+      },
+      {
+        "id": "week",
+        "label": "%{agent.skill.week.label}",
+        "prompt": "%{agent.skill.week.prompt}",
+        "icon": "chart-column"
+      },
+      {
+        "id": "growth",
+        "label": "%{agent.skill.growth.label}",
+        "prompt": "%{agent.skill.growth.prompt}",
+        "icon": "ruler"
+      }
+    ],
+    "tools": "write"
+  }
+}

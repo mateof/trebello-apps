@@ -1,0 +1,50 @@
+[
+  {
+    "id": "web",
+    "spec": {
+      "name": "%{rules.web.name}",
+      "enabled": true,
+      "trigger": {
+        "kind": "record",
+        "collection": "solicitudes",
+        "on": [
+          "create"
+        ]
+      },
+      "recipients": {
+        "owner": true,
+        "roles": [
+          "equipo"
+        ]
+      },
+      "template": {
+        "title": "%{rules.web.title}",
+        "body": "%{rules.web.body}"
+      }
+    }
+  },
+  {
+    "id": "soon",
+    "spec": {
+      "name": "%{rules.soon.name}",
+      "enabled": true,
+      "trigger": {
+        "kind": "date",
+        "collection": "citas",
+        "field": "inicio",
+        "offsetMinutes": -60,
+        "when": "estado == '%{v.confirmed}'"
+      },
+      "recipients": {
+        "owner": true,
+        "roles": [
+          "equipo"
+        ]
+      },
+      "template": {
+        "title": "%{rules.soon.title}",
+        "body": "%{rules.soon.body}"
+      }
+    }
+  }
+]

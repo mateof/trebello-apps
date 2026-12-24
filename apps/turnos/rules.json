@@ -1,0 +1,46 @@
+[
+  {
+    "id": "swap",
+    "spec": {
+      "name": "%{rules.swap.name}",
+      "enabled": true,
+      "trigger": {
+        "kind": "record",
+        "collection": "cambios",
+        "on": [
+          "create"
+        ]
+      },
+      "recipients": {
+        "owner": true,
+        "roles": [
+          "encargado"
+        ]
+      },
+      "template": {
+        "title": "%{rules.swap.title}",
+        "body": "%{rules.swap.body}"
+      }
+    }
+  },
+  {
+    "id": "decided",
+    "spec": {
+      "name": "%{rules.decided.name}",
+      "enabled": true,
+      "trigger": {
+        "kind": "field",
+        "collection": "cambios",
+        "field": "estado",
+        "when": "estado != '%{v.pending}'"
+      },
+      "recipients": {
+        "author": true
+      },
+      "template": {
+        "title": "%{rules.decided.title}",
+        "body": "%{rules.decided.body}"
+      }
+    }
+  }
+]

@@ -1,0 +1,379 @@
+{
+  "collections": {
+    "mascotas": {
+      "label": "%{c.pets}",
+      "icon": "paw-print",
+      "titleField": "nombre",
+      "fields": {
+        "nombre": {
+          "type": "string",
+          "label": "%{f.name}",
+          "required": true,
+          "maxLength": 80
+        },
+        "especie": {
+          "type": "enum",
+          "label": "%{f.species}",
+          "values": [
+            "%{v.dog}",
+            "%{v.cat}",
+            "%{v.rabbit}",
+            "%{v.bird}",
+            "%{v.otherPet}"
+          ],
+          "default": "%{v.dog}",
+          "valueIcons": {
+            "%{v.dog}": "dog",
+            "%{v.cat}": "cat",
+            "%{v.rabbit}": "rabbit",
+            "%{v.bird}": "bird",
+            "%{v.otherPet}": "paw-print"
+          }
+        },
+        "raza": {
+          "type": "string",
+          "label": "%{f.breed}",
+          "maxLength": 80
+        },
+        "nacimiento": {
+          "type": "datetime",
+          "format": "date",
+          "label": "%{f.birth}"
+        },
+        "chip": {
+          "type": "string",
+          "label": "%{f.chip}",
+          "maxLength": 40
+        },
+        "foto": {
+          "type": "file",
+          "label": "%{f.photo}",
+          "accept": [
+            "image/*"
+          ]
+        },
+        "veterinario": {
+          "type": "string",
+          "label": "%{f.vet}",
+          "maxLength": 120
+        },
+        "telefonoVet": {
+          "type": "string",
+          "label": "%{f.vetPhone}",
+          "format": "phone",
+          "maxLength": 30
+        },
+        "notas": {
+          "type": "text",
+          "label": "%{f.notes}",
+          "maxLength": 2000
+        }
+      },
+      "search": [
+        "nombre",
+        "raza",
+        "chip"
+      ]
+    },
+    "cuidados": {
+      "label": "%{c.care}",
+      "icon": "syringe",
+      "titleField": "nombre",
+      "fields": {
+        "nombre": {
+          "type": "string",
+          "label": "%{f.what}",
+          "description": "%{f.whatHint}",
+          "required": true,
+          "maxLength": 120
+        },
+        "mascota": {
+          "type": "relation",
+          "label": "%{f.pet}",
+          "collection": "mascotas",
+          "required": true
+        },
+        "tipo": {
+          "type": "enum",
+          "label": "%{f.kind}",
+          "values": [
+            "%{v.vaccine}",
+            "%{v.internal}",
+            "%{v.external}",
+            "%{v.checkup}",
+            "%{v.otherCare}"
+          ],
+          "default": "%{v.vaccine}",
+          "valueColors": {
+            "%{v.vaccine}": "blue",
+            "%{v.internal}": "amber",
+            "%{v.external}": "orange",
+            "%{v.checkup}": "teal",
+            "%{v.otherCare}": "slate"
+          },
+          "valueIcons": {
+            "%{v.vaccine}": "syringe",
+            "%{v.internal}": "pill",
+            "%{v.external}": "bug",
+            "%{v.checkup}": "stethoscope",
+            "%{v.otherCare}": "circle-dot"
+          }
+        },
+        "fecha": {
+          "type": "datetime",
+          "format": "date",
+          "label": "%{f.last}"
+        },
+        "proxima": {
+          "type": "datetime",
+          "format": "date",
+          "label": "%{f.next}"
+        },
+        "cada": {
+          "type": "integer",
+          "label": "%{f.every}",
+          "description": "%{f.everyHint}",
+          "default": 12,
+          "min": 0,
+          "max": 120
+        },
+        "notas": {
+          "type": "text",
+          "label": "%{f.notes}",
+          "maxLength": 1000
+        }
+      },
+      "search": [
+        "nombre"
+      ]
+    },
+    "pesos": {
+      "label": "%{c.weights}",
+      "icon": "scale",
+      "titleField": "nota",
+      "fields": {
+        "mascota": {
+          "type": "relation",
+          "label": "%{f.pet}",
+          "collection": "mascotas",
+          "required": true
+        },
+        "fecha": {
+          "type": "datetime",
+          "format": "date",
+          "label": "%{f.date}",
+          "required": true
+        },
+        "kilos": {
+          "type": "number",
+          "label": "%{f.kilos}",
+          "required": true,
+          "min": 0,
+          "max": 200
+        },
+        "nota": {
+          "type": "string",
+          "label": "%{f.note}",
+          "maxLength": 120
+        }
+      }
+    },
+    "visitas": {
+      "label": "%{c.visits}",
+      "icon": "stethoscope",
+      "titleField": "motivo",
+      "fields": {
+        "motivo": {
+          "type": "string",
+          "label": "%{f.reason}",
+          "required": true,
+          "maxLength": 160
+        },
+        "mascota": {
+          "type": "relation",
+          "label": "%{f.pet}",
+          "collection": "mascotas",
+          "required": true
+        },
+        "fecha": {
+          "type": "datetime",
+          "format": "date",
+          "label": "%{f.date}",
+          "required": true
+        },
+        "diagnostico": {
+          "type": "text",
+          "label": "%{f.diagnosis}",
+          "maxLength": 4000
+        },
+        "coste": {
+          "type": "money",
+          "label": "%{f.cost}",
+          "currency": "EUR",
+          "min": 0
+        },
+        "proxima": {
+          "type": "datetime",
+          "format": "date",
+          "label": "%{f.followUp}"
+        }
+      },
+      "search": [
+        "motivo",
+        "diagnostico"
+      ]
+    }
+  },
+  "views": [
+    {
+      "id": "ficha",
+      "type": "custom",
+      "label": "%{views.card}",
+      "icon": "paw-print",
+      "module": "ficha",
+      "include": [
+        "calculos"
+      ]
+    },
+    {
+      "id": "proximos",
+      "type": "list",
+      "label": "%{views.next}",
+      "icon": "syringe",
+      "collection": "cuidados",
+      "where": {
+        "proxima": {
+          "$ne": null
+        }
+      },
+      "order": "proxima",
+      "title": "nombre",
+      "subtitle": "mascota",
+      "fields": [
+        "tipo",
+        "proxima"
+      ],
+      "actions": [
+        "hecho"
+      ]
+    },
+    {
+      "id": "visitas",
+      "type": "list",
+      "label": "%{views.visits}",
+      "icon": "stethoscope",
+      "collection": "visitas",
+      "order": "-fecha",
+      "title": "motivo",
+      "subtitle": "mascota",
+      "fields": [
+        "fecha",
+        "coste",
+        "proxima"
+      ]
+    },
+    {
+      "id": "pesos",
+      "type": "table",
+      "label": "%{views.weights}",
+      "icon": "scale",
+      "collection": "pesos",
+      "order": "-fecha",
+      "columns": [
+        "fecha",
+        "mascota",
+        "kilos",
+        "nota"
+      ]
+    },
+    {
+      "id": "mascotas",
+      "type": "gallery",
+      "label": "%{views.pets}",
+      "icon": "heart",
+      "collection": "mascotas",
+      "order": "nombre",
+      "imageField": "foto",
+      "title": "nombre",
+      "fields": [
+        "especie",
+        "raza"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "hecho",
+      "label": "%{actions.done}",
+      "icon": "check",
+      "kind": "update",
+      "collection": "cuidados",
+      "values": {
+        "fecha": {
+          "$expr": "today()"
+        },
+        "proxima": {
+          "$expr": "cada > 0 ? addMonths(today(), cada) : null"
+        }
+      },
+      "condition": "proxima != null",
+      "done": "%{actions.done.next}"
+    }
+  ],
+  "computed": [
+    {
+      "id": "atrasados",
+      "label": "%{computed.overdue}",
+      "expression": "count(cuidados, proxima != null && proxima < today())"
+    }
+  ],
+  "card": {
+    "kind": "computed",
+    "computed": "atrasados",
+    "label": "%{card}"
+  },
+  "code": [
+    {
+      "id": "calculos",
+      "name": "%{code.calc}",
+      "file": "code/calculos.js"
+    },
+    {
+      "id": "ficha",
+      "name": "%{code.card}",
+      "file": "code/ficha.js",
+      "strings": true
+    }
+  ],
+  "agent": {
+    "description": "%{agent.description}",
+    "instructions": "Pets of the family: care items, weight and vet visits.\nmascotas: nombre, especie, raza, nacimiento, chip, foto, veterinario, telefonoVet, notas.\ncuidados: nombre, mascota, tipo, fecha (last done), proxima, cada (months, 0 means once), notas. pesos: mascota, fecha, kilos, nota. visitas: motivo, mascota, fecha, diagnostico, coste, proxima.\nPrefer the hecho action to mark a care item done: it sets fecha to today and works out proxima from cada.\nOverdue means proxima is before today. Never give medical advice beyond what the records say; suggest calling the vet.\nAsk before changing more than three records at once.\nMoney is in cents. Fields with format date hold UTC midnight of their day. Speak to the person in their local time and language.\nOption fields store the exact values that trebello_describe_app lists, in the language the app was installed in: copy them, never translate them.",
+    "skills": [
+      {
+        "id": "due",
+        "label": "%{agent.skill.due.label}",
+        "prompt": "%{agent.skill.due.prompt}",
+        "icon": "syringe"
+      },
+      {
+        "id": "weight",
+        "label": "%{agent.skill.weight.label}",
+        "prompt": "%{agent.skill.weight.prompt}",
+        "icon": "scale"
+      },
+      {
+        "id": "visit",
+        "label": "%{agent.skill.visit.label}",
+        "prompt": "%{agent.skill.visit.prompt}",
+        "icon": "stethoscope"
+      },
+      {
+        "id": "spend",
+        "label": "%{agent.skill.spend.label}",
+        "prompt": "%{agent.skill.spend.prompt}",
+        "icon": "euro"
+      }
+    ],
+    "tools": "write"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "servidor",
+  "release": "1.0.0",
+  "minTrebello": "0.27.0",
+  "type": "custom",
+  "icon": "server",
+  "color": "slate",
+  "category": "build",
+  "tags": [
+    "homelab",
+    "servidor",
+    "uptime kuma",
+    "frigate",
+    "immich",
+    "paperless"
+  ]
+}

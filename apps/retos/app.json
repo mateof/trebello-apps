@@ -1,0 +1,16 @@
+{
+  "id": "retos",
+  "release": "1.0.0",
+  "minTrebello": "0.34.0",
+  "sdk": "1.8",
+  "type": "custom",
+  "icon": "trophy",
+  "color": "orange",
+  "category": "organize",
+  "tags": [
+    "deporte",
+    "strava",
+    "familia",
+    "retos"
+  ]
+}

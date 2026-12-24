@@ -1,0 +1,450 @@
+{
+  "collections": {
+    "equipos": {
+      "label": "%{c.teams}",
+      "icon": "shield",
+      "titleField": "nombre",
+      "fields": {
+        "nombre": {
+          "type": "string",
+          "label": "%{f.name}",
+          "required": true,
+          "maxLength": 120
+        },
+        "categoria": {
+          "type": "string",
+          "label": "%{f.category}",
+          "maxLength": 60
+        },
+        "entrenador": {
+          "type": "string",
+          "label": "%{f.coach}",
+          "maxLength": 120
+        }
+      },
+      "search": [
+        "nombre"
+      ]
+    },
+    "jugadores": {
+      "label": "%{c.players}",
+      "icon": "users",
+      "titleField": "nombre",
+      "fields": {
+        "nombre": {
+          "type": "string",
+          "label": "%{f.name}",
+          "required": true,
+          "maxLength": 120
+        },
+        "equipo": {
+          "type": "relation",
+          "label": "%{f.team}",
+          "collection": "equipos"
+        },
+        "dorsal": {
+          "type": "integer",
+          "label": "%{f.number}",
+          "min": 0,
+          "max": 999
+        },
+        "posicion": {
+          "type": "string",
+          "label": "%{f.position}",
+          "maxLength": 60
+        },
+        "telefono": {
+          "type": "string",
+          "label": "%{f.phone}",
+          "format": "phone",
+          "maxLength": 30
+        },
+        "tutor": {
+          "type": "string",
+          "label": "%{f.guardian}",
+          "maxLength": 120
+        },
+        "notas": {
+          "type": "text",
+          "label": "%{f.notes}",
+          "maxLength": 1000
+        }
+      },
+      "search": [
+        "nombre",
+        "tutor"
+      ]
+    },
+    "eventos": {
+      "label": "%{c.events}",
+      "icon": "calendar-days",
+      "titleField": "titulo",
+      "fields": {
+        "titulo": {
+          "type": "string",
+          "label": "%{f.title}",
+          "required": true,
+          "maxLength": 160
+        },
+        "tipo": {
+          "type": "enum",
+          "label": "%{f.kind}",
+          "values": [
+            "%{v.match}",
+            "%{v.training}",
+            "%{v.otherKind}"
+          ],
+          "default": "%{v.training}",
+          "valueColors": {
+            "%{v.match}": "rose",
+            "%{v.training}": "sky",
+            "%{v.otherKind}": "slate"
+          },
+          "valueIcons": {
+            "%{v.match}": "trophy",
+            "%{v.training}": "dumbbell",
+            "%{v.otherKind}": "flag"
+          }
+        },
+        "equipo": {
+          "type": "relation",
+          "label": "%{f.team}",
+          "collection": "equipos"
+        },
+        "inicio": {
+          "type": "datetime",
+          "label": "%{f.start}",
+          "required": true
+        },
+        "fin": {
+          "type": "datetime",
+          "label": "%{f.end}"
+        },
+        "lugar": {
+          "type": "string",
+          "label": "%{f.place}",
+          "maxLength": 160
+        },
+        "rival": {
+          "type": "string",
+          "label": "%{f.rival}",
+          "maxLength": 120
+        },
+        "enCasa": {
+          "type": "boolean",
+          "label": "%{f.home}",
+          "default": true
+        },
+        "golesFavor": {
+          "type": "integer",
+          "label": "%{f.for}",
+          "min": 0
+        },
+        "golesContra": {
+          "type": "integer",
+          "label": "%{f.against}",
+          "min": 0
+        },
+        "estado": {
+          "type": "enum",
+          "label": "%{f.status}",
+          "values": [
+            "%{v.planned}",
+            "%{v.played}",
+            "%{v.cancelled}"
+          ],
+          "default": "%{v.planned}",
+          "valueColors": {
+            "%{v.planned}": "sky",
+            "%{v.played}": "green",
+            "%{v.cancelled}": "slate"
+          }
+        }
+      },
+      "search": [
+        "titulo",
+        "rival",
+        "lugar"
+      ]
+    },
+    "asistencias": {
+      "label": "%{c.answers}",
+      "icon": "list-checks",
+      "titleField": "respuesta",
+      "fields": {
+        "evento": {
+          "type": "relation",
+          "label": "%{f.event}",
+          "collection": "eventos",
+          "required": true
+        },
+        "jugador": {
+          "type": "relation",
+          "label": "%{f.player}",
+          "collection": "jugadores",
+          "required": true
+        },
+        "respuesta": {
+          "type": "enum",
+          "label": "%{f.answer}",
+          "values": [
+            "%{v.yes}",
+            "%{v.no}",
+            "%{v.maybe}"
+          ],
+          "required": true,
+          "valueColors": {
+            "%{v.yes}": "green",
+            "%{v.no}": "rose",
+            "%{v.maybe}": "amber"
+          }
+        }
+      },
+      "indexes": [
+        {
+          "fields": [
+            "evento",
+            "jugador"
+          ],
+          "unique": true
+        }
+      ]
+    },
+    "cuotas": {
+      "label": "%{c.fees}",
+      "icon": "euro",
+      "titleField": "concepto",
+      "fields": {
+        "concepto": {
+          "type": "string",
+          "label": "%{f.concept}",
+          "required": true,
+          "maxLength": 120
+        },
+        "jugador": {
+          "type": "relation",
+          "label": "%{f.player}",
+          "collection": "jugadores",
+          "required": true
+        },
+        "importe": {
+          "type": "money",
+          "label": "%{f.amount}",
+          "currency": "EUR",
+          "required": true,
+          "min": 0
+        },
+        "vence": {
+          "type": "datetime",
+          "format": "date",
+          "label": "%{f.due}"
+        },
+        "pagada": {
+          "type": "boolean",
+          "label": "%{f.paid}",
+          "default": false
+        },
+        "pagadaEl": {
+          "type": "datetime",
+          "format": "date",
+          "label": "%{f.paidOn}"
+        }
+      },
+      "search": [
+        "concepto"
+      ]
+    }
+  },
+  "views": [
+    {
+      "id": "convocatorias",
+      "type": "custom",
+      "label": "%{views.callups}",
+      "icon": "calendar-check",
+      "module": "convocatorias",
+      "include": [
+        "calculos"
+      ]
+    },
+    {
+      "id": "calendario",
+      "type": "calendar",
+      "label": "%{views.calendar}",
+      "icon": "calendar-days",
+      "collection": "eventos",
+      "dateField": "inicio",
+      "title": "titulo",
+      "colorField": "tipo"
+    },
+    {
+      "id": "resultados",
+      "type": "list",
+      "label": "%{views.results}",
+      "icon": "trophy",
+      "collection": "eventos",
+      "where": {
+        "estado": "%{v.played}"
+      },
+      "order": "-inicio",
+      "title": "titulo",
+      "subtitle": "rival",
+      "fields": [
+        "golesFavor",
+        "golesContra",
+        "inicio"
+      ]
+    },
+    {
+      "id": "jugadores",
+      "type": "table",
+      "label": "%{views.players}",
+      "icon": "users",
+      "collection": "jugadores",
+      "order": "nombre",
+      "columns": [
+        "nombre",
+        "equipo",
+        "dorsal",
+        "posicion"
+      ]
+    },
+    {
+      "id": "cuotas",
+      "type": "list",
+      "label": "%{views.fees}",
+      "icon": "euro",
+      "collection": "cuotas",
+      "where": {
+        "pagada": false
+      },
+      "order": "vence",
+      "title": "concepto",
+      "fields": [
+        "jugador",
+        "importe",
+        "vence"
+      ],
+      "actions": [
+        "pagar"
+      ]
+    },
+    {
+      "id": "equipos",
+      "type": "list",
+      "label": "%{views.teams}",
+      "icon": "shield",
+      "collection": "equipos",
+      "order": "nombre",
+      "title": "nombre",
+      "subtitle": "categoria",
+      "fields": [
+        "entrenador"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "resultado",
+      "label": "%{actions.result}",
+      "icon": "trophy",
+      "kind": "update",
+      "collection": "eventos",
+      "fields": [
+        "golesFavor",
+        "golesContra"
+      ],
+      "values": {
+        "estado": "%{v.played}"
+      },
+      "condition": "tipo == '%{v.match}' && estado == '%{v.planned}'",
+      "done": "%{actions.result.done}"
+    },
+    {
+      "id": "suspender",
+      "label": "%{actions.cancel}",
+      "icon": "x",
+      "kind": "setField",
+      "collection": "eventos",
+      "field": "estado",
+      "value": "%{v.cancelled}",
+      "condition": "estado == '%{v.planned}'",
+      "tone": "danger"
+    },
+    {
+      "id": "pagar",
+      "label": "%{actions.pay}",
+      "icon": "check",
+      "kind": "update",
+      "collection": "cuotas",
+      "values": {
+        "pagada": true,
+        "pagadaEl": {
+          "$expr": "today()"
+        }
+      },
+      "condition": "!pagada",
+      "done": "%{actions.pay.done}"
+    }
+  ],
+  "computed": [
+    {
+      "id": "pendientes",
+      "label": "%{computed.unpaid}",
+      "expression": "count(cuotas, !pagada)"
+    },
+    {
+      "id": "proximos",
+      "label": "%{computed.next}",
+      "expression": "count(eventos, estado == '%{v.planned}' && inicio >= now())"
+    }
+  ],
+  "card": {
+    "kind": "computed",
+    "computed": "proximos",
+    "label": "%{card}"
+  },
+  "code": [
+    {
+      "id": "calculos",
+      "name": "%{code.calc}",
+      "file": "code/calculos.js"
+    },
+    {
+      "id": "convocatorias",
+      "name": "%{code.callups}",
+      "file": "code/convocatorias.js",
+      "strings": true
+    }
+  ],
+  "agent": {
+    "description": "%{agent.description}",
+    "instructions": "Sports club: teams, players, matches and training sessions, attendance, results and fees.\nequipos: nombre, categoria, entrenador. jugadores: nombre, equipo, dorsal, posicion, telefono, tutor, notas.\neventos: titulo, tipo, equipo, inicio, fin, lugar, rival, enCasa, golesFavor, golesContra, estado. asistencias: evento, jugador, respuesta (one per event and player). cuotas: concepto, jugador, importe, vence, pagada, pagadaEl.\nPrefer the actions: resultado saves the score of a match and marks it played, suspender cancels an event, pagar marks a fee paid.\nTo answer for a player, update their asistencias record for that event or create it if there is none: never create a second one.\nAsk before creating events or fees for a whole team, or changing more than three records at once.\nMoney is in cents. Datetimes are epoch milliseconds; fields with format date hold UTC midnight. Speak to the person in their local time and language.\nOption fields store the exact values that trebello_describe_app lists, in the language the app was installed in: copy them, never translate them.",
+    "skills": [
+      {
+        "id": "next",
+        "label": "%{agent.skill.next.label}",
+        "prompt": "%{agent.skill.next.prompt}",
+        "icon": "calendar-check"
+      },
+      {
+        "id": "results",
+        "label": "%{agent.skill.results.label}",
+        "prompt": "%{agent.skill.results.prompt}",
+        "icon": "trophy"
+      },
+      {
+        "id": "fees",
+        "label": "%{agent.skill.fees.label}",
+        "prompt": "%{agent.skill.fees.prompt}",
+        "icon": "euro"
+      },
+      {
+        "id": "match",
+        "label": "%{agent.skill.match.label}",
+        "prompt": "%{agent.skill.match.prompt}",
+        "icon": "calendar-plus"
+      }
+    ],
+    "tools": "write"
+  }
+}

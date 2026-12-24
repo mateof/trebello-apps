@@ -1,0 +1,502 @@
+{
+  "shots": [
+    "resumen",
+    "cuotas",
+    "incidencias"
+  ],
+  "records": [
+    {
+      "ref": "1a",
+      "collection": "pisos",
+      "data": {
+        "piso": {
+          "es": "1º A",
+          "gl": "1º A",
+          "en": "1A"
+        },
+        "propietario": "Carmen Souto",
+        "cuota": 6000,
+        "coeficiente": 16.67
+      }
+    },
+    {
+      "ref": "1b",
+      "collection": "pisos",
+      "data": {
+        "piso": {
+          "es": "1º B",
+          "gl": "1º B",
+          "en": "1B"
+        },
+        "propietario": "Luis Pardo",
+        "cuota": 6000,
+        "coeficiente": 16.67
+      }
+    },
+    {
+      "ref": "2a",
+      "collection": "pisos",
+      "data": {
+        "piso": {
+          "es": "2º A",
+          "gl": "2º A",
+          "en": "2A"
+        },
+        "propietario": "Ana Vidal",
+        "cuota": 6500,
+        "coeficiente": 16.67
+      }
+    },
+    {
+      "ref": "2b",
+      "collection": "pisos",
+      "data": {
+        "piso": {
+          "es": "2º B",
+          "gl": "2º B",
+          "en": "2B"
+        },
+        "propietario": "Xosé Rial",
+        "cuota": 6500,
+        "coeficiente": 16.67
+      }
+    },
+    {
+      "ref": "3a",
+      "collection": "pisos",
+      "data": {
+        "piso": {
+          "es": "3º A",
+          "gl": "3º A",
+          "en": "3A"
+        },
+        "propietario": "Marta Lois",
+        "cuota": 7000,
+        "coeficiente": 16.67
+      }
+    },
+    {
+      "ref": "bajo",
+      "collection": "pisos",
+      "data": {
+        "piso": {
+          "es": "Bajo",
+          "gl": "Baixo",
+          "en": "Ground floor"
+        },
+        "propietario": "Panadería Lúa",
+        "cuota": 9000,
+        "coeficiente": 16.67
+      }
+    },
+    {
+      "collection": "cuotas",
+      "data": {
+        "concepto": {
+          "es": "Cuota mes anterior",
+          "gl": "Cota mes anterior",
+          "en": "Last month fee"
+        },
+        "piso": {
+          "$ref": "1a"
+        },
+        "mes": {
+          "$days": -30
+        },
+        "importe": 6000,
+        "pagada": true,
+        "pagadaEl": {
+          "$days": -25
+        }
+      }
+    },
+    {
+      "collection": "cuotas",
+      "data": {
+        "concepto": {
+          "es": "Cuota de este mes",
+          "gl": "Cota deste mes",
+          "en": "This month fee"
+        },
+        "piso": {
+          "$ref": "1a"
+        },
+        "mes": {
+          "$days": 0
+        },
+        "importe": 6000,
+        "pagada": true
+      }
+    },
+    {
+      "collection": "cuotas",
+      "data": {
+        "concepto": {
+          "es": "Cuota mes anterior",
+          "gl": "Cota mes anterior",
+          "en": "Last month fee"
+        },
+        "piso": {
+          "$ref": "1b"
+        },
+        "mes": {
+          "$days": -30
+        },
+        "importe": 6000,
+        "pagada": true,
+        "pagadaEl": {
+          "$days": -25
+        }
+      }
+    },
+    {
+      "collection": "cuotas",
+      "data": {
+        "concepto": {
+          "es": "Cuota de este mes",
+          "gl": "Cota deste mes",
+          "en": "This month fee"
+        },
+        "piso": {
+          "$ref": "1b"
+        },
+        "mes": {
+          "$days": 0
+        },
+        "importe": 6000,
+        "pagada": false
+      }
+    },
+    {
+      "collection": "cuotas",
+      "data": {
+        "concepto": {
+          "es": "Cuota mes anterior",
+          "gl": "Cota mes anterior",
+          "en": "Last month fee"
+        },
+        "piso": {
+          "$ref": "2a"
+        },
+        "mes": {
+          "$days": -30
+        },
+        "importe": 6500,
+        "pagada": true,
+        "pagadaEl": {
+          "$days": -25
+        }
+      }
+    },
+    {
+      "collection": "cuotas",
+      "data": {
+        "concepto": {
+          "es": "Cuota de este mes",
+          "gl": "Cota deste mes",
+          "en": "This month fee"
+        },
+        "piso": {
+          "$ref": "2a"
+        },
+        "mes": {
+          "$days": 0
+        },
+        "importe": 6500,
+        "pagada": false
+      }
+    },
+    {
+      "collection": "cuotas",
+      "data": {
+        "concepto": {
+          "es": "Cuota mes anterior",
+          "gl": "Cota mes anterior",
+          "en": "Last month fee"
+        },
+        "piso": {
+          "$ref": "2b"
+        },
+        "mes": {
+          "$days": -30
+        },
+        "importe": 6500,
+        "pagada": false
+      }
+    },
+    {
+      "collection": "cuotas",
+      "data": {
+        "concepto": {
+          "es": "Cuota de este mes",
+          "gl": "Cota deste mes",
+          "en": "This month fee"
+        },
+        "piso": {
+          "$ref": "2b"
+        },
+        "mes": {
+          "$days": 0
+        },
+        "importe": 6500,
+        "pagada": false
+      }
+    },
+    {
+      "collection": "cuotas",
+      "data": {
+        "concepto": {
+          "es": "Cuota mes anterior",
+          "gl": "Cota mes anterior",
+          "en": "Last month fee"
+        },
+        "piso": {
+          "$ref": "3a"
+        },
+        "mes": {
+          "$days": -30
+        },
+        "importe": 7000,
+        "pagada": true,
+        "pagadaEl": {
+          "$days": -25
+        }
+      }
+    },
+    {
+      "collection": "cuotas",
+      "data": {
+        "concepto": {
+          "es": "Cuota de este mes",
+          "gl": "Cota deste mes",
+          "en": "This month fee"
+        },
+        "piso": {
+          "$ref": "3a"
+        },
+        "mes": {
+          "$days": 0
+        },
+        "importe": 7000,
+        "pagada": true
+      }
+    },
+    {
+      "collection": "cuotas",
+      "data": {
+        "concepto": {
+          "es": "Cuota mes anterior",
+          "gl": "Cota mes anterior",
+          "en": "Last month fee"
+        },
+        "piso": {
+          "$ref": "bajo"
+        },
+        "mes": {
+          "$days": -30
+        },
+        "importe": 9000,
+        "pagada": true,
+        "pagadaEl": {
+          "$days": -25
+        }
+      }
+    },
+    {
+      "collection": "cuotas",
+      "data": {
+        "concepto": {
+          "es": "Cuota de este mes",
+          "gl": "Cota deste mes",
+          "en": "This month fee"
+        },
+        "piso": {
+          "$ref": "bajo"
+        },
+        "mes": {
+          "$days": 0
+        },
+        "importe": 9000,
+        "pagada": false
+      }
+    },
+    {
+      "collection": "incidencias",
+      "data": {
+        "titulo": {
+          "es": "La luz del portal no se enciende",
+          "gl": "A luz do portal non se acende",
+          "en": "The entrance light does not turn on"
+        },
+        "zona": "%{v.portal}",
+        "estado": "%{v.open}",
+        "prioridad": "%{v.normal}",
+        "piso": {
+          "$ref": "2a"
+        }
+      }
+    },
+    {
+      "collection": "incidencias",
+      "data": {
+        "titulo": {
+          "es": "Gotera en el garaje, plaza 4",
+          "gl": "Goteira no garaxe, praza 4",
+          "en": "Leak in the garage, space 4"
+        },
+        "zona": "%{v.garage}",
+        "estado": "%{v.progress}",
+        "prioridad": "%{v.urgent}",
+        "descripcion": {
+          "es": "Cae agua cuando llueve.",
+          "gl": "Cae auga cando chove.",
+          "en": "Water drips when it rains."
+        }
+      }
+    },
+    {
+      "collection": "incidencias",
+      "data": {
+        "titulo": {
+          "es": "Revisión anual del ascensor",
+          "gl": "Revisión anual do ascensor",
+          "en": "Yearly lift inspection"
+        },
+        "zona": "%{v.lift}",
+        "estado": "%{v.solved}",
+        "prioridad": "%{v.low}",
+        "resuelta": {
+          "$days": -10
+        }
+      }
+    },
+    {
+      "ref": "pintar",
+      "collection": "votaciones",
+      "data": {
+        "pregunta": {
+          "es": "¿Pintamos la escalera este año?",
+          "gl": "Pintamos a escaleira este ano?",
+          "en": "Shall we paint the staircase this year?"
+        },
+        "opciones": {
+          "es": "Sí\nNo\nEl año que viene",
+          "gl": "Si\nNon\nO ano que vén",
+          "en": "Yes\nNo\nNext year"
+        },
+        "cierra": {
+          "$days": 7
+        },
+        "estado": "%{v.open}"
+      }
+    },
+    {
+      "collection": "votos",
+      "data": {
+        "votacion": {
+          "$ref": "pintar"
+        },
+        "piso": {
+          "$ref": "1a"
+        },
+        "opcion": {
+          "es": "Sí",
+          "gl": "Si",
+          "en": "Yes"
+        }
+      }
+    },
+    {
+      "collection": "votos",
+      "data": {
+        "votacion": {
+          "$ref": "pintar"
+        },
+        "piso": {
+          "$ref": "2b"
+        },
+        "opcion": {
+          "es": "Sí",
+          "gl": "Si",
+          "en": "Yes"
+        }
+      }
+    },
+    {
+      "collection": "votos",
+      "data": {
+        "votacion": {
+          "$ref": "pintar"
+        },
+        "piso": {
+          "$ref": "3a"
+        },
+        "opcion": {
+          "es": "El año que viene",
+          "gl": "O ano que vén",
+          "en": "Next year"
+        }
+      }
+    },
+    {
+      "collection": "actas",
+      "data": {
+        "titulo": {
+          "es": "Junta ordinaria",
+          "gl": "Xunta ordinaria",
+          "en": "Annual general meeting"
+        },
+        "fecha": {
+          "$days": -40
+        },
+        "asistentes": {
+          "es": "1º A, 2º A, 2º B, 3º A",
+          "gl": "1º A, 2º A, 2º B, 3º A",
+          "en": "1A, 2A, 2B, 3A"
+        },
+        "acuerdos": {
+          "es": "1. Se aprueban las cuentas.\n2. Se cambia la empresa de limpieza.",
+          "gl": "1. Apróbanse as contas.\n2. Cámbiase a empresa de limpeza.",
+          "en": "1. The accounts are approved.\n2. The cleaning company is changed."
+        }
+      }
+    },
+    {
+      "collection": "avisos",
+      "data": {
+        "titulo": {
+          "es": "Corte de agua el jueves",
+          "gl": "Corte de auga o xoves",
+          "en": "Water cut on Thursday"
+        },
+        "texto": {
+          "es": "De 9:00 a 12:00 por obras en la calle.",
+          "gl": "De 9:00 a 12:00 por obras na rúa.",
+          "en": "From 9:00 to 12:00 because of street works."
+        },
+        "fecha": {
+          "$days": 2
+        },
+        "importante": true
+      }
+    },
+    {
+      "collection": "avisos",
+      "data": {
+        "titulo": {
+          "es": "Nueva empresa de limpieza",
+          "gl": "Nova empresa de limpeza",
+          "en": "New cleaning company"
+        },
+        "texto": {
+          "es": "Limpia martes y viernes.",
+          "gl": "Limpa martes e venres.",
+          "en": "Cleans on Tuesdays and Fridays."
+        },
+        "fecha": {
+          "$days": -5
+        }
+      }
+    }
+  ]
+}

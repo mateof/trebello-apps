@@ -1,0 +1,408 @@
+{
+  "collections": {
+    "personas": {
+      "label": "%{c.people}",
+      "icon": "users",
+      "titleField": "nombre",
+      "fields": {
+        "nombre": {
+          "type": "string",
+          "label": "%{f.name}",
+          "required": true,
+          "maxLength": 80
+        },
+        "usuario": {
+          "type": "string",
+          "format": "person",
+          "label": "%{f.user}",
+          "description": "%{f.userHint}"
+        },
+        "horas": {
+          "type": "number",
+          "label": "%{f.weekly}",
+          "description": "%{f.weeklyHint}",
+          "min": 0,
+          "max": 80
+        },
+        "activa": {
+          "type": "boolean",
+          "label": "%{f.active}",
+          "default": true
+        }
+      },
+      "search": [
+        "nombre"
+      ]
+    },
+    "tipos": {
+      "label": "%{c.types}",
+      "icon": "clock",
+      "titleField": "nombre",
+      "fields": {
+        "nombre": {
+          "type": "string",
+          "label": "%{f.name}",
+          "required": true,
+          "maxLength": 40
+        },
+        "abreviatura": {
+          "type": "string",
+          "label": "%{f.short}",
+          "description": "%{f.shortHint}",
+          "maxLength": 3
+        },
+        "inicio": {
+          "type": "string",
+          "label": "%{f.start}",
+          "description": "%{f.timeHint}",
+          "required": true,
+          "maxLength": 5
+        },
+        "fin": {
+          "type": "string",
+          "label": "%{f.end}",
+          "description": "%{f.timeHint}",
+          "required": true,
+          "maxLength": 5
+        },
+        "color": {
+          "type": "enum",
+          "label": "%{f.color}",
+          "values": [
+            "violet",
+            "indigo",
+            "blue",
+            "sky",
+            "teal",
+            "green",
+            "lime",
+            "amber",
+            "orange",
+            "rose",
+            "pink",
+            "slate"
+          ],
+          "default": "sky"
+        }
+      }
+    },
+    "turnos": {
+      "label": "%{c.shifts}",
+      "icon": "calendar-days",
+      "titleField": "nota",
+      "fields": {
+        "persona": {
+          "type": "relation",
+          "label": "%{f.person}",
+          "collection": "personas",
+          "required": true
+        },
+        "tipo": {
+          "type": "relation",
+          "label": "%{f.type}",
+          "collection": "tipos",
+          "required": true
+        },
+        "fecha": {
+          "type": "datetime",
+          "format": "date",
+          "label": "%{f.date}",
+          "required": true
+        },
+        "nota": {
+          "type": "string",
+          "label": "%{f.note}",
+          "maxLength": 120
+        }
+      }
+    },
+    "cambios": {
+      "label": "%{c.swaps}",
+      "icon": "arrow-left-right",
+      "titleField": "motivo",
+      "fields": {
+        "turno": {
+          "type": "relation",
+          "label": "%{f.shift}",
+          "collection": "turnos",
+          "required": true
+        },
+        "solicitante": {
+          "type": "relation",
+          "label": "%{f.requester}",
+          "collection": "personas"
+        },
+        "destino": {
+          "type": "relation",
+          "label": "%{f.takes}",
+          "description": "%{f.takesHint}",
+          "collection": "personas",
+          "required": true
+        },
+        "turnoDestino": {
+          "type": "relation",
+          "label": "%{f.swapWith}",
+          "description": "%{f.swapWithHint}",
+          "collection": "turnos"
+        },
+        "motivo": {
+          "type": "text",
+          "label": "%{f.reason}",
+          "maxLength": 500
+        },
+        "estado": {
+          "type": "enum",
+          "label": "%{f.status}",
+          "values": [
+            "%{v.pending}",
+            "%{v.approved}",
+            "%{v.rejected}"
+          ],
+          "default": "%{v.pending}",
+          "valueColors": {
+            "%{v.pending}": "amber",
+            "%{v.approved}": "green",
+            "%{v.rejected}": "rose"
+          },
+          "valueIcons": {
+            "%{v.pending}": "hourglass",
+            "%{v.approved}": "check",
+            "%{v.rejected}": "x"
+          }
+        },
+        "aplicado": {
+          "type": "boolean",
+          "label": "%{f.applied}",
+          "default": false,
+          "hidden": true
+        },
+        "respuesta": {
+          "type": "string",
+          "label": "%{f.answer}",
+          "maxLength": 200
+        }
+      }
+    }
+  },
+  "views": [
+    {
+      "id": "cuadrante",
+      "type": "custom",
+      "label": "%{views.rota}",
+      "icon": "calendar-clock",
+      "module": "cuadrante",
+      "include": [
+        "cuadro"
+      ]
+    },
+    {
+      "id": "cambios",
+      "type": "list",
+      "label": "%{views.swaps}",
+      "icon": "arrow-left-right",
+      "collection": "cambios",
+      "order": "-createdAt",
+      "title": "motivo",
+      "subtitle": "estado",
+      "fields": [
+        "turno",
+        "solicitante",
+        "destino"
+      ],
+      "actions": [
+        "aprobar",
+        "rechazar"
+      ]
+    },
+    {
+      "id": "personas",
+      "type": "list",
+      "label": "%{views.people}",
+      "icon": "users",
+      "collection": "personas",
+      "order": "nombre",
+      "title": "nombre",
+      "fields": [
+        "horas",
+        "activa"
+      ]
+    },
+    {
+      "id": "tipos",
+      "type": "table",
+      "label": "%{views.types}",
+      "icon": "clock",
+      "collection": "tipos",
+      "order": "inicio",
+      "columns": [
+        "nombre",
+        "abreviatura",
+        "inicio",
+        "fin",
+        "color"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "aprobar",
+      "label": "%{actions.approve}",
+      "icon": "check",
+      "kind": "setField",
+      "collection": "cambios",
+      "field": "estado",
+      "value": "%{v.approved}",
+      "condition": "estado == '%{v.pending}'",
+      "roles": [
+        "encargado"
+      ]
+    },
+    {
+      "id": "rechazar",
+      "label": "%{actions.reject}",
+      "icon": "x",
+      "kind": "setField",
+      "collection": "cambios",
+      "field": "estado",
+      "value": "%{v.rejected}",
+      "condition": "estado == '%{v.pending}'",
+      "tone": "danger",
+      "roles": [
+        "encargado"
+      ]
+    }
+  ],
+  "computed": [
+    {
+      "id": "pendientes",
+      "label": "%{computed.pending}",
+      "expression": "count(cambios, estado == '%{v.pending}')"
+    }
+  ],
+  "card": {
+    "kind": "computed",
+    "computed": "pendientes",
+    "label": "%{card}"
+  },
+  "roles": {
+    "encargado": {
+      "label": "%{roles.lead}",
+      "description": "%{roles.leadHint}",
+      "color": "violet",
+      "icon": "user-round-cog",
+      "collections": {
+        "*": {
+          "read": "all",
+          "create": "all",
+          "update": "all",
+          "delete": "all"
+        }
+      },
+      "views": "*"
+    },
+    "personal": {
+      "label": "%{roles.staff}",
+      "description": "%{roles.staffHint}",
+      "color": "sky",
+      "icon": "user-round",
+      "collections": {
+        "personas": {
+          "read": "all"
+        },
+        "tipos": {
+          "read": "all"
+        },
+        "turnos": {
+          "read": "all"
+        },
+        "cambios": {
+          "read": "all",
+          "create": "all",
+          "update": "own",
+          "delete": "own"
+        }
+      },
+      "actions": [],
+      "views": "*"
+    }
+  },
+  "code": [
+    {
+      "id": "cuadro",
+      "name": "%{code.calc}",
+      "file": "code/cuadro.js"
+    },
+    {
+      "id": "cuadrante",
+      "name": "%{code.rota}",
+      "file": "code/cuadrante.js",
+      "strings": true
+    },
+    {
+      "id": "cambiar",
+      "name": "%{code.swap}",
+      "file": "code/cambiar.js",
+      "strings": true
+    }
+  ],
+  "tasks": [
+    {
+      "id": "cambiar",
+      "name": "%{task.swap}",
+      "description": "%{task.swapHint}",
+      "module": "cambiar",
+      "triggers": {
+        "manual": true,
+        "onRecord": {
+          "collection": "cambios",
+          "events": [
+            "update"
+          ]
+        }
+      },
+      "grant": {
+        "collections": {
+          "cambios": {
+            "read": "all",
+            "update": "all"
+          },
+          "turnos": {
+            "read": "all",
+            "update": "all"
+          }
+        }
+      }
+    }
+  ],
+  "agent": {
+    "description": "%{agent.description}",
+    "instructions": "Shift rota of a small team: who works which shift each day.\npersonas: nombre, usuario (their Trebello person), horas (contract hours per week), activa. tipos: nombre, abreviatura, inicio and fin (HH:MM, fin before inicio means it ends the next day), color.\nturnos: persona, tipo, fecha (a date at UTC midnight), nota. One shift per person and day is the norm; two that overlap are a mistake worth mentioning.\ncambios: turno, solicitante, destino (who takes it), turnoDestino (optional, to swap), motivo, estado (\"%{v.pending}\", \"%{v.approved}\", \"%{v.rejected}\"). A manager decides with the aprobar or rechazar actions; when one is approved, the cambiar task moves the shifts: never move them yourself for an approved request.\nHours of a shift are fin minus inicio. Compare each person's total with horas scaled to the period and say who is over or under.\nBefore creating or changing more than five shifts, show the plan and ask. Never delete shifts without confirmation.\nDatetimes are epoch milliseconds; fields with format date hold UTC midnight of their day. Speak to the person in their local time and language.\nOption fields store the exact values that trebello_describe_app lists, in the language the app was installed in: copy them, never translate them.",
+    "skills": [
+      {
+        "id": "week",
+        "label": "%{agent.skill.week.label}",
+        "prompt": "%{agent.skill.week.prompt}",
+        "icon": "calendar-days"
+      },
+      {
+        "id": "hours",
+        "label": "%{agent.skill.hours.label}",
+        "prompt": "%{agent.skill.hours.prompt}",
+        "icon": "clock"
+      },
+      {
+        "id": "gaps",
+        "label": "%{agent.skill.gaps.label}",
+        "prompt": "%{agent.skill.gaps.prompt}",
+        "icon": "calendar-x"
+      },
+      {
+        "id": "swaps",
+        "label": "%{agent.skill.swaps.label}",
+        "prompt": "%{agent.skill.swaps.prompt}",
+        "icon": "arrow-left-right"
+      }
+    ],
+    "tools": "write"
+  }
+}

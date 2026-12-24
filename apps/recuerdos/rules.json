@@ -1,0 +1,27 @@
+[
+  {
+    "id": "morning",
+    "spec": {
+      "name": "%{rules.morning.name}",
+      "enabled": true,
+      "trigger": {
+        "kind": "digest",
+        "collection": "recuerdos",
+        "frequency": "daily",
+        "hour": 9,
+        "metrics": [
+          {
+            "op": "count"
+          }
+        ]
+      },
+      "recipients": {
+        "owner": true
+      },
+      "template": {
+        "title": "%{rules.morning.title}",
+        "body": "%{rules.morning.body}"
+      }
+    }
+  }
+]

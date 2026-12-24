@@ -12,7 +12,7 @@ Todas traen un asistente que conoce sus datos, con atajos para lo más habitual.
 |---|---|---|
 | Viajes en familia | Billetes, alojamientos, mapa y rutas, documentos, maleta y pendientes de cada viaje | Código, tareas de servidor (una se conecta a Google Maps) |
 | Menú semanal | Comidas y cenas de la semana, recetas y lista de la compra a partir del menú | Código, 1 aviso |
-| Despensa | Qué hay en casa, dónde está y cuándo caduca | 3 avisos |
+| Despensa | Qué hay en casa, dónde está y cuándo caduca, con escáner de códigos de barras para guardar la compra o gastar productos | Código (SDK 1.8), tarea con conexión (Open Food Facts) para el nombre, la marca, la foto y los alérgenos, 3 avisos |
 | Mantenimiento | ITV, revisiones, seguros y garantías de la casa y el coche | 2 avisos |
 | Suscripciones | Lo que pagas cada mes o cada año y cuánto suma | 2 avisos |
 | Tareas de casa | Tareas por turnos con puntos y una vista sencilla para los peques | Código, 1 aviso |
@@ -28,7 +28,24 @@ Todas traen un asistente que conoce sus datos, con atajos para lo más habitual.
 | Qué vemos | Lo último de tu Jellyfin o tu Plex, con votos para elegir qué ver | Tarea con conexiones opcionales, 1 aviso |
 | Papeles del correo | Los adjuntos de Gmail que cumplen tus reglas, guardados en Paperless-ngx | Tarea con conexiones (Gmail y Paperless), 1 aviso |
 | Vacaciones | Las vacaciones, asuntos propios, permisos, bajas y ausencias de cada persona, con el calendario del equipo por meses y años, los festivos de cada municipio, exportación a .ics, resumen imprimible, envío a Google Calendar, santoral y «un día como hoy» | Código (SDK 1.8), tareas que se conectan a Calendarios Nacionales y a Wikipedia, tarea con conexión opcional a Google Calendar, 3 avisos |
-| Control de stock | Recuentos de inventario de una tienda escaneando códigos de barras o QR con el móvil, regularización del stock con motivos y exportación en CSV o JSON | Código (SDK 1.8), tarea que busca el nombre en Open Products Facts y UPCitemdb, 2 avisos |
+| Control de stock | Recuentos de inventario de una tienda escaneando códigos de barras o QR con el móvil, entradas y salidas (albaranes, ventas, devoluciones y ajustes), regularización del stock con motivos y exportación en CSV o JSON | Código (SDK 1.8), tarea que busca el nombre en Open Products Facts y UPCitemdb, 2 avisos |
+| Reparaciones | El taller de una tienda de informática: resguardo con QR, estados, presupuestos, RMA del fabricante y avisos al cliente | Código (SDK 1.8), tarea con conexiones opcionales (WhatsApp Cloud, Telegram, Outlook y Gmail), 4 avisos |
+| Registro de jornada | Fichaje de entrada, salida y pausas con ubicación opcional, correcciones que no borran nada e informe mensual en CSV para la inspección | Código (SDK 1.8), tarea, roles con lo de cada persona, 2 avisos |
+| Citas | Agenda de un negocio con servicios, horario y cierres, reservas desde un enlace público sin solapes, anulación y recordatorios | Código (SDK 1.8), formulario público, tareas con conexiones opcionales (WhatsApp Cloud y Outlook), 2 avisos |
+| Cuadrante de turnos | Turnos del equipo por semana o mes, horas frente a contrato, cambios con aprobación y exportación a .ics | Código (SDK 1.8), tarea, 2 avisos |
+| Biblioteca y ludoteca | Libros y juegos de mesa de casa escaneando el ISBN o el código, con préstamos y fecha de devolución | Código (SDK 1.8), tarea con conexiones opcionales (Open Library y BoardGameGeek), 1 aviso |
+| Qué gasta cada aparato | Lo que cuesta cada aparato con enchufes Shelly y el precio de la luz de cada hora, y las horas caras | Tarea con conexiones (REE y hasta cuatro Shelly), 1 aviso |
+| Repostajes y gasolineras | Repostajes, consumo cada 100 km y las gasolineras más baratas cerca con los precios del Ministerio | Código (SDK 1.8), tarea con conexión opcional (precios de carburantes), 1 aviso |
+| Recuerdos de Immich | Las fotos y vídeos de un día como hoy en otros años | Código, tarea con conexión (Immich), 1 aviso |
+| Mi servidor | El estado de Uptime Kuma, Frigate, Immich y Paperless en un solo sitio, con las detecciones de las cámaras | Tarea con conexiones opcionales, 2 avisos |
+| Retos familiares | Clasificación semanal de kilómetros de la familia y retos compartidos, con Strava o a mano | Código (SDK 1.8), tarea con conexión opcional (Strava), 1 aviso |
+| Comunidad de vecinos | Cuotas de cada piso, incidencias, votaciones con recuento, actas y avisos | Código (SDK 1.8), 3 avisos |
+| Club deportivo | Equipos, jugadores, convocatorias con confirmación de asistencia, resultados, cuotas y calendario .ics | Código (SDK 1.8), 2 avisos |
+| Mascotas | Vacunas, desparasitaciones, gráfica de peso y visitas al veterinario de cada mascota | Código (SDK 1.8), 3 avisos |
+| Bebé | Tomas, pañales, sueño y crecimiento apuntados con un toque, con el resumen del día | Código (SDK 1.8), 1 aviso |
+| Inventario de casa | Lo que hay en cada estancia con foto, ticket, valor y garantía, con informe imprimible para el seguro | Código (SDK 1.8), 1 aviso |
+| Suscripciones del banco | Los cargos que se repiten en el banco, propuestos para confirmar, con aviso de subidas | Tarea con conexión (Enable Banking), 2 avisos |
+| Facturas de Gmail | Las facturas que llegan a Gmail con emisor, importe, vencimiento y adjuntos | Tarea con conexión (Gmail), 2 avisos |
 
 ## Añadir el catálogo a tu Trebello
 

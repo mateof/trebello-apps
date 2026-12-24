@@ -1,0 +1,332 @@
+{
+  "collections": {
+    "aparatos": {
+      "label": "%{c.devices}",
+      "icon": "plug-zap",
+      "titleField": "nombre",
+      "fields": {
+        "nombre": {
+          "type": "string",
+          "label": "%{f.name}",
+          "required": true,
+          "maxLength": 80
+        },
+        "enchufe": {
+          "type": "enum",
+          "label": "%{f.plug}",
+          "description": "%{f.plugHint}",
+          "values": [
+            "%{v.plug1}",
+            "%{v.plug2}",
+            "%{v.plug3}",
+            "%{v.plug4}"
+          ],
+          "default": "%{v.plug1}"
+        },
+        "canal": {
+          "type": "integer",
+          "label": "%{f.channel}",
+          "description": "%{f.channelHint}",
+          "min": 0,
+          "max": 3,
+          "default": 0
+        },
+        "potencia": {
+          "type": "number",
+          "label": "%{f.power}"
+        },
+        "hoyKwh": {
+          "type": "number",
+          "label": "%{f.todayKwh}"
+        },
+        "hoyCoste": {
+          "type": "money",
+          "label": "%{f.todayCost}",
+          "currency": "EUR"
+        },
+        "mesKwh": {
+          "type": "number",
+          "label": "%{f.monthKwh}"
+        },
+        "mesCoste": {
+          "type": "money",
+          "label": "%{f.monthCost}",
+          "currency": "EUR"
+        },
+        "actualizado": {
+          "type": "datetime",
+          "label": "%{f.updated}"
+        },
+        "notas": {
+          "type": "text",
+          "label": "%{f.notes}",
+          "maxLength": 1000
+        }
+      },
+      "search": [
+        "nombre"
+      ]
+    },
+    "consumos": {
+      "label": "%{c.usage}",
+      "icon": "chart-column",
+      "titleField": "nombre",
+      "fields": {
+        "aparato": {
+          "type": "relation",
+          "label": "%{f.device}",
+          "collection": "aparatos",
+          "required": true
+        },
+        "nombre": {
+          "type": "string",
+          "label": "%{f.name}",
+          "maxLength": 80
+        },
+        "dia": {
+          "type": "datetime",
+          "label": "%{f.day}",
+          "format": "date",
+          "required": true
+        },
+        "kwh": {
+          "type": "number",
+          "label": "%{f.kwh}"
+        },
+        "coste": {
+          "type": "money",
+          "label": "%{f.cost}",
+          "currency": "EUR"
+        }
+      }
+    },
+    "horas": {
+      "label": "%{c.hours}",
+      "icon": "clock",
+      "titleField": "etiqueta",
+      "fields": {
+        "hora": {
+          "type": "datetime",
+          "label": "%{f.hour}",
+          "required": true
+        },
+        "etiqueta": {
+          "type": "string",
+          "label": "%{f.label}",
+          "maxLength": 5
+        },
+        "precio": {
+          "type": "number",
+          "label": "%{f.price}"
+        },
+        "cara": {
+          "type": "boolean",
+          "label": "%{f.dear}",
+          "default": false
+        },
+        "barata": {
+          "type": "boolean",
+          "label": "%{f.cheap}",
+          "default": false
+        }
+      }
+    }
+  },
+  "views": [
+    {
+      "id": "aparatos",
+      "type": "list",
+      "label": "%{views.devices}",
+      "icon": "plug-zap",
+      "collection": "aparatos",
+      "order": "-mesCoste",
+      "title": "nombre",
+      "fields": [
+        "potencia",
+        "hoyKwh",
+        "hoyCoste",
+        "mesCoste"
+      ]
+    },
+    {
+      "id": "horas",
+      "type": "list",
+      "label": "%{views.hours}",
+      "icon": "clock",
+      "collection": "horas",
+      "order": "hora",
+      "title": "etiqueta",
+      "fields": [
+        "precio",
+        "cara",
+        "barata"
+      ]
+    },
+    {
+      "id": "caras",
+      "type": "list",
+      "label": "%{views.dear}",
+      "icon": "flame",
+      "collection": "horas",
+      "where": {
+        "cara": true
+      },
+      "order": "hora",
+      "title": "etiqueta",
+      "fields": [
+        "precio"
+      ]
+    },
+    {
+      "id": "consumos",
+      "type": "table",
+      "label": "%{views.usage}",
+      "icon": "chart-column",
+      "collection": "consumos",
+      "order": "-dia",
+      "columns": [
+        "dia",
+        "nombre",
+        "kwh",
+        "coste"
+      ]
+    }
+  ],
+  "computed": [
+    {
+      "id": "mes",
+      "label": "%{computed.month}",
+      "expression": "sum(aparatos, mesCoste)",
+      "format": "money",
+      "currency": "EUR"
+    }
+  ],
+  "card": {
+    "kind": "computed",
+    "computed": "mes",
+    "label": "%{card}"
+  },
+  "connections": [
+    {
+      "id": "precios",
+      "connector": "ree-pvpc",
+      "label": "%{slot.prices}",
+      "description": "%{slot.pricesHint}",
+      "operations": [
+        "prices"
+      ]
+    },
+    {
+      "id": "enchufe1",
+      "connector": "shelly",
+      "label": "%{slot.plug1}",
+      "description": "%{slot.plugHint}",
+      "operations": [
+        "switch.status"
+      ],
+      "optional": true
+    },
+    {
+      "id": "enchufe2",
+      "connector": "shelly",
+      "label": "%{slot.plug2}",
+      "description": "%{slot.plugHint}",
+      "operations": [
+        "switch.status"
+      ],
+      "optional": true
+    },
+    {
+      "id": "enchufe3",
+      "connector": "shelly",
+      "label": "%{slot.plug3}",
+      "description": "%{slot.plugHint}",
+      "operations": [
+        "switch.status"
+      ],
+      "optional": true
+    },
+    {
+      "id": "enchufe4",
+      "connector": "shelly",
+      "label": "%{slot.plug4}",
+      "description": "%{slot.plugHint}",
+      "operations": [
+        "switch.status"
+      ],
+      "optional": true
+    }
+  ],
+  "code": [
+    {
+      "id": "leer",
+      "name": "%{code.read}",
+      "file": "code/leer.js",
+      "strings": true
+    }
+  ],
+  "tasks": [
+    {
+      "id": "leer",
+      "name": "%{task.read}",
+      "description": "%{task.readHint}",
+      "module": "leer",
+      "triggers": {
+        "schedule": {
+          "every": 15
+        },
+        "manual": true
+      },
+      "grant": {
+        "collections": {
+          "aparatos": {
+            "read": "all",
+            "update": "all"
+          },
+          "consumos": {
+            "read": "all",
+            "create": "all",
+            "update": "all"
+          },
+          "horas": {
+            "read": "all",
+            "create": "all",
+            "delete": "all"
+          }
+        }
+      },
+      "connections": [
+        "precios",
+        "enchufe1",
+        "enchufe2",
+        "enchufe3",
+        "enchufe4"
+      ]
+    }
+  ],
+  "agent": {
+    "description": "%{agent.description}",
+    "instructions": "What each appliance costs: Shelly smart plugs measured every 15 minutes and priced with the Spanish PVPC electricity tariff.\naparatos: nombre, enchufe (which of the four plug connections), canal, potencia (W now), hoyKwh, hoyCoste, mesKwh, mesCoste (cents), actualizado. consumos: aparato, nombre, dia, kwh, coste per day. horas: hora, etiqueta, precio (EUR per kWh), cara (one of the 6 dearest hours today), barata (one of the 6 cheapest).\nThe leer server task writes potencia, the kWh and cost fields, consumos and horas: never change them. You may create aparatos or change nombre, enchufe, canal and notas when the person asks.\nTo advise when to run an appliance, point to the cheap hours and say how much it would save compared with the dear ones, using its kWh.\nMoney is in cents. Datetimes are epoch milliseconds; fields with format date hold UTC midnight of their day. Speak to the person in their local time and language.\nOption fields store the exact values that trebello_describe_app lists, in the language the app was installed in: copy them, never translate them.",
+    "skills": [
+      {
+        "id": "month",
+        "label": "%{agent.skill.month.label}",
+        "prompt": "%{agent.skill.month.prompt}",
+        "icon": "euro"
+      },
+      {
+        "id": "cheap",
+        "label": "%{agent.skill.cheap.label}",
+        "prompt": "%{agent.skill.cheap.prompt}",
+        "icon": "clock"
+      },
+      {
+        "id": "now",
+        "label": "%{agent.skill.now.label}",
+        "prompt": "%{agent.skill.now.prompt}",
+        "icon": "zap"
+      }
+    ],
+    "tools": "write"
+  }
+}

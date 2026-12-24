@@ -1,0 +1,23 @@
+[
+  {
+    "id": "due",
+    "spec": {
+      "name": "%{rules.due.name}",
+      "enabled": true,
+      "trigger": {
+        "kind": "date",
+        "collection": "prestamos",
+        "field": "vence",
+        "offsetMinutes": 540,
+        "when": "abierto"
+      },
+      "recipients": {
+        "owner": true
+      },
+      "template": {
+        "title": "%{rules.due.title}",
+        "body": "%{rules.due.body}"
+      }
+    }
+  }
+]

@@ -1,0 +1,25 @@
+[
+  {
+    "id": "high",
+    "spec": {
+      "name": "%{rules.high.name}",
+      "enabled": true,
+      "trigger": {
+        "kind": "record",
+        "collection": "aparatos",
+        "on": [
+          "update"
+        ],
+        "when": "potencia >= 2000",
+        "edge": true
+      },
+      "recipients": {
+        "owner": true
+      },
+      "template": {
+        "title": "%{rules.high.title}",
+        "body": "%{rules.high.body}"
+      }
+    }
+  }
+]

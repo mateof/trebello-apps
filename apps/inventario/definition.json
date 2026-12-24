@@ -1,0 +1,238 @@
+{
+  "collections": {
+    "estancias": {
+      "label": "%{c.rooms}",
+      "icon": "house",
+      "titleField": "nombre",
+      "fields": {
+        "nombre": {
+          "type": "string",
+          "label": "%{f.name}",
+          "required": true,
+          "maxLength": 80
+        },
+        "notas": {
+          "type": "text",
+          "label": "%{f.notes}",
+          "maxLength": 1000
+        }
+      },
+      "indexes": [
+        {
+          "fields": [
+            "nombre"
+          ],
+          "unique": true
+        }
+      ]
+    },
+    "objetos": {
+      "label": "%{c.items}",
+      "icon": "package-open",
+      "titleField": "nombre",
+      "fields": {
+        "nombre": {
+          "type": "string",
+          "label": "%{f.name}",
+          "required": true,
+          "maxLength": 160
+        },
+        "estancia": {
+          "type": "relation",
+          "label": "%{f.room}",
+          "collection": "estancias"
+        },
+        "categoria": {
+          "type": "enum",
+          "label": "%{f.category}",
+          "values": [
+            "%{v.electronics}",
+            "%{v.appliances}",
+            "%{v.furniture}",
+            "%{v.jewellery}",
+            "%{v.clothes}",
+            "%{v.tools}",
+            "%{v.art}",
+            "%{v.sport}",
+            "%{v.otherCat}"
+          ],
+          "default": "%{v.otherCat}"
+        },
+        "marca": {
+          "type": "string",
+          "label": "%{f.brand}",
+          "maxLength": 80
+        },
+        "modelo": {
+          "type": "string",
+          "label": "%{f.model}",
+          "maxLength": 120
+        },
+        "serie": {
+          "type": "string",
+          "label": "%{f.serial}",
+          "maxLength": 120
+        },
+        "fechaCompra": {
+          "type": "datetime",
+          "format": "date",
+          "label": "%{f.bought}"
+        },
+        "precio": {
+          "type": "money",
+          "label": "%{f.price}",
+          "currency": "EUR",
+          "min": 0
+        },
+        "valor": {
+          "type": "money",
+          "label": "%{f.value}",
+          "description": "%{f.valueHint}",
+          "currency": "EUR",
+          "min": 0
+        },
+        "foto": {
+          "type": "file",
+          "label": "%{f.photo}",
+          "accept": [
+            "image/*"
+          ]
+        },
+        "factura": {
+          "type": "file",
+          "label": "%{f.receipt}"
+        },
+        "garantia": {
+          "type": "datetime",
+          "format": "date",
+          "label": "%{f.warranty}"
+        },
+        "notas": {
+          "type": "text",
+          "label": "%{f.notes}",
+          "maxLength": 2000
+        }
+      },
+      "search": [
+        "nombre",
+        "marca",
+        "modelo",
+        "serie"
+      ]
+    }
+  },
+  "views": [
+    {
+      "id": "inventario",
+      "type": "custom",
+      "label": "%{views.inventory}",
+      "icon": "house",
+      "module": "inventario",
+      "include": [
+        "calculos"
+      ]
+    },
+    {
+      "id": "objetos",
+      "type": "table",
+      "label": "%{views.items}",
+      "icon": "package-open",
+      "collection": "objetos",
+      "order": "nombre",
+      "columns": [
+        "nombre",
+        "estancia",
+        "categoria",
+        "valor",
+        "fechaCompra"
+      ]
+    },
+    {
+      "id": "garantias",
+      "type": "list",
+      "label": "%{views.warranty}",
+      "icon": "badge-check",
+      "collection": "objetos",
+      "where": {
+        "garantia": {
+          "$ne": null
+        }
+      },
+      "order": "garantia",
+      "title": "nombre",
+      "subtitle": "marca",
+      "fields": [
+        "garantia",
+        "estancia"
+      ]
+    },
+    {
+      "id": "estancias",
+      "type": "list",
+      "label": "%{views.rooms}",
+      "icon": "house",
+      "collection": "estancias",
+      "order": "nombre",
+      "title": "nombre",
+      "subtitle": "notas"
+    }
+  ],
+  "computed": [
+    {
+      "id": "total",
+      "label": "%{computed.total}",
+      "expression": "sum(objetos, valor > 0 ? valor : (precio > 0 ? precio : 0))",
+      "format": "money",
+      "currency": "EUR"
+    }
+  ],
+  "card": {
+    "kind": "computed",
+    "computed": "total",
+    "label": "%{card}"
+  },
+  "code": [
+    {
+      "id": "calculos",
+      "name": "%{code.calc}",
+      "file": "code/calculos.js"
+    },
+    {
+      "id": "inventario",
+      "name": "%{code.inventory}",
+      "file": "code/inventario.js",
+      "strings": true
+    }
+  ],
+  "agent": {
+    "description": "%{agent.description}",
+    "instructions": "Home inventory for insurance: rooms and the valuable items in them.\nestancias: nombre, notas. objetos: nombre, estancia, categoria, marca, modelo, serie, fechaCompra, precio, valor (replacement value; empty means precio), foto, factura, garantia, notas.\nAn item counts at valor, or at precio when valor is empty.\nBefore adding an item, look for one with the same name and serial number and update it instead of creating a duplicate.\nNever invent values: when the person does not know a price, leave it empty and say so.\nMoney is in cents. Fields with format date hold UTC midnight of their day. Speak to the person in their local time and language.\nOption fields store the exact values that trebello_describe_app lists, in the language the app was installed in: copy them, never translate them.",
+    "skills": [
+      {
+        "id": "total",
+        "label": "%{agent.skill.total.label}",
+        "prompt": "%{agent.skill.total.prompt}",
+        "icon": "euro"
+      },
+      {
+        "id": "missing",
+        "label": "%{agent.skill.missing.label}",
+        "prompt": "%{agent.skill.missing.prompt}",
+        "icon": "camera"
+      },
+      {
+        "id": "warranty",
+        "label": "%{agent.skill.warranty.label}",
+        "prompt": "%{agent.skill.warranty.prompt}",
+        "icon": "badge-check"
+      },
+      {
+        "id": "add",
+        "label": "%{agent.skill.add.label}",
+        "prompt": "%{agent.skill.add.prompt}",
+        "icon": "package-plus"
+      }
+    ],
+    "tools": "write"
+  }
+}

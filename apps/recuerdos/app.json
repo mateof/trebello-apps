@@ -1,0 +1,15 @@
+{
+  "id": "recuerdos",
+  "release": "1.0.0",
+  "minTrebello": "0.27.0",
+  "type": "custom",
+  "icon": "images",
+  "color": "pink",
+  "category": "collect",
+  "tags": [
+    "fotos",
+    "immich",
+    "recuerdos",
+    "familia"
+  ]
+}

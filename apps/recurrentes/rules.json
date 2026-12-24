@@ -1,0 +1,44 @@
+[
+  {
+    "id": "soon",
+    "spec": {
+      "name": "%{rules.soon.name}",
+      "enabled": true,
+      "trigger": {
+        "kind": "date",
+        "collection": "suscripciones",
+        "field": "proximo",
+        "offsetMinutes": -2880,
+        "when": "estado == '%{v.confirmed}'"
+      },
+      "recipients": {
+        "owner": true
+      },
+      "template": {
+        "title": "%{rules.soon.title}",
+        "body": "%{rules.soon.body}"
+      }
+    }
+  },
+  {
+    "id": "rise",
+    "spec": {
+      "name": "%{rules.rise.name}",
+      "enabled": true,
+      "trigger": {
+        "kind": "field",
+        "collection": "suscripciones",
+        "field": "subida",
+        "to": true,
+        "when": "estado == '%{v.confirmed}'"
+      },
+      "recipients": {
+        "owner": true
+      },
+      "template": {
+        "title": "%{rules.rise.title}",
+        "body": "%{rules.rise.body}"
+      }
+    }
+  }
+]

@@ -1,0 +1,228 @@
+{
+  "collections": {
+    "recuerdos": {
+      "label": "%{c.memories}",
+      "icon": "images",
+      "titleField": "archivo",
+      "fields": {
+        "dia": {
+          "type": "string",
+          "label": "%{f.day}",
+          "maxLength": 5,
+          "hidden": true
+        },
+        "fecha": {
+          "type": "datetime",
+          "label": "%{f.taken}"
+        },
+        "anios": {
+          "type": "integer",
+          "label": "%{f.yearsAgo}",
+          "min": 1
+        },
+        "titulo": {
+          "type": "string",
+          "label": "%{f.title}",
+          "maxLength": 60
+        },
+        "lugar": {
+          "type": "string",
+          "label": "%{f.place}",
+          "maxLength": 200
+        },
+        "archivo": {
+          "type": "string",
+          "label": "%{f.file}",
+          "maxLength": 200
+        },
+        "assetId": {
+          "type": "string",
+          "label": "%{f.asset}",
+          "maxLength": 64,
+          "hidden": true
+        },
+        "tipo": {
+          "type": "enum",
+          "label": "%{f.kind}",
+          "values": [
+            "%{v.photo}",
+            "%{v.video}"
+          ],
+          "valueIcons": {
+            "%{v.photo}": "image",
+            "%{v.video}": "video"
+          }
+        },
+        "favorito": {
+          "type": "boolean",
+          "label": "%{f.favourite}",
+          "default": false
+        }
+      },
+      "search": [
+        "archivo",
+        "lugar",
+        "titulo"
+      ]
+    },
+    "ajustes": {
+      "label": "%{c.settings}",
+      "icon": "settings",
+      "titleField": "urlImmich",
+      "fields": {
+        "urlImmich": {
+          "type": "string",
+          "label": "%{f.url}",
+          "description": "%{f.urlHint}",
+          "format": "url",
+          "maxLength": 300
+        },
+        "porAnio": {
+          "type": "integer",
+          "label": "%{f.perYear}",
+          "description": "%{f.perYearHint}",
+          "min": 1,
+          "max": 20,
+          "default": 4
+        },
+        "anios": {
+          "type": "integer",
+          "label": "%{f.years}",
+          "description": "%{f.yearsHint}",
+          "min": 1,
+          "max": 30,
+          "default": 10
+        }
+      }
+    }
+  },
+  "views": [
+    {
+      "id": "hoy",
+      "type": "custom",
+      "label": "%{views.today}",
+      "icon": "images",
+      "module": "hoy"
+    },
+    {
+      "id": "lista",
+      "type": "list",
+      "label": "%{views.list}",
+      "icon": "list",
+      "collection": "recuerdos",
+      "order": "anios",
+      "title": "archivo",
+      "subtitle": "lugar",
+      "fields": [
+        "titulo",
+        "fecha",
+        "tipo",
+        "favorito"
+      ]
+    },
+    {
+      "id": "ajustes",
+      "type": "list",
+      "label": "%{views.settings}",
+      "icon": "settings",
+      "collection": "ajustes",
+      "title": "urlImmich",
+      "fields": [
+        "porAnio",
+        "anios"
+      ]
+    }
+  ],
+  "computed": [
+    {
+      "id": "hoy",
+      "label": "%{computed.today}",
+      "expression": "count(recuerdos)"
+    }
+  ],
+  "card": {
+    "kind": "computed",
+    "computed": "hoy",
+    "label": "%{card}"
+  },
+  "connections": [
+    {
+      "id": "fotos",
+      "connector": "immich",
+      "label": "%{slot.photos}",
+      "description": "%{slot.photosHint}",
+      "operations": [
+        "search"
+      ]
+    }
+  ],
+  "code": [
+    {
+      "id": "hoy",
+      "name": "%{code.today}",
+      "file": "code/hoy.js",
+      "strings": true
+    },
+    {
+      "id": "buscar",
+      "name": "%{code.find}",
+      "file": "code/buscar.js",
+      "strings": true
+    }
+  ],
+  "tasks": [
+    {
+      "id": "buscar",
+      "name": "%{task.find}",
+      "description": "%{task.findHint}",
+      "module": "buscar",
+      "triggers": {
+        "schedule": {
+          "cron": "5 6 * * *",
+          "timeZone": "Europe/Madrid"
+        },
+        "manual": true
+      },
+      "grant": {
+        "collections": {
+          "recuerdos": {
+            "read": "all",
+            "create": "all",
+            "delete": "all"
+          },
+          "ajustes": {
+            "read": "all"
+          }
+        }
+      },
+      "connections": [
+        "fotos"
+      ]
+    }
+  ],
+  "agent": {
+    "description": "%{agent.description}",
+    "instructions": "Memories: photos and videos taken on this same day in past years, found in Immich.\nrecuerdos: fecha (when it was taken), anios (years ago), titulo, lugar, archivo, tipo (photo or video), favorito. ajustes: urlImmich, porAnio (memories per year), anios (how many years back).\nThe buscar server task rebuilds recuerdos every morning: never create, change or delete them. You may change ajustes when the person asks.\nDescribe the memories by year, starting with the oldest or the favourites if the person asks for the best ones. Mention the place when there is one.\nYou cannot see the pictures, only their file name, date and place: never describe what is in them.\nDatetimes are epoch milliseconds. Speak to the person in their local time and language.\nOption fields store the exact values that trebello_describe_app lists, in the language the app was installed in: copy them, never translate them.",
+    "skills": [
+      {
+        "id": "today",
+        "label": "%{agent.skill.today.label}",
+        "prompt": "%{agent.skill.today.prompt}",
+        "icon": "images"
+      },
+      {
+        "id": "places",
+        "label": "%{agent.skill.places.label}",
+        "prompt": "%{agent.skill.places.prompt}",
+        "icon": "map-pin"
+      },
+      {
+        "id": "favourites",
+        "label": "%{agent.skill.favourites.label}",
+        "prompt": "%{agent.skill.favourites.prompt}",
+        "icon": "star"
+      }
+    ],
+    "tools": "read"
+  }
+}

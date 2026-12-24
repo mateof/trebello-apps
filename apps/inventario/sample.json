@@ -1,0 +1,150 @@
+{
+  "shots": [
+    "inventario",
+    "objetos",
+    "garantias"
+  ],
+  "records": [
+    {
+      "ref": "salon",
+      "collection": "estancias",
+      "data": {
+        "nombre": {
+          "es": "Salón",
+          "gl": "Salón",
+          "en": "Living room"
+        }
+      }
+    },
+    {
+      "ref": "cocina",
+      "collection": "estancias",
+      "data": {
+        "nombre": {
+          "es": "Cocina",
+          "gl": "Cociña",
+          "en": "Kitchen"
+        }
+      }
+    },
+    {
+      "ref": "dormitorio",
+      "collection": "estancias",
+      "data": {
+        "nombre": {
+          "es": "Dormitorio",
+          "gl": "Dormitorio",
+          "en": "Bedroom"
+        }
+      }
+    },
+    {
+      "collection": "objetos",
+      "data": {
+        "nombre": {
+          "es": "Televisor 55\"",
+          "gl": "Televisor 55\"",
+          "en": "55\" TV"
+        },
+        "estancia": {
+          "$ref": "salon"
+        },
+        "categoria": "%{v.electronics}",
+        "marca": "LG",
+        "modelo": "OLED55C4",
+        "serie": "412KRAB9C123",
+        "fechaCompra": {
+          "$days": -400
+        },
+        "precio": 129900,
+        "valor": 99900,
+        "garantia": {
+          "$days": 330
+        }
+      }
+    },
+    {
+      "collection": "objetos",
+      "data": {
+        "nombre": {
+          "es": "Sofá de tres plazas",
+          "gl": "Sofá de tres prazas",
+          "en": "Three-seat sofa"
+        },
+        "estancia": {
+          "$ref": "salon"
+        },
+        "categoria": "%{v.furniture}",
+        "fechaCompra": {
+          "$days": -900
+        },
+        "precio": 89000
+      }
+    },
+    {
+      "collection": "objetos",
+      "data": {
+        "nombre": {
+          "es": "Frigorífico combi",
+          "gl": "Frigorífico combi",
+          "en": "Fridge freezer"
+        },
+        "estancia": {
+          "$ref": "cocina"
+        },
+        "categoria": "%{v.appliances}",
+        "marca": "Bosch",
+        "modelo": "KGN39VIBT",
+        "fechaCompra": {
+          "$days": -700
+        },
+        "precio": 74900,
+        "valor": 60000,
+        "garantia": {
+          "$days": 20
+        }
+      }
+    },
+    {
+      "collection": "objetos",
+      "data": {
+        "nombre": {
+          "es": "Portátil",
+          "gl": "Portátil",
+          "en": "Laptop"
+        },
+        "estancia": {
+          "$ref": "dormitorio"
+        },
+        "categoria": "%{v.electronics}",
+        "marca": "Apple",
+        "modelo": "MacBook Air M3",
+        "serie": "C02XK1ABCD12",
+        "fechaCompra": {
+          "$days": -200
+        },
+        "precio": 129900
+      }
+    },
+    {
+      "collection": "objetos",
+      "data": {
+        "nombre": {
+          "es": "Reloj de la abuela",
+          "gl": "Reloxo da avoa",
+          "en": "Grandmother's watch"
+        },
+        "estancia": {
+          "$ref": "dormitorio"
+        },
+        "categoria": "%{v.jewellery}",
+        "valor": 45000,
+        "notas": {
+          "es": "Tasado en 2024.",
+          "gl": "Taxado en 2024.",
+          "en": "Appraised in 2024."
+        }
+      }
+    }
+  ]
+}

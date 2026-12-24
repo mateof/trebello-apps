@@ -1,0 +1,215 @@
+{
+  "shots": [
+    "gasolina",
+    "repostajes",
+    "baratas"
+  ],
+  "records": [
+    {
+      "ref": "coche",
+      "collection": "vehiculos",
+      "data": {
+        "nombre": {
+          "es": "Coche familiar",
+          "gl": "Coche familiar",
+          "en": "Family car"
+        },
+        "combustible": "%{v.petrol95}",
+        "deposito": 50
+      }
+    },
+    {
+      "ref": "zona",
+      "collection": "zonas",
+      "data": {
+        "nombre": {
+          "es": "Casa",
+          "gl": "Casa",
+          "en": "Home"
+        },
+        "provincia": "Lugo",
+        "combustible": "%{v.petrol95}",
+        "avisoPrecio": 1.4,
+        "mejorPrecio": 1.419,
+        "actualizado": {
+          "$hours": -2
+        }
+      }
+    },
+    {
+      "collection": "repostajes",
+      "data": {
+        "vehiculo": {
+          "$ref": "coche"
+        },
+        "fecha": {
+          "$days": -60
+        },
+        "km": 41200,
+        "litros": 44.1,
+        "importe": 6410,
+        "lleno": true,
+        "gasolinera": "Repsol"
+      }
+    },
+    {
+      "collection": "repostajes",
+      "data": {
+        "vehiculo": {
+          "$ref": "coche"
+        },
+        "fecha": {
+          "$days": -48
+        },
+        "km": 41810,
+        "litros": 40.3,
+        "importe": 5890,
+        "lleno": true,
+        "gasolinera": "Cepsa"
+      }
+    },
+    {
+      "collection": "repostajes",
+      "data": {
+        "vehiculo": {
+          "$ref": "coche"
+        },
+        "fecha": {
+          "$days": -36
+        },
+        "km": 42390,
+        "litros": 21.0,
+        "importe": 3050,
+        "lleno": false,
+        "gasolinera": "Galp"
+      }
+    },
+    {
+      "collection": "repostajes",
+      "data": {
+        "vehiculo": {
+          "$ref": "coche"
+        },
+        "fecha": {
+          "$days": -24
+        },
+        "km": 42950,
+        "litros": 19.4,
+        "importe": 2800,
+        "lleno": true,
+        "gasolinera": "Ballenoil"
+      }
+    },
+    {
+      "collection": "repostajes",
+      "data": {
+        "vehiculo": {
+          "$ref": "coche"
+        },
+        "fecha": {
+          "$days": -12
+        },
+        "km": 43560,
+        "litros": 41.0,
+        "importe": 5840,
+        "lleno": true,
+        "gasolinera": "Plenoil"
+      }
+    },
+    {
+      "collection": "gasolineras",
+      "data": {
+        "zona": {
+          "$ref": "zona"
+        },
+        "rotulo": "PLENOIL",
+        "direccion": "Rúa da Industria, 12",
+        "localidad": "Lugo",
+        "lat": 43.0121,
+        "lng": -7.541,
+        "precio": 1.419,
+        "combustible": "%{v.petrol95}",
+        "actualizado": {
+          "$hours": -2
+        },
+        "idEess": "4000"
+      }
+    },
+    {
+      "collection": "gasolineras",
+      "data": {
+        "zona": {
+          "$ref": "zona"
+        },
+        "rotulo": "BALLENOIL",
+        "direccion": "Avenida de Madrid, 80",
+        "localidad": "Lugo",
+        "lat": 43.0042,
+        "lng": -7.5578,
+        "precio": 1.429,
+        "combustible": "%{v.petrol95}",
+        "actualizado": {
+          "$hours": -2
+        },
+        "idEess": "4001"
+      }
+    },
+    {
+      "collection": "gasolineras",
+      "data": {
+        "zona": {
+          "$ref": "zona"
+        },
+        "rotulo": "GALP",
+        "direccion": "Rolda da Muralla, 4",
+        "localidad": "Lugo",
+        "lat": 43.0101,
+        "lng": -7.5567,
+        "precio": 1.469,
+        "combustible": "%{v.petrol95}",
+        "actualizado": {
+          "$hours": -2
+        },
+        "idEess": "4002"
+      }
+    },
+    {
+      "collection": "gasolineras",
+      "data": {
+        "zona": {
+          "$ref": "zona"
+        },
+        "rotulo": "REPSOL",
+        "direccion": "Estrada N-VI km 510",
+        "localidad": "Rábade",
+        "lat": 43.118,
+        "lng": -7.617,
+        "precio": 1.489,
+        "combustible": "%{v.petrol95}",
+        "actualizado": {
+          "$hours": -2
+        },
+        "idEess": "4003"
+      }
+    },
+    {
+      "collection": "gasolineras",
+      "data": {
+        "zona": {
+          "$ref": "zona"
+        },
+        "rotulo": "CEPSA",
+        "direccion": "Rúa do Comercio, 30",
+        "localidad": "Monforte de Lemos",
+        "lat": 42.522,
+        "lng": -7.514,
+        "precio": 1.499,
+        "combustible": "%{v.petrol95}",
+        "actualizado": {
+          "$hours": -2
+        },
+        "idEess": "4004"
+      }
+    }
+  ]
+}

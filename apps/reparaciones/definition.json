@@ -1,0 +1,571 @@
+{
+  "collections": {
+    "clientes": {
+      "label": "%{c.clients}",
+      "icon": "users",
+      "titleField": "nombre",
+      "fields": {
+        "nombre": {
+          "type": "string",
+          "label": "%{f.name}",
+          "required": true,
+          "maxLength": 120
+        },
+        "telefono": {
+          "type": "string",
+          "format": "phone",
+          "label": "%{f.phone}",
+          "maxLength": 30
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "label": "%{f.email}",
+          "maxLength": 200
+        },
+        "telegram": {
+          "type": "string",
+          "label": "%{f.telegram}",
+          "description": "%{f.telegramHint}",
+          "maxLength": 40
+        },
+        "canal": {
+          "type": "enum",
+          "label": "%{f.channel}",
+          "values": [
+            "%{v.noNotices}",
+            "%{v.whatsapp}",
+            "%{v.mail}",
+            "%{v.telegram}"
+          ],
+          "default": "%{v.noNotices}"
+        },
+        "consentimiento": {
+          "type": "boolean",
+          "label": "%{f.consent}",
+          "description": "%{f.consentHint}",
+          "default": false
+        },
+        "notas": {
+          "type": "text",
+          "label": "%{f.notes}",
+          "maxLength": 2000
+        }
+      },
+      "search": [
+        "nombre",
+        "telefono",
+        "email"
+      ]
+    },
+    "reparaciones": {
+      "label": "%{c.repairs}",
+      "icon": "wrench",
+      "titleField": "equipo",
+      "fields": {
+        "numero": {
+          "type": "string",
+          "label": "%{f.number}",
+          "description": "%{f.numberHint}",
+          "maxLength": 20
+        },
+        "codigo": {
+          "type": "string",
+          "label": "%{f.code}",
+          "description": "%{f.codeHint}",
+          "maxLength": 12
+        },
+        "cliente": {
+          "type": "relation",
+          "label": "%{f.client}",
+          "collection": "clientes",
+          "required": true
+        },
+        "equipo": {
+          "type": "string",
+          "label": "%{f.device}",
+          "description": "%{f.deviceHint}",
+          "required": true,
+          "maxLength": 80
+        },
+        "marca": {
+          "type": "string",
+          "label": "%{f.brand}",
+          "maxLength": 60
+        },
+        "modelo": {
+          "type": "string",
+          "label": "%{f.model}",
+          "maxLength": 80
+        },
+        "serie": {
+          "type": "string",
+          "label": "%{f.serial}",
+          "maxLength": 80
+        },
+        "accesorios": {
+          "type": "string",
+          "label": "%{f.accessories}",
+          "description": "%{f.accessoriesHint}",
+          "maxLength": 200
+        },
+        "averia": {
+          "type": "text",
+          "label": "%{f.fault}",
+          "required": true,
+          "maxLength": 2000
+        },
+        "estado": {
+          "type": "enum",
+          "label": "%{f.status}",
+          "values": [
+            "%{v.received}",
+            "%{v.diagnosing}",
+            "%{v.waitingParts}",
+            "%{v.waitingApproval}",
+            "%{v.repaired}",
+            "%{v.delivered}",
+            "%{v.notRepairable}"
+          ],
+          "default": "%{v.received}",
+          "valueColors": {
+            "%{v.received}": "slate",
+            "%{v.diagnosing}": "sky",
+            "%{v.waitingParts}": "amber",
+            "%{v.waitingApproval}": "violet",
+            "%{v.repaired}": "green",
+            "%{v.delivered}": "teal",
+            "%{v.notRepairable}": "rose"
+          },
+          "valueIcons": {
+            "%{v.received}": "inbox",
+            "%{v.diagnosing}": "search",
+            "%{v.waitingParts}": "package",
+            "%{v.waitingApproval}": "hand-coins",
+            "%{v.repaired}": "check-check",
+            "%{v.delivered}": "handshake",
+            "%{v.notRepairable}": "circle-x"
+          }
+        },
+        "entrada": {
+          "type": "datetime",
+          "label": "%{f.received}"
+        },
+        "prevista": {
+          "type": "datetime",
+          "format": "date",
+          "label": "%{f.expected}"
+        },
+        "presupuesto": {
+          "type": "money",
+          "label": "%{f.estimate}",
+          "currency": "EUR",
+          "min": 0
+        },
+        "aprobacion": {
+          "type": "enum",
+          "label": "%{f.approval}",
+          "values": [
+            "%{v.noEstimate}",
+            "%{v.pendingApproval}",
+            "%{v.accepted}",
+            "%{v.declined}"
+          ],
+          "default": "%{v.noEstimate}",
+          "valueColors": {
+            "%{v.noEstimate}": "slate",
+            "%{v.pendingApproval}": "amber",
+            "%{v.accepted}": "green",
+            "%{v.declined}": "rose"
+          }
+        },
+        "diagnostico": {
+          "type": "text",
+          "label": "%{f.diagnosis}",
+          "maxLength": 2000
+        },
+        "trabajo": {
+          "type": "text",
+          "label": "%{f.work}",
+          "maxLength": 2000
+        },
+        "total": {
+          "type": "money",
+          "label": "%{f.total}",
+          "currency": "EUR",
+          "min": 0
+        },
+        "garantia": {
+          "type": "boolean",
+          "label": "%{f.warranty}",
+          "description": "%{f.warrantyHint}",
+          "default": false
+        },
+        "rma": {
+          "type": "string",
+          "label": "%{f.rma}",
+          "description": "%{f.rmaHint}",
+          "maxLength": 60,
+          "showWhen": "garantia"
+        },
+        "rmaEstado": {
+          "type": "enum",
+          "label": "%{f.rmaStatus}",
+          "values": [
+            "%{v.rmaNone}",
+            "%{v.rmaRequested}",
+            "%{v.rmaSent}",
+            "%{v.rmaBack}"
+          ],
+          "default": "%{v.rmaNone}",
+          "showWhen": "garantia"
+        },
+        "entregada": {
+          "type": "datetime",
+          "label": "%{f.deliveredAt}"
+        },
+        "avisado": {
+          "type": "string",
+          "label": "%{f.notified}",
+          "maxLength": 60,
+          "hidden": true
+        }
+      },
+      "search": [
+        "numero",
+        "codigo",
+        "equipo",
+        "marca",
+        "modelo",
+        "serie"
+      ]
+    },
+    "avisos": {
+      "label": "%{c.notices}",
+      "icon": "send",
+      "titleField": "texto",
+      "fields": {
+        "reparacion": {
+          "type": "relation",
+          "label": "%{f.repair}",
+          "collection": "reparaciones"
+        },
+        "canal": {
+          "type": "string",
+          "label": "%{f.channel}",
+          "maxLength": 40
+        },
+        "destino": {
+          "type": "string",
+          "label": "%{f.to}",
+          "maxLength": 200
+        },
+        "texto": {
+          "type": "text",
+          "label": "%{f.text}",
+          "maxLength": 2000
+        },
+        "estado": {
+          "type": "enum",
+          "label": "%{f.status}",
+          "values": [
+            "%{v.sent}",
+            "%{v.failed}"
+          ],
+          "valueColors": {
+            "%{v.sent}": "green",
+            "%{v.failed}": "rose"
+          }
+        },
+        "detalle": {
+          "type": "string",
+          "label": "%{f.detail}",
+          "maxLength": 200
+        },
+        "fecha": {
+          "type": "datetime",
+          "label": "%{f.date}"
+        }
+      }
+    }
+  },
+  "views": [
+    {
+      "id": "mostrador",
+      "type": "custom",
+      "label": "%{views.counter}",
+      "icon": "store",
+      "module": "mostrador"
+    },
+    {
+      "id": "taller",
+      "type": "kanban",
+      "label": "%{views.workshop}",
+      "icon": "wrench",
+      "collection": "reparaciones",
+      "groupBy": "estado",
+      "where": {
+        "estado": {
+          "$ne": "%{v.delivered}"
+        }
+      },
+      "title": "equipo",
+      "fields": [
+        "numero",
+        "cliente",
+        "prevista"
+      ]
+    },
+    {
+      "id": "rma",
+      "type": "list",
+      "label": "%{views.rma}",
+      "icon": "factory",
+      "collection": "reparaciones",
+      "where": {
+        "garantia": true
+      },
+      "order": "-entrada",
+      "title": "equipo",
+      "subtitle": "rma",
+      "fields": [
+        "rmaEstado",
+        "marca",
+        "serie"
+      ]
+    },
+    {
+      "id": "clientes",
+      "type": "table",
+      "label": "%{views.clients}",
+      "icon": "users",
+      "collection": "clientes",
+      "order": "nombre",
+      "columns": [
+        "nombre",
+        "telefono",
+        "canal",
+        "consentimiento"
+      ]
+    },
+    {
+      "id": "entregadas",
+      "type": "list",
+      "label": "%{views.delivered}",
+      "icon": "handshake",
+      "collection": "reparaciones",
+      "where": {
+        "estado": "%{v.delivered}"
+      },
+      "order": "-entregada",
+      "title": "equipo",
+      "subtitle": "numero",
+      "fields": [
+        "cliente",
+        "total",
+        "entregada"
+      ]
+    },
+    {
+      "id": "avisos",
+      "type": "table",
+      "label": "%{views.notices}",
+      "icon": "send",
+      "collection": "avisos",
+      "order": "-fecha",
+      "columns": [
+        "fecha",
+        "texto",
+        "canal",
+        "estado",
+        "detalle"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "aceptar",
+      "label": "%{actions.accept}",
+      "icon": "thumbs-up",
+      "kind": "setField",
+      "collection": "reparaciones",
+      "field": "aprobacion",
+      "value": "%{v.accepted}",
+      "condition": "aprobacion == '%{v.pendingApproval}'"
+    },
+    {
+      "id": "rechazar",
+      "label": "%{actions.decline}",
+      "icon": "thumbs-down",
+      "kind": "setField",
+      "collection": "reparaciones",
+      "field": "aprobacion",
+      "value": "%{v.declined}",
+      "condition": "aprobacion == '%{v.pendingApproval}'",
+      "tone": "danger"
+    },
+    {
+      "id": "entregar",
+      "label": "%{actions.deliver}",
+      "icon": "handshake",
+      "kind": "setField",
+      "collection": "reparaciones",
+      "field": "estado",
+      "value": "%{v.delivered}",
+      "condition": "estado == '%{v.repaired}' || estado == '%{v.notRepairable}'"
+    }
+  ],
+  "computed": [
+    {
+      "id": "abiertas",
+      "label": "%{computed.open}",
+      "expression": "count(reparaciones, estado != '%{v.delivered}')"
+    }
+  ],
+  "card": {
+    "kind": "computed",
+    "computed": "abiertas",
+    "label": "%{card}"
+  },
+  "roles": {
+    "tecnico": {
+      "label": "%{roles.tech}",
+      "description": "%{roles.techHint}",
+      "color": "orange",
+      "icon": "wrench",
+      "collections": {
+        "*": {
+          "read": "all",
+          "create": "all",
+          "update": "all"
+        }
+      },
+      "views": "*"
+    }
+  },
+  "connections": [
+    {
+      "id": "whatsapp",
+      "connector": "whatsapp-cloud",
+      "label": "%{slot.whatsapp}",
+      "description": "%{slot.whatsappHint}",
+      "operations": [
+        "send"
+      ],
+      "optional": true
+    },
+    {
+      "id": "telegram",
+      "connector": "telegram-bot",
+      "label": "%{slot.telegram}",
+      "description": "%{slot.telegramHint}",
+      "operations": [
+        "send"
+      ],
+      "optional": true
+    },
+    {
+      "id": "outlook",
+      "connector": "microsoft-graph",
+      "label": "%{slot.outlook}",
+      "description": "%{slot.outlookHint}",
+      "operations": [
+        "mail.send"
+      ],
+      "optional": true
+    },
+    {
+      "id": "gmail",
+      "connector": "gmail",
+      "label": "%{slot.gmail}",
+      "description": "%{slot.gmailHint}",
+      "operations": [
+        "send"
+      ],
+      "optional": true
+    }
+  ],
+  "code": [
+    {
+      "id": "mostrador",
+      "name": "%{code.counter}",
+      "file": "code/mostrador.js",
+      "strings": true
+    },
+    {
+      "id": "avisos",
+      "name": "%{code.notices}",
+      "file": "code/avisos.js",
+      "strings": true
+    }
+  ],
+  "tasks": [
+    {
+      "id": "avisos",
+      "name": "%{task.notices}",
+      "description": "%{task.noticesHint}",
+      "module": "avisos",
+      "triggers": {
+        "manual": true,
+        "onRecord": {
+          "collection": "reparaciones",
+          "events": [
+            "create",
+            "update"
+          ]
+        }
+      },
+      "grant": {
+        "collections": {
+          "reparaciones": {
+            "read": "all",
+            "update": "all"
+          },
+          "clientes": {
+            "read": "all"
+          },
+          "avisos": {
+            "create": "all"
+          }
+        }
+      },
+      "connections": [
+        "whatsapp",
+        "telegram",
+        "outlook",
+        "gmail"
+      ]
+    }
+  ],
+  "agent": {
+    "description": "%{agent.description}",
+    "instructions": "Repair desk of a computer shop: devices customers leave for repair, their status, estimates and manufacturer RMAs.\nclientes: nombre, telefono, email, telegram (chat id), canal (how they want notices), consentimiento (they agreed to receive them), notas.\nreparaciones: numero and codigo (set by the avisos task), cliente, equipo, marca, modelo, serie, accesorios, averia, estado, entrada, prevista, presupuesto and total (cents), aprobacion, diagnostico, trabajo, garantia, rma, rmaEstado, entregada.\nestado goes \"%{v.received}\", \"%{v.diagnosing}\", then \"%{v.waitingApproval}\" or \"%{v.waitingParts}\", then \"%{v.repaired}\" or \"%{v.notRepairable}\", and finally \"%{v.delivered}\". The avisos task tells the customer when it reaches \"%{v.waitingApproval}\", \"%{v.repaired}\" or \"%{v.notRepairable}\", only if consentimiento is true. Never write numero, codigo or avisado.\nBefore creating a repair, find the customer by phone or name and reuse it. Confirm the device, serial number and fault before saving.\nRecord the customer's answer to an estimate with the aceptar or rechazar actions, and use entregar when they collect the device. Never send messages to customers yourself and never promise a price or a date that is not in the record.\nMoney is in cents. Datetimes are epoch milliseconds; fields with format date hold UTC midnight of their day. Speak to the person in their local time and language.\nOption fields store the exact values that trebello_describe_app lists, in the language the app was installed in: copy them, never translate them.",
+    "skills": [
+      {
+        "id": "waiting",
+        "label": "%{agent.skill.waiting.label}",
+        "prompt": "%{agent.skill.waiting.prompt}",
+        "icon": "hourglass"
+      },
+      {
+        "id": "late",
+        "label": "%{agent.skill.late.label}",
+        "prompt": "%{agent.skill.late.prompt}",
+        "icon": "alarm-clock"
+      },
+      {
+        "id": "rma",
+        "label": "%{agent.skill.rma.label}",
+        "prompt": "%{agent.skill.rma.prompt}",
+        "icon": "factory"
+      },
+      {
+        "id": "new",
+        "label": "%{agent.skill.new.label}",
+        "prompt": "%{agent.skill.new.prompt}",
+        "icon": "plus"
+      }
+    ],
+    "tools": "write"
+  }
+}

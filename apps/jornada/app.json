@@ -1,0 +1,16 @@
+{
+  "id": "jornada",
+  "release": "1.0.0",
+  "minTrebello": "0.27.0",
+  "sdk": "1.8",
+  "type": "custom",
+  "icon": "clock",
+  "color": "teal",
+  "category": "team",
+  "tags": [
+    "trabajo",
+    "fichaje",
+    "registro de jornada",
+    "equipo"
+  ]
+}
