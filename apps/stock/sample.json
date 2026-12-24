@@ -1,6 +1,7 @@
 {
   "shots": [
     "recuento",
+    "documentos",
     "productos",
     "movimientos"
   ],
@@ -264,6 +265,105 @@
         "recuento": {
           "$ref": "cerrado"
         }
+      }
+    },
+    {
+      "ref": "albaran",
+      "collection": "documentos",
+      "data": {
+        "tipo": "%{v.doc.in}",
+        "numero": "A-2026-118",
+        "tercero": {
+          "es": "Distribuidora del Norte",
+          "gl": "Distribuidora do Norte",
+          "en": "Northern Distribution"
+        },
+        "fecha": {
+          "$days": -3
+        },
+        "estado": "%{v.confirmed}",
+        "confirmado": {
+          "$days": -3
+        },
+        "unidades": 12,
+        "importe": 15400
+      }
+    },
+    {
+      "collection": "doclineas",
+      "data": {
+        "documento": {
+          "$ref": "albaran"
+        },
+        "producto": {
+          "$ref": "cable"
+        },
+        "codigo": "4044951029006",
+        "nombre": "Cable HDMI 2.1 2 m",
+        "cantidad": 10,
+        "precio": 450
+      }
+    },
+    {
+      "collection": "doclineas",
+      "data": {
+        "documento": {
+          "$ref": "albaran"
+        },
+        "producto": {
+          "$ref": "teclado"
+        },
+        "codigo": "5099206092808",
+        "nombre": "Logitech K380 Bluetooth Keyboard",
+        "cantidad": 2,
+        "precio": 5450
+      }
+    },
+    {
+      "collection": "movimientos",
+      "data": {
+        "fecha": {
+          "$days": -3
+        },
+        "producto": {
+          "$ref": "cable"
+        },
+        "nombre": "Cable HDMI 2.1 2 m",
+        "codigo": "4044951029006",
+        "cambio": 10,
+        "antes": 20,
+        "despues": 30,
+        "motivo": "%{v.doc.in} A-2026-118",
+        "documento": {
+          "$ref": "albaran"
+        }
+      }
+    },
+    {
+      "ref": "venta",
+      "collection": "documentos",
+      "data": {
+        "tipo": "%{v.doc.sale}",
+        "numero": "T-0457",
+        "fecha": {
+          "$days": 0
+        },
+        "estado": "%{v.draft}"
+      }
+    },
+    {
+      "collection": "doclineas",
+      "data": {
+        "documento": {
+          "$ref": "venta"
+        },
+        "producto": {
+          "$ref": "raton"
+        },
+        "codigo": "5099206027275",
+        "nombre": "Logitech M185 Wireless Mouse",
+        "cantidad": 2,
+        "precio": 1599
       }
     }
   ]

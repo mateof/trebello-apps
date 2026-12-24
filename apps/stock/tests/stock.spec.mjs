@@ -131,4 +131,68 @@ test.describe(ID, () => {
     expect(line.data).toEqual(expect.objectContaining({ recuento: open.id, producto: product.id, contado: 1, teorico: 0, nombre: 'Funda portátil 15" negra' }));
     trebello.expectNoErrors();
   });
+  test('a document moves stock up or down by its type, a manual adjustment keeps the sign it was given and confirming writes one movement per product', async () => {
+    const calc = loadModules(ID, ['code/calculos.js']);
+    const T = calc.T;
+    const products = new Map([
+      ['A', { id: 'pa', version: 2, data: { codigo: 'A', nombre: 'Ratón', stock: 5 } }],
+      ['B', { id: 'pb', version: 4, data: { codigo: 'B', nombre: 'SSD', stock: 1 } }],
+    ]);
+    const lines = [
+      { id: 'd1', data: { producto: 'pa', codigo: 'A', nombre: 'Ratón', cantidad: 2, precio: 1599 } },
+      { id: 'd2', data: { producto: 'pa', codigo: 'A', nombre: 'Ratón', cantidad: 1, precio: 1599 } },
+      { id: 'd3', data: { producto: 'pb', codigo: 'B', nombre: 'SSD', cantidad: 3 } },
+    ];
+    const sale = calc.documentSummary(T.docSale, lines, products);
+    expect(sale.rows.map((row) => [row.codigo, row.change, row.before, row.after])).toEqual([
+      ['A', -3, 5, 2],
+      ['B', -3, 1, -2],
+    ]);
+    expect({ units: sale.units, amount: sale.amount }).toEqual({ units: 6, amount: 3 * 1599 });
+    expect(calc.documentSummary(T.docIn, lines, products).rows.map((row) => row.after)).toEqual([8, 4]);
+    expect(calc.documentSummary(T.docCustomerReturn, lines, products).rows.map((row) => row.change)).toEqual([3, 3]);
+    expect(calc.documentSummary(T.docSupplierReturn, lines, products).rows.map((row) => row.change)).toEqual([-3, -3]);
+    const adjust = calc.documentSummary(T.docAdjust, [{ id: 'd4', data: { producto: 'pb', codigo: 'B', cantidad: -1 } }], products);
+    expect(adjust.rows.map((row) => [row.change, row.after])).toEqual([[-1, 0]]);
+    const steps = calc.documentSteps({ id: 'doc1', data: { tipo: T.docSale, numero: 'T-1' } }, sale, 1000);
+    expect(steps.filter((step) => step.collection === 'productos')).toEqual([
+      { op: 'update', collection: 'productos', id: 'pa', expectedVersion: 2, data: { stock: 2 } },
+      { op: 'update', collection: 'productos', id: 'pb', expectedVersion: 4, data: { stock: -2 } },
+    ]);
+    expect(steps.filter((step) => step.collection === 'movimientos').map((step) => [step.data.codigo, step.data.cambio, step.data.motivo, step.data.documento])).toEqual([
+      ['A', -3, `${T.docSale} T-1`, 'doc1'],
+      ['B', -3, `${T.docSale} T-1`, 'doc1'],
+    ]);
+    expect(calc.parseEuros('12,50')).toBe(1250);
+    expect(calc.parseEuros('1.234,56 €')).toBe(123456);
+    expect(calc.parseEuros('7.5')).toBe(750);
+    expect(calc.parseEuros('')).toBe(null);
+  });
+
+  test('scanning a product into a draft sale and confirming it takes the units off the stock and records the sale as the reason', async ({ trebello }) => {
+    const slug = await trebello.install(ID);
+    await trebello.seed(ID, slug);
+    const { t, ui } = trebello.texts(ID);
+    const { page, frame } = await trebello.open(slug, 'documentos');
+    const sale = (await trebello.records(slug, 'documentos')).find((item) => item.data.estado === t('v.draft'));
+    await trebello.tap(frame.locator('button.sk-item.open', { hasText: sale.data.numero }));
+    const mouse = frame.locator('.sk-item[data-code="5099206027275"]');
+    await expect(mouse.locator('.sk-flow b')).toHaveText('-2');
+    await frame.locator('#sk-doc-code').fill('8806092968420');
+    await frame.locator('#sk-doc-code').press('Enter');
+    await expect(frame.locator('.sk-item[data-code="8806092968420"] .sk-flow b')).toHaveText('-1');
+    await trebello.tap(frame.getByRole('button', { name: ui('confirmDoc') }));
+    await page.getByRole('dialog').getByRole('button', { name: ui('confirmDoc'), exact: true }).click();
+    await expect(frame.locator('.sk-top .sk-hint')).toContainText(t('v.confirmed'));
+    const stock = new Map((await trebello.records(slug, 'productos')).map((item) => [item.data.codigo, item.data.stock]));
+    expect([stock.get('5099206027275'), stock.get('8806092968420')]).toEqual([12, 5]);
+    const moves = (await trebello.records(slug, 'movimientos')).filter((item) => item.data.documento === sale.id);
+    expect(moves.map((item) => [item.data.codigo, item.data.cambio, item.data.motivo]).sort()).toEqual([
+      ['5099206027275', -2, `${t('v.doc.sale')} ${sale.data.numero}`],
+      ['8806092968420', -1, `${t('v.doc.sale')} ${sale.data.numero}`],
+    ]);
+    const confirmed = await trebello.get(slug, 'documentos', sale.id);
+    expect(confirmed.data).toEqual(expect.objectContaining({ estado: t('v.confirmed'), unidades: 3, importe: 2 * 1599 + 12999 }));
+    trebello.expectNoErrors();
+  });
 });

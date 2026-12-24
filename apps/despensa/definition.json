@@ -5,40 +5,179 @@
       "icon": "package",
       "titleField": "nombre",
       "fields": {
-        "nombre": { "type": "string", "label": "%{f.name}", "required": true, "maxLength": 120 },
+        "nombre": {
+          "type": "string",
+          "label": "%{f.name}",
+          "required": true,
+          "maxLength": 120
+        },
         "ubicacion": {
           "type": "enum",
           "label": "%{f.where}",
           "required": true,
-          "values": ["%{v.pantry}", "%{v.fridge}", "%{v.freezer}", "%{v.bathroom}", "%{v.other}"],
+          "values": [
+            "%{v.pantry}",
+            "%{v.fridge}",
+            "%{v.freezer}",
+            "%{v.bathroom}",
+            "%{v.other}"
+          ],
           "default": "%{v.pantry}",
-          "valueColors": { "%{v.pantry}": "amber", "%{v.fridge}": "sky", "%{v.freezer}": "indigo", "%{v.bathroom}": "teal", "%{v.other}": "slate" },
-          "valueIcons": { "%{v.pantry}": "archive", "%{v.fridge}": "refrigerator", "%{v.freezer}": "snowflake", "%{v.bathroom}": "bath", "%{v.other}": "box" }
+          "valueColors": {
+            "%{v.pantry}": "amber",
+            "%{v.fridge}": "sky",
+            "%{v.freezer}": "indigo",
+            "%{v.bathroom}": "teal",
+            "%{v.other}": "slate"
+          },
+          "valueIcons": {
+            "%{v.pantry}": "archive",
+            "%{v.fridge}": "refrigerator",
+            "%{v.freezer}": "snowflake",
+            "%{v.bathroom}": "bath",
+            "%{v.other}": "box"
+          }
         },
-        "cantidad": { "type": "number", "label": "%{f.quantity}", "default": 1, "min": 0 },
-        "unidad": { "type": "enum", "label": "%{f.unit}", "values": ["%{v.units}", "%{v.packs}", "g", "kg", "ml", "l"], "default": "%{v.units}" },
-        "minimo": { "type": "number", "label": "%{f.minimum}", "description": "%{f.minimumHint}", "default": 0, "min": 0 },
-        "caduca": { "type": "datetime", "format": "date", "label": "%{f.expires}" },
-        "abierto": { "type": "boolean", "label": "%{f.open}", "default": false },
-        "foto": { "type": "file", "label": "%{f.photo}", "accept": ["image/*"], "maxBytes": 10485760 },
-        "notas": { "type": "text", "label": "%{f.notes}", "maxLength": 2000 }
+        "cantidad": {
+          "type": "number",
+          "label": "%{f.quantity}",
+          "default": 1,
+          "min": 0
+        },
+        "unidad": {
+          "type": "enum",
+          "label": "%{f.unit}",
+          "values": [
+            "%{v.units}",
+            "%{v.packs}",
+            "g",
+            "kg",
+            "ml",
+            "l"
+          ],
+          "default": "%{v.units}"
+        },
+        "minimo": {
+          "type": "number",
+          "label": "%{f.minimum}",
+          "description": "%{f.minimumHint}",
+          "default": 0,
+          "min": 0
+        },
+        "caduca": {
+          "type": "datetime",
+          "format": "date",
+          "label": "%{f.expires}"
+        },
+        "abierto": {
+          "type": "boolean",
+          "label": "%{f.open}",
+          "default": false
+        },
+        "foto": {
+          "type": "file",
+          "label": "%{f.photo}",
+          "accept": [
+            "image/*"
+          ],
+          "maxBytes": 10485760
+        },
+        "notas": {
+          "type": "text",
+          "label": "%{f.notes}",
+          "maxLength": 2000
+        },
+        "codigo": {
+          "type": "string",
+          "label": "%{f.code}",
+          "description": "%{f.codeHint}",
+          "maxLength": 64
+        },
+        "marca": {
+          "type": "string",
+          "label": "%{f.brand}",
+          "maxLength": 100
+        },
+        "alergenos": {
+          "type": "string",
+          "label": "%{f.allergens}",
+          "description": "%{f.allergensHint}",
+          "maxLength": 300
+        },
+        "fotoUrl": {
+          "type": "string",
+          "label": "%{f.photoUrl}",
+          "format": "url",
+          "maxLength": 500,
+          "hidden": true
+        },
+        "busqueda": {
+          "type": "enum",
+          "label": "%{f.lookup}",
+          "values": [
+            "%{v.searching}",
+            "%{v.found}",
+            "%{v.notFound}",
+            "%{v.manual}"
+          ],
+          "valueColors": {
+            "%{v.searching}": "sky",
+            "%{v.found}": "green",
+            "%{v.notFound}": "amber",
+            "%{v.manual}": "slate"
+          },
+          "valueIcons": {
+            "%{v.searching}": "loader",
+            "%{v.found}": "globe",
+            "%{v.notFound}": "circle-question-mark",
+            "%{v.manual}": "pencil"
+          }
+        }
       },
-      "search": ["nombre", "notas"]
+      "search": [
+        "nombre",
+        "notas",
+        "codigo",
+        "marca"
+      ]
     }
   },
   "views": [
+    {
+      "id": "escanear",
+      "type": "custom",
+      "label": "%{views.scan}",
+      "icon": "scan-barcode",
+      "module": "escanear"
+    },
     {
       "id": "caducan",
       "type": "list",
       "label": "%{views.expiring}",
       "icon": "hourglass",
       "collection": "productos",
-      "where": { "caduca": { "$ne": null }, "cantidad": { "$gt": 0 } },
+      "where": {
+        "caduca": {
+          "$ne": null
+        },
+        "cantidad": {
+          "$gt": 0
+        }
+      },
       "order": "caduca",
       "title": "nombre",
       "subtitle": "ubicacion",
-      "fields": ["caduca", "cantidad", "unidad", "abierto"],
-      "actions": ["usar", "abrir", "gastado"]
+      "fields": [
+        "caduca",
+        "cantidad",
+        "unidad",
+        "abierto"
+      ],
+      "actions": [
+        "usar",
+        "abrir",
+        "gastado"
+      ]
     },
     {
       "id": "sitios",
@@ -46,10 +185,18 @@
       "label": "%{views.byPlace}",
       "icon": "columns-3",
       "collection": "productos",
-      "where": { "cantidad": { "$gt": 0 } },
+      "where": {
+        "cantidad": {
+          "$gt": 0
+        }
+      },
       "groupBy": "ubicacion",
       "title": "nombre",
-      "fields": ["cantidad", "unidad", "caduca"]
+      "fields": [
+        "cantidad",
+        "unidad",
+        "caduca"
+      ]
     },
     {
       "id": "reponer",
@@ -57,12 +204,22 @@
       "label": "%{views.restock}",
       "icon": "shopping-cart",
       "collection": "productos",
-      "where": { "minimo": { "$gt": 0 } },
+      "where": {
+        "minimo": {
+          "$gt": 0
+        }
+      },
       "order": "nombre",
       "title": "nombre",
       "subtitle": "ubicacion",
-      "fields": ["cantidad", "minimo", "unidad"],
-      "actions": ["comprado"]
+      "fields": [
+        "cantidad",
+        "minimo",
+        "unidad"
+      ],
+      "actions": [
+        "comprado"
+      ]
     },
     {
       "id": "resumen",
@@ -70,10 +227,37 @@
       "label": "%{views.summary}",
       "icon": "chart-pie",
       "widgets": [
-        { "id": "semana", "label": "%{w.week}", "kind": "metric", "computed": "semana" },
-        { "id": "caducados", "label": "%{w.expired}", "kind": "metric", "computed": "caducados" },
-        { "id": "bajo", "label": "%{w.low}", "kind": "metric", "computed": "bajo" },
-        { "id": "porSitio", "label": "%{w.byPlace}", "kind": "donut", "collection": "productos", "metric": "count", "groupBy": "ubicacion", "where": { "cantidad": { "$gt": 0 } } }
+        {
+          "id": "semana",
+          "label": "%{w.week}",
+          "kind": "metric",
+          "computed": "semana"
+        },
+        {
+          "id": "caducados",
+          "label": "%{w.expired}",
+          "kind": "metric",
+          "computed": "caducados"
+        },
+        {
+          "id": "bajo",
+          "label": "%{w.low}",
+          "kind": "metric",
+          "computed": "bajo"
+        },
+        {
+          "id": "porSitio",
+          "label": "%{w.byPlace}",
+          "kind": "donut",
+          "collection": "productos",
+          "metric": "count",
+          "groupBy": "ubicacion",
+          "where": {
+            "cantidad": {
+              "$gt": 0
+            }
+          }
+        }
       ]
     },
     {
@@ -83,30 +267,191 @@
       "icon": "table",
       "collection": "productos",
       "order": "nombre",
-      "columns": ["nombre", "ubicacion", "cantidad", "unidad", "caduca", "abierto", "minimo"]
+      "columns": [
+        "nombre",
+        "ubicacion",
+        "cantidad",
+        "unidad",
+        "caduca",
+        "abierto",
+        "minimo"
+      ]
     }
   ],
   "actions": [
-    { "id": "usar", "label": "%{actions.use}", "icon": "minus", "kind": "decrement", "collection": "productos", "field": "cantidad", "amount": 1, "condition": "cantidad > 0" },
-    { "id": "abrir", "label": "%{actions.open}", "icon": "package-open", "kind": "setField", "collection": "productos", "field": "abierto", "value": true, "condition": "!abierto" },
-    { "id": "gastado", "label": "%{actions.finished}", "icon": "trash-2", "kind": "update", "collection": "productos", "values": { "cantidad": 0, "abierto": false }, "condition": "cantidad > 0" },
-    { "id": "comprado", "label": "%{actions.bought}", "icon": "shopping-bag", "kind": "update", "collection": "productos", "fields": ["cantidad", "caduca"], "values": { "abierto": false } }
+    {
+      "id": "usar",
+      "label": "%{actions.use}",
+      "icon": "minus",
+      "kind": "decrement",
+      "collection": "productos",
+      "field": "cantidad",
+      "amount": 1,
+      "condition": "cantidad > 0"
+    },
+    {
+      "id": "abrir",
+      "label": "%{actions.open}",
+      "icon": "package-open",
+      "kind": "setField",
+      "collection": "productos",
+      "field": "abierto",
+      "value": true,
+      "condition": "!abierto"
+    },
+    {
+      "id": "gastado",
+      "label": "%{actions.finished}",
+      "icon": "trash-2",
+      "kind": "update",
+      "collection": "productos",
+      "values": {
+        "cantidad": 0,
+        "abierto": false
+      },
+      "condition": "cantidad > 0"
+    },
+    {
+      "id": "comprado",
+      "label": "%{actions.bought}",
+      "icon": "shopping-bag",
+      "kind": "update",
+      "collection": "productos",
+      "fields": [
+        "cantidad",
+        "caduca"
+      ],
+      "values": {
+        "abierto": false
+      }
+    }
   ],
   "computed": [
-    { "id": "semana", "label": "%{computed.week}", "expression": "count(productos, cantidad > 0 && caduca != null && caduca >= today() && caduca <= today() + 7 * 86400000)" },
-    { "id": "caducados", "label": "%{computed.expired}", "expression": "count(productos, cantidad > 0 && caduca != null && caduca < today())" },
-    { "id": "bajo", "label": "%{computed.low}", "expression": "count(productos, minimo > 0 && cantidad <= minimo)" }
+    {
+      "id": "semana",
+      "label": "%{computed.week}",
+      "expression": "count(productos, cantidad > 0 && caduca != null && caduca >= today() && caduca <= today() + 7 * 86400000)"
+    },
+    {
+      "id": "caducados",
+      "label": "%{computed.expired}",
+      "expression": "count(productos, cantidad > 0 && caduca != null && caduca < today())"
+    },
+    {
+      "id": "bajo",
+      "label": "%{computed.low}",
+      "expression": "count(productos, minimo > 0 && cantidad <= minimo)"
+    }
   ],
-  "card": { "kind": "computed", "computed": "semana", "label": "%{card}" },
+  "card": {
+    "kind": "computed",
+    "computed": "semana",
+    "label": "%{card}"
+  },
   "agent": {
     "description": "%{agent.description}",
-    "instructions": "Pantry: what is at home, where it is and when it expires.\nproductos: nombre, ubicacion (pantry, fridge, freezer, bathroom or elsewhere), cantidad, unidad, minimo (restock when cantidad reaches it), caduca, abierto, foto, notas.\nPrefer the declared actions: usar takes one away, abrir marks it opened, gastado sets cantidad to 0, comprado clears abierto; after comprado, update cantidad and caduca with what was bought.\nRunning low means minimo > 0 and cantidad <= minimo. Expired means caduca is before today and cantidad > 0.\nBefore adding a product, look for one with the same name and place and update its cantidad instead of creating a duplicate.\nShow the changes and ask before touching more than three products at once.\nDo not judge whether expired food is safe to eat; just say how long ago it expired.\nDatetimes are epoch milliseconds; fields with format date hold UTC midnight of their day. Speak to the person in their local time and language.\nOption fields store the exact values that trebello_describe_app lists, in the language the app was installed in: copy them, never translate them.",
+    "instructions": "Pantry: what is at home, where it is and when it expires.\nproductos: nombre, ubicacion (pantry, fridge, freezer, bathroom or elsewhere), cantidad, unidad, minimo (restock when cantidad reaches it), caduca, abierto, foto, notas, codigo (barcode), marca, alergenos, busqueda.\nPrefer the declared actions: usar takes one away, abrir marks it opened, gastado sets cantidad to 0, comprado clears abierto; after comprado, update cantidad and caduca with what was bought.\nRunning low means minimo > 0 and cantidad <= minimo. Expired means caduca is before today and cantidad > 0.\nBefore adding a product, look for one with the same name and place and update its cantidad instead of creating a duplicate.\nThe buscar server task fills nombre, marca, alergenos and fotoUrl from Open Food Facts for products whose busqueda is \"%{v.searching}\": do not write those fields meanwhile. Allergens come from a public database: point people to the package label when it matters.\nShow the changes and ask before touching more than three products at once.\nDo not judge whether expired food is safe to eat; just say how long ago it expired.\nDatetimes are epoch milliseconds; fields with format date hold UTC midnight of their day. Speak to the person in their local time and language.\nOption fields store the exact values that trebello_describe_app lists, in the language the app was installed in: copy them, never translate them.",
     "skills": [
-      { "id": "expiring", "label": "%{agent.skill.expiring.label}", "prompt": "%{agent.skill.expiring.prompt}", "icon": "alarm-clock" },
-      { "id": "restock", "label": "%{agent.skill.restock.label}", "prompt": "%{agent.skill.restock.prompt}", "icon": "shopping-cart" },
-      { "id": "shopping", "label": "%{agent.skill.shopping.label}", "prompt": "%{agent.skill.shopping.prompt}", "icon": "package-plus" },
-      { "id": "summary", "label": "%{agent.skill.summary.label}", "prompt": "%{agent.skill.summary.prompt}", "icon": "refrigerator" }
+      {
+        "id": "expiring",
+        "label": "%{agent.skill.expiring.label}",
+        "prompt": "%{agent.skill.expiring.prompt}",
+        "icon": "alarm-clock"
+      },
+      {
+        "id": "restock",
+        "label": "%{agent.skill.restock.label}",
+        "prompt": "%{agent.skill.restock.prompt}",
+        "icon": "shopping-cart"
+      },
+      {
+        "id": "shopping",
+        "label": "%{agent.skill.shopping.label}",
+        "prompt": "%{agent.skill.shopping.prompt}",
+        "icon": "package-plus"
+      },
+      {
+        "id": "summary",
+        "label": "%{agent.skill.summary.label}",
+        "prompt": "%{agent.skill.summary.prompt}",
+        "icon": "refrigerator"
+      },
+      {
+        "id": "allergens",
+        "label": "%{agent.skill.allergens.label}",
+        "prompt": "%{agent.skill.allergens.prompt}",
+        "icon": "wheat"
+      }
     ],
     "tools": "write"
-  }
+  },
+  "connections": [
+    {
+      "id": "alimentos",
+      "connector": "open-food-facts",
+      "label": "%{slot.food}",
+      "description": "%{slot.foodHint}",
+      "operations": [
+        "product"
+      ]
+    }
+  ],
+  "code": [
+    {
+      "id": "escanear",
+      "name": "%{code.scan}",
+      "file": "code/escanear.js",
+      "strings": true
+    },
+    {
+      "id": "buscar",
+      "name": "%{code.lookup}",
+      "file": "code/buscar.js",
+      "strings": true
+    }
+  ],
+  "tasks": [
+    {
+      "id": "buscar",
+      "name": "%{task.lookup}",
+      "description": "%{task.lookupHint}",
+      "module": "buscar",
+      "triggers": {
+        "schedule": {
+          "every": 60,
+          "window": {
+            "start": "08:00",
+            "end": "23:00"
+          },
+          "timeZone": "Europe/Madrid"
+        },
+        "manual": true,
+        "onRecord": {
+          "collection": "productos",
+          "events": [
+            "create"
+          ]
+        }
+      },
+      "grant": {
+        "collections": {
+          "productos": {
+            "read": "all",
+            "update": "all"
+          }
+        }
+      },
+      "connections": [
+        "alimentos"
+      ]
+    }
+  ],
+  "external": [
+    {
+      "host": "images.openfoodfacts.org",
+      "kinds": [
+        "images"
+      ]
+    }
+  ]
 }
