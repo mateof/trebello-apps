@@ -1,0 +1,98 @@
+[
+  {
+    "id": "new",
+    "spec": {
+      "name": "%{rules.new.name}",
+      "enabled": true,
+      "trigger": {
+        "kind": "record",
+        "collection": "reparaciones",
+        "on": [
+          "create"
+        ]
+      },
+      "recipients": {
+        "owner": true,
+        "roles": [
+          "tecnico"
+        ]
+      },
+      "template": {
+        "title": "%{rules.new.title}",
+        "body": "%{rules.new.body}"
+      }
+    }
+  },
+  {
+    "id": "accepted",
+    "spec": {
+      "name": "%{rules.accepted.name}",
+      "enabled": true,
+      "trigger": {
+        "kind": "field",
+        "collection": "reparaciones",
+        "field": "aprobacion",
+        "to": "%{v.accepted}"
+      },
+      "recipients": {
+        "owner": true,
+        "roles": [
+          "tecnico"
+        ]
+      },
+      "template": {
+        "title": "%{rules.accepted.title}",
+        "body": "%{rules.accepted.body}"
+      }
+    }
+  },
+  {
+    "id": "late",
+    "spec": {
+      "name": "%{rules.late.name}",
+      "enabled": true,
+      "trigger": {
+        "kind": "date",
+        "collection": "reparaciones",
+        "field": "prevista",
+        "offsetMinutes": 540,
+        "when": "estado != '%{v.delivered}' && estado != '%{v.repaired}'"
+      },
+      "recipients": {
+        "owner": true,
+        "roles": [
+          "tecnico"
+        ]
+      },
+      "template": {
+        "title": "%{rules.late.title}",
+        "body": "%{rules.late.body}"
+      }
+    }
+  },
+  {
+    "id": "failed",
+    "spec": {
+      "name": "%{rules.failed.name}",
+      "enabled": true,
+      "trigger": {
+        "kind": "record",
+        "collection": "avisos",
+        "on": [
+          "create"
+        ],
+        "when": "estado == '%{v.failed}'"
+      },
+      "recipients": {
+        "owner": true,
+        "roles": [
+          "tecnico"
+        ]
+      },
+      "template": {
+        "title": "%{rules.failed.title}",
+        "body": "%{rules.failed.body}"
+      }
+    }
+  }
+]

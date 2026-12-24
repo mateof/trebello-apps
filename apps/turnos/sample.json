@@ -1,0 +1,312 @@
+{
+  "shots": [
+    "cuadrante",
+    "cambios",
+    "tipos"
+  ],
+  "records": [
+    {
+      "ref": "ana",
+      "collection": "personas",
+      "data": {
+        "nombre": "Ana",
+        "horas": 40,
+        "activa": true
+      }
+    },
+    {
+      "ref": "luis",
+      "collection": "personas",
+      "data": {
+        "nombre": "Luis",
+        "horas": 30,
+        "activa": true
+      }
+    },
+    {
+      "ref": "marta",
+      "collection": "personas",
+      "data": {
+        "nombre": "Marta",
+        "horas": 20,
+        "activa": true
+      }
+    },
+    {
+      "ref": "man",
+      "collection": "tipos",
+      "data": {
+        "nombre": {
+          "es": "Mañana",
+          "gl": "Mañá",
+          "en": "Morning"
+        },
+        "abreviatura": "M",
+        "inicio": "08:00",
+        "fin": "15:00",
+        "color": "sky"
+      }
+    },
+    {
+      "ref": "tar",
+      "collection": "tipos",
+      "data": {
+        "nombre": {
+          "es": "Tarde",
+          "gl": "Tarde",
+          "en": "Afternoon"
+        },
+        "abreviatura": "T",
+        "inicio": "15:00",
+        "fin": "22:00",
+        "color": "amber"
+      }
+    },
+    {
+      "ref": "noc",
+      "collection": "tipos",
+      "data": {
+        "nombre": {
+          "es": "Noche",
+          "gl": "Noite",
+          "en": "Night"
+        },
+        "abreviatura": "N",
+        "inicio": "22:00",
+        "fin": "06:00",
+        "color": "indigo"
+      }
+    },
+    {
+      "ref": "ana0",
+      "collection": "turnos",
+      "data": {
+        "persona": {
+          "$ref": "ana"
+        },
+        "tipo": {
+          "$ref": "man"
+        },
+        "fecha": {
+          "$weekday": 0
+        }
+      }
+    },
+    {
+      "ref": "ana1",
+      "collection": "turnos",
+      "data": {
+        "persona": {
+          "$ref": "ana"
+        },
+        "tipo": {
+          "$ref": "man"
+        },
+        "fecha": {
+          "$weekday": 1
+        }
+      }
+    },
+    {
+      "ref": "ana2",
+      "collection": "turnos",
+      "data": {
+        "persona": {
+          "$ref": "ana"
+        },
+        "tipo": {
+          "$ref": "man"
+        },
+        "fecha": {
+          "$weekday": 2
+        }
+      }
+    },
+    {
+      "ref": "ana3",
+      "collection": "turnos",
+      "data": {
+        "persona": {
+          "$ref": "ana"
+        },
+        "tipo": {
+          "$ref": "man"
+        },
+        "fecha": {
+          "$weekday": 3
+        }
+      }
+    },
+    {
+      "ref": "ana4",
+      "collection": "turnos",
+      "data": {
+        "persona": {
+          "$ref": "ana"
+        },
+        "tipo": {
+          "$ref": "man"
+        },
+        "fecha": {
+          "$weekday": 4
+        }
+      }
+    },
+    {
+      "ref": "luis0",
+      "collection": "turnos",
+      "data": {
+        "persona": {
+          "$ref": "luis"
+        },
+        "tipo": {
+          "$ref": "tar"
+        },
+        "fecha": {
+          "$weekday": 0
+        }
+      }
+    },
+    {
+      "ref": "luis1",
+      "collection": "turnos",
+      "data": {
+        "persona": {
+          "$ref": "luis"
+        },
+        "tipo": {
+          "$ref": "tar"
+        },
+        "fecha": {
+          "$weekday": 1
+        }
+      }
+    },
+    {
+      "ref": "luis3",
+      "collection": "turnos",
+      "data": {
+        "persona": {
+          "$ref": "luis"
+        },
+        "tipo": {
+          "$ref": "tar"
+        },
+        "fecha": {
+          "$weekday": 3
+        }
+      }
+    },
+    {
+      "ref": "luis4",
+      "collection": "turnos",
+      "data": {
+        "persona": {
+          "$ref": "luis"
+        },
+        "tipo": {
+          "$ref": "tar"
+        },
+        "fecha": {
+          "$weekday": 4
+        }
+      }
+    },
+    {
+      "ref": "luis5",
+      "collection": "turnos",
+      "data": {
+        "persona": {
+          "$ref": "luis"
+        },
+        "tipo": {
+          "$ref": "man"
+        },
+        "fecha": {
+          "$weekday": 5
+        }
+      }
+    },
+    {
+      "ref": "marta1",
+      "collection": "turnos",
+      "data": {
+        "persona": {
+          "$ref": "marta"
+        },
+        "tipo": {
+          "$ref": "noc"
+        },
+        "fecha": {
+          "$weekday": 1
+        }
+      }
+    },
+    {
+      "ref": "marta2",
+      "collection": "turnos",
+      "data": {
+        "persona": {
+          "$ref": "marta"
+        },
+        "tipo": {
+          "$ref": "noc"
+        },
+        "fecha": {
+          "$weekday": 2
+        }
+      }
+    },
+    {
+      "ref": "marta5",
+      "collection": "turnos",
+      "data": {
+        "persona": {
+          "$ref": "marta"
+        },
+        "tipo": {
+          "$ref": "tar"
+        },
+        "fecha": {
+          "$weekday": 5
+        }
+      }
+    },
+    {
+      "ref": "marta6",
+      "collection": "turnos",
+      "data": {
+        "persona": {
+          "$ref": "marta"
+        },
+        "tipo": {
+          "$ref": "tar"
+        },
+        "fecha": {
+          "$weekday": 6
+        }
+      }
+    },
+    {
+      "collection": "cambios",
+      "data": {
+        "turno": {
+          "$ref": "luis3"
+        },
+        "solicitante": {
+          "$ref": "luis"
+        },
+        "destino": {
+          "$ref": "marta"
+        },
+        "motivo": {
+          "es": "Tengo médico el jueves por la tarde.",
+          "gl": "Teño médico o xoves pola tarde.",
+          "en": "I have a doctor's appointment on Thursday afternoon."
+        },
+        "estado": "%{v.pending}",
+        "aplicado": false
+      }
+    }
+  ]
+}

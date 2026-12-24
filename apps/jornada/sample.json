@@ -1,0 +1,116 @@
+{
+  "shots": [
+    "fichar",
+    "resumen",
+    "correcciones"
+  ],
+  "records": [
+    {
+      "collection": "fichajes",
+      "data": {
+        "tipo": "%{v.in}",
+        "momento": {
+          "$hours": -65
+        },
+        "origen": "%{v.clock}"
+      }
+    },
+    {
+      "collection": "fichajes",
+      "data": {
+        "tipo": "%{v.pauseStart}",
+        "momento": {
+          "$hours": -62
+        },
+        "origen": "%{v.clock}"
+      }
+    },
+    {
+      "collection": "fichajes",
+      "data": {
+        "tipo": "%{v.pauseEnd}",
+        "momento": {
+          "$hours": -61.5
+        },
+        "origen": "%{v.clock}"
+      }
+    },
+    {
+      "collection": "fichajes",
+      "data": {
+        "tipo": "%{v.out}",
+        "momento": {
+          "$hours": -57
+        },
+        "origen": "%{v.clock}"
+      }
+    },
+    {
+      "collection": "fichajes",
+      "data": {
+        "tipo": "%{v.in}",
+        "momento": {
+          "$hours": -40.75
+        },
+        "origen": "%{v.clock}"
+      }
+    },
+    {
+      "collection": "fichajes",
+      "data": {
+        "tipo": "%{v.pauseStart}",
+        "momento": {
+          "$hours": -37.75
+        },
+        "origen": "%{v.clock}"
+      }
+    },
+    {
+      "collection": "fichajes",
+      "data": {
+        "tipo": "%{v.pauseEnd}",
+        "momento": {
+          "$hours": -37.25
+        },
+        "origen": "%{v.clock}"
+      }
+    },
+    {
+      "collection": "fichajes",
+      "data": {
+        "tipo": "%{v.out}",
+        "momento": {
+          "$hours": -32.5
+        },
+        "origen": "%{v.clock}"
+      }
+    },
+    {
+      "collection": "fichajes",
+      "data": {
+        "tipo": "%{v.in}",
+        "momento": {
+          "$hours": -17
+        },
+        "origen": "%{v.clock}"
+      }
+    },
+    {
+      "ref": "olvido",
+      "collection": "correcciones",
+      "data": {
+        "tipo": "%{v.out}",
+        "momento": {
+          "$hours": -9
+        },
+        "motivo": {
+          "es": "Me olvidé de fichar la salida al irme.",
+          "gl": "Esquecín fichar a saída ao marchar.",
+          "en": "I forgot to clock out when I left."
+        },
+        "estado": "%{v.pending}",
+        "aplicada": false
+      }
+    }
+  ]
+}

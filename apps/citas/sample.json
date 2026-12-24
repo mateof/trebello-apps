@@ -1,0 +1,263 @@
+{
+  "shots": [
+    "agenda",
+    "reservar",
+    "carta"
+  ],
+  "records": [
+    {
+      "ref": "corte",
+      "collection": "servicios",
+      "data": {
+        "nombre": {
+          "es": "Corte",
+          "gl": "Corte",
+          "en": "Haircut"
+        },
+        "minutos": 30,
+        "precio": 1500,
+        "descripcion": {
+          "es": "Lavado y corte.",
+          "gl": "Lavado e corte.",
+          "en": "Wash and cut."
+        },
+        "activo": true
+      }
+    },
+    {
+      "ref": "color",
+      "collection": "servicios",
+      "data": {
+        "nombre": {
+          "es": "Color",
+          "gl": "Cor",
+          "en": "Colour"
+        },
+        "minutos": 90,
+        "precio": 4500,
+        "descripcion": {
+          "es": "Tinte completo.",
+          "gl": "Tinguidura completa.",
+          "en": "Full colour."
+        },
+        "activo": true
+      }
+    },
+    {
+      "ref": "barba",
+      "collection": "servicios",
+      "data": {
+        "nombre": {
+          "es": "Arreglo de barba",
+          "gl": "Arranxo de barba",
+          "en": "Beard trim"
+        },
+        "minutos": 15,
+        "precio": 800,
+        "descripcion": {
+          "es": "Perfilado y rebajado.",
+          "gl": "Perfilado e rebaixado.",
+          "en": "Shape and trim."
+        },
+        "activo": true
+      }
+    },
+    {
+      "collection": "horario",
+      "data": {
+        "dia": "%{v.mon}",
+        "abre": "09:00",
+        "cierra": "14:00"
+      }
+    },
+    {
+      "collection": "horario",
+      "data": {
+        "dia": "%{v.mon}",
+        "abre": "16:00",
+        "cierra": "20:00"
+      }
+    },
+    {
+      "collection": "horario",
+      "data": {
+        "dia": "%{v.tue}",
+        "abre": "09:00",
+        "cierra": "14:00"
+      }
+    },
+    {
+      "collection": "horario",
+      "data": {
+        "dia": "%{v.tue}",
+        "abre": "16:00",
+        "cierra": "20:00"
+      }
+    },
+    {
+      "collection": "horario",
+      "data": {
+        "dia": "%{v.wed}",
+        "abre": "09:00",
+        "cierra": "14:00"
+      }
+    },
+    {
+      "collection": "horario",
+      "data": {
+        "dia": "%{v.wed}",
+        "abre": "16:00",
+        "cierra": "20:00"
+      }
+    },
+    {
+      "collection": "horario",
+      "data": {
+        "dia": "%{v.thu}",
+        "abre": "09:00",
+        "cierra": "14:00"
+      }
+    },
+    {
+      "collection": "horario",
+      "data": {
+        "dia": "%{v.thu}",
+        "abre": "16:00",
+        "cierra": "20:00"
+      }
+    },
+    {
+      "collection": "horario",
+      "data": {
+        "dia": "%{v.fri}",
+        "abre": "09:00",
+        "cierra": "14:00"
+      }
+    },
+    {
+      "collection": "horario",
+      "data": {
+        "dia": "%{v.fri}",
+        "abre": "16:00",
+        "cierra": "20:00"
+      }
+    },
+    {
+      "collection": "horario",
+      "data": {
+        "dia": "%{v.sat}",
+        "abre": "09:00",
+        "cierra": "14:00"
+      }
+    },
+    {
+      "collection": "cierres",
+      "data": {
+        "fecha": {
+          "$date": "12-25"
+        },
+        "motivo": {
+          "es": "Navidad",
+          "gl": "Nadal",
+          "en": "Christmas"
+        }
+      }
+    },
+    {
+      "collection": "citas",
+      "data": {
+        "cliente": "Laura Gómez",
+        "telefono": "600100200",
+        "servicio": {
+          "$ref": "corte"
+        },
+        "inicio": {
+          "$hours": 9
+        },
+        "fin": {
+          "$hours": 9.5
+        },
+        "estado": "%{v.confirmed}",
+        "origen": "%{v.web}",
+        "recordada": true
+      }
+    },
+    {
+      "collection": "citas",
+      "data": {
+        "cliente": "Carlos Rey",
+        "telefono": "600300400",
+        "servicio": {
+          "$ref": "color"
+        },
+        "inicio": {
+          "$hours": 10
+        },
+        "fin": {
+          "$hours": 11.5
+        },
+        "estado": "%{v.confirmed}",
+        "origen": "%{v.counter}",
+        "recordada": true
+      }
+    },
+    {
+      "collection": "citas",
+      "data": {
+        "cliente": "Iria Castro",
+        "telefono": "600500600",
+        "servicio": {
+          "$ref": "barba"
+        },
+        "inicio": {
+          "$hours": 16
+        },
+        "fin": {
+          "$hours": 16.25
+        },
+        "estado": "%{v.confirmed}",
+        "origen": "%{v.counter}",
+        "recordada": true
+      }
+    },
+    {
+      "collection": "citas",
+      "data": {
+        "cliente": "Pedro Sanz",
+        "telefono": "600700800",
+        "servicio": {
+          "$ref": "corte"
+        },
+        "inicio": {
+          "$hours": -13
+        },
+        "fin": {
+          "$hours": -12.5
+        },
+        "estado": "%{v.attended}",
+        "origen": "%{v.counter}",
+        "recordada": true
+      }
+    },
+    {
+      "collection": "solicitudes",
+      "data": {
+        "tipo": "%{v.book}",
+        "nombre": "Laura Gómez",
+        "telefono": "600100200",
+        "servicio": {
+          "$ref": "corte"
+        },
+        "inicio": {
+          "$hours": 9
+        },
+        "estado": "%{v.accepted}",
+        "respuesta": {
+          "es": "Cita confirmada.",
+          "gl": "Cita confirmada.",
+          "en": "Appointment confirmed."
+        }
+      }
+    }
+  ]
+}

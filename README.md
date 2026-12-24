@@ -28,6 +28,10 @@ Todas traen un asistente que conoce sus datos, con atajos para lo más habitual.
 | Qué vemos | Lo último de tu Jellyfin o tu Plex, con votos para elegir qué ver | Tarea con conexiones opcionales, 1 aviso |
 | Papeles del correo | Los adjuntos de Gmail que cumplen tus reglas, guardados en Paperless-ngx | Tarea con conexiones (Gmail y Paperless), 1 aviso |
 | Vacaciones | Las vacaciones, asuntos propios, permisos, bajas y ausencias de cada persona, con el calendario del equipo por meses y años, los festivos de cada municipio, exportación a .ics, resumen imprimible, envío a Google Calendar, santoral y «un día como hoy» | Código (SDK 1.8), tareas que se conectan a Calendarios Nacionales y a Wikipedia, tarea con conexión opcional a Google Calendar, 3 avisos |
+| Reparaciones | El taller de una tienda de informática: resguardo con QR, estados, presupuestos, RMA del fabricante y avisos al cliente | Código (SDK 1.8), tarea con conexiones opcionales (WhatsApp Cloud, Telegram, Outlook y Gmail), 4 avisos |
+| Registro de jornada | Fichaje de entrada, salida y pausas con ubicación opcional, correcciones que no borran nada e informe mensual en CSV para la inspección | Código (SDK 1.8), tarea, roles con lo de cada persona, 2 avisos |
+| Citas | Agenda de un negocio con servicios, horario y cierres, reservas desde un enlace público sin solapes, anulación y recordatorios | Código (SDK 1.8), formulario público, tareas con conexiones opcionales (WhatsApp Cloud y Outlook), 2 avisos |
+| Cuadrante de turnos | Turnos del equipo por semana o mes, horas frente a contrato, cambios con aprobación y exportación a .ics | Código (SDK 1.8), tarea, 2 avisos |
 | Control de stock | Recuentos de inventario de una tienda escaneando códigos de barras o QR con el móvil, regularización del stock con motivos y exportación en CSV o JSON | Código (SDK 1.8), tarea que busca el nombre en Open Products Facts y UPCitemdb, 2 avisos |
 
 ## Añadir el catálogo a tu Trebello
