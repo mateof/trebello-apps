@@ -1,12 +1,154 @@
 {
-  "shots": ["caducan", "sitios", "resumen"],
+  "shots": [
+    "escanear",
+    "caducan",
+    "sitios",
+    "resumen"
+  ],
   "records": [
-    { "collection": "productos", "data": { "nombre": { "es": "Yogures naturales", "gl": "Iogures naturais", "en": "Plain yoghurts" }, "ubicacion": "%{v.fridge}", "cantidad": 4, "unidad": "%{v.units}", "caduca": { "$days": 2 }, "minimo": 2 } },
-    { "collection": "productos", "data": { "nombre": { "es": "Leche", "gl": "Leite", "en": "Milk" }, "ubicacion": "%{v.fridge}", "cantidad": 1, "unidad": "l", "caduca": { "$days": 4 }, "abierto": true, "minimo": 2 } },
-    { "collection": "productos", "data": { "nombre": { "es": "Pechugas de pollo", "gl": "Peitugas de polo", "en": "Chicken breasts" }, "ubicacion": "%{v.freezer}", "cantidad": 2, "unidad": "%{v.packs}", "caduca": { "$days": 60 } } },
-    { "collection": "productos", "data": { "nombre": { "es": "Garbanzos", "gl": "Garavanzos", "en": "Chickpeas" }, "ubicacion": "%{v.pantry}", "cantidad": 3, "unidad": "%{v.units}", "caduca": { "$days": 300 }, "minimo": 1 } },
-    { "collection": "productos", "data": { "nombre": { "es": "Tomate frito", "gl": "Tomate frito", "en": "Tomato sauce" }, "ubicacion": "%{v.pantry}", "cantidad": 1, "unidad": "%{v.units}", "caduca": { "$days": 9 }, "abierto": true } },
-    { "collection": "productos", "data": { "nombre": { "es": "Queso fresco", "gl": "Queixo fresco", "en": "Fresh cheese" }, "ubicacion": "%{v.fridge}", "cantidad": 1, "unidad": "%{v.units}", "caduca": { "$days": -1 } } },
-    { "collection": "productos", "data": { "nombre": { "es": "Gel de ducha", "gl": "Xel de ducha", "en": "Shower gel" }, "ubicacion": "%{v.bathroom}", "cantidad": 1, "unidad": "%{v.units}", "minimo": 1 } }
+    {
+      "collection": "productos",
+      "data": {
+        "nombre": {
+          "es": "Yogures naturales",
+          "gl": "Iogures naturais",
+          "en": "Plain yoghurts"
+        },
+        "ubicacion": "%{v.fridge}",
+        "cantidad": 4,
+        "unidad": "%{v.units}",
+        "caduca": {
+          "$days": 2
+        },
+        "minimo": 2
+      }
+    },
+    {
+      "collection": "productos",
+      "data": {
+        "nombre": {
+          "es": "Leche",
+          "gl": "Leite",
+          "en": "Milk"
+        },
+        "ubicacion": "%{v.fridge}",
+        "cantidad": 1,
+        "unidad": "l",
+        "caduca": {
+          "$days": 4
+        },
+        "abierto": true,
+        "minimo": 2,
+        "codigo": "8410297112041",
+        "marca": "Central Lechera Asturiana",
+        "alergenos": {
+          "es": "Leche",
+          "gl": "Leite",
+          "en": "Milk"
+        },
+        "busqueda": "%{v.found}"
+      }
+    },
+    {
+      "collection": "productos",
+      "data": {
+        "nombre": {
+          "es": "Pechugas de pollo",
+          "gl": "Peitugas de polo",
+          "en": "Chicken breasts"
+        },
+        "ubicacion": "%{v.freezer}",
+        "cantidad": 2,
+        "unidad": "%{v.packs}",
+        "caduca": {
+          "$days": 60
+        }
+      }
+    },
+    {
+      "collection": "productos",
+      "data": {
+        "nombre": {
+          "es": "Garbanzos",
+          "gl": "Garavanzos",
+          "en": "Chickpeas"
+        },
+        "ubicacion": "%{v.pantry}",
+        "cantidad": 3,
+        "unidad": "%{v.units}",
+        "caduca": {
+          "$days": 300
+        },
+        "minimo": 1,
+        "codigo": "8480000101752",
+        "marca": "Hacendado",
+        "busqueda": "%{v.found}"
+      }
+    },
+    {
+      "collection": "productos",
+      "data": {
+        "nombre": {
+          "es": "Tomate frito",
+          "gl": "Tomate frito",
+          "en": "Tomato sauce"
+        },
+        "ubicacion": "%{v.pantry}",
+        "cantidad": 1,
+        "unidad": "%{v.units}",
+        "caduca": {
+          "$days": 9
+        },
+        "abierto": true,
+        "codigo": "8410066123452",
+        "marca": "Orlando",
+        "busqueda": "%{v.found}"
+      }
+    },
+    {
+      "collection": "productos",
+      "data": {
+        "nombre": {
+          "es": "Queso fresco",
+          "gl": "Queixo fresco",
+          "en": "Fresh cheese"
+        },
+        "ubicacion": "%{v.fridge}",
+        "cantidad": 1,
+        "unidad": "%{v.units}",
+        "caduca": {
+          "$days": -1
+        }
+      }
+    },
+    {
+      "collection": "productos",
+      "data": {
+        "nombre": {
+          "es": "Gel de ducha",
+          "gl": "Xel de ducha",
+          "en": "Shower gel"
+        },
+        "ubicacion": "%{v.bathroom}",
+        "cantidad": 1,
+        "unidad": "%{v.units}",
+        "minimo": 1
+      }
+    },
+    {
+      "collection": "productos",
+      "data": {
+        "codigo": "8436012345671",
+        "nombre": {
+          "es": "Producto 8436012345671",
+          "gl": "Produto 8436012345671",
+          "en": "Product 8436012345671"
+        },
+        "ubicacion": "%{v.pantry}",
+        "cantidad": 1,
+        "unidad": "%{v.units}",
+        "busqueda": "%{v.notFound}"
+      }
+    }
   ]
 }

@@ -12,7 +12,7 @@ Todas traen un asistente que conoce sus datos, con atajos para lo más habitual.
 |---|---|---|
 | Viajes en familia | Billetes, alojamientos, mapa y rutas, documentos, maleta y pendientes de cada viaje | Código, tareas de servidor (una se conecta a Google Maps) |
 | Menú semanal | Comidas y cenas de la semana, recetas y lista de la compra a partir del menú | Código, 1 aviso |
-| Despensa | Qué hay en casa, dónde está y cuándo caduca | 3 avisos |
+| Despensa | Qué hay en casa, dónde está y cuándo caduca, con escáner de códigos de barras para guardar la compra o gastar productos | Código (SDK 1.8), tarea con conexión (Open Food Facts) para el nombre, la marca, la foto y los alérgenos, 3 avisos |
 | Mantenimiento | ITV, revisiones, seguros y garantías de la casa y el coche | 2 avisos |
 | Suscripciones | Lo que pagas cada mes o cada año y cuánto suma | 2 avisos |
 | Tareas de casa | Tareas por turnos con puntos y una vista sencilla para los peques | Código, 1 aviso |
@@ -28,7 +28,7 @@ Todas traen un asistente que conoce sus datos, con atajos para lo más habitual.
 | Qué vemos | Lo último de tu Jellyfin o tu Plex, con votos para elegir qué ver | Tarea con conexiones opcionales, 1 aviso |
 | Papeles del correo | Los adjuntos de Gmail que cumplen tus reglas, guardados en Paperless-ngx | Tarea con conexiones (Gmail y Paperless), 1 aviso |
 | Vacaciones | Las vacaciones, asuntos propios, permisos, bajas y ausencias de cada persona, con el calendario del equipo por meses y años, los festivos de cada municipio, exportación a .ics, resumen imprimible, envío a Google Calendar, santoral y «un día como hoy» | Código (SDK 1.8), tareas que se conectan a Calendarios Nacionales y a Wikipedia, tarea con conexión opcional a Google Calendar, 3 avisos |
-| Control de stock | Recuentos de inventario de una tienda escaneando códigos de barras o QR con el móvil, regularización del stock con motivos y exportación en CSV o JSON | Código (SDK 1.8), tarea que busca el nombre en Open Products Facts y UPCitemdb, 2 avisos |
+| Control de stock | Recuentos de inventario de una tienda escaneando códigos de barras o QR con el móvil, entradas y salidas (albaranes, ventas, devoluciones y ajustes), regularización del stock con motivos y exportación en CSV o JSON | Código (SDK 1.8), tarea que busca el nombre en Open Products Facts y UPCitemdb, 2 avisos |
 
 ## Añadir el catálogo a tu Trebello
 
