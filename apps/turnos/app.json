@@ -1,0 +1,16 @@
+{
+  "id": "turnos",
+  "release": "1.0.0",
+  "minTrebello": "0.27.0",
+  "sdk": "1.8",
+  "type": "custom",
+  "icon": "calendar-clock",
+  "color": "violet",
+  "category": "team",
+  "tags": [
+    "trabajo",
+    "turnos",
+    "cuadrante",
+    "equipo"
+  ]
+}

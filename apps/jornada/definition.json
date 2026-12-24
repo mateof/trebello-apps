@@ -1,0 +1,400 @@
+{
+  "collections": {
+    "fichajes": {
+      "label": "%{c.entries}",
+      "icon": "clock",
+      "titleField": "tipo",
+      "fields": {
+        "persona": {
+          "type": "string",
+          "format": "person",
+          "label": "%{f.person}"
+        },
+        "tipo": {
+          "type": "enum",
+          "label": "%{f.kind}",
+          "values": [
+            "%{v.in}",
+            "%{v.out}",
+            "%{v.pauseStart}",
+            "%{v.pauseEnd}"
+          ],
+          "required": true,
+          "valueColors": {
+            "%{v.in}": "green",
+            "%{v.out}": "slate",
+            "%{v.pauseStart}": "amber",
+            "%{v.pauseEnd}": "sky"
+          },
+          "valueIcons": {
+            "%{v.in}": "log-in",
+            "%{v.out}": "log-out",
+            "%{v.pauseStart}": "coffee",
+            "%{v.pauseEnd}": "play"
+          }
+        },
+        "momento": {
+          "type": "datetime",
+          "label": "%{f.when}",
+          "required": true
+        },
+        "origen": {
+          "type": "enum",
+          "label": "%{f.origin}",
+          "values": [
+            "%{v.clock}",
+            "%{v.fix}"
+          ],
+          "default": "%{v.clock}",
+          "valueColors": {
+            "%{v.clock}": "slate",
+            "%{v.fix}": "violet"
+          }
+        },
+        "sustituido": {
+          "type": "boolean",
+          "label": "%{f.replaced}",
+          "description": "%{f.replacedHint}",
+          "default": false
+        },
+        "correccion": {
+          "type": "relation",
+          "label": "%{f.fix}",
+          "collection": "correcciones"
+        },
+        "lat": {
+          "type": "number",
+          "label": "%{f.lat}",
+          "hidden": true
+        },
+        "lng": {
+          "type": "number",
+          "label": "%{f.lng}",
+          "hidden": true
+        },
+        "precision": {
+          "type": "integer",
+          "label": "%{f.accuracy}",
+          "hidden": true
+        },
+        "nota": {
+          "type": "string",
+          "label": "%{f.note}",
+          "maxLength": 200
+        }
+      }
+    },
+    "correcciones": {
+      "label": "%{c.fixes}",
+      "icon": "pencil",
+      "titleField": "motivo",
+      "fields": {
+        "persona": {
+          "type": "string",
+          "format": "person",
+          "label": "%{f.person}"
+        },
+        "fichaje": {
+          "type": "relation",
+          "label": "%{f.wrongEntry}",
+          "description": "%{f.wrongEntryHint}",
+          "collection": "fichajes"
+        },
+        "tipo": {
+          "type": "enum",
+          "label": "%{f.kind}",
+          "values": [
+            "%{v.in}",
+            "%{v.out}",
+            "%{v.pauseStart}",
+            "%{v.pauseEnd}"
+          ],
+          "required": true,
+          "valueColors": {
+            "%{v.in}": "green",
+            "%{v.out}": "slate",
+            "%{v.pauseStart}": "amber",
+            "%{v.pauseEnd}": "sky"
+          },
+          "valueIcons": {
+            "%{v.in}": "log-in",
+            "%{v.out}": "log-out",
+            "%{v.pauseStart}": "coffee",
+            "%{v.pauseEnd}": "play"
+          }
+        },
+        "momento": {
+          "type": "datetime",
+          "label": "%{f.rightWhen}",
+          "required": true
+        },
+        "motivo": {
+          "type": "text",
+          "label": "%{f.reason}",
+          "required": true,
+          "maxLength": 500
+        },
+        "estado": {
+          "type": "enum",
+          "label": "%{f.status}",
+          "values": [
+            "%{v.pending}",
+            "%{v.approved}",
+            "%{v.rejected}"
+          ],
+          "default": "%{v.pending}",
+          "valueColors": {
+            "%{v.pending}": "amber",
+            "%{v.approved}": "green",
+            "%{v.rejected}": "rose"
+          },
+          "valueIcons": {
+            "%{v.pending}": "hourglass",
+            "%{v.approved}": "check",
+            "%{v.rejected}": "x"
+          }
+        },
+        "aplicada": {
+          "type": "boolean",
+          "label": "%{f.applied}",
+          "default": false,
+          "hidden": true
+        },
+        "respuesta": {
+          "type": "string",
+          "label": "%{f.answer}",
+          "maxLength": 200
+        }
+      }
+    }
+  },
+  "views": [
+    {
+      "id": "fichar",
+      "type": "custom",
+      "label": "%{views.clock}",
+      "icon": "clock",
+      "module": "fichar",
+      "include": [
+        "horas"
+      ]
+    },
+    {
+      "id": "resumen",
+      "type": "custom",
+      "label": "%{views.summary}",
+      "icon": "calendar-range",
+      "module": "resumen",
+      "include": [
+        "horas"
+      ]
+    },
+    {
+      "id": "correcciones",
+      "type": "list",
+      "label": "%{views.fixes}",
+      "icon": "pencil",
+      "collection": "correcciones",
+      "order": "-createdAt",
+      "title": "motivo",
+      "subtitle": "tipo",
+      "fields": [
+        "estado",
+        "momento",
+        "persona"
+      ],
+      "actions": [
+        "aprobar",
+        "rechazar"
+      ]
+    },
+    {
+      "id": "historial",
+      "type": "table",
+      "label": "%{views.history}",
+      "icon": "scroll-text",
+      "collection": "fichajes",
+      "order": "-momento",
+      "columns": [
+        "momento",
+        "tipo",
+        "persona",
+        "origen",
+        "sustituido"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "aprobar",
+      "label": "%{actions.approve}",
+      "icon": "check",
+      "kind": "setField",
+      "collection": "correcciones",
+      "field": "estado",
+      "value": "%{v.approved}",
+      "condition": "estado == '%{v.pending}'",
+      "roles": [
+        "responsable"
+      ]
+    },
+    {
+      "id": "rechazar",
+      "label": "%{actions.reject}",
+      "icon": "x",
+      "kind": "setField",
+      "collection": "correcciones",
+      "field": "estado",
+      "value": "%{v.rejected}",
+      "condition": "estado == '%{v.pending}'",
+      "tone": "danger",
+      "roles": [
+        "responsable"
+      ]
+    }
+  ],
+  "computed": [
+    {
+      "id": "pendientes",
+      "label": "%{computed.pending}",
+      "expression": "count(correcciones, estado == '%{v.pending}')"
+    }
+  ],
+  "card": {
+    "kind": "computed",
+    "computed": "pendientes",
+    "label": "%{card}"
+  },
+  "roles": {
+    "responsable": {
+      "label": "%{roles.manager}",
+      "description": "%{roles.managerHint}",
+      "color": "teal",
+      "icon": "user-round-cog",
+      "collections": {
+        "*": {
+          "read": "all",
+          "create": "all",
+          "update": "all"
+        }
+      },
+      "views": "*"
+    },
+    "empleado": {
+      "label": "%{roles.employee}",
+      "description": "%{roles.employeeHint}",
+      "color": "sky",
+      "icon": "user-round",
+      "collections": {
+        "fichajes": {
+          "read": {
+            "where": "persona == me.actor || createdBy == me.actor"
+          },
+          "create": {
+            "where": "persona == me.actor"
+          }
+        },
+        "correcciones": {
+          "read": {
+            "where": "persona == me.actor || createdBy == me.actor"
+          },
+          "create": {
+            "where": "persona == me.actor"
+          }
+        }
+      },
+      "actions": [],
+      "views": [
+        "fichar",
+        "resumen",
+        "correcciones"
+      ]
+    }
+  },
+  "code": [
+    {
+      "id": "horas",
+      "name": "%{code.hours}",
+      "file": "code/horas.js"
+    },
+    {
+      "id": "fichar",
+      "name": "%{code.clock}",
+      "file": "code/fichar.js",
+      "strings": true
+    },
+    {
+      "id": "resumen",
+      "name": "%{code.summary}",
+      "file": "code/resumen.js",
+      "strings": true
+    },
+    {
+      "id": "aplicar",
+      "name": "%{code.apply}",
+      "file": "code/aplicar.js",
+      "strings": true
+    }
+  ],
+  "tasks": [
+    {
+      "id": "aplicar",
+      "name": "%{task.apply}",
+      "description": "%{task.applyHint}",
+      "module": "aplicar",
+      "triggers": {
+        "manual": true,
+        "onRecord": {
+          "collection": "correcciones",
+          "events": [
+            "update"
+          ]
+        }
+      },
+      "grant": {
+        "collections": {
+          "correcciones": {
+            "read": "all",
+            "update": "all"
+          },
+          "fichajes": {
+            "read": "all",
+            "create": "all",
+            "update": "all"
+          }
+        }
+      }
+    }
+  ],
+  "agent": {
+    "description": "%{agent.description}",
+    "instructions": "Working-time record (registro de jornada) required by Spanish law: each person clocks in and out, with breaks.\nfichajes: persona, tipo (\"%{v.in}\", \"%{v.out}\", \"%{v.pauseStart}\", \"%{v.pauseEnd}\"), momento, origen (\"%{v.clock}\" or \"%{v.fix}\"), sustituido (replaced by a correction, kept on purpose), lat, lng, nota.\ncorrecciones: persona, fichaje (the wrong entry, if any), tipo, momento (the right time), motivo, estado (\"%{v.pending}\", \"%{v.approved}\", \"%{v.rejected}\"), respuesta.\nEntries must never be edited or deleted: the law asks for a record that cannot be altered. A mistake is fixed by creating a correcciones record with the reason; a manager approves it with the aprobar action (or turns it down with rechazar) and the aplicar task adds the right entry and marks the old one as sustituido.\nWorked time per day is from \"%{v.in}\" to \"%{v.out}\" minus breaks, ignoring entries with sustituido true. Say when a day has an entry without its \"%{v.out}\".\nRoles: responsable sees and approves everything; empleado only sees and creates their own records. Never show one person's records to another unless the person asking is a manager.\nDatetimes are epoch milliseconds. Speak to the person in their local time and language.\nOption fields store the exact values that trebello_describe_app lists, in the language the app was installed in: copy them, never translate them.",
+    "skills": [
+      {
+        "id": "today",
+        "label": "%{agent.skill.today.label}",
+        "prompt": "%{agent.skill.today.prompt}",
+        "icon": "clock"
+      },
+      {
+        "id": "month",
+        "label": "%{agent.skill.month.label}",
+        "prompt": "%{agent.skill.month.prompt}",
+        "icon": "calendar-range"
+      },
+      {
+        "id": "open",
+        "label": "%{agent.skill.open.label}",
+        "prompt": "%{agent.skill.open.prompt}",
+        "icon": "alarm-clock-off"
+      },
+      {
+        "id": "fixes",
+        "label": "%{agent.skill.fixes.label}",
+        "prompt": "%{agent.skill.fixes.prompt}",
+        "icon": "pencil"
+      }
+    ],
+    "tools": "write"
+  }
+}

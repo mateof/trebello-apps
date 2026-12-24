@@ -1,0 +1,48 @@
+[
+  {
+    "id": "fix",
+    "spec": {
+      "name": "%{rules.fix.name}",
+      "enabled": true,
+      "trigger": {
+        "kind": "record",
+        "collection": "correcciones",
+        "on": [
+          "create"
+        ]
+      },
+      "recipients": {
+        "owner": true,
+        "roles": [
+          "responsable"
+        ]
+      },
+      "template": {
+        "title": "%{rules.fix.title}",
+        "body": "%{rules.fix.body}"
+      }
+    }
+  },
+  {
+    "id": "decided",
+    "spec": {
+      "name": "%{rules.decided.name}",
+      "enabled": true,
+      "trigger": {
+        "kind": "field",
+        "collection": "correcciones",
+        "field": "estado",
+        "when": "estado != '%{v.pending}'"
+      },
+      "recipients": {
+        "personFields": [
+          "persona"
+        ]
+      },
+      "template": {
+        "title": "%{rules.decided.title}",
+        "body": "%{rules.decided.body}"
+      }
+    }
+  }
+]
