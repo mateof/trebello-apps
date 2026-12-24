@@ -46,7 +46,6 @@ Todas traen un asistente que conoce sus datos, con atajos para lo más habitual.
 | Inventario de casa | Lo que hay en cada estancia con foto, ticket, valor y garantía, con informe imprimible para el seguro | Código (SDK 1.8), 1 aviso |
 | Suscripciones del banco | Los cargos que se repiten en el banco, propuestos para confirmar, con aviso de subidas | Tarea con conexión (Enable Banking), 2 avisos |
 | Facturas de Gmail | Las facturas que llegan a Gmail con emisor, importe, vencimiento y adjuntos | Tarea con conexión (Gmail), 2 avisos |
-| Control de stock | Recuentos de inventario de una tienda escaneando códigos de barras o QR con el móvil, regularización del stock con motivos y exportación en CSV o JSON | Código (SDK 1.8), tarea que busca el nombre en Open Products Facts y UPCitemdb, 2 avisos |
 
 ## Añadir el catálogo a tu Trebello
 
