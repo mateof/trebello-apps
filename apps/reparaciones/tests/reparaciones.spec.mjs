@@ -71,7 +71,9 @@ test.describe(ID, () => {
     const card = frame.locator(`.rp-card[data-repair="${repair.id}"]`);
     await expect(card.locator('t-qr')).toHaveAttribute('value', repair.data.codigo);
     await expect(card.getByRole('button', { name: ui('printReceipt') })).toBeVisible();
-    await trebello.tap(card.getByRole('button', { name: t('v.repaired'), exact: true }));
+    const repaired = card.getByRole('button', { name: t('v.repaired'), exact: true });
+    await repaired.evaluate((button) => button.scrollIntoView({ block: 'center' }));
+    await trebello.tap(repaired);
     await expect(card.locator('.rp-status')).toHaveText(t('v.repaired'));
     expect((await trebello.get(slug, 'reparaciones', repair.id)).data.estado).toBe(t('v.repaired'));
     trebello.expectNoErrors();

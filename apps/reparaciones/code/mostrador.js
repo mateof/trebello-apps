@@ -29,7 +29,8 @@ style.textContent = `
 .rp-card{border:1px solid var(--t-border);border-radius:var(--t-radius);background:var(--t-surface-strong);padding:1rem;display:flex;flex-direction:column;gap:.75rem}
 .rp-card h2{margin:0;font-size:1.1rem}
 .rp-grid{display:grid;gap:.75rem;grid-template-columns:minmax(0,1fr) auto;align-items:start}
-.rp-dl{display:grid;grid-template-columns:max-content 1fr;gap:.3rem .8rem;margin:0;font-size:.9rem}
+@media (max-width:640px){.rp-grid{grid-template-columns:minmax(0,1fr)}}
+.rp-dl{display:grid;grid-template-columns:minmax(5.5rem,max-content) minmax(8rem,1fr);gap:.3rem .8rem;margin:0;font-size:.9rem}
 .rp-dl dt{color:var(--t-muted)}
 .rp-dl dd{margin:0;overflow-wrap:anywhere}
 .rp-qr{display:flex;flex-direction:column;align-items:center;gap:.3rem;font-family:monospace;font-size:1.05rem;letter-spacing:.1em}
@@ -98,7 +99,9 @@ async function move(repair, status) {
   const data = { estado: status };
   if (status === T.delivered) data.entregada = Date.now();
   try {
-    await trebello.records.update('reparaciones', repair.id, data, { expectedVersion: repair.version });
+    const fresh = await trebello.records.get('reparaciones', repair.id);
+    if (fresh.data.estado !== repair.data.estado) throw new Error('conflict');
+    await trebello.records.update('reparaciones', repair.id, data, { expectedVersion: fresh.version });
     trebello.ui.toast(fill(T.moved, { status }), 'success');
   } catch {
     trebello.ui.toast(T.conflict, 'danger');
