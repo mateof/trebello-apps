@@ -1,0 +1,314 @@
+{
+  "shots": [
+    "convocatorias",
+    "resultados",
+    "cuotas"
+  ],
+  "records": [
+    {
+      "ref": "alevin",
+      "collection": "equipos",
+      "data": {
+        "nombre": {
+          "es": "Alevín A",
+          "gl": "Alevín A",
+          "en": "Under-12 A"
+        },
+        "categoria": {
+          "es": "Alevín",
+          "gl": "Alevín",
+          "en": "Under 12"
+        },
+        "entrenador": "Iago Castro"
+      }
+    },
+    {
+      "ref": "infantil",
+      "collection": "equipos",
+      "data": {
+        "nombre": {
+          "es": "Infantil",
+          "gl": "Infantil",
+          "en": "Under-14"
+        },
+        "categoria": {
+          "es": "Infantil",
+          "gl": "Infantil",
+          "en": "Under 14"
+        },
+        "entrenador": "Sara Pena"
+      }
+    },
+    {
+      "ref": "p1",
+      "collection": "jugadores",
+      "data": {
+        "nombre": "Hugo Varela",
+        "equipo": {
+          "$ref": "alevin"
+        },
+        "dorsal": 1,
+        "posicion": {
+          "es": "Portero",
+          "gl": "Porteiro",
+          "en": "Goalkeeper"
+        }
+      }
+    },
+    {
+      "ref": "p2",
+      "collection": "jugadores",
+      "data": {
+        "nombre": "Lucía Fraga",
+        "equipo": {
+          "$ref": "alevin"
+        },
+        "dorsal": 5,
+        "posicion": {
+          "es": "Defensa",
+          "gl": "Defensa",
+          "en": "Defender"
+        }
+      }
+    },
+    {
+      "ref": "p3",
+      "collection": "jugadores",
+      "data": {
+        "nombre": "Martín Otero",
+        "equipo": {
+          "$ref": "alevin"
+        },
+        "dorsal": 8,
+        "posicion": {
+          "es": "Centro",
+          "gl": "Medio",
+          "en": "Midfielder"
+        }
+      }
+    },
+    {
+      "ref": "p4",
+      "collection": "jugadores",
+      "data": {
+        "nombre": "Noa Barreiro",
+        "equipo": {
+          "$ref": "alevin"
+        },
+        "dorsal": 9,
+        "posicion": {
+          "es": "Delantera",
+          "gl": "Dianteira",
+          "en": "Forward"
+        }
+      }
+    },
+    {
+      "ref": "p5",
+      "collection": "jugadores",
+      "data": {
+        "nombre": "Brais Seoane",
+        "equipo": {
+          "$ref": "infantil"
+        },
+        "dorsal": 10,
+        "posicion": {
+          "es": "Delantero",
+          "gl": "Dianteiro",
+          "en": "Forward"
+        }
+      }
+    },
+    {
+      "ref": "e1",
+      "collection": "eventos",
+      "data": {
+        "titulo": {
+          "es": "Partido contra CD Ribeira",
+          "gl": "Partido contra CD Ribeira",
+          "en": "Match vs CD Ribeira"
+        },
+        "tipo": "%{v.match}",
+        "equipo": {
+          "$ref": "alevin"
+        },
+        "inicio": {
+          "$hours": 34
+        },
+        "lugar": {
+          "es": "Campo municipal",
+          "gl": "Campo municipal",
+          "en": "Town pitch"
+        },
+        "rival": "CD Ribeira",
+        "enCasa": true,
+        "estado": "%{v.planned}"
+      }
+    },
+    {
+      "ref": "e2",
+      "collection": "eventos",
+      "data": {
+        "titulo": {
+          "es": "Entrenamiento",
+          "gl": "Adestramento",
+          "en": "Training"
+        },
+        "tipo": "%{v.training}",
+        "equipo": {
+          "$ref": "alevin"
+        },
+        "inicio": {
+          "$hours": 66
+        },
+        "lugar": {
+          "es": "Pabellón",
+          "gl": "Pavillón",
+          "en": "Sports hall"
+        },
+        "estado": "%{v.planned}"
+      }
+    },
+    {
+      "collection": "eventos",
+      "data": {
+        "titulo": {
+          "es": "Partido contra UD Boiro",
+          "gl": "Partido contra UD Boiro",
+          "en": "Match vs UD Boiro"
+        },
+        "tipo": "%{v.match}",
+        "equipo": {
+          "$ref": "alevin"
+        },
+        "inicio": {
+          "$days": -6
+        },
+        "lugar": {
+          "es": "Boiro",
+          "gl": "Boiro",
+          "en": "Boiro"
+        },
+        "rival": "UD Boiro",
+        "enCasa": false,
+        "golesFavor": 3,
+        "golesContra": 1,
+        "estado": "%{v.played}"
+      }
+    },
+    {
+      "collection": "eventos",
+      "data": {
+        "titulo": {
+          "es": "Partido contra Atlético Noia",
+          "gl": "Partido contra Atlético Noia",
+          "en": "Match vs Atlético Noia"
+        },
+        "tipo": "%{v.match}",
+        "equipo": {
+          "$ref": "infantil"
+        },
+        "inicio": {
+          "$days": -13
+        },
+        "rival": "Atlético Noia",
+        "golesFavor": 2,
+        "golesContra": 2,
+        "estado": "%{v.played}"
+      }
+    },
+    {
+      "collection": "asistencias",
+      "data": {
+        "evento": {
+          "$ref": "e1"
+        },
+        "jugador": {
+          "$ref": "p1"
+        },
+        "respuesta": "%{v.yes}"
+      }
+    },
+    {
+      "collection": "asistencias",
+      "data": {
+        "evento": {
+          "$ref": "e1"
+        },
+        "jugador": {
+          "$ref": "p2"
+        },
+        "respuesta": "%{v.yes}"
+      }
+    },
+    {
+      "collection": "asistencias",
+      "data": {
+        "evento": {
+          "$ref": "e1"
+        },
+        "jugador": {
+          "$ref": "p3"
+        },
+        "respuesta": "%{v.maybe}"
+      }
+    },
+    {
+      "collection": "cuotas",
+      "data": {
+        "concepto": {
+          "es": "Cuota trimestral",
+          "gl": "Cota trimestral",
+          "en": "Quarterly fee"
+        },
+        "jugador": {
+          "$ref": "p3"
+        },
+        "importe": 4500,
+        "vence": {
+          "$days": 5
+        },
+        "pagada": false
+      }
+    },
+    {
+      "collection": "cuotas",
+      "data": {
+        "concepto": {
+          "es": "Cuota trimestral",
+          "gl": "Cota trimestral",
+          "en": "Quarterly fee"
+        },
+        "jugador": {
+          "$ref": "p4"
+        },
+        "importe": 4500,
+        "vence": {
+          "$days": -3
+        },
+        "pagada": false
+      }
+    },
+    {
+      "collection": "cuotas",
+      "data": {
+        "concepto": {
+          "es": "Cuota trimestral",
+          "gl": "Cota trimestral",
+          "en": "Quarterly fee"
+        },
+        "jugador": {
+          "$ref": "p1"
+        },
+        "importe": 4500,
+        "vence": {
+          "$days": -3
+        },
+        "pagada": true,
+        "pagadaEl": {
+          "$days": -8
+        }
+      }
+    }
+  ]
+}

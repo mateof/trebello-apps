@@ -1,0 +1,44 @@
+[
+  {
+    "id": "tomorrow",
+    "spec": {
+      "name": "%{rules.tomorrow.name}",
+      "enabled": true,
+      "trigger": {
+        "kind": "date",
+        "collection": "eventos",
+        "field": "inicio",
+        "offsetMinutes": -1440,
+        "when": "estado == '%{v.planned}'"
+      },
+      "recipients": {
+        "owner": true
+      },
+      "template": {
+        "title": "%{rules.tomorrow.title}",
+        "body": "%{rules.tomorrow.body}"
+      }
+    }
+  },
+  {
+    "id": "fee",
+    "spec": {
+      "name": "%{rules.fee.name}",
+      "enabled": true,
+      "trigger": {
+        "kind": "date",
+        "collection": "cuotas",
+        "field": "vence",
+        "offsetMinutes": -4320,
+        "when": "!pagada"
+      },
+      "recipients": {
+        "owner": true
+      },
+      "template": {
+        "title": "%{rules.fee.title}",
+        "body": "%{rules.fee.body}"
+      }
+    }
+  }
+]

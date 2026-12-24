@@ -28,6 +28,13 @@ Todas traen un asistente que conoce sus datos, con atajos para lo más habitual.
 | Qué vemos | Lo último de tu Jellyfin o tu Plex, con votos para elegir qué ver | Tarea con conexiones opcionales, 1 aviso |
 | Papeles del correo | Los adjuntos de Gmail que cumplen tus reglas, guardados en Paperless-ngx | Tarea con conexiones (Gmail y Paperless), 1 aviso |
 | Vacaciones | Las vacaciones, asuntos propios, permisos, bajas y ausencias de cada persona, con el calendario del equipo por meses y años, los festivos de cada municipio, exportación a .ics, resumen imprimible, envío a Google Calendar, santoral y «un día como hoy» | Código (SDK 1.8), tareas que se conectan a Calendarios Nacionales y a Wikipedia, tarea con conexión opcional a Google Calendar, 3 avisos |
+| Comunidad de vecinos | Cuotas de cada piso, incidencias, votaciones con recuento, actas y avisos | Código (SDK 1.8), 3 avisos |
+| Club deportivo | Equipos, jugadores, convocatorias con confirmación de asistencia, resultados, cuotas y calendario .ics | Código (SDK 1.8), 2 avisos |
+| Mascotas | Vacunas, desparasitaciones, gráfica de peso y visitas al veterinario de cada mascota | Código (SDK 1.8), 3 avisos |
+| Bebé | Tomas, pañales, sueño y crecimiento apuntados con un toque, con el resumen del día | Código (SDK 1.8), 1 aviso |
+| Inventario de casa | Lo que hay en cada estancia con foto, ticket, valor y garantía, con informe imprimible para el seguro | Código (SDK 1.8), 1 aviso |
+| Suscripciones del banco | Los cargos que se repiten en el banco, propuestos para confirmar, con aviso de subidas | Tarea con conexión (Enable Banking), 2 avisos |
+| Facturas de Gmail | Las facturas que llegan a Gmail con emisor, importe, vencimiento y adjuntos | Tarea con conexión (Gmail), 2 avisos |
 | Control de stock | Recuentos de inventario de una tienda escaneando códigos de barras o QR con el móvil, regularización del stock con motivos y exportación en CSV o JSON | Código (SDK 1.8), tarea que busca el nombre en Open Products Facts y UPCitemdb, 2 avisos |
 
 ## Añadir el catálogo a tu Trebello

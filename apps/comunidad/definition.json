@@ -1,0 +1,553 @@
+{
+  "collections": {
+    "pisos": {
+      "label": "%{c.flats}",
+      "icon": "door-open",
+      "titleField": "piso",
+      "fields": {
+        "piso": {
+          "type": "string",
+          "label": "%{f.flat}",
+          "description": "%{f.flatHint}",
+          "required": true,
+          "maxLength": 40
+        },
+        "propietario": {
+          "type": "string",
+          "label": "%{f.owner}",
+          "maxLength": 120
+        },
+        "telefono": {
+          "type": "string",
+          "label": "%{f.phone}",
+          "format": "phone",
+          "maxLength": 30
+        },
+        "cuota": {
+          "type": "money",
+          "label": "%{f.monthly}",
+          "currency": "EUR",
+          "min": 0
+        },
+        "coeficiente": {
+          "type": "number",
+          "label": "%{f.share}",
+          "min": 0,
+          "max": 100
+        },
+        "notas": {
+          "type": "text",
+          "label": "%{f.notes}",
+          "maxLength": 1000
+        }
+      },
+      "search": [
+        "piso",
+        "propietario"
+      ],
+      "indexes": [
+        {
+          "fields": [
+            "piso"
+          ],
+          "unique": true
+        }
+      ]
+    },
+    "cuotas": {
+      "label": "%{c.fees}",
+      "icon": "euro",
+      "titleField": "concepto",
+      "fields": {
+        "concepto": {
+          "type": "string",
+          "label": "%{f.concept}",
+          "required": true,
+          "maxLength": 120
+        },
+        "piso": {
+          "type": "relation",
+          "label": "%{f.flat}",
+          "collection": "pisos",
+          "required": true
+        },
+        "mes": {
+          "type": "datetime",
+          "format": "date",
+          "label": "%{f.month}"
+        },
+        "importe": {
+          "type": "money",
+          "label": "%{f.amount}",
+          "currency": "EUR",
+          "required": true,
+          "min": 0
+        },
+        "pagada": {
+          "type": "boolean",
+          "label": "%{f.paid}",
+          "default": false
+        },
+        "pagadaEl": {
+          "type": "datetime",
+          "format": "date",
+          "label": "%{f.paidOn}"
+        }
+      },
+      "search": [
+        "concepto"
+      ]
+    },
+    "incidencias": {
+      "label": "%{c.issues}",
+      "icon": "wrench",
+      "titleField": "titulo",
+      "fields": {
+        "titulo": {
+          "type": "string",
+          "label": "%{f.title}",
+          "required": true,
+          "maxLength": 160
+        },
+        "descripcion": {
+          "type": "text",
+          "label": "%{f.description}",
+          "maxLength": 2000
+        },
+        "zona": {
+          "type": "enum",
+          "label": "%{f.area}",
+          "values": [
+            "%{v.portal}",
+            "%{v.lift}",
+            "%{v.garage}",
+            "%{v.roof}",
+            "%{v.facade}",
+            "%{v.garden}",
+            "%{v.otherArea}"
+          ],
+          "default": "%{v.portal}"
+        },
+        "estado": {
+          "type": "enum",
+          "label": "%{f.status}",
+          "values": [
+            "%{v.open}",
+            "%{v.progress}",
+            "%{v.solved}"
+          ],
+          "default": "%{v.open}",
+          "valueColors": {
+            "%{v.open}": "rose",
+            "%{v.progress}": "amber",
+            "%{v.solved}": "green"
+          },
+          "valueIcons": {
+            "%{v.open}": "siren",
+            "%{v.progress}": "hammer",
+            "%{v.solved}": "circle-check"
+          }
+        },
+        "prioridad": {
+          "type": "enum",
+          "label": "%{f.priority}",
+          "values": [
+            "%{v.low}",
+            "%{v.normal}",
+            "%{v.urgent}"
+          ],
+          "default": "%{v.normal}",
+          "valueColors": {
+            "%{v.low}": "slate",
+            "%{v.normal}": "sky",
+            "%{v.urgent}": "rose"
+          }
+        },
+        "piso": {
+          "type": "relation",
+          "label": "%{f.reportedBy}",
+          "collection": "pisos"
+        },
+        "foto": {
+          "type": "file",
+          "label": "%{f.photo}",
+          "accept": [
+            "image/*"
+          ]
+        },
+        "resuelta": {
+          "type": "datetime",
+          "format": "date",
+          "label": "%{f.solvedOn}"
+        }
+      },
+      "search": [
+        "titulo",
+        "descripcion"
+      ]
+    },
+    "votaciones": {
+      "label": "%{c.polls}",
+      "icon": "vote",
+      "titleField": "pregunta",
+      "fields": {
+        "pregunta": {
+          "type": "string",
+          "label": "%{f.question}",
+          "required": true,
+          "maxLength": 200
+        },
+        "descripcion": {
+          "type": "text",
+          "label": "%{f.description}",
+          "maxLength": 2000
+        },
+        "opciones": {
+          "type": "text",
+          "label": "%{f.options}",
+          "description": "%{f.optionsHint}",
+          "required": true,
+          "maxLength": 2000
+        },
+        "cierra": {
+          "type": "datetime",
+          "format": "date",
+          "label": "%{f.closes}"
+        },
+        "estado": {
+          "type": "enum",
+          "label": "%{f.status}",
+          "values": [
+            "%{v.open}",
+            "%{v.closed}"
+          ],
+          "default": "%{v.open}",
+          "valueColors": {
+            "%{v.open}": "sky",
+            "%{v.closed}": "slate"
+          }
+        }
+      },
+      "search": [
+        "pregunta"
+      ]
+    },
+    "votos": {
+      "label": "%{c.ballots}",
+      "icon": "check",
+      "titleField": "opcion",
+      "fields": {
+        "votacion": {
+          "type": "relation",
+          "label": "%{f.poll}",
+          "collection": "votaciones",
+          "required": true
+        },
+        "piso": {
+          "type": "relation",
+          "label": "%{f.flat}",
+          "collection": "pisos",
+          "required": true
+        },
+        "opcion": {
+          "type": "string",
+          "label": "%{f.choice}",
+          "required": true,
+          "maxLength": 200
+        }
+      },
+      "indexes": [
+        {
+          "fields": [
+            "votacion",
+            "piso"
+          ],
+          "unique": true
+        }
+      ]
+    },
+    "actas": {
+      "label": "%{c.minutes}",
+      "icon": "notebook-pen",
+      "titleField": "titulo",
+      "fields": {
+        "titulo": {
+          "type": "string",
+          "label": "%{f.title}",
+          "required": true,
+          "maxLength": 160
+        },
+        "fecha": {
+          "type": "datetime",
+          "format": "date",
+          "label": "%{f.date}",
+          "required": true
+        },
+        "asistentes": {
+          "type": "text",
+          "label": "%{f.attendees}",
+          "maxLength": 2000
+        },
+        "acuerdos": {
+          "type": "text",
+          "label": "%{f.agreements}",
+          "maxLength": 10000
+        },
+        "documento": {
+          "type": "file",
+          "label": "%{f.document}"
+        }
+      },
+      "search": [
+        "titulo",
+        "acuerdos"
+      ]
+    },
+    "avisos": {
+      "label": "%{c.notices}",
+      "icon": "megaphone",
+      "titleField": "titulo",
+      "fields": {
+        "titulo": {
+          "type": "string",
+          "label": "%{f.title}",
+          "required": true,
+          "maxLength": 160
+        },
+        "texto": {
+          "type": "text",
+          "label": "%{f.text}",
+          "maxLength": 4000
+        },
+        "fecha": {
+          "type": "datetime",
+          "format": "date",
+          "label": "%{f.date}"
+        },
+        "importante": {
+          "type": "boolean",
+          "label": "%{f.important}",
+          "default": false
+        }
+      },
+      "search": [
+        "titulo",
+        "texto"
+      ]
+    }
+  },
+  "views": [
+    {
+      "id": "resumen",
+      "type": "custom",
+      "label": "%{views.summary}",
+      "icon": "building",
+      "module": "resumen",
+      "include": [
+        "calculos"
+      ]
+    },
+    {
+      "id": "cuotas",
+      "type": "list",
+      "label": "%{views.fees}",
+      "icon": "euro",
+      "collection": "cuotas",
+      "where": {
+        "pagada": false
+      },
+      "order": "mes",
+      "title": "concepto",
+      "fields": [
+        "piso",
+        "importe",
+        "mes"
+      ],
+      "actions": [
+        "pagar"
+      ]
+    },
+    {
+      "id": "incidencias",
+      "type": "kanban",
+      "label": "%{views.issues}",
+      "icon": "wrench",
+      "collection": "incidencias",
+      "groupBy": "estado",
+      "title": "titulo",
+      "fields": [
+        "zona",
+        "prioridad"
+      ]
+    },
+    {
+      "id": "avisos",
+      "type": "list",
+      "label": "%{views.notices}",
+      "icon": "megaphone",
+      "collection": "avisos",
+      "order": "-fecha",
+      "title": "titulo",
+      "subtitle": "texto",
+      "fields": [
+        "fecha",
+        "importante"
+      ]
+    },
+    {
+      "id": "actas",
+      "type": "list",
+      "label": "%{views.minutes}",
+      "icon": "notebook-pen",
+      "collection": "actas",
+      "order": "-fecha",
+      "title": "titulo",
+      "fields": [
+        "fecha"
+      ]
+    },
+    {
+      "id": "votaciones",
+      "type": "list",
+      "label": "%{views.polls}",
+      "icon": "vote",
+      "collection": "votaciones",
+      "order": "-createdAt",
+      "title": "pregunta",
+      "fields": [
+        "estado",
+        "cierra"
+      ],
+      "actions": [
+        "cerrar"
+      ]
+    },
+    {
+      "id": "pisos",
+      "type": "table",
+      "label": "%{views.flats}",
+      "icon": "door-open",
+      "collection": "pisos",
+      "order": "piso",
+      "columns": [
+        "piso",
+        "propietario",
+        "cuota",
+        "coeficiente"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "pagar",
+      "label": "%{actions.pay}",
+      "icon": "check",
+      "kind": "update",
+      "collection": "cuotas",
+      "values": {
+        "pagada": true,
+        "pagadaEl": {
+          "$expr": "today()"
+        }
+      },
+      "condition": "!pagada",
+      "done": "%{actions.pay.done}"
+    },
+    {
+      "id": "empezar",
+      "label": "%{actions.start}",
+      "icon": "hammer",
+      "kind": "setField",
+      "collection": "incidencias",
+      "field": "estado",
+      "value": "%{v.progress}",
+      "condition": "estado == '%{v.open}'"
+    },
+    {
+      "id": "resolver",
+      "label": "%{actions.solve}",
+      "icon": "circle-check",
+      "kind": "update",
+      "collection": "incidencias",
+      "values": {
+        "estado": "%{v.solved}",
+        "resuelta": {
+          "$expr": "today()"
+        }
+      },
+      "condition": "estado != '%{v.solved}'",
+      "done": "%{actions.solve.done}"
+    },
+    {
+      "id": "cerrar",
+      "label": "%{actions.close}",
+      "icon": "lock",
+      "kind": "setField",
+      "collection": "votaciones",
+      "field": "estado",
+      "value": "%{v.closed}",
+      "condition": "estado == '%{v.open}'"
+    }
+  ],
+  "computed": [
+    {
+      "id": "pendientes",
+      "label": "%{computed.unpaid}",
+      "expression": "count(cuotas, !pagada)"
+    },
+    {
+      "id": "abiertas",
+      "label": "%{computed.openIssues}",
+      "expression": "count(incidencias, estado != '%{v.solved}')"
+    }
+  ],
+  "card": {
+    "kind": "computed",
+    "computed": "abiertas",
+    "label": "%{card}"
+  },
+  "code": [
+    {
+      "id": "calculos",
+      "name": "%{code.calc}",
+      "file": "code/calculos.js"
+    },
+    {
+      "id": "resumen",
+      "name": "%{code.summary}",
+      "file": "code/resumen.js",
+      "strings": true
+    }
+  ],
+  "agent": {
+    "description": "%{agent.description}",
+    "instructions": "Residents association of one building: fees, issues, votes, minutes and notices.\npisos: piso, propietario, telefono, cuota (monthly, cents), coeficiente. cuotas: concepto, piso, mes, importe, pagada, pagadaEl.\nincidencias: titulo, descripcion, zona, estado, prioridad, piso, foto, resuelta. votaciones: pregunta, descripcion, opciones (one per line), cierra, estado. votos: votacion, piso, opcion (unique per vote and flat). actas: titulo, fecha, asistentes, acuerdos. avisos: titulo, texto, fecha, importante.\nPrefer the actions: pagar marks a fee paid, empezar and resolver move an issue, cerrar closes a vote.\nA vote option must be one of the lines of opciones, copied exactly. Never vote on behalf of a flat unless the person says which flat and which option.\nAsk before creating fees for several flats or changing more than three records at once.\nMoney is in cents. Dates with format date hold UTC midnight of their day. Speak to the person in their local time and language.\nOption fields store the exact values that trebello_describe_app lists, in the language the app was installed in: copy them, never translate them.",
+    "skills": [
+      {
+        "id": "debts",
+        "label": "%{agent.skill.debts.label}",
+        "prompt": "%{agent.skill.debts.prompt}",
+        "icon": "hand-coins"
+      },
+      {
+        "id": "issue",
+        "label": "%{agent.skill.issue.label}",
+        "prompt": "%{agent.skill.issue.prompt}",
+        "icon": "siren"
+      },
+      {
+        "id": "minutes",
+        "label": "%{agent.skill.minutes.label}",
+        "prompt": "%{agent.skill.minutes.prompt}",
+        "icon": "notebook-pen"
+      },
+      {
+        "id": "votes",
+        "label": "%{agent.skill.votes.label}",
+        "prompt": "%{agent.skill.votes.prompt}",
+        "icon": "vote"
+      }
+    ],
+    "tools": "write"
+  }
+}

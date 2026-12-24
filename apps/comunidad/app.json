@@ -1,0 +1,16 @@
+{
+  "id": "comunidad",
+  "release": "1.0.0",
+  "minTrebello": "0.27.0",
+  "sdk": "1.8",
+  "type": "custom",
+  "icon": "building",
+  "color": "teal",
+  "category": "team",
+  "tags": [
+    "comunidad",
+    "vecinos",
+    "cuotas",
+    "votaciones"
+  ]
+}

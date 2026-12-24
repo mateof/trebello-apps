@@ -1,0 +1,144 @@
+{
+  "shots": [
+    "pagar",
+    "revisar",
+    "resumen"
+  ],
+  "records": [
+    {
+      "ref": "luz",
+      "collection": "reglas",
+      "data": {
+        "nombre": {
+          "es": "Luz",
+          "gl": "Luz",
+          "en": "Electricity"
+        },
+        "busqueda": "from:facturas@electrica.example.com",
+        "emisor": {
+          "es": "Eléctrica",
+          "gl": "Eléctrica",
+          "en": "Power company"
+        },
+        "categoria": "%{v.energy}",
+        "diasPago": 10,
+        "activa": true
+      }
+    },
+    {
+      "ref": "movil",
+      "collection": "reglas",
+      "data": {
+        "nombre": {
+          "es": "Móvil e internet",
+          "gl": "Móbil e internet",
+          "en": "Phone and internet"
+        },
+        "busqueda": "from:billing@operador.example.net subject:factura",
+        "categoria": "%{v.telecom}",
+        "diasPago": 0,
+        "activa": true
+      }
+    },
+    {
+      "collection": "facturas",
+      "data": {
+        "emisor": {
+          "es": "Eléctrica",
+          "gl": "Eléctrica",
+          "en": "Power company"
+        },
+        "concepto": {
+          "es": "Tu factura de noviembre",
+          "gl": "A túa factura de novembro",
+          "en": "Your November bill"
+        },
+        "fecha": {
+          "$days": -4
+        },
+        "importe": 6842,
+        "vence": {
+          "$days": 6
+        },
+        "estado": "%{v.pending}",
+        "categoria": "%{v.energy}",
+        "adjuntos": "factura-noviembre.pdf",
+        "clave": "sample-1",
+        "regla": {
+          "$ref": "luz"
+        }
+      }
+    },
+    {
+      "collection": "facturas",
+      "data": {
+        "emisor": "Operador",
+        "concepto": {
+          "es": "Factura disponible",
+          "gl": "Factura dispoñible",
+          "en": "Invoice available"
+        },
+        "fecha": {
+          "$days": -9
+        },
+        "importe": 3999,
+        "vence": {
+          "$days": 2
+        },
+        "estado": "%{v.pending}",
+        "categoria": "%{v.telecom}",
+        "adjuntos": "F2026-1188.pdf",
+        "clave": "sample-2",
+        "regla": {
+          "$ref": "movil"
+        }
+      }
+    },
+    {
+      "collection": "facturas",
+      "data": {
+        "emisor": "Operador",
+        "concepto": {
+          "es": "Factura disponible",
+          "gl": "Factura dispoñible",
+          "en": "Invoice available"
+        },
+        "fecha": {
+          "$days": -39
+        },
+        "importe": 3999,
+        "vence": {
+          "$days": -28
+        },
+        "estado": "%{v.paid}",
+        "categoria": "%{v.telecom}",
+        "clave": "sample-3",
+        "regla": {
+          "$ref": "movil"
+        }
+      }
+    },
+    {
+      "collection": "facturas",
+      "data": {
+        "emisor": {
+          "es": "Seguros del hogar",
+          "gl": "Seguros do fogar",
+          "en": "Home insurance"
+        },
+        "concepto": {
+          "es": "Recibo de tu póliza",
+          "gl": "Recibo da túa póliza",
+          "en": "Your policy receipt"
+        },
+        "fecha": {
+          "$days": -1
+        },
+        "estado": "%{v.review}",
+        "categoria": "%{v.insurance}",
+        "adjuntos": "recibo.pdf",
+        "clave": "sample-4"
+      }
+    }
+  ]
+}
