@@ -1,0 +1,121 @@
+{
+  "shots": [
+    "ranking",
+    "actividades"
+  ],
+  "records": [
+    {
+      "collection": "ajustes",
+      "data": {
+        "clubId": "1234567"
+      }
+    },
+    {
+      "collection": "retos",
+      "data": {
+        "nombre": {
+          "es": "100 km en diciembre",
+          "gl": "100 km en decembro",
+          "en": "100 km in December"
+        },
+        "objetivoKm": 100,
+        "desde": {
+          "$days": -23
+        },
+        "hasta": {
+          "$days": 7
+        }
+      }
+    },
+    {
+      "collection": "actividades",
+      "data": {
+        "persona": "Ana G.",
+        "fecha": {
+          "$hours": -6
+        },
+        "km": 8.4,
+        "minutos": 48,
+        "deporte": "Run",
+        "nombre": {
+          "es": "Carrera matinal",
+          "gl": "Carreira matinal",
+          "en": "Morning run"
+        },
+        "origen": "%{v.fromClub}"
+      }
+    },
+    {
+      "collection": "actividades",
+      "data": {
+        "persona": "Ana G.",
+        "fecha": {
+          "$hours": -30
+        },
+        "km": 21.1,
+        "minutos": 125,
+        "deporte": "Run",
+        "nombre": {
+          "es": "Media maratón",
+          "gl": "Media maratón",
+          "en": "Half marathon"
+        },
+        "origen": "%{v.fromClub}"
+      }
+    },
+    {
+      "collection": "actividades",
+      "data": {
+        "persona": "Luis P.",
+        "fecha": {
+          "$hours": -10
+        },
+        "km": 32.5,
+        "minutos": 95,
+        "deporte": "Ride",
+        "nombre": {
+          "es": "Vuelta en bici",
+          "gl": "Volta en bici",
+          "en": "Bike ride"
+        },
+        "origen": "%{v.fromClub}"
+      }
+    },
+    {
+      "collection": "actividades",
+      "data": {
+        "persona": "Marta",
+        "fecha": {
+          "$hours": -20
+        },
+        "km": 6.2,
+        "minutos": 80,
+        "deporte": "Walk",
+        "nombre": {
+          "es": "Paseo con el perro",
+          "gl": "Paseo co can",
+          "en": "Walk with the dog"
+        },
+        "origen": "%{v.manual}"
+      }
+    },
+    {
+      "collection": "actividades",
+      "data": {
+        "persona": "Pablo",
+        "fecha": {
+          "$hours": 8
+        },
+        "km": 3.0,
+        "minutos": 25,
+        "deporte": "Run",
+        "nombre": {
+          "es": "Carrera del cole",
+          "gl": "Carreira do cole",
+          "en": "School run"
+        },
+        "origen": "%{v.manual}"
+      }
+    }
+  ]
+}

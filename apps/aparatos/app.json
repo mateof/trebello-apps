@@ -1,0 +1,16 @@
+{
+  "id": "aparatos",
+  "release": "1.0.0",
+  "minTrebello": "0.27.0",
+  "type": "custom",
+  "icon": "plug-zap",
+  "color": "amber",
+  "category": "money",
+  "tags": [
+    "casa",
+    "luz",
+    "shelly",
+    "pvpc",
+    "consumo"
+  ]
+}

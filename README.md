@@ -28,6 +28,12 @@ Todas traen un asistente que conoce sus datos, con atajos para lo más habitual.
 | Qué vemos | Lo último de tu Jellyfin o tu Plex, con votos para elegir qué ver | Tarea con conexiones opcionales, 1 aviso |
 | Papeles del correo | Los adjuntos de Gmail que cumplen tus reglas, guardados en Paperless-ngx | Tarea con conexiones (Gmail y Paperless), 1 aviso |
 | Vacaciones | Las vacaciones, asuntos propios, permisos, bajas y ausencias de cada persona, con el calendario del equipo por meses y años, los festivos de cada municipio, exportación a .ics, resumen imprimible, envío a Google Calendar, santoral y «un día como hoy» | Código (SDK 1.8), tareas que se conectan a Calendarios Nacionales y a Wikipedia, tarea con conexión opcional a Google Calendar, 3 avisos |
+| Biblioteca y ludoteca | Libros y juegos de mesa de casa escaneando el ISBN o el código, con préstamos y fecha de devolución | Código (SDK 1.8), tarea con conexiones opcionales (Open Library y BoardGameGeek), 1 aviso |
+| Qué gasta cada aparato | Lo que cuesta cada aparato con enchufes Shelly y el precio de la luz de cada hora, y las horas caras | Tarea con conexiones (REE y hasta cuatro Shelly), 1 aviso |
+| Repostajes y gasolineras | Repostajes, consumo cada 100 km y las gasolineras más baratas cerca con los precios del Ministerio | Código (SDK 1.8), tarea con conexión opcional (precios de carburantes), 1 aviso |
+| Recuerdos de Immich | Las fotos y vídeos de un día como hoy en otros años | Código, tarea con conexión (Immich), 1 aviso |
+| Mi servidor | El estado de Uptime Kuma, Frigate, Immich y Paperless en un solo sitio, con las detecciones de las cámaras | Tarea con conexiones opcionales, 2 avisos |
+| Retos familiares | Clasificación semanal de kilómetros de la familia y retos compartidos, con Strava o a mano | Código (SDK 1.8), tarea con conexión opcional (Strava), 1 aviso |
 | Control de stock | Recuentos de inventario de una tienda escaneando códigos de barras o QR con el móvil, regularización del stock con motivos y exportación en CSV o JSON | Código (SDK 1.8), tarea que busca el nombre en Open Products Facts y UPCitemdb, 2 avisos |
 
 ## Añadir el catálogo a tu Trebello

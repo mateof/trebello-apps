@@ -1,0 +1,133 @@
+{
+  "shots": [
+    "estanteria",
+    "juegos",
+    "prestamos"
+  ],
+  "records": [
+    {
+      "ref": "quijote",
+      "collection": "items",
+      "data": {
+        "titulo": "Don Quijote de la Mancha",
+        "tipo": "%{v.book}",
+        "codigo": "9788420412146",
+        "autores": "Miguel de Cervantes Saavedra",
+        "editorial": "Real Academia Española / Alfaguara",
+        "anio": 2015,
+        "paginas": 1249,
+        "busqueda": "%{v.found}",
+        "ubicacion": {
+          "es": "Salón, balda 2",
+          "gl": "Salón, balda 2",
+          "en": "Living room, shelf 2"
+        }
+      }
+    },
+    {
+      "ref": "principito",
+      "collection": "items",
+      "data": {
+        "titulo": "El principito",
+        "tipo": "%{v.book}",
+        "codigo": "9788498381498",
+        "autores": "Antoine de Saint-Exupéry",
+        "editorial": "Salamandra",
+        "anio": 2008,
+        "paginas": 96,
+        "busqueda": "%{v.found}",
+        "prestado": true,
+        "prestadoA": "Lucía"
+      }
+    },
+    {
+      "ref": "catan",
+      "collection": "items",
+      "data": {
+        "titulo": "CATAN",
+        "tipo": "%{v.game}",
+        "codigo": "8436017220100",
+        "anio": 1995,
+        "jugadores": "3-4",
+        "duracion": 120,
+        "edad": 10,
+        "puntuacion": 7.1,
+        "bggId": "13",
+        "busqueda": "%{v.found}",
+        "ubicacion": {
+          "es": "Armario del pasillo",
+          "gl": "Armario do corredor",
+          "en": "Hall cupboard"
+        }
+      }
+    },
+    {
+      "ref": "dixit",
+      "collection": "items",
+      "data": {
+        "titulo": "Dixit",
+        "tipo": "%{v.game}",
+        "codigo": "3558380088073",
+        "anio": 2008,
+        "jugadores": "3-6",
+        "duracion": 30,
+        "edad": 8,
+        "puntuacion": 7.2,
+        "bggId": "39856",
+        "busqueda": "%{v.found}",
+        "prestado": true,
+        "prestadoA": "Familia Pérez"
+      }
+    },
+    {
+      "ref": "carcassonne",
+      "collection": "items",
+      "data": {
+        "titulo": "Carcassonne",
+        "tipo": "%{v.game}",
+        "codigo": "8436017220001",
+        "anio": 2000,
+        "jugadores": "2-5",
+        "duracion": 45,
+        "edad": 7,
+        "puntuacion": 7.4,
+        "bggId": "822",
+        "busqueda": "%{v.found}"
+      }
+    },
+    {
+      "collection": "prestamos",
+      "data": {
+        "item": {
+          "$ref": "principito"
+        },
+        "titulo": "El principito",
+        "persona": "Lucía",
+        "desde": {
+          "$days": -10
+        },
+        "vence": {
+          "$days": 4
+        },
+        "abierto": true
+      }
+    },
+    {
+      "collection": "prestamos",
+      "data": {
+        "item": {
+          "$ref": "dixit"
+        },
+        "titulo": "Dixit",
+        "persona": "Familia Pérez",
+        "desde": {
+          "$days": -20
+        },
+        "vence": {
+          "$days": -2
+        },
+        "abierto": true
+      }
+    }
+  ]
+}

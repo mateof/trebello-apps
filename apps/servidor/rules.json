@@ -1,0 +1,43 @@
+[
+  {
+    "id": "down",
+    "spec": {
+      "name": "%{rules.down.name}",
+      "enabled": true,
+      "trigger": {
+        "kind": "field",
+        "collection": "servicios",
+        "field": "estado",
+        "to": "%{v.down}"
+      },
+      "recipients": {
+        "owner": true
+      },
+      "template": {
+        "title": "%{rules.down.title}",
+        "body": "%{rules.down.body}"
+      }
+    }
+  },
+  {
+    "id": "back",
+    "spec": {
+      "name": "%{rules.back.name}",
+      "enabled": true,
+      "trigger": {
+        "kind": "field",
+        "collection": "servicios",
+        "field": "estado",
+        "from": "%{v.down}",
+        "to": "%{v.up}"
+      },
+      "recipients": {
+        "owner": true
+      },
+      "template": {
+        "title": "%{rules.back.title}",
+        "body": "%{rules.back.body}"
+      }
+    }
+  }
+]

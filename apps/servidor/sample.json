@@ -1,0 +1,174 @@
+{
+  "shots": [
+    "estado",
+    "eventos",
+    "caidos"
+  ],
+  "records": [
+    {
+      "collection": "ajustes",
+      "data": {
+        "paginaKuma": "casa",
+        "etiquetasFrigate": "person,car"
+      }
+    },
+    {
+      "collection": "servicios",
+      "data": {
+        "nombre": "Nextcloud",
+        "origen": "%{v.kuma}",
+        "estado": "%{v.up}",
+        "detalle": "200 - OK",
+        "latencia": 84,
+        "desde": {
+          "$days": -12
+        },
+        "actualizado": {
+          "$hours": -0.1
+        },
+        "clave": "kuma:1"
+      }
+    },
+    {
+      "collection": "servicios",
+      "data": {
+        "nombre": "Home Assistant",
+        "origen": "%{v.kuma}",
+        "estado": "%{v.up}",
+        "detalle": "200 - OK",
+        "latencia": 41,
+        "desde": {
+          "$days": -3
+        },
+        "actualizado": {
+          "$hours": -0.1
+        },
+        "clave": "kuma:2"
+      }
+    },
+    {
+      "collection": "servicios",
+      "data": {
+        "nombre": "Jellyfin",
+        "origen": "%{v.kuma}",
+        "estado": "%{v.down}",
+        "detalle": "timeout of 48000ms exceeded",
+        "desde": {
+          "$hours": -2
+        },
+        "actualizado": {
+          "$hours": -0.1
+        },
+        "clave": "kuma:3"
+      }
+    },
+    {
+      "collection": "servicios",
+      "data": {
+        "nombre": "Frigate",
+        "origen": "%{v.frigate}",
+        "estado": "%{v.up}",
+        "detalle": {
+          "es": "3 cámaras",
+          "gl": "3 cámaras",
+          "en": "3 cameras"
+        },
+        "latencia": 120,
+        "desde": {
+          "$days": -20
+        },
+        "actualizado": {
+          "$hours": -0.1
+        },
+        "clave": "frigate"
+      }
+    },
+    {
+      "collection": "servicios",
+      "data": {
+        "nombre": "Immich",
+        "origen": "%{v.immich}",
+        "estado": "%{v.up}",
+        "detalle": {
+          "es": "Versión v2.4.1",
+          "gl": "Versión v2.4.1",
+          "en": "Version v2.4.1"
+        },
+        "latencia": 65,
+        "desde": {
+          "$days": -6
+        },
+        "actualizado": {
+          "$hours": -0.1
+        },
+        "clave": "immich"
+      }
+    },
+    {
+      "collection": "servicios",
+      "data": {
+        "nombre": "Paperless-ngx",
+        "origen": "%{v.paperless}",
+        "estado": "%{v.up}",
+        "detalle": {
+          "es": "1.284 documentos",
+          "gl": "1.284 documentos",
+          "en": "1,284 documents"
+        },
+        "latencia": 95,
+        "desde": {
+          "$days": -30
+        },
+        "actualizado": {
+          "$hours": -0.1
+        },
+        "clave": "paperless"
+      }
+    },
+    {
+      "collection": "eventos",
+      "data": {
+        "fecha": {
+          "$hours": -2
+        },
+        "servicio": "Jellyfin",
+        "tipo": "%{v.wentDown}",
+        "texto": {
+          "es": "Jellyfin se ha caído",
+          "gl": "Jellyfin caeu",
+          "en": "Jellyfin went down"
+        }
+      }
+    },
+    {
+      "collection": "eventos",
+      "data": {
+        "fecha": {
+          "$hours": -5
+        },
+        "servicio": "Frigate",
+        "tipo": "%{v.detection}",
+        "texto": {
+          "es": "person en entrada",
+          "gl": "person en entrada",
+          "en": "person at entrance"
+        }
+      }
+    },
+    {
+      "collection": "eventos",
+      "data": {
+        "fecha": {
+          "$days": -3
+        },
+        "servicio": "Home Assistant",
+        "tipo": "%{v.cameBack}",
+        "texto": {
+          "es": "Home Assistant vuelve a funcionar",
+          "gl": "Home Assistant volve funcionar",
+          "en": "Home Assistant works again"
+        }
+      }
+    }
+  ]
+}
