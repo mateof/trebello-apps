@@ -1,0 +1,270 @@
+{
+  "shots": [
+    "recuento",
+    "productos",
+    "movimientos"
+  ],
+  "records": [
+    {
+      "ref": "raton",
+      "collection": "productos",
+      "data": {
+        "codigo": "5099206027275",
+        "nombre": "Logitech M185 Wireless Mouse",
+        "marca": "Logitech",
+        "referencia": "910-002238",
+        "categoria": "%{v.cat.peripherals}",
+        "ubicacion": "B1",
+        "stock": 14,
+        "minimo": 5,
+        "busqueda": "%{v.found}",
+        "coste": 899,
+        "pvp": 1599,
+        "fuente": "UPCitemdb"
+      }
+    },
+    {
+      "ref": "ssd",
+      "collection": "productos",
+      "data": {
+        "codigo": "8806092968420",
+        "nombre": "Samsung 980 PRO 1TB NVMe SSD",
+        "marca": "Samsung",
+        "referencia": "MZ-V8P1T0BW",
+        "categoria": "%{v.cat.storage}",
+        "ubicacion": "C2",
+        "stock": 6,
+        "minimo": 3,
+        "busqueda": "%{v.found}",
+        "coste": 8900,
+        "pvp": 12999,
+        "fuente": "UPCitemdb"
+      }
+    },
+    {
+      "ref": "cable",
+      "collection": "productos",
+      "data": {
+        "codigo": "4044951029006",
+        "nombre": "Cable HDMI 2.1 2 m",
+        "marca": "Hama",
+        "referencia": "00205239",
+        "categoria": "%{v.cat.cables}",
+        "ubicacion": "D4",
+        "stock": 30,
+        "minimo": 10,
+        "busqueda": "%{v.found}",
+        "coste": 450,
+        "pvp": 1290,
+        "fuente": "Open Products Facts"
+      }
+    },
+    {
+      "ref": "teclado",
+      "collection": "productos",
+      "data": {
+        "codigo": "5099206092808",
+        "nombre": "Logitech K380 Bluetooth Keyboard",
+        "marca": "Logitech",
+        "referencia": "920-007582",
+        "categoria": "%{v.cat.peripherals}",
+        "ubicacion": "B1",
+        "stock": 4,
+        "minimo": 4,
+        "busqueda": "%{v.found}",
+        "coste": 2300,
+        "pvp": 3999,
+        "fuente": "UPCitemdb"
+      }
+    },
+    {
+      "ref": "router",
+      "collection": "productos",
+      "data": {
+        "codigo": "6935364071783",
+        "nombre": "TP-Link Archer AX55 router",
+        "marca": "TP-Link",
+        "referencia": "Archer AX55",
+        "categoria": "%{v.cat.networking}",
+        "ubicacion": "A3",
+        "stock": 3,
+        "minimo": 2,
+        "busqueda": "%{v.found}",
+        "coste": 6200,
+        "pvp": 8999,
+        "fuente": "UPCitemdb"
+      }
+    },
+    {
+      "ref": "portatil",
+      "collection": "productos",
+      "data": {
+        "codigo": "0196802345678",
+        "nombre": "Portátil 15,6\" i5 16 GB 512 GB",
+        "marca": "Lenovo",
+        "referencia": "82XB00ABSP",
+        "categoria": "%{v.cat.laptops}",
+        "ubicacion": "Escaparate",
+        "stock": 2,
+        "minimo": 1,
+        "busqueda": "%{v.manual}",
+        "coste": 48000,
+        "pvp": 64900
+      }
+    },
+    {
+      "ref": "sinnombre",
+      "collection": "productos",
+      "data": {
+        "codigo": "8436545120034",
+        "categoria": "%{v.cat.other}",
+        "ubicacion": "D1",
+        "stock": 0,
+        "minimo": 0,
+        "busqueda": "%{v.notFound}"
+      }
+    },
+    {
+      "ref": "abierto",
+      "collection": "recuentos",
+      "data": {
+        "nombre": {
+          "es": "Recuento de fin de mes",
+          "gl": "Reconto de fin de mes",
+          "en": "Month-end count"
+        },
+        "zona": {
+          "es": "Tienda",
+          "gl": "Tenda",
+          "en": "Shop floor"
+        },
+        "estado": "%{v.open}"
+      }
+    },
+    {
+      "ref": "cerrado",
+      "collection": "recuentos",
+      "data": {
+        "nombre": {
+          "es": "Recuento del almacén",
+          "gl": "Reconto do almacén",
+          "en": "Stockroom count"
+        },
+        "zona": {
+          "es": "Almacén",
+          "gl": "Almacén",
+          "en": "Stockroom"
+        },
+        "estado": "%{v.closed}",
+        "cerrado": {
+          "$days": -7
+        },
+        "unidades": 41,
+        "diferencias": 2,
+        "valor": -1349
+      }
+    },
+    {
+      "collection": "lineas",
+      "data": {
+        "recuento": {
+          "$ref": "abierto"
+        },
+        "producto": {
+          "$ref": "raton"
+        },
+        "codigo": "5099206027275",
+        "nombre": "Logitech M185 Wireless Mouse",
+        "contado": 13,
+        "teorico": 14,
+        "motivo": "%{v.reason.loss}"
+      }
+    },
+    {
+      "collection": "lineas",
+      "data": {
+        "recuento": {
+          "$ref": "abierto"
+        },
+        "producto": {
+          "$ref": "ssd"
+        },
+        "codigo": "8806092968420",
+        "nombre": "Samsung 980 PRO 1TB NVMe SSD",
+        "contado": 6,
+        "teorico": 6
+      }
+    },
+    {
+      "collection": "lineas",
+      "data": {
+        "recuento": {
+          "$ref": "abierto"
+        },
+        "producto": {
+          "$ref": "cable"
+        },
+        "codigo": "4044951029006",
+        "nombre": "Cable HDMI 2.1 2 m",
+        "contado": 31,
+        "teorico": 30,
+        "motivo": "%{v.reason.entry}"
+      }
+    },
+    {
+      "collection": "lineas",
+      "data": {
+        "recuento": {
+          "$ref": "abierto"
+        },
+        "producto": {
+          "$ref": "teclado"
+        },
+        "codigo": "5099206092808",
+        "nombre": "Logitech K380 Bluetooth Keyboard",
+        "contado": 4,
+        "teorico": 4
+      }
+    },
+    {
+      "collection": "movimientos",
+      "data": {
+        "fecha": {
+          "$days": -7
+        },
+        "producto": {
+          "$ref": "ssd"
+        },
+        "nombre": "Samsung 980 PRO 1TB NVMe SSD",
+        "codigo": "8806092968420",
+        "cambio": -1,
+        "antes": 7,
+        "despues": 6,
+        "motivo": "%{v.reason.damage}",
+        "recuento": {
+          "$ref": "cerrado"
+        }
+      }
+    },
+    {
+      "collection": "movimientos",
+      "data": {
+        "fecha": {
+          "$days": -7
+        },
+        "producto": {
+          "$ref": "router"
+        },
+        "nombre": "TP-Link Archer AX55 router",
+        "codigo": "6935364071783",
+        "cambio": -1,
+        "antes": 4,
+        "despues": 3,
+        "motivo": "%{v.reason.loss}",
+        "recuento": {
+          "$ref": "cerrado"
+        }
+      }
+    }
+  ]
+}
