@@ -28,6 +28,7 @@ Todas traen un asistente que conoce sus datos, con atajos para lo más habitual.
 | Qué vemos | Lo último de tu Jellyfin o tu Plex, con votos para elegir qué ver | Tarea con conexiones opcionales, 1 aviso |
 | Papeles del correo | Los adjuntos de Gmail que cumplen tus reglas, guardados en Paperless-ngx | Tarea con conexiones (Gmail y Paperless), 1 aviso |
 | Vacaciones | Las vacaciones, asuntos propios, permisos, bajas y ausencias de cada persona, con el calendario del equipo por meses y años, los festivos de cada municipio, exportación a .ics, resumen imprimible, envío a Google Calendar, santoral y «un día como hoy» | Código (SDK 1.8), tareas que se conectan a Calendarios Nacionales y a Wikipedia, tarea con conexión opcional a Google Calendar, 3 avisos |
+| Control de stock | Recuentos de inventario de una tienda escaneando códigos de barras o QR con el móvil, regularización del stock con motivos y exportación en CSV o JSON | Código (SDK 1.8), tarea que busca el nombre en Open Products Facts y UPCitemdb, 2 avisos |
 
 ## Añadir el catálogo a tu Trebello
 
