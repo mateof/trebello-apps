@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, normalize } from 'node:path';
 
 export const LOCALES = ['es', 'gl', 'en'];
 export const COLORS = ['violet', 'indigo', 'blue', 'sky', 'teal', 'green', 'lime', 'amber', 'orange', 'rose', 'pink', 'slate'];
@@ -9,8 +9,12 @@ export const APP_ID = /^[a-z0-9]{1,40}$/;
 export const SEMVER = /^\d{1,6}\.\d{1,6}\.\d{1,6}$/;
 export const ICON = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export const PLACEHOLDER = /%\{([a-zA-Z0-9_.-]+)\}/g;
-export const MODULE_BYTES = 64 * 1024;
-export const TOTAL_CODE_BYTES = 256 * 1024;
+export const MODULE_BYTES = 128 * 1024;
+export const TOTAL_CODE_BYTES = 768 * 1024;
+export const DEFINITION_BYTES = 896 * 1024;
+export const MODULE_COUNT = 30;
+export const SHARED_ROOT = 'shared';
+export const SHARED_PREFIX = 'shared:';
 export const SCREENSHOT_BYTES = 1024 * 1024;
 export const SCREENSHOTS_PER_LOCALE = 8;
 export const SCREENSHOT_NAME = /^\d{2}-[a-zA-Z][a-zA-Z0-9_-]{0,63}\.(webp|png|jpe?g)$/;
@@ -41,6 +45,36 @@ export function loadApp(id, root = 'apps') {
     definition: readJson(join(dir, 'definition.json')),
     rules: existsSync(rulesPath) ? readJson(rulesPath) : [],
   };
+}
+
+export function modulePath(entry, file) {
+  if (!file.startsWith(SHARED_PREFIX)) return join(entry.dir, file);
+  const inside = normalize(file.slice(SHARED_PREFIX.length));
+  if (inside.startsWith('..') || inside.startsWith('/')) throw new Error(`${file} leaves the shared folder`);
+  return join(SHARED_ROOT, inside);
+}
+
+export function sharedTexts(folder, locale) {
+  return readJson(join(modulePath({ dir: '' }, folder), `${locale}.json`));
+}
+
+export function uiTexts(entry, module, locale) {
+  const folders = Array.isArray(module.strings) ? module.strings : [];
+  return Object.assign({}, ...folders.map((folder) => sharedTexts(folder, locale)), entry.i18n[locale].ui ?? {});
+}
+
+export function moduleSource(entry, module, locale) {
+  const body = readFileSync(modulePath(entry, module.file), 'utf8');
+  return `${module.strings ? `const T = ${JSON.stringify(uiTexts(entry, module, locale))};\n` : ''}${body}`;
+}
+
+export function sharedPaths(entry) {
+  const used = new Set();
+  for (const module of entry.definition.code ?? []) {
+    if (module.file?.startsWith(SHARED_PREFIX)) used.add(modulePath(entry, module.file));
+    for (const folder of Array.isArray(module.strings) ? module.strings : []) used.add(modulePath(entry, folder));
+  }
+  return [...used].sort();
 }
 
 export function screenshotsOf(dir, locale) {
@@ -76,9 +110,9 @@ export function translate(value, texts, where) {
   return value;
 }
 
-export function lastChange(path, exclude = []) {
+export function lastChange(paths, exclude = []) {
   try {
-    const seconds = execFileSync('git', ['log', '-1', '--format=%ct', '--', path, ...exclude.map((item) => `:(exclude)${item}`)], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    const seconds = execFileSync('git', ['log', '-1', '--format=%ct', '--', ...[paths].flat(), ...exclude.map((item) => `:(exclude)${item}`)], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
     return seconds ? Number(seconds) * 1000 : null;
   } catch {
     return null;

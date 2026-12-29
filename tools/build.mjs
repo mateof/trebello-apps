@@ -2,7 +2,7 @@ import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'no
 import { join } from 'node:path';
 import { canonicalJson, fingerprintOf, generatePair, keyIdOf, publicKeyFromPem, sha256Hex, signValue } from './lib.mjs';
 import { imageInfo } from './images.mjs';
-import { appIds, lastChange, loadApp, readJson, screenshotsOf, translate } from './source.mjs';
+import { appIds, lastChange, loadApp, moduleSource, readJson, screenshotsOf, sharedPaths, translate } from './source.mjs';
 
 const args = process.argv.slice(2);
 const out = args.includes('--out') ? args[args.indexOf('--out') + 1] : 'dist';
@@ -27,13 +27,10 @@ const config = readJson('catalog.config.json');
 rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, 'packages'), { recursive: true });
 
-function codeOf(source, locale, dir) {
-  return (source.code ?? []).map((module) => {
+function codeOf(entry, code, locale) {
+  return (code ?? []).map((module) => {
     const { file, strings, ...rest } = module;
-    if (!file) return rest;
-    const body = readFileSync(join(dir, file), 'utf8');
-    const prefix = strings ? `const T = ${JSON.stringify(source.ui ?? {})};\n` : '';
-    return { ...rest, source: `${prefix}${body}` };
+    return file ? { ...rest, source: moduleSource(entry, module, locale) } : rest;
   });
 }
 
@@ -60,7 +57,7 @@ let generatedAt = 0;
 for (const id of appIds()) {
   const entry = loadApp(id);
   const { app } = entry;
-  const updatedAt = lastChange(entry.dir, [join(entry.dir, 'tests')]) ?? Date.now();
+  const updatedAt = lastChange([entry.dir, ...sharedPaths(entry)], [join(entry.dir, 'tests')]) ?? Date.now();
   generatedAt = Math.max(generatedAt, updatedAt);
   const packages = {};
   const screenshots = [];
@@ -76,7 +73,7 @@ for (const id of appIds()) {
       description: texts.summary,
       icon: app.icon,
       color: app.color,
-      code: codeOf({ code: raw.code, ui: texts.ui }, locale, entry.dir),
+      code: codeOf(entry, raw.code, locale),
       ...(app.sdk ? { sdk: app.sdk } : {}),
     };
     if (!definition.code.length) delete definition.code;

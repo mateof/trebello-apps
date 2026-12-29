@@ -73,6 +73,7 @@ apps/<id>/
   sample.json       datos de ejemplo y vistas que se fotografían (opcional)
   tests/*.spec.mjs  pruebas propias de la app (no cuentan como cambio de versión)
   screenshots/es/   capturas NN-<vista>.jpg|png|webp de cada idioma, hasta 8 y 1 MiB cada una
+shared/             código que comparten varias apps (los juegos multijugador)
 catalog.config.json nombre y descripción del catálogo
 keys/catalog.pub.json clave pública con la que se firma todo
 tools/              comprobación, construcción y firma, sin dependencias
@@ -84,7 +85,9 @@ tests/              pruebas de todas las apps con Playwright y un Trebello desec
 - Un módulo de código con `"strings": true` recibe arriba `const T = {...}` con los textos de `ui` de su idioma.
 - `agent` en `definition.json` es el asistente de la app: `instructions` en inglés para el modelo (para qué sirve, colecciones y campos por su nombre, acciones que usar, qué confirmar), y `description` y las `label` y `prompt` de cada `skills` como `%{agent.*}`, traducidos en cada idioma. `tools` dice si puede leer (`read`) o también escribir (`write`) con los permisos de la persona.
 - La descripción admite títulos (`## `), listas (`- `) y negritas (`**...**`). El pie de cada captura es la etiqueta de su vista, o el texto de `shots.<vista>` del idioma.
-- Un módulo no puede pasar de 64 KiB. Si el código es más grande, se reparte en varios módulos y la vista los junta con `include`, como hace Viajes.
+- Un módulo no puede pasar de 128 KiB, todo el código de una app de 768 KiB en un máximo de 30 módulos, y la definición con su código de 896 KiB. Si el código es más grande, se reparte en varios módulos y la vista los junta con `include`, como hace Viajes.
+- Un módulo puede venir de `shared/`: `"file": "shared:juegos/mesa.js"`. Se copia entero en cada app que lo usa, así que cuenta en su tamaño, y si cambia hay que subir la versión de esas apps. Con `"strings": ["shared:juegos/i18n"]` recibe los textos de esa carpeta y encima los de `ui` de la app.
+- El armazón de los juegos multijugador (salas, partida, efectos, baraja) está explicado en [`shared/juegos/LEEME.md`](shared/juegos/LEEME.md). `npm run juegos` abre un banco de pruebas con varias personas en la misma página, sin Trebello.
 
 ## Comprobar y construir
 
