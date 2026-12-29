@@ -6,6 +6,7 @@ Contrato entre los módulos `reglas-*.js` y la interfaz. Cada juego es un módul
 | --- | --- | --- | --- |
 | `brisca` | `reglas-brisca` | 2, 3, 4 | con 4 |
 | `tute` | `reglas-tute` | 2, 4 | con 4 |
+| `subastado` | `reglas-subastado` | 3, 4 | con 4, opcional |
 | `mus` | `reglas-mus` | 2, 4 | con 4 |
 | `escoba` | `reglas-escoba` | 2, 3, 4 | con 4, opcional |
 | `chinchon` | `reglas-chinchon` | 2 a 6 | no |
@@ -19,6 +20,12 @@ Contrato entre los módulos `reglas-*.js` y la interfaz. Cada juego es un módul
 
 **Bandos.** `side` es el índice que usan todos los marcadores por bando (`points`, `score`, `stones`, `wins`, `totals`). Por parejas hay dos bandos: 0 (asientos 0 y 2) y 1 (asientos 1 y 3). Sin parejas, `side` es el asiento.
 
+**Parejas.** Todos los juegos lo dicen igual en la vista:
+
+- `teams`: `true` si esta partida va por parejas.
+- `sides`: asientos de cada bando, con `side` como índice. `[[0, 2], [1, 3]]` por parejas y `[[0], [1], [2]]` cada uno por su cuenta.
+- `players[].side`: bando del asiento. `players[].partner`: asiento de su pareja, o `null`.
+
 **Orden.** Se juega de cada asiento al siguiente (`asiento + 1`). `dealer` es quien reparte y sale el siguiente, salvo que el juego diga otra cosa.
 
 **Opciones.** Lo que falte o no valga se sustituye por el valor por defecto, sin error. `view.options` trae las que valen.
@@ -30,8 +37,8 @@ Contrato entre los módulos `reglas-*.js` y la interfaz. Cada juego es un módul
   game, phase, round,          // phase: 'play' | 'between' | 'over' o las propias del juego
   dealer, order,               // order: asientos que juegan esta mano
   me, turn,                    // me: asiento de quien mira o null; turn: quién puede actuar
-  teams, options,
-  players: [{ seat, side, cards, left, out, ...propio }],   // cards: número de cartas en la mano
+  teams, sides, options,
+  players: [{ seat, side, partner, cards, left, out, ...propio }],   // cards: número de cartas en la mano
   hand,                        // mis cartas, por palo y número ([] para quien solo mira)
   legal,                       // acciones que puedo mandar ahora ([] si no me toca)
   ...propio del juego,
@@ -48,7 +55,7 @@ Contrato entre los módulos `reglas-*.js` y la interfaz. Cada juego es un módul
 
 Cada elemento de `legal` se puede mandar tal cual. Los campos de más (`value`, `takes`, `points`, `kind`, `sweep`) son informativos y se ignoran. Dos formas piden completar un dato:
 
-- `amount: { min, max }`: manda `amount` como entero dentro del rango.
+- `amount: { min, max, step? }`: manda `amount` como entero dentro del rango. Con `step`, solo valen `min`, `min + step`, `min + 2 * step`...
 - `choose: { min, max }`: manda `cards` con ese número de cartas de tu mano.
 
 **Entre manos** (`phase: 'between'`) la única acción es `{ type: 'continue' }`. Vale con que la mande uno cualquiera. Si nadie lo hace, sigue sola a los 20 segundos.
@@ -81,7 +88,7 @@ Cada elemento de `legal` se puede mandar tal cual. Los campos de más (`value`, 
 
 - `timeout` hace una jugada legal prudente: la carta más barata, no apostar, no querer, plantarse. Entre manos, sigue.
 - Por parejas o con dos jugadores, quien se va pierde y su pareja también (`reason: 'abandoned'`).
-- Con más jugadores la partida sigue. Las cartas de quien se fue se juegan solas hasta el final de la mano y en la siguiente ya no recibe. En el chinchón sus cartas van al fondo del mazo en el acto. Quien se fue no puede ganar. Si queda uno, gana.
+- Con más jugadores la partida sigue. Las cartas de quien se fue se juegan solas hasta el final de la mano y en la siguiente ya no recibe. En el chinchón sus cartas van al fondo del mazo en el acto. Quien se fue no puede ganar. Si queda uno, gana. El subastado necesita tres: si quedan dos, se acaba la mano y gana quien vaya por delante.
 
 `reason` puede ser `finished`, `abandoned`, `tute`, `chinchon` o `hand_limit`.
 
@@ -128,6 +135,43 @@ Cada elemento de `legal` se puede mandar tal cual. Los campos de más (`value`, 
 **Errores.** `must_follow`, `cannot_meld`, `cannot_swap`.
 
 **Para jugadores.** Con dos se reparten ocho cartas y se roba tras cada baza; con cuatro, diez a cada uno y no se roba. Orden y valor de las cartas, como en la brisca. Mientras quedan cartas por robar puedes echar lo que quieras. Sin mazo hay que seguir el palo y superar la carta más alta si puedes. Si no tienes el palo, hay que echar triunfo y superar el que haya; si no puedes superarlo, echa cualquiera. Tras ganar una baza tu bando puede cantar rey y caballo del mismo palo: 40 en triunfos y 20 en los demás, un cante por baza. La última baza vale 10 más. Gana el primero que llega a 101. Cuatro reyes o cuatro caballos son tute.
+
+## Subastado
+
+**Opciones**
+
+| Clave | Valores | Por defecto | Qué es |
+| --- | --- | --- | --- |
+| `pairs` | `true`, `false` | `true` | con 4, por parejas; si no, juegan tres y quien reparte descansa |
+| `target` | 300, 500, 1000 | 500 | puntos para ganar la partida |
+| `minimum` | 50, 60, 70, 80 | 60 | puja mínima |
+| `step` | 5, 10 | 10 | incremento de las pujas |
+| `allPass` | `redeal`, `last` | `redeal` | si todos pasan se reparte otra vez, o el último está obligado a la mínima |
+| `lead` | `mano`, `bidder` | `mano` | quién sale: la mano o quien ganó la subasta |
+
+El tope de la puja es 230: 120 de las cartas, 10 de últimas y 100 de cantes.
+
+**Fases.** `auction`, `trump`, `play`, `between`, `over`.
+
+**Vista**
+- `auction: { history: [{ seat, amount | null }], passed, next, forced, redeals }`. `amount: null` es pasar; `passed` va por asiento; `next` es `{ min, max, step }` durante la subasta y `null` después; `forced` indica que quien habla no puede pasar.
+- `contract: { seat, side, bid, needs } | null`. Durante la subasta es la puja más alta; después, la que se juega. `needs` son los puntos que le faltan.
+- `trump: { suit, seat, card: null } | null`: `null` hasta que se elige. `seat` es quien lo eligió; no hay carta de muestra.
+- `trick`, `lastTrick`, `tricks` como en la brisca; `points` de la mano por bando, con cantes; `melds: [{ seat, meld, value }]`; `score`, `target`.
+- `first` (la mano), `resting` (quien descansa o `null`), `removed` (los doses cuando juegan tres).
+- En `players`: `points`, `tricks`, `score`, `passed`, `resting`, `bidder` (va con la puja actual: los dos de la pareja).
+
+`last`: `{ contract: { seat, side, bid, made, points }, trump: palo, rows: [{ side, cards, melds, last, points, added }], melds, lastTrick, totals }`. En `rows`, `cards + melds + last = points` y `added` es lo que se apunta, que puede ser negativo.
+
+**Acciones.** `{ type: 'bid', amount }`, `{ type: 'pass' }`, `{ type: 'trump', suit }`, `{ type: 'play', card }`, `{ type: 'meld', meld }` con `meld` en `o`, `c`, `e`, `b`.
+
+**Eventos.** `bet { seat, amount }`, `pass { seat }`, `redeal { redeals }` (todos pasan; le sigue un `round`), `contract { seat, side, bid }`, `trump { suit, seat, card: null }`, `declare { seat, meld, value }` (`meld: 'last'` son las diez de últimas).
+
+**Errores.** `bad_amount`, `must_bid`, `bad_suit`, `must_follow`, `cannot_meld`.
+
+**Para jugadores.** Con cuatro se juega por parejas, con diez cartas cada uno. Por turnos, cada uno sube la puja o pasa, y quien pasa ya no vuelve. La puja son los puntos que tu pareja se compromete a hacer. Quien gana la subasta elige triunfo y sale la mano. Las cartas valen y se juegan como en el tute: hay que seguir el palo, superar si puedes y echar triunfo si no tienes. Cuentan las bazas, los cantes (40 en triunfos y 20 en los demás, uno por baza ganada) y 10 por la última baza. Si la pareja llega a su puja, se apunta todo lo que hizo; si no, se le resta la puja. La otra pareja siempre se apunta lo suyo. Gana la primera que llega a la meta; si llegan las dos, la que tenga más.
+
+Con tres se quitan los doses, se reparten doce cartas y quien gana la subasta juega solo contra los otros dos. Solo canta él. Si llega, se apunta lo que hizo; si no, se le resta la puja y se la apunta cada rival. Si todos pasan se reparte de nuevo, y a la tercera vez seguida el último en hablar está obligado a pujar. A las 40 manos gana quien vaya por delante.
 
 ## Mus
 

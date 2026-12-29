@@ -27,10 +27,8 @@
   function meldsOf(state, seat) {
     if (state.turn !== seat || state.meldSide !== B.sideOf(state, seat)) return [];
     const holds = (card) => state.hands[seat].includes(card);
-    const pairs = B.SUITS.filter((suit) => holds(suit + 12) && holds(suit + 11) && !state.melds.some((meld) => meld.meld === suit))
-      .map((suit) => ({ meld: suit, value: suit === state.trump.suit ? 40 : 20 }));
     const fours = state.options.tute === 'off' ? [] : Object.keys(FOURS).filter((name) => B.SUITS.every((suit) => holds(suit + FOURS[name]))).map((meld) => ({ meld, value: 0 }));
-    return fours.concat(pairs);
+    return fours.concat(B.pairMelds(state, seat));
   }
 
   const playable = (state, seat) => (state.stock.length ? state.hands[seat].slice() : B.playable(state.hands[seat], state.trick, state.trump.suit, true));

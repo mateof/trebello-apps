@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { checkCards, checkSecrets, checkTable, chooseMove, code, GAMES, randomFrom, randomMove, randomOptions, rules, seated } from './mesa.mjs';
+import { checkCards, checkSecrets, checkTable, chooseMove, code, fullDeck, GAMES, randomFrom, randomMove, randomOptions, rules, seated } from './mesa.mjs';
 
 const WATCHED = { chinchon: 5 };
 const FAST = { chinchon: 100 };
@@ -9,6 +9,7 @@ const GARBAGE = [
   { type: 'discard' }, { type: 'discard', card: 'length' }, { type: 'discard', cards: 'o1' }, { type: 'discard', cards: [null] }, { type: 'discard', cards: [{}] }, { type: 'discard', cards: [] },
   { type: 'bet', amount: '5' }, { type: 'bet', amount: 1.5 }, { type: 'bet', amount: -3 }, { type: 'bet', amount: 1e9 }, { type: 'bet', amount: null }, { type: 'raise', amount: {} },
   { type: 'bid', tricks: -1 }, { type: 'bid', tricks: '0' }, { type: 'bid', tricks: 99 }, { type: 'draw' }, { type: 'draw', from: 'constructor' }, { type: 'close' }, { type: 'close', card: 'constructor' },
+  { type: 'bid' }, { type: 'bid', amount: '60' }, { type: 'bid', amount: 61.5 }, { type: 'bid', amount: 1e9 }, { type: 'trump' }, { type: 'trump', suit: 'constructor' }, { type: 'trump', suit: ['o'] },
   { type: 'meld' }, { type: 'meld', meld: 'constructor' }, { type: 'meld', meld: '__proto__' },
 ];
 
@@ -87,8 +88,8 @@ for (const [game, sizes] of Object.entries(GAMES)) {
       for (let step = 0; step < 60 && !table.result(); step += 1) {
         const [seat] = table.turn();
         const before = JSON.stringify(table.state);
-        const wrong = { play: ['o1', 'c1'].find((card) => !table.state.hands[seat].includes(card)) ?? 'e1' };
-        for (const action of [...GARBAGE, { type: 'play', card: wrong.play }]) expect(code(() => table.act(seat, action)), JSON.stringify(action)).toMatch(/^[a-z0-9_]{1,40}$/);
+        const foreign = fullDeck(table.state).find((card) => !table.state.hands[seat].includes(card));
+        for (const action of [...GARBAGE, { type: 'play', card: foreign }]) expect(code(() => table.act(seat, action)), JSON.stringify(action)).toMatch(/^[a-z0-9_]{1,40}$/);
         const idle = Array.from({ length: seats }, (_, other) => other).find((other) => !table.turn().includes(other));
         if (idle !== undefined) expect(code(() => table.rules.act(table.state, { type: 'play', card: 'o1' }, table.context(idle, true)))).toBe('not_your_turn');
         expect(JSON.stringify(table.state)).toBe(before);

@@ -155,6 +155,12 @@ var Baraja = (function () {
     }
   }
 
+  function pairMelds(state, seat) {
+    const holds = (card) => state.hands[seat].includes(card);
+    return SUITS.filter((suit) => holds(suit + 12) && holds(suit + 11) && !state.melds.some((meld) => meld.meld === suit))
+      .map((suit) => ({ meld: suit, value: suit === state.trump.suit ? 40 : 20 }));
+  }
+
   function swapCard(state, seat, mode) {
     if (mode === 'none' || !state.stock.length || state.trick.length || !state.lastTrick || state.turn !== seat) return null;
     const { suit, card } = state.trump;
@@ -200,7 +206,7 @@ var Baraja = (function () {
 
     function perform(state, seat, action, ctx, emit) {
       if (!own(spec.actions, action.type)) throw illegal('unknown_action');
-      spec.actions[action.type](state, seat, action, ctx, emit);
+      spec.actions[action.type](state, seat, action, ctx, emit, nextHand);
     }
 
     function playAbsent(state, ctx, emit) {
@@ -275,7 +281,8 @@ var Baraja = (function () {
           finish(state, emit, sides, spec.scores(state), 'abandoned');
           return { state, events };
         }
-        if (spec.leave && state.phase !== 'between') spec.leave(state, seat, ctx, emit);
+        const leaving = state.phase === 'between' ? spec.leaveBetween : spec.leave;
+        if (leaving) leaving(state, seat, ctx, emit);
         playAbsent(state, ctx, emit);
         return { state, events };
       },
@@ -299,10 +306,12 @@ var Baraja = (function () {
           me,
           turn,
           teams: state.teams,
+          sides: perSide(state).map((_, side) => seatsOf(state, side)),
           options: state.options,
           players: each(state.seats, (other) => ({
             seat: other,
             side: sideOf(state, other),
+            partner: state.teams ? (other + 2) % 4 : null,
             cards: state.hands[other].length,
             left: state.left[other],
             out: state.out[other],
@@ -320,6 +329,6 @@ var Baraja = (function () {
 
   return {
     SUITS, RANKS, own, isObject, suitOf, rankOf, isJoker, sum, power, points, each, deck, bySuit, after, from, present, sideOf, seatsOf, sidesIn, perSide, bySeat,
-    finish, leaders, closeHand, heldCard, without, dealHands, winning, playable, cheapest, layTrick, resetTricks, drawAround, swapCard, doSwap, trickView, define,
+    finish, leaders, closeHand, heldCard, without, dealHands, winning, playable, cheapest, layTrick, resetTricks, drawAround, pairMelds, swapCard, doSwap, trickView, define,
   };
 })();

@@ -10,6 +10,7 @@ const CARD = /"([oceb](?:1[0-2]|[1-9])|j[12])"/g;
 export const GAMES = {
   brisca: [2, 3, 4],
   tute: [2, 4],
+  subastado: [3, 4],
   mus: [2, 4],
   escoba: [2, 3, 4],
   chinchon: [2, 3, 4, 5, 6],
@@ -43,6 +44,7 @@ export const typed = (table, type) => table.events.filter((event) => event.type 
 
 export function expand(option, hand, random) {
   if (option.type === 'discard' && option.choose) return { type: 'discard', cards: random.shuffle(hand).slice(0, 1 + random.int(option.choose.max)) };
+  if (option.amount?.step) return { type: option.type, amount: option.amount.min + option.amount.step * (random.int(4) ? 0 : random.int((option.amount.max - option.amount.min) / option.amount.step + 1)) };
   if (option.amount?.min) return { type: option.type, amount: option.amount.min + (random.int(4) ? 0 : random.int(option.amount.max - option.amount.min + 1)) };
   return option;
 }
@@ -116,7 +118,7 @@ export function fullDeck({ options }) {
 
 export function randomOptions(game, seats, random) {
   const wild = {
-    wins: [1, 2, 3], swap: ['none', 'seven', 'seven_two'], mode: ['points', 'hands'], tute: ['match', 'game', 'off'], kings: [4, 8], stones: [30, 40], target: [15, 21], pairs: [true, false],
+    wins: [1, 2, 3], swap: ['none', 'seven', 'seven_two'], mode: ['points', 'hands'], tute: ['match', 'game', 'off'], kings: [4, 8], stones: [30, 40], target: [15, 21, 300, 500, 1000], minimum: [50, 60, 70, 80], step: [5, 10], allPass: ['redeal', 'last'], lead: ['mano', 'bidder'], pairs: [true, false],
     seventy: ['sevens', 'primiera'], handSweep: [true, false], forced: [true, false], deck: [40, 48], jokers: [0, 1, 2], closeAt: [0, 3, 5], limit: [50, 100], reentry: [true, false],
     layOff: [true, false], chinchon: ['win', 'minus25', 'minus50'], hands: [1, 3, 5], scoring: ['cards', 'points'], chips: [50, 100, 200], maxBet: [5, 10, 20], laps: [1, 2, 3], bank: ['rotate', 'seven'],
     top: [5, 8, 'max'], down: [true, false], hook: [true, false], strict: [true, false],
