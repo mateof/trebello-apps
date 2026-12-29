@@ -1,0 +1,482 @@
+{
+  "collections": {
+    "resultados": {
+      "label": "%{c.results}",
+      "titleField": "nombre",
+      "order": "-fecha",
+      "fields": {
+        "juego": {
+          "type": "string",
+          "label": "%{f.game}"
+        },
+        "persona": {
+          "type": "string",
+          "label": "%{f.person}",
+          "format": "person"
+        },
+        "nombre": {
+          "type": "string",
+          "label": "%{f.name}"
+        },
+        "ganada": {
+          "type": "boolean",
+          "label": "%{f.won}"
+        },
+        "empate": {
+          "type": "boolean",
+          "label": "%{f.drawn}"
+        },
+        "puntos": {
+          "type": "integer",
+          "label": "%{f.score}"
+        },
+        "jugadores": {
+          "type": "integer",
+          "label": "%{f.players}"
+        },
+        "fecha": {
+          "type": "datetime",
+          "label": "%{f.date}"
+        },
+        "sala": {
+          "type": "string",
+          "label": "%{f.room}",
+          "hidden": true
+        }
+      }
+    }
+  },
+  "views": [
+    {
+      "id": "jugar",
+      "type": "custom",
+      "label": "%{v.play}",
+      "icon": "play",
+      "module": "inicio",
+      "include": [
+        "nucleo",
+        "efectos",
+        "portadas-tablero",
+        "mesa-estilos",
+        "mesa",
+        "juego-ajedrez",
+        "juego-damas",
+        "juego-flota",
+        "juego-cuatro",
+        "juego-reversi",
+        "juego-parchis",
+        "juego-oca",
+        "juego-domino",
+        "juego-backgammon",
+        "juego-molino"
+      ]
+    },
+    {
+      "id": "resultados",
+      "type": "table",
+      "label": "%{v.results}",
+      "icon": "trophy",
+      "collection": "resultados",
+      "columns": [
+        "fecha",
+        "juego",
+        "nombre",
+        "ganada",
+        "puntos"
+      ]
+    }
+  ],
+  "card": {
+    "kind": "count",
+    "collection": "resultados",
+    "label": "%{card}"
+  },
+  "roles": {
+    "jugador": {
+      "label": "%{roles.player}",
+      "description": "%{roles.player.hint}",
+      "icon": "gamepad-2",
+      "color": "amber",
+      "collections": {
+        "resultados": {
+          "read": "all"
+        }
+      },
+      "views": "*"
+    }
+  },
+  "rooms": {
+    "guests": true,
+    "games": [
+      {
+        "id": "ajedrez",
+        "name": "%{g.ajedrez}",
+        "description": "%{g.ajedrez.d}",
+        "icon": "dices",
+        "module": "reglas-ajedrez",
+        "include": [
+          "reglas-comun"
+        ],
+        "minPlayers": 2,
+        "maxPlayers": 2,
+        "turnSeconds": [
+          0,
+          30,
+          60,
+          120
+        ],
+        "spectators": true
+      },
+      {
+        "id": "damas",
+        "name": "%{g.damas}",
+        "description": "%{g.damas.d}",
+        "icon": "dices",
+        "module": "reglas-damas",
+        "include": [
+          "reglas-comun"
+        ],
+        "minPlayers": 2,
+        "maxPlayers": 2,
+        "turnSeconds": [
+          0,
+          30,
+          60,
+          120
+        ],
+        "spectators": true
+      },
+      {
+        "id": "flota",
+        "name": "%{g.flota}",
+        "description": "%{g.flota.d}",
+        "icon": "dices",
+        "module": "reglas-flota",
+        "include": [
+          "reglas-comun"
+        ],
+        "minPlayers": 2,
+        "maxPlayers": 2,
+        "turnSeconds": [
+          0,
+          30,
+          60,
+          120
+        ],
+        "spectators": true
+      },
+      {
+        "id": "cuatro",
+        "name": "%{g.cuatro}",
+        "description": "%{g.cuatro.d}",
+        "icon": "dices",
+        "module": "reglas-cuatro",
+        "include": [
+          "reglas-comun"
+        ],
+        "minPlayers": 2,
+        "maxPlayers": 2,
+        "turnSeconds": [
+          0,
+          30,
+          60,
+          120
+        ],
+        "spectators": true
+      },
+      {
+        "id": "reversi",
+        "name": "%{g.reversi}",
+        "description": "%{g.reversi.d}",
+        "icon": "dices",
+        "module": "reglas-reversi",
+        "include": [
+          "reglas-comun"
+        ],
+        "minPlayers": 2,
+        "maxPlayers": 2,
+        "turnSeconds": [
+          0,
+          30,
+          60,
+          120
+        ],
+        "spectators": true
+      },
+      {
+        "id": "parchis",
+        "name": "%{g.parchis}",
+        "description": "%{g.parchis.d}",
+        "icon": "dices",
+        "module": "reglas-parchis",
+        "include": [
+          "reglas-comun"
+        ],
+        "minPlayers": 2,
+        "maxPlayers": 4,
+        "turnSeconds": [
+          60,
+          30,
+          120,
+          0
+        ],
+        "spectators": true
+      },
+      {
+        "id": "oca",
+        "name": "%{g.oca}",
+        "description": "%{g.oca.d}",
+        "icon": "dices",
+        "module": "reglas-oca",
+        "include": [
+          "reglas-comun"
+        ],
+        "minPlayers": 2,
+        "maxPlayers": 6,
+        "turnSeconds": [
+          60,
+          30,
+          120,
+          0
+        ],
+        "spectators": true
+      },
+      {
+        "id": "domino",
+        "name": "%{g.domino}",
+        "description": "%{g.domino.d}",
+        "icon": "dices",
+        "module": "reglas-domino",
+        "include": [
+          "reglas-comun"
+        ],
+        "minPlayers": 2,
+        "maxPlayers": 4,
+        "turnSeconds": [
+          60,
+          30,
+          120,
+          0
+        ],
+        "spectators": true
+      },
+      {
+        "id": "backgammon",
+        "name": "%{g.backgammon}",
+        "description": "%{g.backgammon.d}",
+        "icon": "dices",
+        "module": "reglas-backgammon",
+        "include": [
+          "reglas-comun"
+        ],
+        "minPlayers": 2,
+        "maxPlayers": 2,
+        "turnSeconds": [
+          0,
+          30,
+          60,
+          120
+        ],
+        "spectators": true
+      },
+      {
+        "id": "molino",
+        "name": "%{g.molino}",
+        "description": "%{g.molino.d}",
+        "icon": "dices",
+        "module": "reglas-molino",
+        "include": [
+          "reglas-comun"
+        ],
+        "minPlayers": 2,
+        "maxPlayers": 2,
+        "turnSeconds": [
+          0,
+          30,
+          60,
+          120
+        ],
+        "spectators": true
+      }
+    ],
+    "results": {
+      "collection": "resultados",
+      "fields": {
+        "game": "juego",
+        "person": "persona",
+        "name": "nombre",
+        "won": "ganada",
+        "drawn": "empate",
+        "score": "puntos",
+        "players": "jugadores",
+        "finishedAt": "fecha",
+        "room": "sala"
+      }
+    }
+  },
+  "agent": {
+    "description": "%{agent.description}",
+    "instructions": "Multiplayer games: ajedrez, damas, flota, cuatro, reversi, parchis, oca, domino, backgammon, molino. People play in live rooms that this assistant cannot see, join or change.\nresultados holds one record per person and finished game: juego (game id), persona, nombre, ganada, empate, puntos, jugadores, fecha, sala. The server writes it: never create, change or delete it.\nA defeat has ganada and empate both false. Matches with guests are not recorded, so never treat the list as every game played.\npuntos means something different in each game: never add or compare points across games.\nWhen you explain rules, follow the most common Spanish rules and say that the options of the table can change them.\nfecha is epoch milliseconds. Speak to the person in their local time and language.",
+    "skills": [
+      {
+        "id": "ranking",
+        "label": "%{agent.skill.ranking.label}",
+        "prompt": "%{agent.skill.ranking.prompt}",
+        "icon": "trophy"
+      },
+      {
+        "id": "rules",
+        "label": "%{agent.skill.rules.label}",
+        "prompt": "%{agent.skill.rules.prompt}",
+        "icon": "book-open"
+      },
+      {
+        "id": "mine",
+        "label": "%{agent.skill.mine.label}",
+        "prompt": "%{agent.skill.mine.prompt}",
+        "icon": "history"
+      }
+    ],
+    "tools": "read"
+  },
+  "code": [
+    {
+      "id": "nucleo",
+      "name": "nucleo",
+      "file": "shared:juegos/nucleo.js",
+      "strings": [
+        "shared:juegos/i18n"
+      ]
+    },
+    {
+      "id": "efectos",
+      "name": "efectos",
+      "file": "shared:juegos/efectos.js"
+    },
+    {
+      "id": "portadas-tablero",
+      "name": "portadas-tablero",
+      "file": "shared:juegos/portadas-tablero.js"
+    },
+    {
+      "id": "mesa-estilos",
+      "name": "mesa-estilos",
+      "file": "shared:juegos/mesa-estilos.js"
+    },
+    {
+      "id": "mesa",
+      "name": "mesa",
+      "file": "shared:juegos/mesa.js"
+    },
+    {
+      "id": "juego-ajedrez",
+      "name": "ajedrez",
+      "file": "code/juego-ajedrez.js"
+    },
+    {
+      "id": "juego-damas",
+      "name": "damas",
+      "file": "code/juego-damas.js"
+    },
+    {
+      "id": "juego-flota",
+      "name": "flota",
+      "file": "code/juego-flota.js"
+    },
+    {
+      "id": "juego-cuatro",
+      "name": "cuatro",
+      "file": "code/juego-cuatro.js"
+    },
+    {
+      "id": "juego-reversi",
+      "name": "reversi",
+      "file": "code/juego-reversi.js"
+    },
+    {
+      "id": "juego-parchis",
+      "name": "parchis",
+      "file": "code/juego-parchis.js"
+    },
+    {
+      "id": "juego-oca",
+      "name": "oca",
+      "file": "code/juego-oca.js"
+    },
+    {
+      "id": "juego-domino",
+      "name": "domino",
+      "file": "code/juego-domino.js"
+    },
+    {
+      "id": "juego-backgammon",
+      "name": "backgammon",
+      "file": "code/juego-backgammon.js"
+    },
+    {
+      "id": "juego-molino",
+      "name": "molino",
+      "file": "code/juego-molino.js"
+    },
+    {
+      "id": "inicio",
+      "name": "inicio",
+      "file": "code/inicio.js"
+    },
+    {
+      "id": "reglas-comun",
+      "name": "reglas-comun",
+      "file": "code/reglas-comun.js"
+    },
+    {
+      "id": "reglas-ajedrez",
+      "name": "reglas-ajedrez",
+      "file": "code/reglas-ajedrez.js"
+    },
+    {
+      "id": "reglas-damas",
+      "name": "reglas-damas",
+      "file": "code/reglas-damas.js"
+    },
+    {
+      "id": "reglas-flota",
+      "name": "reglas-flota",
+      "file": "code/reglas-flota.js"
+    },
+    {
+      "id": "reglas-cuatro",
+      "name": "reglas-cuatro",
+      "file": "code/reglas-cuatro.js"
+    },
+    {
+      "id": "reglas-reversi",
+      "name": "reglas-reversi",
+      "file": "code/reglas-reversi.js"
+    },
+    {
+      "id": "reglas-parchis",
+      "name": "reglas-parchis",
+      "file": "code/reglas-parchis.js"
+    },
+    {
+      "id": "reglas-oca",
+      "name": "reglas-oca",
+      "file": "code/reglas-oca.js"
+    },
+    {
+      "id": "reglas-domino",
+      "name": "reglas-domino",
+      "file": "code/reglas-domino.js"
+    },
+    {
+      "id": "reglas-backgammon",
+      "name": "reglas-backgammon",
+      "file": "code/reglas-backgammon.js"
+    },
+    {
+      "id": "reglas-molino",
+      "name": "reglas-molino",
+      "file": "code/reglas-molino.js"
+    }
+  ]
+}

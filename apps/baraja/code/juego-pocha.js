@@ -1,0 +1,1 @@
+Mesa.registrar('pocha', {});

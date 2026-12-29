@@ -1,0 +1,16 @@
+{
+  "id": "tablero",
+  "release": "1.0.0",
+  "minTrebello": "0.35.0",
+  "sdk": "1.11",
+  "type": "custom",
+  "icon": "dices",
+  "color": "amber",
+  "category": "organize",
+  "tags": [
+    "juegos",
+    "ajedrez",
+    "tablero",
+    "multijugador"
+  ]
+}

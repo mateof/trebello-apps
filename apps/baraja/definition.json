@@ -1,0 +1,470 @@
+{
+  "collections": {
+    "resultados": {
+      "label": "%{c.results}",
+      "titleField": "nombre",
+      "order": "-fecha",
+      "fields": {
+        "juego": {
+          "type": "string",
+          "label": "%{f.game}"
+        },
+        "persona": {
+          "type": "string",
+          "label": "%{f.person}",
+          "format": "person"
+        },
+        "nombre": {
+          "type": "string",
+          "label": "%{f.name}"
+        },
+        "ganada": {
+          "type": "boolean",
+          "label": "%{f.won}"
+        },
+        "empate": {
+          "type": "boolean",
+          "label": "%{f.drawn}"
+        },
+        "puntos": {
+          "type": "integer",
+          "label": "%{f.score}"
+        },
+        "jugadores": {
+          "type": "integer",
+          "label": "%{f.players}"
+        },
+        "fecha": {
+          "type": "datetime",
+          "label": "%{f.date}"
+        },
+        "sala": {
+          "type": "string",
+          "label": "%{f.room}",
+          "hidden": true
+        }
+      }
+    }
+  },
+  "views": [
+    {
+      "id": "jugar",
+      "type": "custom",
+      "label": "%{v.play}",
+      "icon": "play",
+      "module": "inicio",
+      "include": [
+        "nucleo",
+        "efectos",
+        "baraja",
+        "portadas-baraja",
+        "mesa-estilos",
+        "mesa",
+        "juego-brisca",
+        "juego-tute",
+        "juego-subastado",
+        "juego-mus",
+        "juego-escoba",
+        "juego-chinchon",
+        "juego-cinquillo",
+        "juego-sieteymedia",
+        "juego-pocha"
+      ]
+    },
+    {
+      "id": "resultados",
+      "type": "table",
+      "label": "%{v.results}",
+      "icon": "trophy",
+      "collection": "resultados",
+      "columns": [
+        "fecha",
+        "juego",
+        "nombre",
+        "ganada",
+        "puntos"
+      ]
+    }
+  ],
+  "card": {
+    "kind": "count",
+    "collection": "resultados",
+    "label": "%{card}"
+  },
+  "roles": {
+    "jugador": {
+      "label": "%{roles.player}",
+      "description": "%{roles.player.hint}",
+      "icon": "gamepad-2",
+      "color": "green",
+      "collections": {
+        "resultados": {
+          "read": "all"
+        }
+      },
+      "views": "*"
+    }
+  },
+  "rooms": {
+    "guests": true,
+    "games": [
+      {
+        "id": "brisca",
+        "name": "%{g.brisca}",
+        "description": "%{g.brisca.d}",
+        "icon": "spade",
+        "module": "reglas-brisca",
+        "include": [
+          "reglas-baraja"
+        ],
+        "minPlayers": 2,
+        "maxPlayers": 4,
+        "turnSeconds": [
+          60,
+          30,
+          120,
+          0
+        ],
+        "spectators": true
+      },
+      {
+        "id": "tute",
+        "name": "%{g.tute}",
+        "description": "%{g.tute.d}",
+        "icon": "spade",
+        "module": "reglas-tute",
+        "include": [
+          "reglas-baraja"
+        ],
+        "minPlayers": 2,
+        "maxPlayers": 4,
+        "players": [
+          2,
+          4
+        ],
+        "turnSeconds": [
+          60,
+          30,
+          120,
+          0
+        ],
+        "spectators": true
+      },
+      {
+        "id": "subastado",
+        "name": "%{g.subastado}",
+        "description": "%{g.subastado.d}",
+        "icon": "spade",
+        "module": "reglas-subastado",
+        "include": [
+          "reglas-baraja"
+        ],
+        "minPlayers": 3,
+        "maxPlayers": 4,
+        "players": [
+          3,
+          4
+        ],
+        "turnSeconds": [
+          60,
+          30,
+          120,
+          0
+        ],
+        "spectators": true
+      },
+      {
+        "id": "mus",
+        "name": "%{g.mus}",
+        "description": "%{g.mus.d}",
+        "icon": "spade",
+        "module": "reglas-mus",
+        "include": [
+          "reglas-baraja"
+        ],
+        "minPlayers": 2,
+        "maxPlayers": 4,
+        "players": [
+          2,
+          4
+        ],
+        "turnSeconds": [
+          60,
+          30,
+          120,
+          0
+        ],
+        "spectators": true
+      },
+      {
+        "id": "escoba",
+        "name": "%{g.escoba}",
+        "description": "%{g.escoba.d}",
+        "icon": "spade",
+        "module": "reglas-escoba",
+        "include": [
+          "reglas-baraja"
+        ],
+        "minPlayers": 2,
+        "maxPlayers": 4,
+        "turnSeconds": [
+          60,
+          30,
+          120,
+          0
+        ],
+        "spectators": true
+      },
+      {
+        "id": "chinchon",
+        "name": "%{g.chinchon}",
+        "description": "%{g.chinchon.d}",
+        "icon": "spade",
+        "module": "reglas-chinchon",
+        "include": [
+          "reglas-baraja"
+        ],
+        "minPlayers": 2,
+        "maxPlayers": 6,
+        "turnSeconds": [
+          60,
+          30,
+          120,
+          0
+        ],
+        "spectators": true
+      },
+      {
+        "id": "cinquillo",
+        "name": "%{g.cinquillo}",
+        "description": "%{g.cinquillo.d}",
+        "icon": "spade",
+        "module": "reglas-cinquillo",
+        "include": [
+          "reglas-baraja"
+        ],
+        "minPlayers": 2,
+        "maxPlayers": 6,
+        "turnSeconds": [
+          60,
+          30,
+          120,
+          0
+        ],
+        "spectators": true
+      },
+      {
+        "id": "sieteymedia",
+        "name": "%{g.sieteymedia}",
+        "description": "%{g.sieteymedia.d}",
+        "icon": "spade",
+        "module": "reglas-sieteymedia",
+        "include": [
+          "reglas-baraja"
+        ],
+        "minPlayers": 2,
+        "maxPlayers": 8,
+        "turnSeconds": [
+          60,
+          30,
+          120,
+          0
+        ],
+        "spectators": true
+      },
+      {
+        "id": "pocha",
+        "name": "%{g.pocha}",
+        "description": "%{g.pocha.d}",
+        "icon": "spade",
+        "module": "reglas-pocha",
+        "include": [
+          "reglas-baraja"
+        ],
+        "minPlayers": 3,
+        "maxPlayers": 6,
+        "turnSeconds": [
+          60,
+          30,
+          120,
+          0
+        ],
+        "spectators": true
+      }
+    ],
+    "results": {
+      "collection": "resultados",
+      "fields": {
+        "game": "juego",
+        "person": "persona",
+        "name": "nombre",
+        "won": "ganada",
+        "drawn": "empate",
+        "score": "puntos",
+        "players": "jugadores",
+        "finishedAt": "fecha",
+        "room": "sala"
+      }
+    }
+  },
+  "agent": {
+    "description": "%{agent.description}",
+    "instructions": "Multiplayer games: brisca, tute, subastado, mus, escoba, chinchon, cinquillo, sieteymedia, pocha. People play in live rooms that this assistant cannot see, join or change.\nresultados holds one record per person and finished game: juego (game id), persona, nombre, ganada, empate, puntos, jugadores, fecha, sala. The server writes it: never create, change or delete it.\nA defeat has ganada and empate both false. Matches with guests are not recorded, so never treat the list as every game played.\npuntos means something different in each game: never add or compare points across games.\nWhen you explain rules, follow the most common Spanish rules and say that the options of the table can change them.\nfecha is epoch milliseconds. Speak to the person in their local time and language.",
+    "skills": [
+      {
+        "id": "ranking",
+        "label": "%{agent.skill.ranking.label}",
+        "prompt": "%{agent.skill.ranking.prompt}",
+        "icon": "trophy"
+      },
+      {
+        "id": "rules",
+        "label": "%{agent.skill.rules.label}",
+        "prompt": "%{agent.skill.rules.prompt}",
+        "icon": "book-open"
+      },
+      {
+        "id": "mine",
+        "label": "%{agent.skill.mine.label}",
+        "prompt": "%{agent.skill.mine.prompt}",
+        "icon": "history"
+      }
+    ],
+    "tools": "read"
+  },
+  "code": [
+    {
+      "id": "nucleo",
+      "name": "nucleo",
+      "file": "shared:juegos/nucleo.js",
+      "strings": [
+        "shared:juegos/i18n"
+      ]
+    },
+    {
+      "id": "efectos",
+      "name": "efectos",
+      "file": "shared:juegos/efectos.js"
+    },
+    {
+      "id": "baraja",
+      "name": "baraja",
+      "file": "shared:juegos/baraja.js"
+    },
+    {
+      "id": "portadas-baraja",
+      "name": "portadas-baraja",
+      "file": "shared:juegos/portadas-baraja.js"
+    },
+    {
+      "id": "mesa-estilos",
+      "name": "mesa-estilos",
+      "file": "shared:juegos/mesa-estilos.js"
+    },
+    {
+      "id": "mesa",
+      "name": "mesa",
+      "file": "shared:juegos/mesa.js"
+    },
+    {
+      "id": "juego-brisca",
+      "name": "brisca",
+      "file": "code/juego-brisca.js"
+    },
+    {
+      "id": "juego-tute",
+      "name": "tute",
+      "file": "code/juego-tute.js"
+    },
+    {
+      "id": "juego-subastado",
+      "name": "subastado",
+      "file": "code/juego-subastado.js"
+    },
+    {
+      "id": "juego-mus",
+      "name": "mus",
+      "file": "code/juego-mus.js"
+    },
+    {
+      "id": "juego-escoba",
+      "name": "escoba",
+      "file": "code/juego-escoba.js"
+    },
+    {
+      "id": "juego-chinchon",
+      "name": "chinchon",
+      "file": "code/juego-chinchon.js"
+    },
+    {
+      "id": "juego-cinquillo",
+      "name": "cinquillo",
+      "file": "code/juego-cinquillo.js"
+    },
+    {
+      "id": "juego-sieteymedia",
+      "name": "sieteymedia",
+      "file": "code/juego-sieteymedia.js"
+    },
+    {
+      "id": "juego-pocha",
+      "name": "pocha",
+      "file": "code/juego-pocha.js"
+    },
+    {
+      "id": "inicio",
+      "name": "inicio",
+      "file": "code/inicio.js"
+    },
+    {
+      "id": "reglas-baraja",
+      "name": "reglas-baraja",
+      "file": "code/reglas-baraja.js"
+    },
+    {
+      "id": "reglas-brisca",
+      "name": "reglas-brisca",
+      "file": "code/reglas-brisca.js"
+    },
+    {
+      "id": "reglas-tute",
+      "name": "reglas-tute",
+      "file": "code/reglas-tute.js"
+    },
+    {
+      "id": "reglas-subastado",
+      "name": "reglas-subastado",
+      "file": "code/reglas-subastado.js"
+    },
+    {
+      "id": "reglas-mus",
+      "name": "reglas-mus",
+      "file": "code/reglas-mus.js"
+    },
+    {
+      "id": "reglas-escoba",
+      "name": "reglas-escoba",
+      "file": "code/reglas-escoba.js"
+    },
+    {
+      "id": "reglas-chinchon",
+      "name": "reglas-chinchon",
+      "file": "code/reglas-chinchon.js"
+    },
+    {
+      "id": "reglas-cinquillo",
+      "name": "reglas-cinquillo",
+      "file": "code/reglas-cinquillo.js"
+    },
+    {
+      "id": "reglas-sieteymedia",
+      "name": "reglas-sieteymedia",
+      "file": "code/reglas-sieteymedia.js"
+    },
+    {
+      "id": "reglas-pocha",
+      "name": "reglas-pocha",
+      "file": "code/reglas-pocha.js"
+    }
+  ]
+}
