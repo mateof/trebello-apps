@@ -64,7 +64,7 @@
         fns[tipo].add(fn);
         return () => fns[tipo].delete(fn);
       },
-      act: op('act'), ready: op('ready'), sit: op('sit'), configure: op('configure'), start: op('start'), kick: op('kick'), rematch: op('rematch'), react: op('react'), say: op('say'), leave: op('leave'),
+      act: op('act'), ready: op('ready'), sit: op('sit'), configure: op('configure'), start: op('start'), kick: op('kick'), swap: (a, b) => llamar('swap', { id: foto.id, valor: [a, b] }), rematch: op('rematch'), react: op('react'), say: op('say'), leave: op('leave'),
       close: () => salas.delete(foto.id),
     };
   }

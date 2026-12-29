@@ -87,6 +87,16 @@ Todo es opcional menos `montar`. El `id` es el del juego en `definition.json`: s
 | `fx`, `sonar(nombre)`, `vibrar(pulso)` | efectos |
 | `el`, `svg`, `icono`, `dibujo`, `texto`, `cuantos` | nodos y textos; `dibujo` solo con SVG tuyo |
 
+### Lo que ya hace la mesa
+
+Ningún complemento tiene que ocuparse de esto:
+
+- **Cambiar sillas.** En la espera, el anfitrión toca a una persona y después otra silla, ocupada o libre, y las dos se cambian (`room.swap`). Así se eligen las parejas con la mesa llena. Tu asiento puede ser otro al empezar: usa `api.yo`, que se calcula al montar la partida, y no guardes asientos de antes.
+- **Quien mira.** El anfitrión ve la lista y puede echar a alguien, también con la partida en marcha. No uses `foto.watchers` en un complemento: solo lo recibe el anfitrión.
+- **El código cambia** cada vez que se echa a alguien. La mesa pinta y comparte siempre el de la última foto. Si enseñas el código, léelo de `api.foto.code` cada vez.
+- **Invitados.** Si hay alguno sentado, la espera avisa de que esa partida no cuenta para la clasificación. Un resultado puede tardar hasta un minuto, y mientras tanto la clasificación lo dice.
+- **Servidor ocupado.** `api.actuar` repite una vez la jugada si el servidor contesta `rules_busy`, y luego enseña el error.
+
 ## Pensado para el móvil
 
 El diseño principal es 360 × 640 en vertical y con una mano. La partida cabe entera sin desplazar. `raiz` (`.mz-escena`) es un contenedor de tamaño: mide con `cqw` y `cqh`, nunca con `vw`, y todo se adapta solo al girar.
@@ -148,8 +158,8 @@ npm run juegos -- --app baraja    # una app del catálogo
 npm run juegos -- --puerto 5000
 ```
 
-Abre varias personas en la misma página, contra unas salas simuladas que ejecutan las reglas de verdad y se portan como el servidor: salas privadas por defecto, códigos de error, manos ocultas, mesa rápida que empieza sola y revancha que vuelve a la espera si falta alguien. Los asientos sin panel los llevan jugadores automáticos, que solo existen aquí.
+Abre varias personas en la misma página, contra unas salas simuladas que ejecutan las reglas de verdad y se portan como el servidor: salas privadas por defecto, códigos de error, manos ocultas, mesa rápida que empieza sola, revancha que vuelve a la espera si falta alguien, cambio de sillas, código nuevo al echar a alguien y resultados que no cuentan si hay invitados. Los asientos sin panel los llevan jugadores automáticos, que solo existen aquí.
 
-Se controla con la dirección: `app`, `vista`, `juego`, `asientos` (2 a 8), `paneles`, `fase` (`salon`, `espera`, `partida`), `tema` (`claro`, `oscuro`), `idioma`, `tam` (`360x640`), `ritmo` (milisegundos por jugada automática), `semilla`, `opciones` (JSON), `tiempo`, `invitado=1`, `mirar=1`, `llena=1`, `vacio=1`, `plena=no` y `solo=1` (sin controles, para capturas).
+Se controla con la dirección: `app`, `vista`, `juego`, `asientos` (2 a 8), `paneles`, `fase` (`salon`, `espera`, `partida`), `tema` (`claro`, `oscuro`), `idioma`, `tam` (`360x640`), `ritmo` (milisegundos por jugada automática), `semilla`, `opciones` (JSON), `tiempo`, `invitado=1`, `mirar=1`, `llena=1`, `vacio=1`, `plena=no`, `mirones` (0 a 4 personas mirando), `retraso` (milisegundos hasta que sale el resultado, 3000 si no lo dices), `fallo` (código con el que falla la primera orden, por ejemplo `rules_busy`) y `solo=1` (sin controles, para capturas).
 
 `Banco`, en `tools/juegos-banco.mjs`, se usa también desde las pruebas: `tests/juegos.spec.mjs` tiene ejemplos con dedo, teclado y varios tamaños.

@@ -157,7 +157,7 @@ test.describe('shared code', () => {
 
   test('every room error code has a text', () => {
     const textos = sharedTexts('shared:juegos/i18n', 'es');
-    for (const codigo of ['not_enough_players', 'already_started', 'not_playing', 'not_finished', 'invalid_options', 'game_not_found', 'rules_error', 'rules_busy', 'view_as_read_only', 'storage_unavailable', 'room_full', 'not_host']) expect(textos[`m.error.${codigo}`], codigo).toBeTruthy();
+    for (const codigo of ['not_enough_players', 'already_started', 'not_playing', 'not_finished', 'invalid_options', 'game_not_found', 'rules_error', 'rules_busy', 'view_as_read_only', 'storage_unavailable', 'room_full', 'not_host', 'too_many_streams', 'empty_seat']) expect(textos[`m.error.${codigo}`], codigo).toBeTruthy();
   });
 
   test('a shared path cannot leave its folder', () => {
@@ -255,6 +255,42 @@ test.describe('simulated rooms', () => {
     salas.echar(sala, 'a', 1);
     expect(codigo(() => salas.unirse('b', { id: sala.id }))).toBe('forbidden');
     expect(codigo(() => salas.echar(sala, 'a', 2))).toBe('empty_seat');
+    salas.cerrar();
+  });
+
+  test('the host swaps two seats in the lobby, keeps the role and both stop being ready', () => {
+    const { salas } = montar();
+    const sala = salas.crear('a', { game: 'cartaalta', seats: 3 });
+    salas.unirse('b', { id: sala.id });
+    salas.unirse('c', { id: sala.id });
+    for (const quien of ['b', 'c']) salas.listo(sala, quien, true);
+    expect(codigo(() => salas.cambiarSillas(sala, 'b', 0, 1))).toBe('not_host');
+    expect(codigo(() => salas.cambiarSillas(sala, 'a', 0, 7))).toBe('invalid_options');
+    salas.cambiarSillas(sala, 'a', 0, 1);
+    expect(salas.foto(sala, 'a')).toMatchObject({ me: 1, host: 1 });
+    expect(salas.foto(sala, 'b')).toMatchObject({ me: 0, host: 1 });
+    expect(sala.seats.map(({ ready }) => ready)).toEqual([false, false, true]);
+    salas.empezar(sala);
+    expect(codigo(() => salas.cambiarSillas(sala, 'a', 0, 1))).toBe('already_started');
+    salas.cerrar();
+  });
+
+  test('only the host sees who watches and can remove them during the game, which changes the code', () => {
+    const { salas, avisos } = montar();
+    const sala = salas.crear('a', { game: 'cartaalta', seats: 2 });
+    salas.unirse('b', { id: sala.id });
+    salas.unirse('c', { id: sala.id }, { spectate: true });
+    salas.empezar(sala);
+    const [mira] = salas.foto(sala, 'a').watchers;
+    expect(mira).toMatchObject({ name: 'C', guest: false, connected: true });
+    for (const quien of ['b', 'c']) expect(salas.foto(sala, quien)).not.toHaveProperty('watchers');
+    const antes = sala.code;
+    expect(codigo(() => salas.echar(sala, 'b', { watcher: mira.id }))).toBe('not_host');
+    salas.echar(sala, 'a', { watcher: mira.id });
+    expect(sala.code).not.toBe(antes);
+    expect(avisos.some((aviso) => aviso.quien === 'c' && aviso.motivo === 'kicked')).toBe(true);
+    expect(codigo(() => salas.echar(sala, 'a', { watcher: mira.id }))).toBe('empty_seat');
+    expect(codigo(() => salas.unirse('c', { id: sala.id }, { spectate: true }))).toBe('forbidden');
     salas.cerrar();
   });
 });
@@ -380,6 +416,166 @@ test.describe('bench on a 360 px phone', () => {
     await marco.locator('button.mz-silla').click();
     await expect.poll(() => marco.locator('.mz-parejas li[data-bando=mio]').textContent()).not.toBe(antes);
   });
+
+  const nombres = (marco) => marco.locator('.mz-silla').evaluateAll((sillas) => sillas.map((silla) => silla.querySelector('.mz-chapa').title));
+  const laSala = () => [...banco.salas.salas.values()][0];
+
+  test('with a full table the host taps two seats to choose partners', async ({ page }) => {
+    const { marco, errores } = await abrir(page, { fase: 'espera', asientos: 4, llena: 1, opciones: '{"parejas":true}' });
+    const antes = await nombres(marco);
+    await marco.locator('[data-silla="1"] .mz-coger').tap();
+    await expect(marco.locator('[data-silla="1"].mz-elegida')).toHaveCount(1);
+    await expect(marco.locator('.mz-destino')).toHaveCount(3);
+    await expect(marco.locator('.mz-quitar')).toHaveCount(0);
+    await marco.locator('[data-silla="2"] .mz-coger').tap();
+    await expect.poll(() => nombres(marco)).toEqual([antes[0], antes[2], antes[1], antes[3]]);
+    await expect(marco.locator('.mz-elegida, .mz-destino')).toHaveCount(0);
+    await expect(marco.locator('.mz-parejas li[data-bando=mio]')).toContainText(antes[1]);
+    expect(errores).toEqual([]);
+  });
+
+  test('the host moves to another seat, stays at the bottom and keeps the role', async ({ page }) => {
+    const { marco } = await abrir(page, { fase: 'espera', asientos: 4, llena: 1 });
+    await marco.locator('[data-silla="0"] .mz-coger').tap();
+    await marco.locator('[data-silla="1"] .mz-coger').tap();
+    await expect(marco.locator('[data-silla="1"] .mz-chapa')).toHaveText('Tú');
+    await page.waitForTimeout(900);
+    const alturas = await marco.locator('.mz-silla').evaluateAll((sillas) => sillas.map((silla) => silla.getBoundingClientRect().top));
+    expect(alturas.indexOf(Math.max(...alturas))).toBe(1);
+    await expect(marco.locator('.mz-mando .mz-primario')).toBeEnabled();
+    banco.salas.mensaje(laSala(), 'p1', 'text', 'hola');
+    await marco.getByRole('button', { name: /^Chat/ }).click();
+    await expect(marco.locator('.mz-mio')).toHaveText('hola');
+  });
+
+  test('a picked person can go to a free seat, and picking can be undone', async ({ page }) => {
+    const { marco } = await abrir(page, { fase: 'espera', asientos: 4 });
+    const persona = marco.locator('[data-silla="1"] .mz-coger');
+    await persona.tap();
+    await persona.tap();
+    await expect(marco.locator('.mz-elegida')).toHaveCount(0);
+    await persona.tap();
+    await marco.locator('button[data-silla="3"]').tap();
+    await expect(marco.locator('button[data-silla="1"]')).toBeVisible();
+    expect(laSala().seats.map((asiento) => asiento?.persona ?? null)).toEqual(['p1', null, 'p3', 'p2']);
+  });
+
+  test('seats are swapped with the keyboard and the focus follows', async ({ page }) => {
+    const { marco } = await abrir(page, { fase: 'espera', asientos: 3, llena: 1 });
+    await marco.locator('[data-silla="1"] .mz-coger').focus();
+    await page.keyboard.press('Enter');
+    await expect(marco.locator('[data-silla="1"] .mz-coger')).toBeFocused();
+    await expect(marco.locator('[data-silla="1"] .mz-coger')).toHaveAttribute('aria-pressed', 'true');
+    await marco.locator('[data-silla="2"] .mz-coger').focus();
+    await page.keyboard.press('Enter');
+    await expect.poll(() => laSala().seats[1].persona).toBe('p3');
+    await expect(marco.locator('[data-silla="2"] .mz-coger')).toBeFocused();
+  });
+
+  test('a refused swap leaves everyone in place and says why', async ({ page }) => {
+    const { marco } = await abrir(page, { fase: 'espera', asientos: 3, llena: 1, fallo: 'rules_busy' });
+    const antes = await nombres(marco);
+    await marco.locator('[data-silla="1"] .mz-coger').tap();
+    await marco.locator('[data-silla="2"] .mz-coger').tap();
+    await expect(marco.getByText('El servidor está ocupado').first()).toBeAttached();
+    expect(await nombres(marco)).toEqual(antes);
+  });
+
+  test('people who are not the host cannot pick seats or see who watches', async ({ page }) => {
+    await page.goto(`${base}/?${new URLSearchParams({ tam: '360x640', vista: 'cartas', fase: 'espera', asientos: 4, llena: 1, paneles: 2, mirones: 2, opciones: '{"parejas":true}' })}`);
+    const otra = page.frameLocator('iframe').nth(1);
+    await expect(otra.locator('.mz-parejas-nota')).toHaveText('El anfitrión puede cambiar las parejas.');
+    await expect(otra.locator('.mz-coger, .mz-quitar, .mz-ver-mirones')).toHaveCount(0);
+  });
+
+  test('the host removes someone who watches and every shared code is the new one', async ({ page }) => {
+    const { marco, errores } = await abrir(page, { fase: 'espera', asientos: 3, mirones: 2 });
+    const antes = laSala().code;
+    await marco.locator('.mz-ver-mirones').tap();
+    await expect(marco.locator('.mz-mirones li')).toHaveCount(2);
+    await marco.getByRole('button', { name: 'Echar a Noa Prieto' }).tap();
+    await marco.locator('.mz-hoja .mz-peligro').tap();
+    await expect(marco.locator('.mz-mirones li')).toHaveCount(1);
+    const { code } = laSala();
+    expect(code).not.toBe(antes);
+    await marco.locator('.mz-hoja .mz-redondo').first().tap();
+    await expect(marco.locator('.mz-tarjeta .mz-clave')).toHaveText(code);
+    expect(await page.frames()[1].evaluate(() => trebello.context.nav.query.room)).toBe(code);
+    await page.frames()[1].evaluate(() => {
+      window.copiado = [];
+      trebello.ui.copy = async (texto) => window.copiado.push(texto);
+    });
+    await marco.locator('.mz-botonera button').first().tap();
+    await expect.poll(() => page.frames()[1].evaluate(() => window.copiado.join())).toContain(code);
+    expect(errores).toEqual([]);
+  });
+
+  test('an open invitation follows a change of code', async ({ page }) => {
+    const { marco } = await abrir(page, { fase: 'espera', asientos: 3, mirones: 1 });
+    await marco.locator('.mz-botonera button').last().tap();
+    const sala = laSala();
+    await expect(marco.locator('.mz-hoja .mz-clave')).toHaveText(sala.code);
+    banco.salas.echar(sala, 'p1', { watcher: banco.salas.foto(sala, 'p1').watchers[0].id });
+    await expect(marco.locator('.mz-hoja .mz-clave')).toHaveText(sala.code);
+    await expect(marco.locator('.mz-hoja t-qr')).toHaveAttribute('value', new RegExp(sala.code));
+  });
+
+  test('the host can remove someone who watches during the game', async ({ page }) => {
+    const { marco } = await partida(page, { asientos: 2, mirones: 1 });
+    await marco.locator('.mz-barra button').first().tap();
+    await marco.getByRole('button', { name: '1 persona mirando' }).tap();
+    await marco.getByRole('button', { name: 'Echar a Noa Prieto' }).tap();
+    await marco.locator('.mz-hoja .mz-peligro').tap();
+    await expect(marco.getByText('Ahora no mira nadie.')).toBeVisible();
+    expect(laSala().status).toBe('playing');
+  });
+
+  test('a table with guests says it does not count for the ranking', async ({ page }) => {
+    const { marco } = await abrir(page, { fase: 'espera', asientos: 3, invitado: 1 });
+    await expect(marco.locator('.mz-nocuenta')).toBeVisible();
+    banco.salas.persona('p2', { guest: false });
+    banco.salas.persona('p3', { guest: false });
+    banco.salas.difundir(laSala());
+    await expect(marco.locator('.mz-nocuenta')).toHaveCount(0);
+  });
+
+  test('the ranking explains a result that is on its way and shows it when it arrives', async ({ page }) => {
+    const { marco } = await partida(page, { vista: 'tablero', retraso: 6000, vacio: 1 });
+    banco.salas.salir(laSala(), 'p2');
+    await marco.getByRole('button', { name: 'Volver al salón' }).tap();
+    await marco.getByText('Clasificación').first().tap();
+    await expect(marco.locator('.mz-porcontar')).toBeVisible();
+    await expect(marco.locator('.mz-historia li')).toHaveCount(1);
+    await expect(marco.locator('.mz-porcontar')).toHaveCount(0);
+  });
+
+  test('a busy server is retried once before giving up on a move', async ({ page }) => {
+    const { marco } = await partida(page, { asientos: 2, fallo: 'rules_busy' });
+    const antes = await quedan(marco);
+    await marco.locator('.naipes-mano .naipe').first().tap();
+    await page.waitForTimeout(320);
+    await marco.locator('.naipe-alzado').tap();
+    await expect(marco.locator('.naipes-mano .naipe')).toHaveCount(antes - 1);
+  });
+
+  for (const [ancho, alto] of [[360, 640], [640, 360]]) {
+    test(`the lobby fits at ${ancho}x${alto} with pairs, guests and people watching`, async ({ page }) => {
+      await page.setViewportSize({ width: ancho, height: alto });
+      const { marco } = await abrir(page, { fase: 'espera', asientos: 4, llena: 1, invitado: 1, mirones: 3, opciones: '{"parejas":true}' });
+      const medidas = await marco.locator('.mz').evaluate((mesa) => {
+        const caja = (nodo) => nodo.getBoundingClientRect();
+        const panel = caja(mesa.querySelector('.mz-mando'));
+        const barra = caja(mesa.querySelector('.mz-barra'));
+        const vista = caja(mesa.querySelector('.mz-vista'));
+        const botones = [...mesa.querySelectorAll('.mz-coger,.mz-quitar,.mz-mando button:not([hidden] *)')].map(caja);
+        const caras = [...mesa.querySelectorAll('.mz-silla')].map(caja);
+        const pisa = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 2;
+        return { menor: Math.min(...botones.map(({ width, height }) => Math.min(width, height))), dentro: caras.every(({ left, right, top, bottom }) => left >= vista.left - 1 && right <= vista.right + 1 && top >= vista.top - 1 && bottom <= vista.bottom + 1), pisan: caras.some((cara) => pisa(cara, panel) || pisa(cara, barra)), panel: panel.bottom <= vista.bottom + 1 };
+      });
+      expect(medidas).toMatchObject({ dentro: true, pisan: false, panel: true });
+      expect(medidas.menor).toBeGreaterThanOrEqual(44);
+    });
+  }
 
   test('a room link asks a guest for a name', async ({ page }) => {
     await page.goto(`${base}/?${new URLSearchParams({ tam: '360x640', vista: 'cartas', fase: 'espera', asientos: 3, invitado: 1, paneles: 2 })}`);

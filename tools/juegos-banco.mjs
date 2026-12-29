@@ -8,7 +8,9 @@ import { appIds, loadApp, modulePath, moduleSource, translate } from './source.m
 
 const AQUI = join(dirname(fileURLToPath(import.meta.url)), 'juegos-banco');
 const NOMBRES = ['Sabela Rey', 'Lola Ferreiro', 'Xurxo', 'Ana Belén', 'Iago Souto', 'Carmen', 'Uxía Vidal', 'Breixo'];
+const MIRONES = ['Noa Prieto', 'Antía', 'Roi Lema', 'Sira'];
 const DEMO = 'demo';
+const ORDENES = new Set(['act', 'ready', 'sit', 'configure', 'start', 'kick', 'swap', 'rematch', 'react', 'say']);
 
 export function conJuegos() {
   return [DEMO, ...appIds().filter((id) => loadApp(id).definition.rooms?.games)];
@@ -45,10 +47,13 @@ export class Banco {
   constructor(opciones = {}) {
     this.opciones = { app: DEMO, idioma: 'es', ritmo: 900, fase: 'salon', ...opciones };
     this.canales = new Map();
+    this.esperas = new Set();
     this.preparar();
   }
 
   preparar() {
+    this.olvidar();
+    this.averia = this.opciones.fallo ?? null;
     this.salas?.cerrar();
     const { app, idioma, vista, semilla, ritmo, invitado, vacio } = this.opciones;
     this.app = cargar(app, idioma);
@@ -70,6 +75,11 @@ export class Banco {
     else if (!vacio) this.poblar();
   }
 
+  olvidar() {
+    for (const espera of this.esperas) clearTimeout(espera);
+    this.esperas.clear();
+  }
+
   abrirMesa() {
     const juego = this.juegos.find((uno) => uno.id === this.opciones.juego) ?? this.catalogo.find((uno) => this.app.reglas[uno.id]);
     const asientos = Number(this.opciones.asientos) || juego.players?.[0] || juego.minPlayers;
@@ -83,6 +93,10 @@ export class Banco {
       this.salas.listo(sala, `p${i}`, true);
     }
     if (this.opciones.fase === 'partida') this.salas.empezar(sala);
+    MIRONES.slice(0, Number(this.opciones.mirones) || 0).forEach((name, i) => {
+      this.salas.persona(`m${i + 1}`, { name, guest: i % 2 === 1 });
+      this.salas.unirse(`m${i + 1}`, { id: sala.id }, { spectate: true });
+    });
   }
 
   poblar() {
@@ -98,12 +112,17 @@ export class Banco {
   }
 
   guardar(sala) {
-    sala.seats.forEach((asiento, i) => {
+    if (sala.seats.some((asiento) => this.salas.personas.get(asiento.persona).guest)) return;
+    const nuevas = sala.seats.map((asiento, i) => {
       const persona = this.salas.personas.get(asiento.persona);
-      if (persona.guest) return;
-      this.resultados.push({ juego: sala.game, persona: clavePersona(persona.name), nombre: persona.name, ganada: !sala.result.draw && sala.result.winners.includes(i), empate: sala.result.draw, puntos: sala.result.scores?.[i] ?? 0, jugadores: sala.seats.length, fecha: sala.finishedAt, sala: sala.id });
+      return { juego: sala.game, persona: clavePersona(persona.name), nombre: persona.name, ganada: !sala.result.draw && sala.result.winners.includes(i), empate: sala.result.draw, puntos: sala.result.scores?.[i] ?? 0, jugadores: sala.seats.length, fecha: sala.finishedAt, sala: sala.id };
     });
-    this.avisar(null, { tipo: 'change' });
+    this.esperas.add(
+      setTimeout(() => {
+        this.resultados.push(...nuevas);
+        this.avisar(null, { tipo: 'change' });
+      }, Number(this.opciones.retraso ?? 3000)),
+    );
   }
 
   avisar(quien, aviso) {
@@ -141,6 +160,7 @@ export class Banco {
         salas.empezar(sala);
       }),
       kick: () => deSala((sala) => salas.echar(sala, quien, args.valor)),
+      swap: () => deSala((sala) => salas.cambiarSillas(sala, quien, ...args.valor)),
       rematch: () => deSala((sala) => salas.revancha(sala, quien)),
       react: () => deSala((sala) => salas.mensaje(sala, quien, 'reaction', args.valor)),
       say: () => deSala((sala) => salas.mensaje(sala, quien, 'text', args.valor)),
@@ -160,6 +180,11 @@ export class Banco {
       },
     };
     if (!ops[op]) throw Object.assign(new Error('invalid_message'), { code: 'invalid_message' });
+    if (this.averia && ORDENES.has(op)) {
+      const code = this.averia;
+      this.averia = null;
+      throw Object.assign(new Error(code), { code });
+    }
     return ops[op]();
   }
 
@@ -220,6 +245,7 @@ export class Banco {
   }
 
   cerrar() {
+    this.olvidar();
     this.salas.cerrar();
     this.servidor?.closeAllConnections();
     return new Promise((listo) => this.servidor.close(listo));

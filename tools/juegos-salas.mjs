@@ -1,11 +1,15 @@
+import { createHash } from 'node:crypto';
 import { Table } from '../tests/harness/rules.mjs';
 
 const LETRAS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const iniciales = (nombre) => nombre.split(/\s+/).slice(0, 2).map((parte) => parte[0]).join('').toUpperCase();
 const error = (code, detail) => Object.assign(new Error(code), { code, ...(detail ? { detail } : {}) });
 
+const claveMiron = (sala, quien) => createHash('sha256').update(`${sala.id}|${quien}`).digest('base64url').slice(0, 10);
+
 export class Salas {
   constructor({ juegos, reglas, avisar = () => {}, alTerminar = () => {}, semilla, ritmoBots = 900 }) {
+    this.codigos = 0;
     Object.assign(this, { juegos, reglas, avisar, alTerminar, semilla, ritmoBots, salas: new Map(), personas: new Map(), serie: 0 });
   }
 
@@ -28,7 +32,7 @@ export class Salas {
     const sala = {
       id: `sala${this.serie}`,
       game,
-      code: Array.from({ length: 6 }, (_nada, i) => LETRAS[(this.serie * 7919 * (i + 3) + i * 31 + 11) % LETRAS.length]).join(''),
+      code: this.codigoNuevo(),
       status: 'lobby',
       visibility,
       host: 0,
@@ -47,6 +51,11 @@ export class Salas {
     this.sentar(sala, quien, 0);
     this.difundir(sala);
     return sala;
+  }
+
+  codigoNuevo() {
+    this.codigos += 1;
+    return Array.from({ length: 6 }, (_nada, i) => LETRAS[(this.codigos * 7919 * (i + 3) + i * 31 + 11) % LETRAS.length]).join('');
   }
 
   normalizar(game, options, seats) {
@@ -160,10 +169,11 @@ export class Salas {
   configurar(sala, quien, cambios) {
     if (this.asientoDe(sala, quien) !== sala.host) throw error('not_host');
     if (cambios.seats && cambios.seats !== sala.seats.length) {
-      const gente = sala.seats.filter(Boolean);
-      if (gente.length > cambios.seats) throw error('room_full');
+      if (sala.seats.filter(Boolean).length > cambios.seats) throw error('room_full');
       const anfitrion = sala.seats[sala.host];
-      sala.seats = Array.from({ length: cambios.seats }, (_nada, i) => gente[i] ?? null);
+      const nuevas = Array.from({ length: cambios.seats }, (_nada, i) => sala.seats[i] ?? null);
+      for (const asiento of sala.seats.slice(cambios.seats)) if (asiento) nuevas[nuevas.indexOf(null)] = asiento;
+      sala.seats = nuevas;
       sala.host = sala.seats.indexOf(anfitrion);
     }
     if (cambios.options) sala.options = this.normalizar(sala.game, cambios.options, sala.seats.length);
@@ -190,14 +200,39 @@ export class Salas {
     return this.difundir(sala);
   }
 
-  echar(sala, quien, asiento) {
-    if (this.asientoDe(sala, quien) !== sala.host) throw error('not_host');
-    if (!sala.seats[asiento]) throw error('empty_seat');
-    if (asiento === sala.host) throw error('invalid_options', 'seat');
-    const echada = sala.seats[asiento].persona;
-    sala.seats[asiento] = null;
+  exigirAnfitrion(sala, quien) {
+    if (this.asientoDe(sala, quien) === null || this.asientoDe(sala, quien) !== sala.host) throw error('not_host');
+  }
+
+  echar(sala, quien, objetivo) {
+    this.exigirAnfitrion(sala, quien);
+    let echada;
+    if (objetivo?.watcher !== undefined) {
+      echada = [...sala.spectators].find((uno) => claveMiron(sala, uno) === objetivo.watcher);
+      if (!echada) throw error('empty_seat');
+      sala.spectators.delete(echada);
+    } else {
+      if (sala.status !== 'lobby') throw error('already_started');
+      if (objetivo === sala.host) throw error('invalid_options', 'seat');
+      if (!sala.seats[objetivo]) throw error('empty_seat');
+      echada = sala.seats[objetivo].persona;
+      sala.seats[objetivo] = null;
+    }
+    sala.code = this.codigoNuevo();
     sala.echadas = new Set([...(sala.echadas ?? []), echada]);
     this.avisar(echada, { tipo: 'closed', sala: sala.id, motivo: 'kicked' });
+    this.difundir(sala);
+  }
+
+  cambiarSillas(sala, quien, a, b) {
+    this.exigirAnfitrion(sala, quien);
+    if (sala.status !== 'lobby') throw error('already_started');
+    if (![a, b].every((i) => Number.isInteger(i) && i >= 0 && i < sala.seats.length)) throw error('invalid_options', 'seat');
+    if (a === b || (!sala.seats[a] && !sala.seats[b])) return;
+    const anfitrion = sala.seats[sala.host];
+    const movida = (asiento) => asiento && Object.assign(asiento, { ready: false });
+    [sala.seats[a], sala.seats[b]] = [movida(sala.seats[b]), movida(sala.seats[a])];
+    sala.host = sala.seats.indexOf(anfitrion);
     this.difundir(sala);
   }
 
@@ -244,9 +279,16 @@ export class Salas {
     });
   }
 
+  mirones(sala) {
+    return [...sala.spectators].map((quien) => {
+      const { name, guest, connected } = this.personas.get(quien);
+      return { id: claveMiron(sala, quien), name, initials: iniciales(name), guest, connected };
+    });
+  }
+
   foto(sala, quien) {
     const me = this.asientoDe(sala, quien);
-    return JSON.parse(JSON.stringify({ id: sala.id, game: sala.game, code: sala.code, status: sala.status, visibility: sala.visibility, host: sala.host, me, options: sala.options, turnSeconds: sala.turnSeconds, seats: this.asientos(sala), spectators: sala.spectators.size, seq: sala.seq, view: sala.mesa?.view(me) ?? null, turn: sala.status === 'playing' ? sala.mesa.turn() : [], deadline: sala.deadline, serverNow: Date.now(), result: sala.status === 'finished' ? sala.result : null, rematch: sala.rematch, createdAt: sala.createdAt, startedAt: sala.startedAt, finishedAt: sala.finishedAt }));
+    return JSON.parse(JSON.stringify({ id: sala.id, game: sala.game, code: sala.code, status: sala.status, visibility: sala.visibility, host: sala.host, me, options: sala.options, turnSeconds: sala.turnSeconds, seats: this.asientos(sala), spectators: sala.spectators.size, ...(me !== null && me === sala.host ? { watchers: this.mirones(sala) } : {}), seq: sala.seq, view: sala.mesa?.view(me) ?? null, turn: sala.status === 'playing' ? sala.mesa.turn() : [], deadline: sala.deadline, serverNow: Date.now(), result: sala.status === 'finished' ? sala.result : null, rematch: sala.rematch, createdAt: sala.createdAt, startedAt: sala.startedAt, finishedAt: sala.finishedAt }));
   }
 
   lista(quien, { game, scope } = {}) {

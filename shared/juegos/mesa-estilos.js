@@ -286,6 +286,24 @@ const MesaEstilos = (() => {
 .mz-sello{position:absolute;right:-10px;bottom:11px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#2e9d5b;color:#fff;box-shadow:0 0 0 2.5px var(--caja);z-index:3}
 .mz-quitar{position:absolute;left:-14px;top:-14px;width:44px;height:44px;min-height:44px;padding:0;border:0;background:none!important;display:grid;place-items:center;z-index:4}
 .mz-quitar i{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:var(--caja);color:light-dark(#ad271d,#ff9a8c);box-shadow:0 1px 4px rgb(0 0 0/.4)}
+.mz-coger{position:absolute;inset:-4px -4px 0;min-height:44px;padding:0;border:0!important;border-radius:22px;background:none!important;box-shadow:none;z-index:3;touch-action:manipulation}
+.mz-coger:focus-visible,.mz-silla:focus-visible{outline:3px solid var(--j-tinta);outline-offset:3px;border-radius:22px}
+.mz-silla .mz-cara{transition:scale .2s,box-shadow .2s}
+.mz-elegida{z-index:4}
+.mz-elegida .mz-cara{scale:1.12;box-shadow:0 0 0 3px var(--caja),0 0 0 7px #ffc93c,0 16px 18px -4px rgb(0 0 0/.55)}
+.mz-destino .mz-cara::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:3px dashed var(--j-tinta);box-shadow:0 0 0 2px var(--caja),inset 0 0 0 2px var(--caja)}.mz-destino .mz-asiento[data-bando=suyo] .mz-cara::after{border-radius:34%}
+.mz-ver-mirones{position:absolute;right:4px;top:2px;z-index:5}
+.mz-cuenta{position:absolute;right:-4px;top:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;display:grid;place-items:center;background:var(--j-tinta);color:var(--caja);font:750 .72rem/1 var(--t-font)}
+.mz-mirones{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.35rem}
+.mz-mirones li{display:flex;align-items:center;gap:.7rem;min-height:56px}
+.mz-mirones .mz-cara{--r:42px;flex:none}
+.mz-mirones .mz-boton{min-height:44px;flex:none}
+.mz-mirones-nombre{flex:1;min-width:0;display:flex;flex-direction:column}
+.mz-mirones-nombre strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mz-mirones-nombre small{color:var(--letra-2)}
+.mz-mirones-nadie{outline:0;color:var(--letra-2)}
+.mz-nocuenta{margin:-.2rem 0;font-size:.75rem}
+.mz-porcontar{display:flex;align-items:center;gap:.5rem;margin:0;padding:.6rem .85rem;border-radius:14px;background:var(--caja-2);font-size:.88rem}
 .mz-mando{grid-area:panel;justify-self:center;width:min(100%,560px);display:flex;flex-direction:column;gap:.7rem;padding:.9rem;margin-top:.3rem;border-radius:24px;background:var(--caja);box-shadow:0 -10px 30px -16px rgb(0 0 0/.5),0 0 0 1px var(--filo);position:relative;z-index:6}
 .mz-condiciones{display:flex;gap:.6rem;align-items:center}.mz-condiciones .mz-datos{flex:1;display:flex;flex-wrap:wrap;gap:.35rem}
 .mz-condiciones .mz-boton{min-height:44px;margin-left:auto;padding:.2rem .85rem;font-size:.88rem}
