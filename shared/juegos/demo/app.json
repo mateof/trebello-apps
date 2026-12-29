@@ -1,0 +1,9 @@
+{
+  "id": "demo",
+  "release": "0.0.1",
+  "minTrebello": "0.36.0",
+  "sdk": "1.11",
+  "type": "custom",
+  "icon": "spade",
+  "color": "green"
+}

@@ -1,0 +1,235 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { loadRules } from '../tests/harness/rules.mjs';
+import { Salas } from './juegos-salas.mjs';
+import { appIds, loadApp, modulePath, moduleSource, translate } from './source.mjs';
+
+const AQUI = join(dirname(fileURLToPath(import.meta.url)), 'juegos-banco');
+const NOMBRES = ['Sabela Rey', 'Lola Ferreiro', 'Xurxo', 'Ana Belén', 'Iago Souto', 'Carmen', 'Uxía Vidal', 'Breixo'];
+const DEMO = 'demo';
+
+export function conJuegos() {
+  return [DEMO, ...appIds().filter((id) => loadApp(id).definition.rooms?.games)];
+}
+
+export function cargar(id, idioma = 'es') {
+  const entrada = id === DEMO ? loadApp(DEMO, 'shared/juegos') : loadApp(id);
+  const definicion = translate(entrada.definition, entrada.i18n[idioma].t ?? {}, id);
+  const modulos = new Map(definicion.code.map((modulo) => [modulo.id, modulo]));
+  const reglas = {};
+  for (const juego of definicion.rooms.games) {
+    const rutas = [...(juego.include ?? []), juego.module].map((modulo) => modulePath(entrada, modulos.get(modulo).file));
+    if (rutas.every(existsSync)) Object.assign(reglas, loadRules(rutas));
+  }
+  const codigoDe = (vista) => [...(vista.include ?? []), vista.module].map((modulo) => moduleSource(entrada, modulos.get(modulo), idioma)).join('\n;\n');
+  return { definicion, reglas, codigoDe, nombre: entrada.i18n[idioma].name, vistas: definicion.views.filter((vista) => vista.type === 'custom') };
+}
+
+const clavePersona = (nombre) => (nombre === NOMBRES[0] ? 'owner' : `participant:${NOMBRES.indexOf(nombre)}`);
+
+function historial(juegos) {
+  const filas = [];
+  const pesos = [5, 4, 3, 2];
+  for (let i = 0; i < 26; i += 1) {
+    const juego = juegos[(i * 5) % juegos.length].id;
+    const cuantos = 2 + (i % 3 === 0 ? 2 : 0);
+    const gente = NOMBRES.slice(0, 5).map((nombre, j) => ({ nombre, orden: ((i * 7 + j * 11) % 13) / (pesos[j] ?? 1) })).sort((a, b) => a.orden - b.orden).slice(0, cuantos);
+    gente.forEach(({ nombre }, puesto) => filas.push({ juego, persona: clavePersona(nombre), nombre, ganada: puesto === 0, empate: false, puntos: 100 - puesto * 23, jugadores: cuantos, fecha: Date.now() - (i * 7 + 1) * 3600000, sala: `h${i}` }));
+  }
+  return filas;
+}
+
+export class Banco {
+  constructor(opciones = {}) {
+    this.opciones = { app: DEMO, idioma: 'es', ritmo: 900, fase: 'salon', ...opciones };
+    this.canales = new Map();
+    this.preparar();
+  }
+
+  preparar() {
+    this.salas?.cerrar();
+    const { app, idioma, vista, semilla, ritmo, invitado, vacio } = this.opciones;
+    this.app = cargar(app, idioma);
+    this.vista = this.app.vistas.find((una) => una.id === vista) ?? this.app.vistas[0];
+    this.juegos = this.app.definicion.rooms.games.filter((juego) => this.app.reglas[juego.id]);
+    this.catalogo = [...this.juegos];
+    const laminas = /portadas-(baraja|tablero)/.exec((this.vista.include ?? []).join(' '))?.[1];
+    if (app === DEMO && laminas) {
+      const ids = laminas === 'baraja' ? ['brisca', 'tute', 'mus', 'escoba', 'chinchon', 'cinquillo', 'sieteymedia', 'pocha', 'subastado'] : ['ajedrez', 'damas', 'flota', 'cuatro', 'reversi', 'parchis', 'oca', 'domino', 'backgammon', 'molino'];
+      const nombres = { ajedrez: 'Ajedrez', flota: 'Hundir la flota', cuatro: 'Cuatro en raya', parchis: 'Parchís', chinchon: 'Chinchón', sieteymedia: 'Siete y media', domino: 'Dominó' };
+      const propio = laminas === 'baraja' ? 'cartaalta' : 'saltarana';
+      this.catalogo = [...this.juegos.filter((juego) => juego.id === propio), ...ids.map((id) => ({ id, name: nombres[id] ?? id[0].toUpperCase() + id.slice(1), description: 'Solo portada: sus reglas llegan con la app.', minPlayers: 2, maxPlayers: laminas === 'baraja' ? 4 : 2, turnSeconds: [0, 30, 60], spectators: true }))];
+    }
+    this.resultados = vacio ? [] : historial(this.catalogo);
+    this.salas = new Salas({ juegos: this.juegos, reglas: this.app.reglas, semilla: semilla ? Number(semilla) : undefined, ritmoBots: Number(ritmo), avisar: (quien, aviso) => this.avisar(quien, aviso), alTerminar: (sala) => this.guardar(sala) });
+    NOMBRES.forEach((name, i) => this.salas.persona(`p${i + 1}`, { name, guest: Boolean(invitado) && i > 0, bot: false }));
+    this.codigo = null;
+    if (this.opciones.fase !== 'salon') this.abrirMesa();
+    else if (!vacio) this.poblar();
+  }
+
+  abrirMesa() {
+    const juego = this.juegos.find((uno) => uno.id === this.opciones.juego) ?? this.catalogo.find((uno) => this.app.reglas[uno.id]);
+    const asientos = Number(this.opciones.asientos) || juego.players?.[0] || juego.minPlayers;
+    const paneles = Number(this.opciones.paneles) || 1;
+    const sala = this.salas.crear('p1', { game: juego.id, seats: asientos, visibility: 'public', options: JSON.parse(this.opciones.opciones ?? '{}'), turnSeconds: this.opciones.tiempo === undefined ? undefined : Number(this.opciones.tiempo) });
+    this.codigo = sala.code;
+    const llegan = this.opciones.fase === 'espera' && !this.opciones.llena ? Math.max(1, asientos - 1) : asientos;
+    for (let i = 2; i <= llegan; i += 1) {
+      if (i > paneles) this.salas.persona(`p${i}`, { bot: true });
+      this.salas.unirse(`p${i}`, { id: sala.id });
+      this.salas.listo(sala, `p${i}`, true);
+    }
+    if (this.opciones.fase === 'partida') this.salas.empezar(sala);
+  }
+
+  poblar() {
+    for (const quien of ['p4', 'p5', 'p6']) this.salas.persona(quien, { bot: true });
+    const juego = this.catalogo.find((uno) => this.app.reglas[uno.id]);
+    if (juego.maxPlayers < 3) {
+      this.salas.crear('p4', { game: juego.id, visibility: 'public' });
+      return;
+    }
+    const abierta = this.salas.crear('p4', { game: juego.id, seats: 4, visibility: 'public' });
+    this.salas.unirse('p5', { id: abierta.id });
+    this.salas.crear('p6', { game: juego.id, seats: 2, visibility: 'public' });
+  }
+
+  guardar(sala) {
+    sala.seats.forEach((asiento, i) => {
+      const persona = this.salas.personas.get(asiento.persona);
+      if (persona.guest) return;
+      this.resultados.push({ juego: sala.game, persona: clavePersona(persona.name), nombre: persona.name, ganada: !sala.result.draw && sala.result.winners.includes(i), empate: sala.result.draw, puntos: sala.result.scores?.[i] ?? 0, jugadores: sala.seats.length, fecha: sala.finishedAt, sala: sala.id });
+    });
+    this.avisar(null, { tipo: 'change' });
+  }
+
+  avisar(quien, aviso) {
+    for (const [persona, canal] of this.canales) if (quien === null || persona === quien) canal.write(`data: ${JSON.stringify(aviso)}\n\n`);
+  }
+
+  llamar(quien, op, args) {
+    const { salas } = this;
+    const deSala = (hacer) => {
+      const sala = salas.buscar({ id: args.id });
+      hacer(sala);
+      return null;
+    };
+    const filtrar = ({ where = {} } = {}) => this.resultados.filter((fila) => Object.entries(where).every(([campo, valor]) => fila[campo] === valor));
+    const persona = salas.personas.get(quien);
+    const llamarse = (name) => name && persona.guest && salas.persona(quien, { name });
+    const ops = {
+      games: () => this.catalogo.map(({ module: _modulo, include: _incluye, ...juego }) => juego),
+      can: () => ({ play: this.opciones.mirar !== '1', watch: true, guest: persona.guest, name: persona.guest ? null : persona.name }),
+      list: () => salas.lista(quien, args),
+      create: () => (llamarse(args.name), salas.foto(salas.crear(quien, args), quien)),
+      quick: () => (llamarse(args.name), salas.foto(salas.rapida(quien, args), quien)),
+      join: () => (llamarse(args.opciones?.name), salas.foto(salas.unirse(quien, args.donde, args.opciones), quien)),
+      open: () => salas.foto(salas.buscar({ id: args.id }), quien),
+      act: () => deSala((sala) => salas.actuar(sala, quien, args.valor)),
+      ready: () => deSala((sala) => salas.listo(sala, quien, args.valor)),
+      sit: () => deSala((sala) => {
+        salas.sentar(sala, quien, args.valor);
+        salas.difundir(sala);
+        salas.arrancarSola(sala);
+      }),
+      configure: () => deSala((sala) => salas.configurar(sala, quien, args.valor)),
+      start: () => deSala((sala) => {
+        if (salas.asientoDe(sala, quien) !== sala.host) throw Object.assign(new Error('not_host'), { code: 'not_host' });
+        salas.empezar(sala);
+      }),
+      kick: () => deSala((sala) => salas.echar(sala, quien, args.valor)),
+      rematch: () => deSala((sala) => salas.revancha(sala, quien)),
+      react: () => deSala((sala) => salas.mensaje(sala, quien, 'reaction', args.valor)),
+      say: () => deSala((sala) => salas.mensaje(sala, quien, 'text', args.valor)),
+      leave: () => deSala((sala) => salas.salir(sala, quien)),
+      'records.list': () => ({ items: filtrar(args.consulta).sort((a, b) => b.fecha - a.fecha).slice(0, args.consulta?.limit ?? 50).map((data, i) => ({ id: `r${i}`, data })), cursor: null }),
+      'records.aggregate': () => {
+        const grupos = new Map();
+        for (const fila of filtrar(args.consulta)) {
+          const key = Object.fromEntries((args.consulta.groupBy ?? []).map((campo) => [campo, fila[campo]]));
+          const clave = JSON.stringify(key);
+          const grupo = grupos.get(clave) ?? { key, count: 0, metrics: { 'sum:puntos': 0 } };
+          grupo.count += 1;
+          grupo.metrics['sum:puntos'] += fila.puntos;
+          grupos.set(clave, grupo);
+        }
+        return { groups: [...grupos.values()], truncated: false };
+      },
+    };
+    if (!ops[op]) throw Object.assign(new Error('invalid_message'), { code: 'invalid_message' });
+    return ops[op]();
+  }
+
+  pagina(idioma) {
+    const enlace = Object.fromEntries(Object.entries(this.opciones).filter(([, valor]) => valor !== undefined));
+    const seguro = (valor) => JSON.stringify(valor).replaceAll('</', '<\\/');
+    const codigo = this.app.codigoDe(this.vista).replaceAll('</script', '<\\/script');
+    return `<!doctype html><html lang="${idioma}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>window.BANCO=${seguro({ vista: this.vista.id, idioma, nombre: this.app.nombre, enlace })};</script></head><body><div id="app"></div><script>${readFileSync(join(AQUI, 'jugador.js'), 'utf8')}</script><script>(async () => {\n${codigo}\n})();</script></body></html>`;
+  }
+
+  atender(peticion, respuesta) {
+    const url = new URL(peticion.url, 'http://banco.local');
+    const enviar = (cuerpo, tipo = 'application/json', estado = 200) => {
+      respuesta.writeHead(estado, { 'Content-Type': `${tipo}; charset=utf-8`, 'Cache-Control': 'no-store' });
+      respuesta.end(typeof cuerpo === 'string' ? cuerpo : JSON.stringify(cuerpo));
+    };
+    const quien = url.searchParams.get('persona');
+    try {
+      if (url.pathname === '/') return enviar(readFileSync(join(AQUI, 'index.html'), 'utf8'), 'text/html');
+      if (url.pathname === '/info') {
+        this.opciones = { app: DEMO, idioma: 'es', ritmo: 900, fase: 'salon', ...Object.fromEntries([...url.searchParams].filter(([, valor]) => valor !== '')) };
+        this.preparar();
+        return enviar({ apps: conJuegos(), vistas: this.app.vistas.map((vista) => vista.id), juegos: this.juegos.map((juego) => juego.id), codigo: this.codigo, valores: { app: this.opciones.app, vista: this.vista.id } });
+      }
+      if (url.pathname === '/preparar') return enviar({ codigo: this.codigo });
+      if (url.pathname === '/jugador') return enviar(this.pagina(this.opciones.idioma), 'text/html');
+      if (url.pathname === '/eventos') {
+        respuesta.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store' });
+        respuesta.write(':\n\n');
+        this.canales.set(quien, respuesta);
+        peticion.on('close', () => this.canales.get(quien) === respuesta && this.canales.delete(quien));
+        return undefined;
+      }
+      if (url.pathname === '/api') {
+        let cuerpo = '';
+        peticion.on('data', (trozo) => (cuerpo += trozo));
+        peticion.on('end', () => {
+          try {
+            const { op, args } = JSON.parse(cuerpo);
+            enviar({ valor: this.llamar(quien, op, args) });
+          } catch (fallo) {
+            if (!fallo.code) console.error(fallo);
+            enviar({ code: fallo.code ?? 'internal', detail: fallo.detail }, 'application/json', 400);
+          }
+        });
+        return undefined;
+      }
+      return enviar({ code: 'not_found' }, 'application/json', 404);
+    } catch (fallo) {
+      console.error(fallo);
+      return enviar(`<pre>${String(fallo.stack).replaceAll('<', '&lt;')}</pre>`, 'text/html', 500);
+    }
+  }
+
+  escuchar(puerto = 0) {
+    this.servidor = createServer((peticion, respuesta) => this.atender(peticion, respuesta));
+    return new Promise((listo) => this.servidor.listen(puerto, '127.0.0.1', () => listo(this.servidor.address().port)));
+  }
+
+  cerrar() {
+    this.salas.cerrar();
+    this.servidor?.closeAllConnections();
+    return new Promise((listo) => this.servidor.close(listo));
+  }
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const args = process.argv.slice(2);
+  const puerto = Number(args[args.indexOf('--puerto') + 1]) || 4173;
+  const app = args.includes('--app') ? args[args.indexOf('--app') + 1] : DEMO;
+  const abierto = await new Banco({ app }).escuchar(args.includes('--puerto') ? puerto : 4173);
+  console.log(`Banco de juegos en http://localhost:${abierto}/?app=${app}`);
+}

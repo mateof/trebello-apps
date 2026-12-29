@@ -1,0 +1,39 @@
+{
+  "name": "Games bench",
+  "summary": "Games bench",
+  "t": {
+    "c.results": "Results",
+    "f.game": "Game",
+    "f.person": "Person",
+    "f.name": "Name",
+    "f.won": "Won",
+    "f.drawn": "Draw",
+    "f.score": "Score",
+    "f.players": "Players",
+    "f.date": "Date",
+    "f.room": "Room",
+    "v.cards": "The deck",
+    "v.board": "The board",
+    "g.high": "High card",
+    "g.high.d": "Everyone plays a card and the highest one takes the trick.",
+    "g.frog": "Leapfrog",
+    "g.frog.d": "Move a piece to the next square and capture your rival’s."
+  },
+  "ui": {
+    "demo.baraja": "The deck",
+    "demo.baraja.l": "Nine classic games, with whoever you like.",
+    "demo.tablero": "The board",
+    "demo.tablero.l": "Ten classics to play face to face from anywhere.",
+    "demo.bazas": "Tricks",
+    "demo.comodin": "With a joker",
+    "demo.comodin.a": "The joker beats any card.",
+    "demo.reglas": "## The aim\nTake more tricks than anyone else.\n## Your turn\n- Tap a card to lift it and tap it again to play it, or drag it to the table.\n- The **highest** card wins. The ace beats the king.",
+    "demo.echa": "Play a card",
+    "demo.motivo": "More tricks than anyone.",
+    "demo.baza": "Trick!",
+    "demo.casilla": "Square {n}",
+    "demo.ficha": "{nombre}’s piece",
+    "demo.captura": "Captured every piece.",
+    "demo.parejas": "In pairs"
+  }
+}
