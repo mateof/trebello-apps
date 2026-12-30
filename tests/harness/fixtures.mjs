@@ -201,8 +201,15 @@ export const test = base.extend({
         return { page, frame };
       },
       async tap(locator) {
-        await locator.scrollIntoViewIfNeeded({ timeout: 10000 });
-        await page.waitForTimeout(400);
+        let last = null;
+        let still = 0;
+        for (let turn = 0; turn < 50 && still < 3; turn++) {
+          await locator.evaluate((node) => node.scrollIntoView({ block: 'center', behavior: 'instant' }), undefined, { timeout: 10000 });
+          await page.waitForTimeout(100);
+          const box = JSON.stringify(await locator.boundingBox());
+          still = box === last ? still + 1 : 0;
+          last = box;
+        }
         await locator.click({ timeout: 10000 });
       },
       async visibleText({ frame } = {}) {
