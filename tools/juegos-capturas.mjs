@@ -1,6 +1,5 @@
 import { Banco } from './juegos-banco.mjs';
 
-const CERRAR = { es: 'Cerrar', gl: 'Pechar', en: 'Close' };
 const SIN_PRISA = 1e9;
 
 const deTexto = (jugada) => {
@@ -32,7 +31,6 @@ export async function fotografiarSala(page, { app, locale, room, file, quality }
     const { width, height } = page.viewportSize();
     const params = { solo: 1, app, idioma: locale, tema: 'claro', tam: `${width}x${height}`, juego: game, asientos: seats, opciones: JSON.stringify(options), semilla: seed, ritmo: SIN_PRISA, fase: guide ? 'espera' : 'partida' };
     await page.goto(`http://127.0.0.1:${await banco.escuchar()}/?${new URLSearchParams(params)}`);
-    await page.evaluate((cerrar) => document.querySelectorAll('.cerrar').forEach((boton) => (boton.textContent = `✕ ${cerrar}`)), CERRAR[locale]);
     const frame = page.frameLocator('iframe').first();
     await frame.locator('.mz-vista').waitFor();
     await frame.locator('.mz-barra button').last().tap();

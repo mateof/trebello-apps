@@ -124,7 +124,7 @@ const Mesa = (() => {
 
   async function pedirNombre() {
     if (!permiso.guest || permiso.name || nombreInvitado) return true;
-    const campo = el('input', { class: 'mz-campo', id: 'mz-nombre', maxlength: '24', autocomplete: 'nickname', autofocus: true, placeholder: texto('m.nombre.ejemplo') });
+    const campo = el('input', { class: 'mz-campo', id: 'mz-nombre', maxlength: '24', autocomplete: 'nickname', 'data-foco': '', placeholder: texto('m.nombre.ejemplo') });
     const error = el('small', { role: 'alert' });
     let abierta;
     const aceptar = (cerrar) => {
@@ -196,7 +196,7 @@ const Mesa = (() => {
       return await trebello.rooms.join(donde, conNombre(opciones));
     } catch (error) {
       if (opciones.spectate || !TARDE.includes(error?.code)) throw error;
-      if (!(await confirmar({ titulo: texto('m.llena'), detalle: texto('m.llena.detalle'), aceptar: texto('m.mirar') }))) throw error;
+      if (!(await confirmar({ titulo: texto(error.code === 'room_full' ? 'm.llena' : 'm.empezada'), detalle: texto('m.llena.detalle'), aceptar: texto('m.mirar') }))) throw error;
       return trebello.rooms.join(donde, conNombre({ spectate: true }));
     }
   }
@@ -502,7 +502,7 @@ const Mesa = (() => {
         el(
           'div',
           { class: 'mz-pila' },
-          el('button', { type: 'button', class: 'mz-boton mz-primario mz-grande', autofocus: true, disabled: !permiso.play, onclick: () => irse(() => trebello.rooms.quick(conNombre({ game: juego.id }))) }, icono('rayo'), texto('m.rapida')),
+          el('button', { type: 'button', class: 'mz-boton mz-primario mz-grande', 'data-foco': '', disabled: !permiso.play, onclick: () => irse(() => trebello.rooms.quick(conNombre({ game: juego.id }))) }, icono('rayo'), texto('m.rapida')),
           el('div', { class: 'mz-dos' }, el('button', { type: 'button', class: 'mz-boton', disabled: !permiso.play, onclick: crear }, icono('mas'), texto('m.crear')), el('button', { type: 'button', class: 'mz-boton', onclick: () => verReglas(juego.id) }, icono('reglas'), texto('m.reglas'))),
           el('small', { style: { color: 'var(--letra-2)' } }, texto('m.rapida.ayuda')),
         ),
@@ -1104,6 +1104,7 @@ const Mesa = (() => {
 
     function pintarRonda() {
       const n = foto.seats.length;
+      nodo.dataset.sillas = n > 4 ? 'muchas' : 'pocas';
       const de = origenes();
       previas = foto.seats;
       const centro = (nodo) => {
@@ -1114,17 +1115,14 @@ const Mesa = (() => {
       const enfocada = document.activeElement?.closest?.('.mz-silla') && ronda.contains(document.activeElement) ? Number(document.activeElement.closest('.mz-silla').dataset.silla) : -1;
       const sillas = [];
       ronda.replaceChildren(
+        el('div', { class: 'mz-redonda' }, el('div', { class: 'mz-pano' })),
         el(
           'div',
-          { class: 'mz-redonda', data: { llena: n > 4 ? 'si' : 'no' } },
-          el(
-            'div',
-            { class: 'mz-pano' },
-            foto.code
-              ? el('div', { class: 'mz-tarjeta' }, el('small', {}, texto('m.codigo')), el('strong', { class: 'mz-clave', 'aria-label': foto.code.split('').join(' ') }, foto.code))
-              : el('small', {}, texto('m.publica')),
-            foto.code ? el('div', { class: 'mz-botonera' }, el('button', { type: 'button', class: 'mz-redondo mz-cristal', 'aria-label': texto('m.copiar'), title: texto('m.copiar'), onclick: () => void trebello.ui.copy(fotoViva(foto).code) }, icono('copiar')), el('button', { type: 'button', class: 'mz-redondo mz-cristal', 'aria-label': texto('m.invitar'), title: texto('m.invitar'), onclick: () => invitar(foto) }, icono('compartir'))) : null,
-          ),
+          { class: 'mz-centro' },
+          foto.code
+            ? el('div', { class: 'mz-tarjeta' }, el('small', {}, texto('m.codigo')), el('strong', { class: 'mz-clave', 'aria-label': foto.code.split('').join(' ') }, foto.code))
+            : el('small', {}, texto('m.publica')),
+          foto.code ? el('div', { class: 'mz-botonera' }, el('button', { type: 'button', class: 'mz-redondo mz-cristal', 'aria-label': texto('m.copiar'), title: texto('m.copiar'), onclick: () => void trebello.ui.copy(fotoViva(foto).code) }, icono('copiar')), el('button', { type: 'button', class: 'mz-redondo mz-cristal', 'aria-label': texto('m.invitar'), title: texto('m.invitar'), onclick: () => invitar(foto) }, icono('compartir'))) : null,
         ),
       );
       const miran = foto.watchers?.length ?? 0;
@@ -1543,7 +1541,7 @@ const Mesa = (() => {
       api.acciones([]);
       nodo.append(finalMostrado);
       anunciar(`${titulo} ${motivo}`, true);
-      caja.querySelector('h2').focus({ preventScroll: true });
+      Nucleo.enfocar(caja.querySelector('h2'));
       Sonido.tocar(tono === 'gana' ? 'victoria' : tono === 'empate' ? 'empate' : 'derrota');
       if (tono === 'gana') Efectos.fiesta();
       void Efectos.animar(finalMostrado, [{ opacity: 0 }, { opacity: 1 }], { ms: 300 });

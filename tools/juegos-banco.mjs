@@ -222,7 +222,7 @@ export class Banco {
   atender(peticion, respuesta) {
     const url = new URL(peticion.url, 'http://banco.local');
     const enviar = (cuerpo, tipo = 'application/json', estado = 200) => {
-      respuesta.writeHead(estado, { 'Content-Type': `${tipo}; charset=utf-8`, 'Cache-Control': 'no-store' });
+      respuesta.writeHead(estado, { 'Content-Type': `${tipo}; charset=utf-8`, 'Cache-Control': 'no-store', 'Access-Control-Allow-Origin': '*' });
       respuesta.end(typeof cuerpo === 'string' ? cuerpo : JSON.stringify(cuerpo));
     };
     const quien = url.searchParams.get('persona');
@@ -236,7 +236,7 @@ export class Banco {
       if (url.pathname === '/preparar') return enviar({ codigo: this.codigo });
       if (url.pathname === '/jugador') return enviar(this.pagina(this.opciones.idioma), 'text/html');
       if (url.pathname === '/eventos') {
-        respuesta.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store' });
+        respuesta.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store', 'Access-Control-Allow-Origin': '*' });
         respuesta.write(':\n\n');
         this.canales.set(quien, respuesta);
         peticion.on('close', () => this.canales.get(quien) === respuesta && this.canales.delete(quien));

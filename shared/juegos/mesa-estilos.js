@@ -111,12 +111,12 @@ const MesaEstilos = (() => {
 .mz-historia small{color:var(--t-muted)}
 .mz-historia p{margin:0;line-height:1.3}
 
-.mz-hoja{position:fixed;inset:var(--hoja-arriba,0) 0 var(--hoja-abajo,0);width:100%;height:auto;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;color:var(--letra);overflow:hidden;overscroll-behavior:contain}
+.mz-hoja{position:fixed;inset:var(--hoja-arriba,0px) 0 var(--hoja-abajo,0px);width:100%;height:auto;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;color:var(--letra);overflow:hidden;overscroll-behavior:contain}
 .mz-hoja[open]{display:flex;align-items:flex-end;justify-content:center}
 .mz-hoja::backdrop{background:rgb(12 7 18/.58);overflow:hidden;overscroll-behavior:contain}
 .mz-hoja-caja{display:flex;flex-direction:column;width:min(100%,560px);max-height:calc(var(--hoja-alto,90vh) - 14px);background:var(--caja);border-radius:26px 26px 0 0;box-shadow:0 -20px 60px rgb(0 0 0/.4),inset 0 1px 0 rgb(255 255 255/.25);overflow:hidden}
 .mz-hoja-asa{align-self:center;width:42px;height:5px;margin:.55rem 0 0;border-radius:99px;background:var(--filo)}
-.mz-hoja-cab{display:flex;align-items:center;gap:.6rem;padding:.6rem .9rem .5rem 1.2rem}
+.mz-hoja-cab{display:flex;align-items:center;gap:.6rem;padding:.6rem .9rem .5rem 1.2rem;border-right:var(--hoja-tapa,0px) solid transparent}
 .mz-hoja-cab h2{flex:1;font-family:var(--display);font-weight:800;font-size:1.32rem;letter-spacing:-.02em}
 .mz-hoja-cuerpo{overflow-y:auto;overscroll-behavior:contain;padding:.2rem 1.2rem 1.2rem;display:flex;flex-direction:column;gap:1rem;line-height:1.5}
 .mz-hoja-cuerpo:empty{display:none}
@@ -273,17 +273,21 @@ const MesaEstilos = (() => {
 .mz-corte{position:absolute;z-index:40;left:50%;top:66px;translate:-50% 0;display:flex;align-items:center;gap:.5rem;padding:.55rem 1rem;border-radius:99px;background:#3a1512;color:#ffe2dc;font-weight:650;box-shadow:0 12px 24px -8px rgb(0 0 0/.6);white-space:nowrap}
 .mz-corte[hidden]{display:none}
 
-.mz-espera .mz-escenario{grid-template:"barra" auto "ronda" minmax(0,1fr) "panel" auto/minmax(0,1fr)}
-.mz-ronda{grid-area:ronda;position:relative;min-height:0;container-type:size;display:grid;place-items:center}
-.mz-redonda,.mz-silla{--rw:min(100cqw - 112px,540px);--rh:min(100cqh - 128px,360px)}
-.mz-redonda{position:absolute;left:50%;top:50%;translate:-50% -50%;width:var(--rw);height:var(--rh);border-radius:46%;padding:11px;background:${VETA},linear-gradient(150deg,color-mix(in oklab,var(--madera) 84%,#fff),var(--madera) 34%,var(--madera-2));box-shadow:0 1px 0 rgb(255 255 255/.35) inset,0 34px 40px -20px rgb(0 0 0/.6),0 4px 8px rgb(0 0 0/.25)}
-.mz-redonda .mz-pano{inset:11px;border-radius:46%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;color:#fff8e8;text-align:center;container-type:normal}
-.mz-redonda .mz-tarjeta{padding:.55rem .8rem .6rem}.mz-redonda .mz-clave{font-size:clamp(1.45rem,9cqw,2.2rem);letter-spacing:.08em;padding-left:.08em}
-.mz-redonda .mz-pano small{font-weight:650;color:rgb(255 248 232/.92);text-shadow:0 1px 2px rgb(0 0 0/.5)}
+.mz-espera .mz-escenario{--techo:44px;--ronda:316px;overflow:hidden auto;overscroll-behavior:auto;grid-template:"barra" auto "ronda" minmax(auto,1fr) "panel" auto/minmax(0,1fr)}
+@media (max-width:559px){.mz-espera .mz-escenario{height:auto;min-height:var(--mz-alto,640px)}}
+.mz-espera .mz-escenario[data-sillas=muchas]{--ronda:348px}
+.mz-plena.mz-espera .mz-escenario{height:100dvh;min-height:0;max-height:none;overscroll-behavior:contain}
+.mz-ronda{grid-area:ronda;position:relative;min-height:var(--ronda);container-type:size;display:grid;place-items:center}
+.mz-ronda>*{--rx:min(50cqw - 48px,278px);--ry:min(50cqh - 52px,192px);--cy:50cqh;--baja:6px}
+.mz-redonda{position:absolute;left:50%;top:var(--cy);translate:-50% -50%;width:calc(var(--rx)*2 - 16px);height:calc(var(--ry)*2 - 24px);border-radius:46%;padding:11px;background:${VETA},linear-gradient(150deg,color-mix(in oklab,var(--madera) 84%,#fff),var(--madera) 34%,var(--madera-2));box-shadow:0 1px 0 rgb(255 255 255/.35) inset,0 34px 40px -20px rgb(0 0 0/.6),0 4px 8px rgb(0 0 0/.25)}
+.mz-redonda .mz-pano{inset:11px;border-radius:46%}
+.mz-centro{position:absolute;left:50%;top:var(--cy);translate:-50% -50%;z-index:2;display:flex;flex-direction:column;align-items:center;gap:.5rem;color:#fff8e8;text-align:center}
+.mz-centro .mz-tarjeta{padding:.55rem .8rem .6rem}.mz-centro .mz-clave{font-size:clamp(1.45rem,9cqw,2.2rem);letter-spacing:.08em;padding-left:.08em}
+.mz-centro>small{font-weight:650;color:rgb(255 248 232/.92);text-shadow:0 1px 2px rgb(0 0 0/.5)}
 .mz-tarjeta{display:flex;flex-direction:column;align-items:center;gap:.35rem;padding:.7rem 1rem .75rem;border-radius:16px;background:#fdf6e4;color:#241a2e;box-shadow:0 0 0 1px #cbbb98,0 14px 20px -8px rgb(0 0 0/.6);rotate:-2deg}
 .mz-tarjeta small{color:#6a4f3c!important;text-shadow:none!important}
 .mz-botonera{display:flex;gap:.4rem;margin-top:.35rem}
-.mz-silla{position:absolute;left:calc(50% + var(--x)*(var(--rw)/2 + 8px));top:calc(50% + var(--y)*(var(--rh)/2 + 12px) + 6px);translate:-50% -50%;background:none;border:0;padding:0;min-height:0;color:var(--letra)}
+.mz-silla{position:absolute;left:calc(50% + var(--x)*var(--rx));top:calc(var(--cy) + var(--y)*var(--ry) + var(--baja));translate:-50% -50%;background:none;border:0;padding:0;min-height:0;color:var(--letra)}
 .mz-silla:hover{background:none}
 .mz-libre .mz-cara{background:var(--caja);color:var(--letra-2);box-shadow:0 0 0 2.5px var(--caja),0 0 0 4.5px var(--filo),0 7px 12px -3px rgb(0 0 0/.4)}
 @media (prefers-reduced-motion:no-preference){.mz-libre .mz-cara{animation:mz-llama 2.4s ease-in-out 6}.mz-asiento.mz-turno .mz-cara::before{animation:mz-llama 1.6s ease-in-out infinite}}
@@ -334,7 +338,15 @@ const MesaEstilos = (() => {
 .mz-final .mz-boton:not(.mz-oro){background:rgb(255 248 232/.13);color:#fff8e8;border-color:rgb(255 248 232/.25);box-shadow:none}
 .mz-final .mz-boton:not(.mz-oro):hover{background:rgb(255 248 232/.22)}
 
-@container (max-height:330px){.mz-redonda .mz-tarjeta{padding:.35rem .6rem .4rem}.mz-redonda .mz-tarjeta small{font-size:.72rem}.mz-redonda .mz-clave{font-size:1.35rem;letter-spacing:.03em;padding:0}.mz-redonda .mz-pano{padding-top:6%;gap:.25rem}}
+@container (max-width:479px) or (max-height:339px){
+.mz-ronda>*{--libre:calc(100cqh - var(--techo) - 58px);--rx:min(50cqw - 44px,278px);--ry:min((var(--libre) - 76px)/2,192px);--cy:calc(var(--techo) + var(--libre)/2);--baja:0px}
+[data-sillas=muchas] .mz-ronda>*{--rx:min(50cqw - 36px,278px);--ry:min((var(--libre) - 64px)/2,192px)}
+[data-sillas=muchas] .mz-silla .mz-asiento{--r:44px;width:min(64px,24cqw)}[data-sillas=muchas] .mz-silla .mz-cara{font-size:.92rem}[data-sillas=muchas] .mz-silla .mz-chapa{font-size:.7rem;padding:.12rem .4rem}
+.mz-centro{top:auto;bottom:3px;translate:-50% 0;flex-direction:row;gap:.45rem}
+.mz-centro .mz-tarjeta{padding:.3rem .7rem .35rem;gap:.1rem;border-radius:14px;rotate:0deg}.mz-centro .mz-tarjeta small{font-size:.7rem;line-height:1.1;white-space:nowrap}.mz-centro .mz-clave{font-size:clamp(1.1rem,7.4cqw,1.4rem);line-height:1.1;letter-spacing:.05em;padding:0}
+.mz-centro .mz-botonera{margin:0}.mz-centro .mz-botonera .mz-redondo{background:var(--caja);color:var(--letra);border-color:var(--filo)}
+.mz-centro>small{color:var(--letra);text-shadow:none}
+}
 @media (max-width:560px){
 .mz-condiciones .mz-boton{width:46px;padding:0;gap:0;font-size:0}
 .mz-cartel h1{font-size:clamp(1.7rem,8vw,2.1rem)}
@@ -363,7 +375,6 @@ const MesaEstilos = (() => {
 }
 @media (max-width:380px){.mz-partida.mz-partida[data-asientos="6"] .mz-rivales .mz-asiento{--r:42px;width:62px}}
 @media (max-width:759px){
-.mz-redonda[data-llena=si] .mz-tarjeta{padding:.35rem .6rem .4rem}.mz-redonda[data-llena=si] .mz-tarjeta small{font-size:.72rem}.mz-redonda[data-llena=si] .mz-clave{font-size:1.35rem;letter-spacing:.03em;padding:0}.mz-redonda[data-llena=si] .mz-pano{padding-top:14%}
 .mz-partida .mz-lado{flex-direction:row}
 .mz-partida .mz-escenario{grid-template:"barra barra barra" auto "izquierda arriba derecha" auto "mesa mesa mesa" minmax(0,1fr) "pie pie pie" auto/auto minmax(0,1fr) auto}
 .mz-partida .mz-lado{margin-bottom:-15px;padding:0}
@@ -402,9 +413,12 @@ const MesaEstilos = (() => {
 .mz.mz-partida .mz-tapete{border-radius:36px;padding:7px}.mz-partida .mz-rotulo{font-size:min(100cqw/var(--letras),17cqh);top:34%}.mz-partida .mz-pano,.mz-partida .mz-escena{inset:7px;border-radius:28px!important}
 .mz-reacciones{right:calc(100% + 10px);bottom:0}
 .mz-charla{bottom:10px;right:104px;height:calc(100% - 20px)}
-.mz-espera .mz-escenario{grid-template:"barra barra" auto "ronda panel" minmax(0,1fr)/minmax(0,1.35fr) minmax(280px,1fr);gap:0 10px}
+.mz-espera .mz-ayuda{grid-area:barra;justify-self:end;align-self:center;margin:0 56px 0 0;z-index:7}.mz-plena.mz-espera .mz-ayuda{margin-right:122px}
+.mz-condiciones .mz-boton{width:46px;padding:0;gap:0;font-size:0}
+.mz-ronda .mz-ver-mirones{top:-54px;right:0;z-index:6}
+.mz-espera .mz-escenario{height:auto;min-height:var(--mz-alto,340px);max-height:440px}.mz-espera .mz-escenario[data-sillas]{--techo:0px;--ronda:284px}.mz-espera .mz-escenario[data-sillas=muchas]{--ronda:292px}
+.mz-espera .mz-escenario{grid-template:"barra barra" auto "ronda panel" minmax(auto,1fr)/minmax(0,1.35fr) minmax(280px,1fr);gap:0 10px}
 .mz-mando{align-self:center}
-.mz-redonda,.mz-silla{--rw:min(100cqw - 112px,380px);--rh:calc(100cqh - 112px)}.mz-redonda .mz-pano{gap:.2rem}
 .mz-tarjeta{padding:.4rem .9rem .5rem;gap:.15rem}
 .mz-final{padding:10px 124px 10px 40px}
 .mz-final-caja>.mz-marcador{min-height:0}

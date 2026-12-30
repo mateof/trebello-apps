@@ -126,12 +126,31 @@ const Nucleo = (() => {
     if (vista.overlay) return { arriba: 0, abajo: teclado(), alto: window.innerHeight - teclado() };
     const arriba = Math.max(0, vista.visibleTop);
     const fin = Math.min(window.innerHeight, vista.visibleBottom);
-    return { arriba, abajo: Math.max(0, window.innerHeight - fin), alto: Math.max(280, fin - arriba) };
+    const alto = Math.max(220, fin - arriba);
+    return { arriba, abajo: Math.max(0, window.innerHeight - arriba - alto), alto };
   }
+
+  const CIERRE = { ancho: 116, alto: 'calc(max(12px, env(safe-area-inset-top, 0px)) + 48px)' };
 
   function encajar(dialogo) {
     const { arriba, abajo, alto } = visible();
-    poner(dialogo, { style: { '--hoja-arriba': `${arriba}px`, '--hoja-abajo': `${abajo}px`, '--hoja-alto': `${alto}px` } });
+    const ancho = dialogo.querySelector('.mz-hoja-caja').offsetWidth;
+    const bajoElCierre = trebello.viewport?.()?.overlay ? Math.max(0, (window.innerWidth + ancho) / 2 - (window.innerWidth - CIERRE.ancho)) : 0;
+    const baja = bajoElCierre && window.innerHeight >= 480 ? CIERRE.alto : null;
+    poner(dialogo, {
+      style: {
+        '--hoja-arriba': baja ?? `${arriba}px`,
+        '--hoja-abajo': `${abajo}px`,
+        '--hoja-alto': baja ? `calc(${alto}px - ${baja})` : `${alto}px`,
+        '--hoja-tapa': bajoElCierre && !baja ? `calc(${bajoElCierre}px + max(0px, env(safe-area-inset-right, 0px) - 12px))` : '0px',
+      },
+    });
+  }
+
+  const dejaEnfocar = () => document.hasFocus() || navigator.userActivation?.isActive !== false;
+
+  function enfocar(nodo) {
+    if (nodo && dejaEnfocar()) nodo.focus({ preventScroll: true });
   }
 
   let serie = 0;
@@ -171,7 +190,7 @@ const Nucleo = (() => {
       pie.append(
         el(
           'button',
-          { type: 'button', class: `mz-boton ${accion.primaria ? 'mz-primario' : ''} ${accion.peligro ? 'mz-peligro' : ''}`, autofocus: accion.foco, onclick: () => (accion.alPulsar ? accion.alPulsar(cerrar) : cerrar(accion.valor)) },
+          { type: 'button', class: `mz-boton ${accion.primaria ? 'mz-primario' : ''} ${accion.peligro ? 'mz-peligro' : ''}`, 'data-foco': accion.foco ? '' : null, onclick: () => (accion.alPulsar ? accion.alPulsar(cerrar) : cerrar(accion.valor)) },
           accion.icono ? icono(accion.icono) : null,
           accion.etiqueta,
         ),
@@ -186,9 +205,14 @@ const Nucleo = (() => {
       if (cierre && evento.target === dialogo) cerrar(null);
     });
     (document.querySelector('.mz') ?? document.body).append(dialogo);
-    encajar(dialogo);
     quitarVista = trebello.on('viewport', () => encajar(dialogo)) || quitarVista;
+    dialogo.inert = !dejaEnfocar();
     dialogo.showModal();
+    dialogo.inert = false;
+    encajar(dialogo);
+    const primero = () => !cerrada && enfocar(dialogo.querySelector('[data-foco]:not(:disabled)'));
+    primero();
+    if (!document.hasFocus()) window.addEventListener('focus', () => !dialogo.contains(document.activeElement) && primero(), { once: true });
     return { nodo: dialogo, cerrar, respuesta };
   }
 
@@ -587,5 +611,5 @@ const Nucleo = (() => {
     return orden.map((asiento, indice) => ({ asiento, lado: huecos[indice] }));
   }
 
-  return { rellenar, hay, texto, cuantos, poner, el, svg, dibujo, estilo, icono, anunciar, visible, teclado, hoja, confirmar, elegir, rico, vecino, masCerca, flechas, lupa, arrastrar, jugadas, iniciales, puestoRelativo, lugares };
+  return { rellenar, hay, texto, cuantos, poner, el, svg, dibujo, estilo, icono, anunciar, enfocar, visible, teclado, hoja, confirmar, elegir, rico, vecino, masCerca, flechas, lupa, arrastrar, jugadas, iniciales, puestoRelativo, lugares };
 })();

@@ -71,7 +71,7 @@
     };
   }
 
-  const sinPrefs = datos.get('prefs') === 'no';
+  const sinPrefs = datos.get('prefs') === 'no' || window.origin === 'null';
   const negar = () => {
     throw Object.assign(new Error('forbidden'), { code: 'forbidden' });
   };

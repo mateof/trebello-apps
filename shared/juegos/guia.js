@@ -30,12 +30,13 @@ const Guia = (() => {
 .gu-pasos{position:relative;display:flex;flex-direction:column;min-height:0}
 .gu-carril{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;touch-action:pan-x pan-y;outline-offset:-3px!important}
 .gu-carril::-webkit-scrollbar{display:none}
-.gu-paso{flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;display:flex;flex-direction:column;gap:.7rem;padding:.35rem .9rem .5rem}
+.gu-paso{flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;display:flex;flex-direction:column;gap:.7rem;padding:.35rem .9rem .5rem;overflow-y:auto;scrollbar-width:thin}
+.gu-paso .gu-cuadro{align-self:center;width:min(100%,max(208px,(var(--hoja-alto,640px) - 250px)*1.6))}
 .gu-letra{padding:0 .3rem;display:flex;flex-direction:column;gap:.3rem}
 .gu-letra small{font-size:.8rem;font-weight:700;color:var(--letra-2)}
 .gu-letra .gu-titulo{margin:0;font:800 1.42rem/1.08 var(--display);letter-spacing:-.025em;color:var(--letra);text-wrap:balance}
 .gu-letra p{margin:0;font-size:1.02rem;line-height:1.42;text-wrap:pretty}
-.gu-cuadro{position:relative;width:100%;aspect-ratio:320/200;overflow:hidden;border-radius:22px;color:#fff8e8;box-shadow:inset 0 0 0 2px var(--laton,#d7b26c),0 12px 20px -14px rgb(0 0 0/.7);isolation:isolate}
+.gu-cuadro{position:relative;flex:none;width:100%;aspect-ratio:320/200;overflow:hidden;border-radius:22px;color:#fff8e8;box-shadow:inset 0 0 0 2px var(--laton,#d7b26c),0 12px 20px -14px rgb(0 0 0/.7);isolation:isolate}
 .gu-fondo{background:radial-gradient(75% 70% at 50% 18%,rgb(255 240 196/.36),transparent 72%),radial-gradient(120% 110% at 50% 45%,transparent 50%,rgb(0 0 0/.36)),linear-gradient(160deg,color-mix(in oklab,var(--j) 92%,#fff),var(--j-honda))}
 .gu-tarima{position:absolute;left:0;top:0;transform-origin:0 0;font-family:var(--t-font);user-select:none;-webkit-user-select:none}
 .gu-cosa{position:absolute;left:0;top:0;will-change:translate}
@@ -104,8 +105,8 @@ const Guia = (() => {
 .gu-tiras{order:0;flex:none;padding:3px}
 .gu-toca{margin:.1rem .9rem .3rem;padding-block:.1rem}
 .gu-paso{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:1.1rem;align-items:center;padding-block:.2rem .1rem}
-.gu-paso .gu-cuadro{width:min(100%,calc((var(--hoja-alto,360px) - 132px)*1.6));justify-self:end}
-.gu-toca:not(:empty)~.mz-hoja-cuerpo .gu-paso .gu-cuadro{width:min(100%,calc((var(--hoja-alto,360px) - 188px)*1.6))}
+.gu-paso .gu-cuadro{width:min(100%,max(140px,(var(--hoja-alto,360px) - 138px)*1.6));justify-self:end;align-self:start;position:sticky;top:0}
+.gu-toca:not(:empty)~.mz-hoja-cuerpo .gu-paso .gu-cuadro{width:min(100%,max(140px,(var(--hoja-alto,360px) - 194px)*1.6))}
 .mz-guia .mz-hoja-cab .mz-redondo{order:1}
 .gu-letra .gu-titulo{font-size:1.28rem}.gu-letra p{font-size:.96rem}
 .gu-mando{padding-bottom:.45rem}
@@ -502,7 +503,7 @@ const Guia = (() => {
     const carril = el('div', { class: 'gu-carril', tabindex: '0', role: 'group', 'aria-label': texto('g.basico') }, tarjetas);
     const huellas = pasos.map(() => el('i', {}));
     const antes = el('button', { type: 'button', class: 'mz-redondo', 'aria-label': texto('g.anterior'), onclick: () => ir((destino ?? actual) - 1) }, icono('volver'));
-    const sigue = el('button', { type: 'button', class: 'mz-boton mz-primario gu-sigue', autofocus: true, onclick: () => ((destino ?? actual) >= pasos.length - 1 ? mostrar('todo', true) : ir((destino ?? actual) + 1)) });
+    const sigue = el('button', { type: 'button', class: 'mz-boton mz-primario gu-sigue', 'data-foco': '', onclick: () => ((destino ?? actual) >= pasos.length - 1 ? mostrar('todo', true) : ir((destino ?? actual) + 1)) });
     const voz = el('p', { class: 'mz-voz', role: 'status' });
 
     const marcar = (i) => {
