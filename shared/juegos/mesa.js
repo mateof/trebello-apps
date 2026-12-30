@@ -932,6 +932,7 @@ const Mesa = (() => {
         foto.watchers?.length ? linea('ojo', cuantos('m.miran', foto.watchers.length), verMirones) : null,
         linea(Sonido.callado() ? 'sonido' : 'silencio', texto(Sonido.callado() ? 'm.sonido.poner' : 'm.sonido.quitar'), () => pantalla?.sonido?.click()),
         !plena && trebello.sdk?.has?.('ui.overlay') ? el('button', { type: 'button', onclick: () => { void entrarPlena(); abierta.cerrar(null); } }, icono('ampliar'), texto('m.pantalla')) : null,
+        ...(foto.status === 'playing' && foto.me !== null ? (pantalla?.menu?.() ?? []) : []).map((extra) => linea(extra.icono, extra.etiqueta, extra.alPulsar)),
         linea('salir', texto(foto.status === 'playing' && foto.me !== null ? 'm.abandonar.si' : 'm.salir'), () => void abandonar(dame()), 'mz-rojo'),
       ),
     });
@@ -1528,6 +1529,7 @@ const Mesa = (() => {
       },
       alMensaje: conversacion.recibir,
       alConectar: ponerCorte,
+      menu: () => complemento.menu?.(api),
       alCambiarPlena() {
         barraSala.verAmpliar();
         setTimeout(alRedimensionar, 60);

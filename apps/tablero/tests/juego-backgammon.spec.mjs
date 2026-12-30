@@ -42,3 +42,21 @@ for (const tam of MEDIDAS) {
     await mesa.cabe();
   });
 }
+
+test('the table menu offers to resign on your turn and keeps the seat', async ({ abrir }) => {
+  const mesa = await abrir('backgammon', { opciones: {} });
+  mesa.poner((estado) => Object.assign(estado, { phase: 'roll', current: 1 }));
+  const resign = async () => {
+    await mesa.boton('Menú').tap();
+    await mesa.boton('Rendirse').tap();
+  };
+  await resign();
+  await expect(mesa.marco.getByText('¿Te rindes?')).toHaveCount(0);
+  mesa.poner((estado) => Object.assign(estado, { current: 0 }));
+  await resign();
+  await expect(mesa.marco.getByText('¿Te rindes?')).toBeVisible();
+  await mesa.boton('Rendirse').tap();
+  await expect.poll(() => mesa.sala.mesa.state.over?.reason).toBe('resign');
+  expect(mesa.sala.mesa.state.over.winners).toEqual([1]);
+  await expect(mesa.boton('Revancha')).toBeVisible();
+});

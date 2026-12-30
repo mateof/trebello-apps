@@ -75,6 +75,7 @@
       { id: 'points', tipo: 'eleccion', etiqueta: T['backgammon.o.puntos'], valores: [1, 3, 5, 7].map((valor) => ({ valor, etiqueta: String(valor) })), inicial: 1, ayuda: T['backgammon.o.puntos.ayuda'] },
       { id: 'cube', tipo: 'interruptor', etiqueta: T['backgammon.o.cubo'], ayuda: T['backgammon.o.cubo.ayuda'], inicial: false },
     ],
+    menu: Duelo.menuRendirse,
     motivos: { ...Object.fromEntries(['single', 'gammon', 'backgammon', 'drop', 'points', 'resign'].map((motivo) => [motivo, T[`backgammon.fin.${motivo}`]])), abandon: T['m.motivo.abandono'] },
     errores: Object.fromEntries(['die_not_available', 'must_enter', 'must_use_dice', 'cannot_double', 'illegal_move', 'not_your_piece', 'wrong_phase'].map((codigo) => [codigo, T[`backgammon.error.${codigo}`]])),
     estado(foto, api) {

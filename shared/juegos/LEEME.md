@@ -58,6 +58,7 @@ Todo es opcional menos `montar`. El `id` es el del juego en `definition.json`: s
 - `equipos` da el número de equipo (0, 1…) o `null`. Con él, la espera enseña las parejas y la partida marca a los tuyos con círculo y a los rivales con cuadrado y letra. Tiene que coincidir con los equipos de las reglas.
 - `motivos` traduce `result.reason` y `errores` el motivo de una jugada ilegal.
 - `estado` cambia la frase de la barra; si devuelve vacío, sale «Te toca» o «Turno de…».
+- `menu(api)` devuelve entradas `{ icono, etiqueta, alPulsar }` para el menú de la mesa mientras se juega.
 - `menosEsMejor`, `antihorario` y `sinRotulo` ajustan el marcador, el sentido y el nombre grabado en la mesa.
 
 ### Pintar

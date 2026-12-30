@@ -144,6 +144,7 @@
       { id: 'touch', tipo: 'interruptor', etiqueta: T['flota.o.tocar'], ayuda: T['flota.o.tocar.ayuda'], inicial: false },
       { id: 'starts', tipo: 'eleccion', etiqueta: T['flota.o.empieza'], valores: ['random', 'seat0', 'seat1'].map((valor) => ({ valor, etiqueta: T[`flota.o.empieza.${valor}`] })), inicial: 'random' },
     ],
+    menu: Duelo.menuRendirse,
     motivos: { fleet_sunk: T['flota.fin.hundida'], resign: T['flota.fin.rendicion'], abandon: T['m.motivo.abandono'] },
     errores: Object.fromEntries(['ship_out', 'ship_overlap', 'ship_touch', 'no_fleet', 'wrong_shots', 'already_shot', 'wrong_phase'].map((codigo) => [codigo, T[`flota.error.${codigo}`]])),
     estado(foto, api) {

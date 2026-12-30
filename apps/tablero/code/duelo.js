@@ -33,6 +33,19 @@ const Duelo = (() => {
 @container (max-width:460px) and (min-aspect-ratio:11/10){.du-tira{flex-wrap:wrap;justify-content:center;padding:4px}}
 `);
 
+  async function rendirse({ confirmar, texto, actuar }) {
+    if (await confirmar({ titulo: texto('duelo.rendirse.titulo'), detalle: texto('duelo.rendirse.detalle'), aceptar: texto('duelo.rendirse'), peligro: true })) await actuar({ type: 'resign' });
+  }
+
+  const menuRendirse = (api) => [{
+    icono: 'bandera',
+    etiqueta: api.texto('duelo.rendirse'),
+    alPulsar: () => {
+      if (api.meToca) void rendirse(api);
+      else trebello.ui.toast(api.texto('duelo.espera.rendirse'), 'info');
+    },
+  }];
+
   function armar(raiz, api, { clase, tablas = false, centro, suya, mia, mando = [] }) {
     const { el, fx, texto } = api;
     const abajo = api.yo ?? 0;
@@ -49,17 +62,13 @@ const Duelo = (() => {
     let pildora = null;
     let reloj = 0;
 
-    async function rendirse() {
-      if (await api.confirmar({ titulo: texto('duelo.rendirse.titulo'), detalle: texto('duelo.rendirse.detalle'), aceptar: texto('duelo.rendirse'), peligro: true })) await api.actuar({ type: 'resign' });
-    }
-
     async function opciones() {
       if (!api.meToca) {
         aviso(texto(tablas ? 'duelo.espera' : 'duelo.espera.rendirse'));
         return;
       }
       if (!tablas) {
-        await rendirse();
+        await rendirse(api);
         return;
       }
       const puede = api.foto.view?.draw?.canOffer;
@@ -71,7 +80,7 @@ const Duelo = (() => {
         ],
       });
       if (elegida === 'tablas' && (await api.actuar({ type: 'offer_draw' }))) aviso(texto('duelo.ofrecidas'));
-      if (elegida === 'rendirse') await rendirse();
+      if (elegida === 'rendirse') await rendirse(api);
     }
 
     function aviso(mensaje) {
@@ -180,5 +189,5 @@ const Duelo = (() => {
   const imagen = (marcado) => `url("data:image/svg+xml,${encodeURIComponent(marcado)}")`;
   const comunes = { resign: T['duelo.motivo.resign'], agreement: T['duelo.motivo.agreement'], threefold: T['duelo.motivo.threefold'], abandon: T['duelo.motivo.abandon'], timeout: T['duelo.motivo.timeout'] };
 
-  return { armar, mover, dosToques, empieza, imagen, motivos: comunes, dibujos: {} };
+  return { armar, menuRendirse, mover, dosToques, empieza, imagen, motivos: comunes, dibujos: {} };
 })();
