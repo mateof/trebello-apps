@@ -42,6 +42,7 @@ Contrato entre los módulos `reglas-*.js` y la interfaz. Cada juego es un módul
   hand,                        // mis cartas, por palo y número ([] para quien solo mira)
   legal,                       // acciones que puedo mandar ahora ([] si no me toca)
   ...propio del juego,
+  ready,                       // asientos que ya han seguido entre manos; [] en el resto
   last,                        // resumen público de la última mano acabada, o null
   result                       // null | { winners, draw, scores, reason }
 }
@@ -58,7 +59,13 @@ Cada elemento de `legal` se puede mandar tal cual. Los campos de más (`value`, 
 - `amount: { min, max, step? }`: manda `amount` como entero dentro del rango. Con `step`, solo valen `min`, `min + step`, `min + 2 * step`...
 - `choose: { min, max }`: manda `cards` con ese número de cartas de tu mano.
 
-**Entre manos** (`phase: 'between'`) la única acción es `{ type: 'continue' }`. Vale con que la mande uno cualquiera. Si nadie lo hace, sigue sola a los 20 segundos.
+**Entre manos** (`phase: 'between'`) la única acción es `{ type: 'continue' }`.
+
+- La mano siguiente empieza cuando han seguido todos los presentes (ni `left` ni `out`).
+- Quien ya ha seguido sale de `turn` y se queda sin `legal`. Si repite, `not_your_turn`.
+- `ready` trae los asientos que ya han seguido, también para quien mira. Fuera de la pausa es `[]`.
+- Hay 20 segundos para toda la pausa. Seguir no reinicia el plazo. Al agotarse, la mano empieza para todos.
+- Si se va el único que faltaba, la mano empieza. Si se va otro, se espera al resto.
 
 ### Eventos comunes
 

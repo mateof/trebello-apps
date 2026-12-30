@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { code, prepared, seated, typed } from './mesa.mjs';
+import { code, prepared, resume, seated, typed } from './mesa.mjs';
 
 test.describe('cinquillo', () => {
   test('whoever holds the five of oros starts with it', () => {
@@ -111,7 +111,7 @@ test.describe('siete y media', () => {
       table.act(1, { type: 'stand' });
       table.act(2, { type: 'hit' });
       table.act(0, { type: 'stand' });
-      return table.act(0, { type: 'continue' }).view(null).bank;
+      return resume(table).view(null).bank;
     };
     expect(play('rotate')).toBe(1);
     expect(play('seven')).toBe(2);

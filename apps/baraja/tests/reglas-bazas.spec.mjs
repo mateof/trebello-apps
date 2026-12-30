@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { code, prepared, seated, typed } from './mesa.mjs';
+import { code, prepared, resume, seated, typed } from './mesa.mjs';
 
 const trump = (card, seat = null) => ({ card, suit: card[0], seat });
 const won = (winner) => ({ winner, cards: [], points: 0 });
@@ -78,7 +78,7 @@ test.describe('brisca', () => {
     expect(series.result()).toBeNull();
     expect(series.view(0).last).toMatchObject({ winner: null, tie: true, wins: [0, 0] });
     expect(series.view(0).legal).toEqual([{ type: 'continue' }]);
-    series.act(1, { type: 'continue' });
+    resume(series);
     expect(series.view(null)).toMatchObject({ round: 2, phase: 'play' });
   });
 
@@ -187,7 +187,7 @@ test.describe('tute', () => {
     table.act(0, { type: 'play', card: 'o1' });
     table.act(1, { type: 'play', card: 'o3' });
     expect(table.view(null)).toMatchObject({ phase: 'between', totals: [81, 49], last: { winner: null, reason: 'more', lastTrick: 0 } });
-    table.act(1, { type: 'continue' });
+    resume(table);
     expect(table.view(null)).toMatchObject({ totals: [81, 49], points: [0, 0], round: 2 });
   });
 

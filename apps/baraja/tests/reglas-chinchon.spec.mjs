@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { code, prepared, seated, typed } from './mesa.mjs';
+import { code, prepared, resume, seated, typed } from './mesa.mjs';
 
 const holding = (hands, options = {}, patch = {}) => prepared('chinchon', hands.length, options, { hands, turn: 0, step: 'discard', drawn: { card: hands[0].at(-1), from: 'stock' }, order: hands.map((_, seat) => seat), ...patch });
 const plan = (hand, options) => holding([hand, ['o1']], options).view(0).plan;
@@ -118,7 +118,7 @@ test('reaching the limit eliminates, with one comeback at the highest score of t
   const again = close({}, { totals: [10, 60, 40], reentered: [false, true, false] });
   expect(again.view(null).players.map((player) => player.out)).toEqual([false, true, false]);
   expect(again.turn()).toEqual([0, 2]);
-  again.act(0, { type: 'continue' });
+  resume(again);
   expect(again.state.hands.map((hand) => hand.length)).toEqual([7, 0, 7]);
   const alone = close({}, { totals: [10, 60, 70] });
   expect(alone.result()).toMatchObject({ winners: [0], reason: 'finished' });
