@@ -184,9 +184,11 @@ var Baraja = (function () {
   }
 
   function define(id, spec) {
+    const ready = (state) => (state.phase === 'between' && state.pause ? present(state).filter((seat) => state.pause.ready.includes(seat)) : []);
+
     const waiting = (state) => {
       if (state.result) return [];
-      return state.phase === 'between' ? present(state) : spec.waiting(state);
+      return state.phase === 'between' ? present(state).filter((seat) => !ready(state).includes(seat)) : spec.waiting(state);
     };
 
     const collector = () => {
@@ -195,6 +197,7 @@ var Baraja = (function () {
     };
 
     function nextHand(state, ctx, emit) {
+      state.pause = null;
       state.order = present(state);
       state.round += 1;
       state.dealer = after(state.order, state.dealer);
@@ -215,6 +218,15 @@ var Baraja = (function () {
         if (absent === undefined) return;
         perform(state, absent, spec.auto(state, absent), ctx, emit);
       }
+    }
+
+    function settle(state, ctx, emit) {
+      playAbsent(state, ctx, emit);
+      if (state.result || state.phase !== 'between') return;
+      if (!state.pause) state.pause = { until: ctx.now + PAUSE_MS, ready: [] };
+      if (waiting(state).length) return;
+      nextHand(state, ctx, emit);
+      settle(state, ctx, emit);
     }
 
     defineGame(id, {
@@ -238,6 +250,7 @@ var Baraja = (function () {
           order: [],
           last: null,
           result: null,
+          pause: null,
         };
         spec.start(state, ctx);
         nextHand(state, ctx, emit);
@@ -251,21 +264,21 @@ var Baraja = (function () {
         const { events, emit } = collector();
         if (state.phase === 'between') {
           if (action.type !== 'continue') throw illegal('not_now');
-          nextHand(state, ctx, emit);
+          state.pause.ready.push(ctx.seat);
         } else {
           if (action.type === 'continue') throw illegal('not_now');
           perform(state, ctx.seat, action, ctx, emit);
         }
-        playAbsent(state, ctx, emit);
+        settle(state, ctx, emit);
         return { state, events };
       },
 
       timeout(state, seat, ctx) {
         const { events, emit } = collector();
         if (!waiting(state).includes(seat)) return { state, events };
-        if (state.phase === 'between') nextHand(state, ctx, emit);
+        if (state.phase === 'between') state.pause.ready.push(seat);
         else perform(state, seat, spec.auto(state, seat), ctx, emit);
-        playAbsent(state, ctx, emit);
+        settle(state, ctx, emit);
         return { state, events };
       },
 
@@ -283,7 +296,7 @@ var Baraja = (function () {
         }
         const leaving = state.phase === 'between' ? spec.leaveBetween : spec.leave;
         if (leaving) leaving(state, seat, ctx, emit);
-        playAbsent(state, ctx, emit);
+        settle(state, ctx, emit);
         return { state, events };
       },
 
@@ -291,7 +304,7 @@ var Baraja = (function () {
 
       result: (state) => state.result,
 
-      timer: (state) => (state.phase === 'between' ? PAUSE_MS : undefined),
+      timer: (state, ctx) => (state.phase === 'between' ? Math.max(0, state.pause.until - ctx.now) : undefined),
 
       view(state, seat) {
         const me = Number.isInteger(seat) && seat >= 0 && seat < state.seats ? seat : null;
@@ -320,6 +333,7 @@ var Baraja = (function () {
           hand: me === null ? [] : state.hands[me].slice().sort(bySuit),
           legal: !mine ? [] : state.phase === 'between' ? [{ type: 'continue' }] : spec.legal(state, me),
           ...spec.view(state, me),
+          ready: ready(state),
           last: state.last,
           result: state.result,
         };

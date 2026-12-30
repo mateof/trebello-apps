@@ -40,6 +40,11 @@ export const code = (run) => {
   return null;
 };
 
+export function resume(table) {
+  for (const seat of table.turn()) table.act(seat, { type: 'continue' });
+  return table;
+}
+
 export const typed = (table, type) => table.events.filter((event) => event.type === type);
 
 export function expand(option, hand, random) {

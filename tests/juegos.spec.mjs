@@ -393,6 +393,18 @@ test.describe('bench on a 360 px phone', () => {
     await expect(invita).toHaveCount(0);
   });
 
+  test.describe('lying down', () => {
+    test.use({ viewport: { width: 640, height: 360 } });
+
+    test('the full screen offer stays off the table', async ({ page }) => {
+      const { marco } = await abrir(page, { fase: 'partida', ritmo: 1000000, tam: '640x360' }, 2600);
+      const oferta = await marco.locator('.mz-invita').boundingBox();
+      const juego = await marco.locator('.mz-escena').boundingBox();
+      expect(oferta.width).toBeGreaterThanOrEqual(44);
+      expect(oferta.x + oferta.width).toBeLessThanOrEqual(juego.x + 1);
+    });
+  });
+
   test('with every seat taken the host starts even if someone is not ready', async ({ page }) => {
     const { marco } = await abrir(page, { fase: 'espera', asientos: 3, llena: 1 });
     banco.salas.listo([...banco.salas.salas.values()][0], 'p2', false);

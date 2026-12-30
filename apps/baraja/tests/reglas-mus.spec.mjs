@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { code, prepared, seated, typed } from './mesa.mjs';
+import { code, prepared, resume, seated, typed } from './mesa.mjs';
 
 const DULL = [['o4', 'c5', 'e6', 'b7'], ['c4', 'e5', 'b6', 'o7'], ['e4', 'b5', 'o6', 'c7'], ['b4', 'o5', 'c6', 'e7']];
 
@@ -165,7 +165,7 @@ test('an accepted ordago decides the whole game on that lance', () => {
   expect(table.view(2).legal).toEqual([{ type: 'accept' }, { type: 'decline' }]);
   say(table, [2, 'accept']);
   expect(table.view(null)).toMatchObject({ phase: 'between', wins: [1, 0], stones: [40, 35], last: { reason: 'ordago', winner: 0 } });
-  table.act(3, { type: 'continue' });
+  resume(table);
   expect(table.view(null)).toMatchObject({ stones: [0, 0], wins: [1, 0], mano: 1 });
 });
 

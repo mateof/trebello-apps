@@ -369,6 +369,7 @@ const MesaEstilos = (() => {
 .mz.mz-partida .mz-escenario{grid-template:"izquierda mesa derecha" minmax(0,1fr)/90px minmax(0,1fr) 96px;padding-top:max(6px,env(safe-area-inset-top,0px))}
 .mz-partida .mz-barra{grid-area:izquierda;align-self:start;min-height:0;padding:2px!important;z-index:8}
 .mz-partida .mz-barra-texto{display:none}
+.mz-partida .mz-redondo.mz-invita{width:44px;padding:0;justify-content:center}.mz-partida .mz-invita span{display:none}
 .mz-partida .mz-rivales{grid-area:izquierda}
 .mz-partida .mz-lado{margin:0;padding:0}
 .mz-partida .mz-asiento{--r:46px;width:84px}
