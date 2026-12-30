@@ -148,7 +148,7 @@
     state.mustOpen = repeat;
     const owner = moverOf(state, ctx.seat);
     const allOut = state.pieces[owner].every((progress) => progress >= 0);
-    state.dice = dice.length === 1 && dice[0] === 6 && allOut ? [7] : dice;
+    state.dice = dice.length === 1 && dice[0] === 6 && allOut ? [7] : [...dice];
     resume(state, emit);
   }
 
