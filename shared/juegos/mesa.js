@@ -425,7 +425,8 @@ const Mesa = (() => {
   function verGuia(id, foto) {
     const juego = juegoDe(id);
     const guia = Guia.crear(id, { foto, asientos: juego.players?.[0] ?? juego.minPlayers, segundos: juego.turnSeconds?.[0] ?? 0, deTiempo, alJugar: () => abierta.cerrar(null) });
-    const abierta = hoja({ titulo: texto('m.reglas.de', { juego: juego.name }), clase: 'mz-guia', contenido: guia.contenido, alCerrar: guia.quitar });
+    const titulo = el('span', {}, el('span', { class: 'gu-antes' }, texto('m.reglas.de', { juego: '' })), juego.name);
+    const abierta = hoja({ titulo, clase: 'mz-guia', contenido: guia.contenido, alCerrar: guia.quitar });
     poner(abierta.nodo, { style: conColor(id) });
     abierta.nodo.querySelector('.mz-hoja-cab').append(guia.tiras);
     abierta.nodo.querySelector('.mz-hoja-cab').after(guia.aviso);

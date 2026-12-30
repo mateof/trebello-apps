@@ -18,6 +18,7 @@ const Guia = (() => {
 .mz-guia .mz-hoja-caja{width:min(100%,600px)}
 .mz-guia .mz-hoja-cab{flex-wrap:wrap;row-gap:.35rem;padding-bottom:.4rem}
 .mz-guia .mz-hoja-cab h2{font-size:1.18rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:480px),(max-height:480px){.gu-antes{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 .mz-guia .mz-hoja-cuerpo{padding:0;gap:0}
 .gu-tiras{order:3;flex:1 0 100%;display:flex;gap:4px;padding:4px;border-radius:15px;background:var(--caja-2)}
 .gu-tiras .gu-tira{flex:1;min-height:44px;padding:.2rem .8rem;border:0;border-radius:11px;background:none;color:var(--letra-2);font-weight:700;font-size:.92rem;white-space:nowrap}

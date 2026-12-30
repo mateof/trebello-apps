@@ -151,6 +151,31 @@ test.describe('guides on a phone', () => {
     });
   }
 
+  for (const { id, games, guide } of apps) {
+    for (const idioma of LOCALES) {
+      test(`no guide title of ${id} is cut in ${idioma}`, async ({ page }) => {
+        const { frame } = await open(page, { app: id, juego: games[0].id, idioma });
+        const cut = [];
+        for (const { id: game } of games.filter((item) => guide.de(item.id))) {
+          await frame.locator(`[data-juego=${game}]`).first().tap();
+          await frame.locator('.mz-hoja .mz-dos button').last().tap();
+          const title = frame.locator('.mz-guia .mz-hoja-cab h2');
+          for (const size of [{ width: 360, height: 640 }, { width: 640, height: 360 }]) {
+            await page.setViewportSize(size);
+            await expect(title).toBeVisible();
+            if (await title.evaluate((node) => node.scrollWidth > node.clientWidth)) cut.push(`${game} ${size.width}`);
+          }
+          await page.setViewportSize({ width: 360, height: 640 });
+          await frame.locator('.mz-guia .mz-hoja-cab > button').tap();
+          await expect(frame.locator('.mz-guia')).toHaveCount(0);
+          await frame.locator('.mz-hoja .mz-hoja-cab > button').tap();
+          await expect(frame.locator('.mz-hoja')).toHaveCount(0);
+        }
+        expect(cut).toEqual([]);
+      });
+    }
+  }
+
   test('the game page of the lounge opens the guide with the defaults marked', async ({ page }) => {
     const { frame } = await open(page);
     await frame.locator('[data-juego=ajedrez]').first().tap();
