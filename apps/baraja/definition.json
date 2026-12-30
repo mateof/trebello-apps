@@ -6,8 +6,41 @@
       "order": "-fecha",
       "fields": {
         "juego": {
-          "type": "string",
-          "label": "%{f.game}"
+          "type": "enum",
+          "label": "%{f.game}",
+          "values": [
+            "brisca",
+            "tute",
+            "subastado",
+            "mus",
+            "escoba",
+            "chinchon",
+            "cinquillo",
+            "sieteymedia",
+            "pocha"
+          ],
+          "valueLabels": {
+            "brisca": "%{g.brisca}",
+            "tute": "%{g.tute}",
+            "subastado": "%{g.subastado}",
+            "mus": "%{g.mus}",
+            "escoba": "%{g.escoba}",
+            "chinchon": "%{g.chinchon}",
+            "cinquillo": "%{g.cinquillo}",
+            "sieteymedia": "%{g.sieteymedia}",
+            "pocha": "%{g.pocha}"
+          },
+          "valueIcons": {
+            "brisca": "spade",
+            "tute": "spade",
+            "subastado": "spade",
+            "mus": "spade",
+            "escoba": "spade",
+            "chinchon": "spade",
+            "cinquillo": "spade",
+            "sieteymedia": "spade",
+            "pocha": "spade"
+          }
         },
         "persona": {
           "type": "string",

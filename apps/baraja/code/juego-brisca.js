@@ -778,7 +778,7 @@ const Bazas = (() => {
     sinRotulo: true,
     opciones: [Bazas.opcion('brisca.wins', [1, 2, 3], 1), Bazas.opcion('brisca.swap', ['seven_two', 'seven', 'none'], 'seven_two')],
     equipos: (i, asientos) => (asientos === 4 ? i % 2 : null),
-    motivos: { finished: texto('brisca.motivo.finished'), abandoned: texto('brisca.motivo.abandoned') },
+    motivos: { finished: ({ options }) => (options.wins > 1 ? texto('brisca.motivo.match', { n: options.wins }) : texto('brisca.motivo.finished')), abandoned: texto('brisca.motivo.abandoned') },
     errores: { cannot_swap: texto('brisca.error.cannot_swap'), not_your_card: texto('brisca.error.not_your_card'), not_now: texto('brisca.error.not_now') },
     estado: Bazas.estado(() => null),
     montar(raiz, api) {

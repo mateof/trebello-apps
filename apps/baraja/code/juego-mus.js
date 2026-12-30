@@ -108,7 +108,7 @@
     sinRotulo: true,
     opciones: [Bazas.opcion('mus.kings', [8, 4], 8), Bazas.opcion('mus.stones', [30, 40], 40), Bazas.opcion('mus.wins', [1, 2, 3], 1)],
     equipos: (i, asientos) => (asientos === 4 ? i % 2 : null),
-    motivos: { finished: texto('mus.motivo.finished'), abandoned: texto('brisca.motivo.abandoned') },
+    motivos: { finished: ({ options }) => (options.wins > 1 ? texto('mus.motivo.finished', { n: options.wins }) : texto('mus.motivo.stones', { n: options.stones })), abandoned: texto('brisca.motivo.abandoned') },
     errores: { bad_discard: texto('mus.error.bad_discard'), bad_amount: texto('mus.error.bad_amount'), not_your_card: texto('brisca.error.not_your_card'), not_now: texto('brisca.error.not_now') },
     estado(foto, api) {
       const vista = foto.view;

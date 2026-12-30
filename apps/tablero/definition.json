@@ -6,8 +6,44 @@
       "order": "-fecha",
       "fields": {
         "juego": {
-          "type": "string",
-          "label": "%{f.game}"
+          "type": "enum",
+          "label": "%{f.game}",
+          "values": [
+            "ajedrez",
+            "damas",
+            "flota",
+            "cuatro",
+            "reversi",
+            "parchis",
+            "oca",
+            "domino",
+            "backgammon",
+            "molino"
+          ],
+          "valueLabels": {
+            "ajedrez": "%{g.ajedrez}",
+            "damas": "%{g.damas}",
+            "flota": "%{g.flota}",
+            "cuatro": "%{g.cuatro}",
+            "reversi": "%{g.reversi}",
+            "parchis": "%{g.parchis}",
+            "oca": "%{g.oca}",
+            "domino": "%{g.domino}",
+            "backgammon": "%{g.backgammon}",
+            "molino": "%{g.molino}"
+          },
+          "valueIcons": {
+            "ajedrez": "dices",
+            "damas": "dices",
+            "flota": "dices",
+            "cuatro": "dices",
+            "reversi": "dices",
+            "parchis": "dices",
+            "oca": "dices",
+            "domino": "dices",
+            "backgammon": "dices",
+            "molino": "dices"
+          }
         },
         "persona": {
           "type": "string",

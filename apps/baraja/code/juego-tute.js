@@ -26,7 +26,7 @@
       Bazas.opcion('tute.swap', ['seven_two', 'seven', 'none'], 'seven_two', (_opciones, asientos) => asientos === undefined || asientos === 2),
     ],
     equipos: (i, asientos) => (asientos === 4 ? i % 2 : null),
-    motivos: { finished: texto('tute.motivo.finished'), abandoned: texto('brisca.motivo.abandoned'), tute: texto('tute.motivo.tute') },
+    motivos: { finished: ({ options }) => (options.wins > 1 ? texto('tute.motivo.finished', { n: options.wins }) : texto(options.mode === 'hands' ? 'tute.motivo.hand' : 'tute.motivo.points')), abandoned: texto('brisca.motivo.abandoned'), tute: texto('tute.motivo.tute') },
     errores: { must_follow: texto('tute.error.must_follow'), cannot_meld: texto('tute.error.cannot_meld'), cannot_swap: texto('brisca.error.cannot_swap'), not_your_card: texto('brisca.error.not_your_card'), not_now: texto('brisca.error.not_now') },
     estado: Bazas.estado((vista) => (vista.strict ? true : null)),
     montar(raiz, api) {
