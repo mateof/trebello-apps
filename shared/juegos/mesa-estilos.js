@@ -394,6 +394,12 @@ const MesaEstilos = (() => {
 .mz-final-botones .mz-boton{flex:1;white-space:nowrap}
 }
 .mz-rivales{display:contents}
+@media (max-width:759px) and (min-height:481px),(max-width:559px){
+.mz-partida:is([data-asientos="7"],[data-asientos="8"]) .mz-rivales{grid-row:2;grid-column:1/-1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:start;margin-bottom:-15px;min-width:0;z-index:4}
+.mz-partida:is([data-asientos="7"],[data-asientos="8"]) .mz-rivales:has(.mz-marcas:not(:empty)){margin-bottom:4px}
+.mz-partida:is([data-asientos="7"],[data-asientos="8"]) .mz-rivales .mz-lado{display:contents}
+.mz-partida:is([data-asientos="7"],[data-asientos="8"]) .mz-rivales .mz-asiento{width:auto;min-width:0}
+}
 @media (max-height:480px) and (min-width:560px){
 .mz-partida .mz-rivales{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding-top:50px;min-height:0;z-index:4}
 .mz-partida .mz-rivales .mz-lado{display:contents}

@@ -666,21 +666,34 @@ test.describe('bench on a 360 px phone', () => {
 
   for (const [ancho, alto] of [[360, 640], [390, 844], [640, 360], [844, 390], [1280, 800]]) {
     for (const asientos of [4, 8]) {
-      test(`${asientos} players fit at ${ancho}x${alto} without overlapping`, async ({ page }) => {
+      test(`${asientos} players fit at ${ancho}x${alto} without overlapping, with wide scores, in and out of full screen`, async ({ page }) => {
         await page.setViewportSize({ width: ancho, height: alto });
-        const { marco } = await partida(page, { asientos });
-        const cajas = await marco.locator('.mz-asiento .mz-cara').evaluateAll((nodos) => nodos.map((nodo) => {
-          const { left, top, right, bottom } = nodo.getBoundingClientRect();
-          return { left, top, right, bottom };
-        }));
-        expect(cajas).toHaveLength(asientos);
-        for (const [i, caja] of cajas.entries()) {
-          expect(caja.left).toBeGreaterThanOrEqual(0);
-          expect(caja.top).toBeGreaterThanOrEqual(0);
-          expect(caja.right).toBeLessThanOrEqual(ancho);
-          expect(caja.bottom).toBeLessThanOrEqual(alto);
-          for (const otra of cajas.slice(i + 1)) expect(Math.min(caja.right, otra.right) - Math.max(caja.left, otra.left) > 2 && Math.min(caja.bottom, otra.bottom) - Math.max(caja.top, otra.top) > 2).toBe(false);
-        }
+        const { marco } = await abrir(page, { asientos, fase: 'partida', ritmo: 1000000 }, 3500);
+        const comprobar = async () => {
+          const cajas = await marco.locator('.mz-asiento').evaluateAll((nodos) => {
+            const dibujo = '<span><svg width="10" height="10"></svg>100</span>';
+            for (const nodo of nodos) nodo.querySelector('.mz-marcas').innerHTML = dibujo;
+            return nodos.flatMap((nodo, i) => ['.mz-cara', '.mz-chapa', '.mz-marcas span'].map((parte) => {
+              const { left, top, right, bottom } = nodo.querySelector(parte).getBoundingClientRect();
+              return { i, parte, left, top, right, bottom, ancho: innerWidth, alto: innerHeight };
+            }));
+          });
+          expect(cajas).toHaveLength(asientos * 3);
+          for (const [n, caja] of cajas.entries()) {
+            expect(caja.left).toBeGreaterThanOrEqual(0);
+            expect(caja.top).toBeGreaterThanOrEqual(0);
+            expect(caja.right).toBeLessThanOrEqual(caja.ancho);
+            expect(caja.bottom).toBeLessThanOrEqual(caja.alto);
+            for (const otra of cajas.slice(n + 1)) {
+              if (otra.i === caja.i) continue;
+              const pisa = Math.min(caja.right, otra.right) - Math.max(caja.left, otra.left) > 1 && Math.min(caja.bottom, otra.bottom) - Math.max(caja.top, otra.top) > 1;
+              expect(pisa, `${caja.parte} ${caja.i} and ${otra.parte} ${otra.i}`).toBe(false);
+            }
+          }
+        };
+        await comprobar();
+        await plena(page, marco);
+        await comprobar();
         const sobra = await page.frames()[1].evaluate(() => [document.documentElement.scrollHeight - window.innerHeight, document.documentElement.scrollWidth - window.innerWidth]);
         expect(Math.max(...sobra)).toBeLessThanOrEqual(1);
       });
