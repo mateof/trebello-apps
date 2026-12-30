@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { canto, Partida, rapido } from './pantallas-b.mjs';
+import { canto, Partida, rapido, TAMANOS } from './pantallas-b.mjs';
 
 test.use({ viewport: { width: 360, height: 640 } });
 
@@ -105,3 +105,25 @@ test('after a hand the breakdown stays until everybody is ready', async ({ page 
   await mesa.esperanTodos('ch', '.ch-hoja');
   await expect(marco.locator('.ch-hoja')).toHaveCount(0);
 });
+
+const BLOQUES = [{ nombre: '.ch-mazo' }, { nombre: '.ch-descarte' }, { nombre: '.ch-resto' }, { nombre: '.ch-ordenar' }, { nombre: '.ch-mandos > *' }, { nombre: '.ch-mano .naipe, .ch-bandeja', junto: true, sale: 6 }];
+
+for (const [width, height] of TAMANOS) {
+  test(`nothing overlaps or leaves the table at ${width}x${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await mesa.revisar(page, BLOQUES, {
+      minimo: 2,
+      maximo: 6,
+      ajena: (estado) => (estado.turn = 1),
+      mia: (estado) => {
+        const mano = [...MANO, 'e12'];
+        const libres = ['o', 'c', 'e', 'b'].flatMap((palo) => [1, 2, 3, 4, 5, 6, 7, 10, 11, 12].map((n) => `${palo}${n}`)).filter((carta) => !mano.includes(carta));
+        Object.assign(estado, { turn: 0, step: 'discard', drawn: { from: 'stock', card: 'e12' }, hands: estado.hands.map((_nada, i) => (i ? libres.splice(0, 5) : mano.slice())), discards: libres.splice(0, 3), stock: libres });
+      },
+      tras: async (marco) => {
+        if (!(await marco.locator('[data-ch=tirar]').count())) await marco.locator('.ch-mano [data-carta=c2]').tap(canto);
+        await expect(marco.locator('.ch-mandos .mz-boton')).toHaveCount(2);
+      },
+    }, process.env.CAPTURAS && ((clave) => page.screenshot({ path: `${process.env.CAPTURAS}/chinchon-${width}-${clave.replaceAll(/[ ,]+/g, '-')}.png` })));
+  });
+}

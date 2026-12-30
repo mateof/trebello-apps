@@ -46,7 +46,7 @@
 .es-mandos .mz-boton{min-height:46px;padding:.3rem .9rem;flex:0 1 auto;white-space:nowrap}
 .es-mandos .mz-oro{flex:0 1 190px}
 .es-mandos:empty{visibility:hidden}
-.es-mano{grid-area:mano;padding:0 6px;margin-bottom:-6px}
+.es-mano{grid-area:mano;padding:0 6px;margin:5px 0 -6px}
 .es-mano .es-vale{top:-9px}
 .es-barrido{position:absolute;inset:0;z-index:30;pointer-events:none;overflow:hidden;border-radius:inherit}
 .es-escoba{position:absolute;left:0;top:0;height:62cqh;width:auto;transform-origin:50% 4%;filter:drop-shadow(0 16px 12px rgb(0 0 0/.45))}
@@ -71,7 +71,8 @@
 .es-tabla.es-muchos .es-celda{min-width:28px;padding:0 4px}.es-tabla.es-muchos .es-punto{left:calc(100% - 1px);top:-3px;font-size:.66rem}
 .es-sigue{text-align:center;font-size:.82rem;margin:0;opacity:.85}
 @container (min-width:700px) and (min-height:420px){.es{--naipe:clamp(80px,17cqh,124px)}.es-cuenta,.es-mandos{width:min(100%,560px);justify-self:center}.es-mesa{margin:16px 60px 0}}
-@container (max-height:380px) and (min-width:400px){.es{grid-template:"mesa mesa" minmax(0,1fr) "mano cuenta" auto "mano mandos" 46px/minmax(0,.92fr) minmax(0,1.08fr);--naipe:clamp(56px,20cqh,74px);row-gap:6px}.es-mano{align-self:end;margin:0 0 -8px}.es-mandos{padding:0 12px 6px 0;height:52px}.es-cuenta{margin:0 14px 0 0;gap:10px}.es-mazo{--naipe:26px}.es-pizarra{padding-left:9px}.es-suma{font-size:1rem}.es .es-otra{min-width:44px;padding:0 6px}.es-otra svg{display:none}.es-tabla{gap:5px;padding:7px 12px}.es-tabla th,.es-tabla td{height:26px}.es-tabla h3{font-size:1.05rem}.es-escoba{height:80cqh}.es-tabla .mz-boton{min-height:44px}.es-tabla tfoot td{font-size:1.2rem}}
+@container (max-height:380px) and (orientation:landscape){.es{grid-template:"mesa mesa" minmax(0,1fr) "mano cuenta" auto "mano mandos" 46px/minmax(0,.92fr) minmax(0,1.08fr);--naipe:clamp(56px,20cqh,74px);row-gap:6px}.es-mano{align-self:end;margin:6px 0 -8px}.es-mandos{padding:0 12px 6px 8px;height:52px}.es-cuenta{margin:0 14px 0 6px;gap:10px}.es-mazo{--naipe:26px}.es-pizarra{padding-left:9px}.es-suma{font-size:1rem}.es .es-otra{min-width:44px;padding:0 6px}.es-otra svg{display:none}.es-tabla{gap:5px;padding:7px 12px}.es-tabla th,.es-tabla td{height:26px}.es-tabla h3{font-size:1.05rem}.es-escoba{height:80cqh}.es-tabla .mz-boton{min-height:44px}.es-tabla tfoot td{font-size:1.2rem}}
+@container (max-height:380px) and (orientation:landscape) and (max-width:500px){.es-cuenta{gap:12px;margin-right:9px}.es-pizarra{padding:0 2px 0 6px;border-width:3px}.es-suma{font-size:.86rem;letter-spacing:-.03em}.es-palotes{width:82px}.es .es-otra{min-width:44px;padding:0 3px;font-size:.74rem}}
 `);
 
   function rejilla(n, ancho, alto, tope) {

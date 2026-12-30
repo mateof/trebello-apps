@@ -35,7 +35,7 @@
 .ch.ch-solo{grid-template:"centro" minmax(0,1fr) "mandos" 46px/minmax(0,1fr)}
 .ch-solo .ch-centro{--naipe:clamp(60px,min(33cqw,32cqh),150px)}
 .ch-solo .ch-cuenta,.ch-solo .ch-mano{display:none}
-.ch-centro{grid-area:centro;position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(20px,8cqw,60px);min-height:0;--naipe:clamp(50px,min(29cqw,19cqh),124px);padding-top:4px}
+.ch-centro{grid-area:centro;position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(20px,8cqw,60px);min-height:0;--naipe:clamp(50px,min(29cqw,16.6cqh),124px);padding:2px 0 9px}
 .ch-hueco{position:relative;padding:9px;border-radius:15px;background:linear-gradient(160deg,rgb(0 0 0/.3),rgb(0 0 0/.14));box-shadow:inset 0 3px 9px rgb(0 0 0/.5),0 1px 0 rgb(255 255 255/.18);outline:1.5px solid rgb(240 200 104/.55);outline-offset:3px}
 .ch .ch-hueco{border:0;min-height:0;display:block;color:inherit;font:inherit}
 .ch .ch-hueco:hover{background:linear-gradient(160deg,rgb(0 0 0/.3),rgb(0 0 0/.14))}
@@ -106,8 +106,8 @@
 .ch-repaso .ch-tira.ch-suelta{margin:0}
 .ch-cuentas{text-align:center;font-weight:700;font-size:1.02rem}
 @container (min-width:700px) and (min-height:420px){.ch-cuenta,.ch-mandos{width:min(100%,600px);justify-self:center}.ch-mano{width:min(100%,720px);justify-self:center;margin-inline:0}.ch-fila{grid-template-columns:120px minmax(0,1fr) auto}}
-@container (max-height:380px) and (min-width:400px){.ch{grid-template:"centro cuenta" minmax(0,1fr) "centro mandos" 50px "mano mano" auto/auto minmax(0,1fr);--naipe:clamp(54px,20cqh,74px);row-gap:4px;column-gap:14px}.ch-centro{--naipe:clamp(46px,23cqh,84px);gap:20px;padding:10px 0 8px 18px}.ch-cuenta{align-self:center;margin:14px 14px 0 0}.ch-mandos{padding:0 14px 0 0}.ch-mano{width:calc(100% - 16px);max-width:560px;justify-self:center;margin:0 0 3px}.ch-hoja{width:min(100%,600px);padding-top:6px}.ch-fila{padding:2px 0;grid-template-columns:96px minmax(0,1fr) auto;--naipe:21px}.ch-quien{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:5px;align-items:baseline}.ch-barra{grid-column:1/-1}.ch-hoja:is([data-n="2"],[data-n="3"]) .ch-fila{--naipe:38px}.ch-hoja .mz-boton{margin-top:4px}}
-@container (max-height:380px) and (min-width:400px) and (max-width:500px){.ch-ordenar span{display:none}.ch-resto{font-size:.76rem}}
+@container (max-height:380px) and (orientation:landscape){.ch{grid-template:"centro cuenta" minmax(0,1fr) "centro mandos" 50px "mano mano" auto/auto minmax(0,1fr);--naipe:clamp(54px,20cqh,74px);row-gap:4px;column-gap:14px}.ch-centro{--naipe:clamp(46px,23cqh,84px);gap:20px;padding:10px 0 8px 18px}.ch-cuenta{align-self:center;margin:14px 14px 0 0}.ch-mandos{padding:0 14px 0 0}.ch-mano{width:calc(100% - 16px);max-width:560px;justify-self:center;margin:0 0 3px}.ch-hoja{width:min(100%,600px);padding-top:6px}.ch-fila{padding:2px 0;grid-template-columns:96px minmax(0,1fr) auto;--naipe:21px}.ch-quien{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:5px;align-items:baseline}.ch-barra{grid-column:1/-1}.ch-hoja:is([data-n="2"],[data-n="3"]) .ch-fila{--naipe:38px}.ch-hoja .mz-boton{margin-top:4px}}
+@container (max-height:380px) and (orientation:landscape) and (max-width:500px){.ch{column-gap:9px}.ch-centro{gap:16px;padding-left:14px;--naipe:clamp(44px,21cqh,72px)}.ch-cuenta{margin-right:10px;gap:7px}.ch .ch-ordenar{padding:0 11px}.ch-ordenar span{display:none}.ch-resto{font-size:.76rem;gap:7px}}
 `);
 
   Mesa.registrar('chinchon', {

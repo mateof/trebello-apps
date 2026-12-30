@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { canto, Partida, rapido } from './pantallas-b.mjs';
+import { canto, Partida, rapido, TAMANOS } from './pantallas-b.mjs';
 
 test.use({ viewport: { width: 360, height: 640 } });
 
@@ -71,3 +71,22 @@ test('after a hand the breakdown stays until everybody is ready', async ({ page 
   await mesa.esperanTodos('es', '.es-tabla');
   await expect(marco.locator('.es-tabla')).toHaveCount(0);
 });
+
+const BLOQUES = [{ nombre: '.es-mesa .naipe', junto: true }, { nombre: '.es-mazo' }, { nombre: '.es-pizarra' }, { nombre: '.es-mandos > *' }, { nombre: '.es-mano .naipe', junto: true, sale: 12 }];
+
+for (const [width, height] of TAMANOS) {
+  test(`nothing overlaps or leaves the table at ${width}x${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await mesa.revisar(page, BLOQUES, {
+      minimo: 2,
+      maximo: 4,
+      ajena: (estado) => (estado.turn = 1),
+      mia: (estado) => Object.assign(estado, { turn: 0, hands: estado.hands.map((_nada, i) => (i ? ['b1'] : ['o7', 'e10', 'b11'])), table: ['o1', 'c2', 'e3', 'b4', 'o5', 'c6', 'e12', 'b12', 'c11', 'c1'] }),
+      tras: async (marco) => {
+        if (!(await marco.locator('[data-es=llevar]').count())) await marco.locator('.es-mano [data-carta=o7]').tap(canto);
+        await expect(marco.locator('.es-mandos .mz-boton')).toHaveCount(2);
+        expect(await marco.locator('.es-suma').evaluate((nodo) => nodo.scrollWidth - nodo.clientWidth)).toBeLessThanOrEqual(1);
+      },
+    }, process.env.CAPTURAS && ((clave) => page.screenshot({ path: `${process.env.CAPTURAS}/escoba-${width}-${clave.replaceAll(/[ ,]+/g, '-')}.png` })));
+  });
+}

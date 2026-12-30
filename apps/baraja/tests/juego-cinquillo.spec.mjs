@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { Partida, rapido } from './pantallas-b.mjs';
+import { Partida, rapido, TAMANOS } from './pantallas-b.mjs';
 
 test.use({ viewport: { width: 360, height: 640 } });
 
@@ -89,3 +89,23 @@ test('after a hand the breakdown stays until everybody is ready', async ({ page 
   await mesa.esperanTodos('ci', '.ci-panel');
   await expect(marco.locator('.ci-panel')).toHaveCount(0);
 });
+
+const BLOQUES = [{ nombre: '.ci-fila' }, { nombre: '.ci-aviso > *' }, { nombre: '.ci-mano .naipe', junto: true, sale: 12 }];
+
+for (const [width, height] of TAMANOS) {
+  test(`nothing overlaps or leaves the table at ${width}x${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await mesa.revisar(page, BLOQUES, {
+      minimo: 2,
+      maximo: 6,
+      ajena: (estado) => (estado.turn = 1),
+      mia: (estado) => {
+        estado.turn = 0;
+        estado.opened = true;
+        estado.rows = { o: { low: 4, high: 7 }, c: null, e: { low: 1, high: 12 }, b: null };
+        const mano = estado.hands[0].map((carta) => (['o3', 'o10', 'c5', 'b5'].includes(carta) ? null : carta)).filter(Boolean);
+        estado.hands[0] = mano;
+      },
+    }, process.env.CAPTURAS && ((clave) => page.screenshot({ path: `${process.env.CAPTURAS}/cinquillo-${width}-${clave.replaceAll(/[ ,]+/g, '-')}.png` })));
+  });
+}

@@ -30,7 +30,7 @@
   }
 
   Nucleo.estilo('sm-estilo', `
-.sm{position:absolute;inset:0;display:grid;padding:9px 8px 8px;gap:5px;grid-template:"banca" minmax(0,1.15fr) "lema" 24px "resto" minmax(0,var(--resto,0fr)) "yo" auto/minmax(0,1fr)}
+.sm{position:absolute;inset:0;display:grid;padding:9px 8px 16px;gap:5px;grid-template:"banca" minmax(0,1.15fr) "lema" 24px "resto" minmax(0,var(--resto,0fr)) "yo" auto/minmax(0,1fr)}
 .sm.sm-banco{grid-template:"lema" 24px "resto" minmax(0,1fr) "yo" auto/minmax(0,1fr)}
 .sm.sm-mira-solo{grid-template:"banca" minmax(0,1fr) "lema" 24px "resto" minmax(0,var(--resto,1fr))/minmax(0,1fr)}
 .sm-lema{grid-area:lema;width:min(100%,440px);height:34px;justify-self:center;overflow:visible;pointer-events:none}
@@ -77,6 +77,7 @@
 .sm.sm-lleno-aforo.sm-banco{grid-template:"resto" minmax(0,1fr) "yo" auto/minmax(0,1fr)}
 .sm.sm-lleno-aforo.sm-mira-solo{grid-template:"banca" minmax(0,1fr) "resto" minmax(0,var(--resto,1fr))/minmax(0,1fr)}
 .sm-lleno-aforo .sm-yo{gap:4px}
+.sm-lleno-aforo .sm-resto .sm-torre{width:20px}
 .sm-sello[data-tono=oro]{background:linear-gradient(#ffe89a,#e9a52c);color:#3a2202}
 .sm-sello[data-tono=gana]{background:#176b3f}
 .sm-sello[data-tono=calma]{background:#33291c}
@@ -87,7 +88,7 @@
 .sm-yo .sm-puesto{height:var(--mio);grid-template-rows:minmax(0,1fr) 20px;padding:6px 10px 4px}
 .sm-yo .sm-pie{font-size:.84rem}
 .sm-yo .sm-pila .sm-torre{width:52px}
-.sm .sm-tapada{position:relative;flex:none;width:var(--naipe);aspect-ratio:200/308;min-height:0;padding:0;border:0;background:none;border-radius:7.5%/4.9%;touch-action:none;cursor:pointer;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.sm .sm-tapada{position:relative;isolation:isolate;flex:none;width:var(--naipe);aspect-ratio:200/308;min-height:0;padding:0;border:0;background:none;border-radius:7.5%/4.9%;touch-action:none;cursor:pointer;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 .sm .sm-tapada:hover{background:none}
 .sm .sm-tapada:active{transform:none}
 .sm .sm-tapada:focus-visible{outline:3px solid #fff;outline-offset:2px}
@@ -95,6 +96,7 @@
 .sm-tapa{position:absolute;inset:0;z-index:2;transition:transform .24s cubic-bezier(.2,1.2,.4,1);transform-origin:80% 90%;filter:drop-shadow(-1px -1px 2px rgb(0 0 0/.35))}
 .sm-tapa .naipe{clip-path:polygon(58% 0,100% 0,100% 100%,0 100%,0 38%);box-shadow:none}
 .sm-tapa::after{content:"";position:absolute;inset:0;background:linear-gradient(128deg,transparent 24%,#cbb98f 27%,#fffaf0 36%,#e9dbb8 46%);clip-path:polygon(58% 0,0 38%,50% 33%)}
+.sm .sm-tapada.sm-mirando{z-index:5}
 .sm-mirando .sm-tapa{transform:translate(34%,40%) rotate(15deg)}
 .sm-tapada+.naipe{margin-left:calc(var(--paso,20px) - var(--naipe))}
 .sm-regla{position:relative;height:26px;border-radius:99px;background:#2b1804;box-shadow:inset 0 2px 5px rgb(0 0 0/.6),0 1px 0 rgb(255 255 255/.2);overflow:hidden}
@@ -118,7 +120,7 @@
 .sm-hueco{width:56px;height:56px;border-radius:50%;border:2px dashed rgb(255 226 150/.65);display:grid;place-items:center;color:#ffe3a0;font:700 .72rem/1.1 var(--t-font);text-align:center}
 @media (prefers-reduced-motion:no-preference){.sm-nervio{animation:sm-tiembla .13s linear infinite}}
 @keyframes sm-tiembla{25%{rotate:-2.4deg}75%{rotate:2.4deg}}
-@container (max-height:380px) and (min-width:400px){
+@container (max-height:380px) and (orientation:landscape){
 .sm,.sm.sm-banco{padding:7px;gap:5px;grid-template:"banca yo" minmax(0,1fr) "resto yo" minmax(0,var(--resto,0fr))/minmax(0,1.32fr) minmax(0,1fr)}
 .sm.sm-banco{grid-template:"resto yo" minmax(0,1fr)/minmax(0,1.32fr) minmax(0,1fr)}
 .sm.sm-mira-solo{grid-template:"banca" minmax(0,1fr) "resto" minmax(0,var(--resto,1fr))/minmax(0,1fr)}
@@ -127,10 +129,17 @@
 .sm-yo .sm-puesto{height:auto}
 .sm-mandos{flex-wrap:wrap;min-height:104px;align-content:center}
 .sm-mandos .mz-boton{flex:1 1 100%;min-height:46px}
-.sm-mandos{gap:5px}.sm .sm-poner{width:auto;flex:0 1 42px;height:44px}.sm-poner svg{width:100%;height:auto}
+.sm-mandos{gap:5px}.sm .sm-poner{width:auto;flex:0 1 36px;height:44px}.sm-poner svg{width:100%;height:auto}
 .sm-mandos p{flex:1 1 100%}
-.sm-regla li{padding-right:1px;font-size:.7rem}
+.sm-regla li{padding-right:1px;font-size:.7rem}.sm-regla li:nth-child(14){visibility:hidden}
+.sm-aforo .sm-resto .sm-puesto{grid-template:"cartas" minmax(0,1fr) "pila" 20px "pie" 18px/minmax(0,1fr);row-gap:2px;padding:4px 5px 2px}
+.sm-aforo .sm-resto .sm-pila{display:flex;align-items:center;justify-self:start;align-self:center;gap:2px}
+.sm-aforo .sm-resto .sm-pila:empty{display:none}
+.sm-aforo .sm-resto .sm-torre{width:16px}
+.sm-aforo .sm-resto .sm-pila b{margin:0;padding:3px 5px;font-size:.76rem}
+.sm-aforo .sm-resto .sm-total{position:absolute;right:4px;bottom:22px;padding:3px 5px;font-size:.76rem}
 }
+@container (max-height:380px) and (orientation:landscape) and (max-width:500px){.sm-aforo .sm-resto .sm-torre{display:none}}
 @container (min-width:700px) and (min-height:420px){
 .sm{padding:14px 12%}.sm-yo{width:min(100%,620px);justify-self:center}.sm-banca{width:min(100%,520px);justify-self:center}.sm-torre{width:40px}.sm-resto{justify-self:center;width:100%}
 }
@@ -227,15 +236,16 @@
         const alto = caja.clientHeight;
         const lleno = vista?.players.length > 5 && alto < 520;
         caja.classList.toggle('sm-lleno-aforo', lleno && alto > 380);
+        caja.classList.toggle('sm-aforo', vista?.players.length > 5);
         mio.style.setProperty('--mio', `${Math.round(lleno ? 98 : Math.min(230, Math.max(116, alto * 0.3)))}px`);
         puestos.forEach(({ nodo, cartas }, seat) => {
           if (!nodo.isConnected) return;
           const total = modelo[seat]?.cartas.length ?? 0;
-          const naipe = Math.floor(Math.max(18, Math.min(116, (cartas.clientHeight - 2) / 1.55, cartas.clientWidth * 0.46)));
           const ancho = cartas.clientWidth - (seat === bancaDe && seat !== yo ? 0 : 4);
           const baraja = Math.floor(Math.min(46, cartas.clientHeight / 1.75));
           const margen = seat === bancaDe ? baraja + 16 : 0;
           nodo.style.setProperty('--mazo', `${baraja}px`);
+          const naipe = Math.floor(Math.max(18, Math.min(116, (cartas.clientHeight - 2) / 1.55, cartas.clientWidth * 0.46, (ancho - margen) / (1 + 0.32 * Math.max(0, total - 1)))));
           nodo.style.setProperty('--naipe', `${naipe}px`);
           cartas.style.paddingLeft = margen ? `${margen}px` : '';
           nodo.style.setProperty('--paso', `${Math.max(7, Math.min(naipe * 0.66, total > 1 ? (ancho - margen - naipe) / (total - 1) : naipe)).toFixed(1)}px`);

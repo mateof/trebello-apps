@@ -116,6 +116,70 @@ export class Partida {
     expect(fuera).toEqual([]);
   }
 
+  solapes(bloques, dentro = '.mz-tapete') {
+    return this.marco.locator('.mz-escena').evaluate((escena, { selectores, marco }) => {
+      const visible = (nodo) => nodo.getClientRects().length > 0 && getComputedStyle(nodo).visibility !== 'hidden';
+      const texto = (nodo) => {
+        const rango = document.createRange();
+        rango.selectNodeContents(nodo);
+        return rango.getBoundingClientRect();
+      };
+      const caja = (nodos) => {
+        const cajas = nodos.flatMap((nodo) => [nodo, ...nodo.querySelectorAll('*')]).filter((nodo) => visible(nodo) && !nodo.closest('.mz-voz, svg svg')).flatMap((nodo) => (nodo.childElementCount || getComputedStyle(nodo).overflowX === 'hidden' ? [nodo.getBoundingClientRect()] : [nodo.getBoundingClientRect(), texto(nodo)])).filter(({ width, height }) => width > 0 && height > 0);
+        return { izquierda: Math.min(...cajas.map(({ left }) => left)), derecha: Math.max(...cajas.map(({ right }) => right)), arriba: Math.min(...cajas.map(({ top }) => top)), abajo: Math.max(...cajas.map(({ bottom }) => bottom)) };
+      };
+      const borde = document.querySelector(marco).getBoundingClientRect();
+      const bloques = selectores.flatMap(({ nombre, junto = false, sale = 0 }) => {
+        const nodos = [...escena.querySelectorAll(nombre)].filter(visible);
+        const grupos = junto ? [nodos] : nodos.map((nodo) => [nodo]);
+        return grupos.filter((grupo) => grupo.length).map((grupo, i) => ({ nombre: `${nombre} ${i}`, sale, ...caja(grupo) }));
+      });
+      const ajenos = [...document.querySelectorAll('.mz-asiento, .mz-pie button, .mz-barra button')].filter((nodo) => visible(nodo) && !escena.contains(nodo)).map((nodo, i) => ({ nombre: `ajeno ${i} ${nodo.className}`, ajeno: true, ...caja([nodo]) }));
+      const fallos = [];
+      const cruce = (a, b) => [Math.min(a.derecha, b.derecha) - Math.max(a.izquierda, b.izquierda), Math.min(a.abajo, b.abajo) - Math.max(a.arriba, b.arriba)];
+      bloques.forEach((uno, i) => {
+        const fuera = Math.max(borde.left - uno.izquierda, uno.derecha - borde.right, borde.top - uno.arriba, uno.abajo - borde.bottom);
+        if (fuera > uno.sale + 1) fallos.push(`${uno.nombre} sale ${Math.round(fuera)}`);
+        for (const otro of [...bloques.slice(i + 1), ...(uno.sale ? [] : ajenos)]) {
+          const [ancho, alto] = cruce(uno, otro);
+          if (ancho > 2 && alto > 2) fallos.push(`${uno.nombre} pisa ${otro.nombre} ${Math.round(ancho)}x${Math.round(alto)}`);
+        }
+      });
+      return fallos;
+    }, { selectores: bloques, marco: dentro });
+  }
+
+  async revisar(page, bloques, { minimo, maximo, mia, ajena, tras }, mirar) {
+    const fallos = {};
+    for (const asientos of [minimo, maximo]) {
+      if (this.marco) {
+        await this.banco.cerrar();
+        this.banco = new Banco({ app: 'baraja' });
+      }
+      await this.abrir(page, { asientos }, 1800);
+      for (const plena of [false, true]) {
+        if (plena) {
+          await this.marco.locator('.mz-barra button').last().tap();
+          await page.waitForTimeout(700);
+        }
+        for (const [turno, poner] of [['otro', ajena], ['mio', mia]]) {
+          await this.fijar(poner, 900);
+          if (turno === 'mio' && tras) {
+            await tras(this.marco);
+            await page.waitForTimeout(500);
+          }
+          const clave = `${asientos} personas, ${plena ? 'plena' : 'normal'}, turno ${turno}`;
+          const hallados = [];
+          for (const juego of Array.isArray(bloques[0]) ? bloques : [bloques]) hallados.push(...(await this.solapes(juego)));
+          if (hallados.length) fallos[clave] = hallados;
+          await mirar?.(clave);
+        }
+      }
+    }
+    expect(fallos).toEqual({});
+    expect(this.errores).toEqual([]);
+  }
+
   async acabar(paso, limite = 90000) {
     const tope = Date.now() + limite;
     while (this.sala.status === 'playing' && Date.now() < tope) {
@@ -138,3 +202,4 @@ export class Partida {
 
 export const rapido = { timeout: 1500 };
 export const canto = { position: { x: 8, y: 24 } };
+export const TAMANOS = [[360, 640], [640, 360], [844, 390]];

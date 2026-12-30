@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { Partida, rapido } from './pantallas-b.mjs';
+import { Partida, rapido, TAMANOS } from './pantallas-b.mjs';
 
 test.use({ viewport: { width: 360, height: 640 } });
 
@@ -98,3 +98,19 @@ test('after a hand the breakdown stays until everybody is ready', async ({ page 
   await marco.locator('[data-sm=plantarse]').tap();
   await mesa.esperanTodos('sm', '.sm-sello[data-tono=gana]');
 });
+
+const BLOQUES = [{ nombre: '.sm-puesto' }, { nombre: '.sm-lema' }, { nombre: '.sm-regla' }, { nombre: '.sm-mandos > *' }];
+const DENTRO = [{ nombre: '.sm-cartas' }, { nombre: '.sm-pila' }, { nombre: '.sm-pie > span:first-child' }, { nombre: '.sm-total' }];
+
+for (const [width, height] of TAMANOS) {
+  test(`nothing overlaps or leaves the table at ${width}x${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await mesa.revisar(page, [BLOQUES, DENTRO], {
+      minimo: 2,
+      maximo: 8,
+      ajena: (estado) => Object.assign(estado, { dealer: 1, bank: 1, phase: 'bank', shown: estado.shown.map((_nada, i) => i === 1), status: estado.status.map((_nada, i) => (i === 1 ? 'playing' : 'stood')), bets: estado.bets.map((_nada, i) => (i === 1 ? 0 : 8)), hands: estado.hands.map((mano, i) => [mano[0], ...['o', 'c', 'e'].map((palo) => `${palo}${[10, 11, 12][i % 3]}`)]) }),
+      mia: (estado) => Object.assign(estado, { phase: 'bets', shown: estado.shown.map(() => false), status: estado.status.map((_nada, i) => (i === 1 ? 'bank' : 'betting')), bets: estado.bets.map(() => 0), hands: estado.hands.map((mano) => mano.slice(0, 1)) }),
+      tras: (marco) => marco.locator('[data-sm=f5]').tap(),
+    }, process.env.CAPTURAS && ((clave) => page.screenshot({ path: `${process.env.CAPTURAS}/sieteymedia-${width}-${clave.replaceAll(/[ ,]+/g, '-')}.png` })));
+  });
+}
