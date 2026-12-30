@@ -340,6 +340,7 @@ const MesaEstilos = (() => {
 .mz-cartel h1{font-size:clamp(1.7rem,8vw,2.1rem)}
 .mz-cartel p{max-width:none;font-size:.9rem;text-wrap:pretty}
 .mz-cartel-texto{display:flow-root}
+.mz-codigo-entrada input::placeholder{font-size:.84rem}
 .mz-cartel-texto::before{content:"";float:right;width:148px;height:116px;margin:-.35rem -.8rem 0 .4rem}
 .mz-adorno{width:148px;height:116px;right:.6rem;top:14px}
 .mz-adorno .naipe{--naipe:54px;right:47px;top:12px}
@@ -348,7 +349,9 @@ const MesaEstilos = (() => {
 @media (min-width:561px) and (max-width:759px){.mz-adorno .naipe{--naipe:72px;right:60px}.mz-adorno>img{width:186px;right:8px}}
 @media (max-width:335px){
 .mz-cartel h1{font-size:1.5rem}
-.mz-codigo-entrada{flex-basis:188px}
+.mz-codigo-entrada{flex-basis:188px;gap:0}
+.mz-codigo-entrada input{padding:0 .3rem 0 .5rem}
+.mz-codigo-entrada .mz-boton{padding:.3rem .6rem}
 .mz-cartel-texto::before{width:116px;height:92px}
 .mz-adorno{width:116px;height:92px}
 .mz-adorno .naipe{--naipe:42px;right:37px;top:10px}

@@ -248,6 +248,17 @@ test.describe('nothing is covered or cut', () => {
             return [cajas[0].top - titulo.closest('.mz-cartel').getBoundingClientRect().top, (cajas.at(-1).bottom - cajas[0].top) / cajas[0].height];
           });
           expect(arriba, app).toBeLessThan(45);
+          const holgura = await marco.locator('.mz-codigo-entrada input').evaluate((campo) => {
+            const letra = getComputedStyle(campo, '::placeholder');
+            const medida = document.body.appendChild(document.createElement('span'));
+            medida.style.cssText = `position:absolute;white-space:nowrap;font:${letra.font};letter-spacing:${letra.letterSpacing}`;
+            medida.textContent = campo.placeholder;
+            const { paddingLeft, paddingRight } = getComputedStyle(campo);
+            const libre = campo.clientWidth - parseFloat(paddingLeft) - parseFloat(paddingRight) - medida.getBoundingClientRect().width;
+            medida.remove();
+            return libre;
+          });
+          expect(holgura, app).toBeGreaterThanOrEqual(0);
           expect(lineas, app).toBeLessThan(3.1);
           await marco.locator('.mz-portada').first().click();
           await marco.locator('.mz-hoja .mz-dos').waitFor();
