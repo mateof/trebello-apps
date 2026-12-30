@@ -21,11 +21,13 @@
 
   let vista = null;
   let plena = false;
+  let invitando = null;
   window.addEventListener('message', ({ data }) => {
     if (data?.tipo === 'vista') {
       vista = Object.freeze({ ...data.vista, visibleTop: data.vista.insetTop - data.vista.top, visibleBottom: data.vista.viewHeight - data.vista.insetBottom - data.vista.top });
       lanzar('viewport', vista);
     }
+    if (data?.tipo === 'invitado') invitando?.();
     if (data?.tipo === 'fuera' && plena) {
       plena = false;
       lanzar('overlay', { open: false, reason: 'close' });
@@ -69,6 +71,10 @@
     };
   }
 
+  const sinPrefs = datos.get('prefs') === 'no';
+  const negar = () => {
+    throw Object.assign(new Error('forbidden'), { code: 'forbidden' });
+  };
   let nav = { view: arranque.vista, path: '', query: datos.get('room') ? { room: datos.get('room') } : {}, focus: null };
   const relativo = (ms) => {
     const minutos = Math.round((ms - Date.now()) / 60000);
@@ -76,24 +82,6 @@
     if (Math.abs(minutos) < 60) return formato.format(minutos, 'minute');
     return Math.abs(minutos) < 1440 ? formato.format(Math.round(minutos / 60), 'hour') : formato.format(Math.round(minutos / 1440), 'day');
   };
-
-  class QrFalso extends HTMLElement {
-    connectedCallback() {
-      const tam = Number(this.getAttribute('size') ?? 180);
-      const n = 25;
-      let semilla = 7;
-      let d = '';
-      for (let i = 0; i < n * n; i += 1) {
-        semilla = (semilla * 1103515245 + 12345) & 0x7fffffff;
-        const [x, y] = [i % n, Math.floor(i / n)];
-        if (semilla % 7 < 3 && !((x < 8 || x > 16) && y < 8) && !(x < 8 && y > 16)) d += `M${x} ${y}h1v1h-1z`;
-      }
-      const ojo = (x, y) => `M${x} ${y}h7v7h-7zM${x + 1} ${y + 1}v5h5v-5zM${x + 2} ${y + 2}h3v3h-3z`;
-      this.innerHTML = `<svg viewBox="0 0 ${n} ${n}" width="${tam}" height="${tam}" role="img"><path fill="#000" fill-rule="evenodd" d="${d}${ojo(0, 0)}${ojo(18, 0)}${ojo(0, 18)}"/></svg>`;
-      this.style.display = 'block';
-    }
-  }
-  if (!customElements.get('t-qr')) customElements.define('t-qr', QrFalso);
 
   window.trebello = {
     version: 1,
@@ -118,15 +106,14 @@
     i18n: { locale: () => arranque.idioma, pick: (textos) => textos[arranque.idioma] },
     components: { load: async () => {} },
     prefs: {
-      get: async (clave) => JSON.parse(localStorage.getItem(`banco.${persona}.${clave}`) ?? 'null'),
-      set: async (clave, valor) => localStorage.setItem(`banco.${persona}.${clave}`, JSON.stringify(valor)),
+      get: async (clave) => sinPrefs ? negar() : JSON.parse(localStorage.getItem(`banco.${persona}.${clave}`) ?? 'null'),
+      set: async (clave, valor) => sinPrefs ? negar() : localStorage.setItem(`banco.${persona}.${clave}`, JSON.stringify(valor)),
     },
     nav: {
       set: async ({ query } = {}) => {
         nav = { ...nav, query: query ?? {} };
         lanzar('nav', nav);
       },
-      href: async ({ query } = {}) => `${location.origin}/?${new URLSearchParams({ ...arranque.enlace, ...query })}`,
     },
     ui: {
       toast: (texto, tono = 'info') => {
@@ -176,6 +163,14 @@
       quick: async (args) => hacerSala(await llamar('quick', args)),
       join: async (donde, opciones) => hacerSala(await llamar('join', { donde, opciones })),
       open: async (id) => hacerSala(await llamar('open', { id })),
+      invite: async (code) => {
+        if (invitando) throw Object.assign(new Error('busy'), { code: 'busy' });
+        await llamar('invite', { code });
+        window.invitaciones = [...(window.invitaciones ?? []), code];
+        casa({ tipo: 'invitar', code });
+        if (parent !== window) await new Promise((listo) => (invitando = listo));
+        invitando = null;
+      },
     },
   };
   new ResizeObserver(() => casa({ tipo: 'alto', alto: Math.ceil(document.body.getBoundingClientRect().height + 4) })).observe(document.body);

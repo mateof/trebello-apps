@@ -3,6 +3,7 @@ import { createServer } from 'node:http';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadRules } from '../tests/harness/rules.mjs';
+import { agregar, esquemasReales, listar, revisar } from './juegos-contrato.mjs';
 import { Salas } from './juegos-salas.mjs';
 import { appIds, loadApp, modulePath, moduleSource, translate } from './source.mjs';
 
@@ -48,6 +49,8 @@ export class Banco {
     this.opciones = { app: DEMO, idioma: 'es', ritmo: 900, fase: 'salon', ...opciones };
     this.canales = new Map();
     this.esperas = new Set();
+    this.rechazos = [];
+    this.reales = null;
     this.preparar();
   }
 
@@ -70,6 +73,8 @@ export class Banco {
     this.resultados = vacio ? [] : historial(this.catalogo);
     this.salas = new Salas({ juegos: this.juegos, reglas: this.app.reglas, semilla: semilla ? Number(semilla) : undefined, ritmoBots: Number(ritmo), avisar: (quien, aviso) => this.avisar(quien, aviso), alTerminar: (sala) => this.guardar(sala) });
     NOMBRES.forEach((name, i) => this.salas.persona(`p${i + 1}`, { name, guest: Boolean(invitado) && i > 0, bot: false }));
+    const mirar = this.opciones.mirar === '1' ? 'p1' : this.opciones.mirar;
+    if (mirar) this.salas.persona(mirar, { play: false });
     this.codigo = null;
     if (this.opciones.fase !== 'salon') this.abrirMesa();
     else if (!vacio) this.poblar();
@@ -126,27 +131,53 @@ export class Banco {
   }
 
   avisar(quien, aviso) {
+    if (this.reales) this.comprobarAviso(aviso);
     for (const [persona, canal] of this.canales) if (quien === null || persona === quien) canal.write(`data: ${JSON.stringify(aviso)}\n\n`);
+  }
+
+  rechazar(motivo) {
+    this.rechazos.push(motivo);
+    throw Object.assign(new Error(motivo.detail), motivo);
+  }
+
+  comprobar(esquema, valor, que) {
+    const visto = this.reales?.[esquema].safeParse(valor);
+    if (visto && !visto.success) this.rechazos.push({ code: 'internal', detail: `${que}: ${visto.error.message.slice(0, 300)}` });
+  }
+
+  comprobarAviso({ tipo, sala: room, foto: snapshot, eventos: events, mensaje: message, motivo: reason }) {
+    if (tipo === 'update') this.comprobar('roomNewsSchema', { kind: 'update', room, snapshot, events }, 'aviso');
+    if (tipo === 'message') this.comprobar('roomNewsSchema', { kind: 'message', room, message }, 'aviso');
+    if (tipo === 'closed') this.comprobar('roomNewsSchema', { kind: 'closed', room, reason }, 'aviso');
+  }
+
+  comprobarSalida(op, valor) {
+    if (['create', 'quick', 'join', 'open'].includes(op)) this.comprobar('roomStateSchema', { snapshot: valor, events: [] }, op);
+    if (op === 'list') this.comprobar('roomListSchema', { items: valor }, op);
+    if (op === 'can') this.comprobar('roomCanSchema', valor, op);
+    if (op === 'games') this.comprobar('roomInfoSchema', { games: valor, can: { play: true, watch: true, guest: false, name: null } }, op);
+    if (op === 'records.list') this.comprobar('recordPageSchema', valor, op);
+    if (op === 'records.aggregate') this.comprobar('aggregateResultSchema', valor, op);
   }
 
   llamar(quien, op, args) {
     const { salas } = this;
     const deSala = (hacer) => {
-      const sala = salas.buscar({ id: args.id });
+      const sala = salas.exigirMiembro(salas.buscar({ id: args.id }, quien), quien);
       hacer(sala);
       return null;
     };
-    const filtrar = ({ where = {} } = {}) => this.resultados.filter((fila) => Object.entries(where).every(([campo, valor]) => fila[campo] === valor));
     const persona = salas.personas.get(quien);
     const llamarse = (name) => name && persona.guest && salas.persona(quien, { name });
     const ops = {
-      games: () => this.catalogo.map(({ module: _modulo, include: _incluye, ...juego }) => juego),
-      can: () => ({ play: this.opciones.mirar !== '1', watch: true, guest: persona.guest, name: persona.guest ? null : persona.name }),
+      games: () => this.catalogo.map(({ id, name, description = null, icon = null, minPlayers, maxPlayers, players, turnSeconds = [0], spectators = false }) => ({ id, name, description, icon, minPlayers, maxPlayers, players: players ?? Array.from({ length: maxPlayers - minPlayers + 1 }, (_nada, i) => minPlayers + i), turnSeconds, spectators })),
+      can: () => ({ play: persona.play, watch: persona.watch, guest: persona.guest, name: persona.guest ? null : persona.name }),
       list: () => salas.lista(quien, args),
       create: () => (llamarse(args.name), salas.foto(salas.crear(quien, args), quien)),
       quick: () => (llamarse(args.name), salas.foto(salas.rapida(quien, args), quien)),
       join: () => (llamarse(args.opciones?.name), salas.foto(salas.unirse(quien, args.donde, args.opciones), quien)),
-      open: () => salas.foto(salas.buscar({ id: args.id }), quien),
+      open: () => salas.foto(salas.exigirMiembro(salas.buscar({ id: args.id }, quien), quien), quien),
+      invite: () => null,
       act: () => deSala((sala) => salas.actuar(sala, quien, args.valor)),
       ready: () => deSala((sala) => salas.listo(sala, quien, args.valor)),
       sit: () => deSala((sala) => {
@@ -165,34 +196,27 @@ export class Banco {
       react: () => deSala((sala) => salas.mensaje(sala, quien, 'reaction', args.valor)),
       say: () => deSala((sala) => salas.mensaje(sala, quien, 'text', args.valor)),
       leave: () => deSala((sala) => salas.salir(sala, quien)),
-      'records.list': () => ({ items: filtrar(args.consulta).sort((a, b) => b.fecha - a.fecha).slice(0, args.consulta?.limit ?? 50).map((data, i) => ({ id: `r${i}`, data })), cursor: null }),
-      'records.aggregate': () => {
-        const grupos = new Map();
-        for (const fila of filtrar(args.consulta)) {
-          const key = Object.fromEntries((args.consulta.groupBy ?? []).map((campo) => [campo, fila[campo]]));
-          const clave = JSON.stringify(key);
-          const grupo = grupos.get(clave) ?? { key, count: 0, metrics: { 'sum:puntos': 0 } };
-          grupo.count += 1;
-          grupo.metrics['sum:puntos'] += fila.puntos;
-          grupos.set(clave, grupo);
-        }
-        return { groups: [...grupos.values()], truncated: false };
-      },
+      'records.list': () => ({ items: listar(this.resultados, args.consulta).map((data, i) => ({ id: `r${i}`, version: 1, createdAt: data.fecha, updatedAt: data.fecha, createdBy: null, data })), cursor: null, total: null }),
+      'records.aggregate': () => agregar(this.resultados, args.consulta),
     };
     if (!ops[op]) throw Object.assign(new Error('invalid_message'), { code: 'invalid_message' });
+    const motivo = revisar(op, args, { reales: this.reales, colecciones: this.app.definicion.collections });
+    if (motivo) this.rechazar(motivo);
     if (this.averia && ORDENES.has(op)) {
       const code = this.averia;
       this.averia = null;
       throw Object.assign(new Error(code), { code });
     }
-    return ops[op]();
+    if (this.corte?.has(op)) throw Object.assign(new Error('network_error'), { code: 'network_error' });
+    const valor = ops[op]();
+    if (this.reales) this.comprobarSalida(op, valor);
+    return valor;
   }
 
   pagina(idioma) {
-    const enlace = Object.fromEntries(Object.entries(this.opciones).filter(([, valor]) => valor !== undefined));
     const seguro = (valor) => JSON.stringify(valor).replaceAll('</', '<\\/');
     const codigo = this.app.codigoDe(this.vista).replaceAll('</script', '<\\/script');
-    return `<!doctype html><html lang="${idioma}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>window.BANCO=${seguro({ vista: this.vista.id, idioma, nombre: this.app.nombre, enlace })};</script></head><body><div id="app"></div><script>${readFileSync(join(AQUI, 'jugador.js'), 'utf8')}</script><script>(async () => {\n${codigo}\n})();</script></body></html>`;
+    return `<!doctype html><html lang="${idioma}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>window.BANCO=${seguro({ vista: this.vista.id, idioma, nombre: this.app.nombre })};</script></head><body><div id="app"></div><script>${readFileSync(join(AQUI, 'jugador.js'), 'utf8')}</script><script>(async () => {\n${codigo}\n})();</script></body></html>`;
   }
 
   atender(peticion, respuesta) {
@@ -239,16 +263,18 @@ export class Banco {
     }
   }
 
-  escuchar(puerto = 0) {
+  async escuchar(puerto = 0) {
+    this.reales = await esquemasReales();
     this.servidor = createServer((peticion, respuesta) => this.atender(peticion, respuesta));
     return new Promise((listo) => this.servidor.listen(puerto, '127.0.0.1', () => listo(this.servidor.address().port)));
   }
 
-  cerrar() {
+  async cerrar() {
     this.olvidar();
     this.salas.cerrar();
     this.servidor?.closeAllConnections();
-    return new Promise((listo) => this.servidor.close(listo));
+    await new Promise((listo) => this.servidor.close(listo));
+    if (this.rechazos.length) throw new Error(`Trebello no admite estas llamadas:\n${this.rechazos.map(({ detail }) => detail).join('\n')}`);
   }
 }
 

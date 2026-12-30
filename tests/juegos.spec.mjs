@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { runInContext } from 'node:vm';
 import { expect, test } from '@playwright/test';
 import { Banco, cargar } from '../tools/juegos-banco.mjs';
+import { agregar, cumple, cumpleReal, esquemasReales, revisar } from '../tools/juegos-contrato.mjs';
 import { jugadaLegal, Salas } from '../tools/juegos-salas.mjs';
 import { LOCALES, loadApp, MODULE_BYTES, modulePath, moduleSource, sharedPaths, sharedTexts } from '../tools/source.mjs';
 import { loadShared } from './harness/modules.mjs';
@@ -158,7 +159,7 @@ test.describe('shared code', () => {
 
   test('every room error code has a text', () => {
     const textos = sharedTexts('shared:juegos/i18n', 'es');
-    for (const codigo of ['not_enough_players', 'already_started', 'not_playing', 'not_finished', 'invalid_options', 'game_not_found', 'rules_error', 'rules_busy', 'view_as_read_only', 'storage_unavailable', 'room_full', 'not_host', 'too_many_streams', 'empty_seat']) expect(textos[`m.error.${codigo}`], codigo).toBeTruthy();
+    for (const codigo of ['not_enough_players', 'already_started', 'not_playing', 'not_finished', 'invalid_options', 'game_not_found', 'rules_error', 'rules_busy', 'view_as_read_only', 'storage_unavailable', 'room_full', 'not_host', 'too_many_streams', 'empty_seat', 'room_closed', 'room_not_found', 'rate_limited']) expect(textos[`m.error.${codigo}`], codigo).toBeTruthy();
   });
 
   test('a shared path cannot leave its folder', () => {
@@ -212,8 +213,8 @@ test.describe('simulated rooms', () => {
   test('nobody receives another hand or the recipients of an event', () => {
     const { salas, avisos } = montar();
     const sala = salas.crear('a', { game: 'cartaalta', seats: 2 });
-    salas.unirse('b', { id: sala.id });
-    salas.unirse('c', { id: sala.id }, { spectate: true });
+    salas.unirse('b', { code: sala.code });
+    salas.unirse('c', { code: sala.code }, { spectate: true });
     salas.empezar(sala);
     const manoA = salas.foto(sala, 'a').view.mano;
     expect(manoA.length).toBeGreaterThan(0);
@@ -237,7 +238,7 @@ test.describe('simulated rooms', () => {
   test('a rematch with someone missing goes back to the lobby', () => {
     const { salas } = montar();
     const sala = salas.crear('a', { game: 'saltarana' });
-    salas.unirse('b', { id: sala.id });
+    salas.unirse('b', { code: sala.code });
     salas.empezar(sala);
     salas.salir(sala, 'a');
     expect(sala.status).toBe('finished');
@@ -250,11 +251,11 @@ test.describe('simulated rooms', () => {
   test('a taken seat stays taken and a kicked person cannot return', () => {
     const { salas } = montar();
     const sala = salas.crear('a', { game: 'cartaalta', seats: 3 });
-    salas.unirse('b', { id: sala.id });
+    salas.unirse('b', { code: sala.code });
     expect(codigo(() => salas.sentar(sala, 'b', 0))).toBe('room_full');
     expect(codigo(() => salas.echar(sala, 'b', 0))).toBe('not_host');
     salas.echar(sala, 'a', 1);
-    expect(codigo(() => salas.unirse('b', { id: sala.id }))).toBe('forbidden');
+    expect(codigo(() => salas.unirse('b', { code: sala.code }))).toBe('forbidden');
     expect(codigo(() => salas.echar(sala, 'a', 2))).toBe('empty_seat');
     salas.cerrar();
   });
@@ -262,8 +263,8 @@ test.describe('simulated rooms', () => {
   test('the host swaps two seats in the lobby, keeps the role and both stop being ready', () => {
     const { salas } = montar();
     const sala = salas.crear('a', { game: 'cartaalta', seats: 3 });
-    salas.unirse('b', { id: sala.id });
-    salas.unirse('c', { id: sala.id });
+    salas.unirse('b', { code: sala.code });
+    salas.unirse('c', { code: sala.code });
     for (const quien of ['b', 'c']) salas.listo(sala, quien, true);
     expect(codigo(() => salas.cambiarSillas(sala, 'b', 0, 1))).toBe('not_host');
     expect(codigo(() => salas.cambiarSillas(sala, 'a', 0, 7))).toBe('invalid_options');
@@ -279,8 +280,8 @@ test.describe('simulated rooms', () => {
   test('only the host sees who watches and can remove them during the game, which changes the code', () => {
     const { salas, avisos } = montar();
     const sala = salas.crear('a', { game: 'cartaalta', seats: 2 });
-    salas.unirse('b', { id: sala.id });
-    salas.unirse('c', { id: sala.id }, { spectate: true });
+    salas.unirse('b', { code: sala.code });
+    salas.unirse('c', { code: sala.code }, { spectate: true });
     salas.empezar(sala);
     const [mira] = salas.foto(sala, 'a').watchers;
     expect(mira).toMatchObject({ name: 'C', guest: false, connected: true });
@@ -291,7 +292,79 @@ test.describe('simulated rooms', () => {
     expect(sala.code).not.toBe(antes);
     expect(avisos.some((aviso) => aviso.quien === 'c' && aviso.motivo === 'kicked')).toBe(true);
     expect(codigo(() => salas.echar(sala, 'a', { watcher: mira.id }))).toBe('empty_seat');
-    expect(codigo(() => salas.unirse('c', { id: sala.id }, { spectate: true }))).toBe('forbidden');
+    expect(codigo(() => salas.unirse('c', { code: sala.code }, { spectate: true }))).toBe('forbidden');
+    salas.cerrar();
+  });
+});
+
+test.describe('contract with Trebello', () => {
+  const sala = { id: 'sala1' };
+  const muestras = {
+    'records.aggregate': [
+      {}, { groupBy: ['persona', 'ganada'], metrics: ['sum:puntos'], limit: 200, order: '-count' }, { groupBy: [{ field: 'fecha', by: 'month' }] }, { groupBy: ['a', 'b', 'c'] }, { limit: 201 }, { limit: 0 }, { limit: 500 }, { metrics: Array(7).fill('sum:puntos') }, { order: 'nombre' }, { cursor: 'x' },
+      { where: { persona: { $gt: 'a' } } }, { where: { persona: { $mayor: 'a' } } }, { where: { $or: [{ juego: 'mus' }, { juego: 'tute' }] } }, { where: { $or: [{}] } }, { where: { $or: [] } }, { where: { juego: ['mus'] } }, { where: { a: { $in: Array(101).fill(1) } } },
+      { where: { $or: [{ $or: [{ $or: [{ $or: [{ a: 1 }] }] }] }] } }, { where: Object.fromEntries(Array.from({ length: 13 }, (_nada, i) => [`c${i}`, 1])) },
+    ],
+    'records.list': [{}, { limit: 500, order: '-fecha' }, { limit: 501 }, { limit: 1.5 }, { fields: [] }, { fields: ['nombre'] }, { cursor: null }, { order: 'x'.repeat(201) }, { groupBy: ['juego'] }],
+    'rooms.list': [{}, { game: 'mus', scope: 'mine' }, { scope: 'finished' }, { game: '1mus' }, { limit: 3 }],
+    'rooms.create': [{ game: 'mus', seats: 4, visibility: 'public' }, { game: 'mus', visibility: 'public' }, { game: 'mus', seats: 4 }, { game: 'mus', seats: 13, visibility: 'public' }, { game: 'mus', seats: 4, visibility: 'link' }, { game: 'mus', seats: 4, visibility: 'private', name: ' ' }, { game: 'mus', seats: 4, visibility: 'private', name: 'x'.repeat(41) }, { game: 'mus', seats: 4, visibility: 'private', options: { a: 'x'.repeat(9000) } }, { game: 'mus', seats: 4, visibility: 'private', turnSeconds: 604801 }],
+    'rooms.quick': [{ game: 'mus' }, { game: 'mus', seats: 2, name: 'Ana' }, { seats: 2 }, { game: 'mus', options: {} }],
+    'rooms.join': [{ id: 'sala1' }, { code: 'abc-234' }, { code: 'ABC 234', spectate: true, name: 'Ana' }, { code: 'ABC10O' }, { code: 'ABC' }, {}, { id: 'sala1', code: 'ABC234' }, { id: 'sala 1' }, { id: 'sala1', watch: true }],
+    'rooms.invite': ['ABC234', 'abc-234', 'ABC10O', '', 'ABC234ABC234ABC234ABC'],
+    'rooms.command': [
+      { do: 'act', action: { type: 'draw' } }, { do: 'act' }, { do: 'act', action: 'x'.repeat(9000) }, { do: 'ready', ready: true }, { do: 'ready' }, { do: 'sit', seat: 11 }, { do: 'sit', seat: 12 }, { do: 'configure' }, { do: 'configure', seats: 0 }, { do: 'configure', visibility: 'private', options: {} }, { do: 'start', now: true },
+      { do: 'kick', seat: 1 }, { do: 'kick', watcher: 'abcdefghij' }, { do: 'kick', watcher: 'abc' }, { do: 'kick' }, { do: 'kick', seat: 1, watcher: 'abcdefghij' }, { do: 'swap', a: 0, b: 1 }, { do: 'swap', a: 0 }, { do: 'rematch' }, { do: 'react', key: 'fire' }, { do: 'react', key: 'boom' }, { do: 'say', text: 'hola' }, { do: 'say', text: ' ' }, { do: 'say', text: 'x'.repeat(201) }, { do: 'leave' }, { do: 'close' },
+    ],
+  };
+
+  test('the limits written here are the ones of the real schemas', async () => {
+    test.skip(!process.env.TREBELLO_DIR, 'needs TREBELLO_DIR');
+    const reales = await esquemasReales();
+    for (const [tipo, lista] of Object.entries(muestras)) {
+      const propias = lista.map((peticion) => cumple(tipo, peticion));
+      expect(propias, tipo).toEqual(lista.map((peticion) => cumpleReal(reales, tipo, peticion)));
+      expect(new Set(propias).size, tipo).toBe(2);
+    }
+  });
+
+  test('three groups, 500 rows, unknown fields and bad metrics are refused', () => {
+    const { collections: colecciones } = loadApp('baraja').definition;
+    const pedir = (op, consulta) => revisar(op, { coleccion: 'resultados', consulta }, { colecciones });
+    expect(pedir('records.aggregate', { groupBy: ['persona', 'ganada'], metrics: ['max:fecha'], limit: 200 })).toBeNull();
+    expect(pedir('records.aggregate', { groupBy: ['persona', 'nombre', 'ganada'] }).code).toBe('invalid_message');
+    expect(pedir('records.aggregate', { groupBy: ['persona'], limit: 500 }).code).toBe('invalid_message');
+    expect(pedir('records.aggregate', { groupBy: ['apodo'] }).detail).toContain('apodo');
+    expect(pedir('records.aggregate', { metrics: ['sum:nombre'] }).detail).toContain('sum:nombre');
+    expect(pedir('records.list', { where: { apodo: 'x' } }).detail).toContain('apodo');
+    expect(revisar('kick', { ...sala, valor: 99 }).code).toBe('invalid_message');
+    expect(revisar('say', { ...sala, valor: 'x'.repeat(900) })).toBeNull();
+  });
+
+  test('a bench that saw a refused call does not close quietly', async () => {
+    const banco = new Banco();
+    await banco.escuchar();
+    expect(() => banco.llamar('p1', 'records.aggregate', { coleccion: 'resultados', consulta: { limit: 500 } })).toThrow();
+    await expect(banco.cerrar()).rejects.toThrow('records.aggregate');
+  });
+
+  test('groups come sorted by key and say when some are missing', () => {
+    const filas = ['c', 'a', 'b', 'a'].map((persona, fecha) => ({ persona, fecha }));
+    expect(agregar(filas, { groupBy: ['persona'], metrics: ['max:fecha'], limit: 2 })).toEqual({ groups: [{ key: { persona: 'a' }, count: 2, metrics: { 'max:fecha': 3 } }, { key: { persona: 'b' }, count: 1, metrics: { 'max:fecha': 2 } }], truncated: true });
+    expect(agregar(filas, { where: { persona: { $gt: 'a' } }, groupBy: ['persona'] }).groups.map(({ key }) => key.persona)).toEqual(['b', 'c']);
+  });
+
+  test('people who can only watch are refused a seat and can watch a public table', () => {
+    const app = cargar('demo');
+    const salas = new Salas({ juegos: app.definicion.rooms.games, reglas: app.reglas, semilla: 5, ritmoBots: 1e6 });
+    for (const quien of ['a', 'b']) salas.persona(quien, { name: quien });
+    salas.persona('b', { play: false });
+    const abierta = salas.crear('a', { game: 'cartaalta', seats: 2, visibility: 'public' });
+    const cerrada = salas.crear('a', { game: 'cartaalta', seats: 2 });
+    expect(salas.lista('b', { scope: 'open' })).toMatchObject([{ canJoin: false, canWatch: true }]);
+    expect(() => salas.unirse('b', { code: abierta.code })).toThrow('forbidden');
+    expect(() => salas.unirse('b', { id: cerrada.id }, { spectate: true })).toThrow('room_not_found');
+    salas.unirse('b', { code: cerrada.code }, { spectate: true });
+    expect(salas.lista('b', { scope: 'mine' }).map(({ id }) => id)).toEqual([cerrada.id]);
     salas.cerrar();
   });
 });
@@ -319,7 +392,7 @@ test.describe('bots', () => {
       const salas = new Salas({ juegos: definicion.rooms.games, reglas, semilla: 5, ritmoBots });
       for (const quien of ['a', 'b']) salas.persona(quien, { bot: true });
       const sala = salas.crear('a', { game: 'ajedrez' });
-      salas.unirse('b', { id: sala.id });
+      salas.unirse('b', { code: sala.code });
       salas.empezar(sala);
       await pausa(120);
       expect(sala.mesa.view(null).history.length).toBeGreaterThanOrEqual(jugadas);
@@ -585,7 +658,9 @@ test.describe('bench on a 360 px phone', () => {
     await expect(marco.locator('.mz-hoja .mz-clave')).toHaveText(sala.code);
     banco.salas.echar(sala, 'p1', { watcher: banco.salas.foto(sala, 'p1').watchers[0].id });
     await expect(marco.locator('.mz-hoja .mz-clave')).toHaveText(sala.code);
-    await expect(marco.locator('.mz-hoja t-qr')).toHaveAttribute('value', new RegExp(sala.code));
+    await marco.locator('.mz-hoja .mz-primario').tap();
+    await expect.poll(() => page.frames()[1].evaluate(() => window.invitaciones)).toEqual([sala.code]);
+    await expect(page.locator('#invitacion')).toContainText(sala.code);
   });
 
   test('the host can remove someone who watches during the game', async ({ page }) => {
@@ -646,8 +721,8 @@ test.describe('bench on a 360 px phone', () => {
   }
 
   test('a room link asks a guest for a name', async ({ page }) => {
-    await page.goto(`${base}/?${new URLSearchParams({ tam: '360x640', vista: 'cartas', fase: 'espera', asientos: 3, invitado: 1, paneles: 2 })}`);
-    const marco = page.frameLocator('iframe').nth(1);
+    await page.goto(`${base}/?${new URLSearchParams({ tam: '360x640', vista: 'cartas', fase: 'espera', asientos: 3, invitado: 1, paneles: 3 })}`);
+    const marco = page.frameLocator('iframe').nth(2);
     await marco.locator('#mz-nombre').fill('Brais <b>');
     await page.keyboard.press('Enter');
     await expect(marco.locator('.mz-ronda')).toContainText('Brais <b>');

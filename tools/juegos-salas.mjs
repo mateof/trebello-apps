@@ -51,24 +51,49 @@ const claveMiron = (sala, quien) => createHash('sha256').update(`${sala.id}|${qu
 export class Salas {
   constructor({ juegos, reglas, avisar = () => {}, alTerminar = () => {}, semilla, ritmoBots = 900 }) {
     this.codigos = 0;
-    Object.assign(this, { juegos, reglas, avisar, alTerminar, semilla, ritmoBots, salas: new Map(), personas: new Map(), serie: 0 });
+    Object.assign(this, { juegos, reglas, avisar, alTerminar, semilla, ritmoBots, salas: new Map(), personas: new Map(), cerradas: [], serie: 0 });
   }
 
   persona(id, datos = {}) {
-    if (!this.personas.has(id)) this.personas.set(id, { id, name: id, guest: false, bot: false, connected: true });
+    if (!this.personas.has(id)) this.personas.set(id, { id, name: id, guest: false, bot: false, connected: true, play: true, watch: true });
     return Object.assign(this.personas.get(id), datos);
   }
 
-  buscar({ id, code }) {
+  buscar({ id, code }, quien) {
     const sala = id ? this.salas.get(id) : [...this.salas.values()].find((una) => una.code === code);
-    if (!sala) throw error('room_not_found');
+    if (!sala) throw error(this.cerradas.some((una) => (una.id === id || (code && una.code === code)) && una.gente.includes(quien)) ? 'room_closed' : 'room_not_found');
     return sala;
   }
 
+  mira(sala, quien) {
+    return sala.spectators.has(quien);
+  }
+
+  esMiembro(sala, quien) {
+    const asiento = this.asientoDe(sala, quien);
+    return this.mira(sala, quien) || (asiento !== null && !sala.seats[asiento].left);
+  }
+
+  admiteMirones(sala) {
+    return this.juegos.find((uno) => uno.id === sala.game)?.spectators === true;
+  }
+
+  exigirMiembro(sala, quien) {
+    if (!this.esMiembro(sala, quien)) throw error(sala.visibility === 'private' ? 'room_not_found' : 'not_member');
+    return sala;
+  }
+
+  exigirJugar(quien) {
+    if (!this.personas.get(quien).play) throw error('forbidden');
+  }
+
   crear(quien, { game, seats, options, turnSeconds, visibility = 'private' }) {
+    this.exigirJugar(quien);
     const juego = this.juegos.find((uno) => uno.id === game);
     if (!juego || !this.reglas[game]) throw error('game_not_found');
     const total = seats ?? juego.players?.[0] ?? juego.minPlayers;
+    if (juego.players?.length ? !juego.players.includes(total) : total < juego.minPlayers || total > juego.maxPlayers) throw error('invalid_options', 'seats');
+    if (turnSeconds !== undefined && !(juego.turnSeconds ?? [0]).includes(turnSeconds)) throw error('invalid_options', 'turn_seconds');
     this.serie += 1;
     const sala = {
       id: `sala${this.serie}`,
@@ -119,15 +144,18 @@ export class Salas {
   }
 
   rapida(quien, { game, seats }) {
+    this.exigirJugar(quien);
     const libre = [...this.salas.values()].find((sala) => sala.game === game && sala.status === 'lobby' && sala.visibility === 'public' && sala.seats.includes(null) && (!seats || sala.seats.length === seats));
     if (!libre) return Object.assign(this.crear(quien, { game, seats, visibility: 'public' }), { rapida: true });
     return this.unirse(quien, { id: libre.id });
   }
 
   unirse(quien, donde, { spectate = false } = {}) {
-    const sala = this.buscar(donde);
-    if (this.asientoDe(sala, quien) !== null) return sala;
+    const sala = this.buscar(donde, quien);
+    if (donde.id && sala.visibility === 'private' && !this.esMiembro(sala, quien)) throw error('room_not_found');
+    if (this.asientoDe(sala, quien) !== null || (spectate && this.mira(sala, quien))) return sala;
     if (sala.echadas?.has(quien)) throw error('forbidden');
+    if (spectate ? !this.personas.get(quien).watch || !this.admiteMirones(sala) : !this.personas.get(quien).play) throw error('forbidden');
     const hueco = sala.seats.indexOf(null);
     if (spectate) sala.spectators.add(quien);
     else if (sala.status !== 'lobby' || hueco < 0) throw error('room_full');
@@ -309,6 +337,16 @@ export class Salas {
     return this.trasJugada(sala);
   }
 
+  clausurar(sala, motivo = 'closed') {
+    clearTimeout(sala.reloj);
+    clearTimeout(sala.bot);
+    const gente = this.miembros(sala);
+    this.salas.delete(sala.id);
+    if (motivo === 'closed') this.cerradas.push({ id: sala.id, code: sala.code, gente });
+    for (const quien of gente) this.avisar(quien, { tipo: 'closed', sala: sala.id, motivo });
+    this.avisar(null, { tipo: 'rooms' });
+  }
+
   miembros(sala) {
     return [...sala.seats.filter((asiento) => asiento && !asiento.left).map((asiento) => asiento.persona), ...sala.spectators];
   }
@@ -351,11 +389,19 @@ export class Salas {
     return [...this.salas.values()]
       .filter((sala) => !game || sala.game === game)
       .map((sala) => {
-        const mine = this.asientoDe(sala, quien) !== null && !sala.seats[this.asientoDe(sala, quien)].left;
-        const canJoin = sala.status === 'lobby' && sala.seats.includes(null) && !mine;
-        return { id: sala.id, game: sala.game, status: sala.status, visibility: sala.visibility, seats: this.asientos(sala).map((asiento) => asiento && { name: asiento.name, initials: asiento.initials, guest: asiento.guest }), spectators: sala.spectators.size, options: sala.options, turnSeconds: sala.turnSeconds, createdAt: sala.createdAt, mine, canJoin, canWatch: sala.status === 'playing' };
+        const mine = this.esMiembro(sala, quien);
+        const { play, watch } = this.personas.get(quien);
+        const libre = !mine && !sala.echadas?.has(quien);
+        const canJoin = libre && play && sala.status === 'lobby' && sala.seats.includes(null);
+        const canWatch = libre && watch && this.admiteMirones(sala) && sala.status !== 'finished' && sala.spectators.size < 50;
+        return { id: sala.id, game: sala.game, status: sala.status, visibility: sala.visibility, seats: this.asientos(sala).map((asiento) => asiento && { name: asiento.name, initials: asiento.initials, guest: asiento.guest }), spectators: sala.spectators.size, options: sala.options, turnSeconds: sala.turnSeconds, createdAt: sala.createdAt, mine, canJoin, canWatch };
       })
-      .filter((sala) => (scope === 'mine' ? sala.mine && sala.status !== 'finished' : sala.visibility === 'public' && sala.status === (scope === 'playing' ? 'playing' : 'lobby')));
+      .filter((sala) => {
+        if (scope === 'mine') return sala.mine;
+        if (scope) return sala.visibility === 'public' && sala.status === (scope === 'playing' ? 'playing' : 'lobby');
+        return sala.mine || (sala.visibility === 'public' && sala.status !== 'finished');
+      })
+      .sort((a, b) => b.createdAt - a.createdAt);
   }
 
   cerrar() {

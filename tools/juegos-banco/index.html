@@ -28,6 +28,7 @@ body.solo .marco{width:100vw!important;height:100vh!important;border-radius:0;re
 <body>
 <form></form>
 <main></main>
+<dialog id="invitacion"><p></p><button type="button" onclick="this.closest('dialog').close()">Cerrar</button></dialog>
 <script type="module">
 const datos = new URLSearchParams(location.search);
 const valor = (clave, base) => datos.get(clave) ?? base;
@@ -93,6 +94,12 @@ window.addEventListener('message', ({ data }) => {
   if (!data?.banco) return;
   const { marco, vista, contar } = marcos.get(data.persona);
   if (data.tipo === 'alto') vista.style.height = `${data.alto}px`;
+  if (data.tipo === 'invitar') {
+    const anfitrion = document.querySelector('#invitacion');
+    anfitrion.querySelector('p').textContent = `trebello.rooms.invite('${data.code}')`;
+    anfitrion.onclose = () => vista.contentWindow.postMessage({ tipo: 'invitado' }, '*');
+    anfitrion.showModal();
+  }
   if (data.tipo === 'plena') marco.classList.toggle('plena', data.abrir);
   contar();
 });
