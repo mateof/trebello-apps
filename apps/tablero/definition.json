@@ -58,6 +58,7 @@
         "efectos",
         "portadas-tablero",
         "mesa-estilos",
+        "guia",
         "mesa",
         "duelo",
         "juego-ajedrez",
@@ -69,7 +70,8 @@
         "juego-oca",
         "juego-domino",
         "juego-backgammon",
-        "juego-molino"
+        "juego-molino",
+        "guias"
       ]
     },
     {
@@ -365,6 +367,12 @@
       "file": "shared:juegos/mesa-estilos.js"
     },
     {
+      "id": "guia",
+      "name": "guia",
+      "file": "shared:juegos/guia.js",
+      "strings": "guia."
+    },
+    {
       "id": "mesa",
       "name": "mesa",
       "file": "shared:juegos/mesa.js"
@@ -423,6 +431,11 @@
       "id": "juego-molino",
       "name": "molino",
       "file": "code/juego-molino.js"
+    },
+    {
+      "id": "guias",
+      "name": "guias",
+      "file": "code/guias.js"
     },
     {
       "id": "inicio",

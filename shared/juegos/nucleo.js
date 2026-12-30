@@ -87,6 +87,9 @@ const Nucleo = (() => {
     llave: '<circle cx="8" cy="15.5" r="4"/><path d="m11 12.5 8.5-8.5"/><path d="m16 7.5 2.5 2.5"/>',
     persona: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20c.7-4.5 3.7-6.5 7.5-6.5s6.8 2 7.5 6.5"/>',
     silla: '<path d="M7.5 4v9.5h9V4"/><path d="M7.5 13.5V20"/><path d="M16.5 13.5V20"/><path d="M7.5 7.5h9"/>',
+    idea: '<path d="M9.5 17.5h5"/><path d="M10.5 20.5h3"/><path d="M9.5 17.5c0-2.5-3-3.8-3-7.5a5.5 5.5 0 0 1 11 0c0 3.7-3 5-3 7.5"/>',
+    mazo: '<path d="m12 3 9 4.8-9 4.8-9-4.8zM3 12.3l9 4.8 9-4.8M3 16.8l9 4.8 9-4.8"/>',
+    pausa: '<path d="M8.5 6v12"/><path d="M15.5 6v12"/>',
     puntos: '<path d="M5.5 12h.01"/><path d="M12 12h.01"/><path d="M18.5 12h.01"/>',
   };
 

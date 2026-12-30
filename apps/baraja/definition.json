@@ -59,6 +59,7 @@
         "baraja",
         "portadas-baraja",
         "mesa-estilos",
+        "guia",
         "mesa",
         "juego-brisca",
         "juego-tute",
@@ -68,7 +69,8 @@
         "juego-chinchon",
         "juego-cinquillo",
         "juego-sieteymedia",
-        "juego-pocha"
+        "juego-pocha",
+        "guias"
       ]
     },
     {
@@ -362,6 +364,12 @@
       "file": "shared:juegos/mesa-estilos.js"
     },
     {
+      "id": "guia",
+      "name": "guia",
+      "file": "shared:juegos/guia.js",
+      "strings": "guia."
+    },
+    {
       "id": "mesa",
       "name": "mesa",
       "file": "shared:juegos/mesa.js"
@@ -410,6 +418,11 @@
       "id": "juego-pocha",
       "name": "pocha",
       "file": "code/juego-pocha.js"
+    },
+    {
+      "id": "guias",
+      "name": "guias",
+      "file": "code/guias.js"
     },
     {
       "id": "inicio",

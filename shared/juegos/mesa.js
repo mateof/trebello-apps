@@ -19,6 +19,7 @@ const Mesa = (() => {
   let porContar = null;
   let vecesPlena = 0;
   let invitadaPlena = false;
+  let guiasVistas = new Set();
 
   function registrar(id, complemento) {
     complementos.set(id, complemento);
@@ -95,7 +96,7 @@ const Mesa = (() => {
   function cambiar(nueva) {
     pantalla?.quitar?.();
     pantalla = nueva;
-    document.querySelectorAll('.mz-hoja').forEach((abierta) => abierta.close());
+    document.querySelectorAll(nueva.estado ? '.mz-hoja:not(.mz-guia)' : '.mz-hoja').forEach((abierta) => abierta.close());
     raiz.className = `mz ${plena ? 'mz-plena' : ''} ${nueva.clase ?? ''}`;
     const antes = raiz.querySelector(':scope > .mz-vista');
     raiz.prepend(nueva.nodo);
@@ -413,7 +414,32 @@ const Mesa = (() => {
     return { nodo, valor: limpio };
   }
 
-  function verReglas(id) {
+  const conGuia = (id) => typeof Guia !== 'undefined' && Boolean(Guia.de(id));
+
+  function recordarGuia(id) {
+    if (guiasVistas.has(id)) return;
+    guiasVistas.add(id);
+    void Promise.resolve(trebello.prefs.set('guias', [...guiasVistas])).catch(() => {});
+  }
+
+  function verGuia(id, foto) {
+    const juego = juegoDe(id);
+    const guia = Guia.crear(id, { foto, asientos: juego.players?.[0] ?? juego.minPlayers, segundos: juego.turnSeconds?.[0] ?? 0, deTiempo, alJugar: () => abierta.cerrar(null) });
+    const abierta = hoja({ titulo: texto('m.reglas.de', { juego: juego.name }), clase: 'mz-guia', contenido: guia.contenido, alCerrar: guia.quitar });
+    poner(abierta.nodo, { style: conColor(id) });
+    abierta.nodo.querySelector('.mz-hoja-cab').append(guia.tiras);
+    abierta.nodo.querySelector('.mz-hoja-cab').after(guia.aviso);
+    if (!foto) return;
+    guia.repasar(foto);
+    atenderHoja(abierta, guia.repasar);
+  }
+
+  function verReglas(id, foto = null) {
+    if (conGuia(id)) {
+      recordarGuia(id);
+      verGuia(id, foto);
+      return;
+    }
     const juego = juegoDe(id);
     const reglas = complementoDe(id).reglas;
     const abierta = hoja({ titulo: texto('m.reglas.de', { juego: juego.name }), contenido: typeof reglas === 'function' ? reglas() : reglas ? rico(reglas) : el('p', {}, juego.description || texto('m.reglas.nada')) });
@@ -900,7 +926,7 @@ const Mesa = (() => {
       contenido: el(
         'div',
         { class: 'mz-menu' },
-        linea('reglas', texto('m.reglas'), () => verReglas(foto.game)),
+        linea('reglas', texto('m.reglas'), () => verReglas(foto.game, fotoViva(foto))),
         foto.code ? linea('qr', texto('m.invitar'), () => void invitar(foto)) : null,
         foto.watchers?.length ? linea('ojo', cuantos('m.miran', foto.watchers.length), verMirones) : null,
         linea(Sonido.callado() ? 'sonido' : 'silencio', texto(Sonido.callado() ? 'm.sonido.poner' : 'm.sonido.quitar'), () => pantalla?.sonido?.click()),
@@ -935,7 +961,7 @@ const Mesa = (() => {
       { class: 'mz-barra' },
       el('button', { type: 'button', class: 'mz-redondo', 'aria-label': texto('m.menu'), title: texto('m.menu'), onclick: () => menuSala(dame) }, icono('puntos', { grosor: 3.4 })),
       el('div', { class: 'mz-barra-texto' }, el('h2', {}, titulo), estado),
-      el('button', { type: 'button', class: 'mz-redondo mz-solo-ancho', 'aria-label': texto('m.reglas'), title: texto('m.reglas'), onclick: () => verReglas(dame().game) }, icono('reglas')),
+      el('button', { type: 'button', class: 'mz-redondo mz-solo-ancho', 'aria-label': texto('m.reglas'), title: texto('m.reglas'), onclick: () => verReglas(dame().game, fotoViva(dame())) }, icono('reglas')),
       sonido,
       ampliar,
     );
@@ -973,6 +999,28 @@ const Mesa = (() => {
     const gestos = reaccionar();
     const mando = el('div', { class: 'mz-mando' });
     const nodo = el('div', { class: 'mz-escenario', data: { juego: foto.game } }, barraSala.nodo, ronda, mando, conversacion.panel, aviso);
+    let ayuda = null;
+    const ponerAyuda = (nueva) => {
+      const otra = Guia.invitacion({
+        nueva,
+        llena: foto.seats.length > 4,
+        alAbrir: () => {
+          verReglas(foto.game, fotoViva(foto));
+          if (nueva) ponerAyuda(false);
+        },
+        alCerrar: () => {
+          ponerAyuda(false);
+          (ayuda.offsetParent ? ayuda.querySelector('button') : barraSala.nodo.querySelector('button')).focus({ preventScroll: true });
+        },
+      });
+      if (ayuda) ayuda.replaceWith(otra);
+      else ronda.after(otra);
+      ayuda = otra;
+    };
+    if (conGuia(foto.game)) {
+      ponerAyuda(!guiasVistas.has(foto.game));
+      recordarGuia(foto.game);
+    }
     let previas = foto.seats;
     let elegida = null;
     const soy = () => foto.me !== null && foto.me !== undefined;
@@ -1520,6 +1568,7 @@ const Mesa = (() => {
     await Promise.all([
       Sonido.recordar(),
       Promise.resolve(trebello.prefs.get('nombre')).then((nombre) => (nombreInvitado = typeof nombre === 'string' ? nombre : ''), () => {}),
+      Promise.resolve(trebello.prefs.get('guias')).then((vistas) => (guiasVistas = new Set(Array.isArray(vistas) ? vistas : [])), () => {}),
       Promise.resolve(trebello.prefs.get('plena')).then((veces) => (vecesPlena = Number(veces) || 0), () => {}),
       Promise.resolve(trebello.rooms.can()).then((valor) => (permiso = valor), () => {}),
       Promise.resolve(trebello.rooms.games()).then((lista) => (juegos = lista.filter((juego) => complementos.has(juego.id)))),

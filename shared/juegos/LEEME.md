@@ -9,7 +9,8 @@ Lo que comparten las apps de juegos multijugador: salón, sala de espera, partid
 | `baraja.js` | `Baraja` | las 48 cartas y los dos comodines en SVG, la mano y el mazo |
 | `portadas-baraja.js`, `portadas-tablero.js` | `PortadasBaraja`, `PortadasTablero` | portada y color de cada juego |
 | `mesa-estilos.js`, `mesa.js` | `Mesa` | todas las pantallas y el contrato del complemento |
-| `i18n/` | textos `m.*` y `b.*` | los tres idiomas |
+| `guia.js` | `Guia` | la guía ilustrada «Cómo se juega»: pasos con escena, reglas y opciones de la mesa |
+| `i18n/` | textos `m.*`, `b.*` y `g.*` | los tres idiomas |
 
 ## Montar una app
 
@@ -19,7 +20,9 @@ Los módulos se incluyen en este orden, y todos comparten el mismo ámbito: no r
 { "id": "nucleo", "name": "nucleo", "file": "shared:juegos/nucleo.js", "strings": ["shared:juegos/i18n"] }
 ```
 
-`nucleo` va siempre el primero y es el único con `strings`: recibe los textos compartidos y encima los de `ui` de la app, en la constante `T`. La vista incluye `nucleo`, `efectos`, `baraja` (solo cartas), la portada que toque, `mesa-estilos`, `mesa` y un módulo por juego. Su módulo principal hace:
+`nucleo` va siempre el primero: con `strings` recibe los textos compartidos y encima los de `ui` de la app, en la constante `T`. La vista incluye `nucleo`, `efectos`, `baraja` (solo cartas), la portada que toque, `mesa-estilos`, `guia`, `mesa`, un módulo por juego y, al final, `guias` con las guías de la app.
+
+`guia` lleva `"strings": "guia."`: los textos de `ui` que empiezan por ese prefijo viajan en su módulo y no en `nucleo`, y se añaden a la misma `T`. Así ninguno se acerca a los 128 KiB por módulo. Su módulo principal hace:
 
 ```js
 await Mesa.iniciar({ tema: 'baraja', titulo: T['app.titulo'], lema: T['app.lema'] });
@@ -51,7 +54,7 @@ Mesa.registrar('brisca', {
 Todo es opcional menos `montar`. El `id` es el del juego en `definition.json`: solo salen en el salón los juegos registrados.
 
 - `color` y `portada` salen de `portadas-*.js` si no los das. La portada es el interior de un SVG de 300 × 400.
-- `reglas` es texto con `## `, `- ` y `**negrita**`, o una función que devuelve un nodo.
+- `reglas` es texto con `## `, `- ` y `**negrita**`, o una función que devuelve un nodo. Solo se ve si el juego no tiene guía.
 - `equipos` da el número de equipo (0, 1…) o `null`. Con él, la espera enseña las parejas y la partida marca a los tuyos con círculo y a los rivales con cuadrado y letra. Tiene que coincidir con los equipos de las reglas.
 - `motivos` traduce `result.reason` y `errores` el motivo de una jugada ilegal.
 - `estado` cambia la frase de la barra; si devuelve vacío, sale «Te toca» o «Turno de…».
@@ -95,6 +98,8 @@ Ningún complemento tiene que ocuparse de esto:
 - **Quien mira.** El anfitrión ve la lista y puede echar a alguien, también con la partida en marcha. No uses `foto.watchers` en un complemento: solo lo recibe el anfitrión.
 - **El código cambia** cada vez que se echa a alguien. La mesa pinta y comparte siempre el de la última foto. Si enseñas el código, léelo de `api.foto.code` cada vez.
 - **Invitados.** Si hay alguno sentado, la espera avisa de que esa partida no cuenta para la clasificación. Un resultado puede tardar hasta un minuto, y mientras tanto la clasificación lo dice.
+- **Cómo se juega.** Si el juego tiene guía, se abre desde su ficha en el salón, la espera y el menú de la partida. En la primera espera de cada juego sale una invitación que se puede cerrar y no vuelve. La partida sigue debajo: si te toca con la guía abierta, lo dice dentro.
+- **Pantalla completa.** Al empezar en un móvil se ofrece en la barra, una vez por visita y tres como mucho.
 - **Servidor ocupado.** `api.actuar` repite una vez la jugada si el servidor contesta `rules_busy`, y luego enseña el error.
 
 ## Pensado para el móvil
@@ -150,6 +155,63 @@ Muelles: `suave`, `vivo`, `rebote`. Con `prefers-reduced-motion` o la pestaña o
 
 Sonidos de `api.sonar`: `carta`, `voltear`, `coger`, `barajar`, `ficha`, `comer`, `dado`, `moneda`, `agua`, `explosion`, `error`, `listo`. El turno, la victoria, la derrota y el empate los pone la mesa. El botón de silencio calla también la vibración.
 
+## Escribir una guía
+
+El código de todas las guías de una app va en `code/guias.js` y los textos, en `ui` de cada idioma con el prefijo `guia.<juego>.`. Copia de `apps/tablero/code/guias.js` (ajedrez) o `apps/baraja/code/guias.js` (brisca). Cada afirmación sale de `REGLAS.md` y de `reglas-<juego>.js`, también los valores por defecto.
+
+```js
+Guia.registrar('brisca', {
+  pasos: [{ id: 'gana', escena: async (e) => {} }, { id: 'cambio', escena: cambio, si: (opciones, sillas) => opciones.swap !== 'none' }],
+  secciones: [{ id: 'objetivo' }, { id: 'puntuacion', piezas: { valores: () => Guia.cartas([{ carta: 'o1', valor: 11, pie: 'As' }]) } }],
+  mesa: [{ id: 'swap', inicial: 'seven_two', valores: ['none', 'seven', 'seven_two'] }],
+  asientos: [2, 3, 4],
+});
+```
+
+- `pasos`: de 4 a 7, cada uno con una idea. `si` lo quita cuando la variante no se juega.
+- `secciones`: usa los identificadores `objetivo`, `preparacion`, `turno`, `especiales`, `puntuacion`, `final` y `consejos`, que ya tienen icono y título. Para otras (`parejas`, `piezas`), pon `icono` y su título.
+- `mesa`: todas las opciones de las reglas, con su valor por defecto y todos sus valores. `si: (opciones, sillas)` esconde las que no existen con esas sillas. Marca sola la variante activa.
+- `asientos`: solo si el juego cambia según cuánta gente haya.
+- `tiempo`: `false` si el juego no usa el tiempo por turno, o una función de las opciones.
+- `fondo`: clase del fondo de las escenas. Sin ella, el color del juego.
+
+### Textos
+
+| Clave, tras `guia.<juego>.` | Qué es |
+| --- | --- |
+| `paso.<id>.titulo`, `paso.<id>` | encabezado de hasta unos 30 caracteres y una o dos frases, unos 170 caracteres |
+| `paso.<id>.escena` | texto alternativo: qué pasa en la escena, sin repetir la frase |
+| `<seccion>` y, si hace falta, `<seccion>.titulo` | texto con `- ` y `**negrita**`; una línea `[valores]` coloca ahí `piezas.valores()` |
+| `mesa.<opcion>`, `mesa.<opcion>.<valor>` | nombre de la opción y qué cambia con cada valor |
+| `mesa.asientos.<n>`, `mesa.tiempo` | cómo se juega con esa gente y qué pasa si se acaba el tiempo |
+| `r.<nombre>` | rótulos de las escenas, muy cortos; se leen con `e.texto` |
+
+### Escenas
+
+Una escena dibuja en un lienzo de 320 × 200 y las coordenadas son el **centro** de cada pieza. Lo que va antes del primer `await` es el cuadro inicial. Se repite sola mientras está a la vista. Con movimiento reducido la misma función da la imagen fija: todo llega a su sitio al momento y no hay esperas, así que lo que quites con `quita` no se ve. Usa `e.fija` cuando la imagen necesite algo distinto, por ejemplo flechas o dos ejemplos a la vez.
+
+| Ayuda | Qué hace |
+| --- | --- |
+| `pon(nodo, x, y, { ancho, alto, giro, escala, alfa, z })` | coloca cualquier nodo, por ejemplo una pieza de tu juego |
+| `carta(id, x, y, { ancho, giro, tapada })`, `descubre(nodo, id)` | carta de la baraja, y darle la vuelta |
+| `dado(valor, x, y, { tam })`, `await nodo.tira(cara)` | dado |
+| `rejilla(x, y, { columnas, filas, lado, colores })` | tablero; `centro(columna, fila)` da el sitio de una casilla |
+| `mueve(nodo, x, y, { ms, arco, alzar, giro, escala, flecha })` | mueve; también `mueve(nodo, { x, y }, opciones)`. `flecha: true` deja su recorrido en la imagen fija |
+| `arrastra(nodo, x, y)`, `toca(x, y)`, `sueltaDedo()` | la mano que señala |
+| `rotulo(texto, x, y, { tono })`, `flecha([x, y], [x, y], { tono, curva })` | tonos `claro`, `oro`, `bien`, `mal`, `tinta`. El rótulo se corre solo si no cabe junto al borde |
+| `luz`, `punto`, `aro` | casilla iluminada, destino posible, pieza rodeada |
+| `surge`, `quita`, `voltea`, `late`, `tiembla`, `pasa`, `confeti`, `espera(ms)` | efectos y pausas |
+
+Usa siempre `e.espera`, nunca `setTimeout`: así la escena se puede parar. Deja 1,3 s o más al final para leer el resultado, y que toda la escena dure entre 3 y 7 s. No guardes estado entre vueltas.
+
+Para las reglas completas: `Guia.lamina(escena, alt, { ancho, alto, pie })`, `Guia.laminas([{ escena, alt, pie }])` en cuadrícula, `Guia.cartas([{ carta, valor, pie }])` (o `dibujo` con un nodo propio) y `Guia.tabla({ titulo, columnas, filas })`. Las láminas son imágenes fijas.
+
+### Comprobarla
+
+Una guía no debería pasar de 13 KiB entre su código y los textos de un idioma: `baraja` va justa de los 768 KiB por app. Antes de dibujar algo propio, mira las ayudas que ya hay en `guias.js`.
+
+Quita el juego de `PENDING` en `tests/juegos-guias.spec.mjs`. Esas pruebas miran que no falte ningún texto en los tres idiomas, que las opciones y sus valores por defecto sean los de las reglas y que cada paso quepa a 360x640 y a 640x360 sin desplazarse.
+
 ## Banco de pruebas
 
 ```
@@ -158,7 +220,7 @@ npm run juegos -- --app baraja    # una app del catálogo
 npm run juegos -- --puerto 5000
 ```
 
-Abre varias personas en la misma página, contra unas salas simuladas que ejecutan las reglas de verdad y se portan como el servidor: salas privadas por defecto, códigos de error, manos ocultas, mesa rápida que empieza sola, revancha que vuelve a la espera si falta alguien, cambio de sillas, código nuevo al echar a alguien y resultados que no cuentan si hay invitados. Los asientos sin panel los llevan jugadores automáticos, que solo existen aquí.
+Abre varias personas en la misma página, contra unas salas simuladas que ejecutan las reglas de verdad y se portan como el servidor: salas privadas por defecto, códigos de error, manos ocultas, mesa rápida que empieza sola, revancha que vuelve a la espera si falta alguien, cambio de sillas, código nuevo al echar a alguien y resultados que no cuentan si hay invitados. Los asientos sin panel los llevan jugadores automáticos, que solo existen aquí y hacen siempre jugadas legales.
 
 Se controla con la dirección: `app`, `vista`, `juego`, `asientos` (2 a 8), `paneles`, `fase` (`salon`, `espera`, `partida`), `tema` (`claro`, `oscuro`), `idioma`, `tam` (`360x640`), `ritmo` (milisegundos por jugada automática), `semilla`, `opciones` (JSON), `tiempo`, `invitado=1`, `mirar=1`, `llena=1`, `vacio=1`, `plena=no`, `mirones` (0 a 4 personas mirando), `retraso` (milisegundos hasta que sale el resultado, 3000 si no lo dices), `fallo` (código con el que falla la primera orden, por ejemplo `rules_busy`) y `solo=1` (sin controles, para capturas).
 

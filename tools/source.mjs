@@ -60,12 +60,17 @@ export function sharedTexts(folder, locale) {
 
 export function uiTexts(entry, module, locale) {
   const folders = Array.isArray(module.strings) ? module.strings : [];
-  return Object.assign({}, ...folders.map((folder) => sharedTexts(folder, locale)), entry.i18n[locale].ui ?? {});
+  const texts = Object.assign({}, ...folders.map((folder) => sharedTexts(folder, locale)), entry.i18n[locale].ui ?? {});
+  const apart = (entry.definition.code ?? []).map(({ strings }) => strings).filter((strings) => typeof strings === 'string');
+  const wanted = typeof module.strings === 'string' ? (key) => key.startsWith(module.strings) : (key) => !apart.some((prefix) => key.startsWith(prefix));
+  return Object.fromEntries(Object.entries(texts).filter(([key]) => wanted(key)));
 }
 
 export function moduleSource(entry, module, locale) {
   const body = readFileSync(modulePath(entry, module.file), 'utf8');
-  return `${module.strings ? `const T = ${JSON.stringify(uiTexts(entry, module, locale))};\n` : ''}${body}`;
+  if (!module.strings) return body;
+  const texts = JSON.stringify(uiTexts(entry, module, locale));
+  return `${typeof module.strings === 'string' ? `Object.assign(T, ${texts})` : `const T = ${texts}`};\n${body}`;
 }
 
 export function sharedPaths(entry) {
