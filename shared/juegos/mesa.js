@@ -21,6 +21,22 @@ const Mesa = (() => {
   let invitadaPlena = false;
   let guiasVistas = new Set();
 
+  const recordado = async (clave) => {
+    try {
+      return await trebello.prefs.get(clave);
+    } catch {
+      return null;
+    }
+  };
+
+  const guardar = async (clave, valor) => {
+    try {
+      await trebello.prefs.set(clave, valor);
+    } catch {
+      return;
+    }
+  };
+
   function registrar(id, complemento) {
     complementos.set(id, complemento);
   }
@@ -131,19 +147,37 @@ const Mesa = (() => {
     const valor = await abierta.respuesta;
     if (!valor) return false;
     nombreInvitado = valor;
-    void Promise.resolve(trebello.prefs.set('nombre', valor)).catch(() => {});
+    guardar('nombre', valor);
     return true;
   }
 
   const conNombre = (datos = {}) => (permiso.guest && nombreInvitado ? { ...datos, name: nombreInvitado } : datos);
   let entrando = false;
 
-  async function entrar(accion) {
+  async function sillaDeAntes(code) {
+    if (!permiso.guest || permiso.name || nombreInvitado) return null;
+    try {
+      for (const { id } of await trebello.rooms.list({ scope: 'mine' })) {
+        const mia = await trebello.rooms.open(id);
+        if (mia.snapshot.code === code) {
+          nombreInvitado = mia.snapshot.seats[mia.snapshot.me]?.name ?? '';
+          return mia;
+        }
+        mia.close();
+      }
+    } catch {
+      return null;
+    }
+    return null;
+  }
+
+  async function entrar(accion, code) {
     if (entrando) return null;
     entrando = true;
     try {
-      if (!(await pedirNombre())) return null;
-      const nueva = await accion();
+      const deAntes = code ? await sillaDeAntes(code) : null;
+      if (!deAntes && !(await pedirNombre())) return null;
+      const nueva = deAntes ?? (await accion());
       abrirSala(nueva);
       return nueva;
     } catch (error) {
@@ -156,7 +190,8 @@ const Mesa = (() => {
 
   const TARDE = ['room_full', 'room_started', 'not_open', 'conflict', 'already_started'];
 
-  async function unirse(donde, opciones = {}) {
+  async function unirse(donde, pedidas = {}) {
+    const opciones = !permiso.play && permiso.watch ? { ...pedidas, spectate: true } : pedidas;
     try {
       return await trebello.rooms.join(donde, conNombre(opciones));
     } catch (error) {
@@ -202,7 +237,7 @@ const Mesa = (() => {
       portada(resumen.game),
       el('strong', {}, juego.name),
       el('span', { class: 'mz-ficha-gente' }, puestosDe(resumen), el('span', {}, resumen.status === 'lobby' ? cuantos('m.libres', libres) : texto(resumen.status === 'finished' ? 'm.acabada' : 'm.jugando')), el('span', { class: 'mz-voz' }, nombres)),
-      el('button', { type: 'button', class: `mz-boton ${accion.suave ? '' : 'mz-primario'}`, 'aria-label': `${accion.etiqueta}: ${juego.name}, ${nombres}`, disabled: !accion.suave && !sigue && !permiso.play && !resumen.mine, onclick: () => { void entrarPlena(); void entrar(accion.hacer); } }, accion.etiqueta),
+      el('button', { type: 'button', class: `mz-boton ${accion.suave ? '' : 'mz-primario'}`, 'aria-label': `${accion.etiqueta}: ${juego.name}, ${nombres}`, disabled: !sigue && !resumen.mine && (accion.suave ? resumen.canWatch === false : !permiso.play), onclick: () => { void entrarPlena(); void entrar(accion.hacer); } }, accion.etiqueta),
     );
   }
 
@@ -419,7 +454,7 @@ const Mesa = (() => {
   function recordarGuia(id) {
     if (guiasVistas.has(id)) return;
     guiasVistas.add(id);
-    void Promise.resolve(trebello.prefs.set('guias', [...guiasVistas])).catch(() => {});
+    guardar('guias', [...guiasVistas]);
   }
 
   function verGuia(id, foto) {
@@ -488,15 +523,38 @@ const Mesa = (() => {
     poner(abierta.nodo, { style: conColor(juego.id) });
   }
 
+  const TOPE_GRUPOS = 200;
+
+  async function sumar(donde, campo) {
+    const todos = [];
+    for (let desde = null; ; ) {
+      const where = { ...donde, ...(desde && { persona: desde }) };
+      const { groups = [], truncated } = await trebello.records.aggregate(ajustes.resultados, { ...(Object.keys(where).length && { where }), groupBy: ['persona', campo], metrics: ['max:fecha'], order: 'key', limit: TOPE_GRUPOS });
+      if (!truncated || !groups.length) return [...todos, ...groups];
+      const ultima = groups.at(-1).key.persona ?? null;
+      const enteras = groups.filter(({ key }) => (key.persona ?? null) !== ultima);
+      todos.push(...(enteras.length ? enteras : groups));
+      desde = ultima === null ? { $gte: '' } : { [enteras.length ? '$gte' : '$gt']: ultima };
+    }
+  }
+
+  function conSuNombre(grupos, nombres) {
+    const ultimos = new Map();
+    for (const { key, metrics } of nombres) {
+      const fecha = Number(metrics?.['max:fecha'] ?? 0);
+      if (!(ultimos.get(key.persona)?.fecha > fecha)) ultimos.set(key.persona, { fecha, nombre: key.nombre });
+    }
+    return grupos.map((grupo) => ({ ...grupo, key: { ...grupo.key, nombre: ultimos.get(grupo.key.persona)?.nombre } }));
+  }
+
   function ordenar(grupos) {
     const gente = new Map();
-    for (const { key, count, metrics } of grupos) {
+    for (const { key, count } of grupos) {
       const nombre = String(key.nombre ?? '?');
       const clave = String(key.persona ?? nombre);
-      const fila = gente.get(clave) ?? { nombre, ganadas: 0, jugadas: 0, puntos: 0 };
+      const fila = gente.get(clave) ?? { nombre, ganadas: 0, jugadas: 0 };
       fila.jugadas += count;
       if (key.ganada === true || key.ganada === 'true' || key.ganada === 1) fila.ganadas += count;
-      fila.puntos += Number(metrics?.['sum:puntos'] ?? 0) || 0;
       gente.set(clave, fila);
     }
     return [...gente.values()].sort((a, b) => b.ganadas - a.ganadas || a.jugadas - b.jugadas || a.nombre.localeCompare(b.nombre));
@@ -504,22 +562,25 @@ const Mesa = (() => {
 
   let repaso = null;
 
+  function avisoFalla(panel) {
+    const boton = el('button', { type: 'button', class: 'mz-boton', onclick: () => { boton.disabled = true; void pintarClasificacion(panel); } }, icono('repetir'), texto('m.reintentar'));
+    return el('div', { class: 'mz-nada', role: 'alert' }, icono('sinred', { tam: 54, grosor: 1.5 }), el('p', {}, texto('m.clasificacion.falla')), boton);
+  }
+
   async function pintarClasificacion(panel) {
     clasificacionActiva = panel;
     const filtro = panel.dataset.filtro ?? '';
-    const donde = filtro ? { where: { juego: filtro } } : {};
+    const donde = filtro ? { juego: filtro } : {};
     const filtros = el('div', { class: 'mz-filtros', role: 'group', 'aria-label': texto('m.filtro') }, [{ id: '', name: texto('m.todos') }, ...juegos].map((juego) => el('button', { type: 'button', class: 'mz-filtro', 'aria-pressed': String(juego.id === filtro), style: juego.id ? conColor(juego.id) : {}, onclick: () => { panel.dataset.filtro = juego.id; void pintarClasificacion(panel); } }, juego.name)));
     let filas = [];
     let ultimas = [];
+    let falla = false;
     try {
-      const [suma, lista] = await Promise.all([
-        trebello.records.aggregate(ajustes.resultados, { ...donde, groupBy: ['persona', 'nombre', 'ganada'], metrics: ['sum:puntos'], limit: 500 }),
-        trebello.records.list(ajustes.resultados, { ...donde, order: '-fecha', limit: 80 }),
-      ]);
-      filas = ordenar(suma.groups ?? []);
+      const [ganadas, nombres, lista] = await Promise.all([sumar(donde, 'ganada'), sumar(donde, 'nombre'), trebello.records.list(ajustes.resultados, { ...(filtro && { where: donde }), order: '-fecha', limit: 240 })]);
+      filas = ordenar(conSuNombre(ganadas, nombres));
       ultimas = lista.items ?? [];
     } catch {
-      filas = [];
+      falla = true;
     }
     if ((panel.dataset.filtro ?? '') !== filtro) return;
     const partidas = new Map();
@@ -544,7 +605,7 @@ const Mesa = (() => {
               ? el('table', { class: 'mz-tabla' }, el('thead', {}, el('tr', {}, ['#', texto('m.persona'), texto('m.ganadas'), texto('m.jugadas'), '%'].map((titulo) => el('th', { scope: 'col' }, titulo)))), el('tbody', {}, filas.slice(3).map((fila, i) => el('tr', {}, el('td', {}, String(i + 4)), el('td', {}, fila.nombre), el('td', {}, String(fila.ganadas)), el('td', {}, String(fila.jugadas)), el('td', {}, `${Math.round((fila.ganadas / fila.jugadas) * 100)}`)))))
               : null,
           ].filter(Boolean)
-        : espera ? [] : [el('div', { class: 'mz-nada' }, icono('trofeo', { tam: 54, grosor: 1.5 }), el('p', {}, texto('m.clasificacion.nada')))]),
+        : falla ? [avisoFalla(panel)] : espera ? [] : [el('div', { class: 'mz-nada' }, icono('trofeo', { tam: 54, grosor: 1.5 }), el('p', {}, texto('m.clasificacion.nada')))]),
       ...(partidas.size
         ? [
             el('h2', { class: 'mz-titulillo' }, texto('m.ultimas')),
@@ -662,52 +723,31 @@ const Mesa = (() => {
     });
   }
 
-  const enlaceDe = async (foto) => (foto.code ? (await Promise.resolve(trebello.nav.href({ query: { room: foto.code } })).catch(() => '')) || foto.code : '');
+  const mandarInvitacion = async (foto) => {
+    try {
+      await trebello.rooms.invite(fotoViva(foto).code);
+    } catch (error) {
+      if (error?.code !== 'busy') fallo(error);
+    }
+  };
 
-  async function invitar(primera) {
-    let foto = fotoViva(primera);
-    const juego = juegoDe(foto.game);
-    const marcoQr = el('div', { class: 'mz-qr' });
-    const clave = el('p', { class: 'mz-clave', style: { 'text-align': 'center' } });
-    let conQr = false;
-    const pintar = async () => {
-      clave.textContent = foto.code ?? '';
-      if (!conQr) return;
-      const enlace = await enlaceDe(foto);
-      marcoQr.replaceChildren(el('t-qr', { value: enlace, size: '200', label: texto('m.qr') }));
+  function invitar(primera) {
+    const clave = el('p', { class: 'mz-clave mz-clave-grande' });
+    const pintar = ({ code }) => {
+      if (clave.textContent === code) return;
+      clave.textContent = code ?? '';
+      clave.setAttribute('aria-label', (code ?? '').split('').join(' '));
     };
+    const conEnlace = typeof trebello.rooms.invite === 'function';
     const abierta = hoja({
       titulo: texto('m.invitar'),
-      clase: 'mz-hoja-corta',
-      contenido: [el('p', { style: { 'text-align': 'center' } }, texto('m.invitar.detalle')), marcoQr, clave],
-      acciones: [
-        { etiqueta: texto('m.copiar'), icono: 'copiar', alPulsar: async () => trebello.ui.copy(await enlaceDe(fotoViva(foto))) },
-        {
-          etiqueta: texto('m.compartir'),
-          icono: 'compartir',
-          primaria: true,
-          alPulsar: async () => {
-            const actual = fotoViva(foto);
-            const enlace = await enlaceDe(actual);
-            void Promise.resolve(trebello.ui.share({ title: juego.name, text: texto('m.compartir.texto', { juego: juego.name, codigo: actual.code }), url: enlace === actual.code ? '' : enlace })).catch(() => {});
-          },
-        },
-      ],
+      clase: 'mz-hoja-corta mz-hoja-invitar',
+      contenido: [el('p', {}, texto(conEnlace ? 'm.invitar.detalle' : 'm.invitar.solocodigo')), clave],
+      acciones: conEnlace ? [{ etiqueta: texto('m.invitar.enviar'), icono: 'compartir', primaria: true, alPulsar: () => mandarInvitacion(primera) }] : [],
     });
-    poner(abierta.nodo, { style: conColor(foto.game) });
-    atenderHoja(abierta, (nueva) => {
-      if (nueva.code === foto.code) return;
-      foto = nueva;
-      void pintar();
-    });
-    void pintar();
-    try {
-      await trebello.components.load();
-      conQr = true;
-      await pintar();
-    } catch {
-      marcoQr.remove();
-    }
+    poner(abierta.nodo, { style: conColor(primera.game) });
+    pintar(fotoViva(primera));
+    atenderHoja(abierta, pintar);
   }
 
   function verMirones() {
@@ -928,7 +968,7 @@ const Mesa = (() => {
         'div',
         { class: 'mz-menu' },
         linea('reglas', texto('m.reglas'), () => verReglas(foto.game, fotoViva(foto))),
-        foto.code ? linea('qr', texto('m.invitar'), () => void invitar(foto)) : null,
+        foto.code ? linea('compartir', texto('m.invitar'), () => invitar(foto)) : null,
         foto.watchers?.length ? linea('ojo', cuantos('m.miran', foto.watchers.length), verMirones) : null,
         linea(Sonido.callado() ? 'sonido' : 'silencio', texto(Sonido.callado() ? 'm.sonido.poner' : 'm.sonido.quitar'), () => pantalla?.sonido?.click()),
         !plena && trebello.sdk?.has?.('ui.overlay') ? el('button', { type: 'button', onclick: () => { void entrarPlena(); abierta.cerrar(null); } }, icono('ampliar'), texto('m.pantalla')) : null,
@@ -941,7 +981,7 @@ const Mesa = (() => {
 
   function recordarPlena(veces) {
     vecesPlena = veces;
-    void Promise.resolve(trebello.prefs.set('plena', veces)).catch(() => {});
+    guardar('plena', veces);
   }
 
   function barra(dame, { titulo }) {
@@ -1083,7 +1123,7 @@ const Mesa = (() => {
             foto.code
               ? el('div', { class: 'mz-tarjeta' }, el('small', {}, texto('m.codigo')), el('strong', { class: 'mz-clave', 'aria-label': foto.code.split('').join(' ') }, foto.code))
               : el('small', {}, texto('m.publica')),
-            foto.code ? el('div', { class: 'mz-botonera' }, el('button', { type: 'button', class: 'mz-redondo mz-cristal', 'aria-label': texto('m.copiar'), title: texto('m.copiar'), onclick: async () => trebello.ui.copy(await enlaceDe(fotoViva(foto))) }, icono('copiar')), el('button', { type: 'button', class: 'mz-redondo mz-cristal', 'aria-label': texto('m.invitar'), title: texto('m.invitar'), onclick: () => void invitar(foto) }, icono('qr'))) : null,
+            foto.code ? el('div', { class: 'mz-botonera' }, el('button', { type: 'button', class: 'mz-redondo mz-cristal', 'aria-label': texto('m.copiar'), title: texto('m.copiar'), onclick: () => void trebello.ui.copy(fotoViva(foto).code) }, icono('copiar')), el('button', { type: 'button', class: 'mz-redondo mz-cristal', 'aria-label': texto('m.invitar'), title: texto('m.invitar'), onclick: () => invitar(foto) }, icono('compartir'))) : null,
           ),
         ),
       );
@@ -1468,6 +1508,8 @@ const Mesa = (() => {
       revancha = null;
     }
 
+    const motivoPropio = (motivo) => (typeof motivo === 'function' ? motivo(foto) : motivo);
+
     async function mostrarFinal() {
       if (!foto.seats.some((dato) => dato?.guest)) porContar = { sala: foto.id, juego: foto.game, fecha: foto.finishedAt };
       const fin = foto.result ?? { winners: [], draw: true, scores: null };
@@ -1477,7 +1519,7 @@ const Mesa = (() => {
       if (!activo) return;
       const ganan = fin.winners.map((i) => foto.seats[i]?.name).filter(Boolean);
       const titulo = fin.draw ? texto('m.empate') : gano ? texto(fin.winners.length > 1 ? 'm.habeisganado' : 'm.hasganado') : cuantos('m.gana', ganan.length, { nombres: ganan.join(', ') });
-      const motivo = fin.reason ? (complemento.motivos?.[fin.reason] ?? (hay(`m.motivo.${fin.reason}`) ? texto(`m.motivo.${fin.reason}`) : '')) : '';
+      const motivo = fin.reason ? (motivoPropio(complemento.motivos?.[fin.reason]) ?? (hay(`m.motivo.${fin.reason}`) ? texto(`m.motivo.${fin.reason}`) : '')) : '';
       const orden = foto.seats.map((dato, i) => ({ dato, i, puntos: fin.scores?.[i] ?? null, gana: !fin.draw && fin.winners.includes(i) })).filter(({ dato }) => dato).sort((a, b) => Number(b.gana) - Number(a.gana) || (complemento.menosEsMejor ? (a.puntos ?? 0) - (b.puntos ?? 0) : (b.puntos ?? 0) - (a.puntos ?? 0)));
       const cifras = [];
       const lista = el('ol', { class: 'mz-marcador' }, orden.map(({ dato, i, puntos, gana }) => {
@@ -1493,7 +1535,7 @@ const Mesa = (() => {
         trofeo(tono),
         el('div', {}, el('h2', { id: 'mz-final-titulo', tabindex: '-1' }, titulo), motivo ? el('p', { class: 'mz-final-motivo', style: { 'margin-top': '.5rem' } }, motivo) : null),
         lista,
-        el('div', { class: 'mz-final-botones' }, avisoRevancha, boton, el('button', { type: 'button', class: 'mz-boton', onclick: () => void abandonar(foto) }, texto('m.alsalon')), el('button', { type: 'button', class: 'mz-boton', onclick: () => { finalMostrado.hidden = true; finalMostrado.style.display = 'none'; api.acciones([{ id: 'resultado', etiqueta: texto('m.verresultado'), icono: 'trofeo', primaria: true, alPulsar: () => { finalMostrado.hidden = false; finalMostrado.style.display = ''; api.acciones([]); } }]); } }, texto('m.vermesa'))),
+        el('div', { class: 'mz-final-botones' }, avisoRevancha, boton, el('div', { class: 'mz-dos' }, el('button', { type: 'button', class: 'mz-boton', onclick: () => void abandonar(foto) }, texto('m.alsalon')), el('button', { type: 'button', class: 'mz-boton', onclick: () => { finalMostrado.hidden = true; finalMostrado.style.display = 'none'; api.acciones([{ id: 'resultado', etiqueta: texto('m.verresultado'), icono: 'trofeo', primaria: true, alPulsar: () => { finalMostrado.hidden = false; finalMostrado.style.display = ''; api.acciones([]); } }]); } }, texto('m.vermesa')))),
       );
       finalMostrado = el('div', { class: 'mz-final', role: 'region', 'aria-labelledby': 'mz-final-titulo' }, caja);
       revancha = boton ? { boton, aviso: avisoRevancha } : null;
@@ -1570,9 +1612,9 @@ const Mesa = (() => {
     });
     await Promise.all([
       Sonido.recordar(),
-      Promise.resolve(trebello.prefs.get('nombre')).then((nombre) => (nombreInvitado = typeof nombre === 'string' ? nombre : ''), () => {}),
-      Promise.resolve(trebello.prefs.get('guias')).then((vistas) => (guiasVistas = new Set(Array.isArray(vistas) ? vistas : [])), () => {}),
-      Promise.resolve(trebello.prefs.get('plena')).then((veces) => (vecesPlena = Number(veces) || 0), () => {}),
+      recordado('nombre').then((nombre) => (nombreInvitado = typeof nombre === 'string' ? nombre : '')),
+      recordado('guias').then((vistas) => (guiasVistas = new Set(Array.isArray(vistas) ? vistas : []))),
+      recordado('plena').then((veces) => (vecesPlena = Number(veces) || 0)),
       Promise.resolve(trebello.rooms.can()).then((valor) => (permiso = valor), () => {}),
       Promise.resolve(trebello.rooms.games()).then((lista) => (juegos = lista.filter((juego) => complementos.has(juego.id)))),
     ]);
@@ -1582,12 +1624,12 @@ const Mesa = (() => {
       alActualizar(sala.snapshot, []);
     });
     cambiar(salon());
-    const invitacion = trebello.context.nav?.query?.room;
-    if (invitacion) void entrar(() => unirse({ code: invitacion.toUpperCase() })).then((nueva) => nueva || trebello.nav.set({ query: {} }));
+    const invitacion = trebello.context.nav?.query?.room?.toUpperCase();
+    if (invitacion) void entrar(() => unirse({ code: invitacion }), invitacion).then((nueva) => nueva || trebello.nav.set({ query: {} }));
     trebello.on('nav', (nav) => {
       const codigo = nav?.query?.room?.toUpperCase();
       if (codigo && codigosDeSala.has(codigo) && sala) return;
-      if (codigo && codigo !== sala?.snapshot?.code) void entrar(() => unirse({ code: codigo }));
+      if (codigo && codigo !== sala?.snapshot?.code) void entrar(() => unirse({ code: codigo }), codigo);
       else if (!codigo && sala?.snapshot?.code && !entrando) alSalon();
     });
   }
