@@ -38,7 +38,7 @@ export function gamesPanel(id, { filtered, played, crowded }) {
       await trebello.open(slug, 'resultados');
       const main = page.getByRole('main');
       for (const { data } of records.filter((record) => record.data.sala === last.data.sala)) await expect(main.getByText(data.nombre, { exact: true }).first()).toBeVisible();
-      await expect(main.getByText(trebello.texts(id).t(`g.${last.data.juego}`), { exact: true }).first()).toBeVisible();
+      await expect(main.getByText(trebello.texts(id).t(`g.${last.data.juego}`), { exact: true }).filter({ visible: true }).first()).toBeVisible();
       await expect(main.getByText(/participant:/)).toHaveCount(0);
     });
 
