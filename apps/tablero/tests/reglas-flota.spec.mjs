@@ -17,12 +17,13 @@ test('both place at the same time and nobody shoots until both are ready', () =>
   expect(game.turn()).toEqual([0]);
   expect(rejection(() => game.act(0, { type: 'fire', cells: [0] }))).toBe('wrong_phase');
   expect(game.view(0).boards[1]).toMatchObject({ ready: true, ships: null });
-  expect(rejection(() => game.act(0, { type: 'ready' }))).toBe('no_fleet');
-  game.act(0, { type: 'auto' });
-  expect(game.events).toEqual([{ type: 'draft', seat: 0, to: [0] }]);
-  expect(game.view(0).boards[0].ships).toHaveLength(5);
-  expect(game.view(1).boards[0]).toMatchObject({ ready: false, ships: null });
-  expect(game.act(0, { type: 'ready' }).view(0)).toMatchObject({ phase: 'fire', turn: [0] });
+  expect(game.act(0, { type: 'place', ships: COLUMN }).view(0)).toMatchObject({ phase: 'fire', turn: [0] });
+});
+
+test('nobody can stay on turn while placing by asking for another layout', () => {
+  const game = table('flota');
+  for (const type of ['auto', 'ready']) expect(rejection(() => game.act(0, { type }))).toBeTruthy();
+  expect(game.act(0, { type: 'place', ships: COLUMN }).turn()).toEqual([1]);
 });
 
 test('placing by hand refuses ships out of the board, crossed, touching or incomplete', () => {
@@ -83,11 +84,10 @@ test('ships never appear in the view or the events of the rival or the public', 
     const game = quickTable('flota', { options: { fleet, salvo: seed % 3 === 0 }, seed });
     const other = table('flota', { options: { fleet, salvo: seed % 3 === 0 }, seed: seed + 5000 });
     for (const seat of [0, 1]) {
-      game.act(seat, { type: 'auto' });
-      other.act(seat, { type: 'auto' });
-      expect(JSON.stringify(game.events.filter((item) => !item.to))).toBe('[]');
+      game.timeout(seat);
+      other.timeout(seat);
+      expect(game.events.every((item) => Object.keys(item).every((key) => ['type', 'seat'].includes(key)))).toBe(true);
     }
-    for (const seat of [0, 1]) game.act(seat, { type: 'ready' });
     for (let turn = 0; turn < 60 && !game.result(); turn += 1) {
       game.timeout();
       if (game.result()) break;

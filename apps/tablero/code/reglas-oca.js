@@ -36,8 +36,10 @@
 
   function jump(state, seat, kind, dest, emit) {
     const player = state.players[seat];
-    emit('jump', { seat, kind, from: player.at, dest });
+    const { at } = player;
+    emit('jump', { seat, kind, from: at, dest });
     player.at = dest;
+    if (at < WELL && dest > WELL) rescue(state, seat, [WELL], emit);
   }
 
   function rescue(state, seat, path, emit) {

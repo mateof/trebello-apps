@@ -125,16 +125,6 @@
         state.fleets[ctx.seat] = readFleet(action, ctx.options);
         confirm(state, ctx.seat, ctx, emit);
       },
-      auto(state, action, ctx, emit) {
-        needPlacing(state);
-        state.fleets[ctx.seat] = scatter(ctx.options, ctx.random);
-        emit('draft', { seat: ctx.seat }, [ctx.seat]);
-      },
-      ready(state, action, ctx, emit) {
-        needPlacing(state);
-        if (!state.fleets[ctx.seat]) Mesa.fail('no_fleet');
-        confirm(state, ctx.seat, ctx, emit);
-      },
       fire(state, action, ctx, emit) {
         if (state.phase !== 'fire') Mesa.fail('wrong_phase');
         const count = shotsFor(state, ctx.seat, ctx.options);
@@ -146,7 +136,7 @@
       ...Mesa.resign,
     },
     turn: (state) => (state.phase === 'place' ? [0, 1].filter((seat) => !state.ready[seat]) : [state.current]),
-    legal: (state, seat, ctx) => (state.phase === 'place' ? { place: true, ready: Boolean(state.fleets[seat]) } : { cells: unshot(state.shots[1 - seat]), shots: shotsFor(state, seat, ctx.options) }),
+    legal: (state, seat, ctx) => (state.phase === 'place' ? { place: true } : { cells: unshot(state.shots[1 - seat]), shots: shotsFor(state, seat, ctx.options) }),
     view: (state, seat, ctx) => ({
       phase: state.phase,
       size: SIZE,
@@ -158,7 +148,7 @@
     }),
     timeout(state, seat, ctx, emit) {
       if (state.phase === 'place') {
-        state.fleets[seat] ??= scatter(ctx.options, ctx.random);
+        state.fleets[seat] = scatter(ctx.options, ctx.random);
         confirm(state, seat, ctx, emit);
         return;
       }

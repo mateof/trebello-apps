@@ -76,12 +76,15 @@ function fromMoves(id, moves, random) {
 }
 
 export function anyAction(game, id, seat, random) {
-  const { legal } = game.view(seat);
+  const { fleet, legal } = game.view(seat);
   if (legal.moves) return fromMoves(id, legal.moves, random);
   if (legal.cols) return { type: 'drop', col: random.pick(legal.cols) };
   if (Array.isArray(legal.place)) return { type: 'place', at: random.pick(legal.place) };
   if (legal.remove) return { type: 'remove', at: random.pick(legal.remove) };
-  if (legal.place) return { type: legal.ready ? 'ready' : 'auto' };
+  if (legal.place) {
+    const upright = random.int(2) === 0;
+    return { type: 'place', ships: fleet.map((_size, i) => ({ cell: upright ? (i % 5) * 2 + (i < 5 ? 0 : 60) : (i % 5) * 20 + (i < 5 ? 0 : 6), dir: upright ? 'v' : 'h' })) };
+  }
   if (legal.cells) return { type: 'fire', cells: random.shuffle(legal.cells).slice(0, legal.shots) };
   if (legal.take) return { type: random.pick(['take', 'drop']) };
   if (legal.roll) return { type: legal.double && random.int(4) === 0 ? 'double' : 'roll' };

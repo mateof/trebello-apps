@@ -167,22 +167,20 @@ boards     dos tableros, por asiento:
     ships:  [{ size, cell, dir, cells }] o null }
 last       { seat, target, shots: [{ at, result: 'miss' | 'hit' | 'sunk' }] }
 history    [[asiento, casilla, 'm' | 'h' | 's']]
-legal      colocación: { place: true, ready: bool }   disparo: { cells: [casillas libres], shots: n }
+legal      colocación: { place: true }   disparo: { cells: [casillas libres], shots: n }
 ```
 
 `ships` solo trae los barcos propios. Los ajenos son `null` hasta el final de la partida, también para los espectadores.
 
 **Acciones**:
 - `{ type: 'place', ships: [{ cell, dir: 'h' | 'v' }] }`: un elemento por barco, en el orden de `fleet`. `cell` es el extremo superior o izquierdo. Confirma la colocación.
-- `{ type: 'auto' }`: propone una colocación al azar que solo ve ese jugador en `boards[me].ships`. Se puede repetir.
-- `{ type: 'ready' }`: confirma la propuesta.
 - `{ type: 'fire', cells: [...] }`: exactamente `legal.shots` casillas distintas.
 
 Los dos colocan a la vez: `turn` contiene a quien falta.
 
-**Eventos**: `draft { seat }` (privado), `ready { seat }`, `start { seat }`, `miss` y `hit { seat, target, at }`, `sunk { seat, target, cells, size }`.
+**Eventos**: `ready { seat }`, `start { seat }`, `miss` y `hit { seat, target, at }`, `sunk { seat, target, cells, size }`.
 
-**Errores**: `ship_out`, `ship_overlap`, `ship_touch`, `no_fleet`, `wrong_shots`, `already_shot`.
+**Errores**: `ship_out`, `ship_overlap`, `ship_touch`, `wrong_shots`, `already_shot`.
 
 **Final**: `fleet_sunk` (`scores` son los barcos hundidos por cada uno), `resign`, `abandon`.
 
@@ -285,7 +283,7 @@ legal      { roll: true } o { moves: [{ owner, piece, value, kind, from, to, pat
 
 **Para jugadores**:
 - De oca a oca y tiro porque me toca: saltas a la siguiente y repites. Con los puentes (6 y 12) y los dados (26 y 53) saltas de uno a otro y también repites.
-- En la posada pierdes un turno, en el pozo dos (o esperas hasta que otro llegue o lo pase, según la opción) y en la cárcel dos o tres.
+- En la posada pierdes un turno, en el pozo dos (o esperas hasta que otro llegue o lo pase, también de un salto, según la opción) y en la cárcel dos o tres.
 - Del laberinto vuelves a la 30 y de la muerte a la 1.
 - Gana quien llega a la 63 con el número exacto. Si te pasas, rebotas, y la casilla donde acabas actúa igual que si hubieras caído en ella.
 

@@ -146,7 +146,7 @@
     ],
     menu: Duelo.menuRendirse,
     motivos: { fleet_sunk: T['flota.fin.hundida'], resign: T['flota.fin.rendicion'], abandon: T['m.motivo.abandono'] },
-    errores: Object.fromEntries(['ship_out', 'ship_overlap', 'ship_touch', 'no_fleet', 'wrong_shots', 'already_shot', 'wrong_phase'].map((codigo) => [codigo, T[`flota.error.${codigo}`]])),
+    errores: Object.fromEntries(['ship_out', 'ship_overlap', 'ship_touch', 'wrong_shots', 'already_shot', 'wrong_phase'].map((codigo) => [codigo, T[`flota.error.${codigo}`]])),
     estado(foto, api) {
       const { view } = foto;
       if (!view || view.over) return '';

@@ -173,6 +173,15 @@ test.describe('oca', () => {
     expect(one(30, 1).view(null).players[0].skip).toBe(2);
   });
 
+  test('flying over the well also frees whoever is inside', () => {
+    for (const [from, dice, dest] of [[26, 1, 32], [25, 1, 53]]) {
+      const game = withDice(start([30, from], { options: { well: 'rescue' } }), 1, dice);
+      roll(roll(game));
+      expect(game.view(null).players[1].at).toBe(dest);
+      expect(event(game, 'rescue')).toEqual({ type: 'rescue', seat: 0, by: 1 });
+    }
+  });
+
   test('the goal needs the exact roll and bounces', () => {
     const bounced = one(61, 5);
     expect(event(bounced, 'move')).toMatchObject({ path: [62, 63, 62, 61, 60], dest: 60, bounce: true });

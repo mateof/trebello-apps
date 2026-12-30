@@ -35,7 +35,10 @@ export function jugadaLegal(vista, azar) {
   if (legal.cols) return { type: 'drop', col: azar.pick(legal.cols) };
   if (Array.isArray(legal.place)) return { type: 'place', at: azar.pick(legal.place) };
   if (legal.remove) return { type: 'remove', at: azar.pick(legal.remove) };
-  if (legal.place) return { type: legal.ready ? 'ready' : 'auto' };
+  if (legal.place) {
+    const depie = azar.int(2) === 0;
+    return { type: 'place', ships: vista.fleet.map((_largo, i) => ({ cell: depie ? (i % 5) * 2 + (i < 5 ? 0 : 60) : (i % 5) * 20 + (i < 5 ? 0 : 6), dir: depie ? 'v' : 'h' })) };
+  }
   if (legal.cells) return { type: 'fire', cells: azar.shuffle(legal.cells).slice(0, legal.shots) };
   if (legal.take) return { type: 'take' };
   if (legal.roll) return { type: 'roll' };
