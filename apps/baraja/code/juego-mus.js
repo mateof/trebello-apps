@@ -88,7 +88,7 @@
 @container (max-aspect-ratio:1/1) and (max-height:480px){.mu .bz-papel{padding:7px 10px;gap:4px}.mu .bz-papel h2{font-size:1.25rem}.mu-mano{padding:3px 6px 4px}}
 @container (max-aspect-ratio:1/1){.mu-cuerpo{display:flex;flex-direction:column}}
 @container (min-aspect-ratio:1/1) and (max-height:380px){.mu .bz-papel{padding:7px 12px;gap:4px}.mu-filas li{padding:3px 2px;font-size:.78rem}.mu-plato{min-height:44px}.mu-lance{min-height:36px}.mu-mano{padding:4px 6px;gap:2px}.mu .bz-papel h2{font-size:1.1rem}.mu .bz-panel .mz-boton,.mu .bz-panel .bz-paso{min-height:44px}.mu-dice{font-size:.84rem;padding:3px 12px}}
-@container (min-aspect-ratio:1/1) and (max-width:560px){.mu-cuerpo{display:flex;flex-direction:column;align-items:stretch;gap:3px}.mu-manos{--naipe:21px;gap:4px;grid-template-columns:repeat(4,minmax(0,1fr))}.mu-mano{padding:4px 5px}.mu-quien em{display:none}.mu-quien small{font-size:.62rem}.mu-filas li{padding:1px 2px;font-size:.76rem;line-height:1.12}.mu-filas small{font-size:.7rem}.mu-mas{font-size:.8rem;padding:3px 7px}.mu .bz-mandos{width:51%}.mu:has(>.bz-mandos:not([hidden])) .bz-mano{width:48%}.mu-orden,.mu .bz-fila{gap:5px}.mu-orden .bz-selector{flex:none;gap:2px}.mu-orden .bz-cifra{min-width:24px;font-size:1.35rem}.mu .bz-panel .bz-paso{width:44px;min-width:44px}.mu .bz-panel{padding:7px}.mu .bz-panel .mz-boton{font-size:.86rem;padding-inline:.1rem;min-width:0}}
+@container (min-aspect-ratio:1/1) and (max-width:560px){.mu-cuerpo{display:flex;flex-direction:column;align-items:stretch;gap:3px}.mu-manos{--naipe:21px;gap:4px;grid-template-columns:repeat(4,minmax(0,1fr))}.mu-mano{padding:4px 5px}.mu-quien em{display:none}.mu-quien small{font-size:.62rem}.mu-quien>span:not(.bz-chapa){margin-left:-11px;translate:0 5px}.mu-quien>span svg{width:14px;height:14px}.mu-filas li{padding:1px 2px;font-size:.76rem;line-height:1.12}.mu-filas small{font-size:.7rem}.mu-mas{font-size:.8rem;padding:3px 7px}.mu .bz-mandos{width:51%}.mu:has(>.bz-mandos:not([hidden])) .bz-mano{width:48%}.mu-orden,.mu .bz-fila{gap:5px}.mu-orden .bz-selector{flex:none;gap:2px}.mu-orden .bz-cifra{min-width:24px;font-size:1.35rem}.mu .bz-panel .bz-paso{width:44px;min-width:44px}.mu .bz-panel{padding:7px}.mu .bz-panel .mz-boton{font-size:.86rem;padding-inline:.1rem;min-width:0}}
 `);
 
   const letra = (rango) => LETRA[rango] ?? String(rango);
@@ -114,7 +114,7 @@
     estado(foto, api) {
       const vista = foto.view;
       if (!vista || foto.status !== 'playing') return '';
-      if (vista.phase === 'between') return texto('brisca.c.pausa');
+      if (vista.phase === 'between') return Bazas.pausa(foto, api);
       if (vista.phase === 'discard') return texto(api.meToca ? 'mus.estado.descarta' : 'mus.estado.espera');
       if (!api.meToca) return '';
       if (vista.phase === 'mus') return texto('mus.estado.mus');

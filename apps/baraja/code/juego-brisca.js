@@ -112,6 +112,22 @@ const Bazas = (() => {
     return { nodo: el('div', { class: 'bz-selector', role: 'group', 'aria-label': etiqueta }, menos, cifra, mas, rapidos), valor: () => actual };
   }
 
+  function esperados(foto, yo) {
+    const nombres = foto.turn.filter((i) => i !== yo).map((i) => foto.seats[i]?.name).filter(Boolean).map(corto);
+    const visibles = nombres.length > 3 ? nombres.slice(0, 2).concat(texto('brisca.c.otros', { n: nombres.length - 2 })) : nombres;
+    return new Intl.ListFormat([document.documentElement.lang || 'es', 'pt']).format(visibles);
+  }
+
+  const aQuienEspera = (foto, yo) => (foto.view.phase === 'between' && foto.turn.length && !foto.turn.includes(yo) ? texto('brisca.c.esperando', { nombres: esperados(foto, yo) }) : '');
+
+  const pausa = (foto, api) => (api.yo === null && aQuienEspera(foto, null)) || texto('brisca.c.pausa');
+
+  function marcaPausa(vista, i) {
+    const listo = vista.ready.includes(i);
+    if (!listo && !vista.turn.includes(i)) return {};
+    return { nodo: el('span', { class: listo ? 'bz-listo' : 'bz-falta' }, listo ? icono('visto', { tam: 13, grosor: 3.4 }) : '…', el('span', { class: 'mz-voz', style: { padding: 0 } }, texto(listo ? 'brisca.c.listo' : 'brisca.c.falta'))) };
+  }
+
   function montar(raiz, api, juego) {
     const { fx } = api;
     Baraja.tintar(juego.tinta ?? 'rojo');
@@ -138,6 +154,8 @@ const Bazas = (() => {
     let firmaCuenta = null;
     let acabada = false;
     let relojAviso = null;
+    let seguida = null;
+    let avisada = '';
 
     const palo = () => actual?.trump?.suit ?? null;
     const legales = (vista) => vista.legal.filter(({ type }) => type === 'play').map(({ card }) => card);
@@ -296,14 +314,23 @@ const Bazas = (() => {
       const descansa = api.yo !== null && vista.resting === api.yo && vista.phase !== 'between';
       descanso.hidden = !descansa;
       if (descansa) descanso.textContent = texto('subastado.descansas');
-      vista.players.forEach((jugador, i) => api.marcas(i, juego.marcas ? juego.marcas(jugador, vista) : { cartas: jugador.cards, nodo: bazasDe(jugador.tricks) }));
+      vista.players.forEach((jugador, i) => api.marcas(i, vista.phase === 'between' ? marcaPausa(vista, i) : juego.marcas ? juego.marcas(jugador, vista) : { cartas: jugador.cards, nodo: bazasDe(jugador.tricks) }));
       const { contenido, rotulo } = juego.marcador(vista);
       tabla.replaceChildren(...[contenido].flat().filter(Boolean));
       tabla.setAttribute('aria-label', `${rotulo}. ${texto('brisca.c.marcador.ver')}`);
       pintarCuenta(vista);
       juego.asentar?.(vista);
       const sigue = vista.legal.some(({ type }) => type === 'continue');
-      if (!acabada) api.acciones(sigue ? [{ id: 'continuar', etiqueta: texto('brisca.c.siguiente'), icono: 'flecha', primaria: true, alPulsar: () => api.actuar({ type: 'continue' }) }] : api.meToca ? (juego.acciones?.(vista) ?? []) : []);
+      const espera = api.yo === null ? '' : aQuienEspera(api.foto, api.yo);
+      if (espera && espera !== avisada) api.anunciar(espera);
+      avisada = espera;
+      if (!acabada) api.acciones(espera ? [{ id: 'esperando', etiqueta: espera, inactiva: true }] : sigue ? [{ id: 'continuar', etiqueta: texto('brisca.c.siguiente'), icono: 'flecha', primaria: true, alPulsar: () => seguir(vista.round) }] : api.meToca ? (juego.acciones?.(vista) ?? []) : []);
+    }
+
+    async function seguir(ronda) {
+      if (seguida === ronda) return;
+      seguida = ronda;
+      if (!(await api.actuar({ type: 'continue' }))) seguida = null;
     }
 
     async function jugar({ seat, card }) {
@@ -586,7 +613,7 @@ const Bazas = (() => {
 
   const estado = (estricta) => (foto, api) => {
     const vista = foto.view;
-    if (vista?.phase === 'between') return texto('brisca.c.pausa');
+    if (vista?.phase === 'between') return pausa(foto, api);
     if (!vista || !api.meToca || !vista.legal.some(({ type }) => type === 'play')) return '';
     if (vista.legal.some(({ type }) => type === 'meld')) return texto('tute.puedes');
     const { clave, datos } = norma(vista, estricta(vista));
@@ -665,6 +692,9 @@ const Bazas = (() => {
 .bz-cuenta{position:absolute;inset:0;z-index:10;display:flex;align-items:safe center;justify-content:center;padding:10px;overflow:auto;border-radius:inherit;background:rgb(10 6 16/.5);scrollbar-width:none}
 .bz-papel{width:min(100%,520px);padding:16px 14px 14px;border-radius:20px;color:#2a1d12;background:linear-gradient(180deg,#fffaf0,#f4e8cf);box-shadow:0 0 0 2px #c9983f,0 24px 40px -10px rgb(0 0 0/.8);display:flex;flex-direction:column;gap:11px}
 .bz-papel h2{font:800 clamp(1.3rem,6.4cqw,1.9rem)/1.1 var(--display);letter-spacing:-.02em;text-align:center}
+.mz-acciones .mz-boton[data-accion=esperando]{min-height:0;padding:.3rem .6rem;border:0;background:none;box-shadow:none;opacity:1;color:inherit;font:650 .84rem/1.25 var(--t-font);text-align:center;text-wrap:balance;white-space:normal;cursor:default}
+.mz-acciones-sobre .mz-boton[data-accion=esperando]{padding:.4rem .9rem;border-radius:99px;background:rgb(10 14 30/.74);color:#fff}
+.mz-marcas .bz-listo{background:#1d6b3e}.mz-marcas .bz-falta{background:rgb(20 12 26/.62)}
 .bz-papel p{margin:0}
 .bz-papel-pie{text-align:center;font-size:.86rem;line-height:1.35;color:#5e4a33;text-wrap:balance}
 .bz-duelo{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;text-align:center}
@@ -712,7 +742,7 @@ const Bazas = (() => {
 @container (min-aspect-ratio:1/1) and (max-width:560px){.bz .br-pizarra{padding-inline:5px}.bz .br-lado{font-size:.68rem}.bz .su-atril{padding-inline:6px}.bz .su-tanteo{font-size:.62rem;gap:2px}.bz .su-tanteo span{gap:2px}}
 `);
 
-  return { montar, estado, norma, gana, ordenar, valor, fuerza, paloDe, numeroDe, nombrePalo, simbolo, bandos, chapa, chuleta, pips, hoja, contador, bazasDe, fichaCante, cantar, botonesCante, cartasCante, botonCambio, desglose, opcion, interruptor, selector, moneda, corto };
+  return { montar, estado, norma, gana, ordenar, valor, fuerza, paloDe, numeroDe, nombrePalo, simbolo, bandos, chapa, chuleta, pausa, pips, hoja, contador, bazasDe, fichaCante, cantar, botonesCante, cartasCante, botonCambio, desglose, opcion, interruptor, selector, moneda, corto };
 })();
 
 {

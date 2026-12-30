@@ -129,7 +129,9 @@ export class Salas {
     const eventos = [];
     for (const uno of asiento === undefined ? sala.mesa.turn() : [asiento]) {
       if (sala.mesa.result() || !sala.mesa.turn().includes(uno)) continue;
-      sala.mesa.timeout(uno);
+      const bot = asiento !== undefined && sala.mesa.view(uno)?.legal?.some(({ type }) => type === 'continue');
+      if (bot) sala.mesa.act(uno, { type: 'continue' });
+      else sala.mesa.timeout(uno);
       eventos.push(...sala.mesa.events);
     }
     sala.mesa.events = eventos;

@@ -4,7 +4,7 @@ import { Banco } from '../../../tools/juegos-banco.mjs';
 export const MOVIL = { viewport: { width: 360, height: 640 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
 
 export class Partida {
-  static async abrir(page, juego, { asientos = 2, opciones = {}, ritmo = 1e6, semilla = 3, guion = null, idioma = 'es', calma = false } = {}) {
+  static async abrir(page, juego, { tam = '360x640', asientos = 2, opciones = {}, ritmo = 1e6, semilla = 3, guion = null, idioma = 'es', calma = false } = {}) {
     const banco = new Banco({ app: 'baraja' });
     const partida = Object.assign(new Partida(), { page, banco, errores: [], guion });
     const preparar = banco.preparar.bind(banco);
@@ -12,10 +12,6 @@ export class Partida {
       preparar();
       const vencer = banco.salas.vencer.bind(banco.salas);
       banco.salas.vencer = (sala, seat) => {
-        if (seat !== undefined && sala.mesa.state.phase === 'between' && partida.vista()?.legal.some(({ type }) => type === 'continue')) {
-          sala.bot = setTimeout(() => banco.salas.vencer(sala, seat), 80);
-          return;
-        }
         const accion = seat === undefined ? null : partida.guion?.(partida.vista(sala.seats[seat].persona), seat);
         if (accion === false) return;
         if (accion) banco.salas.actuar(sala, sala.seats[seat].persona, accion);
@@ -25,7 +21,7 @@ export class Partida {
     if (calma) await page.emulateMedia({ reducedMotion: 'reduce' });
     partida.base = `http://127.0.0.1:${await banco.escuchar()}`;
     page.on('pageerror', (error) => partida.errores.push(error.message));
-    await page.goto(`${partida.base}/?${new URLSearchParams({ juego, app: 'baraja', solo: 1, tam: '360x640', fase: 'partida', idioma, semilla, ritmo, asientos, opciones: JSON.stringify(opciones) })}`);
+    await page.goto(`${partida.base}/?${new URLSearchParams({ juego, app: 'baraja', solo: 1, tam, fase: 'partida', idioma, semilla, ritmo, asientos, opciones: JSON.stringify(opciones) })}`);
     partida.marco = page.frameLocator('iframe').first();
     await partida.marco.locator('.mz-barra button').last().tap();
     await partida.marco.locator('.bz').waitFor();
