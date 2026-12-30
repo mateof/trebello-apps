@@ -60,7 +60,6 @@
 `);
 
   Mesa.registrar('cinquillo', {
-    reglas: T['cinquillo.reglas'],
     menosEsMejor: true,
     sinRotulo: true,
     opciones: [

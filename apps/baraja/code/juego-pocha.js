@@ -46,7 +46,6 @@
   const vaDe = (pedidas, hechas) => (pedidas === null ? 'espera' : hechas > pedidas ? 'pasa' : hechas === pedidas ? 'justo' : 'falta');
 
   Mesa.registrar('pocha', {
-    reglas: texto('pocha.reglas'),
     sinRotulo: true,
     opciones: [Bazas.opcion('pocha.top', [5, 8, 'max'], 5), Bazas.interruptor('pocha.down', true), Bazas.interruptor('pocha.hook', true), Bazas.interruptor('pocha.strict', true)],
     motivos: { finished: texto('pocha.motivo.finished'), abandoned: texto('brisca.motivo.abandoned') },

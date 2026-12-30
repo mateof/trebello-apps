@@ -99,7 +99,6 @@
 
   Mesa.registrar('escoba', {
     sinRotulo: true,
-    reglas: T['escoba.reglas'],
     opciones: [
       { id: 'target', tipo: 'eleccion', etiqueta: T['escoba.o.target'], valores: [15, 21].map((n) => ({ valor: n, etiqueta: String(n) })), inicial: 15 },
       { id: 'pairs', tipo: 'interruptor', etiqueta: T['escoba.o.pairs'], ayuda: T['escoba.o.pairs.a'], inicial: true, si: (_opciones, asientos) => asientos === undefined || asientos === 4 },

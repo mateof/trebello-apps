@@ -775,7 +775,6 @@ const Bazas = (() => {
   }
 
   Mesa.registrar('brisca', {
-    reglas: texto('brisca.reglas'),
     sinRotulo: true,
     opciones: [Bazas.opcion('brisca.wins', [1, 2, 3], 1), Bazas.opcion('brisca.swap', ['seven_two', 'seven', 'none'], 'seven_two')],
     equipos: (i, asientos) => (asientos === 4 ? i % 2 : null),

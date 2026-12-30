@@ -18,7 +18,6 @@
   const suma = (melds, asientos) => melds.filter(({ seat }) => asientos.includes(seat)).reduce((total, { value }) => total + value, 0);
 
   Mesa.registrar('tute', {
-    reglas: texto('tute.reglas'),
     sinRotulo: true,
     opciones: [
       Bazas.opcion('tute.mode', ['points', 'hands'], 'points'),

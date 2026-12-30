@@ -146,7 +146,6 @@
 `);
 
   Mesa.registrar('sieteymedia', {
-    reglas: T['sieteymedia.reglas'],
     sinRotulo: true,
     opciones: [
       { id: 'chips', tipo: 'eleccion', etiqueta: T['sieteymedia.o.chips'], valores: [50, 100, 200].map((n) => ({ valor: n, etiqueta: String(n) })), inicial: 100 },

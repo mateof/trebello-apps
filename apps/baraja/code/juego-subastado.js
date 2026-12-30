@@ -42,7 +42,6 @@
   const ultimaVoz = (historia, seat) => historia.findLast((voz) => voz.seat === seat);
 
   Mesa.registrar('subastado', {
-    reglas: texto('subastado.reglas'),
     sinRotulo: true,
     opciones: [
       Bazas.interruptor('subastado.pairs', true, (_opciones, asientos) => asientos === undefined || asientos === 4),

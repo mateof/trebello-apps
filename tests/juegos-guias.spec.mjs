@@ -6,7 +6,7 @@ import { appIds, loadApp, LOCALES, modulePath, uiTexts } from '../tools/source.m
 import { loadRules } from './harness/rules.mjs';
 
 const PENDING = {
-  baraja: ['tute', 'subastado', 'mus', 'escoba', 'chinchon', 'cinquillo', 'sieteymedia', 'pocha'],
+  baraja: [],
   tablero: ['damas', 'flota', 'cuatro', 'reversi', 'parchis', 'oca', 'domino', 'backgammon', 'molino'],
 };
 

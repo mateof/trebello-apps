@@ -105,7 +105,6 @@
   const piedra = () => dibujo('<svg viewBox="0 0 24 20" aria-hidden="true"><path d="M3 12C2 6 7 2 13 2C19 2 23 7 21.500 12.500C20 17.500 15 19 10.500 18.500C6 18 3.500 16 3 12Z" fill="#d8d1c4" stroke="#241a2e" stroke-width="1.500"/><path d="M7 8C8.500 5.500 11 4.500 14 5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>');
 
   Mesa.registrar('mus', {
-    reglas: texto('mus.reglas'),
     sinRotulo: true,
     opciones: [Bazas.opcion('mus.kings', [8, 4], 8), Bazas.opcion('mus.stones', [30, 40], 40), Bazas.opcion('mus.wins', [1, 2, 3], 1)],
     equipos: (i, asientos) => (asientos === 4 ? i % 2 : null),

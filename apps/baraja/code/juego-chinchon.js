@@ -111,7 +111,6 @@
 `);
 
   Mesa.registrar('chinchon', {
-    reglas: T['chinchon.reglas'],
     menosEsMejor: true,
     sinRotulo: true,
     opciones: [
