@@ -58,27 +58,6 @@ export class Partida {
     await this.page.waitForTimeout(espera);
   }
 
-  esperarATodos() {
-    const { salas } = this.banco;
-    const foto = salas.foto.bind(salas);
-    const actuar = salas.actuar.bind(salas);
-    this.listos = [];
-    salas.foto = (sala, quien) => {
-      const entera = foto(sala, quien);
-      if (entera.view?.phase !== 'between') return entera;
-      const yo = sala.seats.findIndex((asiento) => asiento?.persona === quien);
-      return { ...entera, view: { ...entera.view, ready: this.listos.slice(), legal: this.listos.includes(yo) ? [] : entera.view.legal } };
-    };
-    salas.actuar = (sala, quien, accion) => {
-      if (accion.type !== 'continue') return actuar(sala, quien, accion);
-      this.listos.push(sala.seats.findIndex((asiento) => asiento?.persona === quien));
-      const { left, out } = sala.mesa.state;
-      if (sala.seats.some((_asiento, i) => !left[i] && !out[i] && !this.listos.includes(i))) return salas.difundir(sala);
-      this.listos = [];
-      return actuar(sala, quien, accion);
-    };
-  }
-
   async esperanTodos(letra, panel) {
     const { marco } = this;
     const nombres = this.sala.seats.map(({ persona }) => this.banco.salas.personas.get(persona).name);

@@ -60,7 +60,6 @@ test('reloading paints the same table and someone watching gets no hand', async 
 
 test('after a hand the breakdown stays until everybody is ready', async ({ page }) => {
   const marco = await mesa.abrir(page, { asientos: 3 });
-  mesa.esperarATodos();
   await mesa.fijar((estado) => {
     mia(estado, ['o7'], ['e3', 'b5']);
     estado.hands = [['o7'], [], []];

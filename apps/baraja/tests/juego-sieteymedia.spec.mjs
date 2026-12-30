@@ -90,7 +90,6 @@ test('someone watching sees the table without a hand or buttons', async ({ page 
 
 test('after a hand the breakdown stays until everybody is ready', async ({ page }) => {
   const marco = await mesa.abrir(page, { asientos: 3 });
-  mesa.esperarATodos();
   await mesa.fijar((estado) => {
     Object.assign(estado, { dealer: 0, bank: 0, phase: 'bank', status: ['playing', 'stood', 'stood'], bets: [0, 3, 4], hands: [['c6'], ['e5'], ['b7']] });
     estado.shown[0] = true;

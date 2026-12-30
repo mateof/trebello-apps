@@ -9,7 +9,7 @@ const pasan = (vista) => (vista?.legal.some(({ type }) => type === 'pass') ? { t
 test('subastado: two whole hands played with the finger close the match', async ({ page }) => {
   const mesa = await Partida.abrir(page, 'subastado', { asientos: 3, ritmo: 60, opciones: { target: 300 }, calma: true });
   await mesa.hasta(async (vista, tipos) => {
-    if (tipos.has('continue')) mesa.estado.score = [290, 295, 295];
+    if (tipos.has('continue')) mesa.estado.score = [290, 295, 285];
     if (tipos.has('bid')) await mesa.boton(/^Pujar/).tap();
     else if (tipos.has('pass')) await mesa.boton('Pasar').tap();
     else if (tipos.has('trump')) {

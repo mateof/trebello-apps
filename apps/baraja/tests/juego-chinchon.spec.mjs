@@ -95,7 +95,6 @@ test('reloading paints the same table and someone watching gets no hand', async 
 
 test('after a hand the breakdown stays until everybody is ready', async ({ page }) => {
   const marco = await mesa.abrir(page, { asientos: 3 });
-  mesa.esperarATodos();
   await mesa.fijar((estado) => {
     conMano(estado, [...MANO, 'e12'], 'discard');
     estado.hands[2] = estado.stock.splice(0, 7);
