@@ -93,7 +93,7 @@ Cada elemento de `legal` se puede mandar tal cual. Los campos de más (`value`, 
 
 ### Tiempo agotado y abandonos
 
-- `timeout` hace una jugada legal prudente: la carta más barata, no apostar, no querer, plantarse. Entre manos, sigue.
+- `timeout` hace una jugada legal prudente: la carta más barata, apostar una ficha, no pujar, no querer, plantarse. La banca de la siete y media pide hasta tener cinco, y en el descarte del mus se cambia una carta. Entre manos, sigue.
 - Por parejas o con dos jugadores, quien se va pierde y su pareja también (`reason: 'abandoned'`).
 - Con más jugadores la partida sigue. Las cartas de quien se fue se juegan solas hasta el final de la mano y en la siguiente ya no recibe. En el chinchón sus cartas van al fondo del mazo en el acto. Quien se fue no puede ganar. Si queda uno, gana. El subastado necesita tres: si quedan dos, se acaba la mano y gana quien vaya por delante.
 
@@ -141,7 +141,7 @@ Cada elemento de `legal` se puede mandar tal cual. Los campos de más (`value`, 
 
 **Errores.** `must_follow`, `cannot_meld`, `cannot_swap`.
 
-**Para jugadores.** Con dos se reparten ocho cartas y se roba tras cada baza; con cuatro, diez a cada uno y no se roba. Orden y valor de las cartas, como en la brisca. Mientras quedan cartas por robar puedes echar lo que quieras. Sin mazo hay que seguir el palo y superar la carta más alta si puedes. Si no tienes el palo, hay que echar triunfo y superar el que haya; si no puedes superarlo, echa cualquiera. Tras ganar una baza tu bando puede cantar rey y caballo del mismo palo: 40 en triunfos y 20 en los demás, un cante por baza. La última baza vale 10 más. Gana el primero que llega a 101. Cuatro reyes o cuatro caballos son tute.
+**Para jugadores.** Con dos se reparten ocho cartas y se roba tras cada baza; con cuatro, diez a cada uno y no se roba; el triunfo es entonces el palo de una carta de quien reparte. Orden y valor de las cartas, como en la brisca. Mientras quedan cartas por robar puedes echar lo que quieras. Sin mazo hay que seguir el palo y superar la carta más alta si puedes. Si no tienes el palo, hay que echar triunfo y superar el que haya; si no puedes superarlo, echa cualquiera. Tras ganar una baza tu bando puede cantar rey y caballo del mismo palo: 40 en triunfos y 20 en los demás, un cante por baza. La última baza vale 10 más. Gana el primero que llega a 101, en el acto; si nadie llega, los puntos se guardan y hay otra mano. Con `hands`, gana la mano quien suma más y, si hay empate, quien se llevó la última baza. Cuatro reyes o cuatro caballos son tute.
 
 ## Subastado
 
@@ -176,7 +176,7 @@ El tope de la puja es 230: 120 de las cartas, 10 de últimas y 100 de cantes.
 
 **Errores.** `bad_amount`, `must_bid`, `bad_suit`, `must_follow`, `cannot_meld`.
 
-**Para jugadores.** Con cuatro se juega por parejas, con diez cartas cada uno. Por turnos, cada uno sube la puja o pasa, y quien pasa ya no vuelve. La puja son los puntos que tu pareja se compromete a hacer. Quien gana la subasta elige triunfo y sale la mano. Las cartas valen y se juegan como en el tute: hay que seguir el palo, superar si puedes y echar triunfo si no tienes. Cuentan las bazas, los cantes (40 en triunfos y 20 en los demás, uno por baza ganada) y 10 por la última baza. Si la pareja llega a su puja, se apunta todo lo que hizo; si no, se le resta la puja. La otra pareja siempre se apunta lo suyo. Gana la primera que llega a la meta; si llegan las dos, la que tenga más.
+**Para jugadores.** Con cuatro se juega por parejas, con diez cartas cada uno. Por turnos, cada uno sube la puja o pasa, y quien pasa ya no vuelve. La puja son los puntos que tu pareja se compromete a hacer. Quien gana la subasta elige triunfo y sale la mano. Las cartas valen y se juegan como en el tute: hay que seguir el palo, superar si puedes y echar triunfo si no tienes. Cuentan las bazas, los cantes (40 en triunfos y 20 en los demás, uno por baza ganada) y 10 por la última baza. Si la pareja llega a su puja, se apunta todo lo que hizo; si no, se le resta la puja. La otra pareja siempre se apunta lo suyo. Gana la primera que llega a la meta; si llegan las dos, la que tenga más. Si hay empate en cabeza al llegar a la meta, se juega otra mano.
 
 Con tres se quitan los doses, se reparten doce cartas y quien gana la subasta juega solo contra los otros dos. Solo canta él. Si llega, se apunta lo que hizo; si no, se le resta la puja y se la apunta cada rival. Si todos pasan se reparte de nuevo, y a la tercera vez seguida el último en hablar está obligado a pujar. A las 40 manos gana quien vaya por delante.
 
@@ -231,7 +231,7 @@ Con tres se quitan los doses, se reparten doce cartas y quien gana la subasta ju
 
 **Errores.** `bad_capture`, `not_on_table`, `not_fifteen`, `must_capture`.
 
-**Para jugadores.** Tres cartas a cada uno y cuatro en la mesa. Juega una carta y llévate las de la mesa que sumen 15 con ella; la sota vale 8, el caballo 9 y el rey 10. Si no capturas, tu carta se queda en la mesa. Dejar la mesa vacía es escoba y vale un punto. Si las cuatro cartas iniciales suman 15, escoba para quien reparte; si forman dos grupos de 15, dos. Al final, las sobras son para el último que capturó. Un punto por más cartas, por más oros, por más sietes y por el siete de oros. Los empates no puntúan. Si hay empate en la meta, se juega otra mano.
+**Para jugadores.** Tres cartas a cada uno y cuatro en la mesa. Juega una carta y llévate las de la mesa que sumen 15 con ella; la sota vale 8, el caballo 9 y el rey 10. Si no capturas, tu carta se queda en la mesa. Dejar la mesa vacía es escoba y vale un punto. Si las cuatro cartas iniciales suman 15, escoba para quien reparte; si forman dos grupos de 15, dos. Al final, las sobras son para el último que capturó, o para quien reparte si nadie capturó, y no cuentan como escoba. Un punto por más cartas, por más oros, por más sietes y por el siete de oros. Los empates no puntúan. Con `primiera`, quien no tiene cartas de los cuatro palos no suma setenta. Si hay empate en la meta, se juega otra mano.
 
 ## Chinchón
 
@@ -257,7 +257,7 @@ Con tres se quitan los doses, se reparten doce cartas y quien gana la subasta ju
 
 **Errores.** `already_drawn`, `draw_first`, `bad_source`, `just_taken`, `cannot_close`.
 
-**Para jugadores.** Siete cartas. En tu turno roba del mazo o del descarte y tira una. Junta tríos o cuartetos del mismo número y escaleras de tres o más del mismo palo; después del 7 va la sota si se juega con 40. Puedes cerrar cuando lo que no liga suma 5 o menos, y te apuntas esos puntos. Si lo ligas todo, restas 10. Los demás colocan lo que puedan en tus juegos y suman el resto: las figuras valen 10 y el comodín 25. Siete cartas seguidas del mismo palo son chinchón y ganan la partida; con comodín solo restan 25. Un juego necesita al menos dos cartas que no sean comodín. Quien llega a 100 queda fuera, con un reenganche a la puntuación más alta de los que siguen si quedan al menos dos. Si el mazo se agota por cuarta vez, la mano acaba y cada uno suma lo suyo. A las 40 manos gana quien menos puntos tenga.
+**Para jugadores.** Siete cartas. En tu turno roba del mazo o del descarte y tira una. Junta tríos o cuartetos del mismo número y escaleras de tres o más del mismo palo; después del 7 va la sota si se juega con 40. Puedes cerrar cuando lo que no liga suma 5 o menos, y te apuntas esos puntos. Si lo ligas todo, restas 10. Los demás colocan lo que puedan en tus juegos y suman el resto: las figuras valen 10 y el comodín 25. Siete cartas seguidas del mismo palo son chinchón y ganan la partida; con comodín solo restan 25. Con `minus25` y `minus50`, el chinchón resta esos puntos, con comodín o sin él. La carta recién cogida del descarte no se puede tirar, pero sí cerrar con ella. Un juego necesita al menos dos cartas que no sean comodín. Quien llega a 100 queda fuera, con un reenganche a la puntuación más alta de los que siguen si quedan al menos dos. Si el mazo se agota por cuarta vez, la mano acaba y cada uno suma lo suyo. Si caen todos en la misma mano, gana quien menos puntos tenga. A las 40 manos, también.
 
 ## Cinquillo
 
@@ -278,7 +278,7 @@ Con tres se quitan los doses, se reparten doce cartas y quien gana la subasta ju
 
 **Errores.** `must_open`, `does_not_fit`, `must_play`.
 
-**Para jugadores.** Se reparten todas las cartas. Empieza quien tiene el cinco de oros. En tu turno pon un cinco o la carta siguiente, hacia arriba o hacia abajo, de un palo ya abierto. Solo puedes pasar si no tienes ninguna que encaje. Quien se queda sin cartas gana la mano y los demás suman lo que les queda. Al final gana quien menos puntos tenga.
+**Para jugadores.** Se reparten todas las cartas. Empieza quien tiene el cinco de oros. En tu turno pon un cinco o la carta siguiente, hacia arriba o hacia abajo, de un palo ya abierto. Solo puedes pasar si no tienes ninguna que encaje. Quien se queda sin cartas gana la mano y los demás suman lo que les queda. Al final gana quien menos puntos tenga; si empatan, ganan todos los empatados.
 
 ## Siete y media
 
@@ -305,7 +305,7 @@ La primera carta de cada uno está tapada para los demás y las siguientes van a
 
 **Errores.** `bet_first`, `bad_amount`.
 
-**Para jugadores.** Las cartas del 1 al 7 valen su número y las figuras medio punto. Mira tu carta tapada, apuesta y pide hasta acercarte a siete y media. Si te pasas pierdes la apuesta en el acto. Después juega la banca. Gana quien tenga más; si hay empate, gana la banca. Siete y media se cobra doble, salvo que la banca también la tenga. Si la banca se pasa, paga a todos los que siguen. Si no tiene fichas para todos, paga por orden hasta donde llegue. Quien se queda sin fichas queda fuera. Gana quien tenga más al final.
+**Para jugadores.** Las cartas del 1 al 7 valen su número y las figuras medio punto. Mira tu carta tapada, apuesta y pide hasta acercarte a siete y media. Si te pasas pierdes la apuesta en el acto. Después juega la banca. Gana quien tenga más; si hay empate, gana la banca. Siete y media se cobra doble, salvo que la banca también la tenga. Si la banca se pasa, paga a todos los que siguen. Si no tiene fichas para todos, paga por orden hasta donde llegue. Quien se queda sin fichas queda fuera. Gana quien tenga más al final; si empatan, ganan todos los empatados. Con `seven`, la banca pasa a quien cobra con siete y media, al primero por orden si son varios.
 
 ## Pocha
 
@@ -330,4 +330,4 @@ La primera carta de cada uno está tapada para los demás y las siguientes van a
 
 **Errores.** `bad_bid`, `forbidden_bid`, `bid_first`, `must_follow`.
 
-**Para jugadores.** Cada ronda se reparte una carta más, y luego se baja. Antes de jugar, di cuántas bazas vas a ganar; el último no puede hacer que la suma coincida con las que hay. Orden de las cartas, como en el tute. Hay que seguir el palo y superar la carta más alta si puedes; si no tienes, echa triunfo. Si aciertas, 10 puntos más 5 por baza. Si fallas, pierdes 5 por cada baza de diferencia. Gana quien más puntos tenga.
+**Para jugadores.** Cada ronda se reparte una carta más, y luego se baja. Antes de jugar, di cuántas bazas vas a ganar; el último no puede hacer que la suma coincida con las que hay. Orden de las cartas, como en el tute. Hay que seguir el palo y superar la carta más alta si puedes; si no tienes, echa triunfo. Con `strict: false` solo hay que seguir el palo. El triunfo es el palo de la carta que queda encima del mazo o, si no sobra ninguna, de una de quien reparte. Si aciertas, 10 puntos más 5 por baza. Si fallas, pierdes 5 por cada baza de diferencia. Gana quien más puntos tenga; si empatan, ganan todos los empatados.
