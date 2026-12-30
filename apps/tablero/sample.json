@@ -1,0 +1,663 @@
+{
+  "shots": [
+    "jugar",
+    {
+      "name": "ajedrez",
+      "room": {
+        "game": "ajedrez",
+        "options": {
+          "starts": "seat0"
+        },
+        "play": [
+          "52-36",
+          "12-28",
+          "62-45",
+          "1-18",
+          "61-34",
+          "5-26",
+          "50-42",
+          "6-21",
+          "51-35",
+          "28-35",
+          "42-35",
+          "26-33",
+          "57-42",
+          "21-36",
+          "60-62",
+          "33-42",
+          "35-27",
+          "42-21",
+          "61-60",
+          "18-12",
+          "60-36",
+          "11-19",
+          "58-30",
+          "21-30",
+          "45-30",
+          "4-6"
+        ]
+      }
+    },
+    {
+      "name": "parchis",
+      "room": {
+        "game": "parchis",
+        "seats": 4,
+        "seed": 3,
+        "moves": 90
+      }
+    },
+    {
+      "name": "flota",
+      "room": {
+        "game": "flota",
+        "seed": 3,
+        "moves": 60
+      }
+    },
+    {
+      "name": "oca",
+      "room": {
+        "game": "oca",
+        "seats": 4,
+        "seed": 3,
+        "moves": 20
+      }
+    },
+    {
+      "name": "guia",
+      "room": {
+        "game": "ajedrez",
+        "guide": true
+      }
+    },
+    {
+      "name": "clasificacion",
+      "view": "jugar",
+      "tab": 3
+    },
+    "resultados"
+  ],
+  "records": [
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "ajedrez",
+        "persona": "owner",
+        "nombre": "Brais Lema",
+        "ganada": false,
+        "empate": false,
+        "jugadores": 2,
+        "fecha": {
+          "$hours": -2.5
+        },
+        "sala": "partida-14"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "ajedrez",
+        "persona": "participant:ainhoa",
+        "nombre": "Ainhoa Vega",
+        "ganada": true,
+        "empate": false,
+        "jugadores": 2,
+        "fecha": {
+          "$hours": -2.5
+        },
+        "sala": "partida-14"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "parchis",
+        "persona": "participant:ainhoa",
+        "nombre": "Ainhoa Vega",
+        "ganada": true,
+        "empate": false,
+        "puntos": 4,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -4
+        },
+        "sala": "partida-13"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "parchis",
+        "persona": "participant:xoel",
+        "nombre": "Xoel Varela",
+        "ganada": false,
+        "empate": false,
+        "puntos": 2,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -4
+        },
+        "sala": "partida-13"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "parchis",
+        "persona": "owner",
+        "nombre": "Brais Lema",
+        "ganada": false,
+        "empate": false,
+        "puntos": 3,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -4
+        },
+        "sala": "partida-13"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "parchis",
+        "persona": "participant:elena",
+        "nombre": "Elena Castro",
+        "ganada": false,
+        "empate": false,
+        "puntos": 1,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -4
+        },
+        "sala": "partida-13"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "flota",
+        "persona": "participant:tomas",
+        "nombre": "Tomás Rivas",
+        "ganada": false,
+        "empate": false,
+        "puntos": 2,
+        "jugadores": 2,
+        "fecha": {
+          "$hours": -25.5
+        },
+        "sala": "partida-12"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "flota",
+        "persona": "owner",
+        "nombre": "Brais Lema",
+        "ganada": true,
+        "empate": false,
+        "puntos": 5,
+        "jugadores": 2,
+        "fecha": {
+          "$hours": -25.5
+        },
+        "sala": "partida-12"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "domino",
+        "persona": "participant:ainhoa",
+        "nombre": "Ainhoa Vega",
+        "ganada": true,
+        "empate": false,
+        "puntos": 112,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -27.25
+        },
+        "sala": "partida-11"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "domino",
+        "persona": "participant:elena",
+        "nombre": "Elena Castro",
+        "ganada": true,
+        "empate": false,
+        "puntos": 112,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -27.25
+        },
+        "sala": "partida-11"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "domino",
+        "persona": "participant:xoel",
+        "nombre": "Xoel Varela",
+        "ganada": false,
+        "empate": false,
+        "puntos": 64,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -27.25
+        },
+        "sala": "partida-11"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "domino",
+        "persona": "participant:olalla",
+        "nombre": "Olalla Seoane",
+        "ganada": false,
+        "empate": false,
+        "puntos": 64,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -27.25
+        },
+        "sala": "partida-11"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "cuatro",
+        "persona": "participant:xoel",
+        "nombre": "Xoel Varela",
+        "ganada": true,
+        "empate": false,
+        "jugadores": 2,
+        "fecha": {
+          "$hours": -49
+        },
+        "sala": "partida-10"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "cuatro",
+        "persona": "participant:elena",
+        "nombre": "Elena Castro",
+        "ganada": false,
+        "empate": false,
+        "jugadores": 2,
+        "fecha": {
+          "$hours": -49
+        },
+        "sala": "partida-10"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "oca",
+        "persona": "participant:olalla",
+        "nombre": "Olalla Seoane",
+        "ganada": true,
+        "empate": false,
+        "puntos": 63,
+        "jugadores": 5,
+        "fecha": {
+          "$hours": -52.5
+        },
+        "sala": "partida-09"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "oca",
+        "persona": "participant:tomas",
+        "nombre": "Tomás Rivas",
+        "ganada": false,
+        "empate": false,
+        "puntos": 51,
+        "jugadores": 5,
+        "fecha": {
+          "$hours": -52.5
+        },
+        "sala": "partida-09"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "oca",
+        "persona": "owner",
+        "nombre": "Brais Lema",
+        "ganada": false,
+        "empate": false,
+        "puntos": 58,
+        "jugadores": 5,
+        "fecha": {
+          "$hours": -52.5
+        },
+        "sala": "partida-09"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "oca",
+        "persona": "participant:ainhoa",
+        "nombre": "Ainhoa Vega",
+        "ganada": false,
+        "empate": false,
+        "puntos": 37,
+        "jugadores": 5,
+        "fecha": {
+          "$hours": -52.5
+        },
+        "sala": "partida-09"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "oca",
+        "persona": "participant:elena",
+        "nombre": "Elena Castro",
+        "ganada": false,
+        "empate": false,
+        "puntos": 44,
+        "jugadores": 5,
+        "fecha": {
+          "$hours": -52.5
+        },
+        "sala": "partida-09"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "ajedrez",
+        "persona": "participant:ainhoa",
+        "nombre": "Ainhoa Vega",
+        "ganada": false,
+        "empate": true,
+        "jugadores": 2,
+        "fecha": {
+          "$hours": -74
+        },
+        "sala": "partida-08"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "ajedrez",
+        "persona": "participant:xoel",
+        "nombre": "Xoel Varela",
+        "ganada": false,
+        "empate": true,
+        "jugadores": 2,
+        "fecha": {
+          "$hours": -74
+        },
+        "sala": "partida-08"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "reversi",
+        "persona": "owner",
+        "nombre": "Brais Lema",
+        "ganada": true,
+        "empate": false,
+        "puntos": 39,
+        "jugadores": 2,
+        "fecha": {
+          "$hours": -76.25
+        },
+        "sala": "partida-07"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "reversi",
+        "persona": "participant:elena",
+        "nombre": "Elena Castro",
+        "ganada": false,
+        "empate": false,
+        "puntos": 25,
+        "jugadores": 2,
+        "fecha": {
+          "$hours": -76.25
+        },
+        "sala": "partida-07"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "damas",
+        "persona": "participant:tomas",
+        "nombre": "Tomás Rivas",
+        "ganada": false,
+        "empate": false,
+        "jugadores": 2,
+        "fecha": {
+          "$hours": -98.5
+        },
+        "sala": "partida-06"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "damas",
+        "persona": "participant:ainhoa",
+        "nombre": "Ainhoa Vega",
+        "ganada": true,
+        "empate": false,
+        "jugadores": 2,
+        "fecha": {
+          "$hours": -98.5
+        },
+        "sala": "partida-06"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "backgammon",
+        "persona": "participant:elena",
+        "nombre": "Elena Castro",
+        "ganada": true,
+        "empate": false,
+        "puntos": 1,
+        "jugadores": 2,
+        "fecha": {
+          "$hours": -121
+        },
+        "sala": "partida-05"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "backgammon",
+        "persona": "owner",
+        "nombre": "Brais Lema",
+        "ganada": false,
+        "empate": false,
+        "puntos": 0,
+        "jugadores": 2,
+        "fecha": {
+          "$hours": -121
+        },
+        "sala": "partida-05"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "parchis",
+        "persona": "participant:tomas",
+        "nombre": "Tomás Rivas",
+        "ganada": false,
+        "empate": false,
+        "puntos": 2,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -146.75
+        },
+        "sala": "partida-04"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "parchis",
+        "persona": "participant:olalla",
+        "nombre": "Olalla Seoane",
+        "ganada": false,
+        "empate": false,
+        "puntos": 1,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -146.75
+        },
+        "sala": "partida-04"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "parchis",
+        "persona": "owner",
+        "nombre": "Brais Lema",
+        "ganada": true,
+        "empate": false,
+        "puntos": 4,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -146.75
+        },
+        "sala": "partida-04"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "parchis",
+        "persona": "participant:xoel",
+        "nombre": "Xoel Varela",
+        "ganada": false,
+        "empate": false,
+        "puntos": 3,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -146.75
+        },
+        "sala": "partida-04"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "molino",
+        "persona": "participant:olalla",
+        "nombre": "Olalla Seoane",
+        "ganada": false,
+        "empate": false,
+        "jugadores": 2,
+        "fecha": {
+          "$hours": -172
+        },
+        "sala": "partida-03"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "molino",
+        "persona": "participant:ainhoa",
+        "nombre": "Ainhoa Vega",
+        "ganada": true,
+        "empate": false,
+        "jugadores": 2,
+        "fecha": {
+          "$hours": -172
+        },
+        "sala": "partida-03"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "flota",
+        "persona": "participant:xoel",
+        "nombre": "Xoel Varela",
+        "ganada": true,
+        "empate": false,
+        "puntos": 5,
+        "jugadores": 2,
+        "fecha": {
+          "$hours": -218.5
+        },
+        "sala": "partida-02"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "flota",
+        "persona": "participant:elena",
+        "nombre": "Elena Castro",
+        "ganada": false,
+        "empate": false,
+        "puntos": 4,
+        "jugadores": 2,
+        "fecha": {
+          "$hours": -218.5
+        },
+        "sala": "partida-02"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "ajedrez",
+        "persona": "owner",
+        "nombre": "Brais Lema",
+        "ganada": true,
+        "empate": false,
+        "jugadores": 2,
+        "fecha": {
+          "$hours": -242
+        },
+        "sala": "partida-01"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "ajedrez",
+        "persona": "participant:tomas",
+        "nombre": "Tomás Rivas",
+        "ganada": false,
+        "empate": false,
+        "jugadores": 2,
+        "fecha": {
+          "$hours": -242
+        },
+        "sala": "partida-01"
+      }
+    }
+  ]
+}

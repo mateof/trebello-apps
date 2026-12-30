@@ -3,6 +3,14 @@
   "summary": "Xadrez, damas, parchís, afundir a flota e seis clásicos máis para xogar en liña desde o móbil.",
   "description": "## A que podes xogar\n- **Xadrez**: O de sempre, con reloxo se queres.\n- **Damas**: Españolas, inglesas ou internacionais. Comer é obrigatorio.\n- **Afundir a flota**: Agocha os teus barcos e atopa os do rival.\n- **Catro en raia**: Deixa caer as túas fichas e aliña catro.\n- **Reversi**: Encerra as fichas do rival e dálles a volta.\n- **Parchís**: Saca as túas fichas, come e chega á casa antes ca ninguén.\n- **A oca**: De oca en oca ata o xardín, con pozo, cárcere e morte.\n- **Dominó**: Encaixa as túas fichas e pecha a man. A catro, por parellas.\n- **Backgammon**: Dados e estratexia para sacar as túas quince fichas.\n- **Muíño**: Aliña tres fichas e quítalle unha ao rival.\n\n## Convida a quen queiras\nCrea unha mesa e comparte o código, o QR ou a ligazón. Cunha ligazón de convidado xógase sen conta. Tamén podes entrar nunha partida rápida ou mirar como xogan outros.\n\n## Pensado para o móbil\nTodo se xoga cunha man. Se perdes a conexión, volves á partida onde estaba.\n\n## Clasificación\nConta as partidas entre persoas con conta. As partidas con convidados non suman.",
   "changes": "Primeira versión.",
+  "shots": {
+    "ajedrez": "Xadrez, coas pezas capturadas á vista",
+    "parchis": "Parchís de catro",
+    "flota": "Afundir a flota: apunta e dispara",
+    "oca": "A oca, con todas as súas casas",
+    "guia": "Cada xogo trae a súa guía paso a paso",
+    "clasificacion": "Clasificación de quen máis gaña"
+  },
   "t": {
     "c.results": "Resultados",
     "f.game": "Xogo",

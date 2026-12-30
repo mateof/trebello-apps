@@ -373,7 +373,7 @@
         "id": "mine",
         "label": "%{agent.skill.mine.label}",
         "prompt": "%{agent.skill.mine.prompt}",
-        "icon": "history"
+        "icon": "clock"
       }
     ],
     "tools": "read"

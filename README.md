@@ -46,6 +46,23 @@ Todas traen un asistente que conoce sus datos, con atajos para lo más habitual.
 | Inventario de casa | Lo que hay en cada estancia con foto, ticket, valor y garantía, con informe imprimible para el seguro | Código (SDK 1.8), 1 aviso |
 | Suscripciones del banco | Los cargos que se repiten en el banco, propuestos para confirmar, con aviso de subidas | Tarea con conexión (Enable Banking), 2 avisos |
 | Facturas de Gmail | Las facturas que llegan a Gmail con emisor, importe, vencimiento y adjuntos | Tarea con conexión (Gmail), 2 avisos |
+| La baraja | Brisca, tute, subastado, mus, escoba, chinchón, cinquillo, siete y media y pocha en línea, con la baraja española | Código con salas (SDK 1.11), Trebello 0.35.0 |
+| Juegos de mesa | Ajedrez, damas, hundir la flota, cuatro en raya, reversi, parchís, la oca, dominó, backgammon y molino en línea | Código con salas (SDK 1.11), Trebello 0.35.0 |
+
+### Juegos en línea
+
+**La baraja** y **Juegos de mesa** se juegan entre varias personas a la vez, cada una desde su móvil o su ordenador. Necesitan **Trebello 0.35.0 o posterior**: con una versión anterior, el catálogo no deja instalarlas.
+
+| App | Juegos y personas |
+|---|---|
+| La baraja | Brisca (2 a 4), tute (2 o 4), subastado (3 o 4), mus (2 o 4), escoba (2 a 4), chinchón (2 a 6), cinquillo (2 a 6), siete y media (2 a 8) y pocha (3 a 6) |
+| Juegos de mesa | Ajedrez, damas, hundir la flota, cuatro en raya, reversi, backgammon y molino (2), parchís y dominó (2 a 4) y la oca (2 a 6) |
+
+- **Mesas**: partida rápida con quien esté esperando, o una mesa propia, pública o privada, con sus reglas y su tiempo por turno. Se entra con un código, un QR o un enlace. A cuatro, la brisca, el tute, el subastado, el mus, la escoba, el dominó y el parchís pueden ir por parejas.
+- **Invitados**: con un enlace de invitado se juega sin cuenta, solo con un nombre.
+- **Solo mirar**: quien no juega puede ver la partida sin ver las cartas ni los barcos de nadie.
+- **Cómo se juega**: cada juego trae su guía con dibujos y sus reglas completas.
+- **Clasificación**: suma las partidas entre personas con cuenta. Las que tienen invitados no cuentan.
 
 ## Añadir el catálogo a tu Trebello
 
@@ -115,7 +132,10 @@ Para rehacer las capturas hace falta un Trebello local con este catálogo como o
 PLAYWRIGHT_CORE=<ruta a playwright-core> CHROME_EXE=<ruta a Chrome> node tools/shoot.mjs http://localhost:3000 <código de alta> es [apps]
 ```
 
-Instala cada app con su `sample.json` (textos por idioma, fechas relativas a hoy con `$days`, `$hours` y `$weekday`, referencias con `$ref`) y fotografía en modo usuario las vistas de `shots`.
+Instala cada app con su `sample.json` (textos por idioma, fechas relativas a hoy con `$days`, `$hours` y `$weekday`, referencias con `$ref`) y fotografía en modo usuario las vistas de `shots`. Cada elemento de `shots` es el id de una vista o un objeto con el `name` de la captura (su pie va en `shots.<name>` de cada idioma) y:
+
+- `view` y `tab`: abre esa vista y pulsa su pestaña número `tab`.
+- `room`: una partida o la guía de un juego con salas, fotografiada en el banco de `npm run juegos` porque hacen falta varias personas. Lleva `game` y, si quieres, `seats`, `options`, `seed`, `play` (jugadas exactas, en orden), `moves` (cuántas jugadas al azar pasan antes de la foto, que se hace cuando te toca) o `guide: true`.
 
 La CI comprueba cada PR, exige subir la versión de cada app que cambie, construye con una clave desechable y pasa las pruebas contra Trebello (si el repositorio tiene el secreto `TREBELLO_REPO_TOKEN` con acceso de lectura a `mateof/trebello`; sin él, ese paso se salta). Al mezclar en `main`, firma con la clave del catálogo (secreto `CATALOG_SIGNING_KEY`) y publica `dist/` en GitHub Pages.
 
