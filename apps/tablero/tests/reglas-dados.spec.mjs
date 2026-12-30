@@ -291,3 +291,16 @@ test.describe('backgammon', () => {
     expect(types(game).slice(0, 2)).toEqual(['roll', 'move']);
   });
 });
+
+test('parchis: running out of time still tells the dice that were rolled', () => {
+  for (const dice of [1, 2]) {
+    for (let seed = 1; seed <= 40; seed += 1) {
+      const game = table('parchis', { seats: 2, seed, options: { dice } });
+      const [seat] = game.turn();
+      game.timeout(seat);
+      const rolls = game.events.filter(({ type }) => type === 'roll');
+      expect(rolls.length).toBeGreaterThan(0);
+      for (const roll of rolls) expect(roll.dice).toHaveLength(dice);
+    }
+  }
+});
