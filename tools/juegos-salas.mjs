@@ -1,9 +1,50 @@
 import { createHash } from 'node:crypto';
-import { Table } from '../tests/harness/rules.mjs';
+import { randomFrom, Table } from '../tests/harness/rules.mjs';
 
 const LETRAS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const iniciales = (nombre) => nombre.split(/\s+/).slice(0, 2).map((parte) => parte[0]).join('').toUpperCase();
 const error = (code, detail) => Object.assign(new Error(code), { code, ...(detail ? { detail } : {}) });
+
+const TOPE = 2 ** 31 - 1;
+const acotar = (ms) => Math.min(TOPE, Math.max(0, Number(ms) || 0));
+const PIEZAS = ['q', 'r', 'b', 'n'];
+
+function deJugada(jugada) {
+  if (jugada.path && jugada.piece === undefined) return { type: 'move', path: jugada.path };
+  if (jugada.flips) return { type: 'place', at: jugada.at };
+  if (jugada.piece !== undefined) return { type: 'move', piece: jugada.piece, value: jugada.value };
+  if (jugada.die !== undefined) return { type: 'move', from: jugada.from, die: jugada.die };
+  return { type: 'move', from: jugada.from, to: jugada.to, ...(jugada.promotion && { promotion: PIEZAS[0] }) };
+}
+
+function deLista(opcion, vista, azar) {
+  if (opcion.choose) return { type: opcion.type, cards: azar.shuffle(vista.hand).slice(0, 1 + azar.int(opcion.choose.max)) };
+  return opcion.amount?.min === undefined ? opcion : { type: opcion.type, amount: opcion.amount.min };
+}
+
+export function jugadaLegal(vista, azar) {
+  const { legal } = vista ?? {};
+  if (!legal) return null;
+  if (Array.isArray(legal)) {
+    const cierra = legal.find((opcion) => opcion.type === 'close');
+    const sueltas = legal.filter((opcion) => opcion.type === 'discard' && vista.plan?.loose.includes(opcion.card));
+    const elegida = cierra ?? azar.pick(sueltas.length ? sueltas : legal);
+    return elegida ? deLista(elegida, vista, azar) : null;
+  }
+  if (legal.moves?.length) return deJugada(azar.pick(legal.moves));
+  if (legal.cols) return { type: 'drop', col: azar.pick(legal.cols) };
+  if (Array.isArray(legal.place)) return { type: 'place', at: azar.pick(legal.place) };
+  if (legal.remove) return { type: 'remove', at: azar.pick(legal.remove) };
+  if (legal.place) return { type: legal.ready ? 'ready' : 'auto' };
+  if (legal.cells) return { type: 'fire', cells: azar.shuffle(legal.cells).slice(0, legal.shots) };
+  if (legal.take) return { type: 'take' };
+  if (legal.roll) return { type: 'roll' };
+  if (legal.continue) return { type: 'continue' };
+  if (legal.draw) return { type: 'draw' };
+  if (!legal.plays?.length) return null;
+  const ficha = azar.pick(legal.plays);
+  return { type: 'play', tile: ficha.tile, side: ficha.sides[0] };
+}
 
 const claveMiron = (sala, quien) => createHash('sha256').update(`${sala.id}|${quien}`).digest('base64url').slice(0, 10);
 
@@ -120,23 +161,38 @@ export class Salas {
       Object.assign(sala, { status: 'finished', result: fin, finishedAt: Date.now(), deadline: null });
       this.difundir(sala, sala.mesa.events);
       this.alTerminar(sala, this);
-      sala.bot = setTimeout(() => sala.seats.forEach((asiento) => sala.status === 'finished' && this.personas.get(asiento?.persona)?.bot && !asiento.left && this.revancha(sala, asiento.persona)), this.ritmoBots * 3);
+      sala.bot = setTimeout(() => sala.seats.forEach((asiento) => sala.status === 'finished' && this.personas.get(asiento?.persona)?.bot && !asiento.left && this.revancha(sala, asiento.persona)), acotar(this.ritmoBots * 3));
       return;
     }
     const propio = this.reglas[sala.game].timer?.(sala.mesa.state, sala.mesa.context(null));
     const plazo = propio === undefined ? sala.turnSeconds * 1000 || null : propio;
     sala.deadline = plazo === null ? null : Date.now() + plazo;
     this.difundir(sala, sala.mesa.events);
-    if (plazo !== null) sala.reloj = setTimeout(() => this.vencer(sala), plazo + 150);
+    if (plazo !== null) sala.reloj = setTimeout(() => this.vencer(sala), acotar(plazo + 150));
     const bots = sala.mesa.turn().filter((asiento) => this.personas.get(sala.seats[asiento].persona)?.bot);
-    if (bots.length) sala.bot = setTimeout(() => this.vencer(sala, bots[0]), this.ritmoBots);
+    if (bots.length) sala.bot = setTimeout(() => this.jugarBot(sala, bots[0]), acotar(this.ritmoBots));
   }
 
-  vencer(sala, asiento) {
+  jugarBot(sala, asiento) {
+    if (sala.status !== 'playing' || !sala.mesa.turn().includes(asiento)) return;
+    sala.mesa.now = Date.now();
+    this.azar ??= randomFrom(this.semilla ?? this.serie + 1);
+    const accion = jugadaLegal(sala.mesa.view(asiento), this.azar);
+    try {
+      if (accion) sala.mesa.act(asiento, accion);
+      else sala.mesa.timeout(asiento);
+    } catch (fallo) {
+      if (!fallo.illegal) throw fallo;
+      sala.mesa.timeout(asiento);
+    }
+    this.trasJugada(sala);
+  }
+
+  vencer(sala) {
     if (sala.status !== 'playing') return;
     sala.mesa.now = Date.now();
     const eventos = [];
-    for (const uno of asiento === undefined ? sala.mesa.turn() : [asiento]) {
+    for (const uno of sala.mesa.turn()) {
       if (sala.mesa.result() || !sala.mesa.turn().includes(uno)) continue;
       sala.mesa.timeout(uno);
       eventos.push(...sala.mesa.events);

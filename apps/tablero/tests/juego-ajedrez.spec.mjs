@@ -11,7 +11,7 @@ const tablero = (raiz) => Array.from({ length: 64 }, (_nada, i) => raiz.querySel
 function cargarRepaso() {
   const contexto = createContext({ T: {}, Nucleo: { estilo() {} }, Mesa: { registrar() {} }, encodeURIComponent });
   contexto.T = new Proxy({}, { get: () => 'RDTAC' });
-  runInContext(readFileSync(new URL('../code/juego-ajedrez.js', import.meta.url), 'utf8'), contexto);
+  for (const modulo of ['duelo', 'juego-ajedrez']) runInContext(readFileSync(new URL(`../code/${modulo}.js`, import.meta.url), 'utf8'), contexto);
   return runInContext('AjedrezPartida', contexto);
 }
 

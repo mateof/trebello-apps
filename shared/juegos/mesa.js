@@ -17,6 +17,8 @@ const Mesa = (() => {
   let codigosDeSala = new Set();
   let hojaViva = null;
   let porContar = null;
+  let vecesPlena = 0;
+  let invitadaPlena = false;
 
   function registrar(id, complemento) {
     complementos.set(id, complemento);
@@ -891,7 +893,7 @@ const Mesa = (() => {
   function menuSala(dame) {
     const foto = fotoViva(dame());
     let abierta;
-    const linea = (dibujo, etiqueta, hacer, clase = '') => el('button', { type: 'button', class: clase, onclick: () => { abierta.cerrar(null); setTimeout(hacer, 180); } }, icono(dibujo), etiqueta);
+    const linea = (dibujo, etiqueta, hacer, clase = '') => el('button', { type: 'button', class: clase, onclick: () => { abierta.cerrar(null); hacer(); } }, icono(dibujo), etiqueta);
     abierta = hoja({
       titulo: juegoDe(foto.game).name,
       clase: 'mz-hoja-corta',
@@ -909,11 +911,21 @@ const Mesa = (() => {
     poner(abierta.nodo, { style: conColor(foto.game) });
   }
 
+  function recordarPlena(veces) {
+    vecesPlena = veces;
+    void Promise.resolve(trebello.prefs.set('plena', veces)).catch(() => {});
+  }
+
   function barra(dame, { titulo }) {
     const estado = el('p', { class: 'mz-estado' });
     const sonido = botonSonido('mz-redondo mz-solo-ancho');
-    const ampliar = el('button', { type: 'button', class: 'mz-redondo', 'aria-label': texto('m.pantalla'), title: texto('m.pantalla'), onclick: () => void entrarPlena() }, icono('ampliar'));
+    const ampliar = el('button', { type: 'button', class: 'mz-redondo', 'aria-label': texto('m.pantalla'), title: texto('m.pantalla'), onclick: () => { recordarPlena(3); void entrarPlena(); } }, icono('ampliar'));
+    const recoger = () => {
+      ampliar.classList.remove('mz-invita');
+      ampliar.querySelector('span')?.remove();
+    };
     const verAmpliar = () => {
+      recoger();
       ampliar.hidden = plena || !trebello.sdk?.has?.('ui.overlay');
       ampliar.style.display = ampliar.hidden ? 'none' : '';
     };
@@ -927,7 +939,16 @@ const Mesa = (() => {
       sonido,
       ampliar,
     );
-    return { nodo, estado, sonido, verAmpliar };
+    const invitarPlena = () => {
+      if (ampliar.hidden || !nodo.isConnected || invitadaPlena || vecesPlena >= 3 || Math.min(window.innerWidth, window.innerHeight) > 480) return;
+      invitadaPlena = true;
+      recordarPlena(vecesPlena + 1);
+      ampliar.classList.add('mz-invita');
+      ampliar.append(el('span', {}, texto('m.pantalla')));
+      void Efectos.animar(ampliar, [{ scale: 0.7 }, { scale: 1 }], { muelle: 'vivo' });
+      setTimeout(recoger, 9000);
+    };
+    return { nodo, estado, sonido, verAmpliar, invitarPlena };
   }
 
   function corte() {
@@ -1451,6 +1472,7 @@ const Mesa = (() => {
       sonido: barraSala.sonido,
       alMontar() {
         void cola.meter(foto, primeros);
+        if (yo !== null && foto.status === 'playing') setTimeout(barraSala.invitarPlena, 1400);
       },
       alActualizar(nueva, eventos) {
         void cola.meter(nueva, eventos);
@@ -1498,6 +1520,7 @@ const Mesa = (() => {
     await Promise.all([
       Sonido.recordar(),
       Promise.resolve(trebello.prefs.get('nombre')).then((nombre) => (nombreInvitado = typeof nombre === 'string' ? nombre : ''), () => {}),
+      Promise.resolve(trebello.prefs.get('plena')).then((veces) => (vecesPlena = Number(veces) || 0), () => {}),
       Promise.resolve(trebello.rooms.can()).then((valor) => (permiso = valor), () => {}),
       Promise.resolve(trebello.rooms.games()).then((lista) => (juegos = lista.filter((juego) => complementos.has(juego.id)))),
     ]);

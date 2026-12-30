@@ -68,6 +68,30 @@ test.describe('draughts on a 360 px phone', () => {
     await expect(duelo.marco.locator('.fx-destino')).toHaveCount(0);
   });
 
+  for (const [width, height] of [[360, 640], [640, 360]]) {
+    test(`notices and draw offers never cover the board at ${width}x${height}`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      duelo = await abrirDuelo(page, 'damas');
+      const pisa = (nota) => duelo.marco.locator('.du').evaluate((du, clase) => {
+        const [tabla, caja] = ['.da-tablero', clase].map((uno) => du.querySelector(uno).getBoundingClientRect());
+        return Math.min(tabla.right, caja.right) - Math.max(tabla.left, caja.left) > 4 && Math.min(tabla.bottom, caja.bottom) - Math.max(tabla.top, caja.top) > 4;
+      }, nota);
+      await duelo.tocar(63);
+      await duelo.marco.locator('.du-aviso').waitFor();
+      await page.waitForTimeout(500);
+      expect(await pisa('.du-aviso')).toBe(false);
+      const [{ path }] = duelo.vista().legal.moves;
+      await duelo.tocar(path[0]);
+      await duelo.tocar(path.at(-1));
+      await expect.poll(() => duelo.vista(1).legal).not.toBeNull();
+      duelo.rival({ type: 'offer_draw' });
+      duelo.rival({ type: 'move', path: duelo.vista(1).legal.moves[0].path });
+      await duelo.marco.locator('.du-oferta').waitFor();
+      await page.waitForTimeout(700);
+      expect(await pisa('.du-oferta')).toBe(false);
+    });
+  }
+
   test('a man that reaches the end becomes a king', async ({ page }) => {
     duelo = await abrirDuelo(page, 'damas');
     await colocar({ 9: 'w', 54: 'b' });

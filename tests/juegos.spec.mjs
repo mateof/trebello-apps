@@ -2,9 +2,10 @@ import { existsSync, readFileSync } from 'node:fs';
 import { runInContext } from 'node:vm';
 import { expect, test } from '@playwright/test';
 import { Banco, cargar } from '../tools/juegos-banco.mjs';
-import { Salas } from '../tools/juegos-salas.mjs';
+import { jugadaLegal, Salas } from '../tools/juegos-salas.mjs';
 import { LOCALES, loadApp, MODULE_BYTES, modulePath, moduleSource, sharedPaths, sharedTexts } from '../tools/source.mjs';
 import { loadShared } from './harness/modules.mjs';
+import { randomFrom, Table } from './harness/rules.mjs';
 
 const ESTRENO = 1700;
 
@@ -295,6 +296,40 @@ test.describe('simulated rooms', () => {
   });
 });
 
+test.describe('bots', () => {
+  for (const nombre of ['baraja', 'tablero']) {
+    test(`they always find a legal move in ${nombre}`, () => {
+      const { reglas, definicion } = cargar(nombre);
+      for (const { id, players, minPlayers } of definicion.rooms.games) {
+        const azar = randomFrom(9);
+        const mesa = new Table(reglas[id], { seats: players?.[0] ?? minPlayers, seed: 9 });
+        for (let paso = 0; paso < 120 && !mesa.result(); paso += 1) {
+          const [asiento] = mesa.turn();
+          const accion = jugadaLegal(mesa.view(asiento), azar);
+          expect(accion, id).not.toBeNull();
+          mesa.act(asiento, accion);
+        }
+      }
+    });
+  }
+
+  test('they play a duel instead of losing it on time, and a huge delay does not fire at once', async () => {
+    const { reglas, definicion } = cargar('tablero');
+    for (const [ritmoBots, jugadas] of [[1, 3], [1e9, 0], [1e12, 0]]) {
+      const salas = new Salas({ juegos: definicion.rooms.games, reglas, semilla: 5, ritmoBots });
+      for (const quien of ['a', 'b']) salas.persona(quien, { bot: true });
+      const sala = salas.crear('a', { game: 'ajedrez' });
+      salas.unirse('b', { id: sala.id });
+      salas.empezar(sala);
+      await pausa(120);
+      expect(sala.mesa.view(null).history.length).toBeGreaterThanOrEqual(jugadas);
+      if (!jugadas) expect(sala.mesa.view(null).history).toEqual([]);
+      expect(sala.mesa.result()?.reason).not.toBe('timeout');
+      salas.cerrar();
+    }
+  });
+});
+
 test.describe('bench on a 360 px phone', () => {
   test.use({ viewport: { width: 360, height: 640 } });
   let banco;
@@ -335,6 +370,27 @@ test.describe('bench on a 360 px phone', () => {
     await expect(marco.locator('.mz-clave')).toBeVisible();
     await expect(marco.locator('.mz-mando .mz-primario')).toBeDisabled();
     expect(errores).toEqual([]);
+  });
+
+  test('a tap right after closing a sheet reaches the page', async ({ page }) => {
+    const { marco } = await abrir(page);
+    await marco.locator('[data-juego=cartaalta]').first().click();
+    const tras = await marco.locator('.mz-hoja').evaluate((hoja) => {
+      hoja.querySelector('.mz-hoja-cab button').click();
+      const { left, top, width } = document.querySelector('.mz-tira').getBoundingClientRect();
+      return { hoja: document.elementFromPoint(left + width / 2, top + 20).closest('.mz-tira,.mz-hoja')?.className, foco: document.activeElement.dataset.juego };
+    });
+    expect(tras).toEqual({ hoja: 'mz-tira', foco: 'cartaalta' });
+    await expect(marco.locator('.mz-hoja')).toHaveCount(0);
+  });
+
+  test('full screen is offered once per visit at the start of a game and leaves by itself', async ({ page }) => {
+    const { marco } = await abrir(page, { fase: 'partida', ritmo: 1000000 }, 2600);
+    const invita = marco.locator('.mz-invita');
+    await expect(invita).toBeVisible();
+    await invita.click();
+    await expect(marco.locator('.mz-plena')).toHaveCount(1);
+    await expect(invita).toHaveCount(0);
   });
 
   test('with every seat taken the host starts even if someone is not ready', async ({ page }) => {

@@ -158,10 +158,9 @@ const Nucleo = (() => {
       cerrada = true;
       quitarVista();
       dialogo.classList.add('mz-se-va');
-      setTimeout(() => {
-        if (dialogo.open) dialogo.close();
-        dialogo.remove();
-      }, 170);
+      dialogo.inert = true;
+      if (dialogo.open) dialogo.close();
+      setTimeout(() => dialogo.remove(), 170);
       alCerrar?.(valor);
       resolver(valor);
     }

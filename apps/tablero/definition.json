@@ -59,6 +59,7 @@
         "portadas-tablero",
         "mesa-estilos",
         "mesa",
+        "duelo",
         "juego-ajedrez",
         "juego-damas",
         "juego-flota",
@@ -367,6 +368,11 @@
       "id": "mesa",
       "name": "mesa",
       "file": "shared:juegos/mesa.js"
+    },
+    {
+      "id": "duelo",
+      "name": "duelo",
+      "file": "code/duelo.js"
     },
     {
       "id": "juego-ajedrez",
