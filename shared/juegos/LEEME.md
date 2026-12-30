@@ -208,7 +208,7 @@ Para las reglas completas: `Guia.lamina(escena, alt, { ancho, alto, pie })`, `Gu
 
 ### Comprobarla
 
-Una guía no debería pasar de 13 KiB entre su código y los textos de un idioma: `baraja` va justa de los 768 KiB por app. Antes de dibujar algo propio, mira las ayudas que ya hay en `guias.js`.
+Una guía no debería pasar de 15 KiB entre su código y los textos de un idioma: una app admite 864 KiB de código. Antes de dibujar algo propio, mira las ayudas que ya hay en `guias.js`.
 
 Quita el juego de `PENDING` en `tests/juegos-guias.spec.mjs`. Esas pruebas miran que no falte ningún texto en los tres idiomas, que las opciones y sus valores por defecto sean los de las reglas y que cada paso quepa a 360x640 y a 640x360 sin desplazarse.
 
