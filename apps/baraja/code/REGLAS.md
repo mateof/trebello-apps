@@ -64,7 +64,7 @@ Cada elemento de `legal` se puede mandar tal cual. Los campos de más (`value`, 
 - La mano siguiente empieza cuando han seguido todos los presentes (ni `left` ni `out`).
 - Quien ya ha seguido sale de `turn` y se queda sin `legal`. Si repite, `not_your_turn`.
 - `ready` trae los asientos que ya han seguido, también para quien mira. Fuera de la pausa es `[]`.
-- Hay 20 segundos para toda la pausa. Seguir no reinicia el plazo. Al agotarse, la mano empieza para todos.
+- Hay 20 segundos para toda la pausa. Seguir no reinicia el plazo. Al agotarse, `timeout` da por listo a cada asiento que falte y la mano empieza con el último.
 - Si se va el único que faltaba, la mano empieza. Si se va otro, se espera al resto.
 
 ### Eventos comunes

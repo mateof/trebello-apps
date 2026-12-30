@@ -87,7 +87,7 @@ test.describe('brisca', () => {
     table.leave(1);
     expect(table.result()).toBeNull();
     while (table.view(null).phase !== 'between') table.timeout();
-    table.timeout();
+    for (const seat of table.turn()) table.timeout(seat);
     expect(table.state.hands.map((hand) => hand.length)).toEqual([3, 0, 3]);
     table.leave(0);
     expect(table.result()).toMatchObject({ winners: [2], reason: 'abandoned' });

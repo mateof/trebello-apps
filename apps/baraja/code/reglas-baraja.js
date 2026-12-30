@@ -4,7 +4,6 @@ var Baraja = (function () {
   const TRICK_ORDER = [2, 4, 5, 6, 7, 10, 11, 12, 3, 1];
   const TRICK_POINTS = { 1: 11, 3: 10, 12: 4, 11: 3, 10: 2 };
   const PAUSE_MS = 20000;
-  const SAME_EXPIRY_MS = 5000;
 
   const own = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
   const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -199,7 +198,6 @@ var Baraja = (function () {
 
     function nextHand(state, ctx, emit) {
       state.pause = null;
-      state.expired = null;
       state.order = present(state);
       state.round += 1;
       state.dealer = after(state.order, state.dealer);
@@ -253,7 +251,6 @@ var Baraja = (function () {
           last: null,
           result: null,
           pause: null,
-          expired: null,
         };
         spec.start(state, ctx);
         nextHand(state, ctx, emit);
@@ -279,15 +276,8 @@ var Baraja = (function () {
       timeout(state, seat, ctx) {
         const { events, emit } = collector();
         if (!waiting(state).includes(seat)) return { state, events };
-        if (state.expired && ctx.now - state.expired.at < SAME_EXPIRY_MS && state.expired.seats.includes(seat)) {
-          state.expired.seats = without(state.expired.seats, [seat]);
-          return { state, events };
-        }
-        if (state.phase === 'between') {
-          const seats = without(waiting(state), [seat]);
-          nextHand(state, ctx, emit);
-          state.expired = { at: ctx.now, seats };
-        } else perform(state, seat, spec.auto(state, seat), ctx, emit);
+        if (state.phase === 'between') state.pause.ready.push(seat);
+        else perform(state, seat, spec.auto(state, seat), ctx, emit);
         settle(state, ctx, emit);
         return { state, events };
       },
