@@ -140,9 +140,10 @@
   const unicas = (jugadas) => [...new Map(jugadas.map((jugada) => [`${jugada.owner}|${jugada.from}|${jugada.value}`, jugada])).values()];
   const tipoDe = (jugada, segura) => (jugada.to === 76 ? 'meta' : jugada.hit ? 'come' : jugada.exit ? 'sale' : jugada.to > 68 ? 'pasillo' : segura.includes(jugada.to) ? 'seguro' : '');
 
+  Duelo.dibujos.parchis = { ficha, girar, sitio, tablero };
+
   Mesa.registrar('parchis', {
     antihorario: true,
-    reglas: T['parchis.reglas'],
     opciones: [
       { id: 'dice', tipo: 'eleccion', etiqueta: T['parchis.o.dados'], valores: [{ valor: 1, etiqueta: T['parchis.o.uno'] }, { valor: 2, etiqueta: T['parchis.o.dos'] }], inicial: 1 },
       { id: 'teams', tipo: 'interruptor', etiqueta: T['parchis.o.parejas'], ayuda: T['parchis.o.parejas.ayuda'], inicial: false, si: (_opciones, asientos) => asientos === 4 },

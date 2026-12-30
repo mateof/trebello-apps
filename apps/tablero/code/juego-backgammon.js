@@ -68,8 +68,9 @@
     return `<svg viewBox="-34 -34 68 70" aria-hidden="true"><circle cy="3" r="31" fill="${honda}" stroke="${TINTA}" stroke-width="3.4"/><circle r="31" fill="${tono}" stroke="${TINTA}" stroke-width="3.4"/><circle r="23.5" fill="none" stroke="${raya}" stroke-width="2.6" opacity=".8"/>${sello}<path d="M-21-11A24 24 0 0 1-6-23" fill="none" stroke="${luz}" stroke-width="4" stroke-linecap="round"/></svg>`;
   };
 
+  Duelo.dibujos.backgammon = { BANDOS, ficha };
+
   Mesa.registrar('backgammon', {
-    reglas: T['backgammon.reglas'],
     opciones: [
       { id: 'points', tipo: 'eleccion', etiqueta: T['backgammon.o.puntos'], valores: [1, 3, 5, 7].map((valor) => ({ valor, etiqueta: String(valor) })), inicial: 1, ayuda: T['backgammon.o.puntos.ayuda'] },
       { id: 'cube', tipo: 'interruptor', etiqueta: T['backgammon.o.cubo'], ayuda: T['backgammon.o.cubo.ayuda'], inicial: false },

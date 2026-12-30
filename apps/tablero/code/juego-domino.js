@@ -123,9 +123,10 @@
     return previa && previa.u >= mejor.u * 0.92 ? previa : mejor;
   }
 
+  Duelo.dibujos.domino = { dibujar };
+
   Mesa.registrar('domino', {
     antihorario: true,
-    reglas: T['domino.reglas'],
     opciones: [
       { id: 'points', tipo: 'eleccion', etiqueta: T['domino.o.puntos'], valores: [{ valor: 100, etiqueta: '100' }, { valor: 150, etiqueta: '150' }, { valor: 200, etiqueta: '200' }, { valor: 0, etiqueta: T['domino.o.una'] }], inicial: 100 },
       { id: 'draw', tipo: 'interruptor', etiqueta: T['domino.o.robar'], ayuda: T['domino.o.robar.ayuda'], inicial: true, si: (_opciones, asientos) => asientos < 4 },

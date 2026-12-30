@@ -261,7 +261,6 @@
   }
 
   Mesa.registrar('cuatro', {
-    reglas: T['cuatro.reglas'],
     opciones: [Duelo.empieza()],
     motivos: { ...Duelo.motivos, line: T['cuatro.linea'], full_board: T['cuatro.motivo.full_board'] },
     errores: { column_full: T['cuatro.llena'] },

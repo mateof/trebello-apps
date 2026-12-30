@@ -116,9 +116,32 @@
   const FONDOS = { oca: '#ffd45c', puente: '#a9dcf5', posada: '#c9bdf5', dados: '#ffc0a3', pozo: '#9cc4e6', laberinto: '#b9e39a', carcel: '#c3c8d4', muerte: '#4b3c63' };
   const lienzo = (contenido) => `<svg viewBox="0 0 120 92" aria-hidden="true">${contenido}</svg>`;
 
+  function casilla(n) {
+    const clase = OCAS.includes(n) ? 'oca' : (ESPECIALES[n] ?? null);
+    const fondo = clase ? FONDOS[clase] : ['#fff6e3', '#fdebc6', '#f4f0d2'][(n - 1) % 3];
+    return Nucleo.el('div', { class: `oc-casilla ${clase ? '' : 'oc-motivo'}`, style: { '--f': fondo, color: clase === 'muerte' ? '#fff' : TINTA } }, Nucleo.el('b', {}, String(n)), Nucleo.dibujo(lienzo(clase ? ARTE[clase] : MOTIVOS[((n - 1) * 5) % MOTIVOS.length])));
+  }
+
+  function bordear(nodo, i, girada = (c, f) => [c, f]) {
+    const [c, f] = girada(...RUTA[i]);
+    const unida = (dc, df) => [i - 1, i + 1].some((otra) => {
+      if (!RUTA[otra]) return false;
+      const [oc, of] = girada(...RUTA[otra]);
+      return oc === c + dc && of === f + df;
+    });
+    const lados = { Top: unida(0, 1), Right: unida(1, 0), Bottom: unida(0, -1), Left: unida(-1, 0) };
+    for (const [lado, abierta] of Object.entries(lados)) {
+      nodo.style[`border${lado}Width`] = abierta ? '1px' : '2.5px';
+      nodo.style[`border${lado}Color`] = abierta ? 'rgb(47 94 34/.4)' : '#2f5e22';
+    }
+    const redondo = [[lados.Top, lados.Left], [lados.Top, lados.Right], [lados.Bottom, lados.Right], [lados.Bottom, lados.Left]];
+    nodo.style.borderRadius = redondo.map(([a, b]) => (a || b ? '0' : '13px')).join(' ');
+  }
+
+  Duelo.dibujos.oca = { ARTE, FONDOS, JARDIN, PRADO_ALTO, RUTA, VOLANDO, bordear, casilla, lienzo };
+
   Mesa.registrar('oca', {
     antihorario: true,
-    reglas: T['oca.reglas'],
     opciones: [
       { id: 'dice', tipo: 'eleccion', etiqueta: T['oca.o.dados'], valores: [{ valor: 1, etiqueta: T['oca.o.uno'] }, { valor: 2, etiqueta: T['oca.o.dos'] }], inicial: 1 },
       { id: 'well', tipo: 'eleccion', etiqueta: T['oca.o.pozo'], valores: [{ valor: 'turns', etiqueta: T['oca.o.pozo.turnos'] }, { valor: 'rescue', etiqueta: T['oca.o.pozo.rescate'] }], inicial: 'turns', ayuda: T['oca.o.pozo.ayuda'] },
@@ -147,9 +170,7 @@
 
       RUTA.forEach((_celda, i) => {
         const n = i + 1;
-        const clase = OCAS.includes(n) ? 'oca' : (ESPECIALES[n] ?? null);
-        const fondo = clase ? FONDOS[clase] : ['#fff6e3', '#fdebc6', '#f4f0d2'][i % 3];
-        const nodo = el('div', { class: `oc-casilla ${clase ? '' : 'oc-motivo'}`, style: { '--f': fondo, color: clase === 'muerte' ? '#fff' : TINTA } }, el('b', {}, String(n)), api.dibujo(lienzo(clase ? ARTE[clase] : MOTIVOS[(i * 5) % MOTIVOS.length])));
+        const nodo = casilla(n);
         casillas.set(n, nodo);
         tablero.append(nodo);
       });
@@ -166,18 +187,7 @@
           const nodo = casillas.get(i + 1);
           const [c, f] = girada(...celda);
           Object.assign(nodo.style, { left: `${(c / columnas) * 100}%`, bottom: `${(f / filas) * 100}%`, width: `${100 / columnas}%`, height: `${100 / filas}%` });
-          const unida = (dc, df) => [i - 1, i + 1].some((otra) => {
-            if (!RUTA[otra]) return false;
-            const [oc, of] = girada(...RUTA[otra]);
-            return oc === c + dc && of === f + df;
-          });
-          const lados = { Top: unida(0, 1), Right: unida(1, 0), Bottom: unida(0, -1), Left: unida(-1, 0) };
-          for (const [lado, abierta] of Object.entries(lados)) {
-            nodo.style[`border${lado}Width`] = abierta ? '1px' : '2.5px';
-            nodo.style[`border${lado}Color`] = abierta ? 'rgb(47 94 34/.4)' : '#2f5e22';
-          }
-          const redondo = [[lados.Top, lados.Left], [lados.Top, lados.Right], [lados.Bottom, lados.Right], [lados.Bottom, lados.Left]];
-          nodo.style.borderRadius = redondo.map(([a, b]) => (a || b ? '0' : '13px')).join(' ');
+          bordear(nodo, i, girada);
         });
         const [c, f] = girada(JARDIN.c, JARDIN.f);
         const [ancho, alto] = tumbado ? [JARDIN.alto, JARDIN.ancho] : [JARDIN.ancho, JARDIN.alto];

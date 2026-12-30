@@ -134,8 +134,9 @@
     }
   }
 
+  Duelo.dibujos.flota = { barco, marcar, olas };
+
   Mesa.registrar('flota', {
-    reglas: T['flota.reglas'],
     opciones: [
       { id: 'fleet', tipo: 'eleccion', etiqueta: T['flota.o.flota'], valores: Object.keys(FLOTAS).map((valor) => ({ valor, etiqueta: T[`flota.o.flota.${valor}`] })), inicial: 'clasica', ayuda: T['flota.o.flota.ayuda'] },
       { id: 'again', tipo: 'interruptor', etiqueta: T['flota.o.repite'], ayuda: T['flota.o.repite.ayuda'], inicial: true },

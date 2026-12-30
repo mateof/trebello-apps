@@ -307,8 +307,9 @@
     };
   }
 
+  Duelo.dibujos.molino = { PUNTOS, SURCOS };
+
   Mesa.registrar('molino', {
-    reglas: T['molino.reglas'],
     opciones: [{ id: 'fly', tipo: 'interruptor', etiqueta: T['molino.volar'], ayuda: T['molino.volar.ayuda'], inicial: true }, Duelo.empieza()],
     motivos: { ...Duelo.motivos, ...Object.fromEntries(['few_pieces', 'blocked', 'no_progress'].map((motivo) => [motivo, T[`molino.motivo.${motivo}`]])) },
     errores: { not_adjacent: T['molino.error.lejos'], occupied: T['molino.ocupado'], not_rival_piece: T['molino.quita.rival'], in_mill: T['molino.protegida'] },
