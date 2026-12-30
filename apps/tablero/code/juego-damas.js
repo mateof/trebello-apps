@@ -333,7 +333,6 @@ ${[...'wbWB'].map((letra) => `.da-f-${letra === letra.toLowerCase() ? 'p' : 'd'}
   }
 
   Mesa.registrar('damas', {
-    reglas: T['damas.reglas'],
     opciones: [
       { id: 'variant', tipo: 'eleccion', etiqueta: T['damas.variante'], ayuda: T['damas.variante.ayuda'], valores: ['espanola', 'inglesa', 'internacional'].map((valor) => ({ valor, etiqueta: T[`damas.${valor}`] })), inicial: 'espanola' },
       Duelo.empieza(),

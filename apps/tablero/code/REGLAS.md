@@ -147,7 +147,9 @@ legal           { moves: [{ path, captures, promotes }], mustCapture }
 **Para jugadores**: capturar es obligatorio.
 - Españolas: hay que capturar el mayor número de fichas y, a igualdad, el mayor número de damas. El peón solo avanza y captura hacia delante. La dama recorre toda la diagonal. Empiezan las blancas.
 - Inglesas: puedes elegir cualquier captura, pero hay que terminar la cadena. La dama se mueve de una en una. Empiezan las negras.
-- Internacionales: tablero de 10x10 y 20 fichas. El peón también captura hacia atrás y hay que capturar el mayor número. Si pasa por la última fila en mitad de una cadena, no corona.
+- Internacionales: tablero de 10x10 y 20 fichas. El peón también captura hacia atrás y hay que capturar el mayor número. Si pasa por la última fila en mitad de una cadena, no corona. Empiezan las blancas.
+- El peón que corona termina ahí su turno. Las fichas capturadas se retiran al acabar la cadena y no se puede saltar dos veces la misma.
+- Son tablas si la posición se repite tres veces, tras 25 jugadas de cada bando moviendo solo damas y sin capturar (40 en las inglesas) o si os ponéis de acuerdo.
 
 ## Hundir la flota
 
@@ -184,7 +186,7 @@ Los dos colocan a la vez: `turn` contiene a quien falta.
 
 **Final**: `fleet_sunk` (`scores` son los barcos hundidos por cada uno), `resign`, `abandon`.
 
-**Para jugadores**: coloca tus barcos sin que se toquen y hunde los del rival. Si aciertas, repites turno. Cuando hundes un barco se ve entero.
+**Para jugadores**: coloca tus barcos sin que se toquen y hunde los del rival. Si aciertas, repites turno, salvo que la mesa lo desactive o juguéis con salvas. Cuando hundes un barco se ve entero.
 
 ## Cuatro en raya
 
@@ -200,7 +202,7 @@ Los dos colocan a la vez: `turn` contiene a quien falta.
 
 **Final**: `line`, `full_board`, `resign`, `timeout`, `abandon`.
 
-**Para jugadores**: deja caer fichas por turnos. Gana quien junta cuatro en horizontal, vertical o diagonal.
+**Para jugadores**: deja caer fichas por turnos. Gana quien junta cuatro o más en horizontal, vertical o diagonal. Si el tablero se llena sin línea, es empate.
 
 ## Reversi
 
@@ -216,7 +218,7 @@ Los dos colocan a la vez: `turn` contiene a quien falta.
 
 **Final**: `most_discs`, `tie`, `resign`, `timeout`, `abandon`. `scores` son las fichas de cada uno.
 
-**Para jugadores**: coloca una ficha de forma que encierres fichas rivales en línea: todas pasan a tu color. Si no puedes, pasas. Gana quien tiene más fichas al final.
+**Para jugadores**: coloca una ficha de forma que encierres fichas rivales en línea: todas pasan a tu color. Si no puedes, pasas. Gana quien tiene más fichas al final. Con las mismas, es empate.
 
 ## Parchís
 
@@ -283,9 +285,9 @@ legal      { roll: true } o { moves: [{ owner, piece, value, kind, from, to, pat
 
 **Para jugadores**:
 - De oca a oca y tiro porque me toca: saltas a la siguiente y repites. Con los puentes (6 y 12) y los dados (26 y 53) saltas de uno a otro y también repites.
-- En la posada pierdes un turno, en el pozo dos y en la cárcel dos.
+- En la posada pierdes un turno, en el pozo dos (o esperas hasta que otro llegue o lo pase, según la opción) y en la cárcel dos o tres.
 - Del laberinto vuelves a la 30 y de la muerte a la 1.
-- Gana quien llega a la 63 con el número exacto. Si te pasas, rebotas.
+- Gana quien llega a la 63 con el número exacto. Si te pasas, rebotas, y la casilla donde acabas actúa igual que si hubieras caído en ella.
 
 ## Dominó
 
@@ -321,7 +323,7 @@ legal      { plays: [{ tile, sides: ['left', 'right'] }], draw: bool } o { conti
 
 **Para jugadores**:
 - Se reparten 7 fichas. En la primera mano sale el doble más alto (sin dobles, la ficha más alta). Después sale el siguiente jugador.
-- Pon una ficha que encaje en un extremo. Si no puedes, robas; si no quedan o jugáis sin robar, pasas.
+- Pon una ficha que encaje en un extremo. Si no puedes, robas hasta que encaje alguna; si no quedan o jugáis sin robar, pasas. Con cuatro personas se reparten todas y no se roba.
 - Quien se queda sin fichas se apunta los puntos de las manos rivales. Si se cierra la partida, gana quien menos puntos tiene en la mano (en parejas se suman) y se apunta los de los rivales. Si empatan, nadie puntúa.
 - Gana quien llega antes a los puntos acordados.
 
@@ -393,4 +395,4 @@ legal      { place: [puntos] } | { moves: [{ from, to }] } | { remove: [puntos] 
 
 **Final**: `few_pieces`, `blocked`, `threefold`, `no_progress`, `agreement`, `resign`, `timeout`, `abandon`.
 
-**Para jugadores**: primero colocáis nueve fichas cada uno y luego las movéis a un punto vecino. Tres en línea forman un molino y te dejan quitar una ficha rival que no esté en un molino (si todas lo están, cualquiera). Con tres fichas puedes saltar a cualquier punto. Pierde quien se queda con dos fichas o sin poder mover.
+**Para jugadores**: primero colocáis nueve fichas cada uno y luego las movéis a un punto vecino. Tres en línea forman un molino y te dejan quitar una ficha rival que no esté en un molino (si todas lo están, cualquiera). Aunque formes dos molinos a la vez, quitas una sola. Con tres fichas puedes saltar a cualquier punto, salvo que la mesa lo desactive. Pierde quien se queda con dos fichas o sin poder mover. Son tablas si la posición se repite tres veces, tras 50 movimientos de cada persona sin quitar ninguna ficha o si os ponéis de acuerdo.

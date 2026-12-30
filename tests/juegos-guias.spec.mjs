@@ -7,7 +7,7 @@ import { loadRules } from './harness/rules.mjs';
 
 const PENDING = {
   baraja: [],
-  tablero: ['damas', 'flota', 'cuatro', 'reversi', 'parchis', 'oca', 'domino', 'backgammon', 'molino'],
+  tablero: [],
 };
 
 const GUIDE = 'shared:juegos/guia.js';

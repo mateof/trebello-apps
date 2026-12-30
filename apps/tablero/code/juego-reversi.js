@@ -239,7 +239,6 @@
   }
 
   Mesa.registrar('reversi', {
-    reglas: T['reversi.reglas'],
     opciones: [Duelo.empieza('reversi.negras')],
     motivos: { ...Duelo.motivos, most_discs: T['reversi.motivo.most_discs'], tie: T['reversi.motivo.tie'] },
     errores: { no_flips: T['reversi.nada'], occupied: T['reversi.ocupada'] },

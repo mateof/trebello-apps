@@ -481,7 +481,6 @@ ${[...'KQRBNPkqrbnp'].map((letra) => `.ax-f-${letra === letra.toLowerCase() ? 'n
   }
 
   Mesa.registrar('ajedrez', {
-    reglas: T['ajedrez.reglas'],
     opciones: [
       {
         id: 'clock',

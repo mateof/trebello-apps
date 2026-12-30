@@ -180,5 +180,5 @@ const Duelo = (() => {
   const imagen = (marcado) => `url("data:image/svg+xml,${encodeURIComponent(marcado)}")`;
   const comunes = { resign: T['duelo.motivo.resign'], agreement: T['duelo.motivo.agreement'], threefold: T['duelo.motivo.threefold'], abandon: T['duelo.motivo.abandon'], timeout: T['duelo.motivo.timeout'] };
 
-  return { armar, mover, dosToques, empieza, imagen, motivos: comunes };
+  return { armar, mover, dosToques, empieza, imagen, motivos: comunes, dibujos: {} };
 })();
