@@ -1,0 +1,1080 @@
+{
+  "shots": [
+    "inicio",
+    "reglas",
+    "actividad"
+  ],
+  "records": [
+    {
+      "ref": "lua",
+      "collection": "hijos",
+      "data": {
+        "nombre": "Lúa",
+        "color": "teal"
+      }
+    },
+    {
+      "ref": "brais",
+      "collection": "hijos",
+      "data": {
+        "nombre": "Brais",
+        "color": "violet"
+      }
+    },
+    {
+      "ref": "movil",
+      "collection": "dispositivos",
+      "data": {
+        "nombre": {
+          "es": "Móvil de Lúa",
+          "gl": "Móbil de Lúa",
+          "en": "Lúa's phone"
+        },
+        "hijo": {
+          "$ref": "lua"
+        },
+        "tipo": "movil"
+      }
+    },
+    {
+      "ref": "tableta",
+      "collection": "dispositivos",
+      "data": {
+        "nombre": {
+          "es": "Tableta de Lúa",
+          "gl": "Tableta de Lúa",
+          "en": "Lúa's tablet"
+        },
+        "hijo": {
+          "$ref": "lua"
+        },
+        "tipo": "tableta"
+      }
+    },
+    {
+      "ref": "brais1",
+      "collection": "dispositivos",
+      "data": {
+        "nombre": {
+          "es": "Móvil de Brais",
+          "gl": "Móbil de Brais",
+          "en": "Brais's phone"
+        },
+        "hijo": {
+          "$ref": "brais"
+        },
+        "tipo": "movil",
+        "bloqueo": {
+          "id": "muestra-1",
+          "activo": true,
+          "pedidoEn": {
+            "$hours": -3
+          }
+        }
+      }
+    },
+    {
+      "collection": "reglas",
+      "data": {
+        "hijo": {
+          "$ref": "lua"
+        },
+        "tipo": "total",
+        "activa": true,
+        "laborable": 120,
+        "finde": 180
+      }
+    },
+    {
+      "collection": "reglas",
+      "data": {
+        "hijo": {
+          "$ref": "lua"
+        },
+        "tipo": "nuevas",
+        "activa": true,
+        "nuevas": "bloquear"
+      }
+    },
+    {
+      "collection": "reglas",
+      "data": {
+        "hijo": {
+          "$ref": "lua"
+        },
+        "tipo": "app",
+        "activa": true,
+        "paquete": "com.google.android.youtube",
+        "nombre": "YouTube",
+        "acceso": "permitida"
+      }
+    },
+    {
+      "collection": "reglas",
+      "data": {
+        "hijo": {
+          "$ref": "lua"
+        },
+        "tipo": "limite",
+        "activa": true,
+        "paquete": "com.google.android.youtube",
+        "nombre": "YouTube",
+        "laborable": 60,
+        "finde": 90
+      }
+    },
+    {
+      "collection": "reglas",
+      "data": {
+        "hijo": {
+          "$ref": "lua"
+        },
+        "tipo": "app",
+        "activa": true,
+        "paquete": "com.duolingo",
+        "nombre": "Duolingo",
+        "acceso": "siempre"
+      }
+    },
+    {
+      "collection": "reglas",
+      "data": {
+        "hijo": {
+          "$ref": "lua"
+        },
+        "tipo": "app",
+        "activa": true,
+        "paquete": "com.android.chrome",
+        "nombre": "Chrome",
+        "acceso": "permitida"
+      }
+    },
+    {
+      "collection": "reglas",
+      "data": {
+        "hijo": {
+          "$ref": "lua"
+        },
+        "tipo": "horario",
+        "activa": true,
+        "nombre": {
+          "es": "Dormir",
+          "gl": "Durmir",
+          "en": "Bedtime"
+        },
+        "clase": "descanso",
+        "dias": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "empieza": "21:30",
+        "termina": "07:30",
+        "permitidas": []
+      }
+    },
+    {
+      "collection": "reglas",
+      "data": {
+        "hijo": {
+          "$ref": "lua"
+        },
+        "tipo": "horario",
+        "activa": true,
+        "nombre": {
+          "es": "Clase",
+          "gl": "Clase",
+          "en": "Lessons"
+        },
+        "clase": "escuela",
+        "dias": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "empieza": "09:00",
+        "termina": "14:00",
+        "permitidas": [
+          "com.duolingo"
+        ]
+      }
+    },
+    {
+      "collection": "reglas",
+      "data": {
+        "dispositivo": {
+          "$ref": "tableta"
+        },
+        "tipo": "app",
+        "activa": true,
+        "paquete": "com.google.android.youtube",
+        "nombre": "YouTube",
+        "acceso": "bloqueada"
+      }
+    },
+    {
+      "collection": "reglas",
+      "data": {
+        "hijo": {
+          "$ref": "brais"
+        },
+        "tipo": "total",
+        "activa": true,
+        "laborable": 90,
+        "finde": 150
+      }
+    },
+    {
+      "collection": "reglas",
+      "data": {
+        "hijo": {
+          "$ref": "brais"
+        },
+        "tipo": "app",
+        "activa": true,
+        "paquete": "com.example.bloques",
+        "nombre": "Bloques",
+        "acceso": "permitida"
+      }
+    },
+    {
+      "collection": "reglas",
+      "data": {
+        "hijo": {
+          "$ref": "brais"
+        },
+        "tipo": "limite",
+        "activa": true,
+        "paquete": "com.example.bloques",
+        "nombre": "Bloques",
+        "laborable": 30,
+        "finde": 60
+      }
+    },
+    {
+      "collection": "estados",
+      "data": {
+        "dispositivo": {
+          "$ref": "movil"
+        },
+        "vistoEn": {
+          "$hours": 0
+        },
+        "versionApp": "1.0.0",
+        "android": "15",
+        "modelo": {
+          "es": "Modelo de ejemplo",
+          "gl": "Modelo de exemplo",
+          "en": "Sample model"
+        },
+        "zonaHoraria": "Europe/Madrid",
+        "bateria": 78,
+        "cargando": false,
+        "red": "wifi",
+        "permisos": {
+          "propietario": "ok",
+          "uso": "ok",
+          "notificaciones": "ok",
+          "bateria": "ok",
+          "ubicacion": "no_disponible"
+        },
+        "pantalla": {
+          "modo": "libre"
+        },
+        "tiempo": {
+          "dia": {
+            "$day": 0
+          },
+          "usado": 4800,
+          "limite": 7200,
+          "extra": 0
+        },
+        "aplicado": {
+          "reglas": {},
+          "solicitudes": []
+        },
+        "errores": []
+      }
+    },
+    {
+      "collection": "estados",
+      "data": {
+        "dispositivo": {
+          "$ref": "tableta"
+        },
+        "vistoEn": {
+          "$hours": 0
+        },
+        "versionApp": "1.0.0",
+        "android": "15",
+        "modelo": {
+          "es": "Modelo de ejemplo",
+          "gl": "Modelo de exemplo",
+          "en": "Sample model"
+        },
+        "zonaHoraria": "Europe/Madrid",
+        "bateria": 54,
+        "cargando": false,
+        "red": "wifi",
+        "permisos": {
+          "propietario": "ok",
+          "uso": "falta",
+          "notificaciones": "ok",
+          "bateria": "ok",
+          "ubicacion": "no_disponible"
+        },
+        "pantalla": {
+          "modo": "libre"
+        },
+        "tiempo": {
+          "dia": {
+            "$day": 0
+          },
+          "usado": 2100,
+          "limite": 7200,
+          "extra": 0
+        },
+        "aplicado": {
+          "reglas": {},
+          "solicitudes": []
+        },
+        "errores": []
+      }
+    },
+    {
+      "collection": "estados",
+      "data": {
+        "dispositivo": {
+          "$ref": "brais1"
+        },
+        "vistoEn": {
+          "$hours": 0
+        },
+        "versionApp": "1.0.0",
+        "android": "15",
+        "modelo": {
+          "es": "Modelo de ejemplo",
+          "gl": "Modelo de exemplo",
+          "en": "Sample model"
+        },
+        "zonaHoraria": "Europe/Madrid",
+        "bateria": 41,
+        "cargando": false,
+        "red": "wifi",
+        "permisos": {
+          "propietario": "ok",
+          "uso": "ok",
+          "notificaciones": "ok",
+          "bateria": "ok",
+          "ubicacion": "no_disponible"
+        },
+        "bloqueo": {
+          "id": "muestra-1",
+          "estado": "aplicado",
+          "en": {
+            "$hours": -3
+          }
+        },
+        "pantalla": {
+          "modo": "orden"
+        },
+        "tiempo": {
+          "dia": {
+            "$day": 0
+          },
+          "usado": 5400,
+          "limite": 5400,
+          "extra": 0
+        },
+        "aplicado": {
+          "reglas": {},
+          "solicitudes": []
+        },
+        "errores": []
+      }
+    },
+    {
+      "collection": "inventarios",
+      "data": {
+        "dispositivo": {
+          "$ref": "movil"
+        },
+        "actualizadoEn": {
+          "$hours": 0
+        },
+        "apps": [
+          {
+            "paquete": "com.android.dialer",
+            "nombre": {
+              "es": "Teléfono",
+              "gl": "Teléfono",
+              "en": "Phone"
+            },
+            "sistema": true,
+            "esencial": true,
+            "pendiente": false
+          },
+          {
+            "paquete": "com.android.chrome",
+            "nombre": "Chrome",
+            "sistema": true,
+            "esencial": false,
+            "pendiente": false
+          },
+          {
+            "paquete": "com.google.android.youtube",
+            "nombre": "YouTube",
+            "sistema": false,
+            "esencial": false,
+            "pendiente": false
+          },
+          {
+            "paquete": "com.duolingo",
+            "nombre": "Duolingo",
+            "sistema": false,
+            "esencial": false,
+            "pendiente": false
+          },
+          {
+            "paquete": "com.whatsapp",
+            "nombre": "WhatsApp",
+            "sistema": false,
+            "esencial": false,
+            "pendiente": false
+          },
+          {
+            "paquete": "com.example.bloques",
+            "nombre": "Bloques",
+            "sistema": false,
+            "esencial": false,
+            "pendiente": false
+          },
+          {
+            "paquete": "com.example.videos",
+            "nombre": {
+              "es": "Vídeos cortos",
+              "gl": "Vídeos curtos",
+              "en": "Short videos"
+            },
+            "sistema": false,
+            "esencial": false,
+            "pendiente": true,
+            "instaladaEn": {
+              "$hours": -2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "collection": "inventarios",
+      "data": {
+        "dispositivo": {
+          "$ref": "tableta"
+        },
+        "actualizadoEn": {
+          "$hours": 0
+        },
+        "apps": [
+          {
+            "paquete": "com.android.dialer",
+            "nombre": {
+              "es": "Teléfono",
+              "gl": "Teléfono",
+              "en": "Phone"
+            },
+            "sistema": true,
+            "esencial": true,
+            "pendiente": false
+          },
+          {
+            "paquete": "com.android.chrome",
+            "nombre": "Chrome",
+            "sistema": true,
+            "esencial": false,
+            "pendiente": false
+          },
+          {
+            "paquete": "com.google.android.youtube",
+            "nombre": "YouTube",
+            "sistema": false,
+            "esencial": false,
+            "pendiente": false
+          },
+          {
+            "paquete": "com.duolingo",
+            "nombre": "Duolingo",
+            "sistema": false,
+            "esencial": false,
+            "pendiente": false
+          },
+          {
+            "paquete": "com.example.debuxo",
+            "nombre": {
+              "es": "Dibujo",
+              "gl": "Debuxo",
+              "en": "Drawing"
+            },
+            "sistema": false,
+            "esencial": false,
+            "pendiente": false
+          }
+        ]
+      }
+    },
+    {
+      "collection": "inventarios",
+      "data": {
+        "dispositivo": {
+          "$ref": "brais1"
+        },
+        "actualizadoEn": {
+          "$hours": 0
+        },
+        "apps": [
+          {
+            "paquete": "com.android.dialer",
+            "nombre": {
+              "es": "Teléfono",
+              "gl": "Teléfono",
+              "en": "Phone"
+            },
+            "sistema": true,
+            "esencial": true,
+            "pendiente": false
+          },
+          {
+            "paquete": "com.android.chrome",
+            "nombre": "Chrome",
+            "sistema": true,
+            "esencial": false,
+            "pendiente": false
+          },
+          {
+            "paquete": "com.google.android.youtube",
+            "nombre": "YouTube",
+            "sistema": false,
+            "esencial": false,
+            "pendiente": false
+          },
+          {
+            "paquete": "com.duolingo",
+            "nombre": "Duolingo",
+            "sistema": false,
+            "esencial": false,
+            "pendiente": false
+          },
+          {
+            "paquete": "com.example.bloques",
+            "nombre": "Bloques",
+            "sistema": false,
+            "esencial": false,
+            "pendiente": false
+          }
+        ]
+      }
+    },
+    {
+      "collection": "uso",
+      "data": {
+        "dispositivo": {
+          "$ref": "movil"
+        },
+        "dia": {
+          "$day": -6
+        },
+        "total": 5700,
+        "extra": 0,
+        "segundos": {
+          "com.google.android.youtube": 2565,
+          "com.android.chrome": 1140,
+          "com.example.bloques": 1425,
+          "com.duolingo": 570
+        }
+      }
+    },
+    {
+      "collection": "uso",
+      "data": {
+        "dispositivo": {
+          "$ref": "movil"
+        },
+        "dia": {
+          "$day": -5
+        },
+        "total": 6600,
+        "extra": 0,
+        "segundos": {
+          "com.google.android.youtube": 2970,
+          "com.android.chrome": 1320,
+          "com.example.bloques": 1650,
+          "com.duolingo": 660
+        }
+      }
+    },
+    {
+      "collection": "uso",
+      "data": {
+        "dispositivo": {
+          "$ref": "movil"
+        },
+        "dia": {
+          "$day": -4
+        },
+        "total": 4200,
+        "extra": 0,
+        "segundos": {
+          "com.google.android.youtube": 1890,
+          "com.android.chrome": 840,
+          "com.example.bloques": 1050,
+          "com.duolingo": 420
+        }
+      }
+    },
+    {
+      "collection": "uso",
+      "data": {
+        "dispositivo": {
+          "$ref": "movil"
+        },
+        "dia": {
+          "$day": -3
+        },
+        "total": 7500,
+        "extra": 0,
+        "segundos": {
+          "com.google.android.youtube": 3375,
+          "com.android.chrome": 1500,
+          "com.example.bloques": 1875,
+          "com.duolingo": 750
+        }
+      }
+    },
+    {
+      "collection": "uso",
+      "data": {
+        "dispositivo": {
+          "$ref": "movil"
+        },
+        "dia": {
+          "$day": -2
+        },
+        "total": 9000,
+        "extra": 0,
+        "segundos": {
+          "com.google.android.youtube": 4050,
+          "com.android.chrome": 1800,
+          "com.example.bloques": 2250,
+          "com.duolingo": 900
+        }
+      }
+    },
+    {
+      "collection": "uso",
+      "data": {
+        "dispositivo": {
+          "$ref": "movil"
+        },
+        "dia": {
+          "$day": -1
+        },
+        "total": 3600,
+        "extra": 0,
+        "segundos": {
+          "com.google.android.youtube": 1620,
+          "com.android.chrome": 720,
+          "com.example.bloques": 900,
+          "com.duolingo": 360
+        }
+      }
+    },
+    {
+      "collection": "uso",
+      "data": {
+        "dispositivo": {
+          "$ref": "movil"
+        },
+        "dia": {
+          "$day": 0
+        },
+        "total": 4800,
+        "extra": 0,
+        "segundos": {
+          "com.google.android.youtube": 2160,
+          "com.android.chrome": 960,
+          "com.example.bloques": 1200,
+          "com.duolingo": 480
+        }
+      }
+    },
+    {
+      "collection": "uso",
+      "data": {
+        "dispositivo": {
+          "$ref": "tableta"
+        },
+        "dia": {
+          "$day": -6
+        },
+        "total": 2400,
+        "extra": 0,
+        "segundos": {
+          "com.google.android.youtube": 1080,
+          "com.android.chrome": 480,
+          "com.example.debuxo": 600,
+          "com.duolingo": 240
+        }
+      }
+    },
+    {
+      "collection": "uso",
+      "data": {
+        "dispositivo": {
+          "$ref": "tableta"
+        },
+        "dia": {
+          "$day": -4
+        },
+        "total": 2100,
+        "extra": 0,
+        "segundos": {
+          "com.google.android.youtube": 945,
+          "com.android.chrome": 420,
+          "com.example.debuxo": 525,
+          "com.duolingo": 210
+        }
+      }
+    },
+    {
+      "collection": "uso",
+      "data": {
+        "dispositivo": {
+          "$ref": "tableta"
+        },
+        "dia": {
+          "$day": -3
+        },
+        "total": 1200,
+        "extra": 0,
+        "segundos": {
+          "com.google.android.youtube": 540,
+          "com.android.chrome": 240,
+          "com.example.debuxo": 300,
+          "com.duolingo": 120
+        }
+      }
+    },
+    {
+      "collection": "uso",
+      "data": {
+        "dispositivo": {
+          "$ref": "tableta"
+        },
+        "dia": {
+          "$day": -2
+        },
+        "total": 4500,
+        "extra": 0,
+        "segundos": {
+          "com.google.android.youtube": 2025,
+          "com.android.chrome": 900,
+          "com.example.debuxo": 1125,
+          "com.duolingo": 450
+        }
+      }
+    },
+    {
+      "collection": "uso",
+      "data": {
+        "dispositivo": {
+          "$ref": "tableta"
+        },
+        "dia": {
+          "$day": -1
+        },
+        "total": 3000,
+        "extra": 0,
+        "segundos": {
+          "com.google.android.youtube": 1350,
+          "com.android.chrome": 600,
+          "com.example.debuxo": 750,
+          "com.duolingo": 300
+        }
+      }
+    },
+    {
+      "collection": "uso",
+      "data": {
+        "dispositivo": {
+          "$ref": "tableta"
+        },
+        "dia": {
+          "$day": 0
+        },
+        "total": 2100,
+        "extra": 0,
+        "segundos": {
+          "com.google.android.youtube": 945,
+          "com.android.chrome": 420,
+          "com.example.debuxo": 525,
+          "com.duolingo": 210
+        }
+      }
+    },
+    {
+      "collection": "uso",
+      "data": {
+        "dispositivo": {
+          "$ref": "brais1"
+        },
+        "dia": {
+          "$day": -6
+        },
+        "total": 4800,
+        "extra": 0,
+        "segundos": {
+          "com.google.android.youtube": 2160,
+          "com.android.chrome": 960,
+          "com.example.bloques": 1200,
+          "com.duolingo": 480
+        }
+      }
+    },
+    {
+      "collection": "uso",
+      "data": {
+        "dispositivo": {
+          "$ref": "brais1"
+        },
+        "dia": {
+          "$day": -5
+        },
+        "total": 5400,
+        "extra": 0,
+        "segundos": {
+          "com.google.android.youtube": 2430,
+          "com.android.chrome": 1080,
+          "com.example.bloques": 1350,
+          "com.duolingo": 540
+        }
+      }
+    },
+    {
+      "collection": "uso",
+      "data": {
+        "dispositivo": {
+          "$ref": "brais1"
+        },
+        "dia": {
+          "$day": -4
+        },
+        "total": 5100,
+        "extra": 0,
+        "segundos": {
+          "com.google.android.youtube": 2295,
+          "com.android.chrome": 1020,
+          "com.example.bloques": 1275,
+          "com.duolingo": 510
+        }
+      }
+    },
+    {
+      "collection": "uso",
+      "data": {
+        "dispositivo": {
+          "$ref": "brais1"
+        },
+        "dia": {
+          "$day": -3
+        },
+        "total": 3600,
+        "extra": 0,
+        "segundos": {
+          "com.google.android.youtube": 1620,
+          "com.android.chrome": 720,
+          "com.example.bloques": 900,
+          "com.duolingo": 360
+        }
+      }
+    },
+    {
+      "collection": "uso",
+      "data": {
+        "dispositivo": {
+          "$ref": "brais1"
+        },
+        "dia": {
+          "$day": -2
+        },
+        "total": 7200,
+        "extra": 0,
+        "segundos": {
+          "com.google.android.youtube": 3240,
+          "com.android.chrome": 1440,
+          "com.example.bloques": 1800,
+          "com.duolingo": 720
+        }
+      }
+    },
+    {
+      "collection": "uso",
+      "data": {
+        "dispositivo": {
+          "$ref": "brais1"
+        },
+        "dia": {
+          "$day": -1
+        },
+        "total": 6000,
+        "extra": 0,
+        "segundos": {
+          "com.google.android.youtube": 2700,
+          "com.android.chrome": 1200,
+          "com.example.bloques": 1500,
+          "com.duolingo": 600
+        }
+      }
+    },
+    {
+      "collection": "uso",
+      "data": {
+        "dispositivo": {
+          "$ref": "brais1"
+        },
+        "dia": {
+          "$day": 0
+        },
+        "total": 5400,
+        "extra": 0,
+        "segundos": {
+          "com.google.android.youtube": 2430,
+          "com.android.chrome": 1080,
+          "com.example.bloques": 1350,
+          "com.duolingo": 540
+        }
+      }
+    },
+    {
+      "collection": "solicitudes",
+      "data": {
+        "dispositivo": {
+          "$ref": "movil"
+        },
+        "paquete": "com.google.android.youtube",
+        "nombre": "YouTube",
+        "minutos": 30,
+        "motivo": {
+          "es": "Me falta el final del vídeo",
+          "gl": "Fáltame o final do vídeo",
+          "en": "I just need the end of the video"
+        },
+        "pedidaEn": {
+          "$hours": -1
+        }
+      }
+    },
+    {
+      "collection": "solicitudes",
+      "data": {
+        "dispositivo": {
+          "$ref": "brais1"
+        },
+        "minutos": 15,
+        "motivo": {
+          "es": "Estoy acabando el trabajo de clase",
+          "gl": "Estou rematando o traballo de clase",
+          "en": "I am finishing my school work"
+        },
+        "pedidaEn": {
+          "$hours": -26
+        },
+        "estado": "aprobada",
+        "concedidos": 15,
+        "contestadaEn": {
+          "$hours": -25
+        }
+      }
+    },
+    {
+      "collection": "solicitudes",
+      "data": {
+        "dispositivo": {
+          "$ref": "movil"
+        },
+        "minutos": 60,
+        "pedidaEn": {
+          "$hours": -50
+        },
+        "estado": "rechazada",
+        "contestadaEn": {
+          "$hours": -49
+        }
+      }
+    },
+    {
+      "collection": "avisos",
+      "data": {
+        "dispositivo": {
+          "$ref": "movil"
+        },
+        "tipo": "app_nueva",
+        "ocurridoEn": {
+          "$hours": -2
+        },
+        "paquete": "com.example.videos",
+        "nombre": {
+          "es": "Vídeos cortos",
+          "gl": "Vídeos curtos",
+          "en": "Short videos"
+        }
+      }
+    },
+    {
+      "collection": "avisos",
+      "data": {
+        "dispositivo": {
+          "$ref": "brais1"
+        },
+        "tipo": "abierto_pin",
+        "ocurridoEn": {
+          "$hours": -20
+        },
+        "motivo": "descanso",
+        "duracion": "tiempo",
+        "minutos": 15
+      }
+    },
+    {
+      "collection": "avisos",
+      "data": {
+        "dispositivo": {
+          "$ref": "tableta"
+        },
+        "tipo": "permiso_uso",
+        "ocurridoEn": {
+          "$hours": -28
+        },
+        "leido": true
+      }
+    },
+    {
+      "collection": "avisos",
+      "data": {
+        "dispositivo": {
+          "$ref": "brais1"
+        },
+        "tipo": "pin_fallos",
+        "ocurridoEn": {
+          "$hours": -46
+        },
+        "leido": true
+      }
+    }
+  ]
+}
