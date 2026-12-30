@@ -1,0 +1,39 @@
+{
+  "name": "Banco de juegos",
+  "summary": "Banco de juegos",
+  "t": {
+    "c.results": "Resultados",
+    "f.game": "Juego",
+    "f.person": "Persona",
+    "f.name": "Nombre",
+    "f.won": "Ganada",
+    "f.drawn": "Empate",
+    "f.score": "Puntos",
+    "f.players": "Jugadores",
+    "f.date": "Fecha",
+    "f.room": "Sala",
+    "v.cards": "La baraja",
+    "v.board": "El tablero",
+    "g.high": "Carta alta",
+    "g.high.d": "Cada cual echa una carta y la más alta se lleva la baza.",
+    "g.frog": "Saltarrana",
+    "g.frog.d": "Mueve una ficha a la casilla de al lado y cómete a las del rival."
+  },
+  "ui": {
+    "demo.baraja": "La baraja",
+    "demo.baraja.l": "Nueve juegos de toda la vida, con quien tú quieras.",
+    "demo.tablero": "El tablero",
+    "demo.tablero.l": "Diez clásicos para jugar cara a cara desde cualquier sitio.",
+    "demo.bazas": "Bazas",
+    "demo.comodin": "Con comodín",
+    "demo.comodin.a": "El comodín gana a cualquier carta.",
+    "demo.reglas": "## El objetivo\nLlevarte más bazas que nadie.\n## Tu turno\n- Toca una carta para levantarla y tócala otra vez para jugarla, o arrástrala a la mesa.\n- Gana la carta **más alta**. El as vale más que el rey.",
+    "demo.echa": "Echa una carta",
+    "demo.motivo": "Más bazas que nadie.",
+    "demo.baza": "¡Baza!",
+    "demo.casilla": "Casilla {n}",
+    "demo.ficha": "ficha de {nombre}",
+    "demo.captura": "Se ha quedado con todas las fichas.",
+    "demo.parejas": "Por parejas"
+  }
+}

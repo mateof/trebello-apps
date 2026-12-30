@@ -1,0 +1,45 @@
+{
+  "collections": {
+    "resultados": {
+      "label": "%{c.results}",
+      "fields": {
+        "juego": { "type": "string", "label": "%{f.game}" },
+        "persona": { "type": "string", "label": "%{f.person}" },
+        "nombre": { "type": "string", "label": "%{f.name}" },
+        "ganada": { "type": "boolean", "label": "%{f.won}" },
+        "empate": { "type": "boolean", "label": "%{f.drawn}" },
+        "puntos": { "type": "integer", "label": "%{f.score}" },
+        "jugadores": { "type": "integer", "label": "%{f.players}" },
+        "fecha": { "type": "datetime", "label": "%{f.date}" },
+        "sala": { "type": "string", "label": "%{f.room}" }
+      }
+    }
+  },
+  "views": [
+    { "id": "cartas", "type": "custom", "label": "%{v.cards}", "module": "inicio-cartas", "include": ["nucleo", "efectos", "baraja", "portadas-baraja", "mesa-estilos", "mesa", "juego-cartaalta"] },
+    { "id": "tablero", "type": "custom", "label": "%{v.board}", "module": "inicio-tablero", "include": ["nucleo", "efectos", "portadas-tablero", "mesa-estilos", "mesa", "juego-saltarana"] }
+  ],
+  "rooms": {
+    "guests": true,
+    "games": [
+      { "id": "cartaalta", "name": "%{g.high}", "description": "%{g.high.d}", "icon": "spade", "module": "reglas-cartaalta", "minPlayers": 2, "maxPlayers": 8, "turnSeconds": [30, 0, 60], "spectators": true },
+      { "id": "saltarana", "name": "%{g.frog}", "description": "%{g.frog.d}", "icon": "grid-2x2", "module": "reglas-saltarana", "minPlayers": 2, "maxPlayers": 2, "turnSeconds": [0, 30, 60], "spectators": true }
+    ],
+    "results": { "collection": "resultados", "fields": { "game": "juego", "person": "persona", "name": "nombre", "won": "ganada", "drawn": "empate", "score": "puntos", "players": "jugadores", "finishedAt": "fecha", "room": "sala" } }
+  },
+  "code": [
+    { "id": "nucleo", "name": "nucleo", "file": "shared:juegos/nucleo.js", "strings": ["shared:juegos/i18n"] },
+    { "id": "efectos", "name": "efectos", "file": "shared:juegos/efectos.js" },
+    { "id": "baraja", "name": "baraja", "file": "shared:juegos/baraja.js" },
+    { "id": "portadas-baraja", "name": "portadas", "file": "shared:juegos/portadas-baraja.js" },
+    { "id": "portadas-tablero", "name": "portadas", "file": "shared:juegos/portadas-tablero.js" },
+    { "id": "mesa-estilos", "name": "estilos", "file": "shared:juegos/mesa-estilos.js" },
+    { "id": "mesa", "name": "mesa", "file": "shared:juegos/mesa.js" },
+    { "id": "juego-cartaalta", "name": "cartaalta", "file": "code/juego-cartaalta.js" },
+    { "id": "juego-saltarana", "name": "saltarana", "file": "code/juego-saltarana.js" },
+    { "id": "inicio-cartas", "name": "cartas", "file": "code/inicio-cartas.js" },
+    { "id": "inicio-tablero", "name": "tablero", "file": "code/inicio-tablero.js" },
+    { "id": "reglas-cartaalta", "name": "reglas", "file": "code/reglas-cartaalta.js" },
+    { "id": "reglas-saltarana", "name": "reglas", "file": "code/reglas-saltarana.js" }
+  ]
+}

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Banco de juegos</title>
+<style>
+:root{color-scheme:light dark}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.4 system-ui,sans-serif;background:light-dark(#dfe2ea,#0c0b11);color:light-dark(#222,#eee)}
+form{display:flex;flex-wrap:wrap;gap:.6rem;padding:.7rem;align-items:end;background:light-dark(#fff,#1b1924)}
+form label{display:flex;flex-direction:column;font-size:12px;gap:2px}
+form :is(select,input,button){font:inherit;padding:.35rem .5rem}
+main{display:flex;flex-wrap:wrap;gap:16px;padding:16px}
+.marco{position:relative;overflow:hidden;border-radius:18px;background:light-dark(#f8f7fb,#15131c);box-shadow:0 10px 30px #0004;resize:both}
+.rollo{position:absolute;inset:0;overflow:auto;padding:12px}
+.marco header{position:absolute;inset:0 0 auto;height:var(--cab,0px);background:light-dark(#fff,#221f2e);z-index:2;display:grid;place-items:center;overflow:hidden}
+iframe{display:block;width:100%;border:0;height:600px}
+.plena .rollo{overflow:hidden;padding:0}
+.plena iframe{position:absolute;inset:0;height:100%!important}
+.marco nav{position:absolute;inset:auto 0 0;height:var(--pie,0px);background:light-dark(#fff,#221f2e);z-index:2}
+.panel{--cab:57px;--pie:62px}
+.panel .rollo{padding:calc(var(--cab) + 180px) 31px calc(var(--pie) + 60px)}
+.plena nav,.plena header{display:none}
+.cerrar{display:none;position:absolute;top:12px;right:12px;z-index:5;align-items:center;gap:6.4px;min-height:44px;min-width:44px;padding:0 14.4px;border-radius:999px;border:1px solid #fff4;background:#1b1826c8;color:#fff;font:500 14px/1 'Inter Variable',Inter,ui-sans-serif,system-ui,sans-serif}
+.plena .cerrar{display:inline-flex}
+body.solo form{display:none}
+body.solo main{padding:0}
+body.solo .marco{width:100vw!important;height:100vh!important;border-radius:0;resize:none}
+</style>
+</head>
+<body>
+<form></form>
+<main></main>
+<dialog id="invitacion"><p></p><button type="button" onclick="this.closest('dialog').close()">Cerrar</button></dialog>
+<script type="module">
+const datos = new URLSearchParams(location.search);
+const valor = (clave, base) => datos.get(clave) ?? base;
+const info = await (await fetch(`/info?${datos}`)).json();
+const formulario = document.querySelector('form');
+const campos = [
+  ['app', 'App', info.apps], ['vista', 'Vista', info.vistas], ['juego', 'Juego', ['', ...info.juegos]], ['asientos', 'Asientos', ['', '2', '3', '4', '5', '6', '7', '8']], ['paneles', 'Paneles', ['1', '2', '3', '4', '5', '6']],
+  ['fase', 'Empezar en', ['salon', 'espera', 'partida']], ['tema', 'Tema', ['claro', 'oscuro']], ['idioma', 'Idioma', ['es', 'gl', 'en']], ['tam', 'Pantalla', ['360x640', '390x844', '844x390', '1280x800']], ['ritmo', 'Bots (ms)', ['900', '300', '100', '2500']], ['semilla', 'Semilla', ['', '1', '2', '3', '7']], ['invitado', 'Invitados', ['', '1']],
+];
+for (const [clave, rotulo, valores] of campos) {
+  const lista = document.createElement('select');
+  lista.name = clave;
+  for (const uno of valores) lista.append(new Option(uno || 'auto', uno, false, uno === valor(clave, info.valores[clave] ?? valores[0])));
+  const etiqueta = document.createElement('label');
+  etiqueta.append(rotulo, lista);
+  formulario.append(etiqueta);
+}
+const boton = document.createElement('button');
+boton.textContent = 'Abrir';
+formulario.append(boton);
+if (valor('solo')) document.body.classList.add('solo');
+
+const [ancho, alto] = valor('tam', '360x640').split('x').map(Number);
+const paneles = Number(valor('paneles', '1'));
+await fetch(`/preparar?${datos}`, { method: 'POST' });
+const marcos = new Map();
+for (let i = 1; i <= paneles; i += 1) {
+  const persona = `p${i}`;
+  const marco = document.createElement('section');
+  marco.className = 'marco';
+  marco.style.cssText = `width:${ancho}px;height:${alto}px`;
+  const rollo = document.createElement('div');
+  rollo.className = 'rollo';
+  const vista = document.createElement('iframe');
+  const parametros = new URLSearchParams(datos);
+  parametros.set('persona', persona);
+  if (info.codigo && valor('fase', 'salon') !== 'salon') parametros.set('room', info.codigo);
+  vista.title = persona;
+  vista.src = `/jugador?${parametros}`;
+  const cerrar = document.createElement('button');
+  cerrar.className = 'cerrar';
+  cerrar.type = 'button';
+  cerrar.innerHTML = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg><span></span>';
+  cerrar.lastChild.textContent = { gl: 'Pechar', en: 'Close' }[datos.get('idioma')] ?? 'Cerrar';
+  if (valor('aislado')) vista.setAttribute('sandbox', 'allow-scripts');
+  rollo.append(vista);
+  marco.append(rollo, cerrar);
+  if (valor('panel')) {
+    marco.classList.add('panel');
+    marco.append(document.createElement('header'), document.createElement('nav'));
+  }
+  document.querySelector('main').append(marco);
+  const mide = (barra) => marco.querySelector(barra)?.offsetHeight ?? 0;
+  const contar = () => {
+    const plena = marco.classList.contains('plena');
+    const caja = vista.getBoundingClientRect();
+    const borde = marco.getBoundingClientRect();
+    vista.contentWindow?.postMessage({ tipo: 'vista', vista: { top: plena ? 0 : caja.top - borde.top, left: 0, width: caja.width, height: caja.height, viewWidth: borde.width, viewHeight: borde.height, insetTop: plena ? 0 : mide('header'), insetBottom: plena ? 0 : mide('nav'), scrollTop: rollo.scrollTop, overlay: plena } }, '*');
+  };
+  cerrar.onclick = () => {
+    marco.classList.remove('plena');
+    vista.contentWindow.postMessage({ tipo: 'fuera' }, '*');
+    contar();
+  };
+  rollo.addEventListener('scroll', contar);
+  new ResizeObserver(contar).observe(vista);
+  new ResizeObserver(contar).observe(marco);
+  marcos.set(persona, { marco, vista, contar });
+}
+window.addEventListener('message', ({ data }) => {
+  if (!data?.banco) return;
+  const { marco, vista, contar } = marcos.get(data.persona);
+  if (data.tipo === 'alto') vista.style.height = `${data.alto}px`;
+  if (data.tipo === 'invitar') {
+    const anfitrion = document.querySelector('#invitacion');
+    anfitrion.querySelector('p').textContent = `trebello.rooms.invite('${data.code}')`;
+    anfitrion.onclose = () => vista.contentWindow.postMessage({ tipo: 'invitado' }, '*');
+    anfitrion.showModal();
+  }
+  if (data.tipo === 'plena') marco.classList.toggle('plena', data.abrir);
+  contar();
+});
+</script>
+</body>
+</html>

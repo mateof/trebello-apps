@@ -16,9 +16,24 @@ You need Trebello 0.5.0 or later.
 
 The catalogue fingerprint is `A120 5F8D B4B2 2717 6774 BD28 A139 3BB4`: it must match the one Trebello shows when you add it.
 
+## Online games
+
+Two of the apps are for several people playing at once, each on their phone or computer. They need **Trebello 0.35.0 or later**: the catalogue does not let an earlier version install them.
+
+| App | Games and people |
+|---|---|
+| Spanish cards | Brisca (2 to 4), tute (2 or 4), subastado (3 or 4), mus (2 or 4), escoba (2 to 4), chinchón (2 to 6), cinquillo (2 to 6), seven and a half (2 to 8) and pocha (3 to 6) |
+| Board games | Chess, draughts, sea battle, four in a row, reversi, backgammon and nine men's morris (2), parchís and dominoes (2 to 4) and the game of the goose (2 to 6) |
+
+- **Tables**: a quick game with whoever is waiting, or your own table, public or private, with its rules and time per turn. People join with a code, a QR or a link. With four people, brisca, tute, subastado, mus, escoba, dominoes and parchís can be played in pairs.
+- **Guests**: a guest link lets someone play without an account, with just a name.
+- **Watch only**: people who are not playing can follow the game without seeing anyone's cards or ships.
+- **How to play**: every game has an illustrated guide and its full rules.
+- **Ranking**: it adds up the games between people with an account. Games with guests do not count.
+
 ## Layout
 
-Each app lives in `apps/<id>/` with `app.json` (id, version, minimum Trebello, icon, colour, category), `definition.json` with translatable `%{key}` texts, optional `rules.json` (notice rules) and `code/*.js`, and one `i18n/<language>.json` per language. The optional `agent` in `definition.json` is the app's assistant: English `instructions` for the model, and a description and skills whose texts are `%{agent.*}` keys translated in every language. `tools/` checks, builds and signs without dependencies. `TREBELLO_DIR=../Trebello npm test` runs the Playwright tests of every app against a throwaway in-memory Trebello (`npm run test:app -- <id>` for one app). See the Spanish [README](README.md) for the details and [CONTRIBUTING.md](CONTRIBUTING.md) to propose an app.
+Each app lives in `apps/<id>/` with `app.json` (id, version, minimum Trebello, icon, colour, category), `definition.json` with translatable `%{key}` texts, optional `rules.json` (notice rules) and `code/*.js`, and one `i18n/<language>.json` per language. The optional `agent` in `definition.json` is the app's assistant: English `instructions` for the model, and a description and skills whose texts are `%{agent.*}` keys translated in every language. A module can come from `shared/` (`"file": "shared:juegos/mesa.js"`): it is copied into every app that uses it, so it counts towards the size of the app, and changing it means raising the version of those apps. A module takes up to 128 KiB, an app up to 30 modules and 864 KiB of code, and its definition 896 KiB. The multiplayer games build on `shared/juegos` (its [guide](shared/juegos/LEEME.md) is in Spanish), and `npm run juegos` opens a test bench for them without Trebello. `tools/` checks, builds and signs without dependencies. `TREBELLO_DIR=../Trebello npm test` runs the Playwright tests of every app against a throwaway in-memory Trebello (`npm run test:app -- <id>` for one app). See the Spanish [README](README.md) for the details and [CONTRIBUTING.md](CONTRIBUTING.md) to propose an app.
 
 ## Your own catalogue
 

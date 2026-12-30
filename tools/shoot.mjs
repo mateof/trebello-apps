@@ -1,9 +1,12 @@
 import { existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { fotografiarSala } from './juegos-capturas.mjs';
 import { appIds, loadApp } from './source.mjs';
 import { installFromCatalog, seedSample, setupOwner } from './trebello.mjs';
 
+const QUALITY = 78;
+const UNDER_HEADER = 76;
 const [base, code, locale, ...only] = process.argv.slice(2);
 if (!base || !code || !locale) {
   console.error('Usage: PLAYWRIGHT_CORE=<path to playwright-core> CHROME_EXE=<chrome> node tools/shoot.mjs <trebello url> <setup code> <es|gl|en> [app ids]');
@@ -40,16 +43,25 @@ for (const { id, slug, sample, dir } of installed) {
   const folder = join(dir, 'screenshots', locale);
   if (existsSync(folder)) for (const name of readdirSync(folder)) rmSync(join(folder, name));
   mkdirSync(folder, { recursive: true });
-  let n = 1;
-  for (const view of sample.shots ?? []) {
-    await page.goto(`${base}/a/${slug}/${view}`);
-    await page.waitForLoadState('networkidle');
-    if (await page.locator('iframe').count()) await page.waitForTimeout(2500);
-    await page.waitForTimeout(1200);
-    const file = join(folder, `${String(n).padStart(2, '0')}-${view}.jpg`);
-    await page.screenshot({ path: file, type: 'jpeg', quality: 78 });
+  for (const [i, shot] of (sample.shots ?? []).entries()) {
+    const { name, view = name, tab, room } = typeof shot === 'string' ? { name: shot } : shot;
+    const file = join(folder, `${String(i + 1).padStart(2, '0')}-${name}.jpg`);
+    if (room) await fotografiarSala(page, { app: id, locale, room, file, quality: QUALITY });
+    else {
+      await page.goto(`${base}/a/${slug}/${view}`);
+      await page.waitForLoadState('networkidle');
+      if (await page.locator('iframe').count()) await page.waitForTimeout(2500);
+      if (tab) {
+        const strip = page.frameLocator('iframe[title]').first().getByRole('tab').nth(tab - 1);
+        await strip.tap();
+        await page.waitForTimeout(800);
+        const { y } = await strip.boundingBox();
+        await page.evaluate((top) => window.scrollBy(0, top), y - UNDER_HEADER);
+      }
+      await page.waitForTimeout(1200);
+      await page.screenshot({ path: file, type: 'jpeg', quality: QUALITY });
+    }
     console.log(`${id} ${locale} ${file}`);
-    n += 1;
   }
 }
 await browser.close();

@@ -1,0 +1,234 @@
+# Juegos: armazón compartido
+
+Lo que comparten las apps de juegos multijugador: salón, sala de espera, partida, final, clasificación, efectos, sonidos, baraja y portadas. Cada juego solo escribe su tablero o su mesa, como un **complemento**. Las reglas viven en el servidor y no se tocan desde aquí.
+
+| Módulo | Da | Para |
+| --- | --- | --- |
+| `nucleo.js` | `Nucleo` | nodos sin HTML a mano, textos, hojas, avisos, arrastrar, tocar, teclado |
+| `efectos.js` | `Sonido`, `Efectos` | sonidos sintetizados, vibración, movimiento, partículas, dado, cola |
+| `baraja.js` | `Baraja` | las 48 cartas y los dos comodines en SVG, la mano y el mazo |
+| `portadas-baraja.js`, `portadas-tablero.js` | `PortadasBaraja`, `PortadasTablero` | portada y color de cada juego |
+| `mesa-estilos.js`, `mesa.js` | `Mesa` | todas las pantallas y el contrato del complemento |
+| `guia.js` | `Guia` | la guía ilustrada «Cómo se juega»: pasos con escena, reglas y opciones de la mesa |
+| `i18n/` | textos `m.*`, `b.*` y `g.*` | los tres idiomas |
+
+## Montar una app
+
+Los módulos se incluyen en este orden, y todos comparten el mismo ámbito: no repitas nombres de primer nivel entre complementos (envuelve el tuyo en `{ }` o en una función).
+
+```json
+{ "id": "nucleo", "name": "nucleo", "file": "shared:juegos/nucleo.js", "strings": ["shared:juegos/i18n"] }
+```
+
+`nucleo` va siempre el primero: con `strings` recibe los textos compartidos y encima los de `ui` de la app, en la constante `T`. La vista incluye `nucleo`, `efectos`, `baraja` (solo cartas), la portada que toque, `mesa-estilos`, `guia`, `mesa`, un módulo por juego y, al final, `guias` con las guías de la app.
+
+`guia` lleva `"strings": "guia."`: los textos de `ui` que empiezan por ese prefijo viajan en su módulo y no en `nucleo`, y se añaden a la misma `T`. Así ninguno se acerca a los 128 KiB por módulo. Su módulo principal hace:
+
+```js
+await Mesa.iniciar({ tema: 'baraja', titulo: T['app.titulo'], lema: T['app.lema'] });
+```
+
+`tema` es `baraja` (tapete) o `tablero` (madera). También admite `antihorario` (por defecto, solo en `baraja`), `color`, `adorno` (función que devuelve un nodo para la cabecera) y `resultados` (nombre de la colección, `resultados`). Esa colección lleva `juego`, `persona`, `nombre`, `ganada`, `empate`, `puntos`, `jugadores`, `fecha` y `sala`. `demo/` es una app completa y pequeña de la que copiar.
+
+## El complemento
+
+```js
+Mesa.registrar('brisca', {
+  color: '#1e7a5a',
+  portada: () => '<g>…</g>',
+  reglas: T['brisca.reglas'],
+  opciones: [
+    { id: 'puntos', tipo: 'eleccion', etiqueta: T['…'], valores: [{ valor: 3, etiqueta: '3' }], inicial: 3 },
+    { id: 'parejas', tipo: 'interruptor', etiqueta: T['…'], ayuda: T['…'], inicial: false, si: (opciones, asientos) => asientos === 4 },
+  ],
+  equipos: (asiento, asientos, opciones) => (asientos === 4 ? asiento % 2 : null),
+  motivos: { capote: T['…'] },
+  errores: { palo: T['…'] },
+  estado: (foto, api) => '',
+  montar(raiz, api) {
+    return { pintar(foto, eventos, { salto, entrada }) {}, redimensionar() {}, destruir() {} };
+  },
+});
+```
+
+Todo es opcional menos `montar`. El `id` es el del juego en `definition.json`: solo salen en el salón los juegos registrados.
+
+- `color` y `portada` salen de `portadas-*.js` si no los das. La portada es el interior de un SVG de 300 × 400.
+- `reglas` es texto con `## `, `- ` y `**negrita**`, o una función que devuelve un nodo. Solo se ve si el juego no tiene guía.
+- `equipos` da el número de equipo (0, 1…) o `null`. Con él, la espera enseña las parejas y la partida marca a los tuyos con círculo y a los rivales con cuadrado y letra. Tiene que coincidir con los equipos de las reglas.
+- `motivos` traduce `result.reason`. Cada valor es un texto o una función `(foto) => texto`, para cuando depende de las opciones (a un juego, al mejor de 3). `errores` traduce el motivo de una jugada ilegal.
+- `estado` cambia la frase de la barra; si devuelve vacío, sale «Te toca» o «Turno de…».
+- `menu(api)` devuelve entradas `{ icono, etiqueta, alPulsar }` para el menú de la mesa mientras se juega.
+- `menosEsMejor`, `antihorario` y `sinRotulo` ajustan el marcador, el sentido y el nombre grabado en la mesa.
+
+### Pintar
+
+`foto` es la foto de la sala (`snapshot`) y `foto.view`, lo que ves tú. `pintar` puede ser asíncrona: la siguiente foto espera a que acabe, así que las animaciones no se pisan.
+
+1. **Pinta siempre desde la foto.** Los eventos solo sirven para animar. Al volver de un corte, al entrar a mirar o cuando se acumulan fotos (`salto`), `eventos` llega vacío y el resultado tiene que ser el mismo.
+2. **`entrada`** es verdadero en la primera pintura de una partida recién empezada. Quien llena una mesa rápida la recibe ya empezada y sin eventos: anima el reparto con `entrada` y no dependas del evento.
+3. Si llegan muchas fotos, la cola acelera las animaciones y luego salta a la última. Una pintura que pasa de 5 segundos se da por terminada.
+4. No guardes en el DOM nada que la persona no deba saber. Las cartas ocultas llegan como `null` y se dibujan con `Baraja.dorso()`.
+5. Los nombres y el chat son de otras personas: usa `api.el`, que mete texto. Nada de `innerHTML` con datos.
+
+### `api`
+
+| | |
+| --- | --- |
+| `yo`, `asientos`, `foto`, `meToca` | tu asiento (`null` si miras), cuántos hay, la foto actual, si te toca |
+| `nombre(i)`, `color(i)`, `relativo(i)`, `lugar(i)` | nombre, color, puesto desde ti y lado (`abajo`, `izquierda`, `arriba`, `derecha`) |
+| `bando(i)`, `esPareja(i)` | equipo de un asiento y si va contigo |
+| `avatar(i)` | nodo de su cara: origen o destino de vuelos |
+| `marcas(i, { cartas, puntos, texto, nodo })` | fichas pequeñas bajo el nombre |
+| `globo(i, mensaje, ms)`, `cinta(mensaje, { ms })` | bocadillo («¡Envido!») y cartel en el centro |
+| `actuar(accion)` | manda la jugada; enseña el error y devuelve `false` si no vale |
+| `acciones([{ id, etiqueta, icono, primaria, peligro, inactiva, alPulsar }])` | botones de abajo; con `[]` se quitan |
+| `elegir({ titulo, opciones: [{ valor, etiqueta, detalle, dibujo, inactiva }], obligatorio })` | hoja para elegir (promoción, palo); devuelve el valor |
+| `confirmar({ titulo, detalle, aceptar, peligro })`, `hoja({ titulo, contenido, acciones })` | diálogos |
+| `estado(mensaje)`, `anunciar(mensaje, urgente)` | frase de la barra y aviso para lectores de pantalla |
+| `restante()`, `ahora()` | milisegundos que quedan y hora del servidor |
+| `jugadas`, `arrastrar`, `flechas`, `lupa` | entrada (abajo) |
+| `fx`, `sonar(nombre)`, `vibrar(pulso)` | efectos |
+| `el`, `svg`, `icono`, `dibujo`, `texto`, `cuantos` | nodos y textos; `dibujo` solo con SVG tuyo |
+
+### Lo que ya hace la mesa
+
+Ningún complemento tiene que ocuparse de esto:
+
+- **Cambiar sillas.** En la espera, el anfitrión toca a una persona y después otra silla, ocupada o libre, y las dos se cambian (`room.swap`). Así se eligen las parejas con la mesa llena. Tu asiento puede ser otro al empezar: usa `api.yo`, que se calcula al montar la partida, y no guardes asientos de antes.
+- **Quien mira.** El anfitrión ve la lista y puede echar a alguien, también con la partida en marcha. No uses `foto.watchers` en un complemento: solo lo recibe el anfitrión.
+- **El código cambia** cada vez que se echa a alguien. La mesa pinta y comparte siempre el de la última foto. Si enseñas el código, léelo de `api.foto.code` cada vez.
+- **Invitar.** La hoja enseña el código y pide a Trebello su diálogo con `trebello.rooms.invite(code)`. El enlace y el QR los pone Trebello: la app nunca los ve.
+- **Solo mirar.** Quien no puede jugar pero sí mirar entra a mirar con cualquier código o enlace.
+- **Nombre del invitado.** Se guarda en `prefs`. Si no se puede guardar, se juega igual, y al recargar vuelve a su silla sin preguntar porque se busca entre sus mesas (`rooms.list({ scope: 'mine' })`).
+- **Clasificación.** Suma por persona en dos consultas, porque Trebello agrupa por 2 campos y da 200 grupos como mucho. Si la respuesta viene cortada, sigue desde la última persona. Si falla, lo dice y deja reintentar.
+- **Invitados.** Si hay alguno sentado, la espera avisa de que esa partida no cuenta para la clasificación. Un resultado puede tardar hasta un minuto, y mientras tanto la clasificación lo dice.
+- **Cómo se juega.** Si el juego tiene guía, se abre desde su ficha en el salón, la espera y el menú de la partida. En la primera espera de cada juego sale una invitación que se puede cerrar y no vuelve. La partida sigue debajo: si te toca con la guía abierta, lo dice dentro.
+- **Pantalla completa.** Al empezar en un móvil se ofrece en la barra, una vez por visita y tres como mucho.
+- **Servidor ocupado.** `api.actuar` repite una vez la jugada si el servidor contesta `rules_busy`, y luego enseña el error.
+
+## Pensado para el móvil
+
+El diseño principal es 360 × 640 en vertical y con una mano. La partida cabe entera sin desplazar. `raiz` (`.mz-escena`) es un contenedor de tamaño: mide con `cqw` y `cqh`, nunca con `vw`, y todo se adapta solo al girar.
+
+- Un tablero ocupa el ancho: `width:min(96cqw,96cqh);aspect-ratio:1`.
+- Objetivos de 44 px. Con casillas más pequeñas usa las ayudas de precisión.
+- Nada depende de pasar el ratón ni de un doble toque.
+- El color nunca es la única señal: añade forma, letra o dibujo.
+- El SDK trae `button:hover` y gana a una sola clase. En casillas que sean `button` usa dos: `.ax .ax-casilla`.
+- Prefija tus clases con el juego (`.ax-`, `.br-`) y mete el estilo con `Nucleo.estilo('ax-estilo', css)`.
+
+### Tableros
+
+Cada casilla lleva `data-casilla`, cada ficha `data-pieza`, y para animarlas `data-fx` con un nombre estable.
+
+```js
+const jugadas = api.jugadas(tablero, {
+  puede: (pieza) => api.meToca,
+  legales: (pieza) => ['e4', 'e5'],
+  alMover: (pieza, casilla) => api.actuar({ de, a: casilla }),
+});
+const pasos = api.flechas(tablero, '.ax-casilla');
+```
+
+`jugadas` da tocar y tocar, arrastrar, teclado y resaltado (`.fx-elegida`, `.fx-destino`, `.fx-encima`). Con casillas de menos de 44 px acepta el toque cercano a un destino, y al arrastrar con el dedo la ficha sube para que se vea. Llama a `pasos.repasar()` después de pintar y a `quitar()` de los dos en `destruir`.
+
+`api.lupa(tablero, { puede, alElegir: (casilla, nodo) => {} })` abre una lente al mantener o mover el dedo por un tablero de casillas pequeñas y elige al soltar. El rótulo sale de `data-rotulo`. Sirve para Hundir la flota o las damas de 10 × 10. Devuelve la función que la quita.
+
+### Cartas
+
+Los identificadores son los de las reglas: `o7`, `c12`, `e1`, `b3`, y `j1`, `j2` los comodines.
+
+```js
+const mano = Baraja.mano(abajo, { destinos: () => mesa, alJugar: (carta) => api.actuar({ type: 'play', card: carta }) });
+mano.pintar(foto.view.hand, { activa: api.meToca, legales: foto.view.legal });
+```
+
+Un toque levanta la carta y otro la juega; el segundo no cuenta si llega antes de 260 ms. Deslizar el dedo repasa la mano y subirlo la juega. Con `multiple: true` se eligen varias (`elegidas()`, `limpiar()`, `alCambiar`) y se confirma con `api.acciones`. Entran 12 cartas en una fila a 360 px; con más de 13 se pone en dos.
+
+`Baraja.carta(id, { boton, clave, tapada })`, `dorso({ clave })`, `descubrir(nodo, id)`, `tapar(nodo)`, `mazo(nodo)`, `simbolo(palo, tam)`, `nombre(id)` y `tintar('rojo' | 'azul' | 'verde' | 'tinta')`. El tamaño es la variable `--naipe`, que se pone en un contenedor.
+
+## Efectos
+
+- `fx.flip(raiz, cambiar, { entra, sale, arco, muelle, escalonado, alLlegar })`: cambias el DOM en `cambiar` y lo que lleve `data-fx` viaja de donde estaba a donde está. `entra` es de dónde sale lo nuevo (el mazo, un avatar) y `sale`, adónde va lo que desaparece.
+- `volar(nodo, desde, hasta)`, `voltear(nodo, cambiar)`, `aparecer`, `latir`, `sacudir`, `posar`, `brillar`, `destello`, `onda`, `contar(nodo, desde, hasta)`.
+- `particulas('polvo' | 'chispas' | 'agua' | 'fuego' | 'humo' | 'confeti', donde)` y `fiesta()`.
+- `dado({ tam, valor })` da `{ nodo, tirar(valor) }`: el valor lo decide siempre el servidor.
+- `pausa(ms)` respeta el ritmo de la cola. No uses `setTimeout` para encadenar animaciones.
+
+Muelles: `suave`, `vivo`, `rebote`. Con `prefers-reduced-motion` o la pestaña oculta todo llega a su estado final al momento, sin que hagas nada.
+
+Sonidos de `api.sonar`: `carta`, `voltear`, `coger`, `barajar`, `ficha`, `comer`, `dado`, `moneda`, `agua`, `explosion`, `error`, `listo`. El turno, la victoria, la derrota y el empate los pone la mesa. El botón de silencio calla también la vibración.
+
+## Escribir una guía
+
+El código de todas las guías de una app va en `code/guias.js` y los textos, en `ui` de cada idioma con el prefijo `guia.<juego>.`. Copia de `apps/tablero/code/guias.js` (ajedrez) o `apps/baraja/code/guias.js` (brisca). Cada afirmación sale de `REGLAS.md` y de `reglas-<juego>.js`, también los valores por defecto.
+
+```js
+Guia.registrar('brisca', {
+  pasos: [{ id: 'gana', escena: async (e) => {} }, { id: 'cambio', escena: cambio, si: (opciones, sillas) => opciones.swap !== 'none' }],
+  secciones: [{ id: 'objetivo' }, { id: 'puntuacion', piezas: { valores: () => Guia.cartas([{ carta: 'o1', valor: 11, pie: 'As' }]) } }],
+  mesa: [{ id: 'swap', inicial: 'seven_two', valores: ['none', 'seven', 'seven_two'] }],
+  asientos: [2, 3, 4],
+});
+```
+
+- `pasos`: de 4 a 7, cada uno con una idea. `si` lo quita cuando la variante no se juega.
+- `secciones`: usa los identificadores `objetivo`, `preparacion`, `turno`, `especiales`, `puntuacion`, `final` y `consejos`, que ya tienen icono y título. Para otras (`parejas`, `piezas`), pon `icono` y su título.
+- `mesa`: todas las opciones de las reglas, con su valor por defecto y todos sus valores. `si: (opciones, sillas)` esconde las que no existen con esas sillas. Marca sola la variante activa.
+- `asientos`: solo si el juego cambia según cuánta gente haya.
+- `tiempo`: `false` si el juego no usa el tiempo por turno, o una función de las opciones.
+- `fondo`: clase del fondo de las escenas. Sin ella, el color del juego.
+
+### Textos
+
+| Clave, tras `guia.<juego>.` | Qué es |
+| --- | --- |
+| `paso.<id>.titulo`, `paso.<id>` | encabezado de hasta unos 30 caracteres y una o dos frases, unos 170 caracteres |
+| `paso.<id>.escena` | texto alternativo: qué pasa en la escena, sin repetir la frase |
+| `<seccion>` y, si hace falta, `<seccion>.titulo` | texto con `- ` y `**negrita**`; una línea `[valores]` coloca ahí `piezas.valores()` |
+| `mesa.<opcion>`, `mesa.<opcion>.<valor>` | nombre de la opción y qué cambia con cada valor |
+| `mesa.asientos.<n>`, `mesa.tiempo` | cómo se juega con esa gente y qué pasa si se acaba el tiempo |
+| `r.<nombre>` | rótulos de las escenas, muy cortos; se leen con `e.texto` |
+
+### Escenas
+
+Una escena dibuja en un lienzo de 320 × 200 y las coordenadas son el **centro** de cada pieza. Lo que va antes del primer `await` es el cuadro inicial. Se repite sola mientras está a la vista. Con movimiento reducido la misma función da la imagen fija: todo llega a su sitio al momento y no hay esperas, así que lo que quites con `quita` no se ve. Usa `e.fija` cuando la imagen necesite algo distinto, por ejemplo flechas o dos ejemplos a la vez.
+
+| Ayuda | Qué hace |
+| --- | --- |
+| `pon(nodo, x, y, { ancho, alto, giro, escala, alfa, z })` | coloca cualquier nodo, por ejemplo una pieza de tu juego |
+| `carta(id, x, y, { ancho, giro, tapada })`, `descubre(nodo, id)` | carta de la baraja, y darle la vuelta |
+| `dado(valor, x, y, { tam })`, `await nodo.tira(cara)` | dado |
+| `rejilla(x, y, { columnas, filas, lado, colores })` | tablero; `centro(columna, fila)` da el sitio de una casilla |
+| `mueve(nodo, x, y, { ms, arco, alzar, giro, escala, flecha })` | mueve; también `mueve(nodo, { x, y }, opciones)`. `flecha: true` deja su recorrido en la imagen fija |
+| `arrastra(nodo, x, y)`, `toca(x, y)`, `sueltaDedo()` | la mano que señala |
+| `rotulo(texto, x, y, { tono })`, `flecha([x, y], [x, y], { tono, curva })` | tonos `claro`, `oro`, `bien`, `mal`, `tinta`. El rótulo se corre solo si no cabe junto al borde |
+| `luz`, `punto`, `aro` | casilla iluminada, destino posible, pieza rodeada |
+| `surge`, `quita`, `voltea`, `late`, `tiembla`, `pasa`, `confeti`, `espera(ms)` | efectos y pausas |
+
+Usa siempre `e.espera`, nunca `setTimeout`: así la escena se puede parar. Deja 1,3 s o más al final para leer el resultado, y que toda la escena dure entre 3 y 7 s. No guardes estado entre vueltas.
+
+Para las reglas completas: `Guia.lamina(escena, alt, { ancho, alto, pie })`, `Guia.laminas([{ escena, alt, pie }])` en cuadrícula, `Guia.cartas([{ carta, valor, pie }])` (o `dibujo` con un nodo propio) y `Guia.tabla({ titulo, columnas, filas })`. Las láminas son imágenes fijas.
+
+### Comprobarla
+
+Una guía no debería pasar de 15 KiB entre su código y los textos de un idioma: una app admite 864 KiB de código. Antes de dibujar algo propio, mira las ayudas que ya hay en `guias.js`.
+
+Quita el juego de `PENDING` en `tests/juegos-guias.spec.mjs`. Esas pruebas miran que no falte ningún texto en los tres idiomas, que las opciones y sus valores por defecto sean los de las reglas y que cada paso quepa a 360x640 y a 640x360 sin desplazarse.
+
+## Banco de pruebas
+
+```
+npm run juegos                    # la demo
+npm run juegos -- --app baraja    # una app del catálogo
+npm run juegos -- --puerto 5000
+```
+
+Abre varias personas en la misma página, contra unas salas simuladas que ejecutan las reglas de verdad y se portan como el servidor: salas privadas por defecto, códigos de error, manos ocultas, mesa rápida que empieza sola, revancha que vuelve a la espera si falta alguien, cambio de sillas, código nuevo al echar a alguien y resultados que no cuentan si hay invitados. Cada llamada a `records` y a `rooms` se revisa con los límites de Trebello, que están en `tools/juegos-contrato.mjs`. Con `TREBELLO_DIR` se revisan también con sus esquemas reales las llamadas y las respuestas, y una prueba compara las dos cosas. Si alguna no vale, `banco.cerrar()` falla y la prueba con él, aunque la app se calle el error.
+
+Los asientos sin panel los llevan jugadores automáticos, que solo existen aquí y hacen siempre jugadas legales.
+
+Se controla con la dirección: `app`, `vista`, `juego`, `asientos` (2 a 8), `paneles`, `fase` (`salon`, `espera`, `partida`), `tema` (`claro`, `oscuro`), `idioma`, `tam` (`360x640`), `ritmo` (milisegundos por jugada automática), `semilla`, `opciones` (JSON), `tiempo`, `invitado=1`, `mirar` (`1` o la persona que solo puede mirar, como `p8`), `prefs=no` (guardar preferencias falla), `llena=1`, `vacio=1`, `plena=no`, `panel=1` (cabecera, barra de abajo y márgenes como en Trebello), `aislado=1` (el marco en otro origen, como en Trebello), `mirones` (0 a 4 personas mirando), `retraso` (milisegundos hasta que sale el resultado, 3000 si no lo dices), `fallo` (código con el que falla la primera orden, por ejemplo `rules_busy`) y `solo=1` (sin controles, para capturas).
+
+`Banco`, en `tools/juegos-banco.mjs`, se usa también desde las pruebas: `tests/juegos.spec.mjs` tiene ejemplos con dedo, teclado y varios tamaños.

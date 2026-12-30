@@ -1,9 +1,9 @@
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { imageInfo } from './images.mjs';
-import { APP_ID, appIds, CATEGORIES, COLORS, ICON, LOCALES, loadApp, MODULE_BYTES, placeholders, readJson, SCREENSHOT_BYTES, SCREENSHOT_NAME, SCREENSHOTS_PER_LOCALE, screenshotsOf, SEMVER, TOTAL_CODE_BYTES, translate } from './source.mjs';
+import { APP_ID, appIds, CATEGORIES, COLORS, DEFINITION_BYTES, ICON, LOCALES, loadApp, MODULE_BYTES, MODULE_COUNT, modulePath, moduleSource, placeholders, readJson, SCREENSHOT_BYTES, SCREENSHOT_NAME, SCREENSHOTS_PER_LOCALE, screenshotsOf, SEMVER, sharedPaths, sharedTexts, TOTAL_CODE_BYTES, translate, uiTexts } from './source.mjs';
 
 const args = process.argv.slice(2);
 const base = args.includes('--base') ? args[args.indexOf('--base') + 1] : null;
@@ -87,20 +87,40 @@ for (const id of appIds()) {
   }
 
   let total = 0;
+  if ((definition.code ?? []).length > MODULE_COUNT) fail(where, `${definition.code.length} code modules; the limit is ${MODULE_COUNT}`);
   for (const module of definition.code ?? []) {
     if (!module.file) continue;
-    const path = join(entry.dir, module.file);
+    let path;
+    try {
+      path = modulePath(entry, module.file);
+    } catch (error) {
+      fail(where, error.message);
+      continue;
+    }
     if (!existsSync(path)) {
       fail(where, `${module.file} does not exist`);
       continue;
     }
-    const ui = Math.max(...locales.map((locale) => JSON.stringify(i18n[locale].ui ?? {}).length + 20));
-    const size = statSync(path).size + (module.strings ? ui : 0);
+    if (Array.isArray(module.strings)) {
+      const keysOf = (folder, locale) => textKeys(sharedTexts(folder, locale), `${folder}/${locale}.json`);
+      try {
+        for (const folder of module.strings) for (const locale of locales) if (keysOf(folder, locale) !== keysOf(folder, locales[0])) fail(where, `${folder}/${locale}.json has not the same texts as ${locales[0]}.json`);
+      } catch (error) {
+        fail(where, `${module.file} asks for shared strings that cannot be read: ${error.message}`);
+        continue;
+      }
+    }
+    const size = Math.max(...locales.map((locale) => Buffer.byteLength(moduleSource(entry, module, locale))));
     total += size;
     if (size > MODULE_BYTES) fail(where, `${module.file} is ${size} bytes with its texts; a module takes ${MODULE_BYTES}. Split it and use include`);
-    if (module.strings && !Object.keys(i18n[locales[0]].ui ?? {}).length) fail(where, `${module.file} asks for strings but i18n has no ui texts`);
+    if (module.strings && !Object.keys(uiTexts(entry, module, locales[0])).length) fail(where, `${module.file} asks for strings but i18n has no ui texts`);
     const source = readFileSync(path, 'utf8');
     if (/\beval\s*\(|new\s+Function\s*\(|\bimport\s*\(|fetch\s*\(|XMLHttpRequest|WebSocket/.test(source)) fail(where, `${module.file} uses eval, Function, import(), or a network API`);
+  }
+  for (const locale of locales) {
+    let bytes = Buffer.byteLength(JSON.stringify(definition));
+    for (const module of definition.code ?? []) if (module.file && existsSync(modulePath(entry, module.file))) bytes += Buffer.byteLength(JSON.stringify(moduleSource(entry, module, locale)));
+    if (bytes > DEFINITION_BYTES) fail(where, `${locale}: the definition takes ${bytes} bytes with its code; the limit is ${DEFINITION_BYTES}`);
   }
   if (total > TOTAL_CODE_BYTES) fail(where, `code adds up to ${total} bytes; the limit is ${TOTAL_CODE_BYTES}`);
   const ids = new Set();
@@ -116,7 +136,10 @@ for (const id of appIds()) {
     for (const locale of locales) {
       const texts = i18n[locale];
       const raw = translate(definition, texts.t ?? {}, `${id}/${locale}`);
-      const code = (raw.code ?? []).map(({ file, strings, ...rest }) => (file ? { ...rest, source: `${strings ? `const T = ${JSON.stringify(texts.ui ?? {})};\n` : ''}${readFileSync(join(entry.dir, file), 'utf8')}` } : rest));
+      const code = (raw.code ?? []).map((module) => {
+        const { file, strings, ...rest } = module;
+        return file ? { ...rest, source: moduleSource(entry, module, locale) } : rest;
+      });
       const full = { ...raw, formatVersion: 1, type: app.type, name: texts.name, description: texts.summary, icon: app.icon, color: app.color, ...(code.length ? { code } : {}), ...(app.sdk ? { sdk: app.sdk } : {}) };
       const result = deep.validateDefinition(full);
       if (!result.ok) for (const issue of result.issues.slice(0, 20)) fail(`${where} (${locale})`, `${issue.path}: ${issue.message}`);
@@ -141,7 +164,7 @@ for (const id of appIds()) {
     } catch {
       before = null;
     }
-    const changed = execFileSync('git', ['diff', '--name-only', base, '--', entry.dir, `:(exclude)${join(entry.dir, 'tests')}`], { encoding: 'utf8' }).trim();
+    const changed = execFileSync('git', ['diff', '--name-only', base, '--', entry.dir, ...sharedPaths(entry), `:(exclude)${join(entry.dir, 'tests')}`], { encoding: 'utf8' }).trim();
     if (before && changed && compare(app.release, before.release) <= 0) fail(where, `changed since ${base} but the release is still ${app.release}; raise it (fix, minor or major)`);
   }
 }

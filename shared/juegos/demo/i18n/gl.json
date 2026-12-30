@@ -1,0 +1,39 @@
+{
+  "name": "Banco de xogos",
+  "summary": "Banco de xogos",
+  "t": {
+    "c.results": "Resultados",
+    "f.game": "Xogo",
+    "f.person": "Persoa",
+    "f.name": "Nome",
+    "f.won": "Gañada",
+    "f.drawn": "Empate",
+    "f.score": "Puntos",
+    "f.players": "Xogadores",
+    "f.date": "Data",
+    "f.room": "Sala",
+    "v.cards": "A baralla",
+    "v.board": "O taboleiro",
+    "g.high": "Carta alta",
+    "g.high.d": "Cada quen bota unha carta e a máis alta leva a baza.",
+    "g.frog": "Saltarrá",
+    "g.frog.d": "Move unha ficha á casa do lado e come as do rival."
+  },
+  "ui": {
+    "demo.baraja": "A baralla",
+    "demo.baraja.l": "Nove xogos de toda a vida, con quen ti queiras.",
+    "demo.tablero": "O taboleiro",
+    "demo.tablero.l": "Dez clásicos para xogar cara a cara desde calquera sitio.",
+    "demo.bazas": "Bazas",
+    "demo.comodin": "Con comodín",
+    "demo.comodin.a": "O comodín gaña a calquera carta.",
+    "demo.reglas": "## O obxectivo\nLevar máis bazas ca ninguén.\n## A túa quenda\n- Toca unha carta para erguela e tócaa outra vez para xogala, ou arrástraa á mesa.\n- Gaña a carta **máis alta**. O as vale máis ca o rei.",
+    "demo.echa": "Bota unha carta",
+    "demo.motivo": "Máis bazas ca ninguén.",
+    "demo.baza": "Baza!",
+    "demo.casilla": "Casa {n}",
+    "demo.ficha": "ficha de {nombre}",
+    "demo.captura": "Quedou con todas as fichas.",
+    "demo.parejas": "Por parellas"
+  }
+}

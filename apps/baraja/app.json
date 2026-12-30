@@ -1,0 +1,16 @@
+{
+  "id": "baraja",
+  "release": "1.0.0",
+  "minTrebello": "0.35.0",
+  "sdk": "1.11",
+  "type": "custom",
+  "icon": "spade",
+  "color": "green",
+  "category": "organize",
+  "tags": [
+    "juegos",
+    "cartas",
+    "baraja",
+    "multijugador"
+  ]
+}
