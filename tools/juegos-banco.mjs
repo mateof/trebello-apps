@@ -92,7 +92,7 @@ export class Banco {
     }
     this.resultados = vacio ? [] : historial(this.catalogo);
     this.salas = new Salas({ juegos: this.juegos, reglas: this.app.reglas, semilla: semilla ? Number(semilla) : undefined, ritmoBots: Number(ritmo), pensar: (sala, asiento) => this.pensar(sala, asiento), avisar: (quien, aviso) => this.avisar(quien, aviso), alTerminar: (sala) => this.guardar(sala) });
-    NOMBRES.forEach((name, i) => this.salas.persona(`p${i + 1}`, { name, guest: Boolean(invitado) && i > 0, bot: false }));
+    NOMBRES.forEach((name, i) => this.salas.persona(`p${i + 1}`, { name, guest: Boolean(invitado) && (i > 0 || invitado === 'todos'), bot: false }));
     const mirar = this.opciones.mirar === '1' ? 'p1' : this.opciones.mirar;
     if (mirar) this.salas.persona(mirar, { play: false });
     this.codigo = null;

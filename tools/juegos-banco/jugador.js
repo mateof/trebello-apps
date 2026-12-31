@@ -54,11 +54,16 @@
   };
 
   function hacerSala(foto) {
+    const abierta = salas.get(foto.id);
+    if (abierta) {
+      abierta.foto = foto;
+      return abierta.api;
+    }
     const fns = { update: new Set(), message: new Set(), connection: new Set(), closed: new Set() };
     const interna = { foto, lanzar: (tipo, ...carga) => fns[tipo].forEach((fn) => fn(...carga)) };
     salas.set(foto.id, interna);
     const op = (nombre) => (valor) => llamar(nombre, { id: foto.id, valor });
-    return {
+    interna.api = {
       get snapshot() {
         return interna.foto;
       },
@@ -67,8 +72,12 @@
         return () => fns[tipo].delete(fn);
       },
       act: op('act'), ready: op('ready'), sit: op('sit'), configure: op('configure'), bot: (seat, level, { name } = {}) => llamar('bot', { id: foto.id, valor: { seat, level, name } }), fill: op('fill'), start: op('start'), kick: op('kick'), swap: (a, b) => llamar('swap', { id: foto.id, valor: [a, b] }), rematch: op('rematch'), react: op('react'), say: op('say'), leave: op('leave'),
-      close: () => salas.delete(foto.id),
+      close: () => {
+        salas.delete(foto.id);
+        for (const oyentesDeSala of Object.values(fns)) oyentesDeSala.clear();
+      },
     };
+    return interna.api;
   }
 
   const sinPrefs = datos.get('prefs') === 'no' || window.origin === 'null';
