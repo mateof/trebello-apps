@@ -482,7 +482,7 @@
             if (!(await api.actuar({ type: 'continue' }))) pulsado.disabled = false;
           } }, T['chinchon.seguir']);
         }
-        const faltan = vista.ready ? vista.players.filter(({ seat, left, out }) => !left && !out && !vista.ready.includes(seat)).map(({ seat }) => api.nombre(seat)) : [];
+        const faltan = vista.ready ? vista.players.filter(({ seat, left, out }) => !left && !out && !vista.ready.includes(seat) && !api.foto.seats[seat]?.bot).map(({ seat }) => api.nombre(seat)) : [];
         const mensaje = !faltan.length ? T['chinchon.sigue'] : faltan.length > 3 ? texto('chinchon.esperan', { n: faltan.length }) : texto('chinchon.esperando', { quienes: new Intl.ListFormat(document.documentElement.lang || 'es').format(faltan) });
         return el('p', { class: 'ch-sigue', role: 'status', tabindex: '-1', data: { ch: 'esperando' } }, mensaje);
       }
@@ -490,7 +490,7 @@
       function repasarPie() {
         const viejo = raiz.querySelector('[data-ch=seguir],[data-ch=esperando]');
         const nuevo = pieDeMano();
-        if (!viejo || !nuevo || (viejo.tagName === 'BUTTON' && nuevo.tagName === 'BUTTON')) return;
+        if (!viejo || !nuevo || (viejo.tagName === nuevo.tagName && viejo.textContent === nuevo.textContent)) return;
         const enfocado = viejo === document.activeElement || document.activeElement === document.body;
         viejo.replaceWith(nuevo);
         if (enfocado && nuevo.tagName === 'P') nuevo.focus({ preventScroll: true });

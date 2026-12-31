@@ -3,31 +3,51 @@ import { createServer } from 'node:http';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadRules } from '../tests/harness/rules.mjs';
+import { botsLibrary } from './bots.mjs';
 import { agregar, esquemasReales, listar, revisar } from './juegos-contrato.mjs';
+import { Rival } from './juegos-rivales.mjs';
 import { Salas } from './juegos-salas.mjs';
 import { appIds, loadApp, modulePath, moduleSource, translate } from './source.mjs';
 
 const AQUI = join(dirname(fileURLToPath(import.meta.url)), 'juegos-banco');
 const NOMBRES = ['Sabela Rey', 'Lola Ferreiro', 'Xurxo', 'Ana Belén', 'Iago Souto', 'Carmen', 'Uxía Vidal', 'Breixo'];
+const NIVELES = ['easy', 'normal', 'hard', 'expert'];
+const MAQUINAS = { id: 'maquinas', name: 'maquinas', file: 'shared:juegos/maquinas.js' };
 const MIRONES = ['Noa Prieto', 'Antía', 'Roi Lema', 'Sira'];
 const DEMO = 'demo';
-const ORDENES = new Set(['act', 'ready', 'sit', 'configure', 'start', 'kick', 'swap', 'rematch', 'react', 'say']);
+const ORDENES = new Set(['act', 'ready', 'sit', 'configure', 'bot', 'fill', 'start', 'kick', 'swap', 'rematch', 'react', 'say']);
 
 export function conJuegos() {
   return [DEMO, ...appIds().filter((id) => loadApp(id).definition.rooms?.games)];
 }
 
-export function cargar(id, idioma = 'es') {
+function conRivalesDePrueba(definicion, niveles) {
+  const antesDeMesa = (modulos = []) => (modulos.includes(MAQUINAS.id) || !modulos.includes('mesa') ? modulos : modulos.toSpliced(modulos.indexOf('mesa'), 0, MAQUINAS.id));
+  return {
+    ...definicion,
+    code: definicion.code.some((modulo) => modulo.id === MAQUINAS.id) ? definicion.code : [...definicion.code, MAQUINAS],
+    views: definicion.views.map((vista) => ({ ...vista, include: antesDeMesa(vista.include) })),
+    rooms: { ...definicion.rooms, games: definicion.rooms.games.map((juego) => ({ ...juego, bots: juego.bots ?? { levels: niveles } })) },
+  };
+}
+
+const nivelesDePrueba = (maquinas) => (maquinas === '1' ? NIVELES : NIVELES.filter((nivel) => maquinas?.split(',').includes(nivel)));
+
+export function cargar(id, idioma = 'es', niveles = []) {
   const entrada = id === DEMO ? loadApp(DEMO, 'shared/juegos') : loadApp(id);
-  const definicion = translate(entrada.definition, entrada.i18n[idioma].t ?? {}, id);
+  const traducida = translate(entrada.definition, entrada.i18n[idioma].t ?? {}, id);
+  const definicion = niveles.length ? conRivalesDePrueba(traducida, niveles) : traducida;
   const modulos = new Map(definicion.code.map((modulo) => [modulo.id, modulo]));
   const reglas = {};
   for (const juego of definicion.rooms.games) {
     const rutas = [...(juego.include ?? []), juego.module].map((modulo) => modulePath(entrada, modulos.get(modulo).file));
     if (rutas.every(existsSync)) Object.assign(reglas, loadRules(rutas));
   }
+  const fuentes = (ids) => ids.map((modulo) => moduleSource(entrada, modulos.get(modulo), idioma));
+  const conRival = definicion.rooms.games.filter((juego) => juego.bots?.module);
+  const rivales = Object.fromEntries(conRival.map((juego) => [juego.id, { reglas: fuentes([...(juego.include ?? []), juego.module]), modulos: fuentes([...(juego.bots.include ?? []), juego.bots.module]) }]));
   const codigoDe = (vista) => [...(vista.include ?? []), vista.module].map((modulo) => moduleSource(entrada, modulos.get(modulo), idioma)).join('\n;\n');
-  return { definicion, reglas, codigoDe, nombre: entrada.i18n[idioma].name, vistas: definicion.views.filter((vista) => vista.type === 'custom') };
+  return { definicion, reglas, rivales, codigoDe, nombre: entrada.i18n[idioma].name, vistas: definicion.views.filter((vista) => vista.type === 'custom') };
 }
 
 const clavePersona = (nombre) => (nombre === NOMBRES[0] ? 'owner' : `participant:${NOMBRES.indexOf(nombre)}`);
@@ -47,7 +67,7 @@ function historial(juegos) {
 export class Banco {
   constructor(opciones = {}) {
     this.opciones = { app: DEMO, idioma: 'es', ritmo: 900, fase: 'salon', ...opciones };
-    this.canales = new Map();
+    this.canales = new Set();
     this.esperas = new Set();
     this.rechazos = [];
     this.reales = null;
@@ -58,8 +78,9 @@ export class Banco {
     this.olvidar();
     this.averia = this.opciones.fallo ?? null;
     this.salas?.cerrar();
-    const { app, idioma, vista, semilla, ritmo, invitado, vacio } = this.opciones;
-    this.app = cargar(app, idioma);
+    const { app, idioma, vista, semilla, ritmo, invitado, vacio, maquinas } = this.opciones;
+    this.app = cargar(app, idioma, nivelesDePrueba(maquinas));
+    this.rivales = new Map();
     this.vista = this.app.vistas.find((una) => una.id === vista) ?? this.app.vistas[0];
     this.juegos = this.app.definicion.rooms.games.filter((juego) => this.app.reglas[juego.id]);
     this.catalogo = [...this.juegos];
@@ -71,13 +92,20 @@ export class Banco {
       this.catalogo = [...this.juegos.filter((juego) => juego.id === propio), ...ids.map((id) => ({ id, name: nombres[id] ?? id[0].toUpperCase() + id.slice(1), description: 'Solo portada: sus reglas llegan con la app.', minPlayers: 2, maxPlayers: laminas === 'baraja' ? 4 : 2, turnSeconds: [0, 30, 60], spectators: true }))];
     }
     this.resultados = vacio ? [] : historial(this.catalogo);
-    this.salas = new Salas({ juegos: this.juegos, reglas: this.app.reglas, semilla: semilla ? Number(semilla) : undefined, ritmoBots: Number(ritmo), avisar: (quien, aviso) => this.avisar(quien, aviso), alTerminar: (sala) => this.guardar(sala) });
-    NOMBRES.forEach((name, i) => this.salas.persona(`p${i + 1}`, { name, guest: Boolean(invitado) && i > 0, bot: false }));
+    this.salas = new Salas({ juegos: this.juegos, reglas: this.app.reglas, semilla: semilla ? Number(semilla) : undefined, ritmoBots: Number(ritmo), pensar: (sala, asiento) => this.pensar(sala, asiento), avisar: (quien, aviso) => this.avisar(quien, aviso), alTerminar: (sala) => this.guardar(sala) });
+    NOMBRES.forEach((name, i) => this.salas.persona(`p${i + 1}`, { name, guest: Boolean(invitado) && (i > 0 || invitado === 'todos'), bot: false }));
     const mirar = this.opciones.mirar === '1' ? 'p1' : this.opciones.mirar;
     if (mirar) this.salas.persona(mirar, { play: false });
     this.codigo = null;
     if (this.opciones.fase !== 'salon') this.abrirMesa();
     else if (!vacio) this.poblar();
+  }
+
+  pensar(sala, asiento) {
+    const codigo = this.app.rivales[sala.game];
+    if (!codigo || !this.biblioteca) return null;
+    if (!this.rivales.has(sala.game)) this.rivales.set(sala.game, new Rival({ juego: sala.game, biblioteca: this.biblioteca, semilla: Number(this.opciones.semilla) || 1, ...codigo }));
+    return this.rivales.get(sala.game).jugar(sala, asiento);
   }
 
   olvidar() {
@@ -117,7 +145,7 @@ export class Banco {
   }
 
   guardar(sala) {
-    if (sala.seats.some((asiento) => this.salas.personas.get(asiento.persona).guest)) return;
+    if (sala.seats.some((asiento) => !asiento.persona || this.salas.personas.get(asiento.persona).guest)) return;
     const nuevas = sala.seats.map((asiento, i) => {
       const persona = this.salas.personas.get(asiento.persona);
       return { juego: sala.game, persona: clavePersona(persona.name), nombre: persona.name, ganada: !sala.result.draw && sala.result.winners.includes(i), empate: sala.result.draw, puntos: sala.result.scores?.[i] ?? 0, jugadores: sala.seats.length, fecha: sala.finishedAt, sala: sala.id };
@@ -132,7 +160,7 @@ export class Banco {
 
   avisar(quien, aviso) {
     if (this.reales) this.comprobarAviso(aviso);
-    for (const [persona, canal] of this.canales) if (quien === null || persona === quien) canal.write(`data: ${JSON.stringify(aviso)}\n\n`);
+    for (const { persona, canal } of this.canales) if (quien === null || persona === quien) canal.write(`data: ${JSON.stringify(aviso)}\n\n`);
   }
 
   rechazar(motivo) {
@@ -170,7 +198,7 @@ export class Banco {
     const persona = salas.personas.get(quien);
     const llamarse = (name) => name && persona.guest && salas.persona(quien, { name });
     const ops = {
-      games: () => this.catalogo.map(({ id, name, description = null, icon = null, minPlayers, maxPlayers, players, turnSeconds = [0], spectators = false }) => ({ id, name, description, icon, minPlayers, maxPlayers, players: players ?? Array.from({ length: maxPlayers - minPlayers + 1 }, (_nada, i) => minPlayers + i), turnSeconds, spectators })),
+      games: () => this.catalogo.map(({ id, name, description = null, icon = null, minPlayers, maxPlayers, players, turnSeconds = [0], spectators = false, bots }) => ({ id, name, description, icon, minPlayers, maxPlayers, players: players ?? Array.from({ length: maxPlayers - minPlayers + 1 }, (_nada, i) => minPlayers + i), turnSeconds, spectators, botLevels: bots?.levels ?? [], botSeats: bots ? (bots.seats ?? (players ?? []).find((n) => n > 1) ?? Math.max(2, minPlayers)) : null })),
       can: () => ({ play: persona.play, watch: persona.watch, guest: persona.guest, name: persona.guest ? null : persona.name }),
       list: () => salas.lista(quien, args),
       create: () => (llamarse(args.name), salas.foto(salas.crear(quien, args), quien)),
@@ -186,6 +214,8 @@ export class Banco {
         salas.arrancarSola(sala);
       }),
       configure: () => deSala((sala) => salas.configurar(sala, quien, args.valor)),
+      bot: () => deSala((sala) => salas.maquina(sala, quien, args.valor)),
+      fill: () => deSala((sala) => salas.completar(sala, quien, args.valor)),
       start: () => deSala((sala) => {
         if (salas.asientoDe(sala, quien) !== sala.host) throw Object.assign(new Error('not_host'), { code: 'not_host' });
         salas.empezar(sala);
@@ -238,8 +268,9 @@ export class Banco {
       if (url.pathname === '/eventos') {
         respuesta.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store', 'Access-Control-Allow-Origin': '*' });
         respuesta.write(':\n\n');
-        this.canales.set(quien, respuesta);
-        peticion.on('close', () => this.canales.get(quien) === respuesta && this.canales.delete(quien));
+        const abierto = { persona: quien, canal: respuesta };
+        this.canales.add(abierto);
+        peticion.on('close', () => this.canales.delete(abierto));
         return undefined;
       }
       if (url.pathname === '/api') {
@@ -265,6 +296,7 @@ export class Banco {
 
   async escuchar(puerto = 0) {
     this.reales = await esquemasReales();
+    this.biblioteca = botsLibrary();
     this.servidor = createServer((peticion, respuesta) => this.atender(peticion, respuesta));
     return new Promise((listo) => this.servidor.listen(puerto, '127.0.0.1', () => listo(this.servidor.address().port)));
   }

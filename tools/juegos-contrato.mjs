@@ -14,6 +14,8 @@ const FECHAS = ['day', 'week', 'month', 'year'];
 const METRICAS = ['count', 'sum', 'avg', 'min', 'max'];
 const REACCIONES = ['like', 'clap', 'laugh', 'wow', 'sad', 'angry', 'heart', 'fire'];
 const VISIBILIDADES = ['public', 'private'];
+const NIVELES = ['easy', 'normal', 'hard', 'expert'];
+const RITMOS = ['calm', 'normal', 'fast'];
 const DE_SISTEMA = ['id', 'createdAt', 'updatedAt', 'createdBy'];
 
 const bytes = (valor) => (valor === undefined ? 0 : Buffer.byteLength(JSON.stringify(valor)));
@@ -57,7 +59,7 @@ const ESQUEMAS = {
   'records.list': objeto({ where: opcional(filtro), order: opcional(cadena(LIMITES.list.order)), search: opcional(cadena(LIMITES.list.search)), limit: opcional(entero(1, LIMITES.list.limit)), cursor: opcional(alguna(cadena(LIMITES.list.cursor), nulo)), fields: opcional(lista(cadena(64), LIMITES.list.fields, 1)) }),
   'records.aggregate': objeto({ where: opcional(filtro), groupBy: opcional(lista(alguna(cadena(64), objeto({ field: cadena(64), by: uno(...FECHAS) })), LIMITES.aggregate.groupBy)), metrics: opcional(lista(cadena(80), LIMITES.aggregate.metrics)), order: opcional(uno('key', '-key', 'count', '-count')), limit: opcional(entero(1, LIMITES.aggregate.limit)) }),
   'rooms.list': objeto({ game: opcional(juego), scope: opcional(uno('open', 'playing', 'mine')) }),
-  'rooms.create': objeto({ game: juego, seats: asientos, options: opcional(opciones), turnSeconds: opcional(segundos), visibility: uno(...VISIBILIDADES), name: opcional(nombre) }),
+  'rooms.create': objeto({ game: juego, seats: asientos, options: opcional(opciones), turnSeconds: opcional(segundos), visibility: uno(...VISIBILIDADES), name: opcional(nombre), bots: opcional(lista(objeto({ seat: asiento, level: uno(...NIVELES), name: opcional(nombre) }), LIMITES.salas.asientos - 1)), pace: opcional(uno(...RITMOS)), start: opcional(booleano) }),
   'rooms.quick': objeto({ game: juego, seats: opcional(asientos), name: opcional(nombre) }),
   'rooms.join': objeto({ id: opcional(sala), code: opcional(codigo), spectate: opcional(booleano), name: opcional(nombre) }, soloUno('id', 'code')),
   'rooms.invite': codigo,
@@ -65,7 +67,9 @@ const ESQUEMAS = {
     (valor) => esObjeto(valor) && valor.do === 'act' && Object.hasOwn(valor, 'action') && Object.keys(valor).every((clave) => clave === 'do' || clave === 'action') && bytes(valor.action) <= LIMITES.salas.accion,
     mando('ready', { ready: booleano }),
     mando('sit', { seat: asiento }),
-    mando('configure', { options: opcional(opciones), turnSeconds: opcional(segundos), seats: opcional(asientos), visibility: opcional(uno(...VISIBILIDADES)) }),
+    mando('configure', { options: opcional(opciones), turnSeconds: opcional(segundos), seats: opcional(asientos), visibility: opcional(uno(...VISIBILIDADES)), pace: opcional(uno(...RITMOS)) }),
+    mando('bot', { seat: asiento, level: alguna(uno(...NIVELES), nulo), name: opcional(nombre) }),
+    mando('fill', { level: uno(...NIVELES) }),
     mando('start'),
     mando('kick', { seat: opcional(asiento), watcher: opcional(patron(/^[A-Za-z0-9_-]{10}$/)) }, soloUno('seat', 'watcher')),
     mando('swap', { a: asiento, b: asiento }),
@@ -94,7 +98,9 @@ const MANDOS = {
   act: (valor) => ({ action: valor ?? null }),
   ready: (valor) => ({ ready: valor !== false }),
   sit: (valor) => ({ seat: Number(valor) }),
-  configure: ({ options, turnSeconds, seats, visibility } = {}) => definidos({ options, turnSeconds, seats, visibility }),
+  configure: ({ options, turnSeconds, seats, visibility, pace } = {}) => definidos({ options, turnSeconds, seats, visibility, pace }),
+  bot: ({ seat, level, name } = {}) => definidos({ seat: Number(seat), level: level === null ? null : String(level), name: nombreDe(name) }),
+  fill: (valor) => ({ level: String(valor) }),
   start: () => ({}),
   kick: (valor) => (valor?.watcher === undefined ? { seat: Number(valor) } : { watcher: String(valor.watcher) }),
   swap: ([a, b]) => ({ a: Number(a), b: Number(b) }),
@@ -107,7 +113,7 @@ const MANDOS = {
 export function peticionDe(op, args = {}) {
   if (op === 'records.list' || op === 'records.aggregate') return { tipo: op, peticion: args.consulta ?? {} };
   if (op === 'list') return { tipo: 'rooms.list', peticion: definidos({ game: args.game ?? undefined, scope: args.scope ?? undefined }) };
-  if (op === 'create') return { tipo: 'rooms.create', peticion: definidos({ game: String(args.game), seats: args.seats, options: args.options, turnSeconds: args.turnSeconds, visibility: args.visibility ?? 'private', name: nombreDe(args.name) }) };
+  if (op === 'create') return { tipo: 'rooms.create', peticion: definidos({ game: String(args.game), seats: args.seats, options: args.options, turnSeconds: args.turnSeconds, visibility: args.visibility ?? 'private', name: nombreDe(args.name), bots: args.bots, pace: args.pace, start: args.start }) };
   if (op === 'quick') return { tipo: 'rooms.quick', peticion: definidos({ game: String(args.game), seats: args.seats, name: nombreDe(args.name) }) };
   if (op === 'join') {
     const { id, code } = args.donde ?? {};

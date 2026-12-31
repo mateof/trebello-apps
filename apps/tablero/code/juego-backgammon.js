@@ -531,7 +531,7 @@
           api.sonar('ficha');
         } else if (type === 'pass') {
           api.globo(seat, texto('backgammon.g.pasa'), 1700);
-          api.anunciar(texto('backgammon.n.pasa', { nombre: api.nombre(seat) }));
+          api.anunciar(texto(seat === api.yo ? 'backgammon.n.pasa.tu' : 'backgammon.n.pasa', { nombre: api.nombre(seat) }));
           await fx.pausa(650);
         } else if (type === 'cube-offered') {
           api.sonar('dado');

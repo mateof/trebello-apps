@@ -267,5 +267,5 @@ var Backgammon = (() => {
     },
   });
 
-  return { legalSteps };
+  return { BAR, canStep, step, legalSteps };
 })();

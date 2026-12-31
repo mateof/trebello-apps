@@ -93,6 +93,7 @@
         "portadas-baraja",
         "mesa-estilos",
         "guia",
+        "maquinas",
         "mesa",
         "juego-brisca",
         "juego-tute",
@@ -160,7 +161,20 @@
           120,
           0
         ],
-        "spectators": true
+        "spectators": true,
+        "bots": {
+          "engine": 1,
+          "module": "rival-brisca",
+          "include": [
+            "rival-bazas"
+          ],
+          "levels": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "seats": 2
+        }
       },
       {
         "id": "tute",
@@ -183,7 +197,20 @@
           120,
           0
         ],
-        "spectators": true
+        "spectators": true,
+        "bots": {
+          "engine": 1,
+          "module": "rival-tute",
+          "include": [
+            "rival-bazas"
+          ],
+          "levels": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "seats": 2
+        }
       },
       {
         "id": "subastado",
@@ -206,7 +233,20 @@
           120,
           0
         ],
-        "spectators": true
+        "spectators": true,
+        "bots": {
+          "engine": 1,
+          "module": "rival-subastado",
+          "include": [
+            "rival-bazas"
+          ],
+          "levels": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "seats": 4
+        }
       },
       {
         "id": "mus",
@@ -229,7 +269,17 @@
           120,
           0
         ],
-        "spectators": true
+        "spectators": true,
+        "bots": {
+          "engine": 1,
+          "module": "rival-mus",
+          "levels": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "seats": 4
+        }
       },
       {
         "id": "escoba",
@@ -248,7 +298,16 @@
           120,
           0
         ],
-        "spectators": true
+        "spectators": true,
+        "bots": {
+          "engine": 1,
+          "module": "rival-escoba",
+          "levels": [
+            "easy",
+            "normal",
+            "hard"
+          ]
+        }
       },
       {
         "id": "chinchon",
@@ -267,7 +326,16 @@
           120,
           0
         ],
-        "spectators": true
+        "spectators": true,
+        "bots": {
+          "engine": 1,
+          "module": "rival-chinchon",
+          "levels": [
+            "easy",
+            "normal",
+            "hard"
+          ]
+        }
       },
       {
         "id": "cinquillo",
@@ -286,7 +354,16 @@
           120,
           0
         ],
-        "spectators": true
+        "spectators": true,
+        "bots": {
+          "engine": 1,
+          "module": "rival-cinquillo",
+          "levels": [
+            "easy",
+            "normal"
+          ],
+          "seats": 4
+        }
       },
       {
         "id": "sieteymedia",
@@ -305,7 +382,16 @@
           120,
           0
         ],
-        "spectators": true
+        "spectators": true,
+        "bots": {
+          "engine": 1,
+          "module": "rival-sieteymedia",
+          "levels": [
+            "easy",
+            "normal"
+          ],
+          "seats": 4
+        }
       },
       {
         "id": "pocha",
@@ -324,7 +410,20 @@
           120,
           0
         ],
-        "spectators": true
+        "spectators": true,
+        "bots": {
+          "engine": 1,
+          "module": "rival-pocha",
+          "include": [
+            "rival-bazas"
+          ],
+          "levels": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "seats": 4
+        }
       }
     ],
     "results": {
@@ -401,6 +500,11 @@
       "name": "guia",
       "file": "shared:juegos/guia.js",
       "strings": "guia."
+    },
+    {
+      "id": "maquinas",
+      "name": "maquinas",
+      "file": "shared:juegos/maquinas.js"
     },
     {
       "id": "mesa",
@@ -511,6 +615,56 @@
       "id": "reglas-pocha",
       "name": "reglas-pocha",
       "file": "code/reglas-pocha.js"
+    },
+    {
+      "id": "rival-bazas",
+      "name": "rival-bazas",
+      "file": "code/rival-bazas.js"
+    },
+    {
+      "id": "rival-brisca",
+      "name": "rival-brisca",
+      "file": "code/rival-brisca.js"
+    },
+    {
+      "id": "rival-tute",
+      "name": "rival-tute",
+      "file": "code/rival-tute.js"
+    },
+    {
+      "id": "rival-pocha",
+      "name": "rival-pocha",
+      "file": "code/rival-pocha.js"
+    },
+    {
+      "id": "rival-subastado",
+      "name": "rival-subastado",
+      "file": "code/rival-subastado.js"
+    },
+    {
+      "id": "rival-mus",
+      "name": "rival-mus",
+      "file": "code/rival-mus.js"
+    },
+    {
+      "id": "rival-escoba",
+      "name": "rival-escoba",
+      "file": "code/rival-escoba.js"
+    },
+    {
+      "id": "rival-chinchon",
+      "name": "rival-chinchon",
+      "file": "code/rival-chinchon.js"
+    },
+    {
+      "id": "rival-cinquillo",
+      "name": "rival-cinquillo",
+      "file": "code/rival-cinquillo.js"
+    },
+    {
+      "id": "rival-sieteymedia",
+      "name": "rival-sieteymedia",
+      "file": "code/rival-sieteymedia.js"
     }
   ]
 }

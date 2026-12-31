@@ -113,12 +113,16 @@ const Bazas = (() => {
   }
 
   function esperados(foto, yo) {
-    const nombres = foto.turn.filter((i) => i !== yo).map((i) => foto.seats[i]?.name).filter(Boolean).map(corto);
+    const nombres = foto.turn.filter((i) => i !== yo && !foto.seats[i]?.bot).map((i) => foto.seats[i]?.name).filter(Boolean).map(corto);
     const visibles = nombres.length > 3 ? nombres.slice(0, 2).concat(texto('brisca.c.otros', { n: nombres.length - 2 })) : nombres;
     return new Intl.ListFormat([document.documentElement.lang || 'es', 'pt']).format(visibles);
   }
 
-  const aQuienEspera = (foto, yo) => (foto.view.phase === 'between' && foto.turn.length && !foto.turn.includes(yo) ? texto('brisca.c.esperando', { nombres: esperados(foto, yo) }) : '');
+  function aQuienEspera(foto, yo) {
+    if (foto.view.phase !== 'between' || !foto.turn.length || foto.turn.includes(yo)) return '';
+    const nombres = esperados(foto, yo);
+    return nombres ? texto('brisca.c.esperando', { nombres }) : texto('brisca.c.enseguida');
+  }
 
   const pausa = (foto, api) => (api.yo === null && aQuienEspera(foto, null)) || texto('brisca.c.pausa');
 
@@ -519,7 +523,7 @@ const Bazas = (() => {
       const antes = actual;
       actual = vista;
       if (!api.meToca) {
-        api.acciones([]);
+        if (vista.phase !== 'between') api.acciones([]);
         mandos.inert = true;
       }
       const cola = eventos.slice();

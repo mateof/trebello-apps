@@ -36,6 +36,7 @@
   const casa = (mensaje) => parent.postMessage({ banco: true, persona, ...mensaje }, '*');
 
   const salas = new Map();
+  const adelantadas = new Map();
   const vigias = new Set();
   const fuente = new EventSource(`/eventos?persona=${persona}`);
   fuente.onmessage = ({ data }) => {
@@ -44,7 +45,10 @@
     if (aviso.tipo === 'change') lanzar('change', { collection: 'resultados' });
     if (aviso.tipo === 'corte') salas.forEach((sala) => sala.lanzar('connection', aviso.enLinea));
     const sala = salas.get(aviso.sala);
-    if (!sala) return;
+    if (!sala) {
+      if (aviso.tipo === 'update') adelantadas.set(aviso.sala, aviso.foto);
+      return;
+    }
     if (aviso.tipo === 'update' && aviso.foto.seq > sala.foto.seq) {
       sala.foto = aviso.foto;
       sala.lanzar('update', aviso.foto, aviso.eventos);
@@ -53,12 +57,20 @@
     if (aviso.tipo === 'closed') sala.lanzar('closed', aviso.motivo);
   };
 
-  function hacerSala(foto) {
+  function hacerSala(recibida) {
+    const adelantada = adelantadas.get(recibida.id);
+    const foto = adelantada?.seq > recibida.seq ? adelantada : recibida;
+    adelantadas.delete(foto.id);
+    const abierta = salas.get(foto.id);
+    if (abierta) {
+      abierta.foto = foto;
+      return abierta.api;
+    }
     const fns = { update: new Set(), message: new Set(), connection: new Set(), closed: new Set() };
     const interna = { foto, lanzar: (tipo, ...carga) => fns[tipo].forEach((fn) => fn(...carga)) };
     salas.set(foto.id, interna);
     const op = (nombre) => (valor) => llamar(nombre, { id: foto.id, valor });
-    return {
+    interna.api = {
       get snapshot() {
         return interna.foto;
       },
@@ -66,14 +78,21 @@
         fns[tipo].add(fn);
         return () => fns[tipo].delete(fn);
       },
-      act: op('act'), ready: op('ready'), sit: op('sit'), configure: op('configure'), start: op('start'), kick: op('kick'), swap: (a, b) => llamar('swap', { id: foto.id, valor: [a, b] }), rematch: op('rematch'), react: op('react'), say: op('say'), leave: op('leave'),
-      close: () => salas.delete(foto.id),
+      act: op('act'), ready: op('ready'), sit: op('sit'), configure: op('configure'), bot: (seat, level, { name } = {}) => llamar('bot', { id: foto.id, valor: { seat, level, name } }), fill: op('fill'), start: op('start'), kick: op('kick'), swap: (a, b) => llamar('swap', { id: foto.id, valor: [a, b] }), rematch: op('rematch'), react: op('react'), say: op('say'), leave: op('leave'),
+      close: () => {
+        salas.delete(foto.id);
+        for (const oyentesDeSala of Object.values(fns)) oyentesDeSala.clear();
+      },
     };
+    return interna.api;
   }
 
   const sinPrefs = datos.get('prefs') === 'no' || window.origin === 'null';
+  const cajon = `banco.${persona}.`;
+  const leerCajon = () => Object.fromEntries(Object.keys(localStorage).filter((clave) => clave.startsWith(cajon)).map((clave) => [clave.slice(cajon.length), JSON.parse(localStorage.getItem(clave))]));
+  let prefsLeidas = sinPrefs ? {} : leerCajon();
   const negar = () => {
-    throw Object.assign(new Error('forbidden'), { code: 'forbidden' });
+    throw Object.assign(new Error('forbidden'), { code: 'forbidden', status: 403 });
   };
   let nav = { view: arranque.vista, path: '', query: datos.get('room') ? { room: datos.get('room') } : {}, focus: null };
   const relativo = (ms) => {
@@ -85,7 +104,7 @@
 
   window.trebello = {
     version: 1,
-    sdk: { version: '1.11', features: [], has: (nombre) => nombre !== 'ui.overlay' || datos.get('plena') !== 'no' },
+    sdk: { version: '1.13', features: [], has: (nombre) => ({ 'ui.overlay': datos.get('plena'), 'rooms.bots': datos.get('maquinas') })[nombre] !== 'no' },
     root: document.getElementById('app'),
     context: {
       app: { name: arranque.nombre, icon: 'spade', color: 'green' },
@@ -106,8 +125,12 @@
     i18n: { locale: () => arranque.idioma, pick: (textos) => textos[arranque.idioma] },
     components: { load: async () => {} },
     prefs: {
-      get: async (clave) => sinPrefs ? negar() : JSON.parse(localStorage.getItem(`banco.${persona}.${clave}`) ?? 'null'),
-      set: async (clave, valor) => sinPrefs ? negar() : localStorage.setItem(`banco.${persona}.${clave}`, JSON.stringify(valor)),
+      get: async (clave) => sinPrefs ? negar() : (prefsLeidas[clave] ?? null),
+      set: async (clave, valor) => {
+        if (sinPrefs) negar();
+        localStorage.setItem(`${cajon}${clave}`, JSON.stringify(valor));
+        prefsLeidas = leerCajon();
+      },
     },
     nav: {
       set: async ({ query } = {}) => {

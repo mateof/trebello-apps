@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, normalize } from 'node:path';
+import { sangradoCorto } from './sangrado.mjs';
 
 export const LOCALES = ['es', 'gl', 'en'];
 export const COLORS = ['violet', 'indigo', 'blue', 'sky', 'teal', 'green', 'lime', 'amber', 'orange', 'rose', 'pink', 'slate'];
@@ -12,7 +13,8 @@ export const PLACEHOLDER = /%\{([a-zA-Z0-9_.-]+)\}/g;
 export const MODULE_BYTES = 128 * 1024;
 export const TOTAL_CODE_BYTES = 864 * 1024;
 export const DEFINITION_BYTES = 896 * 1024;
-export const MODULE_COUNT = 30;
+export const MODULE_COUNT = 60;
+const SHORT_INDENT = new Set(['baraja', 'tablero']);
 export const SHARED_ROOT = 'shared';
 export const SHARED_PREFIX = 'shared:';
 export const SCREENSHOT_BYTES = 1024 * 1024;
@@ -67,7 +69,8 @@ export function uiTexts(entry, module, locale) {
 }
 
 export function moduleSource(entry, module, locale) {
-  const body = readFileSync(modulePath(entry, module.file), 'utf8');
+  const text = readFileSync(modulePath(entry, module.file), 'utf8');
+  const body = SHORT_INDENT.has(entry.id) ? sangradoCorto(text) : text;
   if (!module.strings) return body;
   const texts = JSON.stringify(uiTexts(entry, module, locale));
   return `${typeof module.strings === 'string' ? `Object.assign(T, ${texts})` : `const T = ${texts}`};\n${body}`;

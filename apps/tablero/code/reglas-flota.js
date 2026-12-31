@@ -1,4 +1,4 @@
-(() => {
+var Flota = (() => {
   const SIZE = 10;
   const CELLS = SIZE * SIZE;
   const FLEETS = { clasica: [5, 4, 3, 3, 2], espanola: [4, 3, 3, 2, 2, 2, 1, 1, 1, 1] };
@@ -156,4 +156,6 @@
       volley(state, cells, ctx, emit);
     },
   });
+
+  return { SIZE, cellsOf, scatter };
 })();
