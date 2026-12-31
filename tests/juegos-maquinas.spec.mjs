@@ -8,7 +8,7 @@ const TEXTOS = Object.fromEntries(['es', 'gl', 'en'].map((idioma) => [idioma, sh
 const ES = TEXTOS.es;
 const pausa = (ms) => new Promise((listo) => setTimeout(listo, ms));
 
-test.describe('simulated rooms with machines', () => {
+test.describe('simulated rooms with machines', { tag: '@node' }, () => {
   const app = cargar('demo', 'es', ['easy', 'normal', 'hard']);
   let salas;
   let avisos;

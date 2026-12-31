@@ -27,7 +27,7 @@ function kit() {
 
 const pausa = (ms) => new Promise((listo) => setTimeout(listo, ms));
 
-test.describe('games kit', () => {
+test.describe('games kit', { tag: '@node' }, () => {
   const { Nucleo, Efectos, Baraja, Mesa, PortadasBaraja, PortadasTablero } = kit();
 
   test('the queue paints in order and drops stale snapshots', async () => {
@@ -145,7 +145,7 @@ test.describe('games kit', () => {
   });
 });
 
-test.describe('shared code', () => {
+test.describe('shared code', { tag: '@node' }, () => {
   const demo = loadApp('demo', 'shared/juegos');
 
   test('the three languages have the same texts and placeholders', () => {
@@ -182,7 +182,7 @@ test.describe('shared code', () => {
   });
 });
 
-test.describe('simulated rooms', () => {
+test.describe('simulated rooms', { tag: '@node' }, () => {
   const app = cargar('demo');
   const montar = () => {
     const avisos = [];
@@ -297,7 +297,7 @@ test.describe('simulated rooms', () => {
   });
 });
 
-test.describe('contract with Trebello', () => {
+test.describe('contract with Trebello', { tag: '@node' }, () => {
   const sala = { id: 'sala1' };
   const muestras = {
     'records.aggregate': [
@@ -370,7 +370,7 @@ test.describe('contract with Trebello', () => {
   });
 });
 
-test.describe('bots', () => {
+test.describe('bots', { tag: '@node' }, () => {
   for (const nombre of ['baraja', 'tablero']) {
     test(`they always find a legal move in ${nombre}`, () => {
       const { reglas, definicion } = cargar(nombre);
