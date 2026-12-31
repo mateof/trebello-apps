@@ -5,8 +5,10 @@
   const PASS = 400;
   const TAKE_BLACK = 401;
   const TAKE_WHITE = 402;
+  const OWED_MARK = 1023;
   const MARGIN = 5;
   const NEAR = 2;
+  const MOST_CHASES = 60;
   const LOW = Rival.marks(1024, 50341);
   const HIGH = Rival.marks(1024, 81817);
   const PATTERNS = { 4: new Int8Array(1 << 16).fill(-1), 5: new Int8Array(1 << 20).fill(-1) };
@@ -86,6 +88,7 @@
     let side = next === 'b' ? 0 : 1;
     let owed = false;
     let placed = 0;
+    let chases = 0;
 
     const lookUp = (key) => {
       let found = known[key];
@@ -155,6 +158,13 @@
       placed -= 1;
       stones[cell] = 0;
       for (let way = 0; way < 4; way += 1) look(cell, way);
+    }
+
+    function owe(now) {
+      if (now === owed) return;
+      owed = now;
+      game.low ^= LOW[OWED_MARK];
+      game.high ^= HIGH[OWED_MARK];
     }
 
     const best = (cell, who) => {
@@ -233,6 +243,7 @@
       },
       score: (ply) => (owed ? -scoreNow(ply) : scoreNow(ply)),
       ended(ply) {
+        chases = 0;
         if (owed) return null;
         if (placed === size * size) return 0;
         return settled(ply);
@@ -242,6 +253,8 @@
         if (owed || fives[side]) return [];
         const theirs = 1 - side;
         if (fives[theirs]) return fiveCells(theirs).slice(0, 1);
+        chases += 1;
+        if (chases > MOST_CHASES) return [];
         const list = [];
         for (const cell of cells) {
           if (values[side][cell] < WEIGHTS[FOUR] + WEIGHTS[OPEN_TWO] || best(cell, side) < FOUR) continue;
@@ -260,7 +273,7 @@
       },
       play(cell) {
         if (cell < 0) {
-          owed = cell === -TAKE_WHITE;
+          owe(cell === -TAKE_WHITE);
           return true;
         }
         put(cell, side);
@@ -269,7 +282,7 @@
       },
       undo(cell) {
         if (cell < 0) {
-          owed = cell === -PASS;
+          owe(cell === -PASS);
           return;
         }
         side = 1 - side;
@@ -299,12 +312,12 @@
     easy: { nodes: 1, slip: 0.5, loss: 0, width: 8 },
     normal: { nodes: 150, slip: 0.25, loss: 16, width: 10 },
     hard: { nodes: 3000, slip: 0.06, loss: 8, width: 14 },
-    expert: { nodes: 100000, slip: 0, loss: 0, width: 18 },
+    expert: { nodes: 20000, slip: 0, loss: 0, width: 18 },
   };
 
   const FAIR_STONE = [2, 1];
   const SAFE_RIM = 3;
-  const OPENINGS = [[[1, 6], [3, 6], [4, 4]], [[2, 4], [1, 7], [5, 3]], [[0, 5], [3, 7], [4, 5]]];
+  const FAIR_THREE = [[0, 5], [1, 6], [11, 5]];
 
   function turned([row, col], size, spin) {
     let spot = spin & 4 ? [col, row] : [row, col];
@@ -316,7 +329,7 @@
     const { size, history } = view;
     const free = new Map(roots.map((root) => [root.move, root]));
     if (ctx.options.opening === 'swap') return free.get(turned(FAIR_STONE, size, ctx.random.int(8)));
-    const fitting = Array.from({ length: OPENINGS.length * 8 }, (_, kind) => OPENINGS[kind >> 3].map((spot) => turned(spot, size, kind & 7))).filter((stones) => history.every((at, i) => stones[i] === at));
+    const fitting = Array.from({ length: 8 }, (_, spin) => FAIR_THREE.map((spot) => turned(spot, size, spin))).filter((stones) => history.every((at, i) => stones[i] === at));
     return free.get(fitting.length ? ctx.random.pick(fitting)[history.length] : -1) ?? ctx.random.pick(roots);
   }
 

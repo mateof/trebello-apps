@@ -63,4 +63,12 @@ test.describe('computer player of gomoku', () => {
     other.act({ type: 'place', at: at(7, 7) });
     expect(other.ask('expert').action).toEqual({ type: 'choose', take: 'black' });
   });
+
+  test('after three stones of swap2 the expert takes the side that is ahead', () => {
+    for (const [stones, take] of [[[[7, 0], [12, 5], [2, 0]], 'white'], [[[11, 2], [10, 6], [1, 4]], 'white'], [[[8, 5], [5, 10], [8, 4]], 'black']]) {
+      const game = lab('gomoku').start({ starts: 'seat0', opening: 'swap2' });
+      for (const spot of stones) game.act({ type: 'place', at: at(...spot) });
+      expect(game.ask('expert').action, JSON.stringify(stones)).toEqual({ type: 'choose', take });
+    }
+  });
 });
