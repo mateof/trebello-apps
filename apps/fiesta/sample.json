@@ -15,8 +15,20 @@
       "room": {
         "game": "dibujar",
         "seats": 5,
-        "seed": 3,
-        "moves": 14
+        "seed": 366,
+        "play": [
+          [3, { "type": "choose", "index": 0 }],
+          [3, { "type": "draw", "n": 1, "ms": 1100, "ops": ["s/$%1*&}%h+O}*X+S}+O)~}(<*,}%1*&", "f&((*m"] }],
+          [2, { "type": "guess", "text": { "es": "sombrero", "gl": "sombreiro", "en": "hat" } }],
+          [3, { "type": "draw", "n": 2, "ms": 1100, "ops": ["s/$(2*&}(0'[}(6$s", "s$$(P%5}(T)U}+7)O}*&'G}(P%5", "f()1(P"] }],
+          [4, { "type": "guess", "text": { "es": "cometa", "gl": "papaventos", "en": "kite" } }],
+          [3, { "type": "draw", "n": 3, "ms": 1100, "ops": ["s$$'p%h}'l)U}%t)O}&q'f}'p%h", "f+'=(e", "s&$(6$s})1$J}(8$0}(6$s"] }],
+          [0, { "type": "guess", "text": { "es": "tienda de campaña", "gl": "tenda de campaña", "en": "tent" } }],
+          [1, { "type": "guess", "text": { "es": "isla", "gl": "illa", "en": "island" } }],
+          [3, { "type": "draw", "n": 4, "ms": 1100, "ops": ["s,$#A+ln]nRnFnAnFnSn[n]nRnFnAnFnSn]n[nQnFnAnGnSn]n[nQnFnAnGnSn]n[nQnFnA", "s,$#`,ad]dRdFdAdFdSd[d]dRdFdAdFdSd]d[dQdFdAdGdSd]d[dQdFdAdGdSd]d[dQdFdA", "s'$-7%+LfGdAa>^;W9R9L;G>AA>G;L9R9W;^>aAdGfLfRdWa^^aWdRf", "s'$,>#jO#", "s'$+%%5#S"] }],
+          [2, { "type": "guess", "text": { "es": "barco", "gl": "barco", "en": "boat" } }],
+          [4, { "type": "guess", "text": { "es": "playa", "gl": "praia", "en": "beach" } }]
+        ]
       }
     },
     {
@@ -24,8 +36,9 @@
       "room": {
         "game": "cruzadas",
         "seats": 3,
-        "seed": 5,
-        "moves": 12
+        "seed": { "es": 18, "gl": 15, "en": 18 },
+        "rivals": "easy",
+        "moves": 8
       }
     },
     {
@@ -34,7 +47,83 @@
         "game": "claves",
         "seats": 6,
         "seed": 3,
-        "moves": 10
+        "play": {
+          "es": [
+            [5, { "type": "signal", "word": "huerta", "count": 2 }],
+            [1, { "type": "point", "card": 13 }],
+            [1, { "type": "touch", "card": 13 }],
+            [1, { "type": "point", "card": 24 }],
+            [1, { "type": "touch", "card": 24 }],
+            [1, { "type": "end" }],
+            [4, { "type": "signal", "word": "museo", "count": 2 }],
+            [2, { "type": "point", "card": 11 }],
+            [2, { "type": "touch", "card": 11 }],
+            [2, { "type": "point", "card": 3 }],
+            [2, { "type": "touch", "card": 3 }],
+            [2, { "type": "point", "card": 21 }],
+            [2, { "type": "touch", "card": 21 }],
+            [5, { "type": "signal", "word": "atraco", "count": 2 }],
+            [3, { "type": "point", "card": 15 }],
+            [3, { "type": "touch", "card": 15 }],
+            [3, { "type": "point", "card": 22 }],
+            [3, { "type": "touch", "card": 22 }],
+            [3, { "type": "end" }],
+            [4, { "type": "signal", "word": "granja", "count": 2 }],
+            [2, { "type": "point", "card": 1 }],
+            [2, { "type": "touch", "card": 1 }],
+            [2, { "type": "point", "card": 9 }]
+          ],
+          "gl": [
+            [3, { "type": "signal", "word": "temporal", "count": 2 }],
+            [1, { "type": "point", "card": 24 }],
+            [1, { "type": "touch", "card": 24 }],
+            [1, { "type": "point", "card": 3 }],
+            [1, { "type": "touch", "card": 3 }],
+            [1, { "type": "end" }],
+            [4, { "type": "signal", "word": "castelo", "count": 2 }],
+            [2, { "type": "point", "card": 6 }],
+            [2, { "type": "touch", "card": 6 }],
+            [2, { "type": "point", "card": 12 }],
+            [2, { "type": "touch", "card": 12 }],
+            [2, { "type": "point", "card": 10 }],
+            [2, { "type": "touch", "card": 10 }],
+            [3, { "type": "signal", "word": "moeda", "count": 2 }],
+            [5, { "type": "point", "card": 22 }],
+            [5, { "type": "touch", "card": 22 }],
+            [5, { "type": "point", "card": 21 }],
+            [5, { "type": "touch", "card": 21 }],
+            [5, { "type": "end" }],
+            [4, { "type": "signal", "word": "vaqueiro", "count": 2 }],
+            [2, { "type": "point", "card": 4 }],
+            [2, { "type": "touch", "card": 4 }],
+            [2, { "type": "point", "card": 13 }]
+          ],
+          "en": [
+            [3, { "type": "signal", "word": "winter", "count": 2 }],
+            [1, { "type": "point", "card": 24 }],
+            [1, { "type": "touch", "card": 24 }],
+            [1, { "type": "point", "card": 3 }],
+            [1, { "type": "touch", "card": 3 }],
+            [1, { "type": "end" }],
+            [4, { "type": "signal", "word": "desert", "count": 2 }],
+            [2, { "type": "point", "card": 6 }],
+            [2, { "type": "touch", "card": 6 }],
+            [2, { "type": "point", "card": 12 }],
+            [2, { "type": "touch", "card": 12 }],
+            [2, { "type": "point", "card": 11 }],
+            [2, { "type": "touch", "card": 11 }],
+            [3, { "type": "signal", "word": "vault", "count": 2 }],
+            [5, { "type": "point", "card": 22 }],
+            [5, { "type": "touch", "card": 22 }],
+            [5, { "type": "point", "card": 20 }],
+            [5, { "type": "touch", "card": 20 }],
+            [5, { "type": "end" }],
+            [4, { "type": "signal", "word": "face", "count": 2 }],
+            [2, { "type": "point", "card": 14 }],
+            [2, { "type": "touch", "card": 14 }],
+            [2, { "type": "point", "card": 16 }]
+          ]
+        }
       }
     },
     {

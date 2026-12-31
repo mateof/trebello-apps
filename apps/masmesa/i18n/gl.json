@@ -445,7 +445,7 @@
     "generala.n.tira": "Tócalle tirar a {nombre}",
     "generala.n.piensa": "{nombre} está escollendo",
     "generala.e.tira": "Tócache: tira",
-    "generala.e.quedan": "Quédanche {n} tiradas",
+    "generala.e.quedan": "Tiradas que quedan: {n}",
     "generala.k.generala": "Generala!",
     "generala.k.doble": "Dobre generala!",
     "generala.k.servida": "Servida!",

@@ -144,7 +144,14 @@ Instala cada app con su `sample.json` (textos por idioma, fechas relativas a hoy
 
 - `view` y `tab`: abre esa vista y pulsa su pestaña número `tab`.
 - `taps`: selectores que se tocan en orden dentro de la vista antes de la foto, para llegar a una pantalla que no tiene vista propia.
-- `room`: una partida o la guía de un juego con salas, fotografiada en el banco de `npm run juegos` porque hacen falta varias personas. Lleva `game` y, si quieres, `seats`, `options`, `seed`, `play` (jugadas exactas, en orden), `moves` (cuántas jugadas al azar pasan antes de la foto, que se hace cuando te toca) o `guide: true`.
+- `room`: una partida o la guía de un juego con salas, fotografiada en el banco de `npm run juegos` porque hacen falta varias personas. Lleva `game` y, si quieres:
+  - `seats`, `options` y `seed`. Con la misma semilla sale siempre la misma partida.
+  - `play`: jugadas exactas, en orden. Cada una la hace el primer asiento al que le toca o, escrita como `[asiento, jugada]`, el que digas. Sin `moves`, la foto se hace al acabar la lista.
+  - `moves`: cuántas jugadas al azar pasan antes de la foto, que se hace cuando te toca.
+  - `rivals`: un nivel de las máquinas del juego (`easy`, `normal`…). Las `moves` las deciden ellas en todos los asientos en vez del azar, así que la mesa parece una partida de verdad.
+  - `guide: true`: la guía, en vez de una partida.
+
+  Cualquier valor puede cambiar con el idioma si lo escribes como `{ "es": …, "gl": …, "en": … }`, por ejemplo la semilla o las palabras de un juego de letras.
 
 La CI comprueba cada PR, exige subir la versión de cada app que cambie, construye con una clave desechable y pasa las pruebas contra Trebello (si el repositorio tiene el secreto `TREBELLO_REPO_TOKEN` con acceso de lectura a `mateof/trebello`; sin él, ese paso se salta). Al mezclar en `main`, firma con la clave del catálogo (secreto `CATALOG_SIGNING_KEY`) y publica `dist/` en GitHub Pages.
 
