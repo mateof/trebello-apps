@@ -1,1 +1,11 @@
-{ "b.pendiente": "-" }
+{
+  "b.colores.cuatro": "Palos en cuatro colores",
+  "b.colores.dos": "Palos en rojo y negro",
+  "b.corazones": "corazones",
+  "b.diamantes": "diamantes",
+  "b.f11": "Jota",
+  "b.f12": "Dama",
+  "b.f13": "Rey",
+  "b.picas": "picas",
+  "b.treboles": "tréboles"
+}

@@ -89,6 +89,7 @@
       "include": [
         "nucleo",
         "efectos",
+        "naipes",
         "baraja",
         "portadas-baraja",
         "mesa-estilos",
@@ -479,6 +480,11 @@
       "id": "efectos",
       "name": "efectos",
       "file": "shared:juegos/efectos.js"
+    },
+    {
+      "id": "naipes",
+      "name": "naipes",
+      "file": "shared:juegos/naipes.js"
     },
     {
       "id": "baraja",

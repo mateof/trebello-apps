@@ -6,12 +6,15 @@ Lo que comparten las apps de juegos multijugador: salón, sala de espera, partid
 | --- | --- | --- |
 | `nucleo.js` | `Nucleo` | nodos sin HTML a mano, textos, hojas, avisos, arrastrar, tocar, teclado |
 | `efectos.js` | `Sonido`, `Efectos` | sonidos sintetizados, vibración, movimiento, partículas, dado, cola |
-| `baraja.js` | `Baraja` | las 48 cartas y los dos comodines en SVG, la mano y el mazo |
+| `naipes.js` | `Naipes` | lo común a las dos barajas: carta, dorso, mano, mazo y su CSS |
+| `baraja.js` | `Baraja` | la baraja española: 48 cartas y dos comodines en SVG |
+| `francesa.js` | `Baraja` | la baraja francesa: 52 cartas y dos comodines en SVG |
 | `portadas-baraja.js`, `portadas-tablero.js` | `PortadasBaraja`, `PortadasTablero` | portada y color de cada juego |
 | `mesa-estilos.js`, `mesa.js` | `Mesa` | todas las pantallas y el contrato del complemento |
 | `maquinas.js` | `Maquinas` | jugar contra la máquina: robots, niveles, ajustes, hojas e historial propio |
 | `guia.js` | `Guia` | la guía ilustrada «Cómo se juega»: pasos con escena, reglas y opciones de la mesa |
 | `i18n/` | textos `m.*`, `b.*` y `g.*` | los tres idiomas |
+| `i18n-francesa/` | palos y figuras de la francesa (`b.*`) | los tres idiomas |
 
 ## Montar una app
 
@@ -21,7 +24,7 @@ Los módulos se incluyen en este orden, y todos comparten el mismo ámbito: no r
 { "id": "nucleo", "name": "nucleo", "file": "shared:juegos/nucleo.js", "strings": ["shared:juegos/i18n"] }
 ```
 
-`nucleo` va siempre el primero: con `strings` recibe los textos compartidos y encima los de `ui` de la app, en la constante `T`. La vista incluye `nucleo`, `efectos`, `baraja` (solo cartas), la portada que toque, `mesa-estilos`, `guia`, `maquinas` (si algún juego tiene rivales), `mesa`, un módulo por juego y, al final, `guias` con las guías de la app.
+`nucleo` va siempre el primero: con `strings` recibe los textos compartidos y encima los de `ui` de la app, en la constante `T`. La vista incluye `nucleo`, `efectos`, `naipes` y `baraja` o `francesa` (solo cartas; las dos definen `Baraja`, así que va una por app), la portada que toque, `mesa-estilos`, `guia`, `maquinas` (si algún juego tiene rivales), `mesa`, un módulo por juego y, al final, `guias` con las guías de la app.
 
 `guia` lleva `"strings": "guia."`: los textos de `ui` que empiezan por ese prefijo viajan en su módulo y no en `nucleo`, y se añaden a la misma `T`. Así ninguno se acerca a los 128 KiB por módulo. Su módulo principal hace:
 
@@ -217,6 +220,15 @@ mano.pintar(foto.view.hand, { activa: api.meToca, legales: foto.view.legal });
 Un toque levanta la carta y otro la juega; el segundo no cuenta si llega antes de 260 ms. Deslizar el dedo repasa la mano y subirlo la juega. Con `multiple: true` se eligen varias (`elegidas()`, `limpiar()`, `alCambiar`) y se confirma con `api.acciones`. Entran 12 cartas en una fila a 360 px; con más de 13 se pone en dos.
 
 `Baraja.carta(id, { boton, clave, tapada })`, `dorso({ clave })`, `descubrir(nodo, id)`, `tapar(nodo)`, `mazo(nodo)`, `simbolo(palo, tam)`, `nombre(id)` y `tintar('rojo' | 'azul' | 'verde' | 'tinta')`. El tamaño es la variable `--naipe`, que se pone en un contenedor.
+
+#### Baraja francesa
+
+Mismos métodos con otros identificadores: `p1` a `p13` picas, `h` corazones, `d` diamantes, `t` tréboles y `j1`, `j2` los comodines. Con dos barajas mezcladas, la segunda copia lleva una letra detrás (`p7` y `p7b`): se dibujan igual y se distinguen en `data-carta` y `data-fx`. Los palos son `picas`, `corazones`, `diamantes` y `treboles`. Pide además `shared:juegos/i18n-francesa` en los `strings` de `nucleo`.
+
+- `await Baraja.recordar()` antes de `Mesa.iniciar` pone los dos o cuatro colores que eligió la persona.
+- `Baraja.menu()` da la entrada para cambiarlos: `menu: () => [Baraja.menu()]` en cada juego.
+- `simbolo(palo, tam)` toma el color de su clase y cambia solo. `tintaDe(palo)` da el color actual.
+- `pieza.palo(palo, x, y, escala, color)`, `pieza.figura(palo, 'J' | 'Q' | 'K')` y `pieza.estrella(x, y, radio, color)` dan marcado SVG para portadas.
 
 ## Efectos
 
