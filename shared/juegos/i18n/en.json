@@ -333,5 +333,10 @@
   "m.maq.caducada.d": "Without an account, games against the computer close after a minute with nobody connected.",
   "m.maq.otra": "Play another game",
   "m.error.too_many_bot_games": "There are too many games against the computer in progress. Close one in “My tables” or try again later.",
-  "m.error.name_taken": "Somebody at the table already has that name."
+  "m.error.name_taken": "Somebody at the table already has that name.",
+  "m.grupo": "Team {n}",
+  "m.tuequipo": "your team",
+  "m.grupos.manda": "Tap two seats to change the teams.",
+  "m.grupos.espera": "The host can change the teams.",
+  "m.grupos.ayuda": "Change seats to choose your team."
 }

@@ -333,5 +333,10 @@
   "m.maq.caducada.d": "Sin una cuenta, las partidas contra la máquina se cierran cuando pasa un minuto sin nadie conectado.",
   "m.maq.otra": "Jugar otra partida",
   "m.error.too_many_bot_games": "Hay demasiadas partidas contra la máquina en marcha. Cierra alguna en «Mis mesas» o prueba más tarde.",
-  "m.error.name_taken": "Ya hay alguien con ese nombre en la mesa."
+  "m.error.name_taken": "Ya hay alguien con ese nombre en la mesa.",
+  "m.grupo": "Equipo {n}",
+  "m.tuequipo": "tu equipo",
+  "m.grupos.manda": "Toca dos sillas para cambiar los equipos.",
+  "m.grupos.espera": "El anfitrión puede cambiar los equipos.",
+  "m.grupos.ayuda": "Cambia de silla para elegir equipo."
 }

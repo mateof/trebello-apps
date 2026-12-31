@@ -1,6 +1,6 @@
 const Mesa = (() => {
   const { el, svg, icono, texto, cuantos, hay, anunciar, hoja, confirmar, elegir, rico, iniciales, poner } = Nucleo;
-  const COLORES = ['#d5432f', '#2f74c8', '#2b9159', '#c98211', '#8446b8', '#14838c', '#c23f7c', '#5b6472'];
+  const COLORES = ['#d5432f', '#2f74c8', '#2b9159', '#c98211', '#8446b8', '#14838c', '#c23f7c', '#5b6472', '#8a5a2b', '#5f7a1f'];
   const REACCIONES = { like: '👍', clap: '👏', laugh: '😂', wow: '😮', sad: '😢', angry: '😠', heart: '❤️', fire: '🔥' };
   const BANDOS = ['A', 'B', 'C', 'D'];
   const complementos = new Map();
@@ -927,7 +927,7 @@ const Mesa = (() => {
     dejarDeEscuchar();
     sala = null;
     salirPlena();
-    raiz.removeAttribute('data-asientos');
+    for (const marca of ['asientos', 'varios', 'muchos']) delete raiz.dataset[marca];
     void Promise.resolve(trebello.ui.keepAwake?.(false)).catch(() => {});
     void Promise.resolve(trebello.nav.set({ query: {} })).catch(() => {});
     raiz.style.removeProperty('--j');
@@ -1036,7 +1036,7 @@ const Mesa = (() => {
     atenderHoja(abierta, (foto) => (foto.watchers ? pintar(foto) : abierta.cerrar(null)));
   }
 
-  function asiento(i, dato, { yo, bando, bandoMio, anfitrion } = {}) {
+  function asiento(i, dato, { yo, bando, bandoMio, enGrupo, anfitrion } = {}) {
     const radio = 46;
     const largo = 2 * Math.PI * radio;
     const tiempo = svg('circle', { class: 'mz-aro-tiempo', cx: 50, cy: 50, r: radio, 'stroke-dasharray': largo.toFixed(1), 'stroke-dashoffset': 0 });
@@ -1050,6 +1050,7 @@ const Mesa = (() => {
     const nodo = el('div', { class: 'mz-asiento', role: 'group', data: { asiento: i }, style: { '--a': COLORES[i % COLORES.length] } }, cara, chapa, marcas, estado);
     const conBando = bando !== undefined && bando !== null;
     const amigo = conBando && bando === (bandoMio ?? 0);
+    const nombreBando = enGrupo ? 'm.grupo' : 'm.equipo';
     if (conBando) nodo.dataset.bando = amigo ? 'mio' : 'suyo';
     const pintar = (nuevo, { turno = false } = {}) => {
       const nombre = nuevo?.name ?? texto('m.libre');
@@ -1069,13 +1070,13 @@ const Mesa = (() => {
       nodo.classList.toggle('mz-turno', turno);
       cara.querySelector('.mz-red')?.remove();
       if (perdido || nuevo?.left) cara.append(el('span', { class: 'mz-insignia mz-red' }, icono(nuevo.left ? 'salir' : 'sinred', { tam: 14 })));
-      estado.textContent = [i === yo ? nombre : '', maquina ? Maquinas.voz(nuevo) : esMaquina(nuevo) ? texto('m.maq.una') : '', conBando ? texto(amigo && i !== yo && bandoMio !== undefined ? 'm.tupareja' : 'm.equipo', { n: BANDOS[bando] }) : '', turno ? texto('m.suturno') : '', perdido ? texto('m.sinconexion') : '', nuevo?.left ? texto('m.sefue') : '', anfitrion ? texto('m.anfitrion') : ''].filter(Boolean).join(', ');
+      estado.textContent = [i === yo ? nombre : '', maquina ? Maquinas.voz(nuevo) : esMaquina(nuevo) ? texto('m.maq.una') : '', conBando ? texto(amigo && i !== yo && bandoMio !== undefined ? (enGrupo ? 'm.tuequipo' : 'm.tupareja') : nombreBando, { n: BANDOS[bando] }) : '', turno ? texto('m.suturno') : '', perdido ? texto('m.sinconexion') : '', nuevo?.left ? texto('m.sefue') : '', anfitrion ? texto('m.anfitrion') : ''].filter(Boolean).join(', ');
       if (!turno) {
         segundos.hidden = true;
         nodo.classList.remove('mz-apura');
       }
     };
-    if (conBando) cara.append(el('span', { class: 'mz-insignia mz-bando', data: { bando }, title: texto('m.equipo', { n: BANDOS[bando] }) }, el('span', {}, BANDOS[bando])));
+    if (conBando) cara.append(el('span', { class: 'mz-insignia mz-bando', data: { bando }, title: texto(nombreBando, { n: BANDOS[bando] }) }, el('span', {}, BANDOS[bando])));
     if (anfitrion) cara.append(el('span', { class: 'mz-insignia', title: texto('m.anfitrion') }, icono('corona', { tam: 14 })));
     pintar(dato);
     return {
@@ -1417,6 +1418,7 @@ const Mesa = (() => {
     function pintarRonda() {
       const n = foto.seats.length;
       nodo.dataset.sillas = n > 4 ? 'muchas' : 'pocas';
+      nodo.toggleAttribute('data-llenisima', n > 8);
       const de = origenes();
       previas = foto.seats;
       const centro = (nodo) => {
@@ -1512,14 +1514,15 @@ const Mesa = (() => {
         const valor = valorDe(opcion, foto.options);
         if (opcion.tipo === 'interruptor') return valor ? opcion.etiqueta : null;
         return `${opcion.etiqueta}: ${opcion.valores.find((uno) => uno.valor === valor)?.etiqueta ?? valor}`;
-      }), deTiempo(foto.turnSeconds)].filter(Boolean);
+      }), (juego.turnSeconds?.length ?? 0) > 1 || foto.turnSeconds ? deTiempo(foto.turnSeconds) : null].filter(Boolean);
       const completa = mandaMaquina() && libres > 0;
       const completar = (clase) => el('button', { type: 'button', class: `mz-boton ${clase}`, onclick: () => { Sonido.tocar('sentarse'); void pedir(sala.fill(Maquinas.nivelPara(niveles))); } }, icono('maquina'), texto('m.maq.completar'));
       const parejas = parejasDe(foto);
-      const pista = elegida !== null ? llamar('m.cambio.elige', elegida) : parejas.length < 2 ? '' : puedeCambiar() ? texto('m.parejas.manda') : libres && !(soy() && foto.seats[foto.me]?.ready) ? texto('m.parejas.ayuda') : libres ? '' : texto('m.parejas.espera');
+      const enGrupo = parejas.some((grupo) => grupo.gente.length > 2);
+      const pista = elegida !== null ? llamar('m.cambio.elige', elegida) : parejas.length < 2 ? '' : puedeCambiar() ? texto(enGrupo ? 'm.grupos.manda' : 'm.parejas.manda') : libres && !(soy() && foto.seats[foto.me]?.ready) ? texto(enGrupo ? 'm.grupos.ayuda' : 'm.parejas.ayuda') : libres ? '' : texto(enGrupo ? 'm.grupos.espera' : 'm.parejas.espera');
       const cuentan = trebello.context.collections?.[ajustes.resultados];
       mando.replaceChildren(
-        ...(parejas.length > 1 ? [el('ul', { class: 'mz-parejas' }, parejas.map((grupo) => el('li', { data: { bando: grupo.mio ? 'mio' : 'suyo' } }, el('b', {}, texto('m.equipo', { n: BANDOS[grupo.bando] })), grupo.gente.join(' + '))))] : []),
+        ...(parejas.length > 1 ? [el('ul', { class: 'mz-parejas' }, parejas.map((grupo) => el('li', { data: { bando: grupo.mio ? 'mio' : 'suyo' } }, el('b', {}, texto(enGrupo ? 'm.grupo' : 'm.equipo', { n: BANDOS[grupo.bando] })), grupo.gente.join(' + '))))] : []),
         ...(pista ? [el('p', { class: 'mz-parejas-nota' }, pista)] : []),
         el('div', { class: 'mz-condiciones' }, el('div', { class: 'mz-datos' }, el('span', { class: 'mz-aviso' }, icono(foto.visibility === 'private' ? 'candado' : 'mundo', { tam: 14 }), texto(foto.visibility === 'private' ? 'm.privada' : 'm.publica')), resumen.map((dato) => el('span', { class: 'mz-aviso' }, dato))), mandaYo() ? el('button', { type: 'button', class: 'mz-boton', 'aria-label': texto('m.cambiar.mesa'), title: texto('m.cambiar.mesa'), onclick: cambiarOpciones }, icono('ajustes', { tam: 17 }), texto('m.cambiar')) : null),
         ...(cuentan && foto.seats.some((dato) => dato?.guest) ? [el('p', { class: 'mz-parejas-nota mz-nocuenta' }, texto('m.invitados.nocuenta'))] : cuentan && foto.seats.some(esMaquina) ? [el('p', { class: 'mz-parejas-nota mz-nocuenta' }, texto('m.maq.nocuenta.mesa'))] : []),
@@ -1581,7 +1584,7 @@ const Mesa = (() => {
   function bandosDe(foto, i) {
     const equipos = complementoDe(foto.game).equipos;
     const de = (asiento) => equipos?.(asiento, foto.seats.length, foto.options ?? {}) ?? undefined;
-    return { bando: de(i), bandoMio: foto.me === null || foto.me === undefined ? undefined : de(foto.me) };
+    return { bando: de(i), bandoMio: foto.me === null || foto.me === undefined ? undefined : de(foto.me), enGrupo: foto.seats.filter((_dato, otro) => de(otro) === de(i)).length > 2 };
   }
 
   function parejasDe(foto) {
@@ -1782,6 +1785,8 @@ const Mesa = (() => {
       vigilarMaquina(jugando && !propio ? foto.turn : []);
       eraTurno = toca;
       raiz.dataset.asientos = String(asientos);
+      raiz.toggleAttribute('data-varios', asientos > 4);
+      raiz.toggleAttribute('data-muchos', asientos > 6);
     }
 
     function saludar(i) {
@@ -1903,7 +1908,8 @@ const Mesa = (() => {
       const tono = fin.draw ? 'empate' : yo === null || gano ? 'gana' : 'pierde';
       await Efectos.pausa(primera === foto ? 0 : 650);
       if (!activo) return;
-      const ganan = fin.winners.map((i) => foto.seats[i]?.name).filter(Boolean);
+      const { bando, enGrupo } = bandosDe(foto, fin.winners[0]);
+      const ganan = enGrupo ? [texto('m.grupo', { n: BANDOS[bando] })] : fin.winners.map((i) => foto.seats[i]?.name).filter(Boolean);
       const titulo = fin.draw ? texto('m.empate') : gano ? texto(fin.winners.length > 1 ? 'm.habeisganado' : 'm.hasganado') : cuantos('m.gana', ganan.length, { nombres: ganan.join(', ') });
       const motivo = fin.reason ? (motivoPropio(complemento.motivos?.[fin.reason]) ?? (hay(`m.motivo.${fin.reason}`) ? texto(`m.motivo.${fin.reason}`) : '')) : '';
       const orden = foto.seats.map((dato, i) => ({ dato, i, puntos: fin.scores?.[i] ?? null, gana: !fin.draw && fin.winners.includes(i) })).filter(({ dato }) => dato).sort((a, b) => Number(b.gana) - Number(a.gana) || (complemento.menosEsMejor ? (a.puntos ?? 0) - (b.puntos ?? 0) : (b.puntos ?? 0) - (a.puntos ?? 0)));
