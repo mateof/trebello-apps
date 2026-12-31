@@ -354,7 +354,16 @@
           120,
           0
         ],
-        "spectators": true
+        "spectators": true,
+        "bots": {
+          "engine": 1,
+          "module": "rival-cinquillo",
+          "levels": [
+            "easy",
+            "normal"
+          ],
+          "seats": 4
+        }
       },
       {
         "id": "sieteymedia",
@@ -637,6 +646,11 @@
       "id": "rival-chinchon",
       "name": "rival-chinchon",
       "file": "code/rival-chinchon.js"
+    },
+    {
+      "id": "rival-cinquillo",
+      "name": "rival-cinquillo",
+      "file": "code/rival-cinquillo.js"
     }
   ]
 }
