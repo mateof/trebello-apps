@@ -148,6 +148,9 @@
         "description": "%{g.holdem.d}",
         "icon": "spade",
         "module": "reglas-holdem",
+        "include": [
+          "reglas-ronda"
+        ],
         "minPlayers": 2,
         "maxPlayers": 8,
         "turnSeconds": [
@@ -226,6 +229,9 @@
         "description": "%{g.continental.d}",
         "icon": "layers",
         "module": "reglas-continental",
+        "include": [
+          "reglas-ronda"
+        ],
         "minPlayers": 2,
         "maxPlayers": 6,
         "turnSeconds": [
@@ -252,6 +258,9 @@
         "description": "%{g.gin.d}",
         "icon": "layers",
         "module": "reglas-gin",
+        "include": [
+          "reglas-ronda"
+        ],
         "minPlayers": 2,
         "maxPlayers": 2,
         "turnSeconds": [
@@ -420,6 +429,11 @@
       "id": "guia-holdem",
       "name": "guia-holdem",
       "file": "code/guia-holdem.js"
+    },
+    {
+      "id": "reglas-ronda",
+      "name": "reglas-ronda",
+      "file": "code/reglas-ronda.js"
     },
     {
       "id": "reglas-holdem",
