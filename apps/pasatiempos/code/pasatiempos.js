@@ -770,7 +770,20 @@ const Pasatiempos = (() => {
       avisar(texto('p.otrositio'));
     }
 
+    async function dejarlaPorAcabada() {
+      if (terminada || !viva || datos.decidida) return;
+      terminada = true;
+      await leerRetos().catch(() => avisar(texto('p.tabla.fallo'), 'danger'));
+      if (!viva) return;
+      irAlSalon();
+      avisar(texto('p.acabadafuera'));
+    }
+
     async function compararConLaGuardada() {
+      if (await Guardado.acabadaEnOtroSitio(datos)) {
+        await dejarlaPorAcabada();
+        return;
+      }
       const guardada = await Guardado.partida(juego, diario);
       if (guardada && guardada.dia === (diario ? datos.dia : guardada.dia) && guardada.fecha > (datos.fecha ?? 0)) await seguirLaMasReciente();
     }
@@ -941,7 +954,7 @@ const Pasatiempos = (() => {
         void Guardado.escribirYa();
       },
     });
-    partida = { reloj, api, juego, diario, compararConLaGuardada, seguirLaMasReciente };
+    partida = { reloj, api, juego, diario, semilla: datos.semilla, compararConLaGuardada, seguirLaMasReciente, dejarlaPorAcabada };
     reloj.repasar();
     alVerse();
     noDormir(true);
@@ -996,6 +1009,10 @@ const Pasatiempos = (() => {
     if (!marca.diario) return respuesta;
     if (estado === 'rechazada') {
       if (marca.dia === hoy) retos = Object.fromEntries(Object.entries(retos).filter(([juego]) => juego !== marca.juego));
+      Guardado.cambiar('retos', (guardados) => {
+        if (guardados?.dia !== marca.dia) return guardados;
+        return { ...guardados, hechos: Object.fromEntries(Object.entries(guardados.hechos).filter(([juego]) => juego !== marca.juego)) };
+      });
       return respuesta;
     }
     ponerReto(marca);
@@ -1146,7 +1163,7 @@ const Pasatiempos = (() => {
   }
 
   async function volver() {
-    const distinto = await ponerseAlDia({ tope: null });
+    const distinto = await ponerseAlDia({ tope: null, aFondo: Boolean(partida) });
     void recogerDecididas();
     void Guardado.escribirYa();
     void Marcas.reintentar();
@@ -1186,7 +1203,11 @@ const Pasatiempos = (() => {
     Guardado.vigilar({
       alFallar: () => avisar(texto('p.singuardar'), 'danger'),
       alRecuperar: () => void Marcas.reintentar(),
-      alAdelantarse: ({ juego, diario }) => partida?.juego === juego && partida.diario === diario && void partida.seguirLaMasReciente(),
+      alAdelantarse: ({ juego, diario, semilla }, guardada) => {
+        if (partida?.juego !== juego || partida.diario !== diario) return;
+        if (guardada) void partida.seguirLaMasReciente();
+        else if (partida.semilla === semilla) void partida.dejarlaPorAcabada();
+      },
     });
     await Promise.all([Sonido.recordar(), Marcas.iniciar(Guardado, { alRecuperar: alRecuperarMarcas }), Guardado.releer()]);
     await recordar();

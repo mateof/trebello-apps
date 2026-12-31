@@ -601,6 +601,7 @@
     "p.tabla.idioma": "Cada idioma tiene sus palabras: aquí solo salen las marcas de quienes jugaron en {idioma}.",
     "p.rota": "Esta partida guardada está dañada y no se puede abrir.",
     "p.otraversion": "Esta partida se guardó con otra versión de la app y aquí no se puede seguir.",
+    "p.acabadafuera": "Esta partida ya se acabó en otra pestaña o dispositivo.",
     "p.otrositio": "Has seguido esta partida en otra pestaña o dispositivo. Ya la tienes al día.",
     "p.recuperadas.uno": "Ya hay conexión: se ha guardado {n} marca que estaba en espera.",
     "p.recuperadas.varios": "Ya hay conexión: se han guardado {n} marcas que estaban en espera."

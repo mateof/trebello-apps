@@ -114,10 +114,10 @@ Variables de color, claras y oscuras: `--papel`, `--hoja`, `--hoja-2`, `--tinta`
 
 `Guardado` no escribe valores, apunta cambios. Al ir a escribir lee lo que hay, aplica encima sus cambios y no hace nada si el resultado es igual.
 
-- **Partidas.** `fecha` es la de la última jugada. Si alguien siguió la partida antes de que aquí se empezara a mover, manda la suya y la mesa se pone al día. Si se jugó a la vez en dos sitios, manda la última jugada. El reloj solo se actualiza sobre la misma jugada.
+- **Partidas.** `fecha` es la de la última jugada. Si alguien siguió la partida antes de que aquí se empezara a mover, manda la suya y la mesa se pone al día. Si se jugó a la vez en dos sitios, manda la última jugada. El reloj solo se actualiza sobre la misma jugada. Si la partida ya se había guardado y ahora no está, se acabó en otro sitio: la mesa se cierra con un aviso.
 - **Ajustes, retos, racha y marcas en espera** se unen: `vistos` suma, los que empiezan por `mejor` se quedan con el mayor y de los demás manda el último cambio.
-- **Se relee** al abrir la app, la ficha o una partida y al volver a la página.
-- **Sin conexión** no se envía nada. Hay como mucho una escritura en marcha por clave, lo que falla se conserva y se reintenta solo, y todo sale al volver la conexión.
+- **Se relee** al abrir la app, la ficha o una partida y al volver a la página. Si al volver hay una partida abierta, se pregunta siempre al servidor.
+- **Sin conexión** no se envía nada. Las escrituras van de una en una, porque Trebello guarda todas las preferencias de una persona juntas y contesta 409 si llegan varias a la vez. Solo al cerrar la página salen todas de golpe. Lo que falla, también con un 409, se conserva y se reintenta solo, y todo sale al volver la conexión.
 
 Trebello guarda en memoria las preferencias de cada pestaña y no se entera de lo que cambian las demás. Lo único que las trae frescas es la respuesta a una escritura, así que para releer se borra la clave `repaso`, que no existe. Quedan estos huecos:
 

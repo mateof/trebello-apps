@@ -10,6 +10,7 @@ const APP = 'pasatiempos';
 const GENTE = [['owner', 'Sabela Rey'], ['participant:ana', 'Ana Belén'], ['participant:iago', 'Iago Souto'], ['participant:lola', 'Lola Ferreiro'], ['participant:xurxo', 'Xurxo']];
 const YO = GENTE[0][0];
 const PREFS = { valor: 4096, total: 32 * 1024, claves: 50 };
+const CONFLICTO = { intentos: 3, demora: 8 };
 const DIA = 86400000;
 const DE_PALABRAS = ['palabradia', 'sopa'];
 const TIPOS = { string: 'string', enum: 'string', boolean: 'boolean', integer: 'number', datetime: 'number' };
@@ -39,6 +40,8 @@ export class BancoDePasatiempos {
     this.cortes = new Set();
     this.reales = null;
     this.prefs = {};
+    this.versionDePrefs = 0;
+    this.conflictos = 0;
     this.entrada = loadApp(APP);
     this.vista = this.entrada.definition.views.find((vista) => vista.type === 'custom');
     this.campos = this.entrada.definition.collections.marcas.fields;
@@ -79,6 +82,18 @@ export class BancoDePasatiempos {
     return { id: `m${this.marcas.length}`, version: 1, data };
   }
 
+  async ponerPrefSinPisar(clave, valor) {
+    for (let intento = 1; intento <= CONFLICTO.intentos; intento += 1) {
+      const leida = this.versionDePrefs;
+      await new Promise((listo) => setTimeout(listo, CONFLICTO.demora));
+      if (leida !== this.versionDePrefs) continue;
+      this.versionDePrefs += 1;
+      return this.ponerPref(clave, valor);
+    }
+    this.conflictos += 1;
+    throw Object.assign(new Error('conflict'), { code: 'conflict', status: 409 });
+  }
+
   ponerPref(clave, valor) {
     if (!/^[A-Za-z][A-Za-z0-9_.-]{0,63}$/.test(clave)) this.rechazar('invalid_message', `la clave ${clave} no vale`);
     if (JSON.stringify(valor).length > PREFS.valor) this.rechazar('too_large', `la preferencia ${clave} ocupa demasiado`);
@@ -98,7 +113,7 @@ export class BancoDePasatiempos {
       'records.aggregate': () => agregar(this.marcas, args.consulta),
       'records.create': () => this.crear(args.data, acceso),
       'people.list': () => (acceso === 'enlace' ? this.rechazar('not_found', 'un enlace no ve personas', 404) : GENTE.map(([id, name]) => ({ id, name, initials: name.slice(0, 2), me: id === YO }))),
-      'prefs.set': () => this.ponerPref(args.clave, args.valor),
+      'prefs.set': () => this.ponerPrefSinPisar(args.clave, args.valor),
     };
     if (!ops[op]) this.rechazar('invalid_message', `no existe ${op}`);
     return ops[op]();
@@ -114,10 +129,10 @@ export class BancoDePasatiempos {
     if (url.pathname !== '/api') return enviar({ code: 'not_found' }, 'application/json', url.pathname === '/favicon.ico' ? 204 : 404);
     let cuerpo = '';
     peticion.on('data', (trozo) => (cuerpo += trozo));
-    peticion.on('end', () => {
+    peticion.on('end', async () => {
       try {
         const { op, args, acceso } = JSON.parse(cuerpo);
-        enviar({ valor: this.llamar(op, args, acceso) });
+        enviar({ valor: await this.llamar(op, args, acceso) });
       } catch (fallo) {
         if (!fallo.code) console.error(fallo);
         enviar({ code: fallo.code ?? 'internal', detail: fallo.detail }, 'application/json', fallo.status ?? 500);

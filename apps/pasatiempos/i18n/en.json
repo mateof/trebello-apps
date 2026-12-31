@@ -601,6 +601,7 @@
     "p.tabla.idioma": "Each language has its own words: only results from people who played in {idioma} are shown here.",
     "p.rota": "This saved game is damaged and cannot be opened.",
     "p.otraversion": "This game was saved by another version of the app and cannot be continued here.",
+    "p.acabadafuera": "This game was already finished in another tab or device.",
     "p.otrositio": "You carried on with this game in another tab or device. It is now up to date.",
     "p.recuperadas.uno": "Back online: {n} waiting result has been saved.",
     "p.recuperadas.varios": "Back online: {n} waiting results have been saved."

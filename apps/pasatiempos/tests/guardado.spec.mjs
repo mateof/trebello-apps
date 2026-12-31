@@ -107,6 +107,147 @@ test('a game finished in another tab does not come back to life when the old one
   });
 });
 
+async function conPartidaLibreEnDos(page, hacer) {
+  await abrir(page);
+  await empezar(page);
+  await numero(page, 1).click();
+  await expect.poll(() => guardada()?.estado?.puestos).toBe(1);
+  const otra = await page.context().newPage();
+  await abrir(otra);
+  await seguir(otra);
+  await resolver(otra, 2, 3);
+  await otra.locator('.pt-final').waitFor();
+  await expect.poll(() => banco.marcas.length).toBe(1);
+  await expect.poll(() => guardada()).toBeUndefined();
+  await hacer();
+  await expect(page.locator('.pt-salon')).toBeVisible();
+  expect(await page.evaluate(() => window.avisos.map(({ texto }) => texto))).toContain(ui['p.acabadafuera']);
+  await expect(page.locator('.pt-sigue')).toHaveCount(0);
+  await page.waitForTimeout(1500);
+  expect(guardada()).toBeUndefined();
+  expect(banco.marcas).toHaveLength(1);
+}
+
+test('coming back to a game finished in another tab closes it, so it is neither revived nor recorded twice', async ({ page }) => {
+  await conPartidaLibreEnDos(page, () => volver(page));
+});
+
+test('a move on a game finished in another tab does not bring it back to life', async ({ page }) => {
+  await conPartidaLibreEnDos(page, async () => {
+    await page.waitForTimeout(10500);
+    await numero(page, 2).click();
+  });
+});
+
+test('a new game not saved yet is not taken for one finished somewhere else', async ({ page, context }) => {
+  await abrir(page);
+  await empezar(page);
+  await numero(page, 1).click();
+  await expect.poll(() => guardada()?.estado?.puestos).toBe(1);
+  await page.waitForTimeout(1200);
+  await context.setOffline(true);
+  await resolver(page, 2, 3);
+  await page.locator('.pt-final').waitFor();
+  await page.getByRole('button', { name: ui['p.final.otra'] }).click();
+  await numero(page, 1).click();
+  await page.locator('[data-salir]').click();
+  await seguir(page);
+  await expect(numero(page, 1)).toBeDisabled();
+  await volver(page);
+  await numero(page, 2).click();
+  await context.setOffline(false);
+  await expect.poll(() => guardada()?.estado?.puestos).toBe(2);
+  await expect.poll(() => banco.marcas.length).toBe(1);
+  await volver(page);
+  await page.waitForTimeout(1000);
+  await expect(numero(page, 2)).toBeDisabled();
+  await expect(numero(page, 3)).toBeEnabled();
+});
+
+test('everything waiting for the connection is saved when it comes back, one write at a time', async ({ page, context }) => {
+  await abrir(page);
+  await empezarReto(page);
+  await resolver(page, 1, 2);
+  await expect.poll(() => guardada('prueba', true)?.estado?.puestos).toBe(2);
+  await page.waitForTimeout(1200);
+  await context.setOffline(true);
+  await resolver(page, 3, 6);
+  await page.locator('.pt-final').waitFor();
+  await page.locator('.mz-hoja').last().getByRole('button', { name: ui['p.final.volver'] }).last().click();
+  await page.locator('[data-pestana=jugar]').click();
+  await empezar(page);
+  await page.locator('[data-menu]').click();
+  await page.locator('.pt-menu .pt-fila', { hasText: 'Avisar si fallo' }).click();
+  await page.locator('.mz-hoja').last().press('Escape');
+  await numero(page, 1).click();
+  banco.conflictos = 0;
+  await context.setOffline(false);
+  await expect.poll(() => banco.marcas.length).toBe(1);
+  await page.waitForTimeout(4000);
+  expect(guardada('prueba', true)).toBeUndefined();
+  expect(guardada()?.estado?.puestos).toBe(1);
+  expect(banco.prefs.retos?.hechos?.prueba?.ganada).toBe(true);
+  expect(banco.prefs.ajustes?.prueba?.orden).toBe(false);
+  expect(banco.prefs.pendientes).toBeUndefined();
+  expect(banco.conflictos).toBe(0);
+});
+
+test('a write rejected because another one got in first is tried again', async ({ page }) => {
+  let rechazadas = 0;
+  await page.route('**/api', (ruta) => {
+    const { op, args } = ruta.request().postDataJSON();
+    if (op !== 'prefs.set' || args.clave !== 'libre.prueba' || rechazadas) return ruta.continue();
+    rechazadas += 1;
+    return ruta.fulfill({ status: 409, json: { code: 'conflict' } });
+  });
+  await abrir(page);
+  await empezar(page);
+  await expect.poll(() => rechazadas).toBe(1);
+  await expect.poll(() => guardada()?.estado?.puestos).toBe(0);
+});
+
+test('one setting that cannot be saved is tried less and less often and announced once', async ({ page }) => {
+  let llamadas = 0;
+  await page.route('**/api', (ruta) => {
+    const { op, args } = ruta.request().postDataJSON();
+    if (op !== 'prefs.set' || args.clave !== 'ajustes') return ruta.continue();
+    llamadas += 1;
+    return ruta.fulfill({ status: 502, json: { code: 'storage_unavailable' } });
+  });
+  await abrir(page);
+  await empezar(page);
+  await page.locator('[data-menu]').click();
+  await page.locator('.pt-menu .pt-fila', { hasText: 'Avisar si fallo' }).click();
+  await expect.poll(() => llamadas).toBeGreaterThan(0);
+  await page.waitForTimeout(12000);
+  expect(llamadas).toBeLessThanOrEqual(4);
+  const avisos = await page.evaluate(() => window.avisos.map(({ texto }) => texto));
+  expect(avisos.filter((texto) => texto === ui['p.singuardar'])).toHaveLength(1);
+});
+
+test('a challenge whose waiting result is rejected in the end can be played again after reopening the app', async ({ page }) => {
+  let envios = 0;
+  await page.route('**/api', (ruta) => {
+    if (ruta.request().postDataJSON().op !== 'records.create') return ruta.continue();
+    envios += 1;
+    return ruta.fulfill(envios === 1 ? { status: 503, json: { code: 'network_error' } } : { status: 403, json: { code: 'forbidden' } });
+  });
+  await abrir(page);
+  await empezarReto(page);
+  await resolver(page, 1, 6);
+  await expect(page.locator('.pt-final')).toContainText(ui['p.final.pendiente']);
+  await expect.poll(() => banco.prefs.retos?.hechos?.prueba?.ganada).toBe(true);
+  await volver(page);
+  await expect.poll(() => envios).toBe(2);
+  await expect.poll(() => banco.prefs.pendientes).toBeUndefined();
+  await page.waitForTimeout(1500);
+  await abrir(page);
+  await page.locator('[data-pestana=hoy]').click();
+  await expect(page.locator('[data-reto=prueba]')).toBeVisible();
+  await expect(page.locator('[data-reto=prueba]')).not.toContainText(ui['p.reto.superado']);
+  expect(banco.prefs.retos?.hechos?.prueba).toBeUndefined();
+});
+
 test('opening and leaving a game without playing writes no new version of it', async ({ page }) => {
   await abrir(page);
   await empezar(page);

@@ -601,6 +601,7 @@
     "p.tabla.idioma": "Cada idioma ten as súas palabras: aquí só saen as marcas de quen xogou en {idioma}.",
     "p.rota": "Esta partida gardada está danada e non se pode abrir.",
     "p.otraversion": "Esta partida gardouse con outra versión da app e aquí non se pode seguir.",
+    "p.acabadafuera": "Esta partida xa rematou noutra lapela ou dispositivo.",
     "p.otrositio": "Seguiches esta partida noutra lapela ou dispositivo. Xa a tes ao día.",
     "p.recuperadas.uno": "Xa hai conexión: gardouse {n} marca que estaba á espera.",
     "p.recuperadas.varios": "Xa hai conexión: gardáronse {n} marcas que estaban á espera."
