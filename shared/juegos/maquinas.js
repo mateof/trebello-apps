@@ -36,7 +36,7 @@ const Maquinas = (() => {
 .mq-barras i.mq-llena{background:currentColor;opacity:1}
 .mz-maquina .mz-chapa{display:inline-flex;align-items:center;gap:.3rem}
 .mz-maquina .mz-chapa>span:first-child{overflow:hidden;text-overflow:ellipsis}
-.mz-partida:is([data-asientos="5"],[data-asientos="6"],[data-asientos="7"],[data-asientos="8"]) .mz-rivales{& .mz-maquina .mz-chapa{gap:2px;padding-inline:.25rem}& .mq-barras{height:8px;gap:1px}& .mq-barras i{width:2.5px}}
+.mz-partida[data-varios] .mz-rivales{& .mz-maquina .mz-chapa{gap:2px;padding-inline:.25rem}& .mq-barras{height:8px;gap:1px}& .mq-barras i{width:2.5px}}
 .mz-silla.mz-libre .mz-chapa{padding-inline:.25rem}
 .mq-bloque{display:flex;flex-direction:column;gap:.7rem}
 .mz-hoja-cuerpo .mq-bloque h3{margin:0}

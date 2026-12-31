@@ -240,6 +240,8 @@ const MesaEstilos = (() => {
 .mz-silla .mz-insignia.mz-bando{top:auto;bottom:12px;left:-17px}
 .mz-insignia[data-bando="1"]{border-radius:7px;rotate:45deg}.mz-insignia[data-bando="1"]>*{rotate:-45deg}
 .mz-insignia[data-bando="2"]{border-radius:5px}
+.mz-partida[data-muchos] .mz-escenario{overflow:clip}.mz-partida[data-muchos] .mz-rivales .mz-bando{width:17px;height:17px;left:-3px;top:-6px;font-size:.6rem}
+.mz-espera [data-llenisima]{& .mz-insignia,& .mz-quitar i,& .mz-sello{width:20px;height:20px}}.mz-espera [data-llenisima] .mz-silla .mz-bando{left:-9px;bottom:14px;font-size:.66rem}
 .mz-asiento[data-bando=suyo] .mz-cara{border-radius:30%}.mz-asiento[data-bando=suyo] .mz-segundos{border-radius:30%}
 .mz-parejas li[data-bando=mio] b::before{content:"";display:inline-block;width:.62em;height:.62em;border-radius:50%;margin-right:.32em;background:currentColor}
 .mz-parejas li[data-bando=suyo] b::before{content:"";display:inline-block;width:.54em;height:.54em;rotate:45deg;margin-right:.36em;background:currentColor}
@@ -387,12 +389,12 @@ const MesaEstilos = (() => {
 .mz-partida .mz-asiento{width:76px}
 .mz.mz-partida .mz-escenario{padding-left:4px;padding-right:4px}.mz-partida .mz-pie{padding-left:4px;padding-right:4px}
 .mz-partida .mz-tapete{border-radius:28px;padding:5px}.mz-partida .mz-pano,.mz-partida .mz-escena{inset:5px;border-radius:23px}
-.mz-partida[data-asientos="7"] .mz-rivales .mz-asiento{--r:40px;width:56px}.mz-partida[data-asientos="8"] .mz-rivales .mz-asiento{--r:36px;width:48px}
-.mz-partida:is([data-asientos="7"],[data-asientos="8"],[data-asientos="9"],[data-asientos="10"]) .mz-rivales .mz-chapa{padding:.12rem .3rem;font-size:.66rem;margin-top:-7px}
-.mz-partida:is([data-asientos="7"],[data-asientos="8"],[data-asientos="9"],[data-asientos="10"]) .mz-rivales .mz-cara{font-size:.8rem}
-.mz-partida:is([data-asientos="7"],[data-asientos="8"],[data-asientos="9"],[data-asientos="10"]) .mz-rivales .mz-marcas{flex-wrap:wrap;justify-content:center;gap:2px;font-size:.66rem}
-.mz-partida:is([data-asientos="7"],[data-asientos="8"],[data-asientos="9"],[data-asientos="10"]) .mz-rivales .mz-marcas span{padding:.05rem .26rem;gap:.14rem}
-.mz-partida:is([data-asientos="7"],[data-asientos="8"],[data-asientos="9"],[data-asientos="10"]) .mz-lado{gap:0;padding:0}
+.mz-partida[data-asientos="7"] .mz-rivales .mz-asiento{--r:40px;width:56px}.mz-partida[data-asientos="8"] .mz-rivales .mz-asiento{--r:36px;width:48px}.mz-partida[data-asientos="9"] .mz-rivales .mz-asiento{--r:32px}.mz-partida[data-asientos="10"] .mz-rivales .mz-asiento{--r:29px}
+.mz-partida[data-muchos] .mz-rivales .mz-chapa{padding:.12rem .3rem;font-size:.66rem;margin-top:-7px}
+.mz-partida[data-muchos] .mz-rivales .mz-cara{font-size:.8rem}
+.mz-partida[data-muchos] .mz-rivales .mz-marcas{flex-wrap:wrap;justify-content:center;gap:2px;font-size:.66rem}
+.mz-partida[data-muchos] .mz-rivales .mz-marcas span{padding:.05rem .26rem;gap:.14rem}
+.mz-partida[data-muchos] .mz-lado{gap:0;padding:0}
 .mz-partida[data-asientos="5"] .mz-asiento,.mz-partida[data-asientos="6"] .mz-asiento{--r:46px;width:66px}
 .mz-partida:is([data-asientos="5"],[data-asientos="6"]) .mz-rivales .mz-marcas{gap:2px}.mz-partida:is([data-asientos="5"],[data-asientos="6"]) .mz-lado{gap:0;padding:0}.mz-partida:is([data-asientos="5"],[data-asientos="6"]) .mz-rivales .mz-chapa{padding:.16rem .4rem;font-size:.72rem}.mz-partida:is([data-asientos="5"],[data-asientos="6"]) .mz-rivales .mz-marcas span{padding:.08rem .28rem;gap:.15rem}
 }
@@ -439,10 +441,10 @@ const MesaEstilos = (() => {
 }
 .mz-rivales{display:contents}
 @media (max-width:759px) and (min-height:481px),(max-width:559px){
-.mz-partida:is([data-asientos="7"],[data-asientos="8"],[data-asientos="9"],[data-asientos="10"]) .mz-rivales{grid-row:2;grid-column:1/-1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:start;margin-bottom:-15px;min-width:0;z-index:4}
-.mz-partida:is([data-asientos="7"],[data-asientos="8"],[data-asientos="9"],[data-asientos="10"]) .mz-rivales:has(.mz-marcas:not(:empty)){margin-bottom:4px}
-.mz-partida:is([data-asientos="7"],[data-asientos="8"],[data-asientos="9"],[data-asientos="10"]) .mz-rivales .mz-lado{display:contents}
-.mz-partida:is([data-asientos="7"],[data-asientos="8"],[data-asientos="9"],[data-asientos="10"]) .mz-rivales .mz-asiento{width:auto;min-width:0}
+.mz-partida[data-muchos] .mz-rivales{grid-row:2;grid-column:1/-1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:start;margin-bottom:-15px;min-width:0;z-index:4}
+.mz-partida[data-muchos] .mz-rivales:has(.mz-marcas:not(:empty)){margin-bottom:4px}
+.mz-partida[data-muchos] .mz-rivales .mz-lado{display:contents}
+.mz-partida[data-muchos] .mz-rivales .mz-asiento{width:auto;min-width:0}
 }
 @media (max-height:480px) and (min-width:560px){
 .mz-partida .mz-rivales{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding-top:50px;min-height:0;z-index:4}
@@ -451,13 +453,13 @@ const MesaEstilos = (() => {
 .mz-partida .mz-pie .mz-globo::after{left:auto;right:-6px;bottom:auto;top:16px}
 .mz-partida .mz-rivales .mz-globo{left:calc(100% + 6px);top:4px;right:auto;translate:0 0}
 .mz-partida .mz-rivales .mz-globo::after{left:-6px;top:14px}
-.mz-partida:is([data-asientos="5"],[data-asientos="6"],[data-asientos="7"],[data-asientos="8"],[data-asientos="9"],[data-asientos="10"]) .mz-rivales{padding-top:46px;align-items:stretch}
-.mz-partida:is([data-asientos="5"],[data-asientos="6"],[data-asientos="7"],[data-asientos="8"],[data-asientos="9"],[data-asientos="10"]) .mz-rivales .mz-asiento{--r:32px;width:auto;display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:7px;align-items:center;padding-left:3px}
-.mz-partida:is([data-asientos="5"],[data-asientos="6"],[data-asientos="7"],[data-asientos="8"],[data-asientos="9"],[data-asientos="10"]) .mz-rivales .mz-cara{grid-row:1/3;font-size:.76rem}
-.mz-partida:is([data-asientos="5"],[data-asientos="6"],[data-asientos="7"],[data-asientos="8"],[data-asientos="9"],[data-asientos="10"]) .mz-rivales .mz-chapa{margin:0;font-size:.66rem;padding:.05rem .35rem;justify-self:start}
-.mz-partida:is([data-asientos="5"],[data-asientos="6"],[data-asientos="7"],[data-asientos="8"],[data-asientos="9"],[data-asientos="10"]) .mz-rivales .mz-marcas{margin:0;gap:2px;font-size:.62rem}
-.mz-partida:is([data-asientos="5"],[data-asientos="6"],[data-asientos="7"],[data-asientos="8"],[data-asientos="9"],[data-asientos="10"]) .mz-rivales .mz-marcas span{padding:.02rem .24rem;gap:.12rem}
-.mz-partida:is([data-asientos="5"],[data-asientos="6"],[data-asientos="7"],[data-asientos="8"],[data-asientos="9"],[data-asientos="10"]) .mz-escenario{grid-template-columns:106px minmax(0,1fr) 96px}
+.mz-partida[data-varios] .mz-rivales{padding-top:46px;align-items:stretch}
+.mz-partida[data-varios] .mz-rivales .mz-asiento{--r:32px;width:auto;display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:7px;align-items:center;padding-left:3px}
+.mz-partida[data-varios] .mz-rivales .mz-cara{grid-row:1/3;font-size:.76rem}
+.mz-partida[data-varios] .mz-rivales .mz-chapa{margin:0;font-size:.66rem;padding:.05rem .35rem;justify-self:start}
+.mz-partida[data-varios] .mz-rivales .mz-marcas{margin:0;gap:2px;font-size:.62rem}
+.mz-partida[data-varios] .mz-rivales .mz-marcas span{padding:.02rem .24rem;gap:.12rem}
+.mz-partida[data-varios] .mz-escenario{grid-template-columns:106px minmax(0,1fr) 96px}
 }
 `;
 })();

@@ -141,7 +141,7 @@ export class Banco {
     }
     const abierta = this.salas.crear('p4', { game: juego.id, seats: 4, visibility: 'public' });
     this.salas.unirse('p5', { id: abierta.id });
-    this.salas.crear('p6', { game: juego.id, seats: 2, visibility: 'public' });
+    this.salas.crear('p6', { game: juego.id, seats: juego.minPlayers, visibility: 'public' });
   }
 
   guardar(sala) {

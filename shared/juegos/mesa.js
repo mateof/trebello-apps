@@ -927,7 +927,7 @@ const Mesa = (() => {
     dejarDeEscuchar();
     sala = null;
     salirPlena();
-    raiz.removeAttribute('data-asientos');
+    for (const marca of ['asientos', 'varios', 'muchos']) delete raiz.dataset[marca];
     void Promise.resolve(trebello.ui.keepAwake?.(false)).catch(() => {});
     void Promise.resolve(trebello.nav.set({ query: {} })).catch(() => {});
     raiz.style.removeProperty('--j');
@@ -1785,6 +1785,8 @@ const Mesa = (() => {
       vigilarMaquina(jugando && !propio ? foto.turn : []);
       eraTurno = toca;
       raiz.dataset.asientos = String(asientos);
+      raiz.toggleAttribute('data-varios', asientos > 4);
+      raiz.toggleAttribute('data-muchos', asientos > 6);
     }
 
     function saludar(i) {
@@ -1906,7 +1908,8 @@ const Mesa = (() => {
       const tono = fin.draw ? 'empate' : yo === null || gano ? 'gana' : 'pierde';
       await Efectos.pausa(primera === foto ? 0 : 650);
       if (!activo) return;
-      const ganan = fin.winners.map((i) => foto.seats[i]?.name).filter(Boolean);
+      const { bando, enGrupo } = bandosDe(foto, fin.winners[0]);
+      const ganan = enGrupo ? [texto('m.grupo', { n: BANDOS[bando] })] : fin.winners.map((i) => foto.seats[i]?.name).filter(Boolean);
       const titulo = fin.draw ? texto('m.empate') : gano ? texto(fin.winners.length > 1 ? 'm.habeisganado' : 'm.hasganado') : cuantos('m.gana', ganan.length, { nombres: ganan.join(', ') });
       const motivo = fin.reason ? (motivoPropio(complemento.motivos?.[fin.reason]) ?? (hay(`m.motivo.${fin.reason}`) ? texto(`m.motivo.${fin.reason}`) : '')) : '';
       const orden = foto.seats.map((dato, i) => ({ dato, i, puntos: fin.scores?.[i] ?? null, gana: !fin.draw && fin.winners.includes(i) })).filter(({ dato }) => dato).sort((a, b) => Number(b.gana) - Number(a.gana) || (complemento.menosEsMejor ? (a.puntos ?? 0) - (b.puntos ?? 0) : (b.puntos ?? 0) - (a.puntos ?? 0)));
