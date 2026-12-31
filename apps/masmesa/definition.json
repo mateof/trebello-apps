@@ -91,15 +91,18 @@
         "maquinas",
         "mesa",
         "duelo",
+        "numeros-comun",
         "dados",
         "casillas",
         "juego-numeros",
         "juego-generala",
         "juego-diezmil",
         "juego-mancala",
+        "chinas-comun",
         "juego-chinas",
         "juego-gomoku",
         "juego-hex",
+        "go-comun",
         "juego-go",
         "guia-numeros",
         "guia-generala",
@@ -155,7 +158,8 @@
         "icon": "grid-3x3",
         "module": "reglas-numeros",
         "include": [
-          "reglas-comun"
+          "reglas-comun",
+          "numeros-comun"
         ],
         "minPlayers": 2,
         "maxPlayers": 4,
@@ -274,7 +278,8 @@
         "icon": "star",
         "module": "reglas-chinas",
         "include": [
-          "reglas-comun"
+          "reglas-comun",
+          "chinas-comun"
         ],
         "minPlayers": 2,
         "maxPlayers": 6,
@@ -294,9 +299,6 @@
         "bots": {
           "engine": 1,
           "module": "rival-chinas",
-          "include": [
-            "rival-comun"
-          ],
           "levels": [
             "easy",
             "normal",
@@ -375,7 +377,8 @@
         "icon": "circle",
         "module": "reglas-go",
         "include": [
-          "reglas-comun"
+          "reglas-comun",
+          "go-comun"
         ],
         "minPlayers": 2,
         "maxPlayers": 2,
@@ -389,9 +392,6 @@
         "bots": {
           "engine": 1,
           "module": "rival-go",
-          "include": [
-            "rival-comun"
-          ],
           "levels": [
             "easy",
             "normal",
@@ -502,6 +502,11 @@
       "file": "code/rival-comun.js"
     },
     {
+      "id": "numeros-comun",
+      "name": "numeros-comun",
+      "file": "code/numeros-comun.js"
+    },
+    {
       "id": "juego-numeros",
       "name": "juego-numeros",
       "file": "code/juego-numeros.js"
@@ -582,6 +587,11 @@
       "file": "code/rival-mancala.js"
     },
     {
+      "id": "chinas-comun",
+      "name": "chinas-comun",
+      "file": "code/chinas-comun.js"
+    },
+    {
       "id": "juego-chinas",
       "name": "juego-chinas",
       "file": "code/juego-chinas.js"
@@ -640,6 +650,11 @@
       "id": "rival-hex",
       "name": "rival-hex",
       "file": "code/rival-hex.js"
+    },
+    {
+      "id": "go-comun",
+      "name": "go-comun",
+      "file": "code/go-comun.js"
     },
     {
       "id": "juego-go",
