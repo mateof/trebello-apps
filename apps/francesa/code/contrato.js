@@ -169,9 +169,9 @@ var Contrato = (function () {
       while (group.length < SET && jokers.length) group.push(take((card) => card === jokers[0]) && jokers.shift());
       groups.push(group);
     }
-    if (lacking) return { missing: lacking, ready: false, groups, melds: [] };
+    if (lacking) return { missing: lacking, ready: false, groups, loose: rest, melds: [] };
     const melds = groups.map(arrange);
-    if (melds.some((meld) => !meld)) return { missing: 1, ready: false, groups, melds: [] };
+    if (melds.some((meld) => !meld)) return { missing: 1, ready: false, groups, loose: rest, melds: [] };
     for (let grown = true; grown && rest.length > 1;) {
       grown = false;
       for (const card of rest) {
@@ -183,7 +183,7 @@ var Contrato = (function () {
         break;
       }
     }
-    return { missing: 0, ready: rest.length > 0, groups: melds.map((meld) => meld.cards), melds: rest.length ? melds.map((meld) => meld.cards) : [] };
+    return { missing: 0, ready: rest.length > 0, groups: melds.map((meld) => meld.cards), loose: rest, melds: rest.length ? melds.map((meld) => meld.cards) : [] };
   }
 
   const meets = (melds, contract) => melds.filter((meld) => meld.kind === 'set').length === contract.sets && melds.length === contract.sets + contract.runs;
