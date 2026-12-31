@@ -155,16 +155,23 @@
         "dibujos-parejas",
         "motor-parejas",
         "juego-parejas",
+        "naipes",
+        "francesa",
         "cartas",
+        "repartos",
+        "mesa-solitario",
         "motor-klondike",
         "juego-klondike",
         "motor-spider",
+        "resolver-spider",
         "juego-spider",
         "motor-cartablanca",
+        "resolver-cartablanca",
         "juego-cartablanca",
         "palabras",
         "motor-palabradia",
         "juego-palabradia",
+        "temas",
         "motor-sopa",
         "juego-sopa"
       ]
@@ -358,9 +365,29 @@
       "file": "code/juego-parejas.js"
     },
     {
+      "id": "naipes",
+      "name": "naipes",
+      "file": "shared:juegos/naipes.js"
+    },
+    {
+      "id": "francesa",
+      "name": "francesa",
+      "file": "shared:juegos/francesa.js"
+    },
+    {
       "id": "cartas",
       "name": "cartas",
       "file": "code/cartas.js"
+    },
+    {
+      "id": "repartos",
+      "name": "repartos",
+      "file": "code/repartos.js"
+    },
+    {
+      "id": "mesa-solitario",
+      "name": "mesa-solitario",
+      "file": "code/mesa-solitario.js"
     },
     {
       "id": "motor-klondike",
@@ -378,6 +405,11 @@
       "file": "code/motor-spider.js"
     },
     {
+      "id": "resolver-spider",
+      "name": "resolver-spider",
+      "file": "code/resolver-spider.js"
+    },
+    {
       "id": "juego-spider",
       "name": "juego-spider",
       "file": "code/juego-spider.js"
@@ -386,6 +418,11 @@
       "id": "motor-cartablanca",
       "name": "motor-cartablanca",
       "file": "code/motor-cartablanca.js"
+    },
+    {
+      "id": "resolver-cartablanca",
+      "name": "resolver-cartablanca",
+      "file": "code/resolver-cartablanca.js"
     },
     {
       "id": "juego-cartablanca",
@@ -406,6 +443,11 @@
       "id": "juego-palabradia",
       "name": "juego-palabradia",
       "file": "code/juego-palabradia.js"
+    },
+    {
+      "id": "temas",
+      "name": "temas",
+      "file": "code/temas-{locale}.js"
     },
     {
       "id": "motor-sopa",
