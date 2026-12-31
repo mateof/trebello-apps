@@ -9,7 +9,9 @@
     "nonogramas": "Nonogramas que esconden un dibujo",
     "buscaminas": "Buscaminas que siempre sale razonando",
     "dosmil": "Suma y dobla, con el mismo reto para todos",
-    "parejas": "Parejas con dibujos propios y varios tamaños"
+    "parejas": "Parejas con dibujos propios y varios tamaños",
+    "klondike": "Klondike, spider y carta blanca con pistas y deshacer",
+    "palabradia": "La palabra escondida, la misma para toda la familia"
   },
   "t": {
     "g.sudoku": "Sudoku",

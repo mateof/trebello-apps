@@ -9,7 +9,9 @@
     "nonogramas": "Nonograms with a hidden picture",
     "buscaminas": "Minesweeper that never needs a guess",
     "dosmil": "Add and double, with the same challenge for all",
-    "parejas": "Pairs with original drawings in several sizes"
+    "parejas": "Pairs with original drawings in several sizes",
+    "klondike": "Klondike, Spider and Open Cells with hints and undo",
+    "palabradia": "The hidden word, the same one for the whole family"
   },
   "t": {
     "g.sudoku": "Sudoku",

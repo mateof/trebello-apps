@@ -9,7 +9,9 @@
     "nonogramas": "Nonogramas que agochan un debuxo",
     "buscaminas": "Buscaminas que sempre sae razoando",
     "dosmil": "Suma e dobra, co mesmo reto para todos",
-    "parejas": "Parellas con debuxos propios e varios tamaños"
+    "parejas": "Parellas con debuxos propios e varios tamaños",
+    "klondike": "Klondike, spider e carta branca con pistas e desfacer",
+    "palabradia": "A palabra agochada, a mesma para toda a familia"
   },
   "t": {
     "g.sudoku": "Sudoku",
