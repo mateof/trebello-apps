@@ -74,7 +74,7 @@
 .ho-mandos .mz-boton b{font:800 1.02rem/1 var(--t-font);font-variant-numeric:tabular-nums}
 .ho-mandos .li-sigue,.ho-mandos .ho-pista{margin:0;font:650 .88rem/1.3 var(--t-font);text-align:center;text-wrap:balance}
 @container (min-width:700px) and (min-height:420px){.ho{padding-bottom:20px;--techo:26px}.ho-mia,.ho-mandos{width:min(100%,560px);justify-self:center;margin-inline:0}.ho-ciegas{font-size:.86rem}.ho-dice{font-size:.84rem;max-width:110px;--f:17px}.ho-dice.ho-mano{font-size:.8rem;max-width:110px;padding:.1rem .5rem}.ho-boton{width:22px;height:22px;font-size:.76rem}}
-@container (max-height:380px) and (orientation:landscape){.ho{margin-left:96px;--techo:4px;padding-bottom:7px;row-gap:4px;grid-template-rows:minmax(0,1fr) auto 48px}.ho-ovalo{left:-93px}.ho .ho-tamano{font-size:.7rem}.ho-mesa{gap:4px;padding-right:12px;--naipe:clamp(36px,min(12.6cqw,19cqh),72px)}.ho-mia{margin:0 12px 0 2px;min-height:92px;--naipe:clamp(50px,18cqh,64px)}.ho-mandos{padding:0 12px 0 2px}.ho-dice{max-width:46px}.ho-mi-apuesta{bottom:auto;top:-19px}.ho-sitio{--naipe:20px}.ho-sitio .ho-par.ho-vista{--naipe:23px}}
+@container (max-height:380px) and (orientation:landscape){.ho{margin-left:96px;--techo:4px;padding-bottom:7px;row-gap:4px;grid-template-rows:minmax(0,1fr) auto 48px}.ho-ovalo{left:-93px}.ho .ho-tamano{font-size:.7rem}.ho-mesa{gap:4px;padding-right:12px;--naipe:clamp(36px,min(12.6cqw,19cqh),72px)}.ho-mia{margin:0 12px 0 2px;min-height:92px;--naipe:clamp(50px,18cqh,64px)}.ho-jugada{bottom:-2px}.ho-mandos{padding:0 12px 0 2px}.ho-dice{max-width:46px}.ho-mi-apuesta{bottom:auto;top:-19px}.ho-sitio{--naipe:20px}.ho-sitio .ho-par.ho-vista{--naipe:23px}}
 `);
 
   function portada() {

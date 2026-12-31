@@ -23,7 +23,7 @@
   async function turno(e) {
     [0, 1, 2].forEach((i) => e.carta(null, 116 - i * 2, 54 - i * 2, { ancho: 48, tapada: true, z: 2 + i }));
     e.carta('t12', 186, 54, { ancho: 48, z: 2 });
-    const cogida = e.carta('d8', 186, 54, { ancho: 48, z: 3 });
+    const cogida = e.carta('d8', 186, 54, { ancho: 48, z: 8 });
     const mias = ['h8', 't8', 'p4', 'p5', 'p6', 'h13'].map((id, i) => e.carta(id, 38 + (i + (i > 1 ? 1 : 0)) * 40, 154, { ancho: 48, z: 5 + i * 2 }));
     await e.espera(600);
     if (e.fija) e.flecha([174, 86], [124, 118]);

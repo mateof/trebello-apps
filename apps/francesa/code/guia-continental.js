@@ -19,7 +19,7 @@
   async function turno(e) {
     mazo(e, 116, 54);
     e.carta('t13', 186, 54, { z: 2 });
-    const cogida = e.carta('d7', 186, 54, { z: 3 });
+    const cogida = e.carta('d7', 186, 54, { z: 8 });
     const mias = ['h7', 'p7', 't9', 't10', 't11', 'h2'].map((id, i) => e.carta(id, 38 + (i + (i > 1 ? 1 : 0)) * 40, 154, { ancho: 48, z: 5 + i * 2 }));
     await e.espera(600);
     if (e.fija) e.flecha([174, 86], [124, 118]);

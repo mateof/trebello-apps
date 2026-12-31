@@ -34,7 +34,7 @@
 .gi-suma b{color:#1b7549}
 @container (min-width:700px) and (min-height:420px){.gi-cuenta,.gi-mandos{width:min(100%,560px);justify-self:center}.gi .li-mano{width:min(100%,700px);justify-self:center;margin-inline:0}}
 @container (max-height:380px) and (orientation:landscape){.gi{grid-template:"centro cuenta" minmax(0,1fr) "centro mandos" 50px "mano mano" auto/auto minmax(0,1fr);--naipe:clamp(52px,20cqh,76px);row-gap:3px;column-gap:10px}.gi-centro{--naipe:clamp(42px,min(18cqh,13.4cqw),84px);gap:9px;padding:8px 0 8px 14px}.gi-aviso{width:46px}.gi-cuenta{align-self:center;margin:12px 12px 0 0;gap:7px}.gi-mandos{padding:0 12px 0 0;gap:6px}.gi .li-mano{width:calc(100% - 16px);max-width:600px;justify-self:center;margin:0 0 2px}}
-@container (max-height:380px) and (orientation:landscape) and (max-width:480px){.gi-mandos .mz-boton{padding:.3rem .6rem;font-size:.86rem}.gi-mandos .mz-boton svg{display:none}.gi-cuenta .li-ordenar span{display:none}.gi-resto{font-size:.76rem;gap:7px}.gi-resto b{width:42px;height:42px}}
+@container (max-height:380px) and (orientation:landscape) and (max-width:480px){.gi-mandos .mz-boton{flex:1 1 0;padding:.2rem .4rem;font-size:.84rem;line-height:1.08;white-space:normal}.gi-mandos .mz-boton svg{display:none}.gi-cuenta .li-ordenar span{display:none}.gi-resto{font-size:.76rem;gap:7px}.gi-resto b{width:42px;height:42px}}
 `);
 
   function portada() {
