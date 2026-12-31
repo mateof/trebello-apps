@@ -74,6 +74,7 @@ test('crosswords: a tile can be dragged, and the blank asks for its letter', asy
 test('crosswords: the keyboard moves over the board, writes and erases', async ({ open }) => {
   const { page, frame, put } = await open('cruzadas', { size: [1280, 800] });
   put(mine);
+  await expect(tile(frame, 'p')).toBeVisible();
   await cell(frame, 111).focus();
   await page.keyboard.press('ArrowRight');
   await expect(cell(frame, 112)).toBeFocused();

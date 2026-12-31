@@ -17,7 +17,7 @@
   const SITIOS = [[84, 112], [236, 112], [84, 164], [236, 164]];
 
   function tablero(e, pregunta, respuestas) {
-    placa(e, pregunta, 178, 44, { ancho: 244, alto: 58, fondo: '#fffdf8', tinta: '#22163f' });
+    placa(e, pregunta, 185, 44, { ancho: 234, alto: 58, fondo: '#fffdf8', tinta: '#22163f' });
     return respuestas.map((respuesta, i) => placa(e, respuesta, ...SITIOS[i], { ancho: 140, alto: 42, fondo: TrivialDibujos.TONOS[i] }));
   }
 
@@ -29,7 +29,7 @@
     const icono = categoria(e, 'nat', 160, 100, 92);
     await e.surge(icono);
     await e.espera(600);
-    await e.mueve(icono, 32, 44, { escala: 0.5, ms: 420 });
+    await e.mueve(icono, 34, 44, { escala: 0.5, ms: 420 });
     const placas = tablero(e, lineas('r.pregunta'), [1, 2, 3, 4].map((n) => lineas(`r.respuesta${n}`)));
     await Promise.all(placas.map((nodo) => e.surge(nodo)));
     await e.espera(700);
