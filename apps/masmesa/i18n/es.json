@@ -1,9 +1,16 @@
 {
   "name": "Más juegos de mesa",
   "summary": "Fichas de números, generala, diez mil, mancala, damas chinas, gomoku, hex y go, en línea o contra la máquina.",
-  "description": "Fichas de números, generala, diez mil, mancala, damas chinas, gomoku, hex y go, en línea o contra la máquina.",
-  "changes": "Fichas de números, generala, diez mil, mancala, damas chinas, gomoku, hex y go, en línea o contra la máquina.",
-  "shots": {},
+  "description": "## A qué puedes jugar\n- **Fichas de números**: Forma escaleras y grupos, reordena la mesa y quédate sin fichas.\n- **Generala**: Cinco dados, tres tiradas y una hoja que llenar.\n- **Diez mil**: Sigue tirando o plántate antes de perderlo todo.\n- **Mancala**: Siembra semillas y llena tu granero.\n- **Damas chinas**: Salta de ficha en ficha hasta la punta de enfrente. De 2 a 6 personas.\n- **Gomoku**: Cinco en línea antes que tu rival.\n- **Hex**: Une tus dos lados. Nunca hay empate.\n- **Go**: Rodea más territorio, en tableros de varios tamaños.\n\n## Invita a quien quieras\nCrea una mesa y comparte el código, el QR o el enlace. Con un enlace de invitado se juega sin cuenta. También puedes entrar en una partida rápida o mirar cómo juegan otros.\n\n## Contra la máquina\nJuega a solas en cualquier juego o, al crear una mesa, sienta máquinas en las sillas libres y elige su nivel.\n\n## Pensado para el móvil\nCada persona juega desde su pantalla. Si pierdes la conexión, vuelves a la partida donde estaba.\n\n## Clasificación\nCuenta las partidas entre personas con cuenta. Las partidas con invitados o con máquinas no suman.",
+  "changes": "Primera versión, con ocho juegos de fichas, dados y estrategia para jugar en línea o contra la máquina.",
+  "shots": {
+    "numeros": "Fichas de números: reordena la mesa",
+    "generala": "Generala: cinco dados y tres tiradas",
+    "mancala": "Mancala: siembra y llena tu granero",
+    "chinas": "Damas chinas para seis",
+    "guia": "Cada juego trae su guía paso a paso",
+    "clasificacion": "Clasificación de quien más gana"
+  },
   "t": {
     "c.results": "Resultados",
     "f.game": "Juego",

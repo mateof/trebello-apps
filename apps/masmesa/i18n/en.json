@@ -1,9 +1,16 @@
 {
   "name": "More board games",
   "summary": "Number tiles, generala, ten thousand, mancala, Chinese checkers, gomoku, hex and go, online or against the computer.",
-  "description": "Number tiles, generala, ten thousand, mancala, Chinese checkers, gomoku, hex and go, online or against the computer.",
-  "changes": "Number tiles, generala, ten thousand, mancala, Chinese checkers, gomoku, hex and go, online or against the computer.",
-  "shots": {},
+  "description": "## What you can play\n- **Number tiles**: Build runs and groups, rearrange the table and go out first.\n- **Generala**: Five dice, three rolls and a sheet to fill.\n- **Ten thousand**: Keep rolling or stop before you lose it all.\n- **Mancala**: Sow seeds and fill your store.\n- **Chinese checkers**: Hop from piece to piece to the opposite point. For 2 to 6 people.\n- **Gomoku**: Five in a row before your rival.\n- **Hex**: Connect your two sides. There are no draws.\n- **Go**: Surround more territory, on boards of several sizes.\n\n## Invite anyone\nCreate a table and share the code, the QR or the link. With a guest link people play without an account. You can also join a quick game or watch others.\n\n## Against the computer\nPlay any game on your own or, when you create a table, add computer players to the free seats and choose their level.\n\n## Made for phones\nEveryone plays on their own screen. If you lose the connection, you come back to the game where it was.\n\n## Ranking\nIt counts games between people with an account. Games with guests or computer players do not count.",
+  "changes": "First version, with eight tile, dice and strategy games to play online or against the computer.",
+  "shots": {
+    "numeros": "Number tiles: rearrange the table",
+    "generala": "Generala: five dice and three rolls",
+    "mancala": "Mancala: sow and fill your store",
+    "chinas": "Chinese checkers for six",
+    "guia": "Every game has a step-by-step guide",
+    "clasificacion": "Ranking of who wins most"
+  },
   "t": {
     "c.results": "Results",
     "f.game": "Game",
