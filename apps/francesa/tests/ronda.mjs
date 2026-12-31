@@ -6,7 +6,7 @@ const file = (name) => fileURLToPath(new URL(`../code/reglas-${name}.js`, import
 const CARD = /"([phdt](?:1[0-3]|[1-9])[bc]?|j[12][bc]?)"/g;
 
 export const GAMES = { holdem: [2, 3, 4, 5, 6, 7, 8], continental: [2, 3, 4, 5, 6], gin: [2] };
-export const rules = Object.fromEntries(Object.keys(GAMES).map((game) => [game, loadRules([file('ronda'), file(game)])[game]]));
+export const rules = Object.fromEntries(Object.keys(GAMES).map((game) => [game, loadRules([file('ronda'), ...(game === 'continental' ? [new URL('../code/contrato.js', import.meta.url).pathname] : []), file(game)])[game]]));
 
 export const seated = (game, seats, options = {}, seed = 7) => new Table(rules[game], { seats, options, seed });
 
