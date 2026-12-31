@@ -91,6 +91,7 @@
         "maquinas",
         "mesa",
         "duelo",
+        "dados",
         "juego-numeros",
         "juego-generala",
         "juego-diezmil",
@@ -227,7 +228,6 @@
           "module": "rival-diezmil",
           "levels": [
             "easy",
-            "normal",
             "hard"
           ],
           "seats": 2
@@ -358,9 +358,6 @@
         "bots": {
           "engine": 1,
           "module": "rival-hex",
-          "include": [
-            "rival-comun"
-          ],
           "levels": [
             "easy",
             "normal",
@@ -482,6 +479,11 @@
       "id": "duelo",
       "name": "duelo",
       "file": "code/duelo.js"
+    },
+    {
+      "id": "dados",
+      "name": "dados",
+      "file": "code/dados.js"
     },
     {
       "id": "reglas-comun",
