@@ -148,6 +148,7 @@ test('word search: two taps also mark a word, a wrong line marks nothing, and th
   await page.locator('[data-util=pista]').click();
   await expect(page.locator('.sp-letra.sp-guia')).toHaveCount(1);
   await expect(page.locator('[data-palabra].sp-guia')).toHaveCount(1);
+  await expect.poll(() => banco.prefs['libre.sopa']).toMatchObject({ pistas: 1, estado: { h: '0' } });
   await seguir(page);
   await expect(page.locator('.sp-hallada')).toHaveCount(1);
   await page.locator(`[data-celda="${segunda[0]}"]`).focus();

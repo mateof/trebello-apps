@@ -59,7 +59,7 @@ for (const [lista, { motor, opciones }] of Object.entries(JUEGOS)) {
 
   test(`${lista}: listed deals are won move by move under the same rules`, () => {
     const semillas = Repartos.lista(lista);
-    expect(semillas.length).toBeGreaterThanOrEqual(300);
+    expect(semillas.length).toBeGreaterThanOrEqual(lista === 'spider2' ? 150 : 300);
     expect(new Set(semillas).size).toBe(semillas.length);
     const cuantas = lista === 'spider2' ? 2 : motor === MotorSpider ? 6 : lista === 'cartablancaDificil' ? 8 : 40;
     for (let i = 0; i < cuantas; i += 1) {

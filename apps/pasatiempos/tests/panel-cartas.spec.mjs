@@ -13,8 +13,8 @@ test('the word of the day leaves its result in the panel, measured in tries', as
   await frame.locator('[data-juego=palabradia]').click();
   await frame.getByRole('button', { name: ui('p.ficha.reto'), exact: true }).click();
   const buena = MotorPalabraDia.normalizar(MotorPalabraDia.deHoy(hoy(), 5));
-  for (const palabra of [buena === 'canal' ? 'radio' : 'canal', buena]) {
-    await expect(frame.locator('.pl-actual')).toHaveCount(1);
+  for (const [fila, palabra] of [buena === 'canal' ? 'radio' : 'canal', buena].entries()) {
+    await expect(frame.locator('.pl-fila').nth(fila)).toHaveClass(/pl-actual/);
     for (const letra of palabra) await frame.locator(`[data-tecla="${letra}"]`).click();
     await frame.locator('[data-tecla=enviar]').click();
   }
