@@ -1,1 +1,10 @@
-[]
+[
+  { "juego": "generala", "partidas": 120, "minimo": 0.55 },
+  { "juego": "generala", "opciones": { "table": "extended" }, "partidas": 100, "minimo": 0.55 },
+  { "juego": "diezmil", "partidas": 200, "minimo": 0.6 },
+  { "juego": "diezmil", "asientos": 4, "partidas": 80, "minimo": 0.6 },
+  { "juego": "mancala", "niveles": ["easy", "normal", "hard"], "partidas": 40 },
+  { "juego": "gomoku", "niveles": ["easy", "normal", "hard"], "partidas": 20 },
+  { "juego": "hex", "niveles": ["easy", "normal", "hard"], "partidas": 12 },
+  { "juego": "hex", "opciones": { "size": 7 }, "niveles": ["easy", "normal", "hard"], "partidas": 20 }
+]
