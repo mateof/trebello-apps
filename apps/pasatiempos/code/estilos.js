@@ -197,6 +197,7 @@ const PasatiemposEstilos = `
 .pt-tiempo{font-variant-numeric:tabular-nums;color:var(--tinta)}
 .pt-hueco{position:relative;min-width:0;min-height:0}
 .pt-escena{position:absolute;inset:0;container-type:size;touch-action:manipulation}
+.pt-escena:focus{outline:none}
 .pt-plena .pt-escena{touch-action:none}
 .pt-tapada{visibility:hidden}
 .pt-pausa{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:1.5rem;border-radius:18px;background:repeating-linear-gradient(45deg,var(--hoja-2) 0 14px,var(--hoja) 14px 28px)}

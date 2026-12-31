@@ -1,16 +1,21 @@
 const Marcas = (() => {
   const COLECCION = 'marcas';
   const PENDIENTES = 12;
+  const MAX_GRUPOS = 200;
+  const ENTRE_INTENTOS = 60000;
   const REPETIDA = /exist|unique|constraint|conflict|duplicate/;
   const SIN_CONEXION = /network|timeout|offline|unavailable|rate|busy|internal/;
   let yo = null;
   let permiso = { leer: false, guardar: false };
-  let leerPendientes = async () => [];
-  let ponerPendientes = () => {};
+  const enviando = new Set();
+  let cajon = null;
+  let reintento = null;
+  let proximo = null;
+  let alRecuperar = () => {};
 
-  async function iniciar(cajon) {
-    leerPendientes = () => cajon.leer('pendientes').then((lista) => (Array.isArray(lista) ? lista : []));
-    ponerPendientes = (lista) => cajon.poner('pendientes', lista.length ? lista : null);
+  async function iniciar(suCajon, { alRecuperar: avisar = alRecuperar } = {}) {
+    cajon = suCajon;
+    alRecuperar = avisar;
     const { viewer, collections } = trebello.context;
     const puede = collections?.[COLECCION]?.can ?? {};
     const conNombre = viewer?.kind !== 'link';
@@ -20,51 +25,87 @@ const Marcas = (() => {
       yo = null;
     }
     permiso = { leer: Boolean(puede.read), guardar: Boolean(puede.create && yo) };
-    if (permiso.guardar) void reintentar();
   }
+
+  const enEspera = () => cajon.leer('pendientes').then((lista) => (Array.isArray(lista) ? lista : []));
+
+  function cambiarEspera(hacer) {
+    cajon.cambiar('pendientes', (lista) => {
+      const quedan = hacer(Array.isArray(lista) ? lista : []);
+      return quedan.length ? quedan : null;
+    });
+  }
+
+  const sinLa = (lista, clave) => lista.filter((marca) => marca.clave !== clave);
+  const encolar = (marca) => cambiarEspera((lista) => [...sinLa(lista, marca.clave), marca].slice(-PENDIENTES));
+  const desencolar = ({ clave }) => cambiarEspera((lista) => sinLa(lista, clave));
 
   const claveDe = (marca) => (marca.diario ? `reto|${marca.dia}|${marca.juego}|${marca.nivel}|${yo.id}` : `libre|${marca.fecha.toString(36)}|${Math.floor(Math.random() * 1e9).toString(36)}|${yo.id}`);
 
   async function crear(marca) {
+    if (cajon.sinRed()) return { estado: 'pendiente', marca };
     try {
       await trebello.records.create(COLECCION, marca);
-      return 'guardada';
+      return { estado: 'guardada', marca };
     } catch (error) {
       const codigo = String(error?.code ?? error?.message ?? '');
-      if (REPETIDA.test(codigo)) return 'repetida';
-      if (error?.status && error.status < 500 && error.status !== 429 && !SIN_CONEXION.test(codigo)) return 'rechazada';
-      return (await yaApuntada(marca.clave)) ? 'repetida' : 'pendiente';
+      const esRepetida = REPETIDA.test(codigo);
+      if (!esRepetida && error?.status >= 400 && error.status < 500 && error.status !== 429 && !SIN_CONEXION.test(codigo)) return { estado: 'rechazada', marca };
+      const previa = await apuntada(marca.clave);
+      if (previa) return { estado: previa.fecha === marca.fecha ? 'guardada' : 'repetida', marca: previa };
+      return { estado: esRepetida ? 'repetida' : 'pendiente', marca };
     }
   }
 
-  async function yaApuntada(clave) {
-    if (!permiso.leer) return false;
+  async function apuntada(clave) {
+    if (!permiso.leer) return null;
     try {
       const { items } = await trebello.records.list(COLECCION, { where: { clave }, limit: 1 });
-      return items.length > 0;
+      return items[0]?.data ?? null;
     } catch {
-      return false;
+      return null;
     }
+  }
+
+  async function enviar(marca) {
+    enviando.add(marca.clave);
+    const respuesta = await crear(marca);
+    enviando.delete(marca.clave);
+    if (respuesta.estado === 'pendiente') insistir();
+    else desencolar(marca);
+    return respuesta;
   }
 
   async function guardar(datos) {
-    if (!permiso.guardar) return 'sin_permiso';
+    if (!permiso.guardar) return { estado: 'sin_permiso', marca: datos };
     const marca = { ...datos, persona: yo.id, nombre: yo.name };
     marca.clave = claveDe(marca);
-    const estado = await crear(marca);
-    if (estado === 'pendiente') ponerPendientes([...(await leerPendientes()), marca].slice(-PENDIENTES));
-    return estado;
+    encolar(marca);
+    return enviar(marca);
   }
 
-  async function reintentar() {
-    const cola = await leerPendientes();
-    if (!cola.length) return;
-    const quedan = [];
-    for (const marca of cola) if ((await crear(marca)) === 'pendiente') quedan.push(marca);
-    ponerPendientes(quedan);
+  async function vaciarEspera() {
+    const resueltas = [];
+    for (const marca of await enEspera()) {
+      if (enviando.has(marca.clave)) continue;
+      const respuesta = await enviar(marca);
+      if (respuesta.estado !== 'pendiente') resueltas.push(respuesta);
+    }
+    if (resueltas.length) alRecuperar(resueltas);
   }
 
-  const agrupar = async (consulta) => (await trebello.records.aggregate(COLECCION, { limit: 200, ...consulta })).groups;
+  function insistir() {
+    clearTimeout(proximo);
+    proximo = setTimeout(reintentar, ENTRE_INTENTOS);
+  }
+
+  function reintentar() {
+    if (!permiso.guardar) return Promise.resolve();
+    reintento ??= vaciarEspera().finally(() => (reintento = null));
+    return reintento;
+  }
+
+  const agrupar = async (consulta) => (await trebello.records.aggregate(COLECCION, { limit: MAX_GRUPOS, ...consulta })).groups;
 
   function juntarPersonas(grupos) {
     const personas = new Map();
@@ -85,9 +126,11 @@ const Marcas = (() => {
 
   const desdeDe = (periodo, hoy) => (periodo === 'hoy' ? hoy : periodo === 'semana' ? Azar.sumarDias(hoy, -Azar.diaDeLaSemana(hoy)) : null);
 
-  async function retosSuperados({ juego, periodo, hoy }) {
+  const enIdioma = (idioma) => (idioma ? { idioma } : {});
+
+  async function retosSuperados({ juego, periodo, hoy, idioma }) {
     const desde = desdeDe(periodo, hoy);
-    const grupos = await agrupar({ where: { diario: true, ganada: true, ...(juego ? { juego } : {}), ...(desde ? { dia: { $gte: desde } } : {}) }, groupBy: ['persona', 'nombre'] });
+    const grupos = await agrupar({ where: { diario: true, ganada: true, ...(juego ? { juego } : {}), ...enIdioma(idioma), ...(desde ? { dia: { $gte: desde } } : {}) }, groupBy: ['persona', 'nombre'] });
     return puestos(juntarPersonas(grupos), (fila) => fila.total);
   }
 
@@ -96,18 +139,18 @@ const Marcas = (() => {
     return (a, b) => Number(b.ganada) - Number(a.ganada) || valor(a) - valor(b) || (a.tiempo ?? 0) - (b.tiempo ?? 0) || (a.fecha ?? 0) - (b.fecha ?? 0);
   }
 
-  async function retoDeHoy({ juego, dia, medida }) {
-    const { items } = await trebello.records.list(COLECCION, { where: { juego, dia, diario: true }, limit: 100 });
+  async function retoDeHoy({ juego, dia, medida, idioma }) {
+    const { items } = await trebello.records.list(COLECCION, { where: { juego, dia, diario: true, ...enIdioma(idioma) }, limit: 100 });
     const orden = comparar(medida);
     return puestos(items.map(({ data }) => data).sort(orden), (fila) => (fila.ganada ? `${fila[medida.por]}` : 'no'));
   }
 
   const metricaDe = (medida) => `${medida.mayorEsMejor ? 'max' : 'min'}:${medida.por}`;
 
-  async function mejoresPorNivel({ juego, periodo, hoy, medida }) {
+  async function mejoresPorNivel({ juego, periodo, hoy, medida, idioma }) {
     const desde = desdeDe(periodo, hoy);
     const metrica = metricaDe(medida);
-    const grupos = await agrupar({ where: { juego, ganada: true, ...(desde ? { dia: { $gte: desde } } : {}) }, groupBy: ['persona', 'nivel'], metrics: [metrica] });
+    const grupos = await agrupar({ where: { juego, ganada: true, ...enIdioma(idioma), ...(desde ? { dia: { $gte: desde } } : {}) }, groupBy: ['persona', 'nivel'], metrics: [metrica] });
     const porNivel = new Map();
     for (const { key, metrics } of grupos) {
       if (metrics[metrica] === null || metrics[metrica] === undefined) continue;
@@ -127,7 +170,7 @@ const Marcas = (() => {
     ]);
     const niveles = new Map(todas.map(({ key, count }) => [`${key.juego}|${key.nivel}`, { juego: key.juego, nivel: key.nivel, jugadas: count, ganadas: 0, tiempo: null, media: null, menos: null, mas: null }]));
     for (const { key, count, metrics } of ganadas) Object.assign(niveles.get(`${key.juego}|${key.nivel}`) ?? {}, { ganadas: count, tiempo: metrics['min:tiempo'], media: metrics['avg:tiempo'], menos: metrics['min:puntos'], mas: metrics['max:puntos'] });
-    return { niveles, dias: new Map(dias.map(({ key, count }) => [key.dia, count])) };
+    return { niveles, dias: new Map(dias.map(({ key, count }) => [key.dia, count])), faltanDias: dias.length === MAX_GRUPOS };
   }
 
   async function misRetosDe(dia) {
@@ -144,5 +187,5 @@ const Marcas = (() => {
     }
   }
 
-  return { iniciar, guardar, retosSuperados, retoDeHoy, mejoresPorNivel, mias, misRetosDe, nombres, comparar, puestos, juntarPersonas, yo: () => yo, permiso: () => permiso, COLECCION };
+  return { iniciar, guardar, reintentar, enEspera, retosSuperados, retoDeHoy, mejoresPorNivel, mias, misRetosDe, nombres, comparar, puestos, juntarPersonas, yo: () => yo, permiso: () => permiso, COLECCION };
 })();
