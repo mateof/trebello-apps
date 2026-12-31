@@ -1,1 +1,4 @@
-[]
+[
+  { "juego": "numeros", "partidas": 40, "minimo": 0.7 },
+  { "juego": "numeros", "asientos": 4, "partidas": 24, "minimo": 0.65 }
+]

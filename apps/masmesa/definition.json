@@ -91,6 +91,7 @@
         "maquinas",
         "mesa",
         "duelo",
+        "numeros-comun",
         "juego-numeros",
         "juego-generala",
         "juego-diezmil",
@@ -153,7 +154,8 @@
         "icon": "grid-3x3",
         "module": "reglas-numeros",
         "include": [
-          "reglas-comun"
+          "reglas-comun",
+          "numeros-comun"
         ],
         "minPlayers": 2,
         "maxPlayers": 4,
@@ -492,6 +494,11 @@
       "id": "rival-comun",
       "name": "rival-comun",
       "file": "code/rival-comun.js"
+    },
+    {
+      "id": "numeros-comun",
+      "name": "numeros-comun",
+      "file": "code/numeros-comun.js"
     },
     {
       "id": "juego-numeros",
