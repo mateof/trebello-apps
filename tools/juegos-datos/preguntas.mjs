@@ -40,7 +40,8 @@ function unir(preposicion, nombre, idioma) {
 }
 
 const plural = (nombre) => /^(los|las|os|as) /.test(nombre);
-const entreComillas = (es, gl, en) => [(x) => `${es} «${x}»?`, (x) => `${gl} «${x}»?`, (x) => `${en} “${x}”?`];
+const citar = (titulo, abre, cierra) => (titulo.includes(abre) ? titulo : titulo.replace(/^(.+?)( \(\d{4}\))?$/, `${abre}$1${cierra}$2`));
+const entreComillas = (es, gl, en) => [(x) => `${es} ${citar(x, '«', '»')}?`, (x) => `${gl} ${citar(x, '«', '»')}?`, (x) => `${en} ${citar(x, '“', '”')}?`];
 const PLANETAS = [['Marte', 'Marte', 'Mars'], ['Júpiter', 'Xúpiter', 'Jupiter'], ['Saturno', 'Saturno', 'Saturn'], ['Urano', 'Urano', 'Uranus'], ['Neptuno', 'Neptuno', 'Neptune']];
 const PROVINCIAS = ['A Coruña', 'Lugo', 'Ourense', 'Pontevedra'].map((x) => [x, x, x]);
 const CONTINENTES = [['Oceanía', 'Oceanía', 'Oceania'], ['Antártida', 'Antártida', 'Antarctica']];
@@ -123,7 +124,7 @@ function deWikidata() {
 }
 
 function deTexto(fichero) {
-  return readFileSync(join(AQUI, fichero), 'utf8').trim().split(/\n\n+/).map((bloque) => {
+  return readFileSync(join(AQUI, fichero), 'utf8').replace(/^#.*\n+/gm, '').trim().split(/\n\n+/).map((bloque) => {
     const [cabecera, ...lineas] = bloque.split('\n');
     const [categoria, nivel] = cabecera.split(' ');
     const comunes = lineas[0].split('|').slice(1);

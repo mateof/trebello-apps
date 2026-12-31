@@ -58,7 +58,7 @@ cas1|¿Qué crustáceo se arranca de las rocas en la Costa da Morte?|El percebe|
 cas0|¿Qué animal se come «á feira», con aceite y pimentón?|El pulpo|El cerdo|La sardina|El pollo
 cas1|¿Con qué se hace la tarta de Santiago?|Con almendra|Con chocolate|Con manzana|Con limón
 cas1|¿Qué pimientos «unos pican y otros no»?|Los de Padrón|Los del Piquillo|Los de Gernika|Los de Espelette
-cas1|¿Qué instrumento es típico de la música gallega?|La gaita|El acordeón|El arpa|El banjo
+cas1|¿Qué instrumento es típico de la música gallega?|La gaita|El saxofón|El arpa|El banjo
 cas1|¿A dónde lleva el Camino de Santiago?|A la catedral de Santiago|A la Sagrada Familia|A la Alhambra|A la catedral de Burgos
 cas1|¿Qué símbolo llevan los peregrinos del Camino de Santiago?|Una concha de vieira|Una estrella de mar|Una pluma de águila|Una hoja de roble
 cas2|¿Cómo se llama el incensario gigante de la catedral de Santiago?|Botafumeiro|Berenguela|Pórtico|Obradoiro
@@ -120,7 +120,7 @@ dia0|¿Qué hay que ponerse en el coche antes de arrancar?|El cinturón|El casco
 dia1|¿Cuántos días tiene un año bisiesto?|366|365|364|360
 dia1|¿Cuántos años son un siglo?|100|10|50|1000
 dia1|¿Cuántos gramos son un kilo?|1000|100|10|500
-dia1|¿A cuántos grados hierve el agua al nivel del mar?|A 100|A 50|A 80|A 212
+dia1|¿A cuántos grados Celsius hierve el agua al nivel del mar?|A 100|A 50|A 80|A 150
 dia1|¿Cuántas cartas tiene una baraja francesa sin comodines?|52|40|48|54
 dia1|¿Cuáles son los palos de la baraja española?|Oros, copas, espadas y bastos|Picas, corazones, rombos y tréboles|Soles, lunas, copas y picas|Oros, picas, copas y rombos
 dia1|¿Cuántas casillas tiene un tablero de ajedrez?|64|32|81|100
@@ -133,7 +133,7 @@ dia2|¿Con qué se hace el hummus?|Con garbanzos|Con lentejas|Con berenjena|Con 
 dia2|¿Con qué se hace el guacamole?|Con aguacate|Con pepino|Con guisantes|Con kiwi
 dia2|¿De qué planta se saca el chocolate?|Del cacao|Del café|De la vainilla|De la caña
 dia2|¿En qué país nació el queso feta?|En Grecia|En Suiza|En Italia|En Dinamarca
-dia2|¿Qué metal es líquido en los termómetros antiguos?|El mercurio|El plomo|El hierro|La plata
+dia2|¿Qué metal líquido había en los termómetros antiguos?|El mercurio|El plomo|El hierro|La plata
 dia2|¿Qué día se celebra el Día Internacional de la Mujer?|El 8 de marzo|El 1 de mayo|El 14 de febrero|El 25 de abril
 dia2|¿Cuántos ceros tiene un millón?|6|5|7|9
 nat0|¿Qué animal hace la miel?|La abeja|La hormiga|La mariposa|La mosca
@@ -155,7 +155,7 @@ nat0|¿De qué árbol salen las bellotas?|Del roble|Del pino|Del manzano|De la p
 nat0|¿Qué animal duerme colgado boca abajo?|El murciélago|El búho|El gato|La tortuga
 nat1|¿Qué ave no vuela y corre muy rápido?|El avestruz|El cisne|El buitre|La gaviota
 nat1|¿Qué es un delfín?|Un mamífero|Un pez|Un reptil|Un anfibio
-nat1|¿Qué animal cambia de color para camuflarse?|El camaleón|El canguro|La cebra|El erizo
+nat1|¿Qué animal cambia de color para camuflarse o comunicarse?|El camaleón|El canguro|La cebra|El erizo
 nat1|¿Qué animal guarda grasa en las jorobas?|El camello|El búfalo|El caballo|La llama
 nat1|¿Cuántas jorobas tiene un dromedario?|1|2|3|0
 nat1|¿Qué comen los koalas?|Hojas de eucalipto|Bambú|Peces|Insectos
@@ -189,7 +189,7 @@ cie2|¿Qué instrumento mide los terremotos?|El sismógrafo|El barómetro|El alt
 cie2|¿Qué grupo sanguíneo es el donante universal de glóbulos rojos?|0 negativo|AB positivo|A positivo|B negativo
 cie3|¿Con qué cifras empieza el número pi?|3,1415|3,1614|3,1145|3,4115
 cie3|¿Qué partícula del átomo tiene carga negativa?|El electrón|El protón|El neutrón|El fotón
-cie3|¿Quién escribió el primer programa pensado para una máquina de calcular?|Ada Lovelace|Alan Turing|Grace Hopper|Blaise Pascal
+cie3|¿A quién se atribuye el primer programa para una máquina de calcular?|Ada Lovelace|Alan Turing|Grace Hopper|Blaise Pascal
 cin0|¿Cómo se llama el muñeco vaquero de «Toy Story»?|Woody|Buzz|Rex|Slinky
 cin0|¿Qué clase de pez es Nemo?|Un pez payaso|Un tiburón|Un pez globo|Una sardina
 cin0|¿Cómo se llama el muñeco de nieve de «Frozen»?|Olaf|Sven|Kristoff|Hans
@@ -266,9 +266,9 @@ art3|¿Quién esculpió «El pensador»?|Auguste Rodin|Miguel Ángel|Bernini|Don
 art1|En el cuento, ¿qué usó Hansel para marcar el camino la segunda vez?|Migas de pan|Piedras blancas|Hojas secas|Caramelos
 art1|¿Qué detective creó Arthur Conan Doyle?|Sherlock Holmes|Hércules Poirot|Miss Marple|Maigret
 art1|¿Cómo se llama el perro de Tintín?|Milú|Idéfix|Snoopy|Pluto
-art1|¿Qué cae dentro de la marmita de poción cuando es pequeño?|Obélix|Astérix|Panorámix|Abraracúrcix
+art1|¿Qué galo se cayó en la marmita de poción cuando era pequeño?|Obélix|Astérix|Panorámix|Abraracúrcix
 art1|¿Quién dibujó a Mortadelo y Filemón?|Francisco Ibáñez|Quino|Jan|Escobar
-his0|¿Dónde vivían las primeras personas que pintaban animales en la pared?|En cuevas|En pisos|En castillos|En barcos
+his0|¿Dónde pintaban animales las personas de la prehistoria?|En cuevas|En castillos|En barcos|En iglesias
 his0|¿Quién vivía en los castillos de la Edad Media?|Los nobles y los reyes|Los dinosaurios|Los astronautas|Los robots
 his0|¿En qué país construyeron los faraones las pirámides de Guiza?|En Egipto|En México|En Grecia|En China
 his1|¿En qué año llegó Cristóbal Colón a América?|1492|1392|1592|1789
@@ -490,7 +490,7 @@ cin1|¿Quién dirigió «Titanic»?|James Cameron|Charles Chaplin|George Lucas|R
 cin1|¿Quién dirigió «Tiburón»?|Steven Spielberg|George Lucas|Charles Chaplin|Hayao Miyazaki
 cin1|¿Quién dirigió «E.T., el extraterrestre»?|Steven Spielberg|Peter Jackson|Pedro Almodóvar|Hayao Miyazaki
 cin1|¿Quién dirigió «Parque Jurásico»?|Steven Spielberg|Charles Chaplin|Hayao Miyazaki|Peter Jackson
-cin1|¿Quién dirigió «La guerra de las galaxias (1977)»?|George Lucas|Peter Jackson|Charles Chaplin|Christopher Nolan
+cin1|¿Quién dirigió «La guerra de las galaxias» (1977)?|George Lucas|Peter Jackson|Charles Chaplin|Christopher Nolan
 cin1|¿Quién dirigió «Avatar»?|James Cameron|Charles Chaplin|Peter Jackson|Christopher Nolan
 cin1|¿Quién dirigió «Tiempos modernos»?|Charles Chaplin|Roberto Benigni|Peter Jackson|Steven Spielberg
 cin1|¿Quién dirigió «El señor de los anillos: la comunidad del anillo»?|Peter Jackson|Charles Chaplin|James Cameron|Hayao Miyazaki
@@ -502,7 +502,7 @@ cin2|¿Quién dirigió «2001: una odisea del espacio»?|Stanley Kubrick|Steven 
 cin2|¿Quién dirigió «El resplandor»?|Stanley Kubrick|Steven Spielberg|Quentin Tarantino|Robert Zemeckis
 cin2|¿Quién dirigió «Alien, el octavo pasajero»?|Ridley Scott|Pedro Almodóvar|James Cameron|Stanley Kubrick
 cin2|¿Quién dirigió «Blade Runner»?|Ridley Scott|Hayao Miyazaki|Stanley Kubrick|Quentin Tarantino
-cin2|¿Quién dirigió «Gladiator (2000)»?|Ridley Scott|Stanley Kubrick|James Cameron|Tim Burton
+cin2|¿Quién dirigió «Gladiator» (2000)?|Ridley Scott|Stanley Kubrick|James Cameron|Tim Burton
 cin2|¿Quién dirigió «Terminator»?|James Cameron|Steven Spielberg|Quentin Tarantino|Roberto Benigni
 cin2|¿Quién dirigió «Origen»?|Christopher Nolan|Roberto Benigni|Quentin Tarantino|Guillermo del Toro
 cin2|¿Quién dirigió «Interstellar»?|Christopher Nolan|Roberto Benigni|Pedro Almodóvar|Steven Spielberg
@@ -635,7 +635,7 @@ art2|¿Quién compuso «El Danubio azul»?|Johann Strauss (hijo)|Ludwig van Beet
 art2|¿Quién compuso «Madama Butterfly»?|Giacomo Puccini|Joaquín Rodrigo|Manuel de Falla|Georges Bizet
 art2|¿Quién compuso «Pequeña serenata nocturna»?|Wolfgang Amadeus Mozart|Joaquín Rodrigo|Serguéi Prokófiev|Maurice Ravel
 art2|¿Quién compuso «Pedro y el lobo»?|Serguéi Prokófiev|Joaquín Rodrigo|Georges Bizet|Manuel de Falla
-art2|¿Quién compuso «Sonata «Claro de luna»»?|Ludwig van Beethoven|Johann Strauss (hijo)|Wolfgang Amadeus Mozart|Manuel de Falla
+art2|¿Quién compuso la sonata «Claro de luna»?|Ludwig van Beethoven|Johann Strauss (hijo)|Wolfgang Amadeus Mozart|Manuel de Falla
 art3|¿Quién compuso «Rigoletto»?|Giuseppe Verdi|Richard Wagner|Modest Músorgski|Ígor Stravinski
 art3|¿Quién compuso «Nabucco»?|Giuseppe Verdi|Ígor Stravinski|Modest Músorgski|Giacomo Puccini
 art3|¿Quién compuso «Tosca»?|Giacomo Puccini|George Gershwin|Camille Saint-Saëns|Gioachino Rossini

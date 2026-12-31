@@ -44,4 +44,4 @@ Use this repository as a template, generate your key with `npm run keygen -- pat
 
 ## Licence
 
-[MIT](LICENSE).
+[MIT](LICENSE). Some app data, such as word lists and quiz questions, is under other licences, listed in the `LICENCIAS.md` of each app that uses it (in Spanish).

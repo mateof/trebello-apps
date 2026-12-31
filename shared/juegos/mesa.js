@@ -1584,7 +1584,7 @@ const Mesa = (() => {
   function bandosDe(foto, i) {
     const equipos = complementoDe(foto.game).equipos;
     const de = (asiento) => equipos?.(asiento, foto.seats.length, foto.options ?? {}) ?? undefined;
-    return { bando: de(i), bandoMio: foto.me === null || foto.me === undefined ? undefined : de(foto.me), enGrupo: foto.seats.filter((_dato, otro) => de(otro) === de(i)).length > 2 };
+    return { bando: de(i), bandoMio: foto.me === null || foto.me === undefined ? undefined : de(foto.me), enGrupo: de(i) !== undefined && foto.seats.filter((_dato, otro) => de(otro) === de(i)).length > 2 };
   }
 
   function parejasDe(foto) {

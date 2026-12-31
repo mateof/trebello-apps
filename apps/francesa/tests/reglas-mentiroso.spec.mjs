@@ -118,3 +118,29 @@ test('someone who leaves during a doubt does not stop the table', () => {
     expect(table.turn()).not.toContain(goes);
   }
 });
+
+test('when everyone may doubt nobody can doubt once the window has closed', () => {
+  const table = prepared('mentiroso', 3, { doubt: 'all' }, ready({ hands: three }));
+  table.act(0, { type: 'play', cards: ['d9'], rank: 5 });
+  table.act(1, { type: 'trust' });
+  table.act(2, { type: 'trust' });
+  expect(table.view(1)).toMatchObject({ phase: 'play', turn: [1], pile: 1 });
+  expect(code(() => table.act(1, { type: 'doubt' }))).toBe('wrong_phase');
+  expect(table.view(1).pile).toBe(1);
+  const inTurn = prepared('mentiroso', 3, {}, ready({ hands: three }));
+  inTurn.act(0, { type: 'play', cards: ['d9'], rank: 5 });
+  expect(inTurn.view(1).phase).toBe('play');
+  expect(code(() => inTurn.act(1, { type: 'doubt' }))).toBeNull();
+});
+
+test('whoever leaves is counted with the cards held at that moment', () => {
+  const table = prepared('mentiroso', 3, {}, ready({ hands: [['p5'], three[1], three[2]] }));
+  table.leave(2);
+  table.act(0, { type: 'play', cards: ['p5'], rank: 5 });
+  table.act(1, { type: 'trust' });
+  expect(table.result()).toMatchObject({ winners: [0], scores: [0, 3, 3], reason: 'empty' });
+  const alone = prepared('mentiroso', 3, {}, ready({ hands: [['p5'], three[1], ['p10', 'h11']] }));
+  alone.leave(2);
+  alone.leave(1);
+  expect(alone.result()).toMatchObject({ winners: [0], scores: [1, 3, 2], reason: 'abandon' });
+});

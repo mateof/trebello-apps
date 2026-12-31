@@ -23,7 +23,7 @@ El largo de las palabras raras (`LARGO.rara`) está ajustado para que cada idiom
 `node tools/juegos-datos/preguntas.mjs` escribe `apps/fiesta/code/preguntas.*.js` y `preguntas-otdb.*.js` a partir de tres ficheros revisados a mano. No necesita red ni descargas, y falla si una pregunta está repetida, incompleta o tiene respuestas iguales.
 
 - `fichas-wikidata.tsv`: datos de Wikidata, con su tema y su nivel.
-- `preguntas-opentdb.txt`: preguntas de Open Trivia DB traducidas.
+- `preguntas-opentdb.txt`: preguntas de Open Trivia DB traducidas, de PIXELTAIL GAMES LLC y sus colaboradores, con licencia CC BY-SA 4.0. El fichero lo dice en su cabecera; las líneas que empiezan por `#` no son preguntas.
 - `preguntas-propias.txt`: preguntas propias. En gallego y en inglés, si faltan las respuestas, son las del castellano.
 
 Para buscar datos nuevos, `wikidata.mjs descargas` consulta los temas de `temas.mjs` y `opentdb.mjs descargas` baja las preguntas de Open Trivia DB. Los dos dejan candidatas en la carpeta; hay que revisarlas y añadirlas a mano. Las consultas van con pausas para no cargar los servicios.

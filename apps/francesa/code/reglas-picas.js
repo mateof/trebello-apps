@@ -25,10 +25,11 @@
     const made = tricks >= bid;
     const extra = made ? tricks - bid : 0;
     const bags = state.bags[side] + extra;
-    const fine = bags >= BAG_LIMIT ? -NIL : 0;
+    const fines = Math.floor(bags / BAG_LIMIT);
+    const fine = fines ? fines * -NIL : 0;
     const contract = made ? bid * 10 + extra : bid * -10;
     const nil = M.sum(nils.map(({ made: kept }) => (kept ? NIL : -NIL)));
-    return { side, bid, tricks, made, extra, contract, nil, nils, fine, bags: fine ? bags - BAG_LIMIT : bags, added: contract + nil + fine };
+    return { side, bid, tricks, made, extra, contract, nil, nils, fine, bags: bags % BAG_LIMIT, added: contract + nil + fine };
   }
 
   function finishHand(state, emit) {

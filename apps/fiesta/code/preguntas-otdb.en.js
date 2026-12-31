@@ -161,7 +161,7 @@ geo0|Which country has a maple leaf on its flag?|Canada|Mexico|Sweden|Japan
 geo3|What is the only remaining grand duchy in the world?|Luxembourg|Liechtenstein|Andorra|Monaco
 geo2|Which Mediterranean island belongs to France?|Corsica|Sardinia|Malta|Crete
 geo3|Near which Chinese city is the Terracotta Army?|Xi'an|Beijing|Shanghai|Hong Kong
-geo1|Which small country lies between Spain and France?|Andorra|San Marino|Mónaco|Liechtenstein
+geo1|Which small country lies between Spain and France?|Andorra|San Marino|Monaco|Liechtenstein
 geo3|Which of these languages has no known related languages?|Basque|Galician|Maltese|Hungarian
 his2|What was Istanbul called when it was the Byzantine capital?|Constantinople|Alexandria|Antioch|Carthage
 geo2|In which country is the ancient city of Petra?|Jordan|Egypt|Turkey|Greece

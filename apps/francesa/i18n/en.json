@@ -185,7 +185,7 @@
     "picas.marcador": "{nombre}: {puntos} points, {hechas} of {meta} tricks and {bolsas} bags",
     "picas.bolsas": "Bags",
     "picas.bolsas.multa": "Ten bags!",
-    "picas.bolsas.multa.pie": "Too many extra tricks: minus 100 points",
+    "picas.bolsas.multa.pie": "Too many extra tricks: minus {n} points",
     "picas.historia": "Hand by hand (taken/bid and points)",
     "picas.detalle": "Making your bid scores 10 per trick bid and 1 for each extra, which is a bag. Falling short costs 10 per trick bid. Every 10 bags cost 100 points.",
     "picas.fin.mano": "End of hand {n}",

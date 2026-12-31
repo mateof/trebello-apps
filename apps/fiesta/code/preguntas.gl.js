@@ -490,7 +490,7 @@ cin1|Quen dirixiu «Titanic»?|James Cameron|Charles Chaplin|George Lucas|Ridley
 cin1|Quen dirixiu «Quenlla»?|Steven Spielberg|George Lucas|Charles Chaplin|Hayao Miyazaki
 cin1|Quen dirixiu «E.T., o extraterrestre»?|Steven Spielberg|Peter Jackson|Pedro Almodóvar|Hayao Miyazaki
 cin1|Quen dirixiu «Parque Xurásico»?|Steven Spielberg|Charles Chaplin|Hayao Miyazaki|Peter Jackson
-cin1|Quen dirixiu «A guerra das galaxias (1977)»?|George Lucas|Peter Jackson|Charles Chaplin|Christopher Nolan
+cin1|Quen dirixiu «A guerra das galaxias» (1977)?|George Lucas|Peter Jackson|Charles Chaplin|Christopher Nolan
 cin1|Quen dirixiu «Avatar»?|James Cameron|Charles Chaplin|Peter Jackson|Christopher Nolan
 cin1|Quen dirixiu «Tempos modernos»?|Charles Chaplin|Roberto Benigni|Peter Jackson|Steven Spielberg
 cin1|Quen dirixiu «O señor dos aneis: a comunidade do anel»?|Peter Jackson|Charles Chaplin|James Cameron|Hayao Miyazaki
@@ -502,7 +502,7 @@ cin2|Quen dirixiu «2001: unha odisea do espazo»?|Stanley Kubrick|Steven Spielb
 cin2|Quen dirixiu «O resplandor»?|Stanley Kubrick|Steven Spielberg|Quentin Tarantino|Robert Zemeckis
 cin2|Quen dirixiu «Alien, o oitavo pasaxeiro»?|Ridley Scott|Pedro Almodóvar|James Cameron|Stanley Kubrick
 cin2|Quen dirixiu «Blade Runner»?|Ridley Scott|Hayao Miyazaki|Stanley Kubrick|Quentin Tarantino
-cin2|Quen dirixiu «Gladiator (2000)»?|Ridley Scott|Stanley Kubrick|James Cameron|Tim Burton
+cin2|Quen dirixiu «Gladiator» (2000)?|Ridley Scott|Stanley Kubrick|James Cameron|Tim Burton
 cin2|Quen dirixiu «Terminator»?|James Cameron|Steven Spielberg|Quentin Tarantino|Roberto Benigni
 cin2|Quen dirixiu «Orixe»?|Christopher Nolan|Roberto Benigni|Quentin Tarantino|Guillermo del Toro
 cin2|Quen dirixiu «Interstellar»?|Christopher Nolan|Roberto Benigni|Pedro Almodóvar|Steven Spielberg
@@ -635,7 +635,7 @@ art2|Quen compuxo «O Danubio azul»?|Johann Strauss (fillo)|Ludwig van Beethove
 art2|Quen compuxo «Madama Butterfly»?|Giacomo Puccini|Joaquín Rodrigo|Manuel de Falla|Georges Bizet
 art2|Quen compuxo «Pequena serenata nocturna»?|Wolfgang Amadeus Mozart|Joaquín Rodrigo|Serguei Prokofiev|Maurice Ravel
 art2|Quen compuxo «Pedro e o lobo»?|Serguei Prokofiev|Joaquín Rodrigo|Georges Bizet|Manuel de Falla
-art2|Quen compuxo «Sonata «Claro de lúa»»?|Ludwig van Beethoven|Johann Strauss (fillo)|Wolfgang Amadeus Mozart|Manuel de Falla
+art2|Quen compuxo a sonata «Claro de lúa»?|Ludwig van Beethoven|Johann Strauss (fillo)|Wolfgang Amadeus Mozart|Manuel de Falla
 art3|Quen compuxo «Rigoletto»?|Giuseppe Verdi|Richard Wagner|Modest Musorgski|Igor Stravinski
 art3|Quen compuxo «Nabucco»?|Giuseppe Verdi|Igor Stravinski|Modest Musorgski|Giacomo Puccini
 art3|Quen compuxo «Tosca»?|Giacomo Puccini|George Gershwin|Camille Saint-Saëns|Gioachino Rossini
