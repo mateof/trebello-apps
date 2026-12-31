@@ -356,6 +356,29 @@ test.describe('playing the computer', () => {
     expect(banco.resultados).toEqual([]);
   });
 
+  test('a rematch at a mixed table waits for the other person and the host sets each machine on its own', async ({ page }) => {
+    const marco = await abrir(page, { vista: 'cartas' });
+    const sala = await crear(marco, 4);
+    banco.salas.unirse('p2', { id: sala.id });
+    await boton(marco, ES['m.maq.completar']).click();
+    await expect(marco.locator('.mz-ronda .mz-maquina')).toHaveCount(2);
+    banco.salas.listo(sala, 'p2', true);
+    await boton(marco, ES['m.empezar']).click();
+    await marco.locator('.mz-partida').waitFor();
+    await acabar(marco, sala);
+    await expect(marco.locator('.mq-nivel')).toHaveCount(2);
+    await marco.locator('.mq-nivel').first().click();
+    await marco.locator('.mz-segmento', { hasText: ES['m.maq.hard'] }).click();
+    await boton(marco, ES['m.guardar']).click();
+    await expect.poll(() => sala.seats.map((dato) => dato.maquina?.level)).toEqual([undefined, undefined, 'hard', 'normal']);
+    await boton(marco, ES['m.revancha']).click();
+    await expect(boton(marco, ES['m.revancha.espera'])).toBeDisabled();
+    expect(sala.status).toBe('finished');
+    banco.salas.revancha(sala, 'p2');
+    await expect(marco.locator('.mz-final')).toHaveCount(0);
+    expect(sala.status).toBe('playing');
+  });
+
   test('the private history counts each game once, by level, and disappears without prefs', async ({ page }) => {
     let marco = await abrir(page);
     const sala = await jugar(marco);
@@ -366,7 +389,7 @@ test.describe('playing the computer', () => {
     await jugar(marco).then((otra) => acabar(marco, otra, [1]));
     await boton(marco, ES['m.alsalon']).click();
     await marco.locator('[data-juego=saltarana]').first().click();
-    await expect(marco.locator('.mq-historial')).toHaveText('En Normal: 1 ganadas de 2');
+    await expect(marco.locator('.mq-historial')).toHaveText('En Normal: has ganado 1 de 2');
     await marco.locator('.mz-segmento', { hasText: ES['m.maq.easy'] }).click();
     await expect(marco.locator('.mq-historial')).toBeHidden();
     marco = await abrir(page, { prefs: 'no' });

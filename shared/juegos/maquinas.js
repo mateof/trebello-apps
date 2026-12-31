@@ -1,5 +1,5 @@
 const Maquinas = (() => {
-  const { el, icono, texto, cuantos, hoja, poner, dibujo } = Nucleo;
+  const { el, icono, texto, hoja, poner, dibujo } = Nucleo;
   const NIVELES = ['easy', 'normal', 'hard', 'expert'];
   const RITMOS = ['calm', 'normal', 'fast'];
   const NOMBRES = ['Bip', 'Clac', 'Zum', 'Tac', 'Pling', 'Chas', 'Runrún', 'Tilín', 'Plof', 'Cric', 'Zas', 'Boing', 'Toc'];
@@ -123,7 +123,7 @@ const Maquinas = (() => {
 
   function historial(juego, nivel) {
     const dato = seGuarda ? memoria.historial?.[juego]?.[nivel] : null;
-    return dato?.n ? cuantos('m.maq.historial', dato.n, { nivel: nombreNivel(nivel), g: dato.g }) : '';
+    return dato?.n ? texto('m.maq.historial', { nivel: nombreNivel(nivel), g: dato.g, n: dato.n }) : '';
   }
 
   let serie = 0;
