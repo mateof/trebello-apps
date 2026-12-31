@@ -245,10 +245,10 @@
         "minPlayers": 2,
         "maxPlayers": 2,
         "turnSeconds": [
-          60,
+          0,
           30,
-          120,
-          0
+          60,
+          120
         ],
         "spectators": true,
         "bots": {
@@ -316,10 +316,10 @@
         "minPlayers": 2,
         "maxPlayers": 2,
         "turnSeconds": [
-          60,
+          0,
           30,
-          120,
-          0
+          60,
+          120
         ],
         "spectators": true,
         "bots": {
@@ -349,10 +349,10 @@
         "minPlayers": 2,
         "maxPlayers": 2,
         "turnSeconds": [
-          60,
+          0,
           30,
-          120,
-          0
+          60,
+          120
         ],
         "spectators": true,
         "bots": {
