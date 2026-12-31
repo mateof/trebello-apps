@@ -390,13 +390,12 @@ const MesaEstilos = (() => {
 .mz.mz-partida .mz-escenario{padding-left:4px;padding-right:4px}.mz-partida .mz-pie{padding-left:4px;padding-right:4px}
 .mz-partida .mz-tapete{border-radius:28px;padding:5px}.mz-partida .mz-pano,.mz-partida .mz-escena{inset:5px;border-radius:23px}
 .mz-partida[data-asientos="7"] .mz-rivales .mz-asiento{--r:40px;width:56px}.mz-partida[data-asientos="8"] .mz-rivales .mz-asiento{--r:36px;width:48px}.mz-partida[data-asientos="9"] .mz-rivales .mz-asiento{--r:32px}.mz-partida[data-asientos="10"] .mz-rivales .mz-asiento{--r:29px}
+.mz-partida[data-varios] .mz-rivales .mz-marcas{gap:2px}.mz-partida[data-varios] .mz-lado{gap:0;padding:0}.mz-partida[data-varios] .mz-rivales .mz-chapa{padding:.16rem .4rem;font-size:.72rem}.mz-partida[data-varios] .mz-rivales .mz-marcas span{padding:.08rem .28rem;gap:.15rem}
 .mz-partida[data-muchos] .mz-rivales .mz-chapa{padding:.12rem .3rem;font-size:.66rem;margin-top:-7px}
 .mz-partida[data-muchos] .mz-rivales .mz-cara{font-size:.8rem}
 .mz-partida[data-muchos] .mz-rivales .mz-marcas{flex-wrap:wrap;justify-content:center;gap:2px;font-size:.66rem}
 .mz-partida[data-muchos] .mz-rivales .mz-marcas span{padding:.05rem .26rem;gap:.14rem}
-.mz-partida[data-muchos] .mz-lado{gap:0;padding:0}
 .mz-partida[data-asientos="5"] .mz-asiento,.mz-partida[data-asientos="6"] .mz-asiento{--r:46px;width:66px}
-.mz-partida:is([data-asientos="5"],[data-asientos="6"]) .mz-rivales .mz-marcas{gap:2px}.mz-partida:is([data-asientos="5"],[data-asientos="6"]) .mz-lado{gap:0;padding:0}.mz-partida:is([data-asientos="5"],[data-asientos="6"]) .mz-rivales .mz-chapa{padding:.16rem .4rem;font-size:.72rem}.mz-partida:is([data-asientos="5"],[data-asientos="6"]) .mz-rivales .mz-marcas span{padding:.08rem .28rem;gap:.15rem}
 }
 @media (min-width:760px){
 .mz-lado[data-lado=izquierda]{flex-direction:column-reverse;gap:1.4rem}.mz-lado[data-lado=derecha]{gap:1.4rem}
