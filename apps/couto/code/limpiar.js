@@ -1,6 +1,6 @@
 const DIA = 86400000;
 const DIAS_GUARDADOS = { ubicaciones: 30, mensajes: 30, uso: 90, avisos: 90, solicitudes: 90, ordenes: 90, estados: null, claves: null, inventarios: null };
-const DIAS_DE_POSICION = 30;
+const DIAS_DE_ORDEN = { ubicar: 30, liberar: null };
 const OPERACIONES = 450;
 const ahora = Date.now();
 let gastadas = 0;
@@ -32,10 +32,10 @@ const dispositivos = new Set((await todos('dispositivos')).map((registro) => reg
 
 for (const [coleccion, dias] of Object.entries(DIAS_GUARDADOS)) {
   for (const registro of await todos(coleccion)) {
-    const guardados = coleccion === 'ordenes' && registro.data.tipo === 'ubicar' ? DIAS_DE_POSICION : dias;
+    const guardados = coleccion === 'ordenes' && registro.data.tipo in DIAS_DE_ORDEN ? DIAS_DE_ORDEN[registro.data.tipo] : dias;
     const caduco = guardados !== null && registro.createdAt < ahora - guardados * DIA;
     if (caduco || !dispositivos.has(registro.data.dispositivo)) await borrar(coleccion, registro);
-    else if (coleccion === 'ordenes' && ['creada', 'enviada'].includes(registro.data.estado) && registro.createdAt + registro.data.vigencia * 1000 < ahora - DIA && gastadas < OPERACIONES) {
+    else if (coleccion === 'ordenes' && registro.data.estado === 'creada' && registro.createdAt + registro.data.vigencia * 1000 < ahora - DIA && gastadas < OPERACIONES) {
       await records.update('ordenes', registro.id, { estado: 'caducada' });
       gastadas += 1;
       caducadas += 1;

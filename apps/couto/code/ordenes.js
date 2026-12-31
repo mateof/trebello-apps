@@ -54,7 +54,9 @@ function botonDeOrden(id, tipo, simbolo, clase = '') {
   return boton(T[`orden_${tipo}`], () => void pedirOrden(id, tipo), { clase, simbolo, foco: `orden-${tipo}`, inactivo });
 }
 
-const puedeOrdenar = (id) => puede('ordenes', 'create') && enlaceDe(id) !== null;
+const liberacionPara = (id) => liberacionDe(datos.ordenes, estadoDe(id), enlaceDe(id), id);
+const responde = (id) => enlaceDe(id) !== null && !liberacionPara(id);
+const puedeOrdenar = (id) => puede('ordenes', 'create') && responde(id);
 
 function seccionDeOrdenes(id) {
   if (!puedeOrdenar(id)) return null;

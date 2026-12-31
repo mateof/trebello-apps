@@ -36,7 +36,14 @@ export class Movil {
 
   async vincular(owner, slug) {
     await owner.fresh();
-    const { code } = await owner.call('POST', `/api/a/${slug}/devices/${this.record}/code`, {});
+    let code;
+    try {
+      ({ code } = await owner.call('POST', `/api/a/${slug}/devices/${this.record}/code`, {}));
+    } catch (error) {
+      if (error.status !== 429) throw error;
+      await this.esperar(error.body.details.retryAfterSeconds);
+      return this.vincular(owner, slug);
+    }
     const { status, body } = await this.pedir('POST', 'pair', { data: { code, name: 'Móvil simulado', model: 'Modelo de prueba', platform: 'android', appVersion: '1.0.0' } });
     expect(status, JSON.stringify(body)).toBe(201);
     this.token = body.token;

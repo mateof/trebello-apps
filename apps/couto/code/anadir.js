@@ -87,7 +87,19 @@ function altaVincular(dispositivo) {
   ];
 }
 
+async function apagarAntesDeVincular(id) {
+  try {
+    const registro = await trebello.records.get('dispositivos', id);
+    const pasos = registro ? pasosParaApagar(registro) : [];
+    return !pasos.length || (await enviarYAvisar(pasos)).hecho;
+  } catch (error) {
+    trebello.ui.toast(textoDeFallo(error), 'danger');
+    return false;
+  }
+}
+
 async function vincular(id) {
+  if (!(await apagarAntesDeVincular(id))) return;
   try {
     const { status } = await trebello.devices.pair(id);
     if (status === 'linked') {

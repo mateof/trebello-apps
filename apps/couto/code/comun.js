@@ -197,9 +197,15 @@ const consultas = {
   ordenes: () => ({ order: '-createdAt' }),
 };
 const topes = { avisos: 200, solicitudes: 200, ordenes: 200 };
+const siempreEnteras = { ordenes: { tipo: 'liberar' } };
 
 async function cargar(coleccion) {
-  datos[coleccion] = await trebello.records.listAll(coleccion, consultas[coleccion](), { max: topes[coleccion] || 5000 });
+  const consulta = consultas[coleccion]();
+  const partes = await Promise.all([
+    trebello.records.listAll(coleccion, consulta, { max: topes[coleccion] || 5000 }),
+    siempreEnteras[coleccion] ? trebello.records.listAll(coleccion, { ...consulta, where: siempreEnteras[coleccion] }) : [],
+  ]);
+  datos[coleccion] = [...new Map(partes.flat().map((registro) => [registro.id, registro])).values()];
   if (coleccion === 'hijos' || coleccion === 'dispositivos') datos[coleccion] = enOrden(datos[coleccion]);
 }
 

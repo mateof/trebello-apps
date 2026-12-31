@@ -143,10 +143,12 @@ test.describe(`${ID} dispositivos`, () => {
     await Promise.all([ve.context.dispose(), gestiona.context.dispose()]);
   });
 
-  test('the assistant is told never to track, mark as lost, photograph, order or lock, and never to read keys', async ({ trebello }) => {
+  test('the assistant only reads, so no message can make it release or order anything, and it is told never to track, mark as lost, photograph, order or lock, and never to read keys', async ({ trebello }) => {
     const slug = await trebello.install(ID);
     const { definition } = await trebello.api('GET', `/api/a/${slug}`);
-    const { instructions } = definition.agent;
+    const { instructions, tools } = definition.agent;
+    expect(tools).toBe('read');
+    expect(instructions).toContain('You can only read');
     for (const orden of [/Never turn location tracking, lost mode or the anti-theft photo on or off/, /Never lock or unlock a device, never create or change ordenes/, /never read it, list it, show it or work out unlock codes/]) expect(instructions).toMatch(orden);
     for (const campo of ['seguimiento', 'perdido', 'fotoAntirrobo', 'bloqueo']) expect(instructions).toContain(`dispositivos.${campo}`);
   });

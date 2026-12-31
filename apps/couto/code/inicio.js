@@ -1,7 +1,8 @@
 const lienzo = el('div', { class: 'ct' });
 let ruta = { path: (ctx.nav && ctx.nav.path) || '', query: (ctx.nav && ctx.nav.query) || {} };
 const enviando = new Set();
-let sinClaveRevisados = null;
+const ESPERA_PARA_RECOGER = 30000;
+let sueltosRevisados = null;
 
 const SITUACIONES = {
   libre: ['libre', 'circle-check'],
@@ -10,6 +11,7 @@ const SITUACIONES = {
   escuela: ['escuela', 'school'],
   limite: ['limite', 'hourglass'],
   perdido: ['perdido', 'map-pinned'],
+  liberado: ['', 'lock-open'],
   esperando: ['', 'clock'],
   antiguo: ['', 'clock'],
 };
@@ -138,36 +140,45 @@ function avisoDePermisos(estado) {
 function resumenDe(dispositivo) {
   const estado = estadoDe(dispositivo.id);
   const enlace = enlaceDe(dispositivo.id);
-  return { estado, enlace, situacion: situacionDe(dispositivo, estado, enlace, Date.now()) };
+  const liberacion = liberacionPara(dispositivo.id);
+  return { estado, enlace, liberacion, situacion: situacionDe(dispositivo, estado, enlace, Date.now(), liberacion) };
+}
+
+function botonDeVincular(dispositivo) {
+  return puede('dispositivos', 'update') ? boton(T.vincular, () => void abrir('anadir', { d: dispositivo.id, paso: 'instalar' }), { clase: 'principal ancho', simbolo: 'link', foco: `vincular-${dispositivo.id}` }) : null;
+}
+
+function lineaDeLiberacion({ data, updatedAt }) {
+  if (data.estado === 'fallida') return nota('octagon-exclamation-point', T.fallo_incompleta, 'fallo', 'status');
+  return nota('check', rellenar(T.hecha_liberar, { hora: cuando(data.hechaEn || updatedAt) }), 'bien', 'status');
 }
 
 function cuerpoDeDispositivo(dispositivo) {
-  const { estado, enlace, situacion } = resumenDe(dispositivo);
-  if (enlace === null && !estado) {
-    return [
-      nota('link-off', T.sinVincular, 'pendiente'),
-      puede('dispositivos', 'update') ? boton(T.vincular, () => void abrir('anadir', { d: dispositivo.id, paso: 'instalar' }), { clase: 'principal ancho', simbolo: 'link', foco: `vincular-${dispositivo.id}` }) : null,
-    ];
-  }
+  const { estado, enlace, liberacion, situacion } = resumenDe(dispositivo);
+  if (enlace === null && !estado) return [nota('link-off', T.sinVincular, 'pendiente'), botonDeVincular(dispositivo)];
   const [clase, simbolo] = SITUACIONES[situacion.clave];
+  if (liberacion) return [el('div', { class: 'ct-fila' }, etiquetaDeEstado(clase, simbolo, textoDeSituacion(situacion))), lineaDeLiberacion(liberacion), enlace === null ? botonDeVincular(dispositivo) : null];
+  const conTiempo = situacion.clave !== 'perdido';
   const conLimite = estado && estado.data.tiempo && estado.data.tiempo.limite !== undefined && estado.data.tiempo.limite !== null;
   return [
     el('div', { class: 'ct-fila envuelve' }, etiquetaDeEstado(clase, simbolo, textoDeSituacion(situacion)), lineaDeConexion(estado, situacion.conexion)),
     enlace === null ? nota('link-off', T.desvinculado, 'fallo') : null,
+    enlace === null ? botonDeVincular(dispositivo) : null,
     lineaDePerdido(dispositivo),
     lineaDePin(estado),
     avisoDePermisos(estado),
-    bloqueDeTiempo(dispositivo, estado),
+    conTiempo ? bloqueDeTiempo(dispositivo, estado) : null,
     lineaDeOrden(dispositivo, situacion.orden),
     puede('dispositivos', 'update') && enlace !== null ? botonesDeBloqueo(dispositivo, situacion.orden) : null,
-    conLimite && puede('solicitudes', 'create') ? el('div', { class: 'ct-grupo' }, el('p', { class: 'ct-apoyo' }, T.extraHoy), botonesDeExtra(dispositivo)) : null,
-    lineaDeExtraPendiente(dispositivo, estado),
+    conTiempo && conLimite && puede('solicitudes', 'create') ? el('div', { class: 'ct-grupo' }, el('p', { class: 'ct-apoyo' }, T.extraHoy), botonesDeExtra(dispositivo)) : null,
+    conTiempo ? lineaDeExtraPendiente(dispositivo, estado) : null,
     lineaDeReglas(dispositivo, estado),
   ];
 }
 
 function gravedad(dispositivo) {
   const { estado, situacion } = resumenDe(dispositivo);
+  if (situacion.clave === 'liberado') return 3;
   if (situacion.clave === 'perdido') return 0;
   if (permisosQueFaltan(estado).length) return 1;
   return situacion.orden && situacion.orden.fase === 'fallido' ? 2 : 3;
@@ -233,7 +244,7 @@ function listaDePermisos(dispositivo) {
 function vistaDeDispositivo(id) {
   const dispositivo = porId('dispositivos', id);
   if (!dispositivo) return [cabecera(T.yaNoExiste), el('p', { class: 'ct-apoyo' }, T.dispositivoBorrado)];
-  const { estado } = resumenDe(dispositivo);
+  const { estado, liberacion } = resumenDe(dispositivo);
   const hoy = usoDeDias(datos.uso, id, diaDe(Date.now(), estado ? estado.data.zonaHoraria : undefined), 1);
   const usadas = masUsadas(hoy, nombresDeApps(), 5);
   return [
@@ -243,9 +254,9 @@ function vistaDeDispositivo(id) {
       'div',
       { class: 'ct-mosaico' },
       el('section', { class: 'ct-tarjeta', 'data-dispositivo': id }, el('p', { class: 'ct-apoyo' }, nombreDe('hijos', dispositivo.data.hijo)), cuerpoDeDispositivo(dispositivo)),
-      enlaceDe(id) === null && !estado ? null : [seccionDeUbicacion(dispositivo), seccionDeOrdenes(id), seccionDePerdido(dispositivo)],
+      enlaceDe(id) === null && !estado && !pasosParaApagar(dispositivo).length ? null : [seccionDeUbicacion(dispositivo), seccionDeOrdenes(id), seccionDePerdido(dispositivo)],
       usadas.length ? el('section', { class: 'ct-tarjeta' }, el('h3', {}, T.masUsadasHoy), listaDeUso(usadas)) : null,
-      estado
+      estado && !liberacion
         ? el(
             'section',
             { class: 'ct-tarjeta' },
@@ -261,7 +272,7 @@ function vistaDeDispositivo(id) {
         el('h3', {}, T.ajustes),
         boton(T.verReglas, () => void trebello.nav.view('reglas', { query: { o: `d-${id}` } }), { simbolo: 'list-checks', foco: 'd-reglas' }),
         boton(T.verActividad, () => void trebello.nav.view('actividad', { query: { d: id } }), { simbolo: 'activity', foco: 'd-actividad' }),
-        puede('claves', 'read') && enlaceDe(id) !== null ? boton(T.codigoAbrir, () => void pedirCodigo(id), { simbolo: 'key-round', foco: 'd-codigo' }) : null,
+        puede('claves', 'read') && responde(id) ? boton(T.codigoAbrir, () => void pedirCodigo(id), { simbolo: 'key-round', foco: 'd-codigo' }) : null,
         puede('dispositivos', 'update') ? boton(T.cambiarNombre, () => void cambiarNombre('dispositivos', id), { simbolo: 'pencil', foco: 'd-nombre' }) : null,
         puede('dispositivos', 'update') && enlaceDe(id) ? boton(T.desvincular, () => void desvincular(id), { clase: 'peligro', simbolo: 'link-off', foco: 'd-desvincular' }) : null,
         puede('dispositivos', 'delete') && enlaceDe(id) === null ? boton(T.borrarDispositivo, () => void borrarDispositivo(id), { clase: 'peligro', simbolo: 'trash', foco: 'd-borrar' }) : null,
@@ -325,19 +336,21 @@ function formularioDeCodigo(clave) {
   );
 }
 
-async function borrarClavesSinDispositivo() {
-  if (!puede('claves', 'delete') || !datos.enlaces) return;
-  const sueltos = datos.dispositivos.filter(({ id }) => enlaceDe(id) === null).map(({ id }) => id);
-  const huella = sueltos.join();
-  if (huella === sinClaveRevisados) return;
-  sinClaveRevisados = huella;
+async function recogerLoQueNoResponde() {
+  if (!datos.enlaces) return;
+  const apagados = () => (puede('dispositivos', 'update') ? datos.dispositivos.filter(({ id }) => !responde(id)).flatMap(pasosParaApagar) : []);
+  const sueltos = puede('claves', 'delete') ? datos.dispositivos.filter(({ id }) => enlaceDe(id) === null).map(({ id }) => id) : [];
+  const huella = JSON.stringify([sueltos, apagados().map(({ id }) => id)]);
+  if (huella === sueltosRevisados) return;
+  sueltosRevisados = huella;
   try {
     const claves = await clavesDe(sueltos);
-    if (!claves.length) return;
-    const vinculados = new Set((await trebello.devices.list()).map(({ record }) => record));
-    for (const lote of enLotes(borradoDeClaves(claves.filter(({ data }) => !vinculados.has(data.dispositivo))))) await trebello.records.batch(lote);
+    if (!claves.length && !apagados().length) return;
+    datos.enlaces = await trebello.devices.list();
+    for (const lote of enLotes([...apagados(), ...borradoDeClaves(claves.filter(({ data }) => enlaceDe(data.dispositivo) === null))])) await trebello.records.batch(lote);
   } catch (error) {
     console.warn(error.code || error.message);
+    setTimeout(() => (sueltosRevisados = null), ESPERA_PARA_RECOGER);
   }
 }
 
@@ -361,9 +374,9 @@ async function desvincular(id) {
   }
   const estado = estadoDe(id);
   await cargarEnlaces();
-  if (estado) await enviarYAvisar([{ op: 'delete', collection: 'estados', id: estado.id }]);
-  if (perdido) await quitarPerdido(id);
-  await borrarClavesSinDispositivo();
+  const pasos = [...(estado ? [{ op: 'delete', collection: 'estados', id: estado.id }] : []), ...pasosParaApagar(porId('dispositivos', id))];
+  if (pasos.length) await enviarYAvisar(pasos);
+  await recogerLoQueNoResponde();
   pintar();
 }
 
@@ -401,7 +414,7 @@ void arrancar(
   () => {
     if (!lienzo.isConnected) trebello.root.replaceChildren(lienzo);
     pintar();
-    void borrarClavesSinDispositivo();
+    void recogerLoQueNoResponde();
   },
   { enlaces: true },
 );

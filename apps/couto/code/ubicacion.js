@@ -85,6 +85,7 @@ function bloqueDeUltima(punto) {
 }
 
 function lineaDeSeguimiento(dispositivo, estado, perdido) {
+  if (!responde(dispositivo.id)) return null;
   if (perdido) return nota('route', T.recorridoPorPerdido, '', 'status');
   const fase = faseDeSeguimiento(dispositivo, estado);
   if (fase === 'activo') return nota('route', rellenar(T.recorridoActivo, { hora: cuando(dispositivo.data.seguimiento.desde) }), 'bien', 'status');
@@ -113,6 +114,7 @@ function seccionDeUbicacion(dispositivo) {
   const punto = ultimaPosicion(actual.puntos || [], datos.ordenes, id);
   const perdido = faseDePerdido(dispositivo, estado, datos.avisos).fase === 'aplicado';
   const ordena = puedeOrdenar(id);
+  const guarda = Boolean(dispositivo.data.seguimiento && dispositivo.data.seguimiento.activo);
   return el(
     'section',
     { class: 'ct-tarjeta', 'data-seccion': 'ubicacion' },
@@ -121,18 +123,19 @@ function seccionDeUbicacion(dispositivo) {
     avisoDeCarga(actual) || (punto ? null : nota('map-pin', T.sinPosiciones)),
     ordena ? el('div', { class: 'ct-grupo', 'data-orden': 'ubicar' }, botonDeOrden(id, 'ubicar', 'locate-fixed', 'principal'), lineaDeAccion(id, 'ubicar')) : null,
     lineaDeSeguimiento(dispositivo, estado, perdido),
-    ordena ? botonDeSeguimiento(dispositivo) : null,
+    ordena || (guarda && puede('dispositivos', 'update')) ? botonDeSeguimiento(dispositivo) : null,
     actual.dias.length ? boton(T.verRecorrido, () => void abrir(`d/${id}/recorrido`), { simbolo: 'calendar', foco: 'd-recorrido' }) : null,
     nota('eye', T.ubicacionSeVe),
   );
 }
 
-function resultadosPorBorrar(id, dia) {
+async function resultadosPorBorrar(id, dia) {
   if (!puede('ordenes', 'update')) return [];
   const estado = estadoDe(id);
   const zona = estado ? estado.data.zonaHoraria : undefined;
-  return datos.ordenes
-    .filter(({ data }) => data.dispositivo === id && data.tipo === 'ubicar' && posicionValida(data.resultado) && (!dia || diaDe(data.resultado.en, zona) === dia))
+  const localizadas = await trebello.records.listAll('ordenes', { where: { dispositivo: id, tipo: 'ubicar' } });
+  return localizadas
+    .filter(({ data }) => posicionValida(data.resultado) && (!dia || diaDe(data.resultado.en, zona) === dia))
     .map((orden) => ({ op: 'update', collection: 'ordenes', id: orden.id, expectedVersion: orden.version, data: { resultado: null } }));
 }
 
@@ -140,13 +143,15 @@ async function borrarPosiciones(id, dia) {
   const pregunta = rellenar(dia ? T.borrarDiaPregunta : T.borrarTodoPregunta, { nombre: nombreDe('dispositivos', id), dia: dia ? diaLargo(dia) : '' });
   if (!(await trebello.ui.confirm(pregunta, { tone: 'danger', confirm: T.borrar }))) return;
   let registros;
+  let resultados;
   try {
+    resultados = await resultadosPorBorrar(id, dia);
     registros = await trebello.records.listAll('ubicaciones', { where: { dispositivo: id, ...(dia ? { dia } : {}) } });
   } catch (error) {
     trebello.ui.toast(textoDeFallo(error), 'danger');
     return;
   }
-  const pasos = [...registros.map((registro) => ({ op: 'delete', collection: 'ubicaciones', id: registro.id })), ...resultadosPorBorrar(id, dia)];
+  const pasos = [...registros.map((registro) => ({ op: 'delete', collection: 'ubicaciones', id: registro.id })), ...resultados];
   for (const lote of enLotes(pasos)) if (!(await enviarYAvisar(lote)).hecho) break;
   olvidarSitio();
   await abrir(`d/${id}`);

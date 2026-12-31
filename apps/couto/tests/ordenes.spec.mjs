@@ -189,10 +189,13 @@ test.describe(`${ID} órdenes, ubicación y modo perdido`, () => {
     await expect(seccion).toContainText(ui('perdidoAplicado'));
     await expect(seccion).toContainText('+34 600 000 000');
     await expect(frame.locator('.ct-estado').first()).toHaveText(ui('situacion_perdido'));
+    await expect(frame.locator('.ct-cifra')).toHaveCount(0);
+    await expect(frame.locator('.ct').first()).not.toContainText(ui('extraHoy'));
     await expect(frame.locator('[data-seccion="ubicacion"]')).toContainText(ui('recorridoPorPerdido'));
     await movil.informar();
     await movil.guardar('avisos', 'abierto', { tipo: 'abierto_pin', motivo: 'perdido', duracion: 'hasta_bloquear', ocurridoEn: Date.now() });
     await expect(seccion).toContainText(enTexto(ui('perdidoAbierto')));
+    await expect(frame.locator('.ct-cifra')).toHaveText(enTexto(ui('quedan')));
     await expect(frame.locator('[data-foco="d-perdido"]')).toHaveText(ui('perdidoOtraVez'));
     await trebello.tap(frame.locator('[data-foco="d-perdido-quitar"]'));
     await expect(frame.locator('[data-foco="d-perdido"]')).toHaveText(ui('perdidoActivar'));
@@ -200,10 +203,10 @@ test.describe(`${ID} órdenes, ubicación y modo perdido`, () => {
     trebello.expectNoErrors();
   });
 
-  test('unlinking a lost device warns first, cancelling changes nothing, and going on ends lost mode too', async ({ trebello, owner, page }) => {
+  test('unlinking a lost device warns first, cancelling changes nothing, and going on ends lost mode and tracking in one write', async ({ trebello, owner, page }) => {
     const { slug, registros, movil, ui, abrir, guardado } = await ficha({ trebello, owner });
-    const perdido = { activo: true, id: 'p1', desde: Date.now() - 1000 };
-    await trebello.update(slug, 'dispositivos', registros.movil, { perdido });
+    const [perdido, seguimiento] = ['p1', 's1'].map((id) => ({ activo: true, id, desde: Date.now() - 1000 }));
+    const { version } = await trebello.update(slug, 'dispositivos', registros.movil, { perdido, seguimiento });
     await movil.informar({ pantalla: { modo: 'perdido', id: 'p1' } });
     const frame = await abrir();
     const vinculados = async () => (await trebello.api('GET', `/api/a/${slug}/devices`)).items.length;
@@ -220,6 +223,125 @@ test.describe(`${ID} órdenes, ubicación y modo perdido`, () => {
     await segunda.getByRole('button').last().click();
     await expect.poll(vinculados).toBe(0);
     await expect.poll(async () => (await guardado()).perdido.activo).toBe(false);
+    const apagado = await trebello.get(slug, 'dispositivos', registros.movil.id);
+    expect(apagado.version).toBe(version + 1);
+    expect(apagado.data).toMatchObject({ perdido: { ...perdido, activo: false }, seguimiento: { ...seguimiento, activo: false } });
+  });
+
+  const activos = () => ({ seguimiento: { activo: true, id: 's1', desde: Date.now() - 1000 }, perdido: { activo: true, id: 'p1', desde: Date.now() - 1000 } });
+  const encendidos = ({ seguimiento, perdido }) => [seguimiento.activo, perdido.activo];
+
+  for (const [caso, respuesta, texto] of [['released', { estado: 'confirmada' }, 'hecha_liberar'], ['released with a step that failed', { estado: 'fallida', error: 'incompleta' }, 'fallo_incompleta']]) {
+    test(`a lost device that answers it was ${caso} is shown as released in its card and its page, with nothing left on, until it reports again`, async ({ trebello, owner, page }) => {
+      const { slug, registros, movil, ui, abrir, guardado } = await ficha({ trebello, owner }, { pantalla: { modo: 'perdido', id: 'p1' } });
+      await trebello.update(slug, 'dispositivos', registros.movil, activos());
+      const frame = await abrir();
+      await expect(frame.locator('.ct-estado').first()).toHaveText(ui('situacion_perdido'));
+      await trebello.tap(frame.locator('[data-foco="orden-liberar"]'));
+      await (await confirmar(page, enTexto(ui('liberarPregunta')))).getByRole('button', { name: ui('orden_liberar') }).click();
+      await expect(frame.locator('[data-orden="liberar"]')).toContainText(ui('ordenPendiente'));
+      await movil.contestarOrden('liberar', respuesta);
+      const comprobar = async (zona) => {
+        await expect(zona.locator('.ct-estado')).toHaveText(ui('situacion_liberado'));
+        await expect(zona).toContainText(enTexto(ui(texto)));
+        await expect(zona.locator('[data-foco^="bloqueo-"], [data-foco^="duracion-"], .ct-cifra')).toHaveCount(0);
+        for (const falso of ['reglasAplicadas', 'perdidoAplicado', 'extraHoy']) await expect(zona).not.toContainText(ui(falso));
+      };
+      await comprobar(frame.locator(`section[data-dispositivo="${registros.movil.id}"]`));
+      await expect(frame.locator('[data-foco^="orden-"], [data-foco="d-codigo"], [data-seccion="perdido"]')).toHaveCount(0);
+      await expect(frame.locator('.ct')).not.toContainText(ui('saludProteccion'));
+      await expect.poll(async () => encendidos(await guardado())).toEqual([false, false]);
+      await trebello.open(slug, 'inicio');
+      await comprobar(frame.locator(`article[data-dispositivo="${registros.movil.id}"]`));
+      await movil.sincronizar();
+      const tarjeta = frame.locator(`article[data-dispositivo="${registros.movil.id}"]`);
+      await expect(tarjeta.locator('.ct-estado')).toHaveText(ui('situacion_libre'));
+      await expect(tarjeta.locator(`[data-foco="bloqueo-${registros.movil.id}"]`)).toBeVisible();
+      await expect(tarjeta).toContainText(ui('reglasAplicadas'));
+      trebello.expectNoErrors();
+    });
+  }
+
+  for (const caso of ['from the Trebello panel', 'by the device itself']) {
+    test(`a device unlinked ${caso} loses tracking and lost mode when the app opens, and reads both off when it is linked again`, async ({ trebello, owner }) => {
+      const { slug, registros, movil, abrir, guardado } = await ficha({ trebello, owner });
+      await trebello.update(slug, 'dispositivos', registros.movil, activos());
+      if (caso === 'by the device itself') expect((await movil.pedir('DELETE', 'me', { data: {} })).status).toBeLessThan(300);
+      else await trebello.api('DELETE', `/api/a/${slug}/devices/${registros.movil.id}/token`, {});
+      expect(encendidos(await guardado())).toEqual([true, true]);
+      const frame = await abrir();
+      await expect.poll(async () => encendidos(await guardado())).toEqual([false, false]);
+      await expect(frame.locator(`[data-foco="vincular-${registros.movil.id}"]`)).toBeVisible();
+      movil.token = null;
+      await movil.vincular(owner, slug);
+      expect(encendidos((await movil.leer()).body.collections.dispositivos[0].data)).toEqual([false, false]);
+    });
+  }
+
+  test('with the connection cut right after unlinking, both can still be turned off by hand, no code is shown while that write fails, and it is shown once they are off', async ({ trebello, owner, page }) => {
+    const { slug, registros, movil, ui, abrir, guardado } = await ficha({ trebello, owner });
+    await trebello.update(slug, 'dispositivos', registros.movil, activos());
+    const frame = await abrir();
+    await page.route('**/batch', (route) => route.abort());
+    await owner.fresh();
+    await trebello.tap(frame.locator('[data-foco="d-desvincular"]'));
+    await (await confirmar(page, enTexto(ui('desvincularPerdido')))).getByRole('button', { name: ui('desvincular'), exact: true }).click();
+    const segunda = page.getByRole('dialog').or(page.getByRole('alertdialog')).filter({ visible: true }).last();
+    await expect(segunda).not.toContainText(enTexto(ui('desvincularPerdido')));
+    await segunda.getByRole('button').last().click();
+    await expect.poll(async () => (await trebello.api('GET', `/api/a/${slug}/devices`)).items.length).toBe(0);
+    await expect(frame.locator('[data-foco="d-borrar"]')).toBeVisible();
+    expect(encendidos(await guardado())).toEqual([true, true]);
+    await expect(frame.locator('[data-foco="d-perdido-quitar"]')).toBeVisible();
+    await expect(frame.locator('[data-foco="d-seguimiento"]')).toHaveText(ui('recorridoQuitar'));
+    const codigos = [];
+    page.on('request', (request) => {
+      if (request.method() === 'POST' && request.url().endsWith('/code')) codigos.push(request.url());
+    });
+    await trebello.open(slug, `inicio/anadir?d=${registros.movil.id}&paso=vincular`);
+    await trebello.tap(frame.locator('[data-foco="alta-codigo"]'));
+    await page.waitForTimeout(1500);
+    await expect(page.getByRole('dialog').filter({ visible: true })).toHaveCount(0);
+    expect(codigos).toEqual([]);
+    await page.unroute('**/batch');
+    await trebello.tap(frame.locator('[data-foco="alta-codigo"]'));
+    await expect(page.getByRole('dialog').filter({ visible: true })).toHaveCount(1);
+    expect(encendidos(await guardado())).toEqual([false, false]);
+    movil.token = null;
+    await movil.vincular(owner, slug);
+    expect(encendidos((await movil.leer()).body.collections.dispositivos[0].data)).toEqual([false, false]);
+  });
+
+  test('lost mode and tracking left on can be turned off by hand in a device that is not linked', async ({ trebello, owner, page }) => {
+    const { slug, registros, abrir, guardado } = await ficha({ trebello, owner });
+    await trebello.update(slug, 'dispositivos', registros.movil, activos());
+    await trebello.api('DELETE', `/api/a/${slug}/devices/${registros.movil.id}/token`, {});
+    await page.route('**/batch', (route) => route.abort());
+    const frame = await abrir();
+    await expect(frame.locator('[data-foco="d-perdido-quitar"]')).toBeVisible();
+    await page.waitForTimeout(1000);
+    await page.unroute('**/batch');
+    await trebello.tap(frame.locator('[data-foco="d-perdido-quitar"]'));
+    await expect.poll(async () => encendidos(await guardado())).toEqual([true, false]);
+    await trebello.tap(frame.locator('[data-foco="d-seguimiento"]'));
+    await expect.poll(async () => encendidos(await guardado())).toEqual([false, false]);
+    await expect(frame.locator('[data-foco="d-perdido"]')).toHaveCount(0);
+    await expect(frame.locator('[data-foco="d-seguimiento"]')).toHaveCount(0);
+  });
+
+  test('deleting every position also clears a located one older than the 200 orders the page loads', async ({ trebello, owner, page }) => {
+    const { slug, registros, movil, ui, abrir } = await ficha({ trebello, owner });
+    const orden = (tipo, extra = {}) => ({ dispositivo: registros.movil.id, tipo, pedidaEn: Date.now(), vigencia: 600, ...extra });
+    const antigua = await trebello.create(slug, 'ordenes', orden('ubicar', { estado: 'confirmada', resultado: { ...PUNTO, en: Date.now() } }));
+    for (let lote = 0; lote < 9; lote += 1) await trebello.api('POST', `/api/a/${slug}/batch`, { ops: Array.from({ length: 25 }, () => ({ op: 'create', collection: 'ordenes', data: orden('sonar', { estado: 'confirmada' }) })) });
+    await movil.situar(hoyEnMadrid(), '10-aaaaaa', [{ ...PUNTO, en: Date.now() }]);
+    const frame = await abrir();
+    await trebello.tap(frame.locator('[data-foco="d-recorrido"]'));
+    await trebello.tap(frame.locator('[data-foco="borrar-todo"]'));
+    await (await confirmar(page, enTexto(ui('borrarTodoPregunta')))).getByRole('button', { name: ui('borrar'), exact: true }).click();
+    await expect(frame.locator('[data-foco="d-actividad"]')).toBeVisible();
+    expect(await trebello.records(slug, 'ubicaciones')).toEqual([]);
+    expect((await trebello.get(slug, 'ordenes', antigua.id)).data.resultado ?? null).toBeNull();
   });
 
   test('data from version 1.0.0, with no tracking or lost mode and one route per day, opens without errors', async ({ trebello, owner }) => {

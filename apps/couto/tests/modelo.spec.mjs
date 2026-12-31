@@ -1,6 +1,7 @@
 import { expect, test } from '../../../tests/harness/fixtures.mjs';
 import { loadModules } from '../../../tests/harness/modules.mjs';
 import { fakeTask } from '../../../tests/harness/task-runtime.mjs';
+import { loadApp } from '../../../tools/source.mjs';
 import { ID } from './movil.mjs';
 
 const modelo = loadModules(ID, ['code/modelo.js']);
@@ -68,6 +69,34 @@ test.describe(`${ID} modelo`, () => {
     expect([fase(aparato('movil', 'lua'), estado({ modo: 'libre' })), modelo.faseDeSeguimiento(aparato('movil', 'lua'), estado({ modo: 'libre' }, { aplicado: { reglas: {} } }))]).toEqual(['apagado', 'apagado']);
     const bloqueado = { ...lua, data: { ...lua.data, bloqueo: { id: 'b', activo: true, pedidoEn: AHORA } } };
     expect(modelo.situacionDe(bloqueado, estado({ modo: 'perdido', id: 'p1' }, { bloqueo: { id: 'b', estado: 'aplicado', en: AHORA } }), null, AHORA).clave).toBe('perdido');
+  });
+
+  test('a device is released from the moment it answers the order, complete or not, until it reports again or is linked again', () => {
+    const orden = (data) => ({ id: 'o', updatedAt: AHORA, data: { dispositivo: 'movil', tipo: 'liberar', estado: 'confirmada', ...data } });
+    const estado = (updatedAt) => ({ updatedAt, data: { pantalla: { modo: 'perdido', id: 'p1' } } });
+    const liberado = (data, visto = estado(AHORA - 1), enlace = null) => modelo.liberacionDe([orden(data)], visto, enlace, 'movil') !== null;
+    expect([liberado({}), liberado({}, null), liberado({ estado: 'fallida', error: 'incompleta' })]).toEqual([true, true, true]);
+    expect([liberado({ estado: 'fallida', error: 'apps_en_pausa' }), liberado({ estado: 'enviada' }), liberado({ tipo: 'sonar' }), liberado({ dispositivo: 'otro' })]).toEqual([false, false, false, false]);
+    expect([liberado({}, estado(AHORA + 1)), liberado({}, null, { pairedAt: AHORA + 1 }), liberado({}, null, { pairedAt: AHORA - 1 })]).toEqual([false, false, true]);
+    expect(modelo.situacionDe(aparato('movil', 'lua'), estado(AHORA - 1), null, AHORA, orden({})).clave).toBe('liberado');
+  });
+
+  test('tracking and lost mode are turned off together, keeping the rest of each, and nothing is written when both are off', () => {
+    const con = (data) => ({ id: 'movil', version: 7, data });
+    const [seguimiento, perdido] = [{ activo: true, id: 's', desde: 1 }, { activo: true, id: 'p', desde: 2, mensaje: 'Hola' }];
+    expect(igual(modelo.pasosParaApagar(con({ seguimiento, perdido })))).toEqual([{ op: 'update', collection: 'dispositivos', id: 'movil', expectedVersion: 7, data: { seguimiento: { ...seguimiento, activo: false }, perdido: { ...perdido, activo: false } } }]);
+    expect(igual(modelo.pasosParaApagar(con({ perdido })))[0].data).toEqual({ perdido: { ...perdido, activo: false } });
+    expect(igual([con({}), con({ seguimiento: { ...seguimiento, activo: false } })].flatMap(modelo.pasosParaApagar))).toEqual([]);
+  });
+
+  test('in every language the history text also names located positions and a year, and deleting warns of the current hour and of 7 days', () => {
+    const { i18n, locales } = loadApp(ID);
+    const ano = { es: 'un año', gl: 'un ano', en: 'a year' };
+    for (const locale of locales) {
+      const { ui, description } = i18n[locale];
+      for (const texto of [description, ui.recorridoGuarda]) for (const parte of [ui.orden_ubicar, ano[locale]]) expect(texto, locale).toContain(parte);
+      for (const clave of ['borrarDiaPregunta', 'borrarTodoPregunta']) expect(ui[clave], `${locale} ${clave}`).toMatch(/hora en curso.*(localizas|gardando).* 7 d|current hour.*locate it.* 7 d/);
+    }
   });
 
   test('tracking is only on when the device repeats its id, and turning it off waits for the device too', () => {
@@ -244,6 +273,35 @@ test.describe(`${ID} tareas`, () => {
     expect(task.records.data('estados')).toEqual([de]);
     expect(task.records.data('ordenes').map((item) => item.estado)).toEqual(['caducada', 'creada', 'confirmada']);
     expect(task.records.data('reglas')).toEqual([{ hijo: lua.id, tipo: 'total' }]);
+  });
+
+  test('the daily task keeps the doubt of an order the device did receive, and keeps the release of a device that never reports again', async () => {
+    const task = fakeTask(ID, 'limpiar', { now: AHORA });
+    const lua = sembrar(task, 'hijos', { nombre: 'Lúa' });
+    const movil = sembrar(task, 'dispositivos', { nombre: 'Móvil', hijo: lua.id });
+    const orden = (tipo, estado, dias) => sembrar(task, 'ordenes', { dispositivo: movil.id, tipo, estado, pedidaEn: AHORA - dias * DIA, vigencia: 600 }, AHORA - dias * DIA);
+    const recibida = orden('sonar', 'enviada', 2);
+    orden('sonar', 'confirmada', 91);
+    orden('liberar', 'confirmada', 400);
+    expect(await task.run()).toEqual({ borrados: 1, caducadas: 0 });
+    expect(task.records.data('ordenes').map(({ tipo, estado }) => [tipo, estado])).toEqual([['sonar', 'enviada'], ['liberar', 'confirmada']]);
+    expect(modelo.faseDeOrden(recibida, AHORA)).toBe('dudosa');
+  });
+
+  test('a released phone gives no offline alert, one whose release failed does, and so does one that reported after being released', async () => {
+    const task = fakeTask(ID, 'vigilar', { now: AHORA });
+    const HORA = 3600000;
+    const callado = (nombre, data, contestada) => {
+      const { id } = sembrar(task, 'dispositivos', { nombre });
+      sembrar(task, 'estados', { dispositivo: id }, AHORA - 3 * HORA);
+      sembrar(task, 'ordenes', { dispositivo: id, tipo: 'liberar', vigencia: 86400, ...data }, contestada);
+    };
+    callado('Liberado', { estado: 'confirmada' }, AHORA - 3 * HORA + 1000);
+    callado('A medias', { estado: 'fallida', error: 'incompleta' }, AHORA - 3 * HORA + 1000);
+    callado('En pausa', { estado: 'fallida', error: 'apps_en_pausa' }, AHORA - 3 * HORA + 1000);
+    callado('De vuelta', { estado: 'confirmada' }, AHORA - 9 * HORA);
+    expect(await task.run()).toEqual({ avisados: 2 });
+    expect(task.records.data('avisos').map((aviso) => aviso.nombre)).toEqual(['En pausa', 'De vuelta']);
   });
 
   test('a phone silent for over two hours gives one alert per disconnection', async () => {

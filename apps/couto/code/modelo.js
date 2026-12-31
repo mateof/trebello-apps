@@ -147,9 +147,20 @@ function conexionDe(estado, enlace, orden, ahora) {
   return { visto, conectado: Boolean(enlace && enlace.online) || Boolean(visto && ahora - visto < margen) };
 }
 
-function situacionDe(dispositivo, estado, enlace, ahora) {
+function liberacionDe(ordenes, estado, enlace, dispositivo) {
+  const desde = Math.max(estado ? estado.updatedAt : 0, enlace ? enlace.pairedAt : 0);
+  return ordenes.find(({ data, updatedAt }) => data.dispositivo === dispositivo && data.tipo === 'liberar' && (data.estado === 'confirmada' || (data.estado === 'fallida' && data.error === 'incompleta')) && updatedAt >= desde) || null;
+}
+
+function pasosParaApagar({ id, version, data }) {
+  const activos = ['seguimiento', 'perdido'].filter((campo) => data[campo] && data[campo].activo);
+  return activos.length ? [{ op: 'update', collection: 'dispositivos', id, expectedVersion: version, data: Object.fromEntries(activos.map((campo) => [campo, { ...data[campo], activo: false }])) }] : [];
+}
+
+function situacionDe(dispositivo, estado, enlace, ahora, liberacion = null) {
   const orden = ordenDeBloqueo(dispositivo, estado, ahora);
   const conexion = conexionDe(estado, enlace, orden, ahora);
+  if (liberacion) return { clave: 'liberado', orden, conexion, hasta: null };
   if (!estado) return { clave: 'esperando', orden, conexion, hasta: null };
   const pantalla = estado.data.pantalla || {};
   if (pantalla.modo === 'perdido') return { clave: 'perdido', orden, conexion, hasta: null };

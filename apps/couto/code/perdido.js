@@ -1,5 +1,6 @@
 function lineaDePerdido(dispositivo) {
   const { fase, en } = faseDePerdido(dispositivo, estadoDe(dispositivo.id), datos.avisos);
+  if (!responde(dispositivo.id) && (fase === 'quitando' || liberacionPara(dispositivo.id))) return null;
   if (fase === 'pendiente') return nota('send', T.perdidoPendiente, 'pendiente', 'status');
   if (fase === 'aplicado') return nota('map-pinned', T.perdidoAplicado, 'fallo', 'status');
   if (fase === 'abierto') return nota('lock-open', rellenar(T.perdidoAbierto, { hora: cuando(en) }), 'pendiente', 'status');
@@ -43,11 +44,12 @@ function pedirPerdido(id) {
 function seccionDePerdido(dispositivo) {
   const { id } = dispositivo;
   const { fase } = faseDePerdido(dispositivo, estadoDe(id), datos.avisos);
-  const manda = puede('dispositivos', 'update') && enlaceDe(id) !== null;
-  if (fase === 'apagado' && !manda) return null;
+  const edita = puede('dispositivos', 'update');
+  const manda = edita && responde(id);
+  const encendido = ['pendiente', 'aplicado', 'abierto'].includes(fase);
+  if (!encendido && !manda && (fase === 'apagado' || !responde(id))) return null;
   const { mensaje, telefono } = dispositivo.data.perdido || {};
   const inactivo = enviando.has(`perdido-${id}`);
-  const encendido = ['pendiente', 'aplicado', 'abierto'].includes(fase);
   return el(
     'section',
     { class: `ct-tarjeta ${fase === 'aplicado' ? 'perdido' : ''}`.trim(), 'data-seccion': 'perdido' },
@@ -56,7 +58,7 @@ function seccionDePerdido(dispositivo) {
     lineaDePerdido(dispositivo),
     encendido && mensaje ? el('p', { class: 'ct-largo' }, `«${mensaje}»`) : null,
     encendido && telefono ? el('p', {}, telefono) : null,
-    manda && encendido ? boton(T.perdidoQuitar, () => void quitarPerdido(id), { clase: 'principal', simbolo: 'check', foco: 'd-perdido-quitar', inactivo }) : null,
+    edita && encendido ? boton(T.perdidoQuitar, () => void quitarPerdido(id), { clase: 'principal', simbolo: 'check', foco: 'd-perdido-quitar', inactivo }) : null,
     manda && (!encendido || fase === 'abierto') ? boton(fase === 'abierto' ? T.perdidoOtraVez : T.perdidoActivar, () => pedirPerdido(id), { clase: 'peligro', simbolo: 'map-pinned', foco: 'd-perdido', inactivo }) : null,
   );
 }
