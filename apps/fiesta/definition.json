@@ -83,6 +83,9 @@
         "mesa",
         "juego-trivial",
         "juego-dibujar",
+        "lexico-comun",
+        "lexico-resto",
+        "cruzadas-comun",
         "juego-cruzadas",
         "juego-impostor",
         "juego-claves",
@@ -181,9 +184,9 @@
         "minPlayers": 2,
         "maxPlayers": 4,
         "turnSeconds": [
-          60,
-          30,
           120,
+          60,
+          300,
           0
         ],
         "spectators": true,
@@ -196,7 +199,12 @@
             "hard"
           ],
           "seats": 2
-        }
+        },
+        "include": [
+          "lexico-comun",
+          "lexico-resto",
+          "cruzadas-comun"
+        ]
       },
       {
         "id": "impostor",
@@ -340,6 +348,21 @@
       "id": "reglas-dibujar",
       "name": "reglas-dibujar",
       "file": "code/reglas-dibujar.js"
+    },
+    {
+      "id": "lexico-comun",
+      "name": "lexico-comun",
+      "file": "code/lexico-comun.{locale}.js"
+    },
+    {
+      "id": "lexico-resto",
+      "name": "lexico-resto",
+      "file": "code/lexico-resto.{locale}.js"
+    },
+    {
+      "id": "cruzadas-comun",
+      "name": "cruzadas-comun",
+      "file": "code/cruzadas-comun.js"
     },
     {
       "id": "juego-cruzadas",
