@@ -2,6 +2,8 @@ const Guardado = (() => {
   const ESPERA = 900;
   const BYTES_PARTIDA = 1400;
   const BYTES_VALOR = 4000;
+  const REINTENTOS = 8;
+  const PAUSA_POR_PRISA = 300;
   const valores = new Map();
   const porEscribir = new Map();
   let turno = null;
@@ -9,11 +11,22 @@ const Guardado = (() => {
   let disponible = true;
   let alFallar = () => {};
 
+  async function pedir(clave) {
+    for (let intento = 1; ; intento += 1) {
+      try {
+        return (await trebello.prefs.get(clave)) ?? null;
+      } catch (error) {
+        if (error?.code !== 'rate_limited' || intento === REINTENTOS) throw error;
+        await new Promise((listo) => setTimeout(listo, PAUSA_POR_PRISA));
+      }
+    }
+  }
+
   async function leer(clave) {
     if (valores.has(clave)) return valores.get(clave);
     let valor = null;
     try {
-      valor = (await trebello.prefs.get(clave)) ?? null;
+      valor = await pedir(clave);
     } catch {
       disponible = false;
     }
@@ -76,7 +89,8 @@ const Guardado = (() => {
   const quitarPartida = (juego, diario) => poner(claveDe(juego, diario), null);
 
   async function partidas(juegos, hoy) {
-    const todas = await Promise.all(juegos.flatMap((juego) => [leer(claveDe(juego, false)), leer(claveDe(juego, true))]));
+    const todas = [];
+    for (const juego of juegos) todas.push(await leer(claveDe(juego, false)), await leer(claveDe(juego, true)));
     const vivas = [];
     for (const partida of todas) {
       if (!partida || typeof partida !== 'object') continue;
