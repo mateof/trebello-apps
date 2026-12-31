@@ -25,7 +25,8 @@
         "game": "continental",
         "seats": 4,
         "seed": 5,
-        "moves": 24
+        "rivals": "normal",
+        "moves": 46
       }
     },
     {
