@@ -159,7 +159,7 @@ const Pasatiempos = (() => {
             { class: 'pt-ayuda' },
             pasos.map((paso) => el('li', {}, paso.figura ? el('figure', { 'aria-hidden': 'true' }, paso.figura()) : null, el('div', {}, paso.titulo ? el('h3', {}, paso.titulo) : null, rico(paso.texto)))),
           ),
-          el('p', { class: 'pt-nota' }, texto('p.ayuda.marcas')),
+          el('p', { class: 'pt-nota' }, medidaDe(juego).por === 'tiempo' ? `${texto('p.ayuda.pistas')} ` : null, texto('p.ayuda.marcas')),
         ],
         acciones: [{ etiqueta: texto('p.entendido'), primaria: true, foco: true }],
       },
@@ -937,6 +937,7 @@ const Pasatiempos = (() => {
       reto ? el('p', { class: 'pt-chip pt-chip-ancha' }, icono('fuego', { tam: 18 }), racha().actual ? cuantos('p.racha', racha().actual) : texto('p.racha.nada')) : null,
       zona,
       aviso,
+      siguiente ? boton({ dibujo: 'repetir', etiqueta: texto('p.final.repetir'), alPulsar: luego(otraVez) }) : null,
     );
     const acciones = [
       { etiqueta: texto(reto ? 'p.final.volver' : 'p.salir'), alPulsar: luego(irAlSalon) },
