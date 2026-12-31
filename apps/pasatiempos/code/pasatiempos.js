@@ -717,8 +717,11 @@ const Pasatiempos = (() => {
     }
 
     let relojCinta = null;
-    function mensaje(contenido, { ms = 2600, tono = '' } = {}) {
+    function mensaje(contenido, { ms = 2600, tono = '', evita } = {}) {
       clearTimeout(relojCinta);
+      const hueco = cinta.parentNode.getBoundingClientRect();
+      const tapado = evita?.getBoundingClientRect();
+      cinta.classList.toggle('pt-cinta-baja', Boolean(tapado) && tapado.top + tapado.height / 2 < hueco.top + hueco.height * 0.38);
       cinta.replaceChildren(el('p', { class: tono ? `pt-cinta-${tono}` : '' }, contenido));
       anunciar(contenido);
       void Efectos.animar(cinta.firstChild, [{ opacity: 0, translate: '0 -14px' }, { opacity: 1, translate: '0 0' }], { muelle: 'vivo' });
@@ -765,6 +768,12 @@ const Pasatiempos = (() => {
       azar: Azar.crear(datos.semilla),
       get estado() {
         return datos.estado;
+      },
+      get fijo() {
+        return datos.fijo ?? null;
+      },
+      fijar(valor) {
+        datos.fijo = valor;
       },
       get pistas() {
         return datos.pistas;

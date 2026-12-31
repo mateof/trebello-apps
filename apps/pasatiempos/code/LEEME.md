@@ -75,6 +75,7 @@ Textos: en `ui` de los tres idiomas, con el prefijo del juego. El armazón lee `
 | `id`, `nivel`, `diario`, `dia` | qué se juega |
 | `semilla`, `azar` | texto de la semilla y un azar ya creado con ella: `siguiente()`, `entero(n)`, `entre(a, b)`, `elegir(lista)`, `barajar(lista)`, `probable(p)`. La semilla del reto sale de juego, fecha local y nivel, así que es la misma para toda la familia |
 | `estado` | lo último guardado, o `null` si la partida es nueva |
+| `fijar(valor)`, `fijo` | lo que no cambia en toda la partida (el tablero generado), guardado una sola vez. Llama a `fijar` antes del primer `guardar` |
 | `guardar(estado, { progreso })` | guarda sin apuntar en el historial. `progreso` va de 0 a 1 |
 | `apuntar(estado, { progreso })` | igual, y deja el estado anterior para deshacer |
 | `puedeDeshacer()`, `deshacer()` | `deshacer` devuelve el estado anterior, ya guardado, o `null` |
@@ -84,7 +85,7 @@ Textos: en `ui` de los tres idiomas, con el prefijo del juego. El armazón lee `
 | `herramientas(lista)` | barra de botones: `{ id, icono, etiqueta, alPulsar, inactiva?, activa?, cuenta?, primaria? }`. Llámala en cada pintura, que solo cambia lo que toca. De 2 a 5 botones |
 | `trabajar(generador, { mensaje })` | ejecuta una función generadora (`function*`) a ratos de 10 ms, con un aviso si tarda. Devuelve su valor, o `null` si la persona se ha ido |
 | `ajuste(id)`, `ponerAjuste(id, valor)` | los `ajustes`, que se recuerdan por juego |
-| `mensaje(texto, { ms, tono })` | cinta sobre el tablero, leída en voz alta. `tono: 'mal'` en rojo |
+| `mensaje(texto, { ms, tono, evita })` | cinta sobre el tablero, leída en voz alta. `tono: 'mal'` en rojo. Con `evita: nodo` se pone donde no lo tape |
 | `anunciar(texto)` | solo para lectores de pantalla |
 | `hoja`, `confirmar`, `elegir`, `ayuda` | diálogos, que paran el reloj |
 | `sonar(nombre)`, `vibrar(pulso)`, `fx` | los de `efectos.js` |
@@ -97,7 +98,7 @@ Variables de color, claras y oscuras: `--papel`, `--hoja`, `--hoja-2`, `--tinta`
 ## Guardar
 
 - Las partidas a medias van en `prefs`: 4 KiB por valor y 32 KiB por persona entre todos los juegos, con una libre y un reto por juego. Por eso cada partida tiene **1.400 bytes** para su estado. El historial para deshacer usa lo que sobre: se guardan las últimas jugadas que quepan, y con la página abierta están todas (hasta 300).
-- Guarda el estado compacto: una cadena mejor que una lista de objetos. Lo que sale de la semilla no hace falta guardarlo, salvo que tarde en generarse.
+- Guarda el estado compacto: una cadena mejor que una lista de objetos. El tablero va en `fijar`, para no repetirlo en cada paso del historial. Lo que sale de la semilla no hace falta guardarlo si se genera al momento.
 - La primera escritura sale al momento y las siguientes, como mucho una cada 0,9 segundos. Al ocultar o cerrar la página se escribe lo que falte.
 - El reto de otro día se borra al abrir la app.
 

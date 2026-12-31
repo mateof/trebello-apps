@@ -203,6 +203,7 @@ const PasatiemposEstilos = `
 .pt-pausa h2{font:800 2.2rem/1 var(--display);padding:.3rem .9rem;border-radius:12px;background:var(--hoja)}
 .pt-pausa .mz-boton{max-width:260px}
 .pt-cinta{position:absolute;inset:8px 8px auto;z-index:6;display:grid;place-items:center;pointer-events:none}
+.pt-cinta-baja{top:46%}
 .pt-cinta p{max-width:min(100%,430px);padding:.6rem .95rem;border-radius:14px;background:light-dark(#1b2340,#f4f7fc);color:light-dark(#fff,#1b2340);font-size:.94rem;font-weight:600;line-height:1.35;text-align:center;box-shadow:0 10px 22px -10px rgb(0 0 0/.6)}
 .pt-cinta .pt-cinta-mal{background:#c9302c;color:#fff}
 .pt-espera{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;color:var(--tinta-2);font-weight:600}
