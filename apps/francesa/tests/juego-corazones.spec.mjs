@@ -14,7 +14,7 @@ async function passThree(match, cards) {
       await expect(match.card(card)).toHaveClass(/naipe-alzado/, { timeout: 700 });
     }).toPass({ timeout: 10000 });
   }
-  const button = match.frame.locator('.co-pase .mz-boton');
+  const button = match.frame.locator('.cz-pase .mz-boton');
   await expect(button).toBeEnabled();
   await button.tap();
 }
@@ -31,9 +31,9 @@ test('hearts: a match is played with the finger from the pass to the winner', as
 
 test('hearts: the pass and the trick fit a phone upright and sideways', async ({ page }) => {
   const match = await Match.open(page, 'corazones');
-  await match.expectFits(['.co-pase', '.co-huecos', '.naipes-mano .naipe']);
+  await match.expectFits(['.cz-pase', '.cz-huecos', '.naipes-mano .naipe']);
   await match.set(playing({ turn: 0, hands: [['p3', 'p9', 'h2', 'h7', 'h11', 't4', 't8', 't13', 'd2', 'd5', 'd9', 'd12', 'd1'], ['p2'], ['p4'], ['p5']], lastTrick: { winner: 2, cards: trick('t1', 't2', 't3', 't5') } }));
-  await match.expectFits(['.f5-tabla', '.co-sello', '.f5-ultima', '.naipes-mano .naipe']);
+  await match.expectFits(['.f5-tabla', '.cz-sello', '.f5-ultima', '.naipes-mano .naipe']);
   await match.close();
 });
 
