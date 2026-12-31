@@ -246,8 +246,8 @@
 
     function mandos() {
       const marcando = enMarcas() && api.meToca;
-      poner.hidden = true;
-      pasar.hidden = !enJuego();
+      poner.hidden = toques.elegido() === null;
+      pasar.hidden = !enJuego() || !poner.hidden;
       ordenes = marcando
         ? [
             { id: 'seguir', etiqueta: texto('go.b.seguir'), inactiva: !vista.resumes, alPulsar: () => void votar({ type: 'resume' }) },
@@ -316,6 +316,7 @@
       vista = foto.view;
       if (lado !== vista.size) trazar();
       if (antes && (eventos.length || entrada || antes.board !== vista.board || antes.phase !== vista.phase)) toques.limpiar();
+      puntos.forEach((nodo, i) => nodo.classList.toggle('gb-libre', libre(i)));
       duelo.pintar(foto, eventos);
       if (antes && !entrada) {
         if (de('place')) await colocar(de('place'));

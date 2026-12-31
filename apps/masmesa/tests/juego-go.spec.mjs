@@ -115,3 +115,22 @@ test('a game against the machine is played with the finger to the results', asyn
   expect(sala.status).toBe('finished');
   await expect(marco.getByRole('button', { name: 'Revancha' })).toBeVisible({ timeout: 15000 });
 });
+
+test('a point tapped while the rival captures keeps its confirm button', async ({ abrir }) => {
+  const juego = await abrir('go', NEGRAS);
+  const { marco } = juego;
+  await juego.poner((estado) => {
+    const signos = Array(81).fill('.');
+    for (const i of [30, 31]) signos[i] = 'b';
+    for (const i of [21, 22, 29, 39, 40]) signos[i] = 'w';
+    Object.assign(estado, { board: signos.join(''), current: 1, black: 0, moves: 7 });
+  });
+  juego.actuar(1, { type: 'place', at: 32 });
+  await cruce(marco, 32).locator('.gb-piedra').waitFor();
+  await cruce(marco, 60).tap({ force: true });
+  await expect(cruce(marco, 60).locator('.gb-fantasma')).toHaveCount(1);
+  await expect(marco.locator('.gb-piedra')).toHaveCount(6);
+  await juego.page.waitForTimeout(900);
+  await juego.boton('Poner la piedra aquí').tap({ timeout: 3000 });
+  await expect.poll(() => juego.vista().board[60]).toBe('b');
+});

@@ -318,6 +318,7 @@ ${TINTES.map((_tinte, i) => `.ch-j${i}{background-image:${Duelo.imagen(enCaja(i)
       if (!orientada) orientar();
       if (antes && (mueve || entrada)) jugadas.soltar();
       if (antes && !entrada) {
+        tablero.classList.remove('ch-turno');
         for (const nodo of hoyos) nodo.classList.remove('ch-movil');
         await animar(eventos);
       }

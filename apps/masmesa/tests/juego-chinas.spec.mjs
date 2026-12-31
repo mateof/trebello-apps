@@ -1,3 +1,4 @@
+import { runInContext } from 'node:vm';
 import { BotLab } from '../../../tests/harness/bots.mjs';
 import { arrastrar, expect, MEDIDAS, test } from './mesa-dedo.mjs';
 
@@ -81,4 +82,33 @@ test('a duel is played with the finger to the results', async ({ abrir }) => {
   }
   expect(sala.status).toBe('finished');
   await expect(marco.getByRole('button', { name: 'Revancha' })).toBeVisible({ timeout: 15000 });
+});
+
+test('a piece tapped while a rival jumps over it stays chosen when the jump ends', async ({ abrir }) => {
+  const juego = await abrir('chinas', { opciones: { starts: 'seat1' } });
+  const { marco } = juego;
+  const { CELLS } = runInContext('Estrella', new BotLab('masmesa', 'chinas').context);
+  const en = (q, r) => CELLS.findIndex(([columna, fila]) => columna === q && fila === r);
+  await juego.poner((estado) => {
+    const casillas = [...estado.board];
+    for (const [quien, sitio] of [['0', en(0, 0)], ['1', en(0, -1)]]) {
+      casillas[casillas.indexOf(quien)] = '.';
+      casillas[sitio] = quien;
+    }
+    Object.assign(estado, { board: casillas.join(''), current: 1 });
+  });
+  const mia = await hoyo(marco, en(0, 0)).boundingBox();
+  juego.actuar(1, { type: 'move', from: en(0, -1), to: en(0, 1) });
+  await hoyo(marco, en(0, 1)).locator('.ch-canica').waitFor();
+  await hoyo(marco, en(0, 1)).locator('.ch-canica').evaluate((ficha) => {
+    for (const vuelo of ficha.getAnimations()) {
+      vuelo.pause();
+      vuelo.currentTime = vuelo.effect.getComputedTiming().duration / 2;
+    }
+  });
+  await juego.page.touchscreen.tap(mia.x + mia.width / 2, mia.y + mia.height * 0.1);
+  await expect(hoyo(marco, en(0, 0)).locator('.fx-elegida')).toHaveCount(1);
+  await hoyo(marco, en(0, 1)).locator('.ch-canica').evaluate((ficha) => ficha.getAnimations().forEach((vuelo) => vuelo.play()));
+  await expect(marco.locator('.ch-turno')).toHaveCount(1);
+  await expect(hoyo(marco, en(0, 0)).locator('.fx-elegida')).toHaveCount(1);
 });
