@@ -81,6 +81,8 @@
         "guia",
         "maquinas",
         "mesa",
+        "grupo",
+        "trazos",
         "juego-trivial",
         "juego-dibujar",
         "juego-cruzadas",
@@ -311,6 +313,16 @@
       "id": "mesa",
       "name": "mesa",
       "file": "shared:juegos/mesa.js"
+    },
+    {
+      "id": "grupo",
+      "name": "grupo",
+      "file": "code/grupo.js"
+    },
+    {
+      "id": "trazos",
+      "name": "trazos",
+      "file": "code/trazos.js"
     },
     {
       "id": "juego-trivial",
