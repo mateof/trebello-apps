@@ -13,6 +13,7 @@ const Guardado = (() => {
   let valores = new Map();
   const cambios = new Map();
   const enVuelo = new Set();
+  const atascadas = new Set();
   const conocidas = new Map();
   let cargado = null;
   let consulta = null;
@@ -22,6 +23,8 @@ const Guardado = (() => {
   let fallos = 0;
   let disponible = true;
   let conPrisa = false;
+  let fila = Promise.resolve();
+  let cerrandose = false;
   let avisos = { alFallar() {}, alRecuperar() {}, alAdelantarse() {} };
 
   const pausa = (ms) => new Promise((listo) => setTimeout(listo, ms));
@@ -55,12 +58,23 @@ const Guardado = (() => {
     return valores.get(clave) ?? null;
   }
 
-  function exito() {
+  function enFila(tarea) {
+    if (cerrandose) return tarea();
+    const hecha = fila.then(tarea);
+    fila = hecha.catch(() => {});
+    return hecha;
+  }
+
+  function recuperarse() {
     const vuelve = !disponible;
-    contacto = performance.now();
     disponible = true;
     fallos = 0;
     if (vuelve) avisos.alRecuperar();
+  }
+
+  function exito() {
+    contacto = performance.now();
+    if (!cambios.size) recuperarse();
   }
 
   function fallo(error) {
@@ -72,7 +86,7 @@ const Guardado = (() => {
 
   async function preguntarAlServidor() {
     if (sinRed()) return;
-    await trebello.prefs.set('repaso', null);
+    await enFila(() => trebello.prefs.set('repaso', null));
     exito();
     await pausa(ASIENTO);
   }
@@ -85,18 +99,29 @@ const Guardado = (() => {
     return traer();
   }
 
-  function releer({ tope = TOPE_AL_RELEER } = {}) {
-    const leido = repasar().catch(fallo);
+  function releer({ tope = TOPE_AL_RELEER, aFondo = false } = {}) {
+    const leido = repasar({ aFondo }).catch(fallo);
     return tope === null ? leido : Promise.race([leido, pausa(tope).then(() => false)]);
   }
 
-  const sinRemedio = ({ code, status } = {}) => code === 'too_large' || (status >= 400 && status < 500 && ![401, 408, 429].includes(status));
+  const sinRemedio = ({ code, status } = {}) => code === 'too_large' || (status >= 400 && status < 500 && ![401, 408, 409, 429].includes(status));
 
   function descontar(clave, lote) {
     const quedan = (cambios.get(clave) ?? []).filter((cambio) => !lote.includes(cambio));
     if (quedan.length) cambios.set(clave, quedan);
     else cambios.delete(clave);
     return quedan;
+  }
+
+  async function mandar(clave, lote) {
+    const guardado = await pedir(clave);
+    const valor = aplicar(lote, guardado);
+    if (!iguales(valor, guardado)) {
+      await trebello.prefs.set(clave, valor);
+      exito();
+      await pausa(ASIENTO);
+    }
+    return valor;
   }
 
   async function escribir(clave) {
@@ -106,25 +131,25 @@ const Guardado = (() => {
       const aFondo = lote.some((cambio) => !cambio.partida);
       const decidida = lote.some(({ partida }) => partida?.decidida);
       if (!decidida && (aFondo || performance.now() - contacto > FRESCO)) await repasar({ aFondo });
-      const guardado = await pedir(clave);
-      const valor = aplicar(lote, guardado);
-      if (!iguales(valor, guardado)) {
-        await trebello.prefs.set(clave, valor);
-        exito();
-      }
+      const valor = await enFila(() => mandar(clave, lote));
+      atascadas.delete(clave);
       const jugada = lote.find(({ partida }) => partida)?.partida;
-      if (jugada && valor && valor.fecha !== jugada.fecha) {
+      const quitada = lote.some(({ quita }) => quita);
+      if (jugada && (valor ? valor.fecha !== jugada.fecha : !quitada)) {
         cambios.delete(clave);
         valores.set(clave, valor);
-        avisos.alAdelantarse(valor);
+        avisos.alAdelantarse(jugada, valor);
         return true;
       }
-      if (jugada) conocidas.set(clave, jugada.fecha);
+      if (jugada && !quitada) conocidas.set(clave, jugada);
       valores.set(clave, aplicar(descontar(clave, lote), valor));
       return true;
     } catch (error) {
       const sinArreglo = sinRemedio(error);
-      if (sinArreglo) descontar(clave, lote);
+      if (sinArreglo) {
+        descontar(clave, lote);
+        atascadas.delete(clave);
+      } else atascadas.add(clave);
       fallo(error);
       return sinArreglo;
     } finally {
@@ -132,19 +157,23 @@ const Guardado = (() => {
     }
   }
 
+  const marcasPrimero = (una, otra) => Number(otra === 'pendientes') - Number(una === 'pendientes');
+
   async function escribirYa() {
     clearTimeout(turno);
     turno = null;
-    const claves = [...cambios.keys()].filter((clave) => !enVuelo.has(clave));
+    const claves = [...cambios.keys()].filter((clave) => !enVuelo.has(clave)).sort(marcasPrimero);
     conPrisa ||= claves.length < cambios.size;
     if (!claves.length) return;
     if (sinRed()) {
       fallo();
       return;
     }
-    ultima = performance.now();
+    const inicio = performance.now();
+    ultima = inicio;
     const resueltas = await Promise.all(claves.map(escribir));
     if (resueltas.includes(false)) fallos += 1;
+    else if (!atascadas.size && contacto >= inicio) recuperarse();
     programar();
   }
 
@@ -184,6 +213,7 @@ const Guardado = (() => {
 
   const claveDe = (juego, diario) => `${diario ? 'reto' : 'libre'}.${juego}`;
   const mismaPartida = (una, otra) => una.semilla === otra.semilla && una.dia === otra.dia;
+  const acabadaFuera = (guardada, conocida, mia) => !guardada && Boolean(conocida) && mismaPartida(conocida, mia);
 
   function mandaLaGuardada(guardada, { conocida, primera, fecha }) {
     if (!guardada || !(guardada.fecha > conocida)) return false;
@@ -195,7 +225,11 @@ const Guardado = (() => {
     if (!mia) return false;
     const clave = claveDe(mia.juego, mia.diario);
     const primera = cambios.get(clave)?.find((cambio) => cambio.partida)?.primera ?? mia.fecha;
-    const hacer = (guardada) => (!mia.decidida && mandaLaGuardada(guardada, { conocida: conocidas.get(clave) ?? 0, primera, fecha: mia.fecha }) ? guardada : mia);
+    const hacer = (guardada) => {
+      const conocida = conocidas.get(clave);
+      const manda = acabadaFuera(guardada, conocida, mia) || mandaLaGuardada(guardada, { conocida: conocida?.fecha ?? 0, primera, fecha: mia.fecha });
+      return manda && !mia.decidida ? guardada : mia;
+    };
     valores.set(clave, mia);
     cambios.set(clave, [{ hacer, partida: mia, primera }]);
     programar();
@@ -217,7 +251,11 @@ const Guardado = (() => {
 
   const ponerAjuste = (juego, id, valor) => cambiar('ajustes', (guardados) => ({ ...guardados, [juego]: { ...guardados?.[juego], [id]: unirAjuste(id, guardados?.[juego]?.[id], valor) } }));
 
-  const quitarPartida = (partida) => cambiar(claveDe(partida.juego, partida.diario), (guardada) => (guardada && !mismaPartida(guardada, partida) ? guardada : null));
+  function quitarPartida(partida) {
+    const clave = claveDe(partida.juego, partida.diario);
+    conocidas.set(clave, { fecha: partida.fecha });
+    anotar(clave, [...(cambios.get(clave) ?? []), { hacer: (guardada) => (guardada && !mismaPartida(guardada, partida) ? guardada : null), quita: true }]);
+  }
 
   const anotarApunte = (partida, { estado, marca }) =>
     cambiar(claveDe(partida.juego, partida.diario), (guardada) => (guardada?.decidida && mismaPartida(guardada, partida) ? { ...guardada, decidida: { ...guardada.decidida, estado, marca } } : guardada));
@@ -244,14 +282,24 @@ const Guardado = (() => {
 
   async function abrirPartida(juego, diario) {
     const guardada = await partida(juego, diario);
-    conocidas.set(claveDe(juego, diario), guardada?.fecha ?? 0);
+    const clave = claveDe(juego, diario);
+    if (!cambios.has(clave)) conocidas.set(clave, guardada);
     return guardada;
+  }
+
+  async function acabadaEnOtroSitio(mia) {
+    const clave = claveDe(mia.juego, mia.diario);
+    return acabadaFuera(await leer(clave), conocidas.get(clave), mia);
   }
 
   function vigilar(quien) {
     avisos = { ...avisos, ...quien };
     document.addEventListener('visibilitychange', () => document.hidden && void escribirYa());
-    window.addEventListener('pagehide', () => void escribirYa());
+    window.addEventListener('pagehide', () => {
+      cerrandose = true;
+      void escribirYa();
+    });
+    window.addEventListener('pageshow', () => (cerrandose = false));
     window.addEventListener('online', () => {
       clearTimeout(turno);
       fallos = 0;
@@ -262,5 +310,5 @@ const Guardado = (() => {
     });
   }
 
-  return { leer, releer, cambiar, ponerAjuste, escribirYa, ponerPartida, ponerReloj, quitarPartida, anotarApunte, unirAjuste, partidas, decididas, partida, abrirPartida, encoger, vigilar, sinRed, disponible: () => disponible, BYTES_PARTIDA };
+  return { leer, releer, cambiar, ponerAjuste, escribirYa, ponerPartida, ponerReloj, quitarPartida, anotarApunte, unirAjuste, partidas, decididas, partida, abrirPartida, acabadaEnOtroSitio, encoger, vigilar, sinRed, disponible: () => disponible, BYTES_PARTIDA };
 })();
