@@ -40,7 +40,7 @@ export function cargar(id, idioma = 'es', niveles = []) {
   const modulos = new Map(definicion.code.map((modulo) => [modulo.id, modulo]));
   const reglas = {};
   for (const juego of definicion.rooms.games) {
-    const rutas = [...(juego.include ?? []), juego.module].map((modulo) => modulePath(entrada, modulos.get(modulo).file));
+    const rutas = [...(juego.include ?? []), juego.module].map((modulo) => modulePath(entrada, modulos.get(modulo).file, idioma));
     if (rutas.every(existsSync)) Object.assign(reglas, loadRules(rutas));
   }
   const fuentes = (ids) => ids.map((modulo) => moduleSource(entrada, modulos.get(modulo), idioma));
