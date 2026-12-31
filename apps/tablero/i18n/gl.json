@@ -1,8 +1,8 @@
 {
   "name": "Xogos de mesa",
-  "summary": "Xadrez, damas, parchís, afundir a flota e seis clásicos máis para xogar en liña desde o móbil.",
-  "description": "## A que podes xogar\n- **Xadrez**: O de sempre, con reloxo se queres.\n- **Damas**: Españolas, inglesas ou internacionais. Comer é obrigatorio.\n- **Afundir a flota**: Agocha os teus barcos e atopa os do rival.\n- **Catro en raia**: Deixa caer as túas fichas e aliña catro.\n- **Reversi**: Encerra as fichas do rival e dálles a volta.\n- **Parchís**: Saca as túas fichas, come e chega á casa antes ca ninguén.\n- **A oca**: De oca en oca ata o xardín, con pozo, cárcere e morte.\n- **Dominó**: Encaixa as túas fichas e pecha a man. A catro, por parellas.\n- **Backgammon**: Dados e estratexia para sacar as túas quince fichas.\n- **Muíño**: Aliña tres fichas e quítalle unha ao rival.\n\n## Convida a quen queiras\nCrea unha mesa e comparte o código, o QR ou a ligazón. Cunha ligazón de convidado xógase sen conta. Tamén podes entrar nunha partida rápida ou mirar como xogan outros.\n\n## Pensado para o móbil\nTodo se xoga cunha man. Se perdes a conexión, volves á partida onde estaba.\n\n## Clasificación\nConta as partidas entre persoas con conta. As partidas con convidados non suman.",
-  "changes": "Xoga contra a máquina, con catro niveis, ao xadrez, ás damas, ao catro en raia, ao reversi e ao muíño. E con «As miñas mesas» ves as túas mesas abertas para volver a elas ou pechalas.",
+  "summary": "Xadrez, damas, parchís, afundir a flota e seis clásicos máis para xogar en liña ou contra a máquina.",
+  "description": "## A que podes xogar\n- **Xadrez**: O de sempre, con reloxo se queres.\n- **Damas**: Españolas, inglesas ou internacionais. Comer é obrigatorio.\n- **Afundir a flota**: Agocha os teus barcos e atopa os do rival.\n- **Catro en raia**: Deixa caer as túas fichas e aliña catro.\n- **Reversi**: Encerra as fichas do rival e dálles a volta.\n- **Parchís**: Saca as túas fichas, come e chega á casa antes ca ninguén.\n- **A oca**: De oca en oca ata o xardín, con pozo, cárcere e morte.\n- **Dominó**: Encaixa as túas fichas e pecha a man. A catro, por parellas.\n- **Backgammon**: Dados e estratexia para sacar as túas quince fichas.\n- **Muíño**: Aliña tres fichas e quítalle unha ao rival.\n\n## Convida a quen queiras\nCrea unha mesa e comparte o código, o QR ou a ligazón. Cunha ligazón de convidado xógase sen conta. Tamén podes entrar nunha partida rápida ou mirar como xogan outros.\n\n## Contra a máquina\nXoga a soas a calquera xogo ou, ao crear unha mesa, senta máquinas nas cadeiras libres. En case todos escolles o seu nivel.\n\n## Pensado para o móbil\nTodo se xoga cunha man. Se perdes a conexión, volves á partida onde estaba.\n\n## Clasificación\nConta as partidas entre persoas con conta. As partidas con convidados ou con máquinas non suman.",
+  "changes": "Agora tamén xogas contra a máquina ao parchís, á oca, ao dominó, ao backgammon e a afundir a flota. E ao crear unha mesa podes sentar máquinas nas cadeiras libres.",
   "shots": {
     "ajedrez": "Xadrez, coas pezas capturadas á vista",
     "parchis": "Parchís de catro",
@@ -57,7 +57,7 @@
   },
   "ui": {
     "app.titulo": "Xogos de mesa",
-    "app.lema": "Dez clásicos para xogar cara a cara desde calquera sitio.",
+    "app.lema": "Dez clásicos para xogar coa túa xente ou contra a máquina.",
     "duelo.pide": "Pide táboas",
     "duelo.opciones": "Táboas ou renderse",
     "duelo.rendirse": "Renderse",
