@@ -57,6 +57,14 @@ const Mesa = (() => {
     return url;
   }
 
+  const hayMaquinas = () => typeof Maquinas !== 'undefined' && Boolean(trebello.sdk?.has?.('rooms.bots'));
+  const nivelesDe = (juego) => (hayMaquinas() ? (juego.botLevels ?? []) : []);
+  const esMaquina = (dato) => Boolean(dato?.bot);
+  const pintaMaquina = (dato) => esMaquina(dato) && hayMaquinas();
+  const nombreCon = (dato) => (esMaquina(dato) ? texto('m.maq.entre', { nombre: dato.name }) : dato.name);
+  const seSienta = (foto) => foto.me !== null && foto.me !== undefined;
+  const cuentaPara = (foto) => foto.counts !== false && !foto.seats.some((dato) => dato?.guest || esMaquina(dato));
+
   const portada = (id) => el('img', { src: fuente(id), alt: '', loading: 'lazy', draggable: 'false' });
   const conColor = (id) => ({ '--j': colorDe(id) });
 
@@ -181,11 +189,33 @@ const Mesa = (() => {
       abrirSala(nueva);
       return nueva;
     } catch (error) {
-      fallo(error);
+      if (!avisarPerdida(code, error)) fallo(error);
       return null;
     } finally {
       entrando = false;
     }
+  }
+
+  async function jugarContra(peticion) {
+    const plenaPedida = entrarPlena();
+    const nueva = await entrar(() => trebello.rooms.create(conNombre(peticion)));
+    if (nueva) return true;
+    await plenaPedida;
+    salirPlena();
+    return false;
+  }
+
+  const PERDIDA = ['room_not_found', 'room_closed', 'not_member'];
+
+  function avisarPerdida(code, error) {
+    const perdida = hayMaquinas() && permiso.guest && PERDIDA.includes(error?.code) ? Maquinas.mesaPerdida(code) : null;
+    if (perdida) avisarCaducada(perdida);
+    return Boolean(perdida);
+  }
+
+  function avisarCaducada({ code, juego, peticion }) {
+    Maquinas.olvidarMesa(code);
+    Maquinas.caducada({ color: colorDe(juego), otra: peticion && permiso.play ? () => jugarContra(peticion) : null });
   }
 
   const TARDE = ['room_full', 'room_started', 'not_open', 'conflict', 'already_started'];
@@ -219,25 +249,27 @@ const Mesa = (() => {
   }
 
   function puestosDe(resumen) {
-    return el('span', { class: 'mz-puestos', 'aria-hidden': 'true' }, resumen.seats.map((asiento, i) => el('i', { class: asiento ? '' : 'mz-hueco', style: { '--a': COLORES[i % COLORES.length] } }, asiento ? asiento.initials || iniciales(asiento.name) : '')));
+    return el('span', { class: 'mz-puestos', 'aria-hidden': 'true' }, resumen.seats.map((asiento, i) => el('i', { class: asiento ? '' : 'mz-hueco', style: { '--a': COLORES[i % COLORES.length] } }, !asiento ? '' : pintaMaquina(asiento) ? Maquinas.cara(asiento) : asiento.initials || iniciales(asiento.name))));
   }
 
-  function fichaSala(resumen, { sigue = false } = {}) {
+  function fichaSala(resumen, { aMedias = false } = {}) {
     const juego = juegoDe(resumen.game);
-    const nombres = resumen.seats.filter(Boolean).map((asiento) => asiento.name).join(', ');
+    const nombres = resumen.seats.filter(Boolean).map(nombreCon).join(', ');
     const libres = resumen.seats.filter((asiento) => !asiento).length;
-    const accion = sigue || resumen.mine
-      ? { etiqueta: texto('m.volver'), hacer: () => trebello.rooms.open(resumen.id) }
+    const cede = !libres && resumen.canJoin && resumen.seats.some(esMaquina);
+    const situacion = aMedias ? texto('m.maq.medias') : resumen.status === 'lobby' ? (cede ? texto('m.maq.cede') : cuantos('m.libres', libres)) : texto(resumen.status === 'finished' ? 'm.acabada' : 'm.jugando');
+    const accion = resumen.mine
+      ? { etiqueta: texto(aMedias ? 'm.maq.retomar' : 'm.volver'), hacer: () => trebello.rooms.open(resumen.id) }
       : resumen.canJoin
         ? { etiqueta: texto('m.sentarse'), hacer: () => unirse({ id: resumen.id }) }
         : { etiqueta: texto('m.mirar'), hacer: () => unirse({ id: resumen.id }, { spectate: true }), suave: true };
     return el(
       'li',
-      { class: `mz-ficha ${sigue ? 'mz-sigue' : ''}`, style: conColor(resumen.game) },
+      { class: `mz-ficha ${aMedias ? 'mz-sigue' : ''}`, style: conColor(resumen.game) },
       portada(resumen.game),
       el('strong', {}, juego.name),
-      el('span', { class: 'mz-ficha-gente' }, puestosDe(resumen), el('span', {}, resumen.status === 'lobby' ? cuantos('m.libres', libres) : texto(resumen.status === 'finished' ? 'm.acabada' : 'm.jugando')), el('span', { class: 'mz-voz' }, nombres)),
-      el('button', { type: 'button', class: `mz-boton ${accion.suave ? '' : 'mz-primario'}`, 'aria-label': `${accion.etiqueta}: ${juego.name}, ${nombres}`, disabled: !sigue && !resumen.mine && (accion.suave ? resumen.canWatch === false : !permiso.play), onclick: () => { void entrarPlena(); void entrar(accion.hacer); } }, accion.etiqueta),
+      el('span', { class: 'mz-ficha-gente' }, puestosDe(resumen), el('span', {}, situacion), el('span', { class: 'mz-voz' }, nombres)),
+      el('button', { type: 'button', class: `mz-boton ${accion.suave ? '' : 'mz-primario'}`, 'aria-label': `${accion.etiqueta}: ${juego.name}, ${nombres}`, disabled: !resumen.mine && (accion.suave ? resumen.canWatch === false : !permiso.play), onclick: () => { void entrarPlena(); void entrar(accion.hacer); } }, accion.etiqueta),
     );
   }
 
@@ -318,8 +350,17 @@ const Mesa = (() => {
       ? el('button', { type: 'button', class: 'mz-boton mz-cristal mz-yo-chip', 'aria-label': texto('m.nombre.cambiar'), onclick: async () => { const antes = nombreInvitado; nombreInvitado = ''; if (!(await pedirNombre())) nombreInvitado = antes; quien.querySelector('span').textContent = nombreInvitado || texto('m.invitado'); } }, icono('persona', { tam: 18 }), el('span', {}, nombreInvitado || texto('m.invitado')))
       : null;
 
-    const seguir = el('ul', { class: 'mz-lista' });
-    const bloqueSeguir = el('section', { class: 'mz-pila', hidden: true }, el('h2', { class: 'mz-titulillo' }, texto('m.tuspartidas')), seguir);
+    const mesasAbiertas = () => vistas.mine.filter((resumen) => resumen.status !== 'finished');
+    const cuantasMias = el('b', { 'aria-hidden': 'true' });
+    let hojaMesas = null;
+    const abrirMesas = () => {
+      hojaMesas = verMisMesas(mesasAbiertas);
+      void hojaMesas.respuesta.then(() => {
+        hojaMesas = null;
+        if (botonMesas.hidden) Nucleo.enfocar(lista.querySelector('[aria-selected=true]'));
+      });
+    };
+    const botonMesas = el('button', { type: 'button', class: 'mz-boton mz-cristal mz-mismesas', hidden: true, onclick: abrirMesas }, icono('silla', { tam: 18 }), texto('m.mismesas'), cuantasMias);
     const rejilla = el('ul', { class: 'mz-rejilla' });
     const vivas = new Map();
     juegos.forEach((juego, i) => {
@@ -336,16 +377,18 @@ const Mesa = (() => {
       rejilla.append(el('li', {}, tarjeta));
       void Efectos.animar(tarjeta, [{ opacity: 0, translate: '0px 26px', rotate: `${i % 2 ? 4 : -4}deg` }, { opacity: 1, translate: '0px 0px', rotate: '0deg' }], { muelle: 'suave', retraso: 40 * i });
     });
-    paneles.juegos.append(bloqueSeguir, rejilla);
+    paneles.juegos.append(rejilla);
 
     const abiertas = el('div', { class: 'mz-pila' });
     const enJuego = el('div', { class: 'mz-pila' });
     paneles.mesas.append(abiertas, enJuego);
 
     const pintarVivas = () => {
-      const mias = vistas.mine.filter((resumen) => resumen.status !== 'finished');
-      seguir.replaceChildren(...mias.map((resumen) => fichaSala(resumen, { sigue: true })));
-      bloqueSeguir.hidden = !mias.length;
+      const mias = mesasAbiertas().length;
+      cuantasMias.textContent = String(mias);
+      botonMesas.setAttribute('aria-label', cuantos('m.mismesas.abiertas', mias));
+      botonMesas.hidden = !mias;
+      hojaMesas?.repasar();
       const libres = vistas.open.filter((resumen) => !resumen.mine);
       contador.textContent = String(libres.length);
       contador.hidden = !libres.length;
@@ -383,7 +426,7 @@ const Mesa = (() => {
         { class: 'mz-cartel', style: { '--j': ajustes.color ?? (ajustes.tema === 'baraja' ? '#1e6b57' : '#85502c') } },
         adorno,
         el('div', { class: 'mz-cartel-texto' }, el('h1', {}, ajustes.titulo || trebello.context.app?.name || ''), ajustes.lema ? el('p', {}, ajustes.lema) : null),
-        el('div', { class: 'mz-cartel-pie' }, el('div', { class: 'mz-codigo-entrada' }, codigo, el('button', { type: 'button', class: 'mz-boton mz-oro', onclick: irCodigo }, texto('m.entrar'))), quien, botonSonido('mz-redondo mz-cristal')),
+        el('div', { class: 'mz-cartel-pie' }, el('div', { class: 'mz-codigo-entrada' }, codigo, el('button', { type: 'button', class: 'mz-boton mz-oro', onclick: irCodigo }, texto('m.entrar'))), quien, botonMesas, botonSonido('mz-redondo mz-cristal')),
       ),
       permiso.play ? null : el('p', { class: 'mz-aviso' }, icono('ojo', { tam: 16 }), texto('m.solomirar')),
       lista,
@@ -396,6 +439,145 @@ const Mesa = (() => {
       quitar: () => paradas.forEach((parar) => parar?.()),
       vistas,
     };
+  }
+
+  const acompanada = (foto) => foto.seats.some((dato, i) => dato && i !== foto.me && !dato.bot && !dato.left);
+
+  function comoCerrar(foto) {
+    if (!seSienta(foto)) return { modo: 'salir', detalle: 'm.mismesas.salir.mirar' };
+    const juega = foto.status === 'playing';
+    return acompanada(foto) ? { modo: 'salir', detalle: juega ? 'm.mismesas.salir.partida' : 'm.mismesas.salir.espera' } : { modo: 'cerrar', detalle: juega ? 'm.maq.abandonar.d' : 'm.mismesas.cerrar.espera' };
+  }
+
+  function verMisMesas(dame) {
+    const vistas = new Map();
+    const cerradas = new Set();
+    const cerrando = new Set();
+    const lista = el('ul', { class: 'mz-lista' });
+    const nada = el('p', { class: 'mz-mirones-nadie', tabindex: '-1' }, texto('m.mismesas.nada'));
+    let viva = true;
+
+    const soltar = (id) => {
+      const vista = vistas.get(id);
+      vistas.delete(id);
+      vista?.parar?.();
+      return vista?.mesa ?? null;
+    };
+    const dejar = (mesa) => {
+      if (mesa && mesa !== sala) mesa.close();
+    };
+
+    async function mirarMesa(id) {
+      const vista = { mesa: null, parar: null };
+      vistas.set(id, vista);
+      try {
+        const mesa = await trebello.rooms.open(id);
+        if (!viva || vistas.get(id) !== vista) {
+          dejar(mesa);
+          return;
+        }
+        vista.mesa = mesa;
+        vista.parar = mesa.on('update', pintar);
+        pintar();
+      } catch {
+        return;
+      }
+    }
+
+    function situacion(resumen, foto) {
+      if (foto && !seSienta(foto)) return texto('m.mirando');
+      if (resumen.status === 'lobby') {
+        const libres = resumen.seats.filter((dato) => !dato).length;
+        return libres ? cuantos('m.libres', libres) : texto('m.mismesas.completa');
+      }
+      if (foto?.status !== 'playing') return texto('m.jugando');
+      if (foto.turn.includes(foto.me)) return texto('m.tetoca');
+      return foto.turn.length === 1 ? texto('m.turno', { nombre: foto.seats[foto.turn[0]].name }) : texto('m.jugando');
+    }
+
+    function conQuien(resumen, foto) {
+      const otros = foto ? foto.seats.filter((dato, i) => dato && i !== foto.me) : resumen.seats.filter(Boolean);
+      return otros.length ? texto('m.mismesas.con', { nombres: otros.map(nombreCon).join(', ') }) : texto('m.mismesas.sola');
+    }
+
+    async function preguntarCierre(resumen, avisado = null) {
+      const mesa = await trebello.rooms.open(resumen.id);
+      const { modo, detalle } = comoCerrar(mesa.snapshot);
+      if (detalle === avisado) return { mesa, modo };
+      const cual = el('strong', { style: { display: 'block' } }, `${juegoDe(resumen.game).name}. ${conQuien(resumen, mesa.snapshot)}.`);
+      const acepta = await confirmar({ titulo: texto(`m.mismesas.${modo}.titulo`), detalle: [cual, texto(detalle)], aceptar: texto(modo === 'salir' ? 'm.salir' : 'm.mismesas.cerrar.si'), peligro: true });
+      return acepta ? preguntarCierre(resumen, detalle) : null;
+    }
+
+    async function cerrarMesa(resumen) {
+      if (cerrando.has(resumen.id)) return;
+      cerrando.add(resumen.id);
+      try {
+        const respuesta = await preguntarCierre(resumen);
+        if (!respuesta) return;
+        const { mesa, modo } = respuesta;
+        const { code } = mesa.snapshot;
+        const lugar = dame().findIndex(({ id }) => id === resumen.id);
+        await mesa.leave();
+        if (hayMaquinas()) Maquinas.olvidarMesa(code);
+        soltar(resumen.id);
+        cerradas.add(resumen.id);
+        pintar();
+        anunciar(texto(modo === 'salir' ? 'm.cierre.left' : 'm.cierre.closed'));
+        const siguientes = lista.querySelectorAll('.mz-mia-cerrar');
+        Nucleo.enfocar(siguientes[Math.min(lugar, siguientes.length - 1)] ?? nada);
+      } catch (error) {
+        fallo(error);
+      } finally {
+        cerrando.delete(resumen.id);
+      }
+    }
+
+    function volver(resumen) {
+      soltar(resumen.id);
+      abierta.cerrar(null);
+      void entrarPlena();
+      void entrar(() => trebello.rooms.open(resumen.id));
+    }
+
+    function ficha(resumen) {
+      const foto = vistas.get(resumen.id)?.mesa?.snapshot;
+      const { name } = juegoDe(resumen.game);
+      const quien = conQuien(resumen, foto);
+      const toca = foto?.status === 'playing' && foto.turn.includes(foto.me);
+      const sale = foto ? comoCerrar(foto).modo === 'salir' : resumen.seats.filter((dato) => dato && !dato.bot).length > 1;
+      const boton = (accion, clase, rotulo, alPulsar) => el('button', { type: 'button', class: `mz-boton ${clase}`, data: { mesa: `${accion}-${resumen.id}` }, 'aria-label': `${rotulo}: ${name}, ${quien}`, onclick: alPulsar }, rotulo);
+      return el(
+        'li',
+        { class: 'mz-ficha mz-mia', style: conColor(resumen.game) },
+        portada(resumen.game),
+        el('strong', {}, name),
+        el('span', { class: 'mz-ficha-gente' }, el('span', { class: 'mz-mia-quien' }, quien), el('span', { class: `mz-aviso ${toca ? 'mz-mia-toca' : ''}` }, situacion(resumen, foto))),
+        el('div', { class: 'mz-dos' }, boton('volver', 'mz-primario', texto('m.volver'), () => volver(resumen)), boton('cerrar', 'mz-mia-cerrar', texto(sale ? 'm.mismesas.salir' : 'm.mismesas.cerrar'), () => void cerrarMesa(resumen))),
+      );
+    }
+
+    function pintar() {
+      const abiertas = dame().filter(({ id }) => !cerradas.has(id));
+      const enfocado = lista.contains(document.activeElement) ? document.activeElement.dataset.mesa : null;
+      for (const id of [...vistas.keys()]) if (!abiertas.some((resumen) => resumen.id === id)) dejar(soltar(id));
+      lista.replaceChildren(...abiertas.map(ficha));
+      lista.hidden = !abiertas.length;
+      nada.hidden = Boolean(abiertas.length);
+      if (enfocado) Nucleo.enfocar([...lista.querySelectorAll('button')].find((boton) => boton.dataset.mesa === enfocado) ?? lista.querySelector('button') ?? nada);
+      for (const { id } of abiertas) if (!vistas.has(id)) void mirarMesa(id);
+    }
+
+    const abierta = hoja({
+      titulo: texto('m.mismesas'),
+      contenido: [lista, nada],
+      alCerrar: () => {
+        viva = false;
+        for (const id of [...vistas.keys()]) dejar(soltar(id));
+      },
+    });
+    pintar();
+    return { ...abierta, repasar: pintar };
   }
 
   function segmentos(nombre, etiqueta, valores, elegido, alCambiar, ayuda) {
@@ -422,9 +604,9 @@ const Mesa = (() => {
   const opcionesDe = (id) => complementoDe(id).opciones ?? [];
   const valorDe = (opcion, valores) => (valores && valores[opcion.id] !== undefined ? valores[opcion.id] : typeof opcion.inicial === 'function' ? opcion.inicial(valores ?? {}) : opcion.inicial);
 
-  function configurador(juego, inicial, { asientos = true, minimo = 0 } = {}) {
-    const lista = juego.players?.length ? juego.players : Array.from({ length: juego.maxPlayers - juego.minPlayers + 1 }, (_nada, i) => juego.minPlayers + i);
-    const estado = { seats: inicial?.seats ?? lista[0], turnSeconds: inicial?.turnSeconds ?? juego.turnSeconds?.[0] ?? 0, visibility: inicial?.visibility ?? 'public', options: Object.fromEntries(opcionesDe(juego.id).map((opcion) => [opcion.id, valorDe(opcion, inicial?.options)])) };
+  function configurador(juego, inicial, { asientos = true, minimo = 0, maquina = null } = {}) {
+    const lista = maquina ? Maquinas.asientosDe(juego) : juego.players?.length ? juego.players : Array.from({ length: juego.maxPlayers - juego.minPlayers + 1 }, (_nada, i) => juego.minPlayers + i);
+    const estado = { seats: inicial?.seats ?? lista[0], turnSeconds: inicial?.turnSeconds ?? juego.turnSeconds?.[0] ?? 0, ...(maquina ? { pace: inicial.pace } : { visibility: inicial?.visibility ?? 'public' }), options: Object.fromEntries(opcionesDe(juego.id).map((opcion) => [opcion.id, valorDe(opcion, inicial?.options)])) };
     const nodo = el('div', { class: 'mz-pila', style: { gap: '1.15rem' } });
     const pintar = () => {
       const activa = document.activeElement?.name ? [document.activeElement.name, document.activeElement.value] : null;
@@ -435,10 +617,10 @@ const Mesa = (() => {
             .filter((opcion) => !opcion.si || opcion.si(estado.options, estado.seats))
             .map((opcion) => {
               const cambio = (valor) => { estado.options[opcion.id] = valor; pintar(); };
-              return opcion.tipo === 'interruptor' ? interruptor(opcion.etiqueta, estado.options[opcion.id], cambio, opcion.ayuda) : segmentos(`mz-o-${opcion.id}`, opcion.etiqueta, opcion.valores, estado.options[opcion.id], cambio, opcion.ayuda);
+              return opcion.tipo === 'interruptor' ? interruptor(opcion.etiqueta, estado.options[opcion.id], cambio, opcion.ayuda) : segmentos(`mz-o-${opcion.id}`, opcion.etiqueta, (maquina && estado.seats === 2 && opcion.contraMaquina) || opcion.valores, estado.options[opcion.id], cambio, opcion.ayuda);
             }),
           (juego.turnSeconds?.length ?? 0) > 1 ? segmentos('mz-tiempo', texto('m.tiempo'), juego.turnSeconds.map((n) => ({ valor: n, etiqueta: deTiempo(n) })), estado.turnSeconds, (valor) => { estado.turnSeconds = valor; }) : null,
-          segmentos('mz-visible', texto('m.quien'), [{ valor: 'public', etiqueta: texto('m.publica') }, { valor: 'private', etiqueta: texto('m.privada') }], estado.visibility, (valor) => { estado.visibility = valor; pintar(); }, texto(estado.visibility === 'public' ? 'm.publica.ayuda' : 'm.privada.ayuda')),
+          maquina ? segmentos('mz-ritmo', texto('m.maq.ritmo'), Maquinas.ritmos(), estado.pace, (valor) => { estado.pace = valor; }, texto('m.maq.limpia')) : segmentos('mz-visible', texto('m.quien'), [{ valor: 'public', etiqueta: texto('m.publica') }, { valor: 'private', etiqueta: texto('m.privada') }], estado.visibility, (valor) => { estado.visibility = valor; pintar(); }, texto(estado.visibility === 'public' ? 'm.publica.ayuda' : 'm.privada.ayuda')),
         ].filter(Boolean),
       );
       if (minimo) for (const boton of nodo.querySelectorAll('input[name=mz-asientos]')) boton.disabled = Number(boton.value) < minimo;
@@ -491,7 +673,31 @@ const Mesa = (() => {
       void entrar(accion);
     };
     const mesas = vistas.open.filter((resumen) => resumen.game === juego.id && !resumen.mine);
+    const conMaquina = permiso.play && nivelesDe(juego).length > 0;
+    const estado = conMaquina ? { nivel: Maquinas.nivelPara(juego.botLevels), ajuste: Maquinas.deInicio(juego) } : null;
+    const cerrarAlEntrar = (ficha) => {
+      ficha.querySelector('button').addEventListener('click', () => abierta.cerrar(null));
+      return ficha;
+    };
+    const aMedias = conMaquina ? vistas.mine.filter((resumen) => resumen.game === juego.id && resumen.status === 'playing' && resumen.seats.some(esMaquina) && resumen.seats.filter((dato) => dato && !dato.bot).length === 1) : [];
+    const contraMaquina = () => [
+      ...(aMedias.length ? [el('ul', { class: 'mz-lista' }, aMedias.map((resumen) => cerrarAlEntrar(fichaSala(resumen, { aMedias: true }))))] : []),
+      Maquinas.bloque({ juego, estado, deTiempo, conResultados: Boolean(trebello.context.collections?.[ajustes.resultados]), jugar: jugarContra, ajustar }),
+      el(
+        'section',
+        { class: 'mq-bloque', 'aria-label': texto('m.maq.personas') },
+        el('h3', {}, texto('m.maq.personas')),
+        el(
+          'div',
+          { class: 'mz-dos' },
+          el('button', { type: 'button', class: `mz-boton ${mesas.length ? 'mz-primario' : ''}`, onclick: () => irse(() => trebello.rooms.quick(conNombre({ game: juego.id }))) }, icono('rayo'), texto('m.rapida')),
+          el('button', { type: 'button', class: `mz-boton ${mesas.length ? 'mz-primario' : ''}`, onclick: crear }, icono('mas'), texto('m.crear')),
+          el('button', { type: 'button', class: 'mz-boton', onclick: () => verReglas(juego.id) }, icono('reglas'), texto('m.reglas')),
+        ),
+      ),
+    ];
     const inicio = () => {
+      cuerpo.classList.toggle('mq-con', conMaquina);
       cuerpo.replaceChildren(
         el(
           'div',
@@ -499,27 +705,44 @@ const Mesa = (() => {
           portada(juego.id),
           el('div', {}, el('p', {}, juego.description), el('div', { class: 'mz-datos' }, el('span', { class: 'mz-aviso' }, icono('gente', { tam: 15 }), cuantosJuegan(juego)), opcionesDe(juego.id).length ? el('span', { class: 'mz-aviso' }, icono('ajustes', { tam: 15 }), cuantos('m.opciones', opcionesDe(juego.id).length)) : null)),
         ),
-        el(
+        ...(conMaquina ? contraMaquina() : [el(
           'div',
           { class: 'mz-pila' },
           el('button', { type: 'button', class: 'mz-boton mz-primario mz-grande', 'data-foco': '', disabled: !permiso.play, onclick: () => irse(() => trebello.rooms.quick(conNombre({ game: juego.id }))) }, icono('rayo'), texto('m.rapida')),
           el('div', { class: 'mz-dos' }, el('button', { type: 'button', class: 'mz-boton', disabled: !permiso.play, onclick: crear }, icono('mas'), texto('m.crear')), el('button', { type: 'button', class: 'mz-boton', onclick: () => verReglas(juego.id) }, icono('reglas'), texto('m.reglas'))),
           el('small', { style: { color: 'var(--letra-2)' } }, texto('m.rapida.ayuda')),
-        ),
-        ...(mesas.length ? [el('h3', {}, texto('m.abiertas')), el('ul', { class: 'mz-lista' }, mesas.map((resumen) => { const ficha = fichaSala(resumen); ficha.querySelector('button').addEventListener('click', () => abierta.cerrar(null)); return ficha; }))] : []),
+        )]),
+        ...(mesas.length ? [el('h3', {}, texto('m.abiertas')), el('ul', { class: 'mz-lista' }, mesas.map((resumen) => cerrarAlEntrar(fichaSala(resumen))))] : []),
       );
     };
-    const crear = () => {
-      const panel = configurador(juego);
-      cuerpo.replaceChildren(
-        panel.nodo,
-        el('div', { class: 'mz-mando-filas' }, el('button', { type: 'button', class: 'mz-boton', 'aria-label': texto('m.atras'), style: { flex: '0 0 auto' }, onclick: inicio }, icono('volver')), el('button', { type: 'button', class: 'mz-boton mz-primario', onclick: () => irse(() => trebello.rooms.create(conNombre({ game: juego.id, ...panel.valor() }))) }, texto('m.crear.ya'))),
-      );
+    const alPanel = (panel, alVolver, principal) => {
+      cuerpo.classList.remove('mq-con');
+      cuerpo.replaceChildren(panel.nodo, el('div', { class: 'mz-mando-filas' }, el('button', { type: 'button', class: 'mz-boton', 'aria-label': texto('m.atras'), style: { flex: '0 0 auto' }, onclick: alVolver }, icono('volver')), principal));
       void Efectos.animar(cuerpo, [{ opacity: 0, translate: '26px 0px' }, { opacity: 1, translate: '0px 0px' }], { ms: 240 });
       cuerpo.querySelector('input')?.focus({ preventScroll: true });
     };
+    const crear = () => {
+      const panel = configurador(juego);
+      alPanel(panel, inicio, el('button', { type: 'button', class: 'mz-boton mz-primario', onclick: () => irse(() => trebello.rooms.create(conNombre({ game: juego.id, ...panel.valor() }))) }, texto('m.crear.ya')));
+    };
+    const ajustar = () => {
+      const panel = configurador(juego, estado.ajuste, { maquina: true });
+      const recoger = () => {
+        estado.ajuste = panel.valor();
+        Maquinas.apuntar({ ritmo: estado.ajuste.pace });
+      };
+      const volver = () => {
+        recoger();
+        inicio();
+        cuerpo.querySelector('.mq-datos button').focus({ preventScroll: true });
+      };
+      alPanel(panel, volver, Maquinas.botonJugar(texto('m.maq.jugar.ya'), () => {
+        recoger();
+        return jugarContra(Maquinas.peticion(juego, estado.nivel, estado.ajuste));
+      }));
+    };
     inicio();
-    abierta = hoja({ titulo: juego.name, contenido: cuerpo });
+    abierta = hoja({ titulo: juego.name, contenido: cuerpo, clase: conMaquina ? 'mq-ficha' : '' });
     poner(abierta.nodo, { style: conColor(juego.id) });
   }
 
@@ -634,6 +857,7 @@ const Mesa = (() => {
     codigoPuesto = null;
     codigosDeSala = new Set();
     ponerCodigo(nueva.snapshot);
+    recordarSiCaduca(nueva.snapshot);
     void Promise.resolve(trebello.ui.keepAwake?.(true)).catch(() => {});
     mostrarSala(nueva.snapshot);
   }
@@ -652,6 +876,12 @@ const Mesa = (() => {
     codigosDeSala.add(code);
     void Promise.resolve(trebello.nav.set({ query: { room: code } })).catch(() => {});
     if (cambia) anunciar(texto('m.codigo.nuevo', { codigo: code.split('').join(' ') }));
+  }
+
+  function recordarSiCaduca(foto) {
+    if (!foto.code || !hayMaquinas() || !permiso.guest) return;
+    if (Maquinas.hayMaquina(foto)) Maquinas.recordarMesa(foto);
+    else Maquinas.olvidarMesa(foto.code);
   }
 
   function dejarDeEscuchar() {
@@ -675,6 +905,7 @@ const Mesa = (() => {
   function alActualizar(foto, eventos) {
     desfase(foto);
     ponerCodigo(foto);
+    recordarSiCaduca(foto);
     hojaViva?.(foto);
     const estado = foto.status === 'lobby' ? 'lobby' : 'partida';
     if (pantalla?.estado !== estado || (estado === 'partida' && foto.status === 'playing' && pantalla.inicio && foto.startedAt && pantalla.inicio !== foto.startedAt)) {
@@ -696,16 +927,33 @@ const Mesa = (() => {
     cambiar(salon());
   }
 
+  const deInvitadosConMaquina = (foto) => hayMaquinas() && Maquinas.hayMaquina(foto) && foto.seats.every((dato) => !dato || dato.bot || dato.guest);
+
   function alCerrarse(motivo) {
+    const foto = sala.snapshot;
+    if (['removed', 'expired'].includes(motivo) && deInvitadosConMaquina(foto)) {
+      alSalon();
+      avisarCaducada({ code: foto.code, juego: foto.game, peticion: Maquinas.solo(foto) ? Maquinas.repetir(foto) : null });
+      return;
+    }
     const clave = `m.cierre.${motivo}`;
     trebello.ui.toast(texto(hay(clave) ? clave : 'm.cierre.general'), 'info');
     alSalon();
   }
 
+  function dejarParaLuego() {
+    trebello.ui.toast(texto(permiso.guest ? 'm.maq.luego.invitado' : 'm.maq.luego.hecho'), 'info');
+    alSalon();
+  }
+
+  const conTiempo = (foto) => foto.turnSeconds > 0 || Boolean(complementoDe(foto.game).reloj?.(foto.options));
+  const aSolas = (foto) => hayMaquinas() && Maquinas.solo(foto);
+
   async function abandonar(foto) {
     const juega = foto.status === 'playing' && foto.me !== null && foto.me !== undefined;
-    if (juega && !(await confirmar({ titulo: texto('m.abandonar'), detalle: texto('m.abandonar.detalle'), aceptar: texto('m.abandonar.si'), cancelar: texto('m.seguir'), peligro: true }))) return;
+    if (juega && !(await confirmar({ titulo: texto('m.abandonar'), detalle: texto(aSolas(foto) ? 'm.maq.abandonar.d' : 'm.abandonar.detalle'), aceptar: texto('m.abandonar.si'), cancelar: texto('m.seguir'), peligro: true }))) return;
     const actual = sala;
+    if (hayMaquinas()) Maquinas.olvidarMesa(foto.code);
     alSalon();
     try {
       await actual?.leave();
@@ -798,8 +1046,15 @@ const Mesa = (() => {
     if (conBando) nodo.dataset.bando = amigo ? 'mio' : 'suyo';
     const pintar = (nuevo, { turno = false } = {}) => {
       const nombre = nuevo?.name ?? texto('m.libre');
-      letras.textContent = nuevo ? nuevo.initials || iniciales(nombre) : '';
-      chapa.textContent = i === yo ? texto('m.tu') : nombre;
+      const maquina = pintaMaquina(nuevo);
+      nodo.classList.toggle('mz-maquina', maquina);
+      if (maquina) {
+        letras.replaceChildren(Maquinas.cara(nuevo));
+        chapa.replaceChildren(el('span', {}, nombre), Maquinas.barras(nuevo.bot.level));
+      } else {
+        letras.textContent = nuevo ? nuevo.initials || iniciales(nombre) : '';
+        chapa.textContent = i === yo ? texto('m.tu') : nombre;
+      }
       chapa.title = nombre;
       const perdido = Boolean(nuevo) && !nuevo.connected && !nuevo.left;
       nodo.classList.toggle('mz-ausente', perdido || Boolean(nuevo?.left));
@@ -807,7 +1062,7 @@ const Mesa = (() => {
       nodo.classList.toggle('mz-turno', turno);
       cara.querySelector('.mz-red')?.remove();
       if (perdido || nuevo?.left) cara.append(el('span', { class: 'mz-insignia mz-red' }, icono(nuevo.left ? 'salir' : 'sinred', { tam: 14 })));
-      estado.textContent = [i === yo ? nombre : '', conBando ? texto(amigo && i !== yo && bandoMio !== undefined ? 'm.tupareja' : 'm.equipo', { n: BANDOS[bando] }) : '', turno ? texto('m.suturno') : '', perdido ? texto('m.sinconexion') : '', nuevo?.left ? texto('m.sefue') : '', anfitrion ? texto('m.anfitrion') : ''].filter(Boolean).join(', ');
+      estado.textContent = [i === yo ? nombre : '', maquina ? Maquinas.voz(nuevo) : esMaquina(nuevo) ? texto('m.maq.una') : '', conBando ? texto(amigo && i !== yo && bandoMio !== undefined ? 'm.tupareja' : 'm.equipo', { n: BANDOS[bando] }) : '', turno ? texto('m.suturno') : '', perdido ? texto('m.sinconexion') : '', nuevo?.left ? texto('m.sefue') : '', anfitrion ? texto('m.anfitrion') : ''].filter(Boolean).join(', ');
       if (!turno) {
         segundos.hidden = true;
         nodo.classList.remove('mz-apura');
@@ -967,12 +1222,14 @@ const Mesa = (() => {
       contenido: el(
         'div',
         { class: 'mz-menu' },
+        aSolas(foto) ? el('p', { class: 'mq-linea' }, icono('maquina'), [texto('m.maq'), Maquinas.nivelComun(foto) && Maquinas.nombreNivel(Maquinas.nivelComun(foto))].filter(Boolean).join(', ')) : null,
         linea('reglas', texto('m.reglas'), () => verReglas(foto.game, fotoViva(foto))),
         foto.code ? linea('compartir', texto('m.invitar'), () => invitar(foto)) : null,
         foto.watchers?.length ? linea('ojo', cuantos('m.miran', foto.watchers.length), verMirones) : null,
         linea(Sonido.callado() ? 'sonido' : 'silencio', texto(Sonido.callado() ? 'm.sonido.poner' : 'm.sonido.quitar'), () => pantalla?.sonido?.click()),
         !plena && trebello.sdk?.has?.('ui.overlay') ? el('button', { type: 'button', onclick: () => { void entrarPlena(); abierta.cerrar(null); } }, icono('ampliar'), texto('m.pantalla')) : null,
         ...(foto.status === 'playing' && foto.me !== null ? (pantalla?.menu?.() ?? []) : []).map((extra) => linea(extra.icono, extra.etiqueta, extra.alPulsar)),
+        foto.status === 'playing' && aSolas(foto) && !conTiempo(foto) ? linea('reloj', texto('m.maq.luego'), dejarParaLuego) : null,
         linea('salir', texto(foto.status === 'playing' && foto.me !== null ? 'm.abandonar.si' : 'm.salir'), () => void abandonar(dame()), 'mz-rojo'),
       ),
     });
@@ -1069,6 +1326,53 @@ const Mesa = (() => {
     const mandaYo = () => foto.host === foto.me && soy();
     const pedir = (promesa) => promesa.catch(fallo);
     const llamar = (clave, i, valores) => (i === foto.me ? texto(`${clave}.tu`) : texto(clave, { nombre: foto.seats[i]?.name, ...valores }));
+    const niveles = nivelesDe(juego);
+    const enfocarSilla = (i) => {
+      const silla = ronda.querySelector(`[data-silla="${i}"]`);
+      Nucleo.enfocar(silla?.matches('button') ? silla : silla?.querySelector('.mz-coger'));
+    };
+
+    async function abrirSilla(i) {
+      const abierta = Maquinas.sentar({ silla: i, niveles });
+      poner(abierta.nodo, { style: conColor(foto.game) });
+      atenderHoja(abierta, (nueva) => (nueva.host !== nueva.me || nueva.seats[i]) && abierta.cerrar(null));
+      const elegido = await abierta.respuesta;
+      enfocarSilla(i);
+      if (!elegido || !sala) return;
+      Sonido.tocar('sentarse');
+      await pedir(elegido.aqui ? sala.sit(i) : sala.bot(i, elegido.nivel));
+    }
+
+    async function abrirMaquina(i) {
+      const { name } = foto.seats[i];
+      const abierta = Maquinas.cambiar({
+        dato: foto.seats[i],
+        niveles,
+        conMover: puedeCambiar(),
+        conQuitar: true,
+        alNivel: async (nivel) => {
+          try {
+            await sala.bot(i, nivel);
+            Maquinas.apuntar({ nivel });
+            anunciar(texto('m.maq.cambiado', { nombre: name, nivel: Maquinas.nombreNivel(nivel) }));
+          } catch (error) {
+            fallo(error);
+            if (esMaquina(foto.seats[i])) abierta.ponerNivel(foto.seats[i].bot.level);
+          }
+        },
+      });
+      poner(abierta.nodo, { style: conColor(foto.game) });
+      atenderHoja(abierta, (nueva) => {
+        const dato = nueva.seats[i];
+        if (nueva.host !== nueva.me || !esMaquina(dato) || dato.name !== name) abierta.cerrar(null);
+        else abierta.ponerNivel(dato.bot.level);
+      });
+      const elegido = await abierta.respuesta;
+      enfocarSilla(i);
+      if (elegido === 'mover') coger(i);
+      if (elegido === 'quitar') void pedir(sala.bot(i, null));
+    }
+
     const puedeCambiar = () => mandaYo() && typeof sala?.swap === 'function' && foto.seats.length > 1;
 
     function coger(i) {
@@ -1136,18 +1440,24 @@ const Mesa = (() => {
         const y = Math.sin(angulo).toFixed(3);
         const puesto = asiento(i, dato, { yo: foto.me, anfitrion: Boolean(dato) && foto.host === i, ...bandosDe(foto, i) });
         avatares.set(i, puesto);
-        const quieta = !dato && permiso.play && !(soy() && foto.seats[foto.me]?.ready);
+        const cede = esMaquina(dato) && !soy() && permiso.play && foto.seats.every(Boolean);
+        const mandaMaquina = mandaYo() && niveles.length > 0;
+        const quieta = (!dato || cede) && permiso.play && !(soy() && foto.seats[foto.me]?.ready);
         const espera = elegida !== null && elegida !== i;
-        const silla = el(dato || !(quieta || espera) ? 'div' : 'button', { class: `mz-silla ${dato ? '' : 'mz-libre'} ${elegida === i ? 'mz-elegida' : ''} ${espera ? 'mz-destino' : ''}`, style: { '--x': x, '--y': y }, data: { silla: i } }, puesto.nodo);
+        const silla = el((dato && !cede) || !(quieta || espera) ? 'div' : 'button', { class: `mz-silla ${dato ? '' : 'mz-libre'} ${elegida === i ? 'mz-elegida' : ''} ${espera ? 'mz-destino' : ''}`, style: { '--x': x, '--y': y }, data: { silla: i } }, puesto.nodo);
         sillas.push(silla);
-        if (!dato) {
-          puesto.cara.firstChild.replaceWith(icono('mas'));
+        if (!dato) puesto.cara.firstChild.replaceWith(icono('mas'));
+        if (!dato || cede) {
           if (silla.tagName === 'BUTTON') {
             silla.type = 'button';
-            silla.setAttribute('aria-label', texto(espera ? 'm.cambio.aqui' : 'm.sentarse.en', { n: i + 1 }));
+            silla.setAttribute('aria-label', cede ? texto('m.maq.ocupar', { nombre: dato.name }) : texto(espera ? 'm.cambio.aqui' : mandaMaquina ? 'm.maq.silla.abrir' : 'm.sentarse.en', { n: i + 1 }));
             silla.addEventListener('click', () => {
               if (espera) {
                 tocarSilla(i);
+                return;
+              }
+              if (mandaMaquina) {
+                void abrirSilla(i);
                 return;
               }
               Sonido.tocar('sentarse');
@@ -1156,8 +1466,11 @@ const Mesa = (() => {
           }
         }
         if (dato?.ready) puesto.cara.append(el('span', { class: 'mz-sello', role: 'img', 'aria-label': texto('m.listo') }, icono('visto', { tam: 16, grosor: 3.2 })));
-        if (dato && puedeCambiar()) silla.append(el('button', { type: 'button', class: 'mz-coger', 'aria-pressed': String(elegida === i), 'aria-label': llamar(espera ? 'm.cambio.con' : 'm.cambio.coger', i), onclick: () => tocarSilla(i) }));
-        if (dato && mandaYo() && i !== foto.me && elegida === null) silla.append(el('button', { type: 'button', class: 'mz-quitar', 'aria-label': texto('m.echar', { nombre: dato.name }), onclick: async () => { if (await confirmar({ titulo: texto('m.echar', { nombre: dato.name }), detalle: texto('m.echar.detalle'), aceptar: texto('m.echar.si'), peligro: true })) void pedir(sala.kick(i)); } }, el('i', {}, icono('cerrar', { tam: 14, grosor: 3 }))));
+        const suHoja = esMaquina(dato) && mandaMaquina && elegida === null;
+        if (suHoja) silla.append(el('button', { type: 'button', class: 'mz-coger', 'aria-label': Maquinas.etiqueta(dato), 'aria-haspopup': 'dialog', onclick: () => void abrirMaquina(i) }));
+        else if (dato && puedeCambiar()) silla.append(el('button', { type: 'button', class: 'mz-coger', 'aria-pressed': String(elegida === i), 'aria-label': llamar(espera ? 'm.cambio.con' : 'm.cambio.coger', i), onclick: () => tocarSilla(i) }));
+        if (suHoja) silla.append(el('button', { type: 'button', class: 'mz-quitar', 'aria-label': texto('m.maq.quitar.a', { nombre: dato.name }), onclick: () => void pedir(sala.bot(i, null)) }, el('i', {}, icono('cerrar', { tam: 14, grosor: 3 }))));
+        else if (dato && mandaYo() && i !== foto.me && elegida === null) silla.append(el('button', { type: 'button', class: 'mz-quitar', 'aria-label': texto('m.echar', { nombre: dato.name }), onclick: async () => { if (await confirmar({ titulo: texto('m.echar', { nombre: dato.name }), detalle: texto('m.echar.detalle'), aceptar: texto('m.echar.si'), peligro: true })) void pedir(sala.kick(i)); } }, el('i', {}, icono('cerrar', { tam: 14, grosor: 3 }))));
         ronda.append(silla);
         if (dato && de[i] === null) {
           Sonido.tocar('sentarse');
@@ -1192,6 +1505,8 @@ const Mesa = (() => {
         if (opcion.tipo === 'interruptor') return valor ? opcion.etiqueta : null;
         return `${opcion.etiqueta}: ${opcion.valores.find((uno) => uno.valor === valor)?.etiqueta ?? valor}`;
       }), deTiempo(foto.turnSeconds)].filter(Boolean);
+      const completa = mandaYo() && libres > 0 && niveles.length > 0;
+      const completar = (clase) => el('button', { type: 'button', class: `mz-boton ${clase}`, onclick: () => { Sonido.tocar('sentarse'); void pedir(sala.fill(Maquinas.nivelPara(niveles))); } }, icono('maquina'), texto('m.maq.completar'));
       const parejas = parejasDe(foto);
       const pista = elegida !== null ? llamar('m.cambio.elige', elegida) : parejas.length < 2 ? '' : puedeCambiar() ? texto('m.parejas.manda') : libres && !(soy() && foto.seats[foto.me]?.ready) ? texto('m.parejas.ayuda') : libres ? '' : texto('m.parejas.espera');
       const cuentan = trebello.context.collections?.[ajustes.resultados];
@@ -1199,13 +1514,16 @@ const Mesa = (() => {
         ...(parejas.length > 1 ? [el('ul', { class: 'mz-parejas' }, parejas.map((grupo) => el('li', { data: { bando: grupo.mio ? 'mio' : 'suyo' } }, el('b', {}, texto('m.equipo', { n: BANDOS[grupo.bando] })), grupo.gente.join(' + '))))] : []),
         ...(pista ? [el('p', { class: 'mz-parejas-nota' }, pista)] : []),
         el('div', { class: 'mz-condiciones' }, el('div', { class: 'mz-datos' }, el('span', { class: 'mz-aviso' }, icono(foto.visibility === 'private' ? 'candado' : 'mundo', { tam: 14 }), texto(foto.visibility === 'private' ? 'm.privada' : 'm.publica')), resumen.map((dato) => el('span', { class: 'mz-aviso' }, dato))), mandaYo() ? el('button', { type: 'button', class: 'mz-boton', 'aria-label': texto('m.cambiar.mesa'), title: texto('m.cambiar.mesa'), onclick: cambiarOpciones }, icono('ajustes', { tam: 17 }), texto('m.cambiar')) : null),
-        ...(cuentan && foto.seats.some((dato) => dato?.guest) ? [el('p', { class: 'mz-parejas-nota mz-nocuenta' }, texto('m.invitados.nocuenta'))] : []),
+        ...(cuentan && foto.seats.some((dato) => dato?.guest) ? [el('p', { class: 'mz-parejas-nota mz-nocuenta' }, texto('m.invitados.nocuenta'))] : cuentan && foto.seats.some(esMaquina) ? [el('p', { class: 'mz-parejas-nota mz-nocuenta' }, texto('m.maq.nocuenta.mesa'))] : []),
+        ...(completa && puedeEmpezar ? [completar('mz-completar')] : []),
         el(
           'div',
           { class: 'mz-mando-filas' },
           soy()
             ? mandaYo()
-              ? el('button', { type: 'button', class: 'mz-boton mz-primario mz-grande', disabled: !puedeEmpezar, onclick: () => { void entrarPlena(); void pedir(libres ? sala.configure({ seats: sentadas }).then(() => sala.start()) : sala.start()); } }, icono('jugar'), texto(libres && puedeEmpezar ? 'm.empezar.con' : 'm.empezar', { n: sentadas }))
+              ? completa && !puedeEmpezar
+                ? completar('mz-primario mz-grande mz-completar')
+                : el('button', { type: 'button', class: 'mz-boton mz-primario mz-grande', disabled: !puedeEmpezar, onclick: () => { void entrarPlena(); void pedir(libres ? sala.configure({ seats: sentadas }).then(() => sala.start()) : sala.start()); } }, icono('jugar'), texto(libres && puedeEmpezar ? 'm.empezar.con' : 'm.empezar', { n: sentadas }))
               : el('button', { type: 'button', class: `mz-boton mz-grande ${falta ? 'mz-primario' : ''}`, 'aria-pressed': String(!falta), onclick: () => { void entrarPlena(); Sonido.tocar('listo'); void pedir(sala.ready(falta)); } }, icono(falta ? 'visto' : 'repetir'), texto(falta ? 'm.listo' : 'm.nolisto'))
             : el('p', { class: 'mz-aviso', style: { flex: 1, 'justify-content': 'center' } }, icono('ojo', { tam: 16 }), texto(libres ? 'm.elige' : 'm.mirando')),
           gestos.nodo,
@@ -1311,6 +1629,7 @@ const Mesa = (() => {
     let total = 0;
     let ultimoTic = null;
     let activo = true;
+    let esperas = [];
 
     const api = {
       yo,
@@ -1439,6 +1758,9 @@ const Mesa = (() => {
         ultimoTic = null;
       }
       relojear();
+      const sinCompania = aSolas(foto) && !foto.spectators;
+      gestos.nodo.hidden = sinCompania;
+      conversacion.boton.hidden = sinCompania;
       const toca = api.meToca;
       const propio = complemento.estado?.(foto, api);
       const nombres = foto.turn.map((i) => foto.seats[i]?.name).filter(Boolean);
@@ -1448,9 +1770,27 @@ const Mesa = (() => {
         Sonido.tocar('turno');
         anunciar(texto('m.tetoca'), true);
         if (asientos > 2 || foto.turnSeconds) void Efectos.onda(avatares.get(yo).cara, { color: '#ffd668', tam: 130 });
-      } else if (!toca && nombres.length === 1 && jugando) anunciar(texto('m.turno', { nombre: nombres[0] }));
+      } else if (!toca && nombres.length === 1 && jugando && !esMaquina(foto.seats[foto.turn[0]])) anunciar(texto('m.turno', { nombre: nombres[0] }));
+      vigilarMaquina(jugando && !propio ? foto.turn : []);
       eraTurno = toca;
       raiz.dataset.asientos = String(asientos);
+    }
+
+    function saludar(i) {
+      if (i >= 0) setTimeout(() => activo && avatares.get(i).globo(Maquinas.saludo(foto, i)), 900);
+    }
+
+    function vigilarMaquina(turno) {
+      esperas.forEach(clearTimeout);
+      esperas = [];
+      const dato = turno.length === 1 ? foto.seats[turno[0]] : null;
+      if (!esMaquina(dato)) return;
+      const decir = (clave) => (barraSala.estado.textContent = texto(clave, { nombre: dato.name }));
+      esperas = [
+        setTimeout(() => decir('m.maq.piensa'), 900),
+        setTimeout(() => anunciar(texto('m.maq.piensa', { nombre: dato.name })), 4000),
+        setTimeout(() => anunciar(decir('m.maq.tarda')), 8000),
+      ];
     }
 
     function relojear() {
@@ -1492,11 +1832,50 @@ const Mesa = (() => {
       const mia = yo !== null && van.includes(yo);
       revancha.boton.disabled = mia;
       revancha.boton.lastChild.textContent = mia ? texto('m.revancha.espera') : texto('m.revancha');
+      pintarNiveles();
       const quienes = van.filter((i) => i !== yo).map((i) => foto.seats[i]?.name).filter(Boolean);
       const mensaje = quienes.length ? cuantos('m.revancha.quieren', quienes.length, { nombres: quienes.join(', ') }) : '';
       if (revancha.aviso.textContent !== mensaje) {
         revancha.aviso.textContent = mensaje;
         if (mensaje) anunciar(mensaje);
+      }
+    }
+
+    async function cambiarNivel(asientos) {
+      const antes = foto.seats[asientos[0]].bot.level;
+      const gano = foto.result?.winners.includes(yo) && !foto.result.draw;
+      const elegida = Maquinas.elegirNivel({ niveles: nivelesDe(juego), elegido: antes, gano });
+      document.querySelector('.mz-hoja:last-of-type')?.style.setProperty('--j', colorDe(foto.game));
+      const nivel = await elegida;
+      if (!nivel || nivel === antes) return;
+      try {
+        for (const i of asientos) await sala.bot(i, nivel);
+        Maquinas.apuntar({ nivel });
+        anunciar(asientos.map((i) => texto('m.maq.cambiado', { nombre: foto.seats[i].name, nivel: Maquinas.nombreNivel(nivel) })).join(' '));
+      } catch (error) {
+        fallo(error);
+      }
+    }
+
+    function pintarNiveles() {
+      const suyas = foto.seats.flatMap((dato, i) => (esMaquina(dato) ? [i] : []));
+      const manda = foto.host === yo && yo !== null && foto.status === 'finished' && nivelesDe(juego).length > 1;
+      const grupos = !manda || !suyas.length ? [] : aSolas(foto) && Maquinas.nivelComun(foto) ? [suyas] : suyas.map((i) => [i]);
+      const firma = JSON.stringify(grupos.map((grupo) => [grupo, foto.seats[grupo[0]].bot.level]));
+      if (revancha.niveles.dataset.firma === firma) return;
+      revancha.niveles.dataset.firma = firma;
+      const enfocado = revancha.niveles.contains(document.activeElement) ? [...revancha.niveles.children].indexOf(document.activeElement) : -1;
+      revancha.niveles.replaceChildren(
+        ...grupos.map((grupo) => {
+          const { name, bot } = foto.seats[grupo[0]];
+          const nivel = Maquinas.nombreNivel(bot.level);
+          return el('button', { type: 'button', class: 'mz-boton mq-nivel', onclick: () => void cambiarNivel(grupo) }, el('span', {}, grupos.length > 1 ? texto('m.maq.nivel.de', { nombre: name, nivel }) : texto('m.maq.nivel.es', { nivel })), el('span', {}, texto('m.cambiar')));
+        }),
+      );
+      if (enfocado >= 0) revancha.niveles.children[enfocado]?.focus({ preventScroll: true });
+      for (const i of suyas) {
+        const detalle = revancha.filas.get(i);
+        if (detalle) detalle.textContent = Maquinas.voz(foto.seats[i]);
       }
     }
 
@@ -1509,7 +1888,8 @@ const Mesa = (() => {
     const motivoPropio = (motivo) => (typeof motivo === 'function' ? motivo(foto) : motivo);
 
     async function mostrarFinal() {
-      if (!foto.seats.some((dato) => dato?.guest)) porContar = { sala: foto.id, juego: foto.game, fecha: foto.finishedAt };
+      if (cuentaPara(foto)) porContar = { sala: foto.id, juego: foto.game, fecha: foto.finishedAt };
+      if (hayMaquinas()) Maquinas.contar(foto);
       const fin = foto.result ?? { winners: [], draw: true, scores: null };
       const gano = yo !== null && fin.winners.includes(yo);
       const tono = fin.draw ? 'empate' : yo === null || gano ? 'gana' : 'pierde';
@@ -1520,23 +1900,33 @@ const Mesa = (() => {
       const motivo = fin.reason ? (motivoPropio(complemento.motivos?.[fin.reason]) ?? (hay(`m.motivo.${fin.reason}`) ? texto(`m.motivo.${fin.reason}`) : '')) : '';
       const orden = foto.seats.map((dato, i) => ({ dato, i, puntos: fin.scores?.[i] ?? null, gana: !fin.draw && fin.winners.includes(i) })).filter(({ dato }) => dato).sort((a, b) => Number(b.gana) - Number(a.gana) || (complemento.menosEsMejor ? (a.puntos ?? 0) - (b.puntos ?? 0) : (b.puntos ?? 0) - (a.puntos ?? 0)));
       const cifras = [];
+      const filas = new Map();
+      const quienEs = (dato, i) => {
+        if (!esMaquina(dato)) return el('span', {}, i === yo ? `${dato.name} (${texto('m.tu').toLowerCase()})` : dato.name);
+        const detalle = el('small', {}, pintaMaquina(dato) ? Maquinas.voz(dato) : texto('m.maq.una'));
+        filas.set(i, detalle);
+        return el('span', { class: 'mq-quien' }, el('span', {}, dato.name), detalle);
+      };
+      const rival = aSolas(foto) && asientos === 2 ? foto.seats[1 - yo] : null;
+      const despedida = rival && !fin.draw ? `${rival.name}: ${Maquinas.despedida(!gano)}` : '';
       const lista = el('ol', { class: 'mz-marcador' }, orden.map(({ dato, i, puntos, gana }) => {
         const cifra = el('b', {}, puntos === null ? '' : '0');
         if (puntos !== null) cifras.push([cifra, puntos]);
-        return el('li', { class: gana ? 'mz-campeon' : '' }, el('span', { class: 'mz-cara', style: { '--a': COLORES[i % COLORES.length] }, 'aria-hidden': 'true' }, dato.initials || iniciales(dato.name)), el('span', {}, i === yo ? `${dato.name} (${texto('m.tu').toLowerCase()})` : dato.name), puntos === null && gana ? icono('corona', { etiqueta: texto('m.ganadora') }) : cifra);
+        return el('li', { class: gana ? 'mz-campeon' : '' }, el('span', { class: 'mz-cara', style: { '--a': COLORES[i % COLORES.length] }, 'aria-hidden': 'true' }, pintaMaquina(dato) ? Maquinas.cara(dato) : dato.initials || iniciales(dato.name)), quienEs(dato, i), puntos === null && gana ? icono('corona', { etiqueta: texto('m.ganadora') }) : cifra);
       }));
       const avisoRevancha = el('p', { class: 'mz-final-motivo', role: 'status' });
       const boton = yo === null ? null : el('button', { type: 'button', class: 'mz-boton mz-oro mz-grande', onclick: () => sala.rematch().catch(fallo) }, icono('repetir'), document.createTextNode(texto('m.revancha')));
+      const niveles = el('div', { class: 'mq-niveles-final' });
       const caja = el(
         'div',
         { class: `mz-final-caja mz-${tono}` },
         trofeo(tono),
-        el('div', {}, el('h2', { id: 'mz-final-titulo', tabindex: '-1' }, titulo), motivo ? el('p', { class: 'mz-final-motivo', style: { 'margin-top': '.5rem' } }, motivo) : null),
+        el('div', {}, el('h2', { id: 'mz-final-titulo', tabindex: '-1' }, titulo), motivo ? el('p', { class: 'mz-final-motivo', style: { 'margin-top': '.5rem' } }, motivo) : null, despedida ? el('p', { class: 'mz-final-motivo mq-despedida' }, despedida) : null),
         lista,
-        el('div', { class: 'mz-final-botones' }, avisoRevancha, boton, el('div', { class: 'mz-dos' }, el('button', { type: 'button', class: 'mz-boton', onclick: () => void abandonar(foto) }, texto('m.alsalon')), el('button', { type: 'button', class: 'mz-boton', onclick: () => { finalMostrado.hidden = true; finalMostrado.style.display = 'none'; api.acciones([{ id: 'resultado', etiqueta: texto('m.verresultado'), icono: 'trofeo', primaria: true, alPulsar: () => { finalMostrado.hidden = false; finalMostrado.style.display = ''; api.acciones([]); } }]); } }, texto('m.vermesa')))),
+        el('div', { class: 'mz-final-botones' }, avisoRevancha, boton, niveles, el('div', { class: 'mz-dos' }, el('button', { type: 'button', class: 'mz-boton', onclick: () => void abandonar(foto) }, texto('m.alsalon')), el('button', { type: 'button', class: 'mz-boton', onclick: () => { finalMostrado.hidden = true; finalMostrado.style.display = 'none'; api.acciones([{ id: 'resultado', etiqueta: texto('m.verresultado'), icono: 'trofeo', primaria: true, alPulsar: () => { finalMostrado.hidden = false; finalMostrado.style.display = ''; api.acciones([]); } }]); } }, texto('m.vermesa')))),
       );
       finalMostrado = el('div', { class: 'mz-final', role: 'region', 'aria-labelledby': 'mz-final-titulo' }, caja);
-      revancha = boton ? { boton, aviso: avisoRevancha } : null;
+      revancha = boton ? { boton, aviso: avisoRevancha, niveles, filas } : null;
       pintarRevancha();
       api.acciones([]);
       nodo.append(finalMostrado);
@@ -1563,6 +1953,7 @@ const Mesa = (() => {
       alMontar() {
         void cola.meter(foto, primeros);
         if (yo !== null && foto.status === 'playing') setTimeout(barraSala.invitarPlena, 1400);
+        if (hayMaquinas() && foto.status === 'playing' && api.ahora() - foto.startedAt < 8000) saludar(foto.seats.findIndex(esMaquina));
       },
       alActualizar(nueva, eventos) {
         void cola.meter(nueva, eventos);
@@ -1577,6 +1968,7 @@ const Mesa = (() => {
       quitar() {
         activo = false;
         clearInterval(latido);
+        esperas.forEach(clearTimeout);
         cola.cerrar();
         Efectos.terminar();
         Efectos.ponerRitmo(1);
@@ -1594,6 +1986,7 @@ const Mesa = (() => {
   async function iniciar(opciones = {}) {
     ajustes = { ...ajustes, antihorario: (opciones.tema ?? 'baraja') === 'baraja', ...opciones };
     Nucleo.estilo('mz-estilo', `${Efectos.css}${MesaEstilos}${typeof Baraja === 'undefined' ? '' : Baraja.css}`);
+    if (hayMaquinas()) Nucleo.estilo('mq-estilo', Maquinas.css);
     raiz = el('div', { class: 'mz', data: { tema: ajustes.tema } });
     trebello.root.replaceChildren(raiz);
     if (!trebello.rooms) {
@@ -1610,6 +2003,7 @@ const Mesa = (() => {
     });
     await Promise.all([
       Sonido.recordar(),
+      hayMaquinas() ? Maquinas.recordar() : null,
       recordado('nombre').then((nombre) => (nombreInvitado = typeof nombre === 'string' ? nombre : '')),
       recordado('guias').then((vistas) => (guiasVistas = new Set(Array.isArray(vistas) ? vistas : []))),
       recordado('plena').then((veces) => (vecesPlena = Number(veces) || 0)),

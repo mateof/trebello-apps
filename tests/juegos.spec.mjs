@@ -27,7 +27,7 @@ function kit() {
 
 const pausa = (ms) => new Promise((listo) => setTimeout(listo, ms));
 
-test.describe('games kit', () => {
+test.describe('games kit', { tag: '@node' }, () => {
   const { Nucleo, Efectos, Baraja, Mesa, PortadasBaraja, PortadasTablero } = kit();
 
   test('the queue paints in order and drops stale snapshots', async () => {
@@ -145,7 +145,7 @@ test.describe('games kit', () => {
   });
 });
 
-test.describe('shared code', () => {
+test.describe('shared code', { tag: '@node' }, () => {
   const demo = loadApp('demo', 'shared/juegos');
 
   test('the three languages have the same texts and placeholders', () => {
@@ -182,7 +182,7 @@ test.describe('shared code', () => {
   });
 });
 
-test.describe('simulated rooms', () => {
+test.describe('simulated rooms', { tag: '@node' }, () => {
   const app = cargar('demo');
   const montar = () => {
     const avisos = [];
@@ -297,7 +297,7 @@ test.describe('simulated rooms', () => {
   });
 });
 
-test.describe('contract with Trebello', () => {
+test.describe('contract with Trebello', { tag: '@node' }, () => {
   const sala = { id: 'sala1' };
   const muestras = {
     'records.aggregate': [
@@ -307,13 +307,14 @@ test.describe('contract with Trebello', () => {
     ],
     'records.list': [{}, { limit: 500, order: '-fecha' }, { limit: 501 }, { limit: 1.5 }, { fields: [] }, { fields: ['nombre'] }, { cursor: null }, { order: 'x'.repeat(201) }, { groupBy: ['juego'] }],
     'rooms.list': [{}, { game: 'mus', scope: 'mine' }, { scope: 'finished' }, { game: '1mus' }, { limit: 3 }],
-    'rooms.create': [{ game: 'mus', seats: 4, visibility: 'public' }, { game: 'mus', visibility: 'public' }, { game: 'mus', seats: 4 }, { game: 'mus', seats: 13, visibility: 'public' }, { game: 'mus', seats: 4, visibility: 'link' }, { game: 'mus', seats: 4, visibility: 'private', name: ' ' }, { game: 'mus', seats: 4, visibility: 'private', name: 'x'.repeat(41) }, { game: 'mus', seats: 4, visibility: 'private', options: { a: 'x'.repeat(9000) } }, { game: 'mus', seats: 4, visibility: 'private', turnSeconds: 604801 }],
+    'rooms.create': [{ game: 'mus', seats: 4, visibility: 'public' }, { game: 'mus', visibility: 'public' }, { game: 'mus', seats: 4 }, { game: 'mus', seats: 13, visibility: 'public' }, { game: 'mus', seats: 4, visibility: 'link' }, { game: 'mus', seats: 4, visibility: 'private', name: ' ' }, { game: 'mus', seats: 4, visibility: 'private', name: 'x'.repeat(41) }, { game: 'mus', seats: 4, visibility: 'private', options: { a: 'x'.repeat(9000) } }, { game: 'mus', seats: 4, visibility: 'private', turnSeconds: 604801 }, { game: 'mus', seats: 4, visibility: 'private', bots: [{ seat: 1, level: 'hard' }, { seat: 2, level: 'easy', name: 'Bip' }], pace: 'fast', start: true }, { game: 'mus', seats: 4, visibility: 'private', bots: [{ seat: 12, level: 'hard' }] }, { game: 'mus', seats: 4, visibility: 'private', bots: [{ seat: 1, level: 'hero' }] }, { game: 'mus', seats: 4, visibility: 'private', bots: Array(12).fill({ seat: 1, level: 'easy' }) }, { game: 'mus', seats: 4, visibility: 'private', pace: 'slow' }, { game: 'mus', seats: 4, visibility: 'private', start: 'yes' }],
     'rooms.quick': [{ game: 'mus' }, { game: 'mus', seats: 2, name: 'Ana' }, { seats: 2 }, { game: 'mus', options: {} }],
     'rooms.join': [{ id: 'sala1' }, { code: 'abc-234' }, { code: 'ABC 234', spectate: true, name: 'Ana' }, { code: 'ABC10O' }, { code: 'ABC' }, {}, { id: 'sala1', code: 'ABC234' }, { id: 'sala 1' }, { id: 'sala1', watch: true }],
     'rooms.invite': ['ABC234', 'abc-234', 'ABC10O', '', 'ABC234ABC234ABC234ABC'],
     'rooms.command': [
       { do: 'act', action: { type: 'draw' } }, { do: 'act' }, { do: 'act', action: 'x'.repeat(9000) }, { do: 'ready', ready: true }, { do: 'ready' }, { do: 'sit', seat: 11 }, { do: 'sit', seat: 12 }, { do: 'configure' }, { do: 'configure', seats: 0 }, { do: 'configure', visibility: 'private', options: {} }, { do: 'start', now: true },
       { do: 'kick', seat: 1 }, { do: 'kick', watcher: 'abcdefghij' }, { do: 'kick', watcher: 'abc' }, { do: 'kick' }, { do: 'kick', seat: 1, watcher: 'abcdefghij' }, { do: 'swap', a: 0, b: 1 }, { do: 'swap', a: 0 }, { do: 'rematch' }, { do: 'react', key: 'fire' }, { do: 'react', key: 'boom' }, { do: 'say', text: 'hola' }, { do: 'say', text: ' ' }, { do: 'say', text: 'x'.repeat(201) }, { do: 'leave' }, { do: 'close' },
+      { do: 'bot', seat: 1, level: 'expert' }, { do: 'bot', seat: 1, level: null }, { do: 'bot', seat: 1, level: 'easy', name: 'Bip' }, { do: 'bot', seat: 1 }, { do: 'bot', seat: 12, level: 'easy' }, { do: 'bot', seat: 1, level: 'hero' }, { do: 'fill', level: 'normal' }, { do: 'fill' }, { do: 'fill', level: null }, { do: 'configure', pace: 'calm' }, { do: 'configure', pace: 'slow' },
     ],
   };
 
@@ -369,7 +370,7 @@ test.describe('contract with Trebello', () => {
   });
 });
 
-test.describe('bots', () => {
+test.describe('bots', { tag: '@node' }, () => {
   for (const nombre of ['baraja', 'tablero']) {
     test(`they always find a legal move in ${nombre}`, () => {
       const { reglas, definicion } = cargar(nombre);

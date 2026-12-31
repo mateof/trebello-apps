@@ -1,0 +1,9 @@
+[
+  { "juego": "cuatro", "partidas": 60 },
+  { "juego": "reversi", "partidas": 40 },
+  { "juego": "molino", "partidas": 40 },
+  { "juego": "damas", "partidas": 30 },
+  { "juego": "damas", "opciones": { "variant": "inglesa" }, "partidas": 30 },
+  { "juego": "damas", "opciones": { "variant": "internacional" }, "partidas": 20 },
+  { "juego": "ajedrez", "niveles": ["easy", "normal", "hard"], "partidas": 20 }
+]

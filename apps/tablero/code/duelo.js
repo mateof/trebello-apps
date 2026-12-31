@@ -33,8 +33,8 @@ const Duelo = (() => {
 @container (max-width:460px) and (min-aspect-ratio:11/10){.du-tira{flex-wrap:wrap;justify-content:center;padding:4px}}
 `);
 
-  async function rendirse({ confirmar, texto, actuar }) {
-    if (await confirmar({ titulo: texto('duelo.rendirse.titulo'), detalle: texto('duelo.rendirse.detalle'), aceptar: texto('duelo.rendirse'), peligro: true })) await actuar({ type: 'resign' });
+  async function rendirse({ confirmar, texto, actuar, foto, yo }) {
+    if (await confirmar({ titulo: texto('duelo.rendirse.titulo'), detalle: texto(foto.seats[1 - yo]?.bot ? 'duelo.rendirse.maquina' : 'duelo.rendirse.detalle'), aceptar: texto('duelo.rendirse'), peligro: true })) await actuar({ type: 'resign' });
   }
 
   const menuRendirse = (api) => [{
@@ -183,6 +183,7 @@ const Duelo = (() => {
     tipo: 'eleccion',
     etiqueta: T[clave],
     valores: [{ valor: 'random', etiqueta: T['duelo.azar'] }, { valor: 'seat0', etiqueta: T['duelo.asiento1'] }, { valor: 'seat1', etiqueta: T['duelo.asiento2'] }],
+    contraMaquina: [{ valor: 'random', etiqueta: T['duelo.azar'] }, { valor: 'seat0', etiqueta: T['duelo.tu'] }, { valor: 'seat1', etiqueta: T['duelo.maquina'] }],
     inicial: 'random',
   });
 

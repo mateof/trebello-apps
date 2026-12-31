@@ -492,6 +492,7 @@ ${[...'KQRBNPkqrbnp'].map((letra) => `.ax-f-${letra === letra.toLowerCase() ? 'n
       },
       Duelo.empieza('ajedrez.blancas'),
     ],
+    reloj: ({ clock }) => clock !== 'none',
     motivos: { ...Duelo.motivos, ...Object.fromEntries(['checkmate', 'stalemate', 'fifty_moves', 'insufficient_material', 'timeout_draw'].map((motivo) => [motivo, T[`ajedrez.motivo.${motivo}`]])) },
     errores: { in_check: T['ajedrez.error.jaque'], promotion_required: T['ajedrez.promocion'] },
     estado(foto, api) {

@@ -95,6 +95,7 @@
         "portadas-tablero",
         "mesa-estilos",
         "guia",
+        "maquinas",
         "mesa",
         "duelo",
         "juego-ajedrez",
@@ -164,7 +165,20 @@
           60,
           120
         ],
-        "spectators": true
+        "spectators": true,
+        "bots": {
+          "engine": 1,
+          "module": "rival-ajedrez",
+          "include": [
+            "rival-comun"
+          ],
+          "levels": [
+            "easy",
+            "normal",
+            "hard",
+            "expert"
+          ]
+        }
       },
       {
         "id": "damas",
@@ -183,7 +197,20 @@
           60,
           120
         ],
-        "spectators": true
+        "spectators": true,
+        "bots": {
+          "engine": 1,
+          "module": "rival-damas",
+          "include": [
+            "rival-comun"
+          ],
+          "levels": [
+            "easy",
+            "normal",
+            "hard",
+            "expert"
+          ]
+        }
       },
       {
         "id": "flota",
@@ -221,7 +248,20 @@
           60,
           120
         ],
-        "spectators": true
+        "spectators": true,
+        "bots": {
+          "engine": 1,
+          "module": "rival-cuatro",
+          "include": [
+            "rival-comun"
+          ],
+          "levels": [
+            "easy",
+            "normal",
+            "hard",
+            "expert"
+          ]
+        }
       },
       {
         "id": "reversi",
@@ -240,7 +280,20 @@
           60,
           120
         ],
-        "spectators": true
+        "spectators": true,
+        "bots": {
+          "engine": 1,
+          "module": "rival-reversi",
+          "include": [
+            "rival-comun"
+          ],
+          "levels": [
+            "easy",
+            "normal",
+            "hard",
+            "expert"
+          ]
+        }
       },
       {
         "id": "parchis",
@@ -335,7 +388,20 @@
           60,
           120
         ],
-        "spectators": true
+        "spectators": true,
+        "bots": {
+          "engine": 1,
+          "module": "rival-molino",
+          "include": [
+            "rival-comun"
+          ],
+          "levels": [
+            "easy",
+            "normal",
+            "hard",
+            "expert"
+          ]
+        }
       }
     ],
     "results": {
@@ -407,6 +473,11 @@
       "name": "guia",
       "file": "shared:juegos/guia.js",
       "strings": "guia."
+    },
+    {
+      "id": "maquinas",
+      "name": "maquinas",
+      "file": "shared:juegos/maquinas.js"
     },
     {
       "id": "mesa",
@@ -532,6 +603,36 @@
       "id": "reglas-molino",
       "name": "reglas-molino",
       "file": "code/reglas-molino.js"
+    },
+    {
+      "id": "rival-comun",
+      "name": "rival-comun",
+      "file": "code/rival-comun.js"
+    },
+    {
+      "id": "rival-cuatro",
+      "name": "rival-cuatro",
+      "file": "code/rival-cuatro.js"
+    },
+    {
+      "id": "rival-reversi",
+      "name": "rival-reversi",
+      "file": "code/rival-reversi.js"
+    },
+    {
+      "id": "rival-molino",
+      "name": "rival-molino",
+      "file": "code/rival-molino.js"
+    },
+    {
+      "id": "rival-damas",
+      "name": "rival-damas",
+      "file": "code/rival-damas.js"
+    },
+    {
+      "id": "rival-ajedrez",
+      "name": "rival-ajedrez",
+      "file": "code/rival-ajedrez.js"
     }
   ]
 }

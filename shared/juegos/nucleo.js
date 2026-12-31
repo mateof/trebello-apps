@@ -89,6 +89,7 @@ const Nucleo = (() => {
     silla: '<path d="M7.5 4v9.5h9V4"/><path d="M7.5 13.5V20"/><path d="M16.5 13.5V20"/><path d="M7.5 7.5h9"/>',
     idea: '<path d="M9.5 17.5h5"/><path d="M10.5 20.5h3"/><path d="M9.5 17.5c0-2.5-3-3.8-3-7.5a5.5 5.5 0 0 1 11 0c0 3.7-3 5-3 7.5"/>',
     mazo: '<path d="m12 3 9 4.8-9 4.8-9-4.8zM3 12.3l9 4.8 9-4.8M3 16.8l9 4.8 9-4.8"/>',
+    maquina: '<rect x="4.5" y="8" width="15" height="11.5" rx="3.5"/><path d="M12 8V4.5"/><path d="M9 13v.5"/><path d="M15 13v.5"/><path d="M10 16.5h4"/><path d="M2.5 12.5v3"/><path d="M21.5 12.5v3"/>',
     pausa: '<path d="M8.5 6v12"/><path d="M15.5 6v12"/>',
     puntos: '<path d="M5.5 12h.01"/><path d="M12 12h.01"/><path d="M18.5 12h.01"/>',
   };

@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { botsProblems } from './bots.mjs';
 import { imageInfo } from './images.mjs';
 import { APP_ID, appIds, CATEGORIES, COLORS, DEFINITION_BYTES, ICON, LOCALES, loadApp, MODULE_BYTES, MODULE_COUNT, modulePath, moduleSource, placeholders, readJson, SCREENSHOT_BYTES, SCREENSHOT_NAME, SCREENSHOTS_PER_LOCALE, screenshotsOf, SEMVER, sharedPaths, sharedTexts, TOTAL_CODE_BYTES, translate, uiTexts } from './source.mjs';
 
@@ -33,6 +34,8 @@ if (process.env.TREBELLO_DIR) {
   if (!existsSync(entry)) fail('TREBELLO_DIR', `build the shared package first (${entry} is missing)`);
   else deep = await import(pathToFileURL(entry).href);
 }
+
+for (const problem of await botsProblems()) fail('tools/bots', problem);
 
 for (const id of appIds()) {
   const where = `apps/${id}`;
