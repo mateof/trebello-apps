@@ -1,1 +1,11 @@
-{ "b.pendiente": "-" }
+{
+  "b.colores.cuatro": "Four-colour suits",
+  "b.colores.dos": "Red and black suits",
+  "b.corazones": "hearts",
+  "b.diamantes": "diamonds",
+  "b.f11": "Jack",
+  "b.f12": "Queen",
+  "b.f13": "King",
+  "b.picas": "spades",
+  "b.treboles": "clubs"
+}
