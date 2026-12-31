@@ -85,7 +85,7 @@
   const leerCajon = () => Object.fromEntries(Object.keys(localStorage).filter((clave) => clave.startsWith(cajon)).map((clave) => [clave.slice(cajon.length), JSON.parse(localStorage.getItem(clave))]));
   let prefsLeidas = sinPrefs ? {} : leerCajon();
   const negar = () => {
-    throw Object.assign(new Error('forbidden'), { code: 'forbidden' });
+    throw Object.assign(new Error('forbidden'), { code: 'forbidden', status: 403 });
   };
   let nav = { view: arranque.vista, path: '', query: datos.get('room') ? { room: datos.get('room') } : {}, focus: null };
   const relativo = (ms) => {

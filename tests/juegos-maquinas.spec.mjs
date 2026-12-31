@@ -419,6 +419,48 @@ test.describe('playing the computer', () => {
     await expect(tercero.locator('.mq-historial')).toHaveText('En Normal: has ganado 1 de 2');
   });
 
+  const estropear = (page, error, veces) => page.frames().at(-1).evaluate(([fallo, tope]) => {
+    window.intentos = 0;
+    const { set } = window.trebello.prefs;
+    window.trebello.prefs.set = async (clave, valor) => {
+      if (!clave.startsWith('maquinas')) return set(clave, valor);
+      window.intentos += 1;
+      if (window.intentos <= tope) throw Object.assign(new Error(fallo.code), fallo);
+      return set(clave, valor);
+    };
+  }, [error, veces]);
+
+  test('one failure of prefs loses only that change and the next game counts', async ({ page }) => {
+    const marco = await abrir(page);
+    const sala = await jugar(marco);
+    await estropear(page, { code: 'network_error' }, 1);
+    await acabar(marco, sala, [1]);
+    await boton(marco, ES['m.revancha']).click();
+    await expect(marco.locator('.mz-final')).toHaveCount(0);
+    await acabar(marco, sala);
+    await boton(marco, ES['m.alsalon']).click();
+    await marco.locator('[data-juego=saltarana]').first().click();
+    await expect(marco.locator('.mq-historial')).toHaveText('En Normal: has ganado 1 de 1');
+  });
+
+  test('without permission to save it tries once, shows no error and keeps the history hidden', async ({ page }) => {
+    const marco = await abrir(page);
+    await marco.locator('[data-juego=saltarana]').first().click();
+    await estropear(page, { code: 'participants_only', status: 403 }, 1000);
+    await marco.locator('.mz-segmento', { hasText: ES['m.maq.hard'] }).click();
+    await marco.locator('.mq-jugar').click();
+    await marco.locator('.mz-partida').waitFor();
+    await acabar(marco, ultima());
+    await boton(marco, ES['m.revancha']).click();
+    await expect(marco.locator('.mz-final')).toHaveCount(0);
+    await acabar(marco, ultima());
+    await boton(marco, ES['m.alsalon']).click();
+    await marco.locator('[data-juego=saltarana]').first().click();
+    await expect(marco.locator('.mq-historial')).toBeHidden();
+    await expect(marco.getByRole('alert')).toHaveText('');
+    expect(await page.frames().at(-1).evaluate(() => window.intentos)).toBe(1);
+  });
+
   test('a game left for later waits in My tables from any tab and in the sheet of its game', async ({ page }) => {
     const marco = await abrir(page);
     await expect(marco.locator('.mz-mismesas')).toBeHidden();
@@ -513,6 +555,39 @@ test.describe('playing the computer', () => {
     await marco.locator('.mz-mia-cerrar').click();
     await boton(marco, ES['m.salir']).click();
     await expect.poll(() => sala.seats[0].left).toBe(true);
+  });
+
+  test('two taps on close with a slow network open one question, and cancelling or failing lets you try again', async ({ page }) => {
+    const marco = await abrir(page);
+    banco.salas.crear('p1', { game: 'saltarana', seats: 2 });
+    await marco.locator('.mz-mismesas').click();
+    await expect(marco.locator('.mz-mia')).toContainText(ES['m.mismesas.sola']);
+    await page.waitForTimeout(500);
+    await page.frames().at(-1).evaluate(() => {
+      const { open } = window.trebello.rooms;
+      window.trebello.rooms.open = async (id) => {
+        await new Promise((listo) => setTimeout(listo, 400));
+        return open(id);
+      };
+    });
+    const cerrar = marco.locator('.mz-mia-cerrar');
+    const avisos = marco.locator('.mz-hoja', { hasText: ES['m.mismesas.cerrar.titulo'] });
+    await cerrar.evaluate((uno) => {
+      uno.click();
+      uno.click();
+    });
+    await expect(avisos).toHaveCount(1);
+    await page.waitForTimeout(600);
+    await expect(avisos).toHaveCount(1);
+    await boton(marco, ES['m.cancelar']).click();
+    await expect(avisos).toHaveCount(0);
+    banco.corte = new Set(['open']);
+    await cerrar.click();
+    await expect(marco.getByRole('alert')).toContainText(ES['m.error.general']);
+    banco.corte = null;
+    await cerrar.click();
+    await boton(marco, ES['m.mismesas.cerrar.si']).click();
+    await expect(marco.getByText(ES['m.mismesas.nada'])).toBeVisible();
   });
 
   for (const idioma of ['es', 'gl', 'en']) {
@@ -656,6 +731,57 @@ test.describe('playing the computer', () => {
     banco.salas.clausurar(ultima(), 'removed');
     await pestana.goto(`${base}/jugador?${new URLSearchParams({ persona: 'p1', invitado: 'todos', maquinas: 1, vista: 'cartas', room: code })}`);
     await otraPartida(page.frameLocator('iframe').first(), id);
+  });
+
+  const apunte = (page) => page.frames().at(-1).evaluate(() => JSON.parse(localStorage.getItem('banco.p1.maquinas'))?.mesa ?? null);
+  const invitadoConMaquina = async (page) => {
+    const marco = await abrir(page, { invitado: 'todos', vista: 'cartas' });
+    banco.salas.persona('p1', { name: 'Lola' });
+    const sala = banco.salas.crear('p1', { game: 'cartaalta', seats: 3, bots: [{ seat: 1, level: 'easy' }] });
+    await marco.locator('.mz-mismesas').click();
+    await marco.locator('.mz-mia .mz-primario').click();
+    await marco.locator('#mz-nombre').fill('Lola');
+    await boton(marco, ES['m.nombre.seguir']).click();
+    await marco.locator('.mz-clave').waitFor();
+    await expect.poll(() => apunte(page)).toMatchObject({ code: sala.code });
+    return { marco, sala };
+  };
+
+  test('a guest who removes the machine to play with people is not told later that the computer closed the table', async ({ page }) => {
+    const { sala } = await invitadoConMaquina(page);
+    banco.salas.maquina(sala, 'p1', { seat: 1, level: null });
+    await expect.poll(() => apunte(page)).toBeNull();
+  });
+
+  test('a guest who leaves from My tables forgets that table and only that one', async ({ page }) => {
+    const { marco, sala } = await invitadoConMaquina(page);
+    const otra = banco.salas.crear('p1', { game: 'cartaalta', seats: 2 });
+    await page.frames().at(-1).goto(`${base}/jugador?${new URLSearchParams({ persona: 'p1', invitado: 'todos', maquinas: 1, vista: 'cartas' })}`);
+    await marco.locator('.mz-mismesas').click();
+    const fila = (texto) => marco.locator('.mz-mia', { hasText: texto });
+    await fila(ES['m.mismesas.sola']).locator('.mz-mia-cerrar').click();
+    await boton(marco, ES['m.mismesas.cerrar.si']).click();
+    await expect(marco.locator('.mz-mia')).toHaveCount(1);
+    expect(banco.salas.salas.has(otra.id)).toBe(false);
+    await page.waitForTimeout(300);
+    expect(await apunte(page)).toMatchObject({ code: sala.code });
+    await marco.locator('.mz-mia-cerrar').click();
+    await boton(marco, ES['m.mismesas.cerrar.si']).last().click();
+    await expect(marco.getByText(ES['m.mismesas.nada'])).toBeVisible();
+    await expect.poll(() => apunte(page)).toBeNull();
+  });
+
+  test('a guest who leaves a table with people keeps the note of another one against the computer', async ({ page }) => {
+    const { marco, sala } = await invitadoConMaquina(page);
+    const otra = banco.salas.crear('p2', { game: 'cartaalta', seats: 3 });
+    banco.salas.unirse('p1', { code: otra.code });
+    await page.frames().at(-1).goto(`${base}/jugador?${new URLSearchParams({ persona: 'p1', invitado: 'todos', maquinas: 1, vista: 'cartas', room: otra.code })}`);
+    await marco.locator('.mz-clave').waitFor();
+    await boton(marco, ES['m.menu']).click();
+    await boton(marco, ES['m.salir']).click();
+    await marco.locator('.mz-salon').waitFor();
+    await page.waitForTimeout(300);
+    expect(await apunte(page)).toMatchObject({ code: sala.code });
   });
 
   test('duels say you and the computer instead of seat numbers', async ({ page }) => {

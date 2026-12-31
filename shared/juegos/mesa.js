@@ -213,8 +213,8 @@ const Mesa = (() => {
     return Boolean(perdida);
   }
 
-  function avisarCaducada({ juego, peticion }) {
-    Maquinas.olvidarMesa();
+  function avisarCaducada({ code, juego, peticion }) {
+    Maquinas.olvidarMesa(code);
     Maquinas.caducada({ color: colorDe(juego), otra: peticion && permiso.play ? () => jugarContra(peticion) : null });
   }
 
@@ -452,6 +452,7 @@ const Mesa = (() => {
   function verMisMesas(dame) {
     const vistas = new Map();
     const cerradas = new Set();
+    const cerrando = new Set();
     const lista = el('ul', { class: 'mz-lista' });
     const nada = el('p', { class: 'mz-mirones-nadie', tabindex: '-1' }, texto('m.mismesas.nada'));
     let viva = true;
@@ -509,12 +510,16 @@ const Mesa = (() => {
     }
 
     async function cerrarMesa(resumen) {
+      if (cerrando.has(resumen.id)) return;
+      cerrando.add(resumen.id);
       try {
         const respuesta = await preguntarCierre(resumen);
         if (!respuesta) return;
         const { mesa, modo } = respuesta;
+        const { code } = mesa.snapshot;
         const lugar = dame().findIndex(({ id }) => id === resumen.id);
         await mesa.leave();
+        if (hayMaquinas()) Maquinas.olvidarMesa(code);
         soltar(resumen.id);
         cerradas.add(resumen.id);
         pintar();
@@ -523,6 +528,8 @@ const Mesa = (() => {
         Nucleo.enfocar(siguientes[Math.min(lugar, siguientes.length - 1)] ?? nada);
       } catch (error) {
         fallo(error);
+      } finally {
+        cerrando.delete(resumen.id);
       }
     }
 
@@ -872,7 +879,9 @@ const Mesa = (() => {
   }
 
   function recordarSiCaduca(foto) {
-    if (foto.code && hayMaquinas() && permiso.guest && Maquinas.hayMaquina(foto)) Maquinas.recordarMesa(foto);
+    if (!foto.code || !hayMaquinas() || !permiso.guest) return;
+    if (Maquinas.hayMaquina(foto)) Maquinas.recordarMesa(foto);
+    else Maquinas.olvidarMesa(foto.code);
   }
 
   function dejarDeEscuchar() {
@@ -924,7 +933,7 @@ const Mesa = (() => {
     const foto = sala.snapshot;
     if (['removed', 'expired'].includes(motivo) && deInvitadosConMaquina(foto)) {
       alSalon();
-      avisarCaducada({ juego: foto.game, peticion: Maquinas.solo(foto) ? Maquinas.repetir(foto) : null });
+      avisarCaducada({ code: foto.code, juego: foto.game, peticion: Maquinas.solo(foto) ? Maquinas.repetir(foto) : null });
       return;
     }
     const clave = `m.cierre.${motivo}`;
@@ -944,7 +953,7 @@ const Mesa = (() => {
     const juega = foto.status === 'playing' && foto.me !== null && foto.me !== undefined;
     if (juega && !(await confirmar({ titulo: texto('m.abandonar'), detalle: texto(aSolas(foto) ? 'm.maq.abandonar.d' : 'm.abandonar.detalle'), aceptar: texto('m.abandonar.si'), cancelar: texto('m.seguir'), peligro: true }))) return;
     const actual = sala;
-    if (hayMaquinas()) Maquinas.olvidarMesa();
+    if (hayMaquinas()) Maquinas.olvidarMesa(foto.code);
     alSalon();
     try {
       await actual?.leave();

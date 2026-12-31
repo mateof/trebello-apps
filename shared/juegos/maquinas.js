@@ -70,6 +70,8 @@ const Maquinas = (() => {
   let seGuarda = false;
   let cola = Promise.resolve();
 
+  const esPasajero = (error) => Boolean(error?.code) && ![401, 403].includes(error.status);
+
   async function leer() {
     const guardada = await trebello.prefs.get(CLAVE);
     return guardada && typeof guardada === 'object' ? guardada : {};
@@ -79,8 +81,8 @@ const Maquinas = (() => {
     try {
       memoria = await leer();
       seGuarda = true;
-    } catch {
-      seGuarda = false;
+    } catch (error) {
+      seGuarda = esPasajero(error);
     }
   }
 
@@ -98,8 +100,8 @@ const Maquinas = (() => {
     const cambiosDe = typeof cambios === 'function' ? cambios : () => cambios;
     memoria = { ...memoria, ...cambiosDe(memoria) };
     if (!seGuarda) return;
-    cola = cola.then(() => guardar(cambiosDe)).catch(() => {
-      seGuarda = false;
+    cola = cola.then(() => seGuarda && guardar(cambiosDe)).catch((error) => {
+      seGuarda = esPasajero(error);
     });
   }
 
@@ -276,9 +278,8 @@ const Maquinas = (() => {
     const mesa = { code: foto.code, peticion: solo(foto) ? repetir(foto) : null, juego: foto.game };
     if (JSON.stringify(memoria.mesa) !== JSON.stringify(mesa)) apuntar({ mesa });
   };
-  const olvidarMesa = () => {
-    const code = memoria.mesa?.code;
-    if (code) apuntar(({ mesa }) => (mesa?.code === code ? { mesa: null } : null));
+  const olvidarMesa = (code) => {
+    if (code && memoria.mesa?.code === code) apuntar(({ mesa }) => (mesa?.code === code ? { mesa: null } : null));
   };
   const mesaPerdida = (code) => (code && memoria.mesa?.code === code ? memoria.mesa : null);
 
