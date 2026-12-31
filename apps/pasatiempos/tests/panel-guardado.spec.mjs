@@ -19,7 +19,14 @@ async function preparar({ page, trebello }) {
     frame,
     guardada,
     jugadas: async () => ((await guardada())?.estado.j.length ?? 0) / 2,
-    robar: (marco) => marco.locator(`.sl-mesa [aria-label^="${mazo}"]`).first().click({ force: true }),
+    async robar(marco) {
+      const monton = marco.locator(`.sl-mesa [aria-label^="${mazo}"]`).first();
+      const antes = await monton.getAttribute('aria-label');
+      await expect(async () => {
+        await monton.click({ force: true });
+        await expect(monton).not.toHaveAttribute('aria-label', antes, { timeout: 1000 });
+      }).toPass();
+    },
   };
 }
 

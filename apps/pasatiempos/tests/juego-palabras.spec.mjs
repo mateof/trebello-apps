@@ -114,6 +114,7 @@ for (const [idioma, conEnie] of [['es', true], ['gl', true], ['en', false]]) {
     for (const tam of [[360, 640], [640, 360], [320, 568]]) {
       const abierto = await abrirJuego(page, 'palabradia', 'dificil', { idioma, tam });
       await expect(page.locator('[data-tecla="ñ"]')).toHaveCount(conEnie ? 1 : 0);
+      await page.waitForFunction(() => document.getAnimations().every(({ playState }) => playState !== 'running'));
       const cajas = await page.locator('.pl-tecla').evaluateAll((teclas) => teclas.map((tecla) => tecla.getBoundingClientRect().toJSON()));
       for (const { left, right, bottom, width, height } of cajas) {
         expect(left).toBeGreaterThanOrEqual(0);
