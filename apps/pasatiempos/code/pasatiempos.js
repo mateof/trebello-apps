@@ -757,6 +757,7 @@ const Pasatiempos = (() => {
       } else Sonido.tocar('derrota');
       anotarEnMemoria(marca);
       await Efectos.pausa(ganada ? 700 : 500);
+      await new Promise((listo) => setTimeout(listo, 0));
       if (viva) verFinal({ complemento, marca, antes, apuntada, detalles, titular, frase, lamina, cuenta, otraVez });
     }
 

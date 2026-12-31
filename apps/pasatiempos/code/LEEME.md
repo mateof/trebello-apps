@@ -136,3 +136,19 @@ npm run pasatiempos -- --puerto 5001 --vacio
 ```
 
 Abre la app sin Trebello, con marcas de mentira y los límites reales de `prefs` y de las consultas. En la dirección: `idioma`, `tema=oscuro`, `acceso=enlace` o `consulta`, `prefs=no`, `plena=no` y `prueba=1` para el juego de ejemplo. En las pruebas, `new BancoDePasatiempos({ vacio, prueba })` da también `marcas`, `prefs` y `cortes` (operaciones que fallan), y `cerrar()` falla si la app hizo una llamada que Trebello no admite.
+
+## Solitarios de cartas
+
+`cartas.js` tiene lo común de los tres motores y `mesa-solitario.js` la pantalla: reparto, arrastre, toque, teclado, pistas, deshacer y cascada final. `juego-klondike.js`, `juego-spider.js` y `juego-cartablanca.js` solo dicen qué motor usan, dónde va cada montón y qué puntúa.
+
+- Una carta es un entero: `carta % 13 + 1` es el valor, `Math.floor(carta / 13) % 4` el palo y `Math.floor(carta / 52)` la copia de la baraja.
+- Una jugada es un texto: de dónde sale, a dónde va y cuántas cartas en base 36. `c3c52` pasa dos cartas de la columna 3 a la 5.
+- Todos los motores dan `empezar`, `vale`, `mover`, `jugadas`, `ganada`, `resuelta`, `automatica` y `alTocar`. Los estados no se modifican: `mover` devuelve otro.
+- Se guarda `{ s, j }`: la semilla y las jugadas, a dos letras cada una. A partir de 400 se añade `b`, un estado intermedio, y se quedan las últimas 200.
+- `repartos.js` lista las semillas que se pueden ganar, como saltos en base 36 desde la anterior. Las saca `node tools/juegos-datos/repartos.mjs [lista…]`, que resuelve cada reparto y repite la solución en el motor de la app. Si cambias cómo reparte un motor, hay que volver a sacarlas.
+
+## Palabras
+
+- `palabras-<idioma>.js` lleva `soluciones`, escritas a mano y con tildes, y `aceptadas`, agrupadas por sus primeras letras (`ca:mano` son «cama» y «cano»). Con `aceptadas: null` vale cualquier combinación.
+- `node tools/juegos-datos/palabras.mjs es <carpeta>` o `en <carpeta>` rehace `aceptadas` desde el original y conserva las soluciones. Orígenes y licencias, en `LICENCIAS.md`.
+- `temas-<idioma>.js` lleva los temas de la sopa, con los mismos `id` en los tres idiomas, y `vetadas`, que no pueden salir por casualidad en la rejilla.

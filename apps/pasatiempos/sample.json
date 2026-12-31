@@ -88,6 +88,41 @@
         "input[value=peques]",
         "dialog [data-foco]"
       ]
+    },
+    {
+      "name": "klondike",
+      "view": "jugar",
+      "taps": [
+        "[data-juego=klondike]",
+        "dialog [data-foco]",
+        "[data-util=pista]"
+      ]
+    },
+    {
+      "name": "palabradia",
+      "view": "jugar",
+      "taps": [
+        "[data-juego=palabradia]",
+        "dialog [data-foco]",
+        "[data-tecla=r]",
+        "[data-tecla=a]",
+        "[data-tecla=d]",
+        "[data-tecla=i]",
+        "[data-tecla=o]",
+        "[data-tecla=enviar]",
+        "[data-tecla=c]",
+        "[data-tecla=a]",
+        "[data-tecla=n]",
+        "[data-tecla=a]",
+        "[data-tecla=l]",
+        "[data-tecla=enviar]",
+        "[data-tecla=m]",
+        "[data-tecla=e]",
+        "[data-tecla=t]",
+        "[data-tecla=a]",
+        "[data-tecla=l]",
+        "[data-tecla=enviar]"
+      ]
     }
   ],
   "records": [
