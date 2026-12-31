@@ -90,6 +90,7 @@
         "maquinas",
         "mesa",
         "juego-holdem",
+        "juego-bazas52",
         "juego-corazones",
         "juego-picas",
         "juego-continental",
@@ -174,6 +175,10 @@
         "description": "%{g.corazones.d}",
         "icon": "heart",
         "module": "reglas-corazones",
+        "include": [
+          "reglas-mesa52",
+          "reglas-bazas52"
+        ],
         "minPlayers": 4,
         "maxPlayers": 4,
         "turnSeconds": [
@@ -186,6 +191,9 @@
         "bots": {
           "engine": 1,
           "module": "rival-corazones",
+          "include": [
+            "rival-bazas52"
+          ],
           "levels": [
             "easy",
             "normal",
@@ -200,6 +208,10 @@
         "description": "%{g.picas.d}",
         "icon": "spade",
         "module": "reglas-picas",
+        "include": [
+          "reglas-mesa52",
+          "reglas-bazas52"
+        ],
         "minPlayers": 4,
         "maxPlayers": 4,
         "turnSeconds": [
@@ -212,6 +224,9 @@
         "bots": {
           "engine": 1,
           "module": "rival-picas",
+          "include": [
+            "rival-bazas52"
+          ],
           "levels": [
             "easy",
             "normal",
@@ -278,6 +293,9 @@
         "description": "%{g.ocholoco.d}",
         "icon": "sparkles",
         "module": "reglas-ocholoco",
+        "include": [
+          "reglas-mesa52"
+        ],
         "minPlayers": 2,
         "maxPlayers": 7,
         "turnSeconds": [
@@ -304,6 +322,9 @@
         "description": "%{g.mentiroso.d}",
         "icon": "venetian-mask",
         "module": "reglas-mentiroso",
+        "include": [
+          "reglas-mesa52"
+        ],
         "minPlayers": 3,
         "maxPlayers": 8,
         "turnSeconds": [
@@ -432,6 +453,11 @@
       "file": "code/rival-holdem.js"
     },
     {
+      "id": "juego-bazas52",
+      "name": "juego-bazas52",
+      "file": "code/juego-bazas52.js"
+    },
+    {
       "id": "juego-corazones",
       "name": "juego-corazones",
       "file": "code/juego-corazones.js"
@@ -442,9 +468,24 @@
       "file": "code/guia-corazones.js"
     },
     {
+      "id": "reglas-mesa52",
+      "name": "reglas-mesa52",
+      "file": "code/reglas-mesa52.js"
+    },
+    {
+      "id": "reglas-bazas52",
+      "name": "reglas-bazas52",
+      "file": "code/reglas-bazas52.js"
+    },
+    {
       "id": "reglas-corazones",
       "name": "reglas-corazones",
       "file": "code/reglas-corazones.js"
+    },
+    {
+      "id": "rival-bazas52",
+      "name": "rival-bazas52",
+      "file": "code/rival-bazas52.js"
     },
     {
       "id": "rival-corazones",
