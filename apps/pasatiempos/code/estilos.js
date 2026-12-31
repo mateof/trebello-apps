@@ -203,6 +203,7 @@ const PasatiemposEstilos = `
 .pt-pausa h2{font:800 2.2rem/1 var(--display);padding:.3rem .9rem;border-radius:12px;background:var(--hoja)}
 .pt-pausa .mz-boton{max-width:260px}
 .pt-cinta{position:absolute;inset:8px 8px auto;z-index:6;display:grid;place-items:center;pointer-events:none}
+.pt-cinta-baja{top:46%}
 .pt-cinta p{max-width:min(100%,430px);padding:.6rem .95rem;border-radius:14px;background:light-dark(#1b2340,#f4f7fc);color:light-dark(#fff,#1b2340);font-size:.94rem;font-weight:600;line-height:1.35;text-align:center;box-shadow:0 10px 22px -10px rgb(0 0 0/.6)}
 .pt-cinta .pt-cinta-mal{background:#c9302c;color:#fff}
 .pt-espera{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;color:var(--tinta-2);font-weight:600}
@@ -229,7 +230,7 @@ const PasatiemposEstilos = `
 
 .pt-final{display:flex;flex-direction:column;gap:.8rem;text-align:center}
 .pt-final-lamina{position:relative;align-self:center;width:176px}
-.pt-final-lamina img{display:block;width:100%;height:auto;border-radius:18px;background:var(--j);box-shadow:0 0 0 5px var(--hoja),0 14px 22px -12px var(--sombra)}
+.pt-final-lamina img,.pt-final-lamina>svg{display:block;width:100%;height:auto;border-radius:18px;background:var(--j);box-shadow:0 0 0 5px var(--hoja),0 14px 22px -12px var(--sombra)}
 .pt-final:not(.pt-final-bien) .pt-final-lamina img{filter:saturate(.35)}
 .pt-final-lamina .pt-sello{top:auto;bottom:-12px;right:-12px;width:46px;height:46px;background:var(--mal);color:light-dark(#fff,#1b2340)}
 .pt-final-bien .pt-final-lamina .pt-sello{background:var(--bien)}

@@ -159,7 +159,7 @@ const Pasatiempos = (() => {
             { class: 'pt-ayuda' },
             pasos.map((paso) => el('li', {}, paso.figura ? el('figure', { 'aria-hidden': 'true' }, paso.figura()) : null, el('div', {}, paso.titulo ? el('h3', {}, paso.titulo) : null, rico(paso.texto)))),
           ),
-          el('p', { class: 'pt-nota' }, texto('p.ayuda.marcas')),
+          el('p', { class: 'pt-nota' }, medidaDe(juego).por === 'tiempo' ? `${texto('p.ayuda.pistas')} ` : null, texto('p.ayuda.marcas')),
         ],
         acciones: [{ etiqueta: texto('p.entendido'), primaria: true, foco: true }],
       },
@@ -654,6 +654,7 @@ const Pasatiempos = (() => {
       el('button', { type: 'button', class: 'mz-redondo', 'aria-label': texto('p.menu'), 'data-menu': '', onclick: () => menu() }, icono('puntos')),
     );
     const nodo = el('main', { class: 'pt-partida', style: conColor(juego), 'data-juego': juego }, barra, el('div', { class: 'pt-hueco' }, escena, cinta, pausa), pie);
+    nodo.addEventListener('pointerdown', () => cinta.replaceChildren());
     const herramientas = crearHerramientas(pie);
 
     const guardar = () => {
@@ -717,8 +718,11 @@ const Pasatiempos = (() => {
     }
 
     let relojCinta = null;
-    function mensaje(contenido, { ms = 2600, tono = '' } = {}) {
+    function mensaje(contenido, { ms = 2600, tono = '', evita } = {}) {
       clearTimeout(relojCinta);
+      const hueco = cinta.parentNode.getBoundingClientRect();
+      const tapado = evita?.getBoundingClientRect();
+      cinta.classList.toggle('pt-cinta-baja', Boolean(tapado) && tapado.top + tapado.height / 2 < hueco.top + hueco.height * 0.38);
       cinta.replaceChildren(el('p', { class: tono ? `pt-cinta-${tono}` : '' }, contenido));
       anunciar(contenido);
       void Efectos.animar(cinta.firstChild, [{ opacity: 0, translate: '0 -14px' }, { opacity: 1, translate: '0 0' }], { muelle: 'vivo' });
@@ -736,7 +740,7 @@ const Pasatiempos = (() => {
       return valor;
     }
 
-    async function terminar({ ganada = true, tiempo, puntos, detalles = [], titular, mensaje: frase, adorno } = {}) {
+    async function terminar({ ganada = true, tiempo, puntos, detalles = [], titular, mensaje: frase, lamina } = {}) {
       if (terminada || !viva) return;
       terminada = true;
       reloj.parar('fin');
@@ -754,7 +758,7 @@ const Pasatiempos = (() => {
       anotarEnMemoria(marca);
       await Efectos.pausa(ganada ? 700 : 500);
       await new Promise((listo) => setTimeout(listo, 0));
-      if (viva) verFinal({ complemento, marca, antes, apuntada, detalles, titular, frase, adorno, cuenta, otraVez });
+      if (viva) verFinal({ complemento, marca, antes, apuntada, detalles, titular, frase, lamina, cuenta, otraVez });
     }
 
     const api = {
@@ -766,6 +770,12 @@ const Pasatiempos = (() => {
       azar: Azar.crear(datos.semilla),
       get estado() {
         return datos.estado;
+      },
+      get fijo() {
+        return datos.fijo ?? null;
+      },
+      fijar(valor) {
+        datos.fijo = valor;
       },
       get pistas() {
         return datos.pistas;
@@ -904,7 +914,7 @@ const Pasatiempos = (() => {
     return [...lista.slice(desde + 1), ...lista.slice(0, desde)].find((uno) => !retos[uno]) ?? null;
   }
 
-  function verFinal({ marca, antes, apuntada, detalles, titular, frase, adorno, cuenta, otraVez }) {
+  function verFinal({ marca, antes, apuntada, detalles, titular, frase, lamina, cuenta, otraVez }) {
     const { juego, ganada, diario } = marca;
     const medida = medidaDe(juego);
     const nueva = ganada && esMejor(juego, marca[medida.por], antes);
@@ -921,14 +931,14 @@ const Pasatiempos = (() => {
     const contenido = el(
       'div',
       { class: `pt-final ${ganada ? 'pt-final-bien' : ''}` },
-      el('div', { class: 'pt-final-lamina' }, portada(juego), el('span', { class: 'pt-sello', 'aria-hidden': 'true' }, icono(ganada ? 'visto' : 'cerrar', { tam: 26, grosor: 3 }))),
+      el('div', { class: 'pt-final-lamina' }, lamina ?? portada(juego), el('span', { class: 'pt-sello', 'aria-hidden': 'true' }, icono(ganada ? 'visto' : 'cerrar', { tam: 26, grosor: 3 }))),
       frase ? el('p', { class: 'pt-final-frase' }, frase) : null,
-      adorno ?? null,
       nueva && antes ? el('p', { class: 'pt-record' }, icono('estrella', { tam: 18 }), texto('p.final.record')) : null,
       el('dl', { class: 'pt-cifras' }, fichas.map(([rotulo, valor]) => el('div', {}, el('dt', {}, rotulo), el('dd', {}, valor)))),
       reto ? el('p', { class: 'pt-chip pt-chip-ancha' }, icono('fuego', { tam: 18 }), racha().actual ? cuantos('p.racha', racha().actual) : texto('p.racha.nada')) : null,
       zona,
       aviso,
+      siguiente ? boton({ dibujo: 'repetir', etiqueta: texto('p.final.repetir'), alPulsar: luego(otraVez) }) : null,
     );
     const acciones = [
       { etiqueta: texto(reto ? 'p.final.volver' : 'p.salir'), alPulsar: luego(irAlSalon) },

@@ -33,7 +33,7 @@
 .pl-renglon .pl-tecla.pl-no{opacity:.62;text-decoration:line-through;text-decoration-thickness:2px}
 .pl-renglon .pl-tecla.pl-bien::after{content:'';position:absolute;left:50%;bottom:5px;width:12px;height:3px;margin-left:-6px;border-radius:2px;background:currentColor}
 @container (min-aspect-ratio:1.05) and (min-width:660px){.pl{grid-template-rows:none;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px;--l:min(calc((100cqh - 6px)/6),calc(46cqw/var(--n)))}.pl-teclas{padding-right:2px}.pl-renglon{gap:3px}}
-.pl-final{display:grid;gap:10px;justify-items:center}
+.pl-final{display:grid;gap:12px;justify-items:center;padding:16px 10px 14px;border-radius:18px;background:var(--hoja);box-shadow:0 0 0 1.5px var(--filo)}
 .pl-cuadros{display:grid;gap:3px}
 .pl-cuadros span{display:grid;grid-auto-flow:column;gap:3px}
 .pl-cuadros i{width:16px;height:16px;border-radius:4px;border:0}
@@ -229,10 +229,10 @@
           }
         }
         await api.fx.pausa(300);
-        if (viva) void api.terminar({ ganada, ...(ganada ? { puntos: intentos.length } : {}), adorno: adornoFinal(), titular: ganada ? texto(`palabradia.bravo.${intentos.length}`) : texto('palabradia.era', { palabra: solucion }) });
+        if (viva) void api.terminar({ ganada, ...(ganada ? { puntos: intentos.length } : {}), lamina: laminaFinal(), titular: ganada ? texto(`palabradia.bravo.${intentos.length}`) : texto('palabradia.era', { palabra: solucion }) });
       }
 
-      function adornoFinal() {
+      function laminaFinal() {
         const cuadros = intentos.map((intento) => el('span', {}, motor.evaluar(intento, solucion).map((marca) => el('i', { class: `pl-${marca}` }))));
         const compartir = async () => {
           const titulo = api.diario ? texto('palabradia.compartir.reto', { dia: api.dia.split('-').reverse().join('/') }) : texto('palabradia.compartir.libre', { n: largo });

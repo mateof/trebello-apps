@@ -75,16 +75,17 @@ Textos: en `ui` de los tres idiomas, con el prefijo del juego. El armazón lee `
 | `id`, `nivel`, `diario`, `dia` | qué se juega |
 | `semilla`, `azar` | texto de la semilla y un azar ya creado con ella: `siguiente()`, `entero(n)`, `entre(a, b)`, `elegir(lista)`, `barajar(lista)`, `probable(p)`. La semilla del reto sale de juego, fecha local y nivel, así que es la misma para toda la familia |
 | `estado` | lo último guardado, o `null` si la partida es nueva |
+| `fijar(valor)`, `fijo` | lo que no cambia en toda la partida (el tablero generado), guardado una sola vez. Llama a `fijar` antes del primer `guardar` |
 | `guardar(estado, { progreso })` | guarda sin apuntar en el historial. `progreso` va de 0 a 1 |
 | `apuntar(estado, { progreso })` | igual, y deja el estado anterior para deshacer |
 | `puedeDeshacer()`, `deshacer()` | `deshacer` devuelve el estado anterior, ya guardado, o `null` |
 | `reloj` | `ms()`, `arrancar()`, `parar()`, `seguir()`. Ya se para solo al ocultar la página, en pausa, con una hoja abierta y mientras se prepara el tablero |
 | `pista({ coste })`, `pistas` | cuenta una pista y suma 20 segundos al reloj, o los milisegundos de `coste` |
-| `terminar({ ganada, puntos, tiempo, titular, mensaje, detalles, adorno })` | acaba, apunta la marca y enseña el final. `tiempo` (segundos) sale del reloj si no lo das. `detalles` son pares `[rótulo, valor]` y `adorno`, un nodo tuyo en la hoja del final. Espera antes a tu animación de cierre |
+| `terminar({ ganada, puntos, tiempo, titular, mensaje, detalles, lamina })` | acaba, apunta la marca y enseña el final. `tiempo` (segundos) sale del reloj si no lo das. `detalles` son pares `[rótulo, valor]`. `lamina` es un nodo que sale en el final en lugar de la portada. Espera antes a tu animación de cierre |
 | `herramientas(lista)` | barra de botones: `{ id, icono, etiqueta, alPulsar, inactiva?, activa?, cuenta?, primaria? }`. Llámala en cada pintura, que solo cambia lo que toca. De 2 a 5 botones |
 | `trabajar(generador, { mensaje })` | ejecuta una función generadora (`function*`) a ratos de 10 ms, con un aviso si tarda. Devuelve su valor, o `null` si la persona se ha ido |
 | `ajuste(id)`, `ponerAjuste(id, valor)` | los `ajustes`, que se recuerdan por juego |
-| `mensaje(texto, { ms, tono })` | cinta sobre el tablero, leída en voz alta. `tono: 'mal'` en rojo |
+| `mensaje(texto, { ms, tono, evita })` | cinta sobre el tablero, leída en voz alta. `tono: 'mal'` en rojo. Con `evita: nodo` se pone donde no lo tape |
 | `anunciar(texto)` | solo para lectores de pantalla |
 | `hoja`, `confirmar`, `elegir`, `ayuda` | diálogos, que paran el reloj |
 | `sonar(nombre)`, `vibrar(pulso)`, `fx` | los de `efectos.js` |
@@ -97,7 +98,7 @@ Variables de color, claras y oscuras: `--papel`, `--hoja`, `--hoja-2`, `--tinta`
 ## Guardar
 
 - Las partidas a medias van en `prefs`: 4 KiB por valor y 32 KiB por persona entre todos los juegos, con una libre y un reto por juego. Por eso cada partida tiene **1.400 bytes** para su estado. El historial para deshacer usa lo que sobre: se guardan las últimas jugadas que quepan, y con la página abierta están todas (hasta 300).
-- Guarda el estado compacto: una cadena mejor que una lista de objetos. Lo que sale de la semilla no hace falta guardarlo, salvo que tarde en generarse.
+- Guarda el estado compacto: una cadena mejor que una lista de objetos. El tablero va en `fijar`, para no repetirlo en cada paso del historial. Lo que sale de la semilla no hace falta guardarlo si se genera al momento.
 - La primera escritura sale al momento y las siguientes, como mucho una cada 0,9 segundos. Al ocultar o cerrar la página se escribe lo que falte.
 - El reto de otro día se borra al abrir la app.
 
@@ -111,8 +112,21 @@ La colección `marcas` guarda una fila por partida terminada: `juego`, `nivel`, 
 
 - La escribe la app de cada persona al terminar. No hay un servidor que arbitre y la ayuda lo dice.
 - El rol `jugador` solo puede crear marcas a su nombre y nadie más que el dueño puede cambiarlas o borrarlas. `clave` es única: en los retos sale de día, juego, nivel y persona, así que solo cuenta el primer intento.
+- Trebello contesta a una `clave` repetida con un 502 genérico. Por eso, ante un fallo del servidor, la app mira si esa `clave` ya está antes de dejar la marca en espera.
 - Sin conexión, la marca espera en `prefs` y se manda al volver a abrir.
 - Con un enlace o un rol sin permiso se juega igual y la app lo avisa.
+
+## Los juegos
+
+**Sudoku.** 6 × 6 en Peques y 9 × 9 en los demás. Solución única siempre. La dificultad es la técnica más avanzada que hace falta: el generador resuelve cada tablero como una persona y descarta los que no llegan o se pasan. Las pistas salen del mismo razonador, así que explican un paso de verdad. «Revisar» y «Pista» suman 20 segundos.
+
+**Nonogramas.** Peques, Fácil y Difícil son dibujos de `dibujos-nonogramas.js` (también en espejo) y salen antes los que faltan en el álbum. Normal y Experto son mosaicos simétricos generados. Todos se resuelven línea a línea, sin suponer nada. Un dibujo nuevo es una lista de filas con una letra por color (`.` es vacío): las pruebas fallan si no se puede resolver o le falta el nombre en algún idioma.
+
+**Buscaminas.** 7 × 9, 8 × 11 y 10 × 14, que en apaisado se giran. El campo se crea con el primer toque, que deja libre su casilla y las de alrededor, y se descarta si en algún momento obliga a adivinar. En el reto el primer claro ya viene abierto, para que el campo sea el mismo para todos. Pisar una mina termina la partida.
+
+**Suma y dobla.** Cada nivel pide una ficha: 256 en 5 × 5, 512, 1024 y 2048 en 4 × 4, y 256 en 3 × 3. Llegar cuenta como superado y se puede seguir sumando puntos. La ficha que sale en cada turno depende solo de la semilla y del número de turno, así que deshacer no cambia la suerte. Se deshace entre 2 y 10 veces según el nivel.
+
+**Parejas.** De 6 a 18 parejas con los dibujos de `dibujos-parejas.js`. Puntos: 100 por pareja, menos 10 por fallo, 30 por pista y 1 por segundo, con un mínimo de 10 por pareja. En Peques se enseñan las cartas al empezar, menos en el reto.
 
 ## Banco de pruebas
 

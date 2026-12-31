@@ -118,7 +118,8 @@ async function trazar(page, celdas, { torcido = 0 } = {}) {
 }
 
 for (const [nivel, tam] of [['peques', [360, 640]], ['dificil', [360, 640]], ['dificil', [640, 360]]]) {
-  test(`word search ${nivel} at ${tam.join('x')}: every word is crossed out by drawing over it`, async ({ page }) => {
+  test(`word search ${nivel} at ${tam.join('x')}: every word is crossed out by drawing over it, and with reduced motion the last one leaves the result open`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     banco = await abrirJuego(page, 'sopa', nivel, { tam });
     const sitios = await leerSopa(page);
     const dentro = await page.locator('.sp-letra, [data-palabra]').evaluateAll((nodos) => nodos.every((nodo) => {

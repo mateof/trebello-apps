@@ -73,7 +73,7 @@ export class BancoDePasatiempos {
     }
     for (const [campo, regla] of Object.entries(this.campos)) if (regla.required && data[campo] === undefined) this.rechazar('invalid_record', `falta ${campo}`);
     if (data.persona !== YO || !data.clave.includes(YO)) this.rechazar('forbidden', 'cada persona solo guarda sus marcas', 403);
-    if (this.marcas.some(({ clave }) => clave === data.clave)) throw Object.assign(new Error('unique'), { code: 'constraint_violation', status: 409 });
+    if (this.marcas.some(({ clave }) => clave === data.clave)) throw Object.assign(new Error('storage_unavailable'), { code: 'storage_unavailable', status: 502 });
     this.marcas.push(data);
     return { id: `m${this.marcas.length}`, version: 1, data };
   }

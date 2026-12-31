@@ -136,6 +136,7 @@ PLAYWRIGHT_CORE=<ruta a playwright-core> CHROME_EXE=<ruta a Chrome> node tools/s
 Instala cada app con su `sample.json` (textos por idioma, fechas relativas a hoy con `$days`, `$hours` y `$weekday`, referencias con `$ref`) y fotografía en modo usuario las vistas de `shots`. Cada elemento de `shots` es el id de una vista o un objeto con el `name` de la captura (su pie va en `shots.<name>` de cada idioma) y:
 
 - `view` y `tab`: abre esa vista y pulsa su pestaña número `tab`.
+- `taps`: selectores que se tocan en orden dentro de la vista antes de la foto, para llegar a una pantalla que no tiene vista propia.
 - `room`: una partida o la guía de un juego con salas, fotografiada en el banco de `npm run juegos` porque hacen falta varias personas. Lleva `game` y, si quieres, `seats`, `options`, `seed`, `play` (jugadas exactas, en orden), `moves` (cuántas jugadas al azar pasan antes de la foto, que se hace cuando te toca) o `guide: true`.
 
 La CI comprueba cada PR, exige subir la versión de cada app que cambie, construye con una clave desechable y pasa las pruebas contra Trebello (si el repositorio tiene el secreto `TREBELLO_REPO_TOKEN` con acceso de lectura a `mateof/trebello`; sin él, ese paso se salta). Al mezclar en `main`, firma con la clave del catálogo (secreto `CATALOG_SIGNING_KEY`) y publica `dist/` en GitHub Pages.
