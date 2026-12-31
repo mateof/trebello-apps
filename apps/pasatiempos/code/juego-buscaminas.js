@@ -67,10 +67,11 @@
       let conBandera = false;
       let resaltes = new Map();
       let acabada = false;
+      let pisada = null;
       let creando = false;
       let gesto = null;
 
-      const escribir = () => visible.map((valor, celda) => (valor !== M.TAPADA ? 1 : banderas.has(celda) ? 2 : 0)).join('');
+      const escribir = () => visible.map((valor, celda) => (celda === pisada ? 3 : valor !== M.TAPADA ? 1 : banderas.has(celda) ? 2 : 0)).join('');
       const guardar = () => api.guardar(escribir(), { progreso: visible.filter((valor) => valor !== M.TAPADA).length / (tablero.total - cuantas) });
 
       function colocar(creado) {
@@ -85,6 +86,7 @@
         [...(api.estado ?? '')].forEach((letra, celda) => {
           if (letra === '1') visible[celda] = numeros[celda];
           if (letra === '2') banderas.add(celda);
+          if (letra === '3') pisada = celda;
         });
       } else if (api.diario) {
         const creado = await api.trabajar(M.crear(api.semilla, api.nivel));
@@ -201,24 +203,35 @@
         pintar();
         for (const { celda, paso } of nuevas) void Efectos.animar(celdas[celda], [{ scale: 0.55, opacity: 0.2 }, { scale: 1.07, opacity: 1, offset: 0.7 }, { scale: 1 }], { ms: 260, retraso: Math.min(paso * 38, 500) });
         if (nuevas.length > 1) api.anunciar(Nucleo.cuantos('buscaminas.abiertas', nuevas.length));
-        if (visible.every((valor, celda) => valor !== M.TAPADA || numeros[celda] === null)) void ganar();
+        if (despejado()) void ganar();
       }
+
+      const despejado = () => Boolean(minas) && visible.every((valor, celda) => valor !== M.TAPADA || numeros[celda] === null);
 
       async function ganar() {
         acabada = true;
         api.reloj.parar();
-        banderas = new Set(minas);
-        pintar();
+        plantarBanderas();
         const [ultima] = minas;
         await Promise.all(celdas.map((nodo, celda) => Efectos.animar(nodo, [{ scale: 1 }, { scale: 1.14, filter: 'brightness(1.3)' }, { scale: 1 }], { ms: 480, retraso: 200 + (Math.abs(Math.floor(celda / columnas) - Math.floor(ultima / columnas)) + (celda % columnas)) * 34 })));
+        cerrarGanada();
+      }
+
+      function plantarBanderas() {
+        banderas = new Set(minas);
+        pintar();
+      }
+
+      function cerrarGanada() {
         void api.terminar({ ganada: true, detalles: [[texto('buscaminas.minas'), String(cuantas)]] });
       }
 
       async function perder(mina) {
         acabada = true;
         api.reloj.parar();
-        const quedaban = visible.filter((valor, celda) => valor === M.TAPADA && numeros[celda] !== null).length;
-        resaltes = new Map([[mina, 'bm-estalla'], ...[...banderas].filter((celda) => numeros[celda] !== null).map((celda) => [celda, 'bm-errada'])]);
+        pisada = mina;
+        guardar();
+        resaltarDerrota();
         visible[mina] = null;
         pintar();
         api.sonar('explosion');
@@ -227,11 +240,37 @@
         void Efectos.sacudir(rejilla, 9);
         await Efectos.pausa(500);
         const distancia = (celda) => Math.hypot(Math.floor(celda / columnas) - Math.floor(mina / columnas), (celda % columnas) - (mina % columnas));
-        for (const celda of minas) if (!banderas.has(celda)) visible[celda] = null;
-        pintar();
+        descubrirMinas();
         await Promise.all(minas.map((celda) => (banderas.has(celda) ? null : Efectos.animar(celdas[celda], [{ scale: 0.4 }, { scale: 1.15, offset: 0.6 }, { scale: 1 }], { ms: 300, retraso: distancia(celda) * 60 }))));
         await Efectos.pausa(700);
+        cerrarPerdida();
+      }
+
+      function resaltarDerrota() {
+        resaltes = new Map([[pisada, 'bm-estalla'], ...[...banderas].filter((celda) => numeros[celda] !== null).map((celda) => [celda, 'bm-errada'])]);
+      }
+
+      function descubrirMinas() {
+        for (const celda of minas) if (!banderas.has(celda)) visible[celda] = null;
+        pintar();
+      }
+
+      function cerrarPerdida() {
+        const quedaban = visible.filter((valor, celda) => valor === M.TAPADA && numeros[celda] !== null).length;
         void api.terminar({ ganada: false, titular: texto('buscaminas.pum'), mensaje: Nucleo.cuantos('buscaminas.quedaban', quedaban) });
+      }
+
+      function cerrarSiEstabaAcabada() {
+        if (pisada !== null) {
+          acabada = true;
+          resaltarDerrota();
+          descubrirMinas();
+          cerrarPerdida();
+        } else if (despejado()) {
+          acabada = true;
+          plantarBanderas();
+          cerrarGanada();
+        }
       }
 
       function darPista() {
@@ -313,6 +352,7 @@
       medir();
       pintar();
       void Efectos.animar(rejilla, [{ opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1 }], { muelle: 'vivo' });
+      cerrarSiEstabaAcabada();
       return {
         redimensionar: medir,
         destruir() {

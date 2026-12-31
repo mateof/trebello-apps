@@ -331,7 +331,7 @@
         pintarCursor();
       });
       const alTeclear = (evento) => {
-        if (evento.ctrlKey || evento.metaKey || document.querySelector('.mz-hoja[open]')) return;
+        if (evento.ctrlKey || evento.metaKey || document.querySelector('.mz-hoja[open]') || raiz.inert) return;
         tocado = false;
         if (evento.key.toLowerCase() !== 'x' || cursor === null) return;
         evento.preventDefault();
@@ -402,15 +402,28 @@
         api.reloj.parar();
         olvidarPista();
         pintar();
-        const primera = id && !vistos.includes(id);
-        if (primera) api.ponerAjuste('vistos', [...vistos, id].join(' '));
+        const primera = apuntarEnElAlbum();
         await Efectos.pausa(250);
         api.sonar('listo');
+        colorear();
+        await Promise.all(celdas.map((nodo, celda) => (colores[celda] ? Efectos.animar(nodo.firstChild, [{ scale: 0, rotate: '-90deg' }, { scale: 1.25, rotate: '0deg', offset: 0.7 }, { scale: 1 }], { ms: 420, retraso: (Math.floor(celda / lado) + (celda % lado)) * (420 / lado) }) : null)));
+        await Efectos.pausa(900);
+        cerrar(primera);
+      }
+
+      function apuntarEnElAlbum() {
+        const falta = Boolean(id) && !vistos.includes(id);
+        if (falta) api.ponerAjuste('vistos', [...vistos, id].join(' '));
+        return falta;
+      }
+
+      function colorear() {
         caja.classList.add('ng-fin');
         tablero.style.backgroundColor = fondo;
         celdas.forEach((nodo, celda) => colores[celda] && nodo.firstChild.style.setProperty('--color', colores[celda]));
-        await Promise.all(celdas.map((nodo, celda) => (colores[celda] ? Efectos.animar(nodo.firstChild, [{ scale: 0, rotate: '-90deg' }, { scale: 1.25, rotate: '0deg', offset: 0.7 }, { scale: 1 }], { ms: 420, retraso: (Math.floor(celda / lado) + (celda % lado)) * (420 / lado) }) : null)));
-        await Efectos.pausa(900);
+      }
+
+      function cerrar(primera) {
         const nombre = id ? texto(`nonogramas.d.${id}`) : texto('nonogramas.mosaico');
         void api.terminar({ ganada: true, titular: nombre, mensaje: primera ? texto('nonogramas.nuevo') : undefined, lamina: lamina({ lado, colores, fondo }, nombre) });
       }
@@ -418,6 +431,12 @@
       medir();
       pintar();
       void Efectos.animar(marco, [{ opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1 }], { muelle: 'vivo' });
+      if (resuelta()) {
+        acabada = true;
+        colorear();
+        const ultimoDelAlbum = Boolean(id) && vistos.at(-1) === id;
+        cerrar(apuntarEnElAlbum() || ultimoDelAlbum);
+      }
       return {
         redimensionar: medir,
         alAjustar: () => {

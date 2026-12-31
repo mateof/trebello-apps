@@ -75,7 +75,7 @@
       let fichas = new Map();
       let pendiente = null;
       let gesto = null;
-      let acabada = false;
+      let acabada = Boolean(estado.cerrada);
       let preguntando = false;
       if (!api.estado) api.guardar(M.escribir(estado));
 
@@ -228,10 +228,16 @@
         rematar();
         acabada = true;
         api.reloj.parar();
+        estado = { ...estado, cerrada: true };
+        api.guardar(M.escribir(estado));
         mejor = Math.max(mejor, estado.puntos);
         api.ponerAjuste(claveMejor, mejor);
         const orden = [...fichas].sort(([a], [b]) => estado.tablero[b] - estado.tablero[a]);
         await Promise.all(orden.map(([, nodo], i) => Efectos.animar(nodo.firstChild, estado.lograda ? [{ scale: 1 }, { scale: 1.14, filter: 'brightness(1.25)' }, { scale: 1 }] : [{ filter: 'saturate(1)' }, { filter: 'saturate(.25)' }], { ms: 380, retraso: i * 45, dejar: !estado.lograda })));
+        cerrar();
+      }
+
+      function cerrar() {
         void api.terminar({ ganada: estado.lograda, puntos: estado.puntos, titular: estado.lograda ? undefined : texto('dosmil.sinhueco'), mensaje: estado.lograda ? undefined : texto('dosmil.casi', { meta: 2 ** meta }), detalles: [[texto('dosmil.mayor'), String(2 ** Math.max(...estado.tablero))]] });
       }
 
@@ -279,7 +285,7 @@
       caja.addEventListener('pointercancel', soltar);
       const alTeclear = (evento) => {
         const rumbo = TECLAS[evento.key] ?? TECLAS[evento.key.toLowerCase()];
-        if (!rumbo || evento.ctrlKey || evento.metaKey || document.querySelector('.mz-hoja[open]')) return;
+        if (!rumbo || evento.ctrlKey || evento.metaKey || document.querySelector('.mz-hoja[open]') || raiz.inert) return;
         evento.preventDefault();
         jugada(rumbo);
       };
@@ -288,7 +294,8 @@
       colocarTodo();
       pintar();
       void Efectos.animar(tablero, [{ opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1 }], { muelle: 'vivo' });
-      if (!M.puedeMover(estado.tablero, lado)) void atascar();
+      if (estado.cerrada) cerrar();
+      else if (!M.puedeMover(estado.tablero, lado)) void atascar();
       return {
         destruir() {
           if (pendiente) clearTimeout(pendiente.reloj);

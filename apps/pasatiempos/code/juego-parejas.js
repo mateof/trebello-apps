@@ -60,7 +60,8 @@
       let abiertas = [];
       let mostradas = [];
       let tapar = null;
-      let quieta = false;
+      const completa = () => halladas.every(Boolean);
+      let quieta = completa();
       let viva = true;
       const nueva = !api.estado;
       const guardar = () => api.guardar(M.escribir({ halladas, jugadas, fallos }), { progreso: halladas.filter(Boolean).length / reparto.length });
@@ -141,7 +142,7 @@
       }
 
       async function celebrar(una, otra) {
-        const acaba = halladas.every(Boolean);
+        const acaba = completa();
         if (acaba) {
           quieta = true;
           api.reloj.parar();
@@ -157,6 +158,10 @@
         if (!acaba) return;
         await Efectos.pausa(350);
         await Promise.all(cartas.map((nodo, carta) => Efectos.animar(nodo, [{ translate: '0 0' }, { translate: '0 -14px' }, { translate: '0 0' }], { ms: 420, retraso: carta * 28 })));
+        cerrar();
+      }
+
+      function cerrar() {
         const segundos = Math.max(1, Math.round(api.reloj.ms() / 1000));
         const limpia = fallos === 0;
         void api.terminar({ ganada: true, tiempo: segundos, puntos: M.puntuar({ parejas, fallos, pistas: api.pistas, segundos }), mensaje: limpia ? texto('parejas.perfecta') : undefined, detalles: [[texto('parejas.turnos'), String(jugadas)]] });
@@ -190,6 +195,7 @@
       pintar();
       void Efectos.animar(mesa, [{ opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1 }], { muelle: 'vivo' });
       if (nueva && !api.diario && (api.nivel === 'peques' || api.ajuste('vistazo'))) void ensenar(reparto.map((_cual, carta) => carta), VISTAZO[ritmo]);
+      if (completa()) cerrar();
       return {
         redimensionar: medir,
         destruir() {
