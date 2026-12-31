@@ -75,7 +75,7 @@
           "type": "string",
           "label": "%{f.question}",
           "required": true,
-          "maxLength": 140
+          "maxLength": 110
         },
         "correcta": {
           "type": "string",

@@ -17,6 +17,9 @@ var TrivialDibujos = (() => {
   const ENVIO = { preguntas: 12, bytes: 6500 };
   const TABLA_MS = 2600;
   const AVISO_S = 5;
+  const RACHA = 3;
+  const LARGA = 28;
+  const MARCADOS = 5;
 
   Nucleo.estilo('tv-estilo', `
 .tv{position:absolute;inset:0;display:grid;padding:8px 10px 14px;--tv-c:#6d44cf}
@@ -40,7 +43,8 @@ var TrivialDibujos = (() => {
 .tv-reloj[data-prisa] circle+circle{stroke:#ff9b72}
 .tv-reloj[data-prisa]{animation:tv-prisa 1s infinite}
 @keyframes tv-prisa{0%,60%,100%{scale:1}15%{scale:1.13}}
-.tv-tarjeta{position:relative;display:grid;place-content:center;justify-items:center;gap:8px;padding:12px 16px;border-radius:22px;background:light-dark(#fffdf8,#241c40);color:light-dark(#22163f,#fbf7ff);text-align:center;box-shadow:inset 0 6px 0 var(--tv-c),0 10px 22px rgb(0 0 0/.28);overflow:hidden}
+.tv-tarjeta{position:relative;display:grid;place-content:center;justify-items:center;gap:8px;padding:12px 16px;border-radius:22px;background:light-dark(#fffdf8,#241c40);color:light-dark(#22163f,#fbf7ff);text-align:center;box-shadow:inset 0 6px 0 var(--tv-c),0 10px 22px rgb(0 0 0/.28)}
+.tv-tarjeta .tv-nota{position:absolute;inset:-9px auto auto 50%;translate:-50%;white-space:nowrap;box-shadow:0 2px 5px rgb(0 0 0/.25)}
 .tv-pregunta{margin:0;font:800 var(--tv-letra,1.3rem)/1.18 var(--display);letter-spacing:-.015em;text-wrap:balance;overflow-wrap:anywhere}
 .tv-nota{margin:0;padding:3px 11px;border-radius:99px;font:750 .76rem/1.25 var(--t-font);background:#ffd668;color:#2b1a05}
 .tv-opciones{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
@@ -95,7 +99,18 @@ var TrivialDibujos = (() => {
 .tv-juego{grid-template:auto minmax(0,1fr)/minmax(0,1fr) minmax(0,1.05fr);gap:7px 12px}
 .tv-cinta{grid-column:1/-1}
 .tv-opciones{grid-template-columns:minmax(0,1fr);align-content:center}
-.tv-filas{grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:5px 10px}
+}
+@container (min-aspect-ratio:1/1) and (max-height:420px){
+.tv-tabla{grid-template:auto minmax(0,1fr)/minmax(0,1fr) auto;gap:6px 10px;padding:9px 12px}
+.tv-solucion{grid-template-columns:minmax(0,1fr) auto}
+.tv-solucion>svg{display:none}
+.tv-solucion b{font-size:.98rem}
+.tv-mando{grid-area:1/2}
+.tv-filas{grid-column:1/-1;gap:3px;grid-auto-rows:minmax(0,34px)}
+.tv-fila{min-height:0}
+.tv-quienes{max-width:62px;padding-left:5px;gap:2px 0}
+.tv-opcion .tv-quien{width:19px;height:19px;margin-left:-5px;font-size:.56rem;box-shadow:0 0 0 1.5px #fff}
+.tv-opciones[data-largas] .tv-opcion{font-size:.82rem}
 }
 @container (min-aspect-ratio:1/1) and (max-height:290px){
 .tv{padding:5px 8px 9px}
@@ -106,8 +121,6 @@ var TrivialDibujos = (() => {
 .tv-rueda svg{width:28px;height:28px}
 .tv .tv-opcion{min-height:44px;padding-block:3px}
 .tv-opciones{gap:5px}
-.tv-tabla{gap:5px;padding:9px 12px}
-.tv-filas{grid-auto-rows:minmax(0,30px)}
 }
 @container (min-width:720px) and (min-height:380px){
 .tv{padding:18px 26px 22px}
@@ -275,7 +288,7 @@ var TrivialDibujos = (() => {
       portadilla.replaceChildren(...[dibujar(category), el('small', {}, texto('trivial.numero', { n: vista.round, total: vista.rounds })), el('strong', {}, nombreDe(category)), vista.double && el('p', { class: 'tv-nota' }, texto('trivial.doble'))].filter(Boolean));
     }
 
-    const letra = (valor) => [[34, 1.6], [58, 1.36], [82, 1.2], [Infinity, 1.05]].find(([hasta]) => valor.length <= hasta)[1];
+    const letra = (valor) => [[34, 1.6], [58, 1.36], [82, 1.2], [Infinity, 0.98]].find(([hasta]) => valor.length <= hasta)[1];
 
     function pintarPregunta() {
       const { category, text, options, family } = vista.question;
@@ -286,6 +299,7 @@ var TrivialDibujos = (() => {
       nota.textContent = texto(vista.double ? 'trivial.doble' : 'trivial.familia');
       botones = options.map((opcion, i) => el('button', { type: 'button', class: 'tv-opcion', style: { '--o': TONOS[i] }, data: { opcion: i }, onclick: () => void responder(i) }, el('b', { 'aria-hidden': 'true' }), el('span', {}, opcion), el('span', { class: 'tv-quienes' })));
       opciones.replaceChildren(...botones);
+      opciones.toggleAttribute('data-largas', options.some((opcion) => opcion.length > LARGA));
       pintarOpciones();
     }
 
@@ -382,16 +396,16 @@ var TrivialDibujos = (() => {
         api.sonar('error');
         if (reveal.picks[me] !== null) void fx.sacudir(botones[reveal.picks[me]]);
       } else api.sonar('turno');
-      players.forEach(({ streak }, i) => {
-        if (streak >= 3 && reveal.gains[i]) api.globo(i, texto('trivial.racha', { n: streak }), 2200);
-      });
+      const mejor = Math.max(...players.map(({ streak }) => streak));
+      const encadena = players[me]?.streak === mejor ? me : players.findIndex(({ streak }) => streak === mejor);
+      if (mejor >= RACHA) api.globo(encadena, texto('trivial.racha', { n: mejor }), 2200);
       const mia = me === null ? '' : acierto ? texto('trivial.n.bien', { n: reveal.gains[me] }) : texto('trivial.n.mal');
       api.anunciar(`${mia} ${texto('trivial.n.era', { respuesta: question.options[reveal.correct] })}`.trim(), true);
     }
 
     function pintarMarcas() {
       vista.players.forEach(({ score, active }, i) => {
-        if (active) api.marcas(i, { puntos: score, texto: vista.answered.includes(i) ? texto('trivial.ya') : undefined });
+        if (active) api.marcas(i, { puntos: score, texto: vista.players.length <= MARCADOS && vista.answered.includes(i) ? texto('trivial.ya') : undefined });
       });
     }
 
@@ -444,7 +458,6 @@ var TrivialDibujos = (() => {
       mandar([]);
       if (api.ahora() >= vista.from) abrirPregunta(deprisa);
       else if (mostrar('portadilla')) {
-        pintarPortadilla();
         api.sonar('turno');
         void fx.aparecer(portadilla);
       }
@@ -483,6 +496,7 @@ var TrivialDibujos = (() => {
           elegida = null;
           avisada = null;
           horaTabla = 0;
+          pintarPortadilla();
           pintarPregunta();
         } else pintarOpciones();
         pintarCuenta();

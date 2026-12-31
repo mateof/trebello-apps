@@ -8,7 +8,7 @@ var Trivial = (() => {
     home: ['cas', 'dia'],
   };
   const PLANS = { kids: [0], easy: [1], mixed: [1, 1, 2, 2, 3], hard: [3, 2, 3] };
-  const FAMILY = { perPlayer: 12, total: 40, share: 0.5, question: 140, answer: 48 };
+  const FAMILY = { perPlayer: 12, total: 40, share: 0.5, question: 110, answer: 48 };
   let bank = null;
 
   function questions() {

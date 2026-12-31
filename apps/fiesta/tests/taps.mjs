@@ -12,7 +12,8 @@ export const test = base.extend({
     });
     const banco = new Banco({ app: 'fiesta' });
     const port = await banco.escuchar();
-    await use(async (juego, { size = [360, 640], options = {}, enter, ...params } = {}) => {
+    await use(async (juego, { size = [360, 640], options = {}, enter, prepare, ...params } = {}) => {
+      prepare?.(banco);
       await page.setViewportSize({ width: size[0], height: size[1] });
       await page.goto(`http://127.0.0.1:${port}/?${new URLSearchParams({ app: 'fiesta', juego, fase: enter ? 'salon' : 'partida', ...(enter && { vacio: 1 }), solo: 1, tam: size.join('x'), ritmo: 1e6, semilla: 3, opciones: JSON.stringify(options), ...params })}`);
       const frame = page.frameLocator('iframe').first();
