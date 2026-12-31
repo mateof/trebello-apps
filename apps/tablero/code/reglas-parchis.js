@@ -1,4 +1,4 @@
-(() => {
+var Parchis = (() => {
   const TRACK = 68;
   const LAST_TRACK = 63;
   const GOAL = 71;
@@ -263,4 +263,6 @@
       else if (state.phase === 'move') resume(state, emit);
     },
   });
+
+  return { TRACK, LAST_TRACK, GOAL, EXITS, COLORS, SAFE, squareOf };
 })();

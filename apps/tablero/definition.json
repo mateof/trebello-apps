@@ -229,7 +229,16 @@
           60,
           120
         ],
-        "spectators": true
+        "spectators": true,
+        "bots": {
+          "engine": 1,
+          "module": "rival-flota",
+          "levels": [
+            "easy",
+            "normal",
+            "hard"
+          ]
+        }
       },
       {
         "id": "cuatro",
@@ -312,7 +321,15 @@
           120,
           0
         ],
-        "spectators": true
+        "spectators": true,
+        "bots": {
+          "engine": 1,
+          "module": "rival-parchis",
+          "levels": [
+            "easy",
+            "normal"
+          ]
+        }
       },
       {
         "id": "oca",
@@ -331,7 +348,14 @@
           120,
           0
         ],
-        "spectators": true
+        "spectators": true,
+        "bots": {
+          "engine": 1,
+          "module": "rival-oca",
+          "levels": [
+            "normal"
+          ]
+        }
       },
       {
         "id": "domino",
@@ -350,7 +374,16 @@
           120,
           0
         ],
-        "spectators": true
+        "spectators": true,
+        "bots": {
+          "engine": 1,
+          "module": "rival-domino",
+          "levels": [
+            "easy",
+            "normal",
+            "hard"
+          ]
+        }
       },
       {
         "id": "backgammon",
@@ -369,7 +402,16 @@
           60,
           120
         ],
-        "spectators": true
+        "spectators": true,
+        "bots": {
+          "engine": 1,
+          "module": "rival-backgammon",
+          "levels": [
+            "easy",
+            "normal",
+            "hard"
+          ]
+        }
       },
       {
         "id": "molino",
@@ -633,6 +675,31 @@
       "id": "rival-ajedrez",
       "name": "rival-ajedrez",
       "file": "code/rival-ajedrez.js"
+    },
+    {
+      "id": "rival-flota",
+      "name": "rival-flota",
+      "file": "code/rival-flota.js"
+    },
+    {
+      "id": "rival-oca",
+      "name": "rival-oca",
+      "file": "code/rival-oca.js"
+    },
+    {
+      "id": "rival-domino",
+      "name": "rival-domino",
+      "file": "code/rival-domino.js"
+    },
+    {
+      "id": "rival-backgammon",
+      "name": "rival-backgammon",
+      "file": "code/rival-backgammon.js"
+    },
+    {
+      "id": "rival-parchis",
+      "name": "rival-parchis",
+      "file": "code/rival-parchis.js"
     }
   ]
 }
