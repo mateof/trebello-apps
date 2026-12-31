@@ -1,5 +1,6 @@
 const POR_PAGINA = 30;
 const REGLAS_CON_HISTORIAL = 12;
+const ORDENES_CON_HISTORIAL = 12;
 const PESTANAS = ['solicitudes', 'avisos', 'uso', 'historial'];
 const filtros = el('div', { class: 'ct-grupo' });
 const lienzo = el('div', { class: 'ct' });
@@ -24,6 +25,14 @@ const GRAVEDADES = {
   fallos_app: ['octagon-exclamation-point', 'fallo'],
   codigo_usado: ['key-round', 'pendiente'],
   sin_conexion: ['cloud-off', 'pendiente'],
+  sin_espacio: ['octagon-exclamation-point', 'fallo'],
+  datos_recuperados: ['rotate-ccw-clock', 'pendiente'],
+  datos_perdidos: ['octagon-exclamation-point', 'fallo'],
+  reglas_perdidas: ['octagon-exclamation-point', 'fallo'],
+  funcion_no_cambiada: ['octagon-exclamation-point', 'fallo'],
+  paso_fallido: ['octagon-exclamation-point', 'fallo'],
+  liberacion_cortada: ['shield-exclamation-point', 'fallo'],
+  datos_mas_nuevos: ['octagon-exclamation-point', 'pendiente'],
   zona_entra: ['map-pin', ''],
   zona_sale: ['map-pin', ''],
 };
@@ -91,7 +100,7 @@ function vistaDeSolicitudes() {
 
 function detalleDeAviso(data) {
   const partes = [nombreDe('dispositivos', data.dispositivo), cuando(data.ocurridoEn)];
-  if (data.tipo === 'abierto_pin' || data.tipo === 'abierto_codigo') return [textoDeDuracion(data.duracion, data.minutos), textoDeMotivo(data.motivo), ...partes].filter(Boolean).join(' · ');
+  if (data.tipo === 'abierto_pin' || data.tipo === 'abierto_codigo') return [data.motivo === 'perdido' ? '' : textoDeDuracion(data.duracion, data.minutos), textoDeMotivo(data.motivo), ...partes].filter(Boolean).join(' · ');
   return [data.detalle, ...partes].filter(Boolean).join(' · ');
 }
 
@@ -173,13 +182,20 @@ function textoDeBloqueo(cambio) {
   return ['lock', pedido.hasta ? rellenar(T.pidioBloquearHasta, { hora: cuando(pedido.hasta) }) : T.pidioBloquear];
 }
 
-function lineasDeHistorial(registro, entradas) {
-  const esRegla = !registro.data.tipo || !['movil', 'tableta'].includes(registro.data.tipo);
+function textoDeCambio({ field, after }, op) {
+  if (field === 'bloqueo') return textoDeBloqueo({ after });
+  if (field === 'perdido' && after) return ['map-pinned', after.activo ? T.pidioPerdido : T.pidioQuitarPerdido];
+  if (field === 'seguimiento' && after) return ['route', after.activo ? T.pidioRecorrido : T.pidioQuitarRecorrido];
+  return field === 'nombre' && op === 'update' ? ['pencil', T.cambioNombre] : null;
+}
+
+function lineasDeHistorial(coleccion, registro, entradas) {
   return entradas.flatMap((entrada) => {
     const base = { en: entrada.at, quien: entrada.actor.name || (entrada.actor.kind === 'owner' ? T.titular : T.alguien) };
-    if (!esRegla) {
+    if (coleccion === 'ordenes') return entrada.op === 'create' ? [{ ...base, simbolo: 'send', texto: rellenar(T.pidioOrden, { orden: T[`orden_${registro.data.tipo}`] || registro.data.tipo }), donde: nombreDe('dispositivos', registro.data.dispositivo) }] : [];
+    if (coleccion === 'dispositivos') {
       return entrada.changes.flatMap((cambio) => {
-        const texto = cambio.field === 'bloqueo' ? textoDeBloqueo(cambio) : cambio.field === 'nombre' && entrada.op === 'update' ? ['pencil', T.cambioNombre] : null;
+        const texto = textoDeCambio(cambio, entrada.op);
         return texto ? [{ ...base, simbolo: texto[0], texto: texto[1], donde: registro.data.nombre }] : [];
       });
     }
@@ -194,12 +210,13 @@ async function pedirHistorial() {
   const dispositivos = datos.dispositivos.filter((dispositivo) => !elegido || dispositivo.id === elegido);
   const hijos = new Set(dispositivos.map((dispositivo) => dispositivo.data.hijo));
   const reglas = datos.reglas.filter((regla) => !elegido || regla.data.dispositivo === elegido || hijos.has(regla.data.hijo)).sort((a, b) => b.updatedAt - a.updatedAt).slice(0, REGLAS_CON_HISTORIAL);
+  const ordenes = datos.ordenes.filter(delElegido).slice(0, ORDENES_CON_HISTORIAL);
   const lineas = [];
   try {
-    for (const [coleccion, registros] of [['dispositivos', dispositivos], ['reglas', reglas]]) {
+    for (const [coleccion, registros] of [['dispositivos', dispositivos], ['reglas', reglas], ['ordenes', ordenes]]) {
       for (const registro of registros) {
         const { items } = await trebello.records.history(coleccion, registro.id);
-        lineas.push(...lineasDeHistorial(registro, items));
+        lineas.push(...lineasDeHistorial(coleccion, registro, items));
       }
     }
     historial = lineas.sort((a, b) => b.en - a.en);
@@ -233,7 +250,7 @@ function pintar() {
   pintarEn(lienzo, ...[sinConexion(), ...vistas[pestana]()].flat(3).filter(Boolean));
 }
 
-void arrancar(['hijos', 'dispositivos', 'reglas', 'estados', 'inventarios', 'uso', 'avisos', 'solicitudes'], () => {
+void arrancar(['hijos', 'dispositivos', 'reglas', 'estados', 'inventarios', 'uso', 'avisos', 'solicitudes', ...(puede('ordenes', 'read') ? ['ordenes'] : [])], () => {
   if (!lienzo.isConnected) trebello.root.replaceChildren(el('div', { class: 'ct' }, filtros, lienzo));
   pintar();
 });

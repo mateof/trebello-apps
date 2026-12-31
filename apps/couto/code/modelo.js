@@ -5,6 +5,13 @@ const VISTO_RECIENTE = 20 * MINUTO;
 const VISTO_CON_ORDEN = 2 * MINUTO;
 const REGLAS_MAXIMAS = 200;
 const OPERACIONES_POR_LOTE = 25;
+const VIGENCIAS = { sonar: 600, informar: 600, ubicar: 600, actualizar: 86400, liberar: 86400 };
+const HUECO_DEL_RECORRIDO = 15 * MINUTO;
+const METROS_POR_GRADO = 111320;
+const METROS_MINIMOS = 200;
+const MENSAJE_MAXIMO = 200;
+const TELEFONO_MAXIMO = 20;
+const TELEFONO_VALIDO = /^[0-9+() -]*[0-9][0-9+() -]*$/;
 const PERMISOS = ['propietario', 'uso', 'notificaciones', 'bateria', 'ubicacion'];
 
 function rellenar(texto, valores = {}) {
@@ -101,7 +108,7 @@ function reglasQueRecibe(reglas, dispositivo) {
 function cambiosPendientes(reglas, dispositivo, estado) {
   if (!estado) return null;
   const aplicadas = (estado.data.aplicado && estado.data.aplicado.reglas) || {};
-  const recibidas = reglasQueRecibe(reglas, dispositivo);
+  const recibidas = reglasQueRecibe(reglas, dispositivo).filter((regla) => regla.data.tipo !== 'web');
   const vigentes = new Set(recibidas.map((regla) => regla.id));
   const nuevas = recibidas.filter((regla) => !(aplicadas[regla.id] >= regla.version)).length;
   return nuevas + Object.keys(aplicadas).filter((id) => !vigentes.has(id)).length;
@@ -145,9 +152,10 @@ function situacionDe(dispositivo, estado, enlace, ahora) {
   const conexion = conexionDe(estado, enlace, orden, ahora);
   if (!estado) return { clave: 'esperando', orden, conexion, hasta: null };
   const pantalla = estado.data.pantalla || {};
+  if (pantalla.modo === 'perdido') return { clave: 'perdido', orden, conexion, hasta: null };
   if (orden && orden.fase === 'bloqueado') return { clave: 'bloqueado', orden, conexion, hasta: orden.hasta, desde: orden.en };
   if (pantalla.hasta && pantalla.hasta <= ahora) return { clave: 'antiguo', orden, conexion, hasta: null };
-  const claves = { libre: 'libre', orden: 'bloqueado', descanso: 'descanso', escuela: 'escuela', limite_total: 'limite', perdido: 'perdido' };
+  const claves = { libre: 'libre', orden: 'bloqueado', descanso: 'descanso', escuela: 'escuela', limite_total: 'limite' };
   return { clave: claves[pantalla.modo] || 'antiguo', orden, conexion, hasta: pantalla.hasta || null, nombre: pantalla.nombre || '' };
 }
 
@@ -311,4 +319,93 @@ function masUsadas(dias, nombres, cuantas) {
     .map(([paquete, segundos]) => ({ paquete, segundos, nombre: nombres.get(paquete) || paquete }))
     .sort((a, b) => b.segundos - a.segundos)
     .slice(0, cuantas);
+}
+
+function ordenDeTipo(ordenes, dispositivo, tipo) {
+  return ordenes.filter(({ data }) => data.dispositivo === dispositivo && data.tipo === tipo).reduce((ultima, orden) => (ultima && ultima.createdAt >= orden.createdAt ? ultima : orden), null);
+}
+
+function faseDeOrden({ data }, ahora) {
+  if (data.estado === 'confirmada') return 'hecha';
+  if (data.estado === 'fallida') return 'fallida';
+  const caducada = data.estado === 'caducada' || ahora > data.pedidaEn + data.vigencia * 1000;
+  if (caducada) return data.tipo === 'liberar' || data.estado === 'enviada' ? 'dudosa' : 'caducada';
+  if (data.estado === 'enviada') return 'recibida';
+  return ahora - data.pedidaEn > ESPERA_RESPUESTA ? 'tarda' : 'pendiente';
+}
+
+function ordenEnMarcha(orden, ahora) {
+  return Boolean(orden && ['pendiente', 'tarda', 'recibida'].includes(faseDeOrden(orden, ahora)));
+}
+
+function faseDeSeguimiento(dispositivo, estado) {
+  const pedido = dispositivo.data.seguimiento;
+  const aplicado = (estado && estado.data.aplicado && estado.data.aplicado.seguimiento) || null;
+  if (pedido && pedido.activo) return aplicado === pedido.id ? 'activo' : 'pendiente';
+  return aplicado ? 'quitando' : 'apagado';
+}
+
+function faseDePerdido(dispositivo, estado, avisos) {
+  const pedido = dispositivo.data.perdido;
+  const pantalla = (estado && estado.data.pantalla) || {};
+  const activo = Boolean(pedido && pedido.activo);
+  if (!activo) return { fase: pantalla.modo === 'perdido' ? 'quitando' : 'apagado' };
+  if (pantalla.modo === 'perdido' && pantalla.id === pedido.id) return { fase: 'aplicado' };
+  const apertura = avisos.filter(({ data }) => data.dispositivo === dispositivo.id && data.motivo === 'perdido' && data.ocurridoEn >= pedido.desde).sort((a, b) => b.data.ocurridoEn - a.data.ocurridoEn)[0];
+  return apertura ? { fase: 'abierto', en: apertura.data.ocurridoEn } : { fase: 'pendiente' };
+}
+
+function datosDePerdido(mensaje, telefono) {
+  const limpio = { mensaje: mensaje.trim(), telefono: telefono.trim() };
+  if (limpio.mensaje.length > MENSAJE_MAXIMO) return { fallo: 'mensaje' };
+  if (limpio.telefono && (limpio.telefono.length > TELEFONO_MAXIMO || !TELEFONO_VALIDO.test(limpio.telefono))) return { fallo: 'telefono' };
+  return { campos: Object.fromEntries(Object.entries(limpio).filter(([, valor]) => valor)) };
+}
+
+function posicionValida(punto) {
+  return Boolean(punto) && Number.isFinite(punto.en) && Number.isFinite(punto.lat) && Math.abs(punto.lat) <= 90 && Number.isFinite(punto.lon) && Math.abs(punto.lon) <= 180;
+}
+
+function puntosDe(registros) {
+  const unicos = new Map(registros.flatMap(({ data }) => (Array.isArray(data.puntos) ? data.puntos : [])).filter(posicionValida).map((punto) => [punto.en, punto]));
+  return [...unicos.values()].sort((a, b) => a.en - b.en);
+}
+
+function ultimaPosicion(puntos, ordenes, dispositivo) {
+  const localizadas = ordenes.filter(({ data }) => data.dispositivo === dispositivo && data.tipo === 'ubicar' && data.estado === 'confirmada').map(({ data }) => data.resultado).filter(posicionValida);
+  return [...puntos, ...localizadas].reduce((ultima, punto) => (ultima && ultima.en >= punto.en ? ultima : punto), null);
+}
+
+function coordenadas({ lat, lon }) {
+  return `${lat.toFixed(5)}, ${lon.toFixed(5)}`;
+}
+
+function planoDe(puntos, ancho, alto, margen) {
+  const [origen] = puntos;
+  const minimo = Math.max(METROS_MINIMOS, 2.5 * (puntos[puntos.length - 1].precision || 0));
+  const estrecho = Math.max(0.01, Math.cos((origen.lat * Math.PI) / 180));
+  const enMetros = puntos.map(({ lat, lon }) => ({ x: ((((lon - origen.lon + 540) % 360) + 360) % 360 - 180) * METROS_POR_GRADO * estrecho, y: (origen.lat - lat) * METROS_POR_GRADO }));
+  const xs = enMetros.map(({ x }) => x);
+  const ys = enMetros.map(({ y }) => y);
+  const extremos = [xs, ys].map((valores) => valores.reduce(([menor, mayor], valor) => [Math.min(menor, valor), Math.max(mayor, valor)], [Infinity, -Infinity]));
+  const [[izquierda, derecha], [arriba, abajo]] = extremos;
+  const metrosPorUnidad = Math.max((derecha - izquierda) / (ancho - 2 * margen), (abajo - arriba) / (alto - 2 * margen), minimo / (Math.min(ancho, alto) - 2 * margen));
+  const colocados = enMetros.map(({ x, y }, indice) => ({ x: ancho / 2 + (x - (izquierda + derecha) / 2) / metrosPorUnidad, y: alto / 2 + (y - (arriba + abajo) / 2) / metrosPorUnidad, punto: puntos[indice] }));
+  return { colocados, metrosPorUnidad, tramos: tramosDe(colocados), escala: escalaPara(metrosPorUnidad * (ancho / 3)) };
+}
+
+function tramosDe(colocados) {
+  return colocados.slice(1).reduce((tramos, colocado, indice) => {
+    const anterior = colocados[indice];
+    const hueco = colocado.punto.en - anterior.punto.en > HUECO_DEL_RECORRIDO;
+    const ultimo = tramos[tramos.length - 1];
+    if (ultimo && ultimo.hueco === hueco && !hueco) ultimo.puntos.push(colocado);
+    else tramos.push({ hueco, puntos: [anterior, colocado] });
+    return tramos;
+  }, []);
+}
+
+function escalaPara(metros) {
+  const potencia = 10 ** Math.floor(Math.log10(metros));
+  return ([5, 2].find((paso) => paso * potencia <= metros) || 1) * potencia;
 }

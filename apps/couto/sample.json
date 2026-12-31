@@ -33,7 +33,14 @@
         "hijo": {
           "$ref": "lua"
         },
-        "tipo": "movil"
+        "tipo": "movil",
+        "seguimiento": {
+          "activo": true,
+          "id": "muestra-2",
+          "desde": {
+            "$hours": -50
+          }
+        }
       }
     },
     {
@@ -282,7 +289,7 @@
           "uso": "ok",
           "notificaciones": "ok",
           "bateria": "ok",
-          "ubicacion": "no_disponible"
+          "ubicacion": "ok"
         },
         "pantalla": {
           "modo": "libre"
@@ -297,7 +304,8 @@
         },
         "aplicado": {
           "reglas": {},
-          "solicitudes": []
+          "solicitudes": [],
+          "seguimiento": "muestra-2"
         },
         "errores": []
       }
@@ -961,6 +969,149 @@
       }
     },
     {
+      "collection": "ubicaciones",
+      "data": {
+        "dispositivo": {
+          "$ref": "movil"
+        },
+        "dia": {
+          "$day": -2
+        },
+        "puntos": [
+          {
+            "en": {
+              "$hours": -40
+            },
+            "lat": 42.0,
+            "lon": -8.0,
+            "precision": 12
+          },
+          {
+            "en": {
+              "$hours": -39.9
+            },
+            "lat": 42.0008,
+            "lon": -7.99865,
+            "precision": 9
+          },
+          {
+            "en": {
+              "$hours": -39.8
+            },
+            "lat": 42.0018,
+            "lon": -7.99622,
+            "precision": 15
+          },
+          {
+            "en": {
+              "$hours": -39.7
+            },
+            "lat": 42.003,
+            "lon": -7.99487,
+            "precision": 11
+          },
+          {
+            "en": {
+              "$hours": -39.6
+            },
+            "lat": 42.0044,
+            "lon": -7.99514,
+            "precision": 8
+          }
+        ]
+      }
+    },
+    {
+      "collection": "ubicaciones",
+      "data": {
+        "dispositivo": {
+          "$ref": "movil"
+        },
+        "dia": {
+          "$day": -1
+        },
+        "puntos": [
+          {
+            "en": {
+              "$hours": -16
+            },
+            "lat": 42.0,
+            "lon": -8.0,
+            "precision": 12
+          },
+          {
+            "en": {
+              "$hours": -15.9
+            },
+            "lat": 42.0008,
+            "lon": -7.99865,
+            "precision": 9
+          },
+          {
+            "en": {
+              "$hours": -15.8
+            },
+            "lat": 42.0018,
+            "lon": -7.99622,
+            "precision": 15
+          },
+          {
+            "en": {
+              "$hours": -15.7
+            },
+            "lat": 42.003,
+            "lon": -7.99487,
+            "precision": 11
+          },
+          {
+            "en": {
+              "$hours": -15.6
+            },
+            "lat": 42.0044,
+            "lon": -7.99514,
+            "precision": 8
+          }
+        ]
+      }
+    },
+    {
+      "collection": "ubicaciones",
+      "data": {
+        "dispositivo": {
+          "$ref": "movil"
+        },
+        "dia": {
+          "$day": -1
+        },
+        "puntos": [
+          {
+            "en": {
+              "$hours": -7
+            },
+            "lat": 42.0056,
+            "lon": -7.99325,
+            "precision": 12
+          },
+          {
+            "en": {
+              "$hours": -6.9
+            },
+            "lat": 42.0062,
+            "lon": -7.99028,
+            "precision": 9
+          },
+          {
+            "en": {
+              "$hours": -6.8
+            },
+            "lat": 42.006,
+            "lon": -7.98812,
+            "precision": 15
+          }
+        ]
+      }
+    },
+    {
       "collection": "solicitudes",
       "data": {
         "dispositivo": {
@@ -1074,6 +1225,23 @@
           "$hours": -46
         },
         "leido": true
+      }
+    },
+    {
+      "collection": "ordenes",
+      "data": {
+        "dispositivo": {
+          "$ref": "movil"
+        },
+        "tipo": "sonar",
+        "pedidaEn": {
+          "$hours": -5
+        },
+        "vigencia": 600,
+        "estado": "confirmada",
+        "hechaEn": {
+          "$hours": -5
+        }
       }
     }
   ]

@@ -41,7 +41,7 @@ Todas traen un asistente que conoce sus datos, con atajos para lo más habitual.
 | Retos familiares | Clasificación semanal de kilómetros de la familia y retos compartidos, con Strava o a mano | Código (SDK 1.8), tarea con conexión opcional (Strava), 1 aviso |
 | Comunidad de vecinos | Cuotas de cada piso, incidencias, votaciones con recuento, actas y avisos | Código (SDK 1.8), 3 avisos |
 | Club deportivo | Equipos, jugadores, convocatorias con confirmación de asistencia, resultados, cuotas y calendario .ics | Código (SDK 1.8), 2 avisos |
-| Couto | Límites y horarios para los móviles Android de los hijos: aplicaciones, tiempo diario, descansos, bloqueo y solicitudes. Necesita la aplicación Couto en cada móvil | Código (SDK 1.12), dispositivos vinculados, roles, 2 tareas, 5 avisos, Trebello 0.37.0 |
+| Couto | Límites y horarios para los móviles y tabletas Android de los hijos: aplicaciones, tiempo diario, descansos, bloqueo, solicitudes, ubicación y modo perdido. Necesita la aplicación Couto en cada dispositivo | Código (SDK 1.12), dispositivos vinculados, roles, 2 tareas, 5 avisos, Trebello 0.37.0 |
 | Mascotas | Vacunas, desparasitaciones, gráfica de peso y visitas al veterinario de cada mascota | Código (SDK 1.8), 3 avisos |
 | Bebé | Tomas, pañales, sueño y crecimiento apuntados con un toque, con el resumen del día | Código (SDK 1.8), 1 aviso |
 | Inventario de casa | Lo que hay en cada estancia con foto, ticket, valor y garantía, con informe imprimible para el seguro | Código (SDK 1.8), 1 aviso |

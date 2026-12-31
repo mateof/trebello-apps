@@ -102,6 +102,68 @@ test.describe(`${ID} dispositivos`, () => {
     await Promise.all([ve.context.dispose(), gestiona.context.dispose()]);
   });
 
+  test('where a device has been is read only by who manages: who can only see gets no route, no result of a locate order and no zone alert, and cannot track, mark as lost or delete', async ({ trebello, owner }) => {
+    const { slug, registros, moviles } = await familia(trebello, owner, { vincular: 'movil' });
+    const { movil } = moviles;
+    const punto = { en: Date.now(), lat: 42.12345, lon: -8.54321, precision: 12 };
+    const tramo = await movil.situar(hoyEnMadrid(), '10-aaaaaa', [punto]);
+    const crear = (tipo) => trebello.create(slug, 'ordenes', { dispositivo: registros.movil.id, tipo, pedidaEn: Date.now(), vigencia: 600 });
+    const [ubicar, sonar] = [await crear('ubicar'), await crear('sonar')];
+    await movil.contestarOrden('ubicar', { estado: 'confirmada', resultado: { ...punto, reciente: true } });
+    await trebello.create(slug, 'avisos', { dispositivo: registros.movil.id, tipo: 'zona_entra', nombre: 'Casa', ocurridoEn: Date.now() });
+    await movil.guardar('avisos', 'a', { tipo: 'abierto_pin', motivo: 'perdido', duracion: 'hasta_bloquear', ocurridoEn: Date.now() });
+    const ve = await invitado(owner, slug, 've');
+    const gestiona = await invitado(owner, slug, 'gestiona');
+    const ruta = (coleccion) => `/api/a/${slug}/c/${coleccion}`;
+    const lecturas = (call) => [
+      call('POST', `${ruta('ubicaciones')}/query`, {}),
+      call('GET', `${ruta('ubicaciones')}/${tramo.id}`),
+      call('GET', `${ruta('ubicaciones')}/export.csv`),
+      call('POST', `${ruta('ubicaciones')}/aggregate`, { groupBy: ['dia'] }),
+      call('GET', `${ruta('ordenes')}/${ubicar.id}`),
+      call('GET', `${ruta('ordenes')}/${ubicar.id}/history`),
+    ];
+    for (const [i, lectura] of lecturas(ve.call).entries()) expect([403, 404], `lectura ${i}`).toContain(await estadoHttp(lectura));
+    expect((await ve.call('POST', `${ruta('ordenes')}/query`, {})).items.map((item) => item.id)).toEqual([sonar.id]);
+    expect((await ve.call('POST', `${ruta('avisos')}/query`, {})).items.map((item) => item.data.tipo)).toEqual(['abierto_pin']);
+    const dispositivo = await trebello.get(slug, 'dispositivos', registros.movil.id);
+    const escrituras = [
+      { op: 'update', collection: 'dispositivos', id: dispositivo.id, expectedVersion: dispositivo.version, data: { seguimiento: { activo: true, id: 's', desde: 1 } } },
+      { op: 'update', collection: 'dispositivos', id: dispositivo.id, expectedVersion: dispositivo.version, data: { perdido: { activo: true, id: 'p', desde: 1 } } },
+      { op: 'create', collection: 'ordenes', data: { dispositivo: dispositivo.id, tipo: 'ubicar', pedidaEn: Date.now(), vigencia: 600 } },
+      { op: 'delete', collection: 'ubicaciones', id: tramo.id },
+    ];
+    for (const op of escrituras) expect(await estadoHttp(ve.call('POST', `/api/a/${slug}/batch`, { ops: [op] })), `${op.op} ${op.collection}`).toBe(403);
+    const visto = await gestiona.call('POST', `${ruta('ubicaciones')}/query`, {});
+    expect(visto.items.map((item) => item.data.puntos)).toEqual([[punto]]);
+    expect((await gestiona.call('GET', `${ruta('ordenes')}/${ubicar.id}`)).data.resultado).toMatchObject({ lat: 42.12345 });
+    expect(await estadoHttp(gestiona.call('POST', `/api/a/${slug}/batch`, { ops: [{ op: 'update', collection: 'ubicaciones', id: tramo.id, data: { puntos: [] } }] }))).toBe(403);
+    expect(await estadoHttp(gestiona.call('POST', `/api/a/${slug}/batch`, { ops: [escrituras[0], escrituras[2], escrituras[3]] }))).toBe(200);
+    expect((await movil.leer()).body.collections.dispositivos[0].data.seguimiento).toMatchObject({ activo: true, id: 's' });
+    await Promise.all([ve.context.dispose(), gestiona.context.dispose()]);
+  });
+
+  test('the assistant is told never to track, mark as lost, photograph, order or lock, and never to read keys', async ({ trebello }) => {
+    const slug = await trebello.install(ID);
+    const { definition } = await trebello.api('GET', `/api/a/${slug}`);
+    const { instructions } = definition.agent;
+    for (const orden of [/Never turn location tracking, lost mode or the anti-theft photo on or off/, /Never lock or unlock a device, never create or change ordenes/, /never read it, list it, show it or work out unlock codes/]) expect(instructions).toMatch(orden);
+    for (const campo of ['seguimiento', 'perdido', 'fotoAntirrobo', 'bloqueo']) expect(instructions).toContain(`dispositivos.${campo}`);
+  });
+
+  test('every alert the Android app knows is accepted and shown, with lost mode as its reason', async ({ trebello, owner }) => {
+    const { slug, registros, moviles } = await familia(trebello, owner, { vincular: 'movil' });
+    const { ui } = trebello.texts(ID);
+    const tipos = ['pin_fallos', 'app_nueva', 'app_no_bloqueada', 'regla_ignorada', 'abierto_pin', 'abierto_codigo', 'permiso_uso', 'hora_cambiada', 'fallos_app', 'codigo_usado', 'sin_espacio', 'datos_recuperados', 'datos_perdidos', 'reglas_perdidas', 'funcion_no_cambiada', 'paso_fallido', 'liberacion_cortada', 'datos_mas_nuevos'];
+    for (const [i, tipo] of tipos.filter((tipo) => tipo !== 'abierto_pin').entries()) await trebello.create(slug, 'avisos', { dispositivo: registros.movil.id, tipo, ocurridoEn: Date.now() - i });
+    await moviles.movil.guardar('avisos', 'perdido', { tipo: 'abierto_pin', motivo: 'perdido', duracion: 'hasta_bloquear', ocurridoEn: Date.now() });
+    const { frame } = await trebello.open(slug, 'actividad?p=avisos');
+    for (const tipo of tipos) await expect(frame.locator(`[data-aviso="${tipo}"]`)).toContainText(ui(`aviso_${tipo}`).split('{')[0].trim());
+    await expect(frame.locator('[data-aviso="abierto_pin"]')).toContainText(ui('motivo_perdido'));
+    await expect(frame.locator('[data-aviso="abierto_pin"]')).not.toContainText(ui('apertura_hasta_bloquear'));
+    trebello.expectNoErrors();
+  });
+
   test('the key of a phone is read only by who manages: not by who can only see, not by the phone, not in the history when the phone writes it, and a new link replaces it', async ({ trebello, owner }) => {
     const { slug, registros, moviles } = await familia(trebello, owner, { vincular: 'movil' });
     const { movil } = moviles;

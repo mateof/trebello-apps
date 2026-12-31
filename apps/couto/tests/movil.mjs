@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { request as playwrightRequest } from '@playwright/test';
-import { caller, expect } from '../../../tests/harness/fixtures.mjs';
+import { caller, expect, test } from '../../../tests/harness/fixtures.mjs';
 
 export const ID = 'couto';
 export const ZONA = 'Europe/Madrid';
@@ -15,6 +15,11 @@ export class Movil {
     this.record = record;
   }
 
+  async esperar(segundos) {
+    test.info().setTimeout(test.info().timeout + segundos * 1000);
+    await new Promise((seguir) => setTimeout(seguir, segundos * 1000));
+  }
+
   async pedir(method, path, { data, headers = {} } = {}) {
     const response = await fetch(`${this.base}/api/devices/v1/${path}`, {
       method,
@@ -22,6 +27,10 @@ export class Movil {
       ...(data ? { body: JSON.stringify(data) } : {}),
     });
     const text = await response.text();
+    if (response.status === 429) {
+      await this.esperar(JSON.parse(text).details.retryAfterSeconds);
+      return this.pedir(method, path, { data, headers });
+    }
     return { status: response.status, etag: response.headers.get('etag'), body: text ? JSON.parse(text) : null };
   }
 
@@ -41,6 +50,11 @@ export class Movil {
   async escribir(ops) {
     const { status, body } = await this.pedir('POST', 'batch', { data: { ops } });
     expect(status, JSON.stringify(body)).toBe(200);
+    const frenada = body.results.find((result) => result.error === 'rate_limited');
+    if (frenada && ops.length === 1) {
+      await this.esperar(frenada.details.retryAfterSeconds);
+      return this.escribir(ops);
+    }
     return body.results;
   }
 
@@ -83,7 +97,22 @@ export class Movil {
     await this.informar({ bloqueo: { id: bloqueo.id, estado, en: Date.now(), ...extra }, pantalla: { modo: bloqueado ? 'orden' : 'libre' } });
     return bloqueo;
   }
+
+  async contestarOrden(tipo, data) {
+    const { body } = await this.leer();
+    const orden = body.collections.ordenes.find((item) => item.data.tipo === tipo);
+    expect(orden, tipo).toBeTruthy();
+    const [result] = await this.escribir([{ op: 'patch', collection: 'ordenes', id: orden.id, data: { ...(data.estado === 'enviada' ? {} : { hechaEn: Date.now() }), ...data } }]);
+    expect(result, tipo).toEqual(expect.objectContaining({ ok: true }));
+    return orden;
+  }
+
+  async situar(dia, tramo, puntos) {
+    return this.guardar('ubicaciones', `${dia}T${tramo}`, { dia, puntos });
+  }
 }
+
+export const enTexto = (texto) => new RegExp(texto.split(/\{\w+\}/).map((parte) => parte.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('.*'));
 
 export async function familia(trebello, owner, { vincular = true } = {}) {
   const slug = await trebello.install(ID);

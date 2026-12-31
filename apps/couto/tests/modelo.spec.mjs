@@ -34,6 +34,83 @@ test.describe(`${ID} modelo`, () => {
     expect(modelo.reglasEfectivas(reglas, { hijo: 'lua' }).total.regla.data.laborable).toBe(120);
   });
 
+  test('a web rule, which the device does not apply, never counts as a pending change, while any other rule it lacks and any it has to drop do', () => {
+    const web = regla({ hijo: 'lua', tipo: 'web', web: {} });
+    const total = regla({ hijo: 'lua', tipo: 'total', laborable: 60 });
+    const estado = (reglas) => ({ data: { aplicado: { reglas } } });
+    expect(modelo.cambiosPendientes([web, total], aparato('movil', 'lua'), estado({ [total.id]: 1 }))).toBe(0);
+    expect(modelo.cambiosPendientes([web, total], aparato('movil', 'lua'), estado({}))).toBe(1);
+    expect(modelo.cambiosPendientes([web], aparato('movil', 'lua'), estado({ [total.id]: 1 }))).toBe(1);
+    expect(modelo.cambiosPendientes([web], aparato('movil', 'lua'), null)).toBeNull();
+  });
+
+  test('an order goes from waiting to late, received and done, and one that runs out is only said not done when it surely never arrived', () => {
+    const orden = (data) => ({ id: 'o', createdAt: AHORA, data: { tipo: 'sonar', estado: 'creada', pedidaEn: AHORA, vigencia: 600, ...data } });
+    const fase = (data, tras = 0) => modelo.faseDeOrden(orden(data), AHORA + tras);
+    expect(['', 31000, 601000].map((tras) => fase({}, Number(tras)))).toEqual(['pendiente', 'tarda', 'caducada']);
+    expect([fase({ estado: 'enviada' }, 31000), fase({ estado: 'enviada' }, 601000)]).toEqual(['recibida', 'dudosa']);
+    expect([fase({ estado: 'confirmada' }, 1e9), fase({ estado: 'fallida' }, 1e9), fase({ estado: 'caducada' })]).toEqual(['hecha', 'fallida', 'caducada']);
+    expect([fase({ tipo: 'liberar', estado: 'caducada' }), fase({ tipo: 'liberar', vigencia: 86400 }, 86401000)]).toEqual(['dudosa', 'dudosa']);
+  });
+
+  test('lost mode is only on when the device repeats its id, also over a lock, and a device without the new fields has it off', () => {
+    const pedido = { activo: true, id: 'p1', desde: AHORA };
+    const lua = { ...aparato('movil', 'lua'), data: { nombre: 'movil', perdido: pedido } };
+    const estado = (pantalla, extra = {}) => ({ updatedAt: AHORA, data: { pantalla, ...extra } });
+    const aviso = (data) => ({ data: { dispositivo: 'movil', motivo: 'perdido', ocurridoEn: AHORA + 1, ...data } });
+    const fase = (dispositivo, dice, avisos = []) => modelo.faseDePerdido(dispositivo, dice, avisos).fase;
+    expect(fase(lua, estado({ modo: 'perdido', id: 'otro' }))).toBe('pendiente');
+    expect(fase(lua, estado({ modo: 'perdido', id: 'p1' }))).toBe('aplicado');
+    expect(fase(lua, null)).toBe('pendiente');
+    expect(fase(lua, estado({ modo: 'libre' }), [aviso()])).toBe('abierto');
+    expect(fase(lua, estado({ modo: 'libre' }), [aviso({ ocurridoEn: AHORA - 1 }), aviso({ dispositivo: 'otro' }), aviso({ motivo: 'orden' })])).toBe('pendiente');
+    expect(fase({ data: { perdido: { ...pedido, activo: false } } }, estado({ modo: 'perdido', id: 'p1' }))).toBe('quitando');
+    expect([fase(aparato('movil', 'lua'), estado({ modo: 'libre' })), modelo.faseDeSeguimiento(aparato('movil', 'lua'), estado({ modo: 'libre' }, { aplicado: { reglas: {} } }))]).toEqual(['apagado', 'apagado']);
+    const bloqueado = { ...lua, data: { ...lua.data, bloqueo: { id: 'b', activo: true, pedidoEn: AHORA } } };
+    expect(modelo.situacionDe(bloqueado, estado({ modo: 'perdido', id: 'p1' }, { bloqueo: { id: 'b', estado: 'aplicado', en: AHORA } }), null, AHORA).clave).toBe('perdido');
+  });
+
+  test('tracking is only on when the device repeats its id, and turning it off waits for the device too', () => {
+    const con = (seguimiento) => ({ id: 'movil', data: { seguimiento } });
+    const dice = (seguimiento) => ({ data: { aplicado: { seguimiento } } });
+    expect([con({ activo: true, id: 's' }), con({ activo: false, id: 's' })].flatMap((dispositivo) => [dice('s'), dice(null)].map((estado) => modelo.faseDeSeguimiento(dispositivo, estado)))).toEqual(['activo', 'pendiente', 'quitando', 'apagado']);
+    expect(modelo.faseDeSeguimiento(con({ activo: true, id: 'nuevo' }), dice('s'))).toBe('pendiente');
+  });
+
+  test('the message and phone of lost mode pass only what the device accepts, and empty ones are left out', () => {
+    const datos = (mensaje, telefono) => igual(modelo.datosDePerdido(mensaje, telefono));
+    expect(datos('  Llámame  ', ' +34 (600) 000-000 ')).toEqual({ campos: { mensaje: 'Llámame', telefono: '+34 (600) 000-000' } });
+    expect(datos('  ', '')).toEqual({ campos: {} });
+    expect(datos('a'.repeat(200), '0'.repeat(20))).toEqual({ campos: { mensaje: 'a'.repeat(200), telefono: '0'.repeat(20) } });
+    expect(datos('a'.repeat(201), '')).toEqual({ fallo: 'mensaje' });
+    for (const telefono of ['0'.repeat(21), '+-() ', '600x', '600.000', '٦٠٠']) expect(datos('', telefono), telefono).toEqual({ fallo: 'telefono' });
+  });
+
+  test('the pieces of a day are joined in order without repeats or broken points, and the last position is the newest of the route and of what was located', () => {
+    const punto = (en, lat = 42, lon = -8) => ({ en, lat, lon, precision: 10 });
+    const registros = [{ data: { puntos: [punto(3), punto(4)] } }, { data: { puntos: [punto(1), punto(3), punto(2, 95), { en: 5 }] } }, { data: {} }];
+    expect(igual(modelo.puntosDe(registros)).map(({ en }) => en)).toEqual([1, 3, 4]);
+    const ubicar = (en, extra = {}) => ({ data: { dispositivo: 'movil', tipo: 'ubicar', estado: 'confirmada', resultado: punto(en), ...extra } });
+    expect(modelo.ultimaPosicion([punto(4)], [ubicar(9), ubicar(20, { dispositivo: 'otro' }), ubicar(21, { estado: 'fallida' }), ubicar(22, { resultado: null })], 'movil').en).toBe(9);
+    expect(modelo.ultimaPosicion([], [], 'movil')).toBeNull();
+  });
+
+  test('the drawing keeps distances, north up and everything inside, also with one point, across the date line and with gaps', () => {
+    const punto = (minuto, lat, lon, precision = 10) => ({ en: minuto * 60000, lat, lon, precision });
+    const plano = modelo.planoDe([punto(0, 42, -8), punto(5, 42.01, -8), punto(40, 42.01, -7.99)], 360, 240, 28);
+    const [a, b, c] = plano.colocados;
+    expect(b.y).toBeLessThan(a.y);
+    expect(c.x).toBeGreaterThan(b.x);
+    expect((a.y - b.y) * plano.metrosPorUnidad).toBeCloseTo(1113.2, 0);
+    expect((c.x - b.x) * plano.metrosPorUnidad).toBeCloseTo(1113.2 * Math.cos((42 * Math.PI) / 180), 0);
+    expect(plano.tramos.map(({ hueco }) => hueco)).toEqual([false, true]);
+    for (const { x, y } of plano.colocados) expect(x >= 27.9 && x <= 332.1 && y >= 27.9 && y <= 212.1).toBe(true);
+    const solo = modelo.planoDe([punto(0, 42, -8, 2000)], 360, 240, 28);
+    expect([solo.colocados[0].x, solo.colocados[0].y]).toEqual([180, 120]);
+    expect(2000 / solo.metrosPorUnidad).toBeLessThan(120);
+    expect(modelo.planoDe([punto(0, 0, 179.999), punto(1, 0, -179.999)], 360, 240, 28).metrosPorUnidad).toBeLessThan(5);
+  });
+
   test('of two active rules for the same thing the last one changed wins, and a rule that is off does not count', () => {
     const reglas = [regla({ hijo: 'lua', tipo: 'total', laborable: 10 }, { updatedAt: 9 }), regla({ hijo: 'lua', tipo: 'total', laborable: 20 }, { updatedAt: 8 }), regla({ hijo: 'lua', tipo: 'total', laborable: 30, activa: false }, { updatedAt: 99 })];
     expect(modelo.reglasEfectivas(reglas, { hijo: 'lua' }).total.regla.data.laborable).toBe(10);
@@ -154,16 +231,18 @@ test.describe(`${ID} tareas`, () => {
     sembrar(task, 'estados', { dispositivo: 'borrado' });
     sembrar(task, 'ordenes', { ...de, tipo: 'sonar', estado: 'creada', vigencia: 600 }, AHORA - 2 * DIA);
     sembrar(task, 'ordenes', { ...de, tipo: 'sonar', estado: 'creada', vigencia: 600 }, AHORA - DIA / 2);
+    sembrar(task, 'ordenes', { ...de, tipo: 'ubicar', estado: 'confirmada', vigencia: 600, resultado: {} }, AHORA - 31 * DIA);
+    sembrar(task, 'ordenes', { ...de, tipo: 'ubicar', estado: 'confirmada', vigencia: 600, resultado: {} }, AHORA - 29 * DIA);
     sembrar(task, 'reglas', { hijo: lua.id, tipo: 'total' }, AHORA - 300 * DIA);
     sembrar(task, 'reglas', { dispositivo: 'borrado', tipo: 'total' });
-    expect(await task.run()).toEqual({ borrados: 7, caducadas: 1 });
+    expect(await task.run()).toEqual({ borrados: 8, caducadas: 1 });
     expect(task.records.data('ubicaciones').map((item) => item.dia)).toEqual(['u29']);
     expect(task.records.data('mensajes').map((item) => item.texto)).toEqual(['m29']);
     expect(task.records.data('uso').map((item) => item.dia)).toEqual(['d31', 'd89']);
     expect(task.records.data('avisos')).toHaveLength(2);
     expect(task.records.data('solicitudes')).toHaveLength(2);
     expect(task.records.data('estados')).toEqual([de]);
-    expect(task.records.data('ordenes').map((item) => item.estado)).toEqual(['caducada', 'creada']);
+    expect(task.records.data('ordenes').map((item) => item.estado)).toEqual(['caducada', 'creada', 'confirmada']);
     expect(task.records.data('reglas')).toEqual([{ hijo: lua.id, tipo: 'total' }]);
   });
 

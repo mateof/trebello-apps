@@ -2,7 +2,7 @@ const ctx = trebello.context;
 const puede = (coleccion, permiso) => Boolean(ctx.collections[coleccion] && ctx.collections[coleccion].can[permiso]);
 const IDIOMAS = [ctx.locale, 'es'];
 const EXTRAS = [15, 30, 60];
-const datos = { hijos: [], dispositivos: [], reglas: [], estados: [], inventarios: [], uso: [], avisos: [], solicitudes: [], enlaces: null };
+const datos = { hijos: [], dispositivos: [], reglas: [], estados: [], inventarios: [], uso: [], avisos: [], solicitudes: [], ordenes: [], enlaces: null };
 const focos = new WeakMap();
 
 const estilo = document.createElement('style');
@@ -15,6 +15,8 @@ estilo.textContent = `
 .ct h2{font-size:1.25rem;line-height:1.35;font-weight:650;letter-spacing:-.01em;text-wrap:balance}
 .ct h3{font-size:1rem;font-weight:600}
 .ct-columnas{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,21rem),1fr));align-items:start}
+.ct-mosaico{columns:21rem;column-gap:.75rem}
+.ct-mosaico>*{break-inside:avoid;margin-bottom:.75rem}
 .ct-grupo{display:flex;flex-direction:column;gap:.75rem}
 .ct-fila{display:flex;align-items:center;gap:.5rem;min-width:0}
 .ct-fila.envuelve{flex-wrap:wrap}
@@ -95,6 +97,20 @@ button.ct-app:hover{background:var(--t-surface-sunken)}
 .ct-numeros{counter-reset:paso;display:flex;flex-direction:column;gap:.75rem}
 .ct-numeros li{counter-increment:paso;display:grid;grid-template-columns:2rem 1fr;gap:.6rem}
 .ct-numeros li::before{content:counter(paso);display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--t-accent-soft);font-weight:650}
+.ct-orden+.ct-orden{padding-top:.85rem;border-top:1px solid var(--t-border)}
+.ct-orden,.ct-grupo[data-orden]{gap:.5rem}
+.ct-largo{overflow-wrap:anywhere;white-space:pre-line}
+textarea.ct-campo{padding-block:.6rem;resize:vertical}
+.ct-campo[aria-invalid]{border-color:var(--t-danger)}
+.ct-figura{display:flex;flex-direction:column;gap:.5rem;margin:0;max-width:40rem}
+.ct-plano{display:block;width:100%;height:auto;border:1px solid var(--t-border);border-radius:16px;background:var(--t-surface-sunken)}
+.ct-plano :is(polyline,.regla){fill:none;stroke:var(--t-accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ct-plano .hueco{stroke-width:2;stroke-dasharray:2 6}
+.ct-plano .regla{stroke:var(--t-muted);stroke-width:1.5}
+.ct-plano .margen{fill:var(--t-accent);opacity:.16}
+.ct-plano .inicio{fill:var(--t-surface-strong);stroke:var(--t-accent);stroke-width:3}
+.ct-plano .fin{fill:var(--t-accent);stroke:var(--t-surface-strong);stroke-width:2.5}
+.ct-plano text{fill:var(--t-muted);font-size:11px}
 .ct-oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.ct *{transition-property:color,background-color,border-color!important}}
 `;
@@ -178,8 +194,9 @@ const consultas = {
   uso: () => ({ where: { dia: { $gte: sumarDias(diaDe(Date.now()), -8) } } }),
   avisos: () => ({ order: '-ocurridoEn' }),
   solicitudes: () => ({ order: '-createdAt' }),
+  ordenes: () => ({ order: '-createdAt' }),
 };
-const topes = { avisos: 200, solicitudes: 200 };
+const topes = { avisos: 200, solicitudes: 200, ordenes: 200 };
 
 async function cargar(coleccion) {
   datos[coleccion] = await trebello.records.listAll(coleccion, consultas[coleccion](), { max: topes[coleccion] || 5000 });

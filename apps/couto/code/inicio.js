@@ -20,8 +20,8 @@ async function abrir(path, query = {}) {
   await irA(path, query);
 }
 
-function cabecera(titulo) {
-  return el('header', { class: 'ct-fila' }, boton(T.volver, () => void abrir(''), { clase: 'icono', simbolo: 'chevron-left', foco: 'volver' }), el('h2', { class: 'ct-crece ct-nombre' }, titulo));
+function cabecera(titulo, destino = '') {
+  return el('header', { class: 'ct-fila' }, boton(T.volver, () => void abrir(destino), { clase: 'icono', simbolo: 'chevron-left', foco: 'volver' }), el('h2', { class: 'ct-crece ct-nombre' }, titulo));
 }
 
 function textoDeSituacion(situacion) {
@@ -154,6 +154,7 @@ function cuerpoDeDispositivo(dispositivo) {
   return [
     el('div', { class: 'ct-fila envuelve' }, etiquetaDeEstado(clase, simbolo, textoDeSituacion(situacion)), lineaDeConexion(estado, situacion.conexion)),
     enlace === null ? nota('link-off', T.desvinculado, 'fallo') : null,
+    lineaDePerdido(dispositivo),
     lineaDePin(estado),
     avisoDePermisos(estado),
     bloqueDeTiempo(dispositivo, estado),
@@ -240,8 +241,9 @@ function vistaDeDispositivo(id) {
     sinConexion(),
     el(
       'div',
-      { class: 'ct-columnas' },
+      { class: 'ct-mosaico' },
       el('section', { class: 'ct-tarjeta', 'data-dispositivo': id }, el('p', { class: 'ct-apoyo' }, nombreDe('hijos', dispositivo.data.hijo)), cuerpoDeDispositivo(dispositivo)),
+      enlaceDe(id) === null && !estado ? null : [seccionDeUbicacion(dispositivo), seccionDeOrdenes(id), seccionDePerdido(dispositivo)],
       usadas.length ? el('section', { class: 'ct-tarjeta' }, el('h3', {}, T.masUsadasHoy), listaDeUso(usadas)) : null,
       estado
         ? el(
@@ -317,7 +319,7 @@ function formularioDeCodigo(clave) {
     chips(T.codigoCuanto, duraciones, opcion, (valor) => {
       opcion = valor;
       mostrar();
-    }),
+    }, { required: true }),
     resultado,
     el('p', { class: 'ct-apoyo' }, T.codigoVale),
   );
@@ -348,6 +350,9 @@ async function cambiarNombre(coleccion, id) {
 }
 
 async function desvincular(id) {
+  const { data } = porId('dispositivos', id);
+  const perdido = Boolean(data.perdido && data.perdido.activo);
+  if (perdido && !(await trebello.ui.confirm(rellenar(T.desvincularPerdido, { nombre: data.nombre }), { tone: 'danger', confirm: T.desvincular }))) return;
   try {
     if (!(await trebello.devices.revoke(id))) return;
   } catch (error) {
@@ -357,6 +362,7 @@ async function desvincular(id) {
   const estado = estadoDe(id);
   await cargarEnlaces();
   if (estado) await enviarYAvisar([{ op: 'delete', collection: 'estados', id: estado.id }]);
+  if (perdido) await quitarPerdido(id);
   await borrarClavesSinDispositivo();
   pintar();
 }
@@ -378,8 +384,10 @@ async function borrarDispositivo(id) {
 
 function pintar() {
   const { path, query } = ruta;
+  const [seccion, id, parte] = path.split('/');
+  if (seccion !== 'd') olvidarSitio();
   if (path === 'anadir') pintarEn(lienzo, ...vistaDeAlta(query).flat(3).filter(Boolean));
-  else if (path.startsWith('d/')) pintarEn(lienzo, ...vistaDeDispositivo(path.slice(2)).flat(3).filter(Boolean));
+  else if (seccion === 'd') pintarEn(lienzo, ...(parte === 'recorrido' ? vistaDeRecorrido(id, query.dia) : vistaDeDispositivo(id)).flat(3).filter(Boolean));
   else pintarEn(lienzo, ...vistaPrincipal().flat(3).filter(Boolean));
 }
 
@@ -389,7 +397,7 @@ trebello.on('nav', (nav) => {
 });
 
 void arrancar(
-  ['hijos', 'dispositivos', 'reglas', 'estados', 'inventarios', 'uso', 'solicitudes'],
+  ['hijos', 'dispositivos', 'reglas', 'estados', 'inventarios', 'uso', 'solicitudes', 'avisos', ...(puede('ordenes', 'read') ? ['ordenes'] : [])],
   () => {
     if (!lienzo.isConnected) trebello.root.replaceChildren(lienzo);
     pintar();

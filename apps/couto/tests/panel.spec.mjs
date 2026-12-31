@@ -1,7 +1,5 @@
 import { expect, test } from '../../../tests/harness/fixtures.mjs';
-import { CLAVE, familia, hoyEnMadrid, ID, invitado, YOUTUBE } from './movil.mjs';
-
-const enTexto = (texto) => new RegExp(texto.split(/\{\w+\}/).map((parte) => parte.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('.*'));
+import { CLAVE, enTexto, familia, hoyEnMadrid, ID, invitado, YOUTUBE } from './movil.mjs';
 
 async function abierto({ trebello, owner }, opciones) {
   const casa = await familia(trebello, owner, opciones);
@@ -133,6 +131,9 @@ test.describe(`${ID} panel`, () => {
     await reto.fill('48291');
     await expect(hoja.locator('.ct-codigo')).toHaveCount(0);
     await reto.fill('482 913');
+    await expect(hoja.locator('.ct-codigo')).toHaveText('8871 6998');
+    await hoja.getByRole('radio', { checked: true }).click();
+    await expect(hoja.getByRole('radio', { checked: true })).toHaveCount(1);
     await expect(hoja.locator('.ct-codigo')).toHaveText('8871 6998');
     await hoja.getByRole('radio', { name: ui('codigo_again') }).click();
     await expect(hoja.locator('.ct-codigo')).toHaveText('0579 1121');
