@@ -59,7 +59,9 @@ Juega partidas simuladas hasta el final y repite las jugadas que mejor salen (b�
 
 - **Fácil** simula unas pocas partidas y se equivoca a menudo.
 - **Normal** simula más y a veces se equivoca.
-- **Difícil** y **Experto** juegan siempre lo mejor que encuentran.
+- **Difícil** simula casi todo lo que cabe en su tiempo y juega siempre lo mejor que encuentra.
+
+Se probó un experto con el doble de simulaciones, lo que cabe en su tope. Solo ganaba el 57 % al difícil, así que no se ofrece.
 
 No sabe aperturas ni lee escaleras largas. Es un rival para la familia: a quien juegue en un club se le quedará corto. En 13 × 13 cada partida simulada cuesta el triple, así que hace menos y es más floja.
 

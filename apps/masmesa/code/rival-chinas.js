@@ -11,8 +11,8 @@
   const WON = 1000;
   const SURE = 900;
   const LAGGING = 0.07;
-  const FADE = 0.7;
-  const WARY = 0.35;
+  const FADE = 0.6;
+  const WARY = 0.1;
   const UNLOCK = 1;
   const NARROW = 3;
   const SPARE_MS = 15;

@@ -48,14 +48,14 @@ const DECISIVE = `
   . . . O X . . . .`;
 
 test('it captures the group that decides the game, or saves it when it is its own', () => {
-  for (const level of ['normal', 'hard', 'expert']) for (const seat of [0, 1]) {
+  for (const level of ['normal', 'hard']) for (const seat of [0, 1]) {
     const game = gameWith(DECISIVE, { current: seat, komi: 5 });
     expect(game.ask(level, seat).action, `${level} ${seat}`).toEqual({ type: 'place', at: at(4, 4) });
   }
 });
 
 test('it never fills its own eyes and passes when everything is settled', () => {
-  for (const level of ['easy', 'normal', 'hard', 'expert']) {
+  for (const level of ['easy', 'normal', 'hard']) {
     const game = gameWith(SETTLED, { captures: [0, 0] });
     for (const seat of [0, 1]) {
       game.state.current = seat;

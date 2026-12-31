@@ -3,7 +3,6 @@
     easy: { games: 25, slip: 0.4, loss: 0.35 },
     normal: { games: 180, slip: 0.1, loss: 0.1 },
     hard: { games: 700, slip: 0, loss: 0 },
-    expert: { games: 1600, slip: 0, loss: 0 },
   };
   const WIDER = { 9: 1, 13: 0.55 };
   const EQUAL = 3000;

@@ -397,8 +397,7 @@
           "levels": [
             "easy",
             "normal",
-            "hard",
-            "expert"
+            "hard"
           ],
           "seats": 2
         }

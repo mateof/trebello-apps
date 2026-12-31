@@ -49,6 +49,6 @@ Entre dos busca con alfa-beta y se queda con las jugadas que más avanzan en cad
 
 - **Fácil** mira un turno y se equivoca a menudo.
 - **Normal** mira dos turnos.
-- **Difícil** busca hasta seis entre dos y planea cuatro en las demás mesas. Cada turno futuro vale un 30 % menos: en una mesa de 6 los planes largos se rompen antes de cumplirse, y sin ese descuento Normal le ganaba.
+- **Difícil** busca hasta seis entre dos y planea cuatro en las demás mesas. Cada turno futuro vale un 40 % menos: en una mesa de 6 los planes largos se rompen antes de cumplirse, y sin ese descuento Normal le ganaba.
 
 Se probó un experto con ocho veces más búsqueda. En mesas de 4 solo ganaba el 56 % al difícil, así que no se ofrece. También se probó a suponer la respuesta de los demás antes de planear, y no mejoraba.
