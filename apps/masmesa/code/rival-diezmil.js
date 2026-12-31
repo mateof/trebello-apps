@@ -1,52 +1,39 @@
 (() => {
   const DICE = 6;
   const STEP = 50;
-  const AHEAD = 60;
   const USUAL_TURN = 480;
   const SPREAD = 700;
   const LEVELS = {
-    easy: { slip: 0.6, loss: 0.02, race: false },
-    hard: { slip: 0, loss: 0, race: true },
+    easy: { slip: 0.6, loss: 0.02, race: false, ahead: 26 },
+    hard: { slip: 0, loss: 0, race: true, ahead: 60 },
   };
   const SINGLE = [0, 100, 0, 0, 0, 50, 0];
   const LINEAR = 20000;
 
-  function pointsOf(counts, size) {
-    let whole = 0;
-    if (size === DICE) {
-      if (counts.every((n) => n === 1)) whole = 1500;
-      else if (counts.every((n) => n % 2 === 0)) whole = 1000;
-    }
-    let sum = 0;
-    for (let face = 1; face <= 6; face += 1) {
-      const n = counts[face - 1];
-      const points = n >= 3 ? (face === 1 ? 1000 : face * 100) * 2 ** (n - 3) : n * SINGLE[face];
-      if (n && !points) return whole;
-      sum += points;
-    }
-    return Math.max(whole, sum);
+  function wholeOf(counts) {
+    if (counts.every((n) => n === 1)) return 1500;
+    return counts.every((n) => n % 2 === 0) ? 1000 : 0;
   }
 
-  function choicesOf(counts) {
-    const best = new Array(DICE + 1).fill(0);
-    const chosen = [0, 0, 0, 0, 0, 0];
-    const walk = (face, size) => {
-      if (face === 6) {
-        if (size) best[size] = Math.max(best[size], pointsOf(chosen, size));
-        return;
+  function choicesOf(counts, size) {
+    let sums = [[0, 0]];
+    counts.forEach((many, face) => {
+      const next = [...sums];
+      for (let n = SINGLE[face + 1] ? 1 : 3; n <= many; n += 1) {
+        const worth = n >= 3 ? (face ? (face + 1) * 100 : 1000) * 2 ** (n - 3) : n * SINGLE[face + 1];
+        for (const [used, points] of sums) next.push([used + n, points + worth]);
       }
-      for (let n = 0; n <= counts[face]; n += 1) {
-        chosen[face] = n;
-        walk(face + 1, size + n);
-      }
-      chosen[face] = 0;
-    };
-    walk(0, 0);
-    const list = [];
-    best.forEach((points, used) => {
-      if (points && list.every((other) => other.points < points)) list.push({ used, points });
+      sums = next;
     });
-    return list;
+    if (size === DICE) sums.push([DICE, wholeOf(counts)]);
+    const best = new Array(DICE + 1).fill(0);
+    for (const [used, points] of sums) if (points > best[used]) best[used] = points;
+    let top = 0;
+    return best.flatMap((points, used) => {
+      if (points <= top) return [];
+      top = points;
+      return [{ used, points }];
+    });
   }
 
   const FACTORIAL = [1, 1, 2, 6, 24, 120, 720];
@@ -58,7 +45,7 @@
       if (face === 5) {
         counts[5] = left;
         const chance = counts.reduce((ways, n) => ways / FACTORIAL[n], FACTORIAL[dice]) / 6 ** dice;
-        const choices = choicesOf(counts);
+        const choices = choicesOf(counts, dice);
         const key = choices.map(({ used, points }) => `${used}:${points}`).join();
         const kind = kinds.get(key) ?? { choices, chance: 0 };
         kind.chance += chance;
@@ -89,8 +76,8 @@
     return chance;
   }
 
-  function planOf({ start, entry, points: first, value }) {
-    const steps = first / STEP + AHEAD;
+  function planOf({ start, entry, points: first, ahead, value }) {
+    const steps = first / STEP + ahead;
     const banks = Float64Array.from({ length: steps + 1 }, (_, i) => (start || i * STEP >= entry ? value(start + i * STEP) : -1));
     const rolls = Array.from({ length: DICE + 1 }, () => new Float64Array(steps + 1).fill(-1));
     const lost = value(start);
@@ -122,7 +109,7 @@
     const start = players[seat].score;
     const rivals = players.filter((player, other) => other !== seat && player.active);
     const value = tune.race ? (score) => chanceToWin(score, rivals, goal, closer !== null) : (score) => score / LINEAR;
-    const { bankOf, rollOf } = planOf({ start, entry, points, value });
+    const { bankOf, rollOf } = planOf({ start, entry, points, ahead: tune.ahead, value });
     const list = legal.picks.flatMap((pick) => {
       const total = points + pick.points;
       const kept = [{ action: { type: 'roll', keep: pick.dice }, value: rollOf(dice.length - pick.dice.length, total) }];
