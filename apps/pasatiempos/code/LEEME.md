@@ -112,8 +112,21 @@ La colección `marcas` guarda una fila por partida terminada: `juego`, `nivel`, 
 
 - La escribe la app de cada persona al terminar. No hay un servidor que arbitre y la ayuda lo dice.
 - El rol `jugador` solo puede crear marcas a su nombre y nadie más que el dueño puede cambiarlas o borrarlas. `clave` es única: en los retos sale de día, juego, nivel y persona, así que solo cuenta el primer intento.
+- Trebello contesta a una `clave` repetida con un 502 genérico. Por eso, ante un fallo del servidor, la app mira si esa `clave` ya está antes de dejar la marca en espera.
 - Sin conexión, la marca espera en `prefs` y se manda al volver a abrir.
 - Con un enlace o un rol sin permiso se juega igual y la app lo avisa.
+
+## Los juegos
+
+**Sudoku.** 6 × 6 en Peques y 9 × 9 en los demás. Solución única siempre. La dificultad es la técnica más avanzada que hace falta: el generador resuelve cada tablero como una persona y descarta los que no llegan o se pasan. Las pistas salen del mismo razonador, así que explican un paso de verdad. «Revisar» y «Pista» suman 20 segundos.
+
+**Nonogramas.** Peques, Fácil y Difícil son dibujos de `dibujos-nonogramas.js` (también en espejo) y salen antes los que faltan en el álbum. Normal y Experto son mosaicos simétricos generados. Todos se resuelven línea a línea, sin suponer nada. Un dibujo nuevo es una lista de filas con una letra por color (`.` es vacío): las pruebas fallan si no se puede resolver o le falta el nombre en algún idioma.
+
+**Buscaminas.** 7 × 9, 8 × 11 y 10 × 14, que en apaisado se giran. El campo se crea con el primer toque, que deja libre su casilla y las de alrededor, y se descarta si en algún momento obliga a adivinar. En el reto el primer claro ya viene abierto, para que el campo sea el mismo para todos. Pisar una mina termina la partida.
+
+**Suma y dobla.** Cada nivel pide una ficha: 256 en 5 × 5, 512, 1024 y 2048 en 4 × 4, y 256 en 3 × 3. Llegar cuenta como superado y se puede seguir sumando puntos. La ficha que sale en cada turno depende solo de la semilla y del número de turno, así que deshacer no cambia la suerte. Se deshace entre 2 y 10 veces según el nivel.
+
+**Parejas.** De 6 a 18 parejas con los dibujos de `dibujos-parejas.js`. Puntos: 100 por pareja, menos 10 por fallo, 30 por pista y 1 por segundo, con un mínimo de 10 por pareja. En Peques se enseñan las cartas al empezar, menos en el reto.
 
 ## Banco de pruebas
 

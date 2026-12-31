@@ -1,1 +1,334 @@
-{ "shots": ["jugar"], "records": [] }
+{
+  "shots": [
+    "jugar",
+    {
+      "name": "sudoku",
+      "view": "jugar",
+      "taps": [
+        "[data-juego=sudoku]",
+        "dialog [data-foco]",
+        "[data-util=rellenar]",
+        "[data-util=pista]"
+      ]
+    },
+    {
+      "name": "nonogramas",
+      "view": "jugar",
+      "taps": [
+        "[data-juego=nonogramas]",
+        "dialog [data-foco]",
+        "[data-util=pista]",
+        "[data-util=pista]",
+        "[data-util=pista]",
+        "[data-util=pista]",
+        "[data-util=pista]",
+        "[data-util=pista]",
+        "[data-util=pista]"
+      ]
+    },
+    {
+      "name": "buscaminas",
+      "view": "jugar",
+      "taps": [
+        "[data-juego=buscaminas]",
+        "dialog [data-foco]",
+        "[data-celda=\"30\"]",
+        "[data-util=pista]"
+      ]
+    },
+    {
+      "name": "dosmil",
+      "view": "jugar",
+      "taps": [
+        "[data-juego=dosmil]",
+        "dialog [data-foco]",
+        "[data-rumbo=izquierda]",
+        "[data-rumbo=arriba]",
+        "[data-rumbo=izquierda]",
+        "[data-rumbo=arriba]",
+        "[data-rumbo=izquierda]",
+        "[data-rumbo=arriba]",
+        "[data-rumbo=izquierda]",
+        "[data-rumbo=arriba]",
+        "[data-rumbo=izquierda]",
+        "[data-rumbo=arriba]",
+        "[data-rumbo=izquierda]",
+        "[data-rumbo=arriba]",
+        "[data-rumbo=izquierda]",
+        "[data-rumbo=arriba]",
+        "[data-rumbo=izquierda]",
+        "[data-rumbo=arriba]",
+        "[data-rumbo=izquierda]",
+        "[data-rumbo=arriba]",
+        "[data-rumbo=izquierda]",
+        "[data-rumbo=arriba]",
+        "[data-rumbo=izquierda]",
+        "[data-rumbo=arriba]",
+        "[data-rumbo=izquierda]",
+        "[data-rumbo=arriba]",
+        "[data-rumbo=izquierda]",
+        "[data-rumbo=arriba]",
+        "[data-rumbo=izquierda]",
+        "[data-rumbo=arriba]",
+        "[data-rumbo=izquierda]",
+        "[data-rumbo=arriba]",
+        "[data-rumbo=izquierda]",
+        "[data-rumbo=arriba]",
+        "[data-rumbo=izquierda]",
+        "[data-rumbo=arriba]",
+        "[data-rumbo=izquierda]",
+        "[data-rumbo=arriba]"
+      ]
+    },
+    {
+      "name": "parejas",
+      "view": "jugar",
+      "taps": [
+        "[data-juego=parejas]",
+        "input[value=peques]",
+        "dialog [data-foco]"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "collection": "marcas",
+      "data": {
+        "juego": "sudoku",
+        "nivel": "normal",
+        "persona": "owner",
+        "nombre": "Martín",
+        "fecha": {
+          "$days": -1
+        },
+        "dia": "2026-03-09",
+        "diario": true,
+        "ganada": true,
+        "tiempo": 412,
+        "pistas": 0,
+        "clave": "reto|2026-03-09|sudoku|normal|owner"
+      }
+    },
+    {
+      "collection": "marcas",
+      "data": {
+        "juego": "nonogramas",
+        "nivel": "facil",
+        "persona": "owner",
+        "nombre": "Martín",
+        "fecha": {
+          "$days": -1
+        },
+        "dia": "2026-03-09",
+        "diario": true,
+        "ganada": true,
+        "tiempo": 268,
+        "pistas": 1,
+        "clave": "reto|2026-03-09|nonogramas|facil|owner"
+      }
+    },
+    {
+      "collection": "marcas",
+      "data": {
+        "juego": "dosmil",
+        "nivel": "facil",
+        "persona": "owner",
+        "nombre": "Martín",
+        "fecha": {
+          "$days": -2
+        },
+        "dia": "2026-03-08",
+        "diario": false,
+        "ganada": true,
+        "tiempo": 390,
+        "pistas": 0,
+        "clave": "libre|ejemplo3|owner",
+        "puntos": 5240
+      }
+    },
+    {
+      "collection": "marcas",
+      "data": {
+        "juego": "buscaminas",
+        "nivel": "normal",
+        "persona": "owner",
+        "nombre": "Martín",
+        "fecha": {
+          "$days": -3
+        },
+        "dia": "2026-03-07",
+        "diario": true,
+        "ganada": true,
+        "tiempo": 143,
+        "pistas": 0,
+        "clave": "reto|2026-03-07|buscaminas|normal|owner"
+      }
+    },
+    {
+      "collection": "marcas",
+      "data": {
+        "juego": "parejas",
+        "nivel": "normal",
+        "persona": "owner",
+        "nombre": "Martín",
+        "fecha": {
+          "$days": -3
+        },
+        "dia": "2026-03-07",
+        "diario": false,
+        "ganada": true,
+        "tiempo": 71,
+        "pistas": 0,
+        "clave": "libre|ejemplo5|owner",
+        "puntos": 819
+      }
+    },
+    {
+      "collection": "marcas",
+      "data": {
+        "juego": "sudoku",
+        "nivel": "normal",
+        "persona": "participant:noa",
+        "nombre": "Noa",
+        "fecha": {
+          "$days": -1
+        },
+        "dia": "2026-03-09",
+        "diario": true,
+        "ganada": true,
+        "tiempo": 365,
+        "pistas": 0,
+        "clave": "reto|2026-03-09|sudoku|normal|participant:noa"
+      }
+    },
+    {
+      "collection": "marcas",
+      "data": {
+        "juego": "parejas",
+        "nivel": "normal",
+        "persona": "participant:noa",
+        "nombre": "Noa",
+        "fecha": {
+          "$days": -2
+        },
+        "dia": "2026-03-08",
+        "diario": true,
+        "ganada": true,
+        "tiempo": 58,
+        "pistas": 0,
+        "clave": "reto|2026-03-08|parejas|normal|participant:noa",
+        "puntos": 882
+      }
+    },
+    {
+      "collection": "marcas",
+      "data": {
+        "juego": "nonogramas",
+        "nivel": "facil",
+        "persona": "participant:noa",
+        "nombre": "Noa",
+        "fecha": {
+          "$days": -1
+        },
+        "dia": "2026-03-09",
+        "diario": true,
+        "ganada": true,
+        "tiempo": 301,
+        "pistas": 0,
+        "clave": "reto|2026-03-09|nonogramas|facil|participant:noa"
+      }
+    },
+    {
+      "collection": "marcas",
+      "data": {
+        "juego": "buscaminas",
+        "nivel": "facil",
+        "persona": "participant:noa",
+        "nombre": "Noa",
+        "fecha": {
+          "$days": -4
+        },
+        "dia": "2026-03-06",
+        "diario": false,
+        "ganada": false,
+        "tiempo": 22,
+        "pistas": 0,
+        "clave": "libre|ejemplo9|participant:noa"
+      }
+    },
+    {
+      "collection": "marcas",
+      "data": {
+        "juego": "sudoku",
+        "nivel": "facil",
+        "persona": "participant:iago",
+        "nombre": "Iago",
+        "fecha": {
+          "$days": -2
+        },
+        "dia": "2026-03-08",
+        "diario": false,
+        "ganada": true,
+        "tiempo": 520,
+        "pistas": 3,
+        "clave": "libre|ejemplo10|participant:iago"
+      }
+    },
+    {
+      "collection": "marcas",
+      "data": {
+        "juego": "dosmil",
+        "nivel": "facil",
+        "persona": "participant:iago",
+        "nombre": "Iago",
+        "fecha": {
+          "$days": -1
+        },
+        "dia": "2026-03-09",
+        "diario": true,
+        "ganada": true,
+        "tiempo": 455,
+        "pistas": 2,
+        "clave": "reto|2026-03-09|dosmil|facil|participant:iago",
+        "puntos": 6112
+      }
+    },
+    {
+      "collection": "marcas",
+      "data": {
+        "juego": "parejas",
+        "nivel": "peques",
+        "persona": "participant:lucia",
+        "nombre": "Lucía",
+        "fecha": {
+          "$days": -1
+        },
+        "dia": "2026-03-09",
+        "diario": false,
+        "ganada": true,
+        "tiempo": 49,
+        "pistas": 0,
+        "clave": "libre|ejemplo12|participant:lucia",
+        "puntos": 501
+      }
+    },
+    {
+      "collection": "marcas",
+      "data": {
+        "juego": "nonogramas",
+        "nivel": "peques",
+        "persona": "participant:lucia",
+        "nombre": "Lucía",
+        "fecha": {
+          "$days": -2
+        },
+        "dia": "2026-03-08",
+        "diario": false,
+        "ganada": true,
+        "tiempo": 64,
+        "pistas": 1,
+        "clave": "libre|ejemplo13|participant:lucia"
+      }
+    }
+  ]
+}
