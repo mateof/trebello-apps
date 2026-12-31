@@ -38,6 +38,7 @@
     color: COLOR,
     portada,
     niveles: Object.entries(MotorSopa.NIVELES).map(([id, { lado, cuantas }]) => ({ id, etiqueta: texto(`sopa.n.${id}`), detalle: texto('sopa.n.detalle', { lado, n: cuantas, flechas: FLECHAS[id] }) })),
+    porIdioma: true,
     nivelInicial: 'facil',
     diario: (_dia, semana) => (semana > 4 ? 'dificil' : 'normal'),
     ayuda: [
@@ -47,10 +48,15 @@
       { titulo: texto('sopa.ayuda.4.titulo'), texto: texto('sopa.ayuda.4') },
     ],
     async montar(raiz, api) {
-      const sopa = await api.trabajar(MotorSopa.crear(api.azar, api.nivel, Temas));
-      if (!sopa) return {};
+      if (!api.fijo) {
+        const creada = await api.trabajar(MotorSopa.crear(api.azar, api.nivel, Temas));
+        if (!creada) return {};
+        api.fijar(MotorSopa.escribirFijo(creada));
+      }
+      const sopa = MotorSopa.leerFijo(api.fijo);
       const { lado, palabras, rejilla } = sopa;
       const halladas = String(api.estado?.h ?? '').split(',').filter(Boolean).map(Number);
+      if (halladas.some((cual) => !palabras[cual])) throw new Error('word_search_damaged');
       let gesto = null;
       let ancla = null;
       let relojGuia = null;
