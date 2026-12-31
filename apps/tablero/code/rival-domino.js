@@ -37,7 +37,6 @@
     if (!known) return known;
     const hand = known.hands[seat];
     const { ends } = known;
-    if (type === 'leave') known.hands[seat] = [];
     if ((type === 'draw' || type === 'pass') && ends) for (const group of hand) group[1] |= (1 << ends[0]) | (1 << ends[1]);
     if (type === 'draw') hand.push([1, 0]);
     if (type === 'place') {

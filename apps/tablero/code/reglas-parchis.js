@@ -264,5 +264,5 @@ var Parchis = (() => {
     },
   });
 
-  return { TRACK, LAST_TRACK, GOAL, EXITS, COLORS, SAFE, squareOf };
+  return { TRACK, LAST_TRACK, GOAL, COLORS, SAFE, squareOf };
 })();

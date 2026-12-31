@@ -5,8 +5,8 @@
   const SPARE_MS = 25;
   const CLOSE = 0.08;
   const WEIGHTS = {
-    race: [-0.58, 1.42, -0.65, 0.58, 0, 0, 0.45, 0.35, 0, 0, 0.08, -0.01, -0.02, 0, -0.26, -0.73, -0.67, 0.89, 0, 0, 0.39, 0.18, 0, 0.03, 0.25, 0.07, -0.22, 0, -0.19, -0.71],
-    contact: [-0.55, 1.1, 6.89, 0.38, -0.22, -0.36, 0.13, 0.17, 0.07, 0.03, 0.26, 0.12, -0.45, -0.2, -0.13, -0.41, 6.54, 0.28, -0.18, -0.07, 0.1, 0.16, 0.04, 0.05, 0.17, 0.09, -0.33, -0.27, -0.16, -0.41],
+    race: [-0.58, 1.42, -0.65, 0.58, 0, 0, 0.45, 0.35, 0, 0, 0.08, -0.02, 0, -0.26, -0.73, -0.67, 0.89, 0, 0, 0.39, 0.18, 0, 0.03, 0.25, -0.22, 0, -0.19, -0.71],
+    contact: [-0.55, 1.1, 6.89, 0.38, -0.22, -0.36, 0.13, 0.17, 0.07, 0.03, 0.26, -0.45, -0.2, -0.13, -0.41, 6.54, 0.28, -0.18, -0.07, 0.1, 0.16, 0.04, 0.05, 0.17, -0.33, -0.27, -0.16, -0.41],
   };
   const REACH = [0, 11, 12, 14, 15, 15, 17, 6, 6, 5, 3, 2, 3, 0, 0, 1, 1, 0, 1, 0, 1, 0, 0, 0, 1].map((ways) => ways / 36);
 
@@ -51,7 +51,6 @@
     let back = 0;
     let held = 0;
     let key = 0;
-    let anchor = 0;
     let low = 0;
     for (let pip = 1; pip <= BAR; pip += 1) {
       const men = mine[pip];
@@ -60,7 +59,6 @@
         if (run > prime) prime = run;
         if (pip < 7) home += 1;
         if (pip > 3 && pip < 8) key += 1;
-        if (pip > 17 && pip < 23) anchor = 1;
       } else run = 0;
       if (!men) continue;
       pips += men * pip;
@@ -79,7 +77,7 @@
         risk += Math.min(1, ways) * (30 - pip);
       }
     }
-    const list = [pips / 100, mine[0] / 5, mine[BAR], risk / 20, blots / 4, home / 3, (home * theirs[BAR]) / 3, key / 2, prime > 2 ? (prime * prime) / 16 : 0, anchor, back / 3, held / 20, stacked / 4, low / 4];
+    const list = [pips / 100, mine[0] / 5, mine[BAR], risk / 20, blots / 4, home / 3, (home * theirs[BAR]) / 3, key / 2, prime > 2 ? (prime * prime) / 16 : 0, back / 3, held / 20, stacked / 4, low / 4];
     for (let i = 0; i < list.length; i += 1) out[at + i] = sign * list[i];
     return pips;
   }
@@ -93,9 +91,9 @@
   }
 
   function features(mine, theirs) {
-    const out = new Array(30).fill(0);
+    const out = new Array(28).fill(0);
     const own = traits(mine, theirs, 1, 2, out);
-    const other = traits(theirs, mine, -1, 16, out);
+    const other = traits(theirs, mine, -1, 15, out);
     out[0] = 1;
     out[1] = (other - own) / Math.sqrt(other + own + 4);
     return out;

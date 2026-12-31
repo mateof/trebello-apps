@@ -284,15 +284,15 @@ test.describe('parchis', () => {
   }
 
   test('captures when nothing else is at stake', () => {
-    every('parchis', LEVELS.slice(0, 2), { changes: moving([[20, 2, -1, -1], [57, -1, -1, -1]], 3) }, ({ action }, name) => expect(action, name).toEqual({ type: 'move', piece: 0, value: 3 }));
+    every('parchis', ['easy', 'hard'], { changes: moving([[20, 2, -1, -1], [57, -1, -1, -1]], 3) }, ({ action }, name) => expect(action, name).toEqual({ type: 'move', piece: 0, value: 3 }));
   });
 
   test('takes a piece home instead of moving another one', () => {
-    every('parchis', LEVELS.slice(0, 2), { changes: moving([[68, 2, -1, -1], [3, -1, -1, -1]], 3) }, ({ action }, name) => expect(action, name).toEqual({ type: 'move', piece: 0, value: 3 }));
+    every('parchis', ['easy', 'hard'], { changes: moving([[68, 2, -1, -1], [3, -1, -1, -1]], 3) }, ({ action }, name) => expect(action, name).toEqual({ type: 'move', piece: 0, value: 3 }));
   });
 
-  test('the normal one runs from the piece behind it to a safe square', () => {
-    every('parchis', ['normal'], { changes: moving([[8, 45, -1, -1], [39, -1, -1, -1]], 4) }, ({ action }, name) => expect(action, name).toEqual({ type: 'move', piece: 0, value: 4 }));
+  test('the hard one runs from the piece behind it to a safe square', () => {
+    every('parchis', ['hard'], { changes: moving([[8, 45, -1, -1], [39, -1, -1, -1]], 4) }, ({ action }, name) => expect(action, name).toEqual({ type: 'move', piece: 0, value: 4 }));
   });
 });
 

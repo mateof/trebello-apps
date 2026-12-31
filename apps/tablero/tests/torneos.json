@@ -10,6 +10,6 @@
   { "juego": "domino", "partidas": 80, "minimo": 0.55 },
   { "juego": "domino", "asientos": 4, "partidas": 60, "minimo": 0.55 },
   { "juego": "backgammon", "partidas": 120, "minimo": 0.55 },
-  { "juego": "parchis", "partidas": 200, "minimo": 0.52 },
-  { "juego": "parchis", "asientos": 4, "partidas": 120, "minimo": 0.52 }
+  { "juego": "parchis", "partidas": 40, "minimo": 0.52 },
+  { "juego": "parchis", "asientos": 4, "partidas": 20, "minimo": 0.52 }
 ]

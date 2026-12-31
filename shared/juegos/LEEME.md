@@ -146,7 +146,7 @@ Los juegos de tablero con azar o piezas ocultas escriben su propio `decide`, sin
 - **Flota.** Cuenta en cuántos sitios cabe cada barco que queda. Imaginar flotas enteras no ahorra disparos frente a esa cuenta, así que no se hace.
 - **Dominó.** Reparte las fichas que no ve, juega cada mano imaginada hasta el final y elige la ficha que mejor sale. El difícil recuerda en `memory` qué números le faltan a cada uno, por sus pases y sus robos. Al robar solo se juega la última ficha, así que las demás de esa mano tampoco casaban.
 - **Backgammon.** Valora el turno entero con una suma de rasgos (carrera, fichas sueltas, puntos hechos, barreras). Los pesos salen de 180.000 partidas contra sí mismo ajustadas por diferencias temporales, y dan la probabilidad de ganar que usa el cubo. No distingue ganar doble o triple.
-- **Parchís.** Valora cómo queda cada jugada: avance, riesgo de que la coman, barreras y premios.
+- **Parchís.** El fácil valora cómo queda cada jugada: avance, riesgo de que la coman y premios. El difícil imagina además unos turnos con `bots.sample` y valora así dónde acaban.
 - **Oca.** Solo tira: un nivel.
 
 `npm run juegos:torneo -- --app tablero --juego ajedrez --partidas 100` enfrenta cada nivel con el anterior y le pide al menos el 65 % de los puntos. `--corto` juega la serie de `tests/torneos.json`, la misma de la CI. `npm run juegos:medir` mide la CPU en el proceso real de Trebello.

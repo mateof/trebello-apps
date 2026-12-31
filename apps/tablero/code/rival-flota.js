@@ -21,7 +21,7 @@
 
   function reading(view, seat) {
     const { shots, afloat } = view.boards[1 - seat];
-    const free = (cell) => shots[cell] !== 'o' && shots[cell] !== '#' && (view.touch || !around[cell].some((at) => shots[at] === '#'));
+    const free = (cell) => '.x'.includes(shots[cell]) && (view.touch || !around[cell].some((at) => shots[at] === '#'));
     return { shots, afloat, free, touch: view.touch, hits: [...shots].flatMap((mark, cell) => (mark === 'x' ? [cell] : [])) };
   }
 
