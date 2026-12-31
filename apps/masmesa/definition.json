@@ -100,6 +100,7 @@
         "juego-chinas",
         "juego-gomoku",
         "juego-hex",
+        "go-comun",
         "juego-go",
         "guia-numeros",
         "guia-generala",
@@ -378,7 +379,8 @@
         "icon": "circle",
         "module": "reglas-go",
         "include": [
-          "reglas-comun"
+          "reglas-comun",
+          "go-comun"
         ],
         "minPlayers": 2,
         "maxPlayers": 2,
@@ -392,13 +394,11 @@
         "bots": {
           "engine": 1,
           "module": "rival-go",
-          "include": [
-            "rival-comun"
-          ],
           "levels": [
             "easy",
             "normal",
-            "hard"
+            "hard",
+            "expert"
           ],
           "seats": 2
         }
@@ -643,6 +643,11 @@
       "id": "rival-hex",
       "name": "rival-hex",
       "file": "code/rival-hex.js"
+    },
+    {
+      "id": "go-comun",
+      "name": "go-comun",
+      "file": "code/go-comun.js"
     },
     {
       "id": "juego-go",
