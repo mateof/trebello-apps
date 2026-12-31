@@ -158,6 +158,15 @@ Brisca, tute, pocha y subastado usan `rival-bazas.js` (`Bazas.define`), una mesa
 - **Cambiar el triunfo y cantar** se hace siempre que se puede: primero el cambio, luego el tute, las cuarenta y las veinte.
 - `hard` es siempre 0: el tiempo no puede decir nada de la mano.
 
+### Rivales de mus, escoba, chinchón, cinquillo y siete y media
+
+Cada uno escribe su propio `decide` y devuelve siempre `hard: 0`: si tardara más o menos según su mano, quien juega lo notaría. Para que no se rompan al tocarlos:
+
+- **Mus.** Reparte las cartas que no ve de forma que encajen con lo que ya se sabe (quién quiso mus, cuántas tiró, quién tiene pares y juego y quién envidó) y compara cada respuesta por la probabilidad de ganar el juego, no por piedras. `BETS`, `CALLS` y `USUAL` describen cómo envida y quiere un rival corriente. Se midieron con partidas y van juntas: si cambia una, hay que volver a medir. En el nivel difícil se corrigen con lo que hace cada rival en la partida.
+- **Chinchón.** No usa `view.plan`: cuenta con máscaras de bits lo que sobra en la mano. Si el mazo se acaba y ya no se baraja más, o si se cogen muchos descartes seguidos, roba del mazo. Sin eso, varias máquinas podían cogerse los descartes sin fin.
+- **Escoba y cinquillo.** Reparten lo que no se ve y juegan hasta el siguiente reparto o hasta el final de la mano. La escoba recuerda las cartas capturadas y el cinquillo, qué cartas le faltaban a quien pasó.
+- **Siete y media.** Calcula la probabilidad exacta con las cartas que ve. Supone que la banca se planta entre 5 y 6.
+
 ## Pensado para el móvil
 
 El diseño principal es 360 × 640 en vertical y con una mano. La partida cabe entera sin desplazar. `raiz` (`.mz-escena`) es un contenedor de tamaño: mide con `cqw` y `cqh`, nunca con `vw`, y todo se adapta solo al girar.
