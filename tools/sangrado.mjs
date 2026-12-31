@@ -1,5 +1,7 @@
-const ANTES_DE_REGEX = /(?:^|[-+*/%=<>!&|^~?:;,([{}]|=>|\b(?:return|typeof|case|in|of|new|delete|void|throw|else|do|await|yield))\s*$/;
+const ESPERAN_VALOR = new Set(['return', 'typeof', 'case', 'in', 'of', 'new', 'delete', 'void', 'throw', 'else', 'do', 'await', 'yield', 'instanceof']);
+const CON_CABECERA = new Set(['if', 'while', 'for', 'with']);
 const FICHA = /[$\w]/;
+const PALABRA = /[$\w\u0080-\uffff]+/y;
 
 function saltarCadena(texto, desde, comilla) {
   let i = desde + 1;
@@ -21,6 +23,11 @@ function saltarRegex(texto, desde) {
   return i;
 }
 
+function saltarComentario(texto, desde) {
+  const fin = texto[desde + 1] === '/' ? texto.indexOf('\n', desde) : texto.indexOf('*/', desde + 2) + 2;
+  return fin < desde + 2 ? texto.length : fin;
+}
+
 function saltarPlantilla(texto, desde) {
   let i = desde;
   while (i < texto.length) {
@@ -36,11 +43,38 @@ export function sangradoCorto(texto) {
   let salida = '';
   let copiado = 0;
   let i = 0;
+  let previa = '';
+  let cabeRegex = true;
   const llaves = [];
+  const parentesis = [];
+  const seguir = (hasta, ficha, esperaValor) => {
+    i = hasta;
+    previa = ficha;
+    cabeRegex = esperaValor;
+  };
   const plantilla = (desde) => {
     const { i: fin, abierta } = saltarPlantilla(texto, desde);
     if (abierta) llaves.push('`');
-    return fin;
+    seguir(fin, '`', abierta);
+  };
+  const palabra = () => {
+    PALABRA.lastIndex = i;
+    const [entera] = PALABRA.exec(texto);
+    const esPropiedad = previa === '.';
+    seguir(i + entera.length, esPropiedad ? '' : entera, !esPropiedad && ESPERAN_VALOR.has(entera));
+  };
+  const signo = (letra) => {
+    if (texto.startsWith('...', i)) seguir(i + 3, '...', true);
+    else if ((letra === '+' || letra === '-') && texto[i + 1] === letra) seguir(i + 2, letra, cabeRegex);
+    else if (letra === '(') {
+      parentesis.push(CON_CABECERA.has(previa));
+      seguir(i + 1, letra, true);
+    } else if (letra === ')') seguir(i + 1, letra, parentesis.pop() === true);
+    else if (letra === '}' && llaves.pop() === '`') plantilla(i + 1);
+    else {
+      if (letra === '{') llaves.push('{');
+      seguir(i + 1, letra, letra !== ']' && letra !== '.');
+    }
   };
   const sangrar = () => {
     const [espacios] = /^ */.exec(texto.slice(i, i + 200));
@@ -51,19 +85,17 @@ export function sangradoCorto(texto) {
   sangrar();
   while (i < texto.length) {
     const letra = texto[i];
+    PALABRA.lastIndex = i;
     if (letra === '\n') {
       i += 1;
       sangrar();
-    } else if (letra === "'" || letra === '"') i = saltarCadena(texto, i, letra);
-    else if (letra === '`') i = plantilla(i + 1);
-    else if (letra === '/' && texto[i + 1] === '/') i = texto.indexOf('\n', i) < 0 ? texto.length : texto.indexOf('\n', i);
-    else if (letra === '/' && texto[i + 1] === '*') i = texto.indexOf('*/', i) + 2;
-    else if (letra === '/' && ANTES_DE_REGEX.test(texto.slice(Math.max(0, i - 80), i))) i = saltarRegex(texto, i);
-    else {
-      if (letra === '{') llaves.push('{');
-      i += 1;
-      if (letra === '}' && llaves.pop() === '`') i = plantilla(i);
-    }
+    } else if (/\s/.test(letra)) i += 1;
+    else if (letra === "'" || letra === '"') seguir(saltarCadena(texto, i, letra), letra, false);
+    else if (letra === '`') plantilla(i + 1);
+    else if (letra === '/' && (texto[i + 1] === '/' || texto[i + 1] === '*')) i = saltarComentario(texto, i);
+    else if (letra === '/' && cabeRegex) seguir(saltarRegex(texto, i), letra, false);
+    else if (PALABRA.test(texto)) palabra();
+    else signo(letra);
   }
   return salida + texto.slice(copiado);
 }
