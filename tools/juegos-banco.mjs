@@ -10,7 +10,7 @@ import { Salas } from './juegos-salas.mjs';
 import { appIds, loadApp, modulePath, moduleSource, translate } from './source.mjs';
 
 const AQUI = join(dirname(fileURLToPath(import.meta.url)), 'juegos-banco');
-const NOMBRES = ['Sabela Rey', 'Lola Ferreiro', 'Xurxo', 'Ana Belén', 'Iago Souto', 'Carmen', 'Uxía Vidal', 'Breixo'];
+const NOMBRES = ['Sabela Rey', 'Lola Ferreiro', 'Xurxo', 'Ana Belén', 'Iago Souto', 'Carmen', 'Uxía Vidal', 'Breixo', 'Marta Lois', 'Antón'];
 const NIVELES = ['easy', 'normal', 'hard', 'expert'];
 const MAQUINAS = { id: 'maquinas', name: 'maquinas', file: 'shared:juegos/maquinas.js' };
 const MIRONES = ['Noa Prieto', 'Antía', 'Roi Lema', 'Sira'];
@@ -141,7 +141,7 @@ export class Banco {
     }
     const abierta = this.salas.crear('p4', { game: juego.id, seats: 4, visibility: 'public' });
     this.salas.unirse('p5', { id: abierta.id });
-    this.salas.crear('p6', { game: juego.id, seats: 2, visibility: 'public' });
+    this.salas.crear('p6', { game: juego.id, seats: juego.minPlayers, visibility: 'public' });
   }
 
   guardar(sala) {

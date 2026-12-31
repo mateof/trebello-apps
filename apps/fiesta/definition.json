@@ -81,6 +81,8 @@
         "guia",
         "maquinas",
         "mesa",
+        "grupo",
+        "trazos",
         "juego-trivial",
         "juego-dibujar",
         "juego-cruzadas",
@@ -165,12 +167,13 @@
         "minPlayers": 3,
         "maxPlayers": 8,
         "turnSeconds": [
-          60,
-          30,
-          120,
           0
         ],
-        "spectators": true
+        "spectators": true,
+        "include": [
+          "reglas-grupo",
+          "palabras-dibujar"
+        ]
       },
       {
         "id": "cruzadas",
@@ -212,7 +215,11 @@
           120,
           0
         ],
-        "spectators": true
+        "spectators": true,
+        "include": [
+          "reglas-grupo",
+          "palabras-impostor"
+        ]
       },
       {
         "id": "claves",
@@ -223,12 +230,13 @@
         "minPlayers": 4,
         "maxPlayers": 10,
         "turnSeconds": [
-          60,
-          30,
-          120,
           0
         ],
-        "spectators": true
+        "spectators": true,
+        "include": [
+          "reglas-grupo",
+          "palabras-claves"
+        ]
       }
     ],
     "results": {
@@ -307,6 +315,16 @@
       "file": "shared:juegos/mesa.js"
     },
     {
+      "id": "grupo",
+      "name": "grupo",
+      "file": "code/grupo.js"
+    },
+    {
+      "id": "trazos",
+      "name": "trazos",
+      "file": "code/trazos.js"
+    },
+    {
       "id": "juego-trivial",
       "name": "juego-trivial",
       "file": "code/juego-trivial.js"
@@ -327,6 +345,11 @@
       "file": "code/rival-trivial.js"
     },
     {
+      "id": "reglas-grupo",
+      "name": "reglas-grupo",
+      "file": "code/reglas-grupo.js"
+    },
+    {
       "id": "juego-dibujar",
       "name": "juego-dibujar",
       "file": "code/juego-dibujar.js"
@@ -335,6 +358,11 @@
       "id": "guia-dibujar",
       "name": "guia-dibujar",
       "file": "code/guia-dibujar.js"
+    },
+    {
+      "id": "palabras-dibujar",
+      "name": "palabras-dibujar",
+      "file": "code/palabras-dibujar.{locale}.js"
     },
     {
       "id": "reglas-dibujar",
@@ -372,6 +400,11 @@
       "file": "code/guia-impostor.js"
     },
     {
+      "id": "palabras-impostor",
+      "name": "palabras-impostor",
+      "file": "code/palabras-impostor.{locale}.js"
+    },
+    {
       "id": "reglas-impostor",
       "name": "reglas-impostor",
       "file": "code/reglas-impostor.js"
@@ -385,6 +418,11 @@
       "id": "guia-claves",
       "name": "guia-claves",
       "file": "code/guia-claves.js"
+    },
+    {
+      "id": "palabras-claves",
+      "name": "palabras-claves",
+      "file": "code/palabras-claves.{locale}.js"
     },
     {
       "id": "reglas-claves",
