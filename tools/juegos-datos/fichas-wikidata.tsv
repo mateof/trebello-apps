@@ -1,0 +1,584 @@
+tema	nivel	es	gl	en	respuesta_es	respuesta_gl	respuesta_en
+capital	0	Francia	Francia	France	París	París	Paris
+capital	0	Italia	Italia	Italy	Roma	Roma	Rome
+capital	0	Portugal	Portugal	Portugal	Lisboa	Lisboa	Lisbon
+capital	0	Reino Unido	Reino Unido	United Kingdom	Londres	Londres	London
+capital	0	Alemania	Alemaña	Germany	Berlín	Berlín	Berlin
+capital	0	Grecia	Grecia	Greece	Atenas	Atenas	Athens
+capital	1	Rusia	Rusia	Russia	Moscú	Moscova	Moscow
+capital	1	Japón	Xapón	Japan	Tokio	Tokio	Tokyo
+capital	1	Argentina	Arxentina	Argentina	Buenos Aires	Buenos Aires	Buenos Aires
+capital	1	Irlanda	Irlanda	Ireland	Dublín	Dublín	Dublin
+capital	1	Bélgica	Bélxica	Belgium	Bruselas	Bruxelas	Brussels
+capital	1	Austria	Austria	Austria	Viena	Viena	Vienna
+capital	1	Egipto	Exipto	Egypt	El Cairo	O Cairo	Cairo
+capital	1	Suecia	Suecia	Sweden	Estocolmo	Estocolmo	Stockholm
+capital	1	Polonia	Polonia	Poland	Varsovia	Varsovia	Warsaw
+capital	1	Dinamarca	Dinamarca	Denmark	Copenhague	Copenhague	Copenhagen
+capital	1	Noruega	Noruega	Norway	Oslo	Oslo	Oslo
+capital	1	Cuba	Cuba	Cuba	La Habana	A Habana	Havana
+capital	1	Perú	Perú	Peru	Lima	Lima	Lima
+capital	1	Colombia	Colombia	Colombia	Bogotá	Bogotá	Bogotá
+capital	1	Venezuela	Venezuela	Venezuela	Caracas	Caracas	Caracas
+capital	1	Países Bajos	Países Baixos	Netherlands	Ámsterdam	Ámsterdam	Amsterdam
+capital	1	Hungría	Hungría	Hungary	Budapest	Budapest	Budapest
+capital	2	Canadá	Canadá	Canada	Ottawa	Ottawa	Ottawa
+capital	2	Australia	Australia	Australia	Canberra	Camberra	Canberra
+capital	2	Turquía	Turquía	Turkey	Ankara	Ankara	Ankara
+capital	2	Brasil	Brasil	Brazil	Brasilia	Brasilia	Brasília
+capital	2	Finlandia	Finlandia	Finland	Helsinki	Helsinqui	Helsinki
+capital	2	Suiza	Suíza	Switzerland	Berna	Berna	Bern
+capital	2	República Checa	República Checa	Czech Republic	Praga	Praga	Prague
+capital	2	Croacia	Croacia	Croatia	Zagreb	Zagreb	Zagreb
+capital	2	Rumania	Romanía	Romania	Bucarest	Bucarest	Bucharest
+capital	2	Bulgaria	Bulgaria	Bulgaria	Sofía	Sofía	Sofia
+capital	2	Marruecos	Marrocos	Morocco	Rabat	Rabat	Rabat
+capital	2	Uruguay	Uruguai	Uruguay	Montevideo	Montevideo	Montevideo
+capital	2	Ecuador	Ecuador	Ecuador	Quito	Quito	Quito
+capital	2	Islandia	Islandia	Iceland	Reikiavik	Reiquiavik	Reykjavík
+capital	2	India	India	India	Nueva Delhi	Nova Deli	New Delhi
+capital	2	Corea del Sur	Corea do Sur	South Korea	Seúl	Seúl	Seoul
+capital	2	Tailandia	Tailandia	Thailand	Bangkok	Bangkok	Bangkok
+capital	2	Ucrania	Ucraína	Ukraine	Kiev	Kíiv	Kyiv
+capital	2	Serbia	Serbia	Serbia	Belgrado	Belgrado	Belgrade
+capital	2	Vietnam	Vietnam	Vietnam	Hanói	Hanoi	Hanoi
+capital	2	Kenia	Kenya	Kenya	Nairobi	Nairobi	Nairobi
+capital	2	Filipinas	Filipinas	Philippines	Manila	Manila	Manila
+capital	2	Nueva Zelanda	Nova Zelandia	New Zealand	Wellington	Wellington	Wellington
+capital	2	Irán	Irán	Iran	Teherán	Teherán	Tehran
+capital	2	Irak	Iraq	Iraq	Bagdad	Bagdad	Baghdad
+capital	2	Argelia	Alxeria	Algeria	Argel	Alxer	Algiers
+capital	2	Chile	Chile	Chile	Santiago	Santiago	Santiago
+capital	3	Eslovenia	Eslovenia	Slovenia	Liubliana	Liubliana	Ljubljana
+capital	3	Eslovaquia	Eslovaquia	Slovakia	Bratislava	Bratislava	Bratislava
+capital	3	Lituania	Lituania	Lithuania	Vilna	Vilnius	Vilnius
+capital	3	Letonia	Letonia	Latvia	Riga	Riga	Riga
+capital	3	Estonia	Estonia	Estonia	Tallin	Talín	Tallinn
+capital	3	Nepal	Nepal	Nepal	Katmandú	Katmandú	Kathmandu
+capital	3	Senegal	Senegal	Senegal	Dakar	Dakar	Dakar
+capital	3	Etiopía	Etiopía	Ethiopia	Adís Abeba	Adís Abeba	Addis Ababa
+capital	3	Kazajistán	Casaquistán	Kazakhstan	Astaná	Astaná	Astana
+capital	3	Azerbaiyán	Acerbaixán	Azerbaijan	Bakú	Bakú	Baku
+capital	3	Georgia	Xeorxia	Georgia	Tiflis	Tbilisi	Tbilisi
+capital	3	Armenia	Armenia	Armenia	Ereván	Iereván	Yerevan
+capital	3	Jamaica	Xamaica	Jamaica	Kingston	Kingston	Kingston
+capital	3	Paraguay	Paraguai	Paraguay	Asunción	Asunción	Asunción
+capital	3	Nicaragua	Nicaragua	Nicaragua	Managua	Managua	Managua
+capital	3	Angola	Angola	Angola	Luanda	Luanda	Luanda
+capital	3	Mozambique	Mozambique	Mozambique	Maputo	Maputo	Maputo
+capital	3	Pakistán	Paquistán	Pakistan	Islamabad	Islamabad	Islamabad
+capital	3	Afganistán	Afganistán	Afghanistan	Kabul	Cabul	Kabul
+capital	3	Malta	Malta	Malta	La Valeta	A Valeta	Valletta
+capital	3	Chipre	Chipre	Cyprus	Nicosia	Nicosia	Nicosia
+capital	3	Albania	Albania	Albania	Tirana	Tirana	Tirana
+capital	3	Macedonia del Norte	Macedonia do Norte	North Macedonia	Skopie	Skopje	Skopje
+capital	3	Camboya	Camboxa	Cambodia	Nom Pen	Phnom Penh	Phnom Penh
+capital	3	Catar	Qatar	Qatar	Doha	Doha	Doha
+capital	3	Siria	Siria	Syria	Damasco	Damasco	Damascus
+continente	0	Egipto	Exipto	Egypt	África	África	Africa
+continente	0	Japón	Xapón	Japan	Asia	Asia	Asia
+continente	0	España	España	Spain	Europa	Europa	Europe
+continente	0	Marruecos	Marrocos	Morocco	África	África	Africa
+continente	0	Argentina	Arxentina	Argentina	América del Sur	América do Sur	South America
+continente	0	China	China	China	Asia	Asia	Asia
+continente	0	Kenia	Kenya	Kenya	África	África	Africa
+continente	0	India	India	India	Asia	Asia	Asia
+continente	0	Canadá	Canadá	Canada	América del Norte	América do Norte	North America
+continente	0	Italia	Italia	Italy	Europa	Europa	Europe
+continente	0	Brasil	Brasil	Brazil	América del Sur	América do Sur	South America
+continente	0	Nigeria	Nixeria	Nigeria	África	África	Africa
+continente	0	Noruega	Noruega	Norway	Europa	Europa	Europe
+continente	0	Perú	Perú	Peru	América del Sur	América do Sur	South America
+continente	0	Tailandia	Tailandia	Thailand	Asia	Asia	Asia
+continente	0	Senegal	Senegal	Senegal	África	África	Africa
+moneda	1	Japón	Xapón	Japan	el yen	o ien	the yen
+moneda	1	Reino Unido	Reino Unido	United Kingdom	la libra esterlina	a libra esterlina	the pound
+moneda	1	Suiza	Suíza	Switzerland	el franco	o franco	the franc
+moneda	1	Rusia	Rusia	Russia	el rublo	o rublo	the ruble
+moneda	1	India	India	India	la rupia	a rupia	the rupee
+moneda	2	Turquía	Turquía	Turkey	la lira	a lira	the lira
+moneda	2	Polonia	Polonia	Poland	el esloti	o zloty	the złoty
+moneda	2	Suecia	Suecia	Sweden	la corona	a coroa	the crown
+moneda	2	Marruecos	Marrocos	Morocco	el dírham	o dirham	the dirham
+moneda	2	Israel	Israel	Israel	el séquel	o xéquel	the shekel
+moneda	2	China	China	China	el yuan	o iuán	the yuan
+moneda	2	Brasil	Brasil	Brazil	el real	o real	the real
+moneda	2	Tailandia	Tailandia	Thailand	el baht	o baht	the baht
+moneda	2	Corea del Sur	Corea do Sur	South Korea	el won	o won	the won
+moneda	2	Perú	Perú	Peru	el sol	o sol	the sol
+moneda	2	República Checa	República Checa	Czech Republic	la corona	a coroa	the crown
+moneda	3	Hungría	Hungría	Hungary	el forinto	o forinto	the forint
+moneda	3	Vietnam	Vietnam	Vietnam	el dong	o dong	the dong
+moneda	3	Ucrania	Ucraína	Ukraine	la grivna	a hrivna	the hryvnia
+moneda	3	Paraguay	Paraguai	Paraguay	el guaraní	o guaraní	the guaraní
+moneda	3	Guatemala	Guatemala	Guatemala	el quetzal	o quetzal	the quetzal
+elemento	1	oxígeno	osíxeno	oxygen	O	O	O
+elemento	1	hidrógeno	hidróxeno	hydrogen	H	H	H
+elemento	1	carbono	carbono	carbon	C	C	C
+elemento	1	oro	ouro	gold	Au	Au	Au
+elemento	1	hierro	ferro	iron	Fe	Fe	Fe
+elemento	1	plata	prata	silver	Ag	Ag	Ag
+elemento	1	nitrógeno	nitróxeno	nitrogen	N	N	N
+elemento	1	calcio	calcio	calcium	Ca	Ca	Ca
+elemento	1	helio	helio	helium	He	He	He
+elemento	2	sodio	sodio	sodium	Na	Na	Na
+elemento	2	potasio	potasio	potassium	K	K	K
+elemento	2	cobre	cobre	copper	Cu	Cu	Cu
+elemento	2	mercurio	mercurio	mercury	Hg	Hg	Hg
+elemento	2	plomo	chumbo	lead	Pb	Pb	Pb
+elemento	2	zinc	cinc	zinc	Zn	Zn	Zn
+elemento	2	azufre	xofre	sulfur	S	S	S
+elemento	2	cloro	cloro	chlorine	Cl	Cl	Cl
+elemento	2	yodo	iodo	iodine	I	I	I
+elemento	2	uranio	uranio	uranium	U	U	U
+elemento	2	magnesio	magnesio	magnesium	Mg	Mg	Mg
+elemento	2	neón	neon	neon	Ne	Ne	Ne
+elemento	2	aluminio	aluminio	aluminium	Al	Al	Al
+elemento	2	platino	platino	platinum	Pt	Pt	Pt
+elemento	2	litio	litio	lithium	Li	Li	Li
+elemento	2	silicio	silicio	silicon	Si	Si	Si
+elemento	3	estaño	estaño	tin	Sn	Sn	Sn
+elemento	3	fósforo	fósforo	phosphorus	P	P	P
+elemento	3	wolframio	volframio	tungsten	W	W	W
+elemento	3	antimonio	antimonio	antimony	Sb	Sb	Sb
+elemento	3	manganeso	manganeso	manganese	Mn	Mn	Mn
+elemento	3	níquel	níquel	nickel	Ni	Ni	Ni
+elemento	3	titanio	titanio	titanium	Ti	Ti	Ti
+elemento	3	cobalto	cobalto	cobalt	Co	Co	Co
+elemento	3	arsénico	arsénico	arsenic	As	As	As
+elemento	3	bismuto	bismuto	bismuth	Bi	Bi	Bi
+elemento	3	flúor	flúor	fluorine	F	F	F
+cuadro	0	La Gioconda	A Gioconda	Mona Lisa	Leonardo da Vinci	Leonardo da Vinci	Leonardo da Vinci
+cuadro	1	Guernica	Guernica	Guernica	Pablo Picasso	Pablo Picasso	Pablo Picasso
+cuadro	1	Las Meninas	As Meninas	Las Meninas	Diego Velázquez	Diego Velázquez	Diego Velázquez
+cuadro	1	La noche estrellada	A noite estrelada	The Starry Night	Vincent van Gogh	Vincent van Gogh	Vincent van Gogh
+cuadro	1	La Última Cena	A Última Cea	The Last Supper	Leonardo da Vinci	Leonardo da Vinci	Leonardo da Vinci
+cuadro	1	El grito	O berro	The Scream	Edvard Munch	Edvard Munch	Edvard Munch
+cuadro	1	El nacimiento de Venus	O nacemento de Venus	The Birth of Venus	Sandro Botticelli	Sandro Botticelli	Sandro Botticelli
+cuadro	1	La persistencia de la memoria	A persistencia da memoria	The Persistence of Memory	Salvador Dalí	Salvador Dalí	Salvador Dalí
+cuadro	2	La joven de la perla	A moza da perla	Girl with a Pearl Earring	Johannes Vermeer	Johannes Vermeer	Johannes Vermeer
+cuadro	2	La ronda de noche	A rolda de noite	The Night Watch	Rembrandt	Rembrandt	Rembrandt
+cuadro	2	El 3 de mayo en Madrid	O 3 de maio en Madrid	The Third of May 1808	Francisco de Goya	Francisco de Goya	Francisco de Goya
+cuadro	2	La Libertad guiando al pueblo	A Liberdade guiando o pobo	Liberty Leading the People	Eugène Delacroix	Eugène Delacroix	Eugène Delacroix
+cuadro	2	El jardín de las delicias	O xardín das delicias	The Garden of Earthly Delights	El Bosco	O Bosco	Hieronymus Bosch
+cuadro	2	Impresión, sol naciente	Impresión, sol nacente	Impression, Sunrise	Claude Monet	Claude Monet	Claude Monet
+cuadro	2	Las señoritas de Avignon	As señoritas de Avignon	Les Demoiselles d'Avignon	Pablo Picasso	Pablo Picasso	Pablo Picasso
+cuadro	2	La escuela de Atenas	A escola de Atenas	The School of Athens	Rafael	Rafael	Raphael
+cuadro	2	La rendición de Breda	A rendición de Breda	The Surrender of Breda	Diego Velázquez	Diego Velázquez	Diego Velázquez
+cuadro	2	Las hilanderas	As fiandeiras	The Spinners	Diego Velázquez	Diego Velázquez	Diego Velázquez
+cuadro	2	La primavera	A primavera	Primavera	Sandro Botticelli	Sandro Botticelli	Sandro Botticelli
+cuadro	2	La lechera	A leiteira	The Milkmaid	Johannes Vermeer	Johannes Vermeer	Johannes Vermeer
+cuadro	2	Saturno devorando a su hijo	Saturno devorando un fillo	Saturn Devouring His Son	Francisco de Goya	Francisco de Goya	Francisco de Goya
+cuadro	2	Los comedores de patatas	Os comedores de patacas	The Potato Eaters	Vincent van Gogh	Vincent van Gogh	Vincent van Gogh
+cuadro	2	Las dos Fridas	As dúas Fridas	The Two Fridas	Frida Kahlo	Frida Kahlo	Frida Kahlo
+cuadro	2	El entierro del conde de Orgaz	O enterro do conde de Orgaz	The Burial of the Count of Orgaz	El Greco	El Greco	El Greco
+cuadro	2	La creación de Adán	A creación de Adán	The Creation of Adam	Miguel Ángel	Miguel Anxo	Michelangelo
+cuadro	3	American Gothic	American Gothic	American Gothic	Grant Wood	Grant Wood	Grant Wood
+cuadro	3	Noctámbulos	Noctámbulos	Nighthawks	Edward Hopper	Edward Hopper	Edward Hopper
+cuadro	3	El matrimonio Arnolfini	O matrimonio Arnolfini	The Arnolfini Portrait	Jan van Eyck	Jan van Eyck	Jan van Eyck
+cuadro	3	La lección de anatomía del doctor Tulp	A lección de anatomía do doutor Tulp	The Anatomy Lesson of Dr Nicolaes Tulp	Rembrandt	Rembrandt	Rembrandt
+cuadro	3	Tarde de domingo en la isla de la Grande Jatte	Tarde de domingo na illa da Grande Jatte	A Sunday Afternoon on the Island of La Grande Jatte	Georges Seurat	Georges Seurat	Georges Seurat
+cuadro	3	Los jugadores de cartas	Os xogadores de cartas	The Card Players	Paul Cézanne	Paul Cézanne	Paul Cézanne
+cuadro	3	El caminante sobre el mar de nubes	O camiñante sobre o mar de néboa	Wanderer above the Sea of Fog	Caspar David Friedrich	Caspar David Friedrich	Caspar David Friedrich
+cuadro	3	Los embajadores	Os embaixadores	The Ambassadors	Hans Holbein el Joven	Hans Holbein o Mozo	Hans Holbein the Younger
+cuadro	3	El carro de heno	O carro de herba seca	The Hay Wain	John Constable	John Constable	John Constable
+cuadro	3	Olympia	Olympia	Olympia	Édouard Manet	Édouard Manet	Édouard Manet
+cuadro	3	Baile en el Moulin de la Galette	Baile no Moulin de la Galette	Bal du moulin de la Galette	Pierre-Auguste Renoir	Pierre-Auguste Renoir	Pierre-Auguste Renoir
+cuadro	3	El hijo del hombre	O fillo do home	The Son of Man	René Magritte	René Magritte	René Magritte
+cuadro	3	La gitana dormida	A xitana durmida	The Sleeping Gypsy	Henri Rousseau	Henri Rousseau	Henri Rousseau
+cuadro	3	La torre de Babel	A torre de Babel	The Tower of Babel	Brueghel el Viejo	Brueghel o Vello	Pieter Bruegel the Elder
+cuadro	3	Los cazadores en la nieve	Os cazadores na neve	The Hunters in the Snow	Brueghel el Viejo	Brueghel o Vello	Pieter Bruegel the Elder
+cuadro	3	Judit decapitando a Holofernes	Xudit decapitando a Holofernes	Judith Slaying Holofernes	Artemisia Gentileschi	Artemisia Gentileschi	Artemisia Gentileschi
+cuadro	3	La traición de las imágenes	A traizón das imaxes	The Treachery of Images	René Magritte	René Magritte	René Magritte
+pelicula	1	Titanic	Titanic	Titanic	James Cameron	James Cameron	James Cameron
+pelicula	1	Tiburón	Quenlla	Jaws	Steven Spielberg	Steven Spielberg	Steven Spielberg
+pelicula	1	E.T., el extraterrestre	E.T., o extraterrestre	E.T. the Extra-Terrestrial	Steven Spielberg	Steven Spielberg	Steven Spielberg
+pelicula	1	Parque Jurásico	Parque Xurásico	Jurassic Park	Steven Spielberg	Steven Spielberg	Steven Spielberg
+pelicula	1	La guerra de las galaxias (1977)	A guerra das galaxias (1977)	Star Wars (1977)	George Lucas	George Lucas	George Lucas
+pelicula	1	Avatar	Avatar	Avatar	James Cameron	James Cameron	James Cameron
+pelicula	1	Tiempos modernos	Tempos modernos	Modern Times	Charles Chaplin	Charles Chaplin	Charlie Chaplin
+pelicula	1	El señor de los anillos: la comunidad del anillo	O señor dos aneis: a comunidade do anel	The Lord of the Rings: The Fellowship of the Ring	Peter Jackson	Peter Jackson	Peter Jackson
+pelicula	2	Los pájaros	Os paxaros	The Birds	Alfred Hitchcock	Alfred Hitchcock	Alfred Hitchcock
+pelicula	2	Pulp Fiction	Pulp Fiction	Pulp Fiction	Quentin Tarantino	Quentin Tarantino	Quentin Tarantino
+pelicula	2	La lista de Schindler	A lista de Schindler	Schindler's List	Steven Spielberg	Steven Spielberg	Steven Spielberg
+pelicula	2	El padrino	O padriño	The Godfather	Francis Ford Coppola	Francis Ford Coppola	Francis Ford Coppola
+pelicula	2	2001: una odisea del espacio	2001: unha odisea do espazo	2001: A Space Odyssey	Stanley Kubrick	Stanley Kubrick	Stanley Kubrick
+pelicula	2	El resplandor	O resplandor	The Shining	Stanley Kubrick	Stanley Kubrick	Stanley Kubrick
+pelicula	2	Alien, el octavo pasajero	Alien, o oitavo pasaxeiro	Alien	Ridley Scott	Ridley Scott	Ridley Scott
+pelicula	2	Blade Runner	Blade Runner	Blade Runner	Ridley Scott	Ridley Scott	Ridley Scott
+pelicula	2	Gladiator (2000)	Gladiator (2000)	Gladiator (2000)	Ridley Scott	Ridley Scott	Ridley Scott
+pelicula	2	Terminator	Terminator	The Terminator	James Cameron	James Cameron	James Cameron
+pelicula	2	Origen	Orixe	Inception	Christopher Nolan	Christopher Nolan	Christopher Nolan
+pelicula	2	Interstellar	Interstellar	Interstellar	Christopher Nolan	Christopher Nolan	Christopher Nolan
+pelicula	2	La vida es bella	A vida é bela	Life Is Beautiful	Roberto Benigni	Roberto Benigni	Roberto Benigni
+pelicula	2	Taxi Driver	Taxi Driver	Taxi Driver	Martin Scorsese	Martin Scorsese	Martin Scorsese
+pelicula	2	Forrest Gump	Forrest Gump	Forrest Gump	Robert Zemeckis	Robert Zemeckis	Robert Zemeckis
+pelicula	2	Regreso al futuro	Regreso ao futuro	Back to the Future	Robert Zemeckis	Robert Zemeckis	Robert Zemeckis
+pelicula	2	El viaje de Chihiro	A viaxe de Chihiro	Spirited Away	Hayao Miyazaki	Hayao Miyazaki	Hayao Miyazaki
+pelicula	2	Mi vecino Totoro	O meu veciño Totoro	My Neighbor Totoro	Hayao Miyazaki	Hayao Miyazaki	Hayao Miyazaki
+pelicula	2	Los otros	Os outros	The Others	Alejandro Amenábar	Alejandro Amenábar	Alejandro Amenábar
+pelicula	2	El laberinto del fauno	O labirinto do fauno	Pan's Labyrinth	Guillermo del Toro	Guillermo del Toro	Guillermo del Toro
+pelicula	2	Eduardo Manostijeras	Eduardo Mans de Tesoira	Edward Scissorhands	Tim Burton	Tim Burton	Tim Burton
+pelicula	2	Todo sobre mi madre	Todo sobre miña nai	All About My Mother	Pedro Almodóvar	Pedro Almodóvar	Pedro Almodóvar
+pelicula	3	Vértigo	Vertixe	Vertigo	Alfred Hitchcock	Alfred Hitchcock	Alfred Hitchcock
+pelicula	3	La ventana indiscreta	A xanela indiscreta	Rear Window	Alfred Hitchcock	Alfred Hitchcock	Alfred Hitchcock
+pelicula	3	Apocalypse Now	Apocalypse Now	Apocalypse Now	Francis Ford Coppola	Francis Ford Coppola	Francis Ford Coppola
+pelicula	3	Ciudadano Kane	Cidadán Kane	Citizen Kane	Orson Welles	Orson Welles	Orson Welles
+pelicula	3	Casablanca	Casablanca	Casablanca	Michael Curtiz	Michael Curtiz	Michael Curtiz
+pelicula	3	La dolce vita	La dolce vita	La Dolce Vita	Federico Fellini	Federico Fellini	Federico Fellini
+pelicula	3	Cinema Paradiso	Cinema Paradiso	Cinema Paradiso	Giuseppe Tornatore	Giuseppe Tornatore	Giuseppe Tornatore
+pelicula	3	Uno de los nuestros	Un dos nosos	Goodfellas	Martin Scorsese	Martin Scorsese	Martin Scorsese
+pelicula	3	El club de la lucha	O club da loita	Fight Club	David Fincher	David Fincher	David Fincher
+pelicula	3	Seven	Seven	Seven	David Fincher	David Fincher	David Fincher
+pelicula	3	Los siete samuráis	Os sete samurais	Seven Samurai	Akira Kurosawa	Akira Kurosawa	Akira Kurosawa
+pelicula	3	Con faldas y a lo loco	Con saias e ao tolo	Some Like It Hot	Billy Wilder	Billy Wilder	Billy Wilder
+pelicula	3	Parásitos	Parasitos	Parasite	Bong Joon-ho	Bong Joon-ho	Bong Joon-ho
+pelicula	3	Amélie	Amélie	Amélie	Jean-Pierre Jeunet	Jean-Pierre Jeunet	Jean-Pierre Jeunet
+pelicula	3	Mar adentro	Mar adentro	The Sea Inside	Alejandro Amenábar	Alejandro Amenábar	Alejandro Amenábar
+pelicula	3	Metrópolis	Metrópole	Metropolis (1927)	Fritz Lang	Fritz Lang	Fritz Lang
+pelicula	3	Million Dollar Baby	Million Dollar Baby	Million Dollar Baby	Clint Eastwood	Clint Eastwood	Clint Eastwood
+pelicula	3	El silencio de los corderos	O silencio dos años	The Silence of the Lambs	Jonathan Demme	Jonathan Demme	Jonathan Demme
+pelicula	3	El bueno, el feo y el malo	O bo, o feo e o malo	The Good, the Bad and the Ugly	Sergio Leone	Sergio Leone	Sergio Leone
+pelicula	3	Belle de jour	Belle de jour	Belle de Jour	Luis Buñuel	Luis Buñuel	Luis Buñuel
+pelicula	3	El séptimo sello	O sétimo selo	The Seventh Seal	Ingmar Bergman	Ingmar Bergman	Ingmar Bergman
+pelicula	3	Ladrón de bicicletas	Ladrón de bicicletas	Bicycle Thieves	Vittorio De Sica	Vittorio De Sica	Vittorio De Sica
+pelicula	3	Bienvenido, Mister Marshall	Benvido, Mister Marshall	Welcome Mr. Marshall!	Luis García Berlanga	Luis García Berlanga	Luis García Berlanga
+pelicula	3	Los santos inocentes	Os santos inocentes	The Holy Innocents	Mario Camus	Mario Camus	Mario Camus
+pelicula	3	El espíritu de la colmena	O espírito da colmea	The Spirit of the Beehive	Víctor Erice	Víctor Erice	Víctor Erice
+pelicula	3	El pianista	O pianista	The Pianist	Roman Polanski	Roman Polanski	Roman Polanski
+pelicula	3	Rocky	Rocky	Rocky	John G. Avildsen	John G. Avildsen	John G. Avildsen
+pelicula	3	Lawrence de Arabia	Lawrence de Arabia	Lawrence of Arabia	David Lean	David Lean	David Lean
+libro	0	Harry Potter y la piedra filosofal	Harry Potter e a pedra filosofal	Harry Potter and the Philosopher's Stone	J. K. Rowling	J. K. Rowling	J. K. Rowling
+libro	0	El Principito	O Principiño	The Little Prince	Antoine de Saint-Exupéry	Antoine de Saint-Exupéry	Antoine de Saint-Exupéry
+libro	1	Don Quijote de la Mancha	Don Quixote da Mancha	Don Quixote	Miguel de Cervantes	Miguel de Cervantes	Miguel de Cervantes
+libro	1	Romeo y Julieta	Romeu e Xulieta	Romeo and Juliet	William Shakespeare	William Shakespeare	William Shakespeare
+libro	1	Veinte mil leguas de viaje submarino	Vinte mil leguas de viaxe submarina	Twenty Thousand Leagues Under the Sea	Julio Verne	Jules Verne	Jules Verne
+libro	1	La vuelta al mundo en ochenta días	A volta ao mundo en oitenta días	Around the World in Eighty Days	Julio Verne	Jules Verne	Jules Verne
+libro	1	Alicia en el país de las maravillas	Alicia no país das marabillas	Alice's Adventures in Wonderland	Lewis Carroll	Lewis Carroll	Lewis Carroll
+libro	1	El hobbit	O hobbit	The Hobbit	J. R. R. Tolkien	J. R. R. Tolkien	J. R. R. Tolkien
+libro	1	Hamlet	Hamlet	Hamlet	William Shakespeare	William Shakespeare	William Shakespeare
+libro	1	El libro de la selva	O libro da selva	The Jungle Book	Rudyard Kipling	Rudyard Kipling	Rudyard Kipling
+libro	1	Pippi Calzaslargas	Pippi Mediaslongas	Pippi Longstocking	Astrid Lindgren	Astrid Lindgren	Astrid Lindgren
+libro	1	Drácula	Drácula	Dracula	Bram Stoker	Bram Stoker	Bram Stoker
+libro	2	Cien años de soledad	Cen anos de soidade	One Hundred Years of Solitude	Gabriel García Márquez	Gabriel García Márquez	Gabriel García Márquez
+libro	2	1984	1984	Nineteen Eighty-Four	George Orwell	George Orwell	George Orwell
+libro	2	Rebelión en la granja	Rebelión na granxa	Animal Farm	George Orwell	George Orwell	George Orwell
+libro	2	Orgullo y prejuicio	Orgullo e prexuízo	Pride and Prejudice	Jane Austen	Jane Austen	Jane Austen
+libro	2	Moby Dick	Moby Dick	Moby-Dick	Herman Melville	Herman Melville	Herman Melville
+libro	2	La metamorfosis	A metamorfose	The Metamorphosis	Franz Kafka	Franz Kafka	Franz Kafka
+libro	2	Crimen y castigo	Crime e castigo	Crime and Punishment	Fiódor Dostoievski	Fiódor Dostoievski	Fyodor Dostoevsky
+libro	2	Guerra y paz	Guerra e paz	War and Peace	León Tolstói	Lev Tolstoi	Leo Tolstoy
+libro	2	Los miserables	Os miserables	Les Misérables	Victor Hugo	Victor Hugo	Victor Hugo
+libro	2	Los tres mosqueteros	Os tres mosqueteiros	The Three Musketeers	Alejandro Dumas	Alexandre Dumas	Alexandre Dumas
+libro	2	La isla del tesoro	A illa do tesouro	Treasure Island	Robert Louis Stevenson	Robert Louis Stevenson	Robert Louis Stevenson
+libro	2	El retrato de Dorian Gray	O retrato de Dorian Gray	The Picture of Dorian Gray	Oscar Wilde	Oscar Wilde	Oscar Wilde
+libro	2	Robinson Crusoe	Robinson Crusoe	Robinson Crusoe	Daniel Defoe	Daniel Defoe	Daniel Defoe
+libro	2	Los viajes de Gulliver	As viaxes de Gulliver	Gulliver's Travels	Jonathan Swift	Jonathan Swift	Jonathan Swift
+libro	2	El nombre de la rosa	O nome da rosa	The Name of the Rose	Umberto Eco	Umberto Eco	Umberto Eco
+libro	2	Los pilares de la Tierra	Os piares da Terra	The Pillars of the Earth	Ken Follett	Ken Follett	Ken Follett
+libro	2	La divina comedia	A divina comedia	The Divine Comedy	Dante Alighieri	Dante Alighieri	Dante Alighieri
+libro	2	La historia interminable	A historia interminable	The Neverending Story	Michael Ende	Michael Ende	Michael Ende
+libro	2	Cuento de Navidad	Conto de Nadal	A Christmas Carol	Charles Dickens	Charles Dickens	Charles Dickens
+libro	2	Oliver Twist	Oliver Twist	Oliver Twist	Charles Dickens	Charles Dickens	Charles Dickens
+libro	2	Las aventuras de Tom Sawyer	As aventuras de Tom Sawyer	The Adventures of Tom Sawyer	Mark Twain	Mark Twain	Mark Twain
+libro	2	Asesinato en el Orient Express	Asasinato no Orient Express	Murder on the Orient Express	Agatha Christie	Agatha Christie	Agatha Christie
+libro	2	La casa de los espíritus	A casa dos espíritos	The House of the Spirits	Isabel Allende	Isabel Allende	Isabel Allende
+libro	2	La sombra del viento	A sombra do vento	The Shadow of the Wind	Carlos Ruiz Zafón	Carlos Ruiz Zafón	Carlos Ruiz Zafón
+libro	2	Macbeth	Macbeth	Macbeth	William Shakespeare	William Shakespeare	William Shakespeare
+libro	2	La casa de Bernarda Alba	A casa de Bernarda Alba	The House of Bernarda Alba	Federico García Lorca	Federico García Lorca	Federico García Lorca
+libro	2	Platero y yo	Platero e eu	Platero and I	Juan Ramón Jiménez	Juan Ramón Jiménez	Juan Ramón Jiménez
+libro	2	La Odisea	A Odisea	The Odyssey	Homero	Homero	Homer
+libro	2	El código Da Vinci	O código Da Vinci	The Da Vinci Code	Dan Brown	Dan Brown	Dan Brown
+libro	2	Los juegos del hambre	Os xogos da fame	The Hunger Games	Suzanne Collins	Suzanne Collins	Suzanne Collins
+libro	3	Ana Karenina	Anna Karenina	Anna Karenina	León Tolstói	Lev Tolstoi	Leo Tolstoy
+libro	3	Nuestra Señora de París	Nosa Señora de París	The Hunchback of Notre-Dame	Victor Hugo	Victor Hugo	Victor Hugo
+libro	3	El conde de Montecristo	O conde de Montecristo	The Count of Monte Cristo	Alejandro Dumas	Alexandre Dumas	Alexandre Dumas
+libro	3	El extraño caso del doctor Jekyll y el señor Hyde	O estraño caso do doutor Jekyll e o señor Hyde	Strange Case of Dr Jekyll and Mr Hyde	Robert Louis Stevenson	Robert Louis Stevenson	Robert Louis Stevenson
+libro	3	El Decamerón	O Decamerón	The Decameron	Giovanni Boccaccio	Giovanni Boccaccio	Giovanni Boccaccio
+libro	3	El viejo y el mar	O vello e o mar	The Old Man and the Sea	Ernest Hemingway	Ernest Hemingway	Ernest Hemingway
+libro	3	El gran Gatsby	O gran Gatsby	The Great Gatsby	F. Scott Fitzgerald	F. Scott Fitzgerald	F. Scott Fitzgerald
+libro	3	Lolita	Lolita	Lolita	Vladimir Nabokov	Vladimir Nabokov	Vladimir Nabokov
+libro	3	Un mundo feliz	Un mundo feliz	Brave New World	Aldous Huxley	Aldous Huxley	Aldous Huxley
+libro	3	Fahrenheit 451	Fahrenheit 451	Fahrenheit 451	Ray Bradbury	Ray Bradbury	Ray Bradbury
+libro	3	El guardián entre el centeno	O vixía no centeo	The Catcher in the Rye	J. D. Salinger	J. D. Salinger	J. D. Salinger
+libro	3	Madame Bovary	Madame Bovary	Madame Bovary	Gustave Flaubert	Gustave Flaubert	Gustave Flaubert
+libro	3	Cumbres borrascosas	Cumes borrascosos	Wuthering Heights	Emily Brontë	Emily Brontë	Emily Brontë
+libro	3	Jane Eyre	Jane Eyre	Jane Eyre	Charlotte Brontë	Charlotte Brontë	Charlotte Brontë
+libro	3	La familia de Pascual Duarte	A familia de Pascual Duarte	The Family of Pascual Duarte	Camilo José Cela	Camilo José Cela	Camilo José Cela
+libro	3	El perfume	O perfume	Perfume	Patrick Süskind	Patrick Süskind	Patrick Süskind
+libro	3	El extranjero	O estranxeiro	The Stranger	Albert Camus	Albert Camus	Albert Camus
+libro	3	El proceso	O proceso	The Trial	Franz Kafka	Franz Kafka	Franz Kafka
+libro	3	Esperando a Godot	Agardando a Godot	Waiting for Godot	Samuel Beckett	Samuel Beckett	Samuel Beckett
+libro	3	Casa de muñecas	Casa de bonecas	A Doll's House	Henrik Ibsen	Henrik Ibsen	Henrik Ibsen
+libro	3	Cándido	Cándido	Candide	Voltaire	Voltaire	Voltaire
+libro	3	Bodas de sangre	Vodas de sangue	Blood Wedding	Federico García Lorca	Federico García Lorca	Federico García Lorca
+libro	3	La vida es sueño	A vida é soño	Life Is a Dream	Pedro Calderón de la Barca	Pedro Calderón de la Barca	Pedro Calderón de la Barca
+libro	3	Fuenteovejuna	Fuenteovejuna	Fuenteovejuna	Lope de Vega	Lope de Vega	Lope de Vega
+libro	3	Rayuela	Rayuela	Hopscotch	Julio Cortázar	Julio Cortázar	Julio Cortázar
+libro	3	Pedro Páramo	Pedro Páramo	Pedro Páramo	Juan Rulfo	Juan Rulfo	Juan Rulfo
+libro	3	Cantares gallegos	Cantares gallegos	Cantares gallegos	Rosalía de Castro	Rosalía de Castro	Rosalía de Castro
+libro	3	La Regenta	La Regenta	La Regenta	Leopoldo Alas, «Clarín»	Leopoldo Alas, «Clarín»	Leopoldo Alas, “Clarín”
+libro	3	Fortunata y Jacinta	Fortunata e Jacinta	Fortunata and Jacinta	Benito Pérez Galdós	Benito Pérez Galdós	Benito Pérez Galdós
+libro	3	Las amistades peligrosas	As amizades perigosas	Dangerous Liaisons	Pierre Choderlos de Laclos	Pierre Choderlos de Laclos	Pierre Choderlos de Laclos
+libro	3	Momo	Momo	Momo	Michael Ende	Michael Ende	Michael Ende
+obra	1	Las cuatro estaciones	As catro estacións	The Four Seasons	Antonio Vivaldi	Antonio Vivaldi	Antonio Vivaldi
+obra	1	Para Elisa	Para Elisa	Für Elise	Ludwig van Beethoven	Ludwig van Beethoven	Ludwig van Beethoven
+obra	1	El lago de los cisnes	O lago dos cisnes	Swan Lake	Piotr Chaikovski	Piotr Chaikovski	Pyotr Tchaikovsky
+obra	1	El cascanueces	O crebanoces	The Nutcracker	Piotr Chaikovski	Piotr Chaikovski	Pyotr Tchaikovsky
+obra	1	La flauta mágica	A frauta máxica	The Magic Flute	Wolfgang Amadeus Mozart	Wolfgang Amadeus Mozart	Wolfgang Amadeus Mozart
+obra	2	Carmen	Carmen	Carmen	Georges Bizet	Georges Bizet	Georges Bizet
+obra	2	Aida	Aida	Aida	Giuseppe Verdi	Giuseppe Verdi	Giuseppe Verdi
+obra	2	La traviata	La traviata	La traviata	Giuseppe Verdi	Giuseppe Verdi	Giuseppe Verdi
+obra	2	Las bodas de Fígaro	As vodas de Fígaro	The Marriage of Figaro	Wolfgang Amadeus Mozart	Wolfgang Amadeus Mozart	Wolfgang Amadeus Mozart
+obra	2	Don Giovanni	Don Giovanni	Don Giovanni	Wolfgang Amadeus Mozart	Wolfgang Amadeus Mozart	Wolfgang Amadeus Mozart
+obra	2	El barbero de Sevilla	O barbeiro de Sevilla	The Barber of Seville	Gioachino Rossini	Gioachino Rossini	Gioachino Rossini
+obra	2	Bolero	Bolero	Boléro	Maurice Ravel	Maurice Ravel	Maurice Ravel
+obra	2	Concierto de Aranjuez	Concierto de Aranjuez	Concierto de Aranjuez	Joaquín Rodrigo	Joaquín Rodrigo	Joaquín Rodrigo
+obra	2	El amor brujo	El amor brujo	El amor brujo	Manuel de Falla	Manuel de Falla	Manuel de Falla
+obra	2	El Danubio azul	O Danubio azul	The Blue Danube	Johann Strauss (hijo)	Johann Strauss (fillo)	Johann Strauss II
+obra	2	Madama Butterfly	Madama Butterfly	Madama Butterfly	Giacomo Puccini	Giacomo Puccini	Giacomo Puccini
+obra	2	Pequeña serenata nocturna	Pequena serenata nocturna	Eine kleine Nachtmusik	Wolfgang Amadeus Mozart	Wolfgang Amadeus Mozart	Wolfgang Amadeus Mozart
+obra	2	Pedro y el lobo	Pedro e o lobo	Peter and the Wolf	Serguéi Prokófiev	Serguei Prokofiev	Sergei Prokofiev
+obra	2	Sonata «Claro de luna»	Sonata «Claro de lúa»	Moonlight Sonata	Ludwig van Beethoven	Ludwig van Beethoven	Ludwig van Beethoven
+obra	3	Rigoletto	Rigoletto	Rigoletto	Giuseppe Verdi	Giuseppe Verdi	Giuseppe Verdi
+obra	3	Nabucco	Nabucco	Nabucco	Giuseppe Verdi	Giuseppe Verdi	Giuseppe Verdi
+obra	3	Tosca	Tosca	Tosca	Giacomo Puccini	Giacomo Puccini	Giacomo Puccini
+obra	3	Turandot	Turandot	Turandot	Giacomo Puccini	Giacomo Puccini	Giacomo Puccini
+obra	3	La bohème	La bohème	La bohème	Giacomo Puccini	Giacomo Puccini	Giacomo Puccini
+obra	3	Guillermo Tell	Guillerme Tell	William Tell	Gioachino Rossini	Gioachino Rossini	Gioachino Rossini
+obra	3	La consagración de la primavera	A consagración da primavera	The Rite of Spring	Ígor Stravinski	Igor Stravinski	Igor Stravinsky
+obra	3	El Mesías	O Mesías	Messiah	Georg Friedrich Händel	Georg Friedrich Händel	George Frideric Handel
+obra	3	Rhapsody in Blue	Rhapsody in Blue	Rhapsody in Blue	George Gershwin	George Gershwin	George Gershwin
+obra	3	Los planetas	Os planetas	The Planets	Gustav Holst	Gustav Holst	Gustav Holst
+obra	3	Cuadros de una exposición	Cadros dunha exposición	Pictures at an Exhibition	Modest Músorgski	Modest Musorgski	Modest Mussorgsky
+obra	3	Tristán e Isolda	Tristán e Isolda	Tristan und Isolde	Richard Wagner	Richard Wagner	Richard Wagner
+obra	3	Tannhäuser	Tannhäuser	Tannhäuser	Richard Wagner	Richard Wagner	Richard Wagner
+obra	3	El holandés errante	O holandés errante	The Flying Dutchman	Richard Wagner	Richard Wagner	Richard Wagner
+obra	3	Peer Gynt	Peer Gynt	Peer Gynt	Edvard Grieg	Edvard Grieg	Edvard Grieg
+obra	3	Scheherezade	Scheherezade	Scheherazade	Nikolái Rimski-Kórsakov	Nikolai Rimski-Korsakov	Nikolai Rimsky-Korsakov
+obra	3	El carnaval de los animales	O carnaval dos animais	The Carnival of the Animals	Camille Saint-Saëns	Camille Saint-Saëns	Camille Saint-Saëns
+obra	3	Orfeo en los infiernos	Orfeo nos infernos	Orpheus in the Underworld	Jacques Offenbach	Jacques Offenbach	Jacques Offenbach
+obra	3	El pájaro de fuego	O paxaro de lume	The Firebird	Ígor Stravinski	Igor Stravinski	Igor Stravinsky
+obra	3	Lohengrin	Lohengrin	Lohengrin	Richard Wagner	Richard Wagner	Richard Wagner
+juegos	1	1992	1992	1992	Barcelona	Barcelona	Barcelona
+juegos	1	2012	2012	2012	Londres	Londres	London
+juegos	1	2016	2016	2016	Río de Janeiro	Río de Xaneiro	Rio de Janeiro
+juegos	1	2024	2024	2024	París	París	Paris
+juegos	2	1936	1936	1936	Berlín	Berlín	Berlin
+juegos	2	1972	1972	1972	Múnich	Múnic	Munich
+juegos	2	1980	1980	1980	Moscú	Moscova	Moscow
+juegos	2	1984	1984	1984	Los Ángeles	Os Ánxeles	Los Angeles
+juegos	2	1988	1988	1988	Seúl	Seúl	Seoul
+juegos	2	1996	1996	1996	Atlanta	Atlanta	Atlanta
+juegos	2	2000	2000	2000	Sídney	Sidney	Sydney
+juegos	2	2004	2004	2004	Atenas	Atenas	Athens
+juegos	2	2008	2008	2008	Pekín	Pequín	Beijing
+juegos	2	2020	2020	2020	Tokio	Tokio	Tokyo
+juegos	2	1896	1896	1896	Atenas	Atenas	Athens
+juegos	3	1900	1900	1900	París	París	Paris
+juegos	3	1928	1928	1928	Ámsterdam	Ámsterdam	Amsterdam
+juegos	3	1952	1952	1952	Helsinki	Helsinqui	Helsinki
+juegos	3	1956	1956	1956	Melbourne	Melbourne	Melbourne
+juegos	3	1960	1960	1960	Roma	Roma	Rome
+juegos	3	1964	1964	1964	Tokio	Tokio	Tokyo
+juegos	3	1968	1968	1968	Ciudad de México	Cidade de México	Mexico City
+juegos	3	1976	1976	1976	Montreal	Montreal	Montreal
+mundial	1	2010	2010	2010	España	España	Spain
+mundial	1	2022	2022	2022	Argentina	Arxentina	Argentina
+mundial	2	1982	1982	1982	Italia	Italia	Italy
+mundial	2	1986	1986	1986	Argentina	Arxentina	Argentina
+mundial	2	1998	1998	1998	Francia	Francia	France
+mundial	2	2002	2002	2002	Brasil	Brasil	Brazil
+mundial	2	2006	2006	2006	Italia	Italia	Italy
+mundial	2	2014	2014	2014	Alemania	Alemaña	Germany
+mundial	2	2018	2018	2018	Francia	Francia	France
+mundial	3	1930	1930	1930	Uruguay	Uruguai	Uruguay
+mundial	3	1950	1950	1950	Uruguay	Uruguai	Uruguay
+mundial	3	1958	1958	1958	Brasil	Brasil	Brazil
+mundial	3	1966	1966	1966	Inglaterra	Inglaterra	England
+mundial	3	1970	1970	1970	Brasil	Brasil	Brazil
+mundial	3	1974	1974	1974	Alemania Federal	Alemaña Federal	West Germany
+mundial	3	1978	1978	1978	Argentina	Arxentina	Argentina
+mundial	3	1990	1990	1990	Alemania Federal	Alemaña Federal	West Germany
+mundial	3	1994	1994	1994	Brasil	Brasil	Brazil
+rio	1	Nilo	Nilo	Nile	el mar Mediterráneo	o mar Mediterráneo	the Mediterranean Sea
+rio	1	Ebro	Ebro	Ebro	el mar Mediterráneo	o mar Mediterráneo	the Mediterranean Sea
+rio	2	Danubio	Danubio	Danube	el mar Negro	o mar Negro	the Black Sea
+rio	2	Tajo	Texo	Tagus	el océano Atlántico	o océano Atlántico	the Atlantic Ocean
+rio	2	Duero	Douro	Douro	el océano Atlántico	o océano Atlántico	the Atlantic Ocean
+rio	2	Volga	Volga	Volga	el mar Caspio	o mar Caspio	the Caspian Sea
+rio	3	Ródano	Ródano	Rhône	el mar Mediterráneo	o mar Mediterráneo	the Mediterranean Sea
+rio	3	Po	Po	Po	el mar Adriático	o mar Adriático	the Adriatic Sea
+rio	3	Ganges	Ganxes	Ganges	el golfo de Bengala	o golfo de Bengala	the Bay of Bengal
+rio	3	Elba	Elba	Elbe	el mar del Norte	o mar do Norte	the North Sea
+rio	3	Congo	Congo	Congo	el océano Atlántico	o océano Atlántico	the Atlantic Ocean
+club	1	Bayern de Múnich	Bayern de Múnic	Bayern Munich	Alemania	Alemaña	Germany
+club	1	Juventus	Juventus	Juventus	Italia	Italia	Italy
+club	1	Benfica	Benfica	Benfica	Portugal	Portugal	Portugal
+club	2	Ajax	Ajax	Ajax	Países Bajos	Países Baixos	Netherlands
+club	2	Boca Juniors	Boca Juniors	Boca Juniors	Argentina	Arxentina	Argentina
+club	2	Oporto	Porto	Porto	Portugal	Portugal	Portugal
+club	2	Borussia Dortmund	Borussia Dortmund	Borussia Dortmund	Alemania	Alemaña	Germany
+club	2	Flamengo	Flamengo	Flamengo	Brasil	Brasil	Brazil
+club	2	Galatasaray	Galatasaray	Galatasaray	Turquía	Turquía	Turkey
+club	2	Olympiacos	Olympiacos	Olympiacos	Grecia	Grecia	Greece
+club	3	PSV Eindhoven	PSV Eindhoven	PSV Eindhoven	Países Bajos	Países Baixos	Netherlands
+club	3	Peñarol	Peñarol	Peñarol	Uruguay	Uruguai	Uruguay
+club	3	Shakhtar Donetsk	Shakhtar Donetsk	Shakhtar Donetsk	Ucrania	Ucraína	Ukraine
+club	3	Anderlecht	Anderlecht	Anderlecht	Bélgica	Bélxica	Belgium
+club	3	Al-Ahly	Al-Ahly	Al Ahly	Egipto	Exipto	Egypt
+club	3	Basilea	Basilea	Basel	Suiza	Suíza	Switzerland
+luna	2	Titán	Titán	Titan	Saturno	Saturno	Saturn
+luna	2	Ganimedes	Ganimedes	Ganymede	Júpiter	Xúpiter	Jupiter
+luna	2	Fobos	Fobos	Phobos	Marte	Marte	Mars
+luna	2	Ío	Ío	Io	Júpiter	Xúpiter	Jupiter
+luna	3	Calisto	Calisto	Callisto	Júpiter	Xúpiter	Jupiter
+luna	3	Encélado	Encélado	Enceladus	Saturno	Saturno	Saturn
+luna	3	Tritón	Tritón	Triton	Neptuno	Neptuno	Neptune
+luna	3	Deimos	Deimos	Deimos	Marte	Marte	Mars
+provincia	1	Barcelona	Barcelona	Barcelona	Cataluña	Cataluña	Catalonia
+provincia	1	Pontevedra	Pontevedra	Pontevedra	Galicia	Galicia	Galicia
+provincia	1	Zaragoza	Zaragoza	Zaragoza	Aragón	Aragón	Aragon
+provincia	1	Málaga	Málaga	Málaga	Andalucía	Andalucía	Andalusia
+provincia	2	Toledo	Toledo	Toledo	Castilla-La Mancha	Castela-A Mancha	Castilla–La Mancha
+provincia	2	Cáceres	Cáceres	Cáceres	Extremadura	Estremadura	Extremadura
+provincia	2	Huesca	Huesca	Huesca	Aragón	Aragón	Aragon
+provincia	2	Cádiz	Cádiz	Cádiz	Andalucía	Andalucía	Andalusia
+provincia	2	León	León	León	Castilla y León	Castela e León	Castile and León
+provincia	2	Guipúzcoa	Guipúscoa	Gipuzkoa	País Vasco	País Vasco	Basque Country
+provincia	3	Soria	Soria	Soria	Castilla y León	Castela e León	Castile and León
+provincia	3	Cuenca	Cuenca	Cuenca	Castilla-La Mancha	Castela-A Mancha	Castilla–La Mancha
+provincia	3	Teruel	Teruel	Teruel	Aragón	Aragón	Aragon
+provincia	3	Zamora	Zamora	Zamora	Castilla y León	Castela e León	Castile and León
+provincia	3	Palencia	Palencia	Palencia	Castilla y León	Castela e León	Castile and León
+provincia	3	Jaén	Xaén	Jaén	Andalucía	Andalucía	Andalusia
+provincia	3	Guadalajara	Guadalaxara	Guadalajara	Castilla-La Mancha	Castela-A Mancha	Castilla–La Mancha
+provincia	3	Albacete	Albacete	Albacete	Castilla-La Mancha	Castela-A Mancha	Castilla–La Mancha
+provincia	3	Segovia	Segovia	Segovia	Castilla y León	Castela e León	Castile and León
+concello	1	Vigo	Vigo	Vigo	Pontevedra	Pontevedra	Pontevedra
+concello	1	Ferrol	Ferrol	Ferrol	A Coruña	A Coruña	A Coruña
+concello	2	Cambados	Cambados	Cambados	Pontevedra	Pontevedra	Pontevedra
+concello	2	Sanxenxo	Sanxenxo	Sanxenxo	Pontevedra	Pontevedra	Pontevedra
+concello	2	Monforte de Lemos	Monforte de Lemos	Monforte de Lemos	Lugo	Lugo	Lugo
+concello	2	Ribadeo	Ribadeo	Ribadeo	Lugo	Lugo	Lugo
+concello	2	Viveiro	Viveiro	Viveiro	Lugo	Lugo	Lugo
+concello	2	Betanzos	Betanzos	Betanzos	A Coruña	A Coruña	A Coruña
+concello	2	Verín	Verín	Verín	Ourense	Ourense	Ourense
+concello	2	Tui	Tui	Tui	Pontevedra	Pontevedra	Pontevedra
+concello	2	Fisterra	Fisterra	Fisterra	A Coruña	A Coruña	A Coruña
+concello	2	O Grove	O Grove	O Grove	Pontevedra	Pontevedra	Pontevedra
+concello	2	Vilagarcía de Arousa	Vilagarcía de Arousa	Vilagarcía de Arousa	Pontevedra	Pontevedra	Pontevedra
+concello	3	Allariz	Allariz	Allariz	Ourense	Ourense	Ourense
+concello	3	Mondoñedo	Mondoñedo	Mondoñedo	Lugo	Lugo	Lugo
+concello	3	Sarria	Sarria	Sarria	Lugo	Lugo	Lugo
+concello	3	Noia	Noia	Noia	A Coruña	A Coruña	A Coruña
+concello	3	Ortigueira	Ortigueira	Ortigueira	A Coruña	A Coruña	A Coruña
+concello	3	Lalín	Lalín	Lalín	Pontevedra	Pontevedra	Pontevedra
+concello	3	Baiona	Baiona	Baiona	Pontevedra	Pontevedra	Pontevedra
+concello	3	Muxía	Muxía	Muxía	A Coruña	A Coruña	A Coruña
+concello	3	O Carballiño	O Carballiño	O Carballiño	Ourense	Ourense	Ourense
+concello	3	Foz	Foz	Foz	Lugo	Lugo	Lugo
+concello	3	Burela	Burela	Burela	Lugo	Lugo	Lugo
+concello	3	Padrón	Padrón	Padrón	A Coruña	A Coruña	A Coruña
+concello	3	A Estrada	A Estrada	A Estrada	Pontevedra	Pontevedra	Pontevedra
+grupo	1	ABBA	ABBA	ABBA	Suecia	Suecia	Sweden
+grupo	1	U2	U2	U2	Irlanda	Irlanda	Ireland
+grupo	1	AC/DC	AC/DC	AC/DC	Australia	Australia	Australia
+grupo	1	BTS	BTS	BTS	Corea del Sur	Corea do Sur	South Korea
+grupo	2	Rammstein	Rammstein	Rammstein	Alemania	Alemaña	Germany
+grupo	2	Metallica	Metallica	Metallica	Estados Unidos	Estados Unidos	United States
+grupo	2	Nirvana	Nirvana	Nirvana	Estados Unidos	Estados Unidos	United States
+grupo	2	Daft Punk	Daft Punk	Daft Punk	Francia	Francia	France
+grupo	2	Scorpions	Scorpions	Scorpions	Alemania	Alemaña	Germany
+grupo	2	The Cranberries	The Cranberries	The Cranberries	Irlanda	Irlanda	Ireland
+grupo	2	a-ha	a-ha	a-ha	Noruega	Noruega	Norway
+grupo	2	Måneskin	Måneskin	Måneskin	Italia	Italia	Italy
+grupo	2	Queen	Queen	Queen	Reino Unido	Reino Unido	United Kingdom
+grupo	2	Kraftwerk	Kraftwerk	Kraftwerk	Alemania	Alemaña	Germany
+grupo	2	The Rolling Stones	The Rolling Stones	The Rolling Stones	Reino Unido	Reino Unido	United Kingdom
+grupo	2	Soda Stereo	Soda Stereo	Soda Stereo	Argentina	Arxentina	Argentina
+grupo	2	Maná	Maná	Maná	México	México	Mexico
+grupo	3	Roxette	Roxette	Roxette	Suecia	Suecia	Sweden
+grupo	3	Nightwish	Nightwish	Nightwish	Finlandia	Finlandia	Finland
+grupo	3	INXS	INXS	INXS	Australia	Australia	Australia
+grupo	3	Sigur Rós	Sigur Rós	Sigur Rós	Islandia	Islandia	Iceland
+grupo	3	Sepultura	Sepultura	Sepultura	Brasil	Brasil	Brazil
+grupo	3	Die Toten Hosen	Die Toten Hosen	Die Toten Hosen	Alemania	Alemaña	Germany
+grupo	3	Arcade Fire	Arcade Fire	Arcade Fire	Canadá	Canadá	Canada
+grupo	3	Los Fabulosos Cadillacs	Los Fabulosos Cadillacs	Los Fabulosos Cadillacs	Argentina	Arxentina	Argentina
+personaje	1	Sherlock Holmes	Sherlock Holmes	Sherlock Holmes	Arthur Conan Doyle	Arthur Conan Doyle	Arthur Conan Doyle
+personaje	1	Hércules Poirot	Hércules Poirot	Hercule Poirot	Agatha Christie	Agatha Christie	Agatha Christie
+personaje	1	James Bond	James Bond	James Bond	Ian Fleming	Ian Fleming	Ian Fleming
+personaje	1	Tintín	Tintín	Tintin	Hergé	Hergé	Hergé
+personaje	1	Mafalda	Mafalda	Mafalda	Quino	Quino	Quino
+personaje	2	Pinocho	Pinocho	Pinocchio	Carlo Collodi	Carlo Collodi	Carlo Collodi
+personaje	2	Peter Pan	Peter Pan	Peter Pan	J. M. Barrie	J. M. Barrie	J. M. Barrie
+personaje	2	Snoopy	Snoopy	Snoopy	Charles M. Schulz	Charles M. Schulz	Charles M. Schulz
+personaje	2	Garfield	Garfield	Garfield	Jim Davis	Jim Davis	Jim Davis
+personaje	2	Tarzán	Tarzán	Tarzan	Edgar Rice Burroughs	Edgar Rice Burroughs	Edgar Rice Burroughs
+personaje	2	el capitán Nemo	o capitán Nemo	Captain Nemo	Julio Verne	Jules Verne	Jules Verne
+personaje	2	Miss Marple	Miss Marple	Miss Marple	Agatha Christie	Agatha Christie	Agatha Christie
+personaje	2	Corto Maltés	Corto Maltés	Corto Maltese	Hugo Pratt	Hugo Pratt	Hugo Pratt
+personaje	2	Lucky Luke	Lucky Luke	Lucky Luke	Morris	Morris	Morris
+personaje	3	Arsène Lupin	Arsène Lupin	Arsène Lupin	Maurice Leblanc	Maurice Leblanc	Maurice Leblanc
+personaje	3	Philip Marlowe	Philip Marlowe	Philip Marlowe	Raymond Chandler	Raymond Chandler	Raymond Chandler
+personaje	3	el comisario Maigret	o comisario Maigret	Inspector Maigret	Georges Simenon	Georges Simenon	Georges Simenon
+personaje	3	Pepe Carvalho	Pepe Carvalho	Pepe Carvalho	Manuel Vázquez Montalbán	Manuel Vázquez Montalbán	Manuel Vázquez Montalbán
+personaje	3	el Zorro	o Zorro	Zorro	Johnston McCulley	Johnston McCulley	Johnston McCulley
+personaje	3	Conan el Bárbaro	Conan o Bárbaro	Conan the Barbarian	Robert E. Howard	Robert E. Howard	Robert E. Howard
+personaje	3	el capitán Alatriste	o capitán Alatriste	Captain Alatriste	Arturo Pérez-Reverte	Arturo Pérez-Reverte	Arturo Pérez-Reverte
+personaje	3	el comisario Montalbano	o comisario Montalbano	Inspector Montalbano	Andrea Camilleri	Andrea Camilleri	Andrea Camilleri
+personaje	3	el padre Brown	o pai Brown	Father Brown	G. K. Chesterton	G. K. Chesterton	G. K. Chesterton
+personaje	3	Sam Spade	Sam Spade	Sam Spade	Dashiell Hammett	Dashiell Hammett	Dashiell Hammett
+personaje	3	Lisbeth Salander	Lisbeth Salander	Lisbeth Salander	Stieg Larsson	Stieg Larsson	Stieg Larsson
+personaje	3	Tom Ripley	Tom Ripley	Tom Ripley	Patricia Highsmith	Patricia Highsmith	Patricia Highsmith
+lugar	0	la torre Eiffel	a torre Eiffel	the Eiffel Tower	París	París	Paris
+lugar	1	la Sagrada Familia	a Sagrada Familia	the Sagrada Família	Barcelona	Barcelona	Barcelona
+lugar	1	la Estatua de la Libertad	a Estatua da Liberdade	the Statue of Liberty	Nueva York	Nova York	New York
+lugar	1	el museo del Louvre	o museo do Louvre	the Louvre	París	París	Paris
+lugar	1	la Alhambra	a Alhambra	the Alhambra	Granada	Granada	Granada
+lugar	1	el Big Ben	o Big Ben	Big Ben	Londres	Londres	London
+lugar	2	la Puerta de Brandeburgo	a Porta de Brandeburgo	the Brandenburg Gate	Berlín	Berlín	Berlin
+lugar	2	el Partenón	o Partenón	the Parthenon	Atenas	Atenas	Athens
+lugar	2	Santa Sofía	Santa Sofía	Hagia Sophia	Estambul	Istambul	Istanbul
+lugar	2	el Atomium	o Atomium	the Atomium	Bruselas	Bruxelas	Brussels
+lugar	2	el puente Golden Gate	a ponte Golden Gate	the Golden Gate Bridge	San Francisco	San Francisco	San Francisco
+lugar	2	el puente de Rialto	a ponte de Rialto	the Rialto Bridge	Venecia	Venecia	Venice
+lugar	2	la Fontana de Trevi	a Fontana de Trevi	the Trevi Fountain	Roma	Roma	Rome
+lugar	2	el rascacielos Burj Khalifa	o rañaceos Burj Khalifa	the Burj Khalifa	Dubái	Dubai	Dubai
+lugar	2	el Cristo Redentor del Corcovado	o Cristo Redentor do Corcovado	Christ the Redeemer	Río de Janeiro	Río de Xaneiro	Rio de Janeiro
+lugar	2	la Giralda	a Giralda	the Giralda	Sevilla	Sevilla	Seville
+lugar	2	el Rijksmuseum	o Rijksmuseum	the Rijksmuseum	Ámsterdam	Ámsterdam	Amsterdam
+lugar	2	el museo del Hermitage	o museo do Hermitage	the Hermitage Museum	San Petersburgo	San Petersburgo	Saint Petersburg
+lugar	2	la Galería Uffizi	a Galería Uffizi	the Uffizi Gallery	Florencia	Florencia	Florence
+lugar	2	la Torre de Hércules	a Torre de Hércules	the Tower of Hercules	A Coruña	A Coruña	A Coruña
+lugar	2	las Torres Petronas	as Torres Petronas	the Petronas Towers	Kuala Lumpur	Kuala Lumpur	Kuala Lumpur
+lugar	2	la Torre de Belém	a Torre de Belém	the Belém Tower	Lisboa	Lisboa	Lisbon
+lugar	2	el Museo Reina Sofía	o Museo Raíña Sofía	the Reina Sofía Museum	Madrid	Madrid	Madrid
+lugar	3	el puente de Carlos	a ponte de Carlos	Charles Bridge	Praga	Praga	Prague
+lugar	3	el Ponte Vecchio	o Ponte Vecchio	the Ponte Vecchio	Florencia	Florencia	Florence
+lugar	3	el museo de Pérgamo	o museo de Pérgamo	the Pergamon Museum	Berlín	Berlín	Berlin
+lugar	3	la mezquita de Hassan II	a mesquita de Hassan II	the Hassan II Mosque	Casablanca	Casablanca	Casablanca
+lugar	3	el palacio de Schönbrunn	o palacio de Schönbrunn	Schönbrunn Palace	Viena	Viena	Vienna
+lugar	3	el castillo de Wawel	o castelo de Wawel	Wawel Castle	Cracovia	Cracovia	Kraków
+lugar	3	el palacio de Topkapi	o palacio de Topkapi	Topkapi Palace	Estambul	Istambul	Istanbul
+lugar	3	el museo de Orsay	o museo de Orsay	the Musée d'Orsay	París	París	Paris
+lugar	3	los Museos Capitolinos	os Museos Capitolinos	the Capitoline Museums	Roma	Roma	Rome
+lugar	3	la Ciudad Prohibida	a Cidade Prohibida	the Forbidden City	Pekín	Pequín	Beijing
+lugar	3	el Palacio Ducal, junto a la plaza de San Marcos	o Palacio Ducal, a carón da praza de San Marcos	the Doge's Palace	Venecia	Venecia	Venice
+lugar	3	la mezquita Sheikh Zayed	a mesquita Sheikh Zayed	the Sheikh Zayed Mosque	Abu Dabi	Abu Dabi	Abu Dhabi
+lugar	3	la Casa Batlló	a Casa Batlló	Casa Batlló	Barcelona	Barcelona	Barcelona
+lugar	3	la Torre CN	a Torre CN	the CN Tower	Toronto	Toronto	Toronto
+lugar	3	la torre Space Needle	a torre Space Needle	the Space Needle	Seattle	Seattle	Seattle
+lugar	3	el teatro de La Scala	o teatro da Scala	La Scala	Milán	Milán	Milan
+libro	2	Frankenstein	Frankenstein	Frankenstein	Mary Shelley	Mary Shelley	Mary Shelley
+rio	1	Amazonas	Amazonas	Amazon	el océano Atlántico	o océano Atlántico	the Atlantic Ocean
+rio	2	Miño	Miño	Minho	el océano Atlántico	o océano Atlántico	the Atlantic Ocean
+rio	2	Rin	Rin	Rhine	el mar del Norte	o mar do Norte	the North Sea
+rio	3	Vístula	Vístula	Vistula	el mar Báltico	o mar Báltico	the Baltic Sea
+rio	3	Indo	Indo	Indus	el mar Arábigo	o mar Arábigo	the Arabian Sea
+club	2	Paris Saint-Germain	Paris Saint-Germain	Paris Saint-Germain	Francia	Francia	France
+lugar	2	el museo del Prado	o museo do Prado	the Prado Museum	Madrid	Madrid	Madrid
+lugar	1	el Coliseo	o Coliseo	the Colosseum	Roma	Roma	Rome
+lugar	2	el Museo Británico	o Museo Británico	the British Museum	Londres	Londres	London
+lugar	3	la estatua de la Sirenita	a estatua da Sereíña	the Little Mermaid statue	Copenhague	Copenhague	Copenhagen
