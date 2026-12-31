@@ -282,7 +282,7 @@ const MesaEstilos = (() => {
 .mz-corte[hidden]{display:none}
 
 .mz-espera .mz-escenario{--techo:44px;--ronda:316px;overflow:hidden auto;overscroll-behavior:auto;grid-template:"barra" auto "ronda" minmax(auto,1fr) "panel" auto/minmax(0,1fr)}
-@media (max-width:559px){.mz-espera .mz-escenario{height:auto;min-height:var(--mz-alto,640px)}}
+@media (max-width:559px){.mz-espera .mz-escenario{height:auto;min-height:var(--mz-alto,640px)}.mz-espera:not(.mz-plena) .mz-escenario[data-llenisima]{--ronda:404px}}
 .mz-espera .mz-escenario[data-sillas=muchas]{--ronda:348px}
 .mz-plena.mz-espera .mz-escenario{height:100dvh;min-height:0;max-height:none;overscroll-behavior:contain}
 .mz-ronda{grid-area:ronda;position:relative;min-height:var(--ronda);container-type:size;display:grid;place-items:center}

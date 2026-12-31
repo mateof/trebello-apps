@@ -2,7 +2,7 @@
   "name": "Pasatempos",
   "summary": "Sudokus, nonogramas, buscaminas, solitarios e máis para xogar a soas, cun reto diario igual para toda a familia.",
   "description": "Un caderno de pasatempos para xogar a soas e picarse en familia.\n\n- **Un reto ao día** en cada xogo, co mesmo taboleiro para todos.\n- **Varios niveis**, tamén para cativos.\n- **Gárdase só**: pecha cando queiras e segue onde o deixaches.\n- **Clasificación** de hoxe, da semana e de sempre, e as túas mellores marcas.\n\nCada persoa apunta as súas propias marcas desde o seu dispositivo: non hai un árbitro que as comprobe.",
-  "changes": "Primeira versión: sudoku, nonogramas, buscaminas, suma e dobra e parellas, con reto diario e clasificación familiar.",
+  "changes": "Primeira versión: dez pasatempos, con sudoku, solitarios, sopa de letras e máis, reto diario e clasificación familiar.",
   "shots": {
     "jugar": "Todos os pasatempos e o reto de hoxe",
     "sudoku": "Sudoku con notas e pistas que explican o porqué",

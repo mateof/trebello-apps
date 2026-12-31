@@ -1,9 +1,16 @@
 {
   "name": "Juegos de fiesta",
   "summary": "Trivial, dibujar y adivinar, palabras cruzadas, el impostor y palabras clave, cada uno desde su móvil.",
-  "description": "Trivial, dibujar y adivinar, palabras cruzadas, el impostor y palabras clave, cada uno desde su móvil.",
-  "changes": "Trivial, dibujar y adivinar, palabras cruzadas, el impostor y palabras clave, cada uno desde su móvil.",
-  "shots": {},
+  "description": "## A qué puedes jugar\n- **Trivial**: Más de mil preguntas de nueve temas. Todos responden a la vez y acertar rápido da más puntos.\n- **Dibujar y adivinar**: Uno dibuja y los demás escriben qué es.\n- **Palabras cruzadas**: Forma palabras en el tablero y aprovecha las casillas con premio.\n- **El impostor**: Todos saben la palabra menos uno. Descubridlo.\n- **Palabras clave**: Dos equipos, una pista de una palabra y un tablero lleno de secretos.\n\n## Vuestras preguntas\nAñade preguntas de la familia en su pestaña. Salen en las mesas que activen la opción.\n\n## Invita a quien quieras\nCrea una mesa y comparte el código, el QR o el enlace. Con un enlace de invitado se juega sin cuenta. También puedes entrar en una partida rápida o mirar cómo juegan otros.\n\n## Contra la máquina\nEn el trivial y en las palabras cruzadas puedes jugar a solas o sentar máquinas en las sillas libres. Los otros tres son solo entre personas.\n\n## Pensado para el móvil\nCada persona juega desde su pantalla. Si pierdes la conexión, vuelves a la partida donde estaba.\n\n## Clasificación\nCuenta las partidas entre personas con cuenta. Las partidas con invitados o con máquinas no suman.",
+  "changes": "Primera versión, con trivial, dibujar y adivinar, palabras cruzadas, el impostor y palabras clave.",
+  "shots": {
+    "trivial": "Trivial: todos responden a la vez",
+    "dibujar": "Dibuja y que lo adivinen",
+    "cruzadas": "Palabras cruzadas en tres idiomas",
+    "claves": "Palabras clave por equipos",
+    "guia": "Cada juego trae su guía paso a paso",
+    "clasificacion": "Clasificación de quien más gana"
+  },
   "t": {
     "c.results": "Resultados",
     "f.game": "Juego",

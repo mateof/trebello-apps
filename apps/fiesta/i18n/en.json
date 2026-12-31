@@ -1,9 +1,16 @@
 {
   "name": "Party games",
   "summary": "Trivia, draw and guess, crossed words, the impostor and code words, each on their own phone.",
-  "description": "Trivia, draw and guess, crossed words, the impostor and code words, each on their own phone.",
-  "changes": "Trivia, draw and guess, crossed words, the impostor and code words, each on their own phone.",
-  "shots": {},
+  "description": "## What you can play\n- **Trivia**: Over a thousand questions on nine topics. Everyone answers at once and quick answers score more.\n- **Draw and guess**: One person draws and the others type what it is.\n- **Crosswords**: Build words on the board and use the bonus squares.\n- **The impostor**: Everyone knows the word but one. Find them.\n- **Key words**: Two teams, one-word clues and a board full of secrets.\n\n## Your own questions\nAdd family questions in their tab. They come up at the tables that turn the option on.\n\n## Invite anyone\nCreate a table and share the code, the QR or the link. With a guest link people play without an account. You can also join a quick game or watch others.\n\n## Against the computer\nIn trivia and crosswords you can play on your own or add computer players to the free seats. The other three are only for people.\n\n## Made for phones\nEveryone plays on their own screen. If you lose the connection, you come back to the game where it was.\n\n## Ranking\nIt counts games between people with an account. Games with guests or computer players do not count.",
+  "changes": "First version, with trivia, draw and guess, crosswords, the impostor and key words.",
+  "shots": {
+    "trivial": "Trivia: everyone answers at once",
+    "dibujar": "Draw and let them guess",
+    "cruzadas": "Crosswords in three languages",
+    "claves": "Key words, in teams",
+    "guia": "Every game has a step-by-step guide",
+    "clasificacion": "Ranking of who wins most"
+  },
   "t": {
     "c.results": "Results",
     "f.game": "Game",

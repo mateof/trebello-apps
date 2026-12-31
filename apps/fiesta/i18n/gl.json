@@ -1,9 +1,16 @@
 {
   "name": "Xogos de festa",
   "summary": "Trivial, debuxar e adiviñar, palabras cruzadas, o impostor e palabras clave, cada quen desde o seu móbil.",
-  "description": "Trivial, debuxar e adiviñar, palabras cruzadas, o impostor e palabras clave, cada quen desde o seu móbil.",
-  "changes": "Trivial, debuxar e adiviñar, palabras cruzadas, o impostor e palabras clave, cada quen desde o seu móbil.",
-  "shots": {},
+  "description": "## A que podes xogar\n- **Trivial**: Máis de mil preguntas de nove temas. Todos responden á vez e acertar rápido dá máis puntos.\n- **Debuxar e adiviñar**: Un debuxa e os demais escriben que é.\n- **Palabras cruzadas**: Forma palabras no taboleiro e aproveita as casas con premio.\n- **O impostor**: Todos saben a palabra menos un. Descubrídeo.\n- **Palabras clave**: Dous equipos, unha pista dunha palabra e un taboleiro cheo de segredos.\n\n## As vosas preguntas\nEngade preguntas da familia na súa lapela. Saen nas mesas que activen a opción.\n\n## Convida a quen queiras\nCrea unha mesa e comparte o código, o QR ou a ligazón. Cunha ligazón de convidado xógase sen conta. Tamén podes entrar nunha partida rápida ou mirar como xogan outros.\n\n## Contra a máquina\nNo trivial e nas palabras cruzadas podes xogar a soas ou sentar máquinas nas cadeiras libres. Os outros tres son só entre persoas.\n\n## Pensado para o móbil\nCada persoa xoga desde a súa pantalla. Se perdes a conexión, volves á partida onde estaba.\n\n## Clasificación\nConta as partidas entre persoas con conta. As partidas con convidados ou con máquinas non suman.",
+  "changes": "Primeira versión, con trivial, debuxar e adiviñar, palabras cruzadas, o impostor e palabras clave.",
+  "shots": {
+    "trivial": "Trivial: todos responden á vez",
+    "dibujar": "Debuxa e que o adiviñen",
+    "cruzadas": "Palabras cruzadas en tres idiomas",
+    "claves": "Palabras clave por equipos",
+    "guia": "Cada xogo trae a súa guía paso a paso",
+    "clasificacion": "Clasificación de quen máis gaña"
+  },
   "t": {
     "c.results": "Resultados",
     "f.game": "Xogo",
