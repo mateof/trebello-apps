@@ -499,11 +499,20 @@ const Mesa = (() => {
       return otros.length ? texto('m.mismesas.con', { nombres: otros.map(nombreCon).join(', ') }) : texto('m.mismesas.sola');
     }
 
+    async function preguntarCierre(resumen, avisado = null) {
+      const mesa = await trebello.rooms.open(resumen.id);
+      const { modo, detalle } = comoCerrar(mesa.snapshot);
+      if (detalle === avisado) return { mesa, modo };
+      const cual = el('strong', { style: { display: 'block' } }, `${juegoDe(resumen.game).name}. ${conQuien(resumen, mesa.snapshot)}.`);
+      const acepta = await confirmar({ titulo: texto(`m.mismesas.${modo}.titulo`), detalle: [cual, texto(detalle)], aceptar: texto(modo === 'salir' ? 'm.salir' : 'm.mismesas.cerrar.si'), peligro: true });
+      return acepta ? preguntarCierre(resumen, detalle) : null;
+    }
+
     async function cerrarMesa(resumen) {
       try {
-        const mesa = vistas.get(resumen.id)?.mesa ?? (await trebello.rooms.open(resumen.id));
-        const { modo, detalle } = comoCerrar(mesa.snapshot);
-        if (!(await confirmar({ titulo: texto(`m.mismesas.${modo}.titulo`), detalle: texto(detalle), aceptar: texto(modo === 'salir' ? 'm.salir' : 'm.mismesas.cerrar.si'), peligro: true }))) return;
+        const respuesta = await preguntarCierre(resumen);
+        if (!respuesta) return;
+        const { mesa, modo } = respuesta;
         const lugar = dame().findIndex(({ id }) => id === resumen.id);
         await mesa.leave();
         soltar(resumen.id);
@@ -518,10 +527,10 @@ const Mesa = (() => {
     }
 
     function volver(resumen) {
-      const mesa = soltar(resumen.id);
+      soltar(resumen.id);
       abierta.cerrar(null);
       void entrarPlena();
-      void entrar(async () => mesa ?? trebello.rooms.open(resumen.id));
+      void entrar(() => trebello.rooms.open(resumen.id));
     }
 
     function ficha(resumen) {
@@ -841,6 +850,7 @@ const Mesa = (() => {
     codigoPuesto = null;
     codigosDeSala = new Set();
     ponerCodigo(nueva.snapshot);
+    recordarSiCaduca(nueva.snapshot);
     void Promise.resolve(trebello.ui.keepAwake?.(true)).catch(() => {});
     mostrarSala(nueva.snapshot);
   }
@@ -858,8 +868,11 @@ const Mesa = (() => {
     codigoPuesto = code;
     codigosDeSala.add(code);
     void Promise.resolve(trebello.nav.set({ query: { room: code } })).catch(() => {});
-    if (hayMaquinas() && permiso.guest && Maquinas.hayMaquina(foto)) Maquinas.recordarMesa(foto);
     if (cambia) anunciar(texto('m.codigo.nuevo', { codigo: code.split('').join(' ') }));
+  }
+
+  function recordarSiCaduca(foto) {
+    if (foto.code && hayMaquinas() && permiso.guest && Maquinas.hayMaquina(foto)) Maquinas.recordarMesa(foto);
   }
 
   function dejarDeEscuchar() {
@@ -883,6 +896,7 @@ const Mesa = (() => {
   function alActualizar(foto, eventos) {
     desfase(foto);
     ponerCodigo(foto);
+    recordarSiCaduca(foto);
     hojaViva?.(foto);
     const estado = foto.status === 'lobby' ? 'lobby' : 'partida';
     if (pantalla?.estado !== estado || (estado === 'partida' && foto.status === 'playing' && pantalla.inicio && foto.startedAt && pantalla.inicio !== foto.startedAt)) {
@@ -923,6 +937,7 @@ const Mesa = (() => {
     alSalon();
   }
 
+  const conTiempo = (foto) => foto.turnSeconds > 0 || Boolean(complementoDe(foto.game).reloj?.(foto.options));
   const aSolas = (foto) => hayMaquinas() && Maquinas.solo(foto);
 
   async function abandonar(foto) {
@@ -1205,7 +1220,7 @@ const Mesa = (() => {
         linea(Sonido.callado() ? 'sonido' : 'silencio', texto(Sonido.callado() ? 'm.sonido.poner' : 'm.sonido.quitar'), () => pantalla?.sonido?.click()),
         !plena && trebello.sdk?.has?.('ui.overlay') ? el('button', { type: 'button', onclick: () => { void entrarPlena(); abierta.cerrar(null); } }, icono('ampliar'), texto('m.pantalla')) : null,
         ...(foto.status === 'playing' && foto.me !== null ? (pantalla?.menu?.() ?? []) : []).map((extra) => linea(extra.icono, extra.etiqueta, extra.alPulsar)),
-        foto.status === 'playing' && aSolas(foto) ? linea('reloj', texto('m.maq.luego'), dejarParaLuego) : null,
+        foto.status === 'playing' && aSolas(foto) && !conTiempo(foto) ? linea('reloj', texto('m.maq.luego'), dejarParaLuego) : null,
         linea('salir', texto(foto.status === 'playing' && foto.me !== null ? 'm.abandonar.si' : 'm.salir'), () => void abandonar(dame()), 'mz-rojo'),
       ),
     });

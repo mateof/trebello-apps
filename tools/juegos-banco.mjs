@@ -67,7 +67,7 @@ function historial(juegos) {
 export class Banco {
   constructor(opciones = {}) {
     this.opciones = { app: DEMO, idioma: 'es', ritmo: 900, fase: 'salon', ...opciones };
-    this.canales = new Map();
+    this.canales = new Set();
     this.esperas = new Set();
     this.rechazos = [];
     this.reales = null;
@@ -160,7 +160,7 @@ export class Banco {
 
   avisar(quien, aviso) {
     if (this.reales) this.comprobarAviso(aviso);
-    for (const [persona, canal] of this.canales) if (quien === null || persona === quien) canal.write(`data: ${JSON.stringify(aviso)}\n\n`);
+    for (const { persona, canal } of this.canales) if (quien === null || persona === quien) canal.write(`data: ${JSON.stringify(aviso)}\n\n`);
   }
 
   rechazar(motivo) {
@@ -268,8 +268,9 @@ export class Banco {
       if (url.pathname === '/eventos') {
         respuesta.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store', 'Access-Control-Allow-Origin': '*' });
         respuesta.write(':\n\n');
-        this.canales.set(quien, respuesta);
-        peticion.on('close', () => this.canales.get(quien) === respuesta && this.canales.delete(quien));
+        const abierto = { persona: quien, canal: respuesta };
+        this.canales.add(abierto);
+        peticion.on('close', () => this.canales.delete(abierto));
         return undefined;
       }
       if (url.pathname === '/api') {

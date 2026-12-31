@@ -4,6 +4,7 @@ const Maquinas = (() => {
   const RITMOS = ['calm', 'normal', 'fast'];
   const NOMBRES = ['Bip', 'Clac', 'Zum', 'Tac', 'Pling', 'Chas', 'Runrún', 'Tilín', 'Plof', 'Cric', 'Zas', 'Boing', 'Toc'];
   const CLAVE = 'maquinas';
+  const PULSO = 'maquinas.pulso';
   const T1 = '#241a2e';
   const ANTENAS = [
     '<path d="M32 15V7"/><circle cx="32" cy="6" r="3.5" fill="#ffc93c"/>',
@@ -67,21 +68,37 @@ const Maquinas = (() => {
 
   let memoria = {};
   let seGuarda = false;
+  let cola = Promise.resolve();
+
+  async function leer() {
+    const guardada = await trebello.prefs.get(CLAVE);
+    return guardada && typeof guardada === 'object' ? guardada : {};
+  }
 
   async function recordar() {
     try {
-      const guardada = await trebello.prefs.get(CLAVE);
-      memoria = guardada && typeof guardada === 'object' ? guardada : {};
+      memoria = await leer();
       seGuarda = true;
     } catch {
       seGuarda = false;
     }
   }
 
+  async function guardar(cambiosDe) {
+    await trebello.prefs.set(PULSO, Date.now());
+    const guardada = await leer();
+    const cambios = cambiosDe(guardada);
+    if (!cambios) return;
+    const nueva = { ...guardada, ...cambios };
+    await trebello.prefs.set(CLAVE, nueva);
+    memoria = { ...memoria, historial: nueva.historial };
+  }
+
   function apuntar(cambios) {
-    memoria = { ...memoria, ...cambios };
+    const cambiosDe = typeof cambios === 'function' ? cambios : () => cambios;
+    memoria = { ...memoria, ...cambiosDe(memoria) };
     if (!seGuarda) return;
-    Promise.resolve(trebello.prefs.set(CLAVE, memoria)).catch(() => {
+    cola = cola.then(() => guardar(cambiosDe)).catch(() => {
       seGuarda = false;
     });
   }
@@ -110,15 +127,20 @@ const Maquinas = (() => {
     return niveles.size === 1 ? [...niveles][0] : null;
   };
 
+  const contadas = new Set();
+
   function contar(foto) {
     const nivel = solo(foto) && nivelComun(foto);
-    if (!nivel || foto.status !== 'finished' || !foto.result) return;
-    const del = memoria.historial?.[foto.game] ?? {};
     const clave = `${foto.id}|${foto.finishedAt}`;
-    if (del.ultima === clave) return;
-    const { g = 0, e = 0, n = 0 } = del[nivel] ?? {};
+    if (!nivel || foto.status !== 'finished' || !foto.result || contadas.has(clave)) return;
+    contadas.add(clave);
     const gana = !foto.result.draw && foto.result.winners.includes(foto.me);
-    apuntar({ historial: { ...memoria.historial, [foto.game]: { ...del, ultima: clave, [nivel]: { g: g + Number(gana), e: e + Number(Boolean(foto.result.draw)), n: n + 1 } } } });
+    apuntar(({ historial = {} }) => {
+      const del = historial[foto.game] ?? {};
+      if (del.ultima === clave) return null;
+      const { g = 0, e = 0, n = 0 } = del[nivel] ?? {};
+      return { historial: { ...historial, [foto.game]: { ...del, ultima: clave, [nivel]: { g: g + Number(gana), e: e + Number(Boolean(foto.result.draw)), n: n + 1 } } } };
+    });
   }
 
   function historial(juego, nivel) {
@@ -251,9 +273,13 @@ const Maquinas = (() => {
   }
 
   const recordarMesa = (foto) => {
-    if (memoria.mesa?.code !== foto.code) apuntar({ mesa: { code: foto.code, peticion: solo(foto) ? repetir(foto) : null, juego: foto.game } });
+    const mesa = { code: foto.code, peticion: solo(foto) ? repetir(foto) : null, juego: foto.game };
+    if (JSON.stringify(memoria.mesa) !== JSON.stringify(mesa)) apuntar({ mesa });
   };
-  const olvidarMesa = () => memoria.mesa && apuntar({ mesa: null });
+  const olvidarMesa = () => {
+    const code = memoria.mesa?.code;
+    if (code) apuntar(({ mesa }) => (mesa?.code === code ? { mesa: null } : null));
+  };
   const mesaPerdida = (code) => (code && memoria.mesa?.code === code ? memoria.mesa : null);
 
   return {

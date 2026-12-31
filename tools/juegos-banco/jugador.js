@@ -81,6 +81,9 @@
   }
 
   const sinPrefs = datos.get('prefs') === 'no' || window.origin === 'null';
+  const cajon = `banco.${persona}.`;
+  const leerCajon = () => Object.fromEntries(Object.keys(localStorage).filter((clave) => clave.startsWith(cajon)).map((clave) => [clave.slice(cajon.length), JSON.parse(localStorage.getItem(clave))]));
+  let prefsLeidas = sinPrefs ? {} : leerCajon();
   const negar = () => {
     throw Object.assign(new Error('forbidden'), { code: 'forbidden' });
   };
@@ -115,8 +118,12 @@
     i18n: { locale: () => arranque.idioma, pick: (textos) => textos[arranque.idioma] },
     components: { load: async () => {} },
     prefs: {
-      get: async (clave) => sinPrefs ? negar() : JSON.parse(localStorage.getItem(`banco.${persona}.${clave}`) ?? 'null'),
-      set: async (clave, valor) => sinPrefs ? negar() : localStorage.setItem(`banco.${persona}.${clave}`, JSON.stringify(valor)),
+      get: async (clave) => sinPrefs ? negar() : (prefsLeidas[clave] ?? null),
+      set: async (clave, valor) => {
+        if (sinPrefs) negar();
+        localStorage.setItem(`${cajon}${clave}`, JSON.stringify(valor));
+        prefsLeidas = leerCajon();
+      },
     },
     nav: {
       set: async ({ query } = {}) => {

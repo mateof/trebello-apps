@@ -399,6 +399,26 @@ test.describe('playing the computer', () => {
     await expect(marco.locator('.mq-historial')).toBeHidden();
   });
 
+  test('the history of two open tabs adds up instead of the last one erasing the other', async ({ page, context }) => {
+    const marco = await abrir(page);
+    const otra = await context.newPage();
+    const segundo = await abrir(otra);
+    await page.bringToFront();
+    await acabar(marco, await jugar(marco));
+    await otra.bringToFront();
+    await acabar(segundo, await jugar(segundo), [1]);
+    await boton(segundo, ES['m.alsalon']).click();
+    await segundo.locator('[data-juego=saltarana]').first().click();
+    await expect(segundo.locator('.mq-historial')).toHaveText('En Normal: has ganado 1 de 2');
+    await segundo.locator('.mz-segmento', { hasText: ES['m.maq.easy'] }).click();
+    await otra.reload();
+    const tercero = otra.frameLocator('iframe').first();
+    await tercero.locator('[data-juego=saltarana]').first().click();
+    await expect(tercero.getByRole('radio', { name: ES['m.maq.easy'] })).toBeChecked();
+    await tercero.locator('.mz-segmento', { hasText: ES['m.maq.normal'] }).click();
+    await expect(tercero.locator('.mq-historial')).toHaveText('En Normal: has ganado 1 de 2');
+  });
+
   test('a game left for later waits in My tables from any tab and in the sheet of its game', async ({ page }) => {
     const marco = await abrir(page);
     await expect(marco.locator('.mz-mismesas')).toBeHidden();
@@ -475,6 +495,79 @@ test.describe('playing the computer', () => {
     await expect(marco.locator('.mz-mia')).toHaveCount(1);
   });
 
+  test('closing asks again when somebody comes in and the game starts while the question is open', async ({ page }) => {
+    const marco = await abrir(page, { vista: 'cartas' });
+    const sala = banco.salas.crear('p1', { game: 'cartaalta', seats: 2 });
+    await marco.locator('.mz-mismesas').click();
+    await marco.locator('.mz-mia-cerrar').click();
+    await expect(marco.locator('.mz-hoja').last()).toContainText(ES['m.mismesas.cerrar.espera']);
+    banco.salas.unirse('p2', { code: sala.code });
+    banco.salas.empezar(sala);
+    await expect(marco.locator('.mz-mia')).toContainText('Lola Ferreiro');
+    await boton(marco, ES['m.mismesas.cerrar.si']).click();
+    await expect(marco.locator('.mz-hoja').last()).toContainText(ES['m.mismesas.salir.partida']);
+    expect(sala.seats[0].left).toBe(false);
+    await boton(marco, ES['m.cancelar']).last().click();
+    await expect(marco.locator('.mz-mia')).toHaveCount(1);
+    expect(sala.seats[0].left).toBe(false);
+    await marco.locator('.mz-mia-cerrar').click();
+    await boton(marco, ES['m.salir']).click();
+    await expect.poll(() => sala.seats[0].left).toBe(true);
+  });
+
+  for (const idioma of ['es', 'gl', 'en']) {
+    test(`the question before closing says which table it is and fits a phone in ${idioma}`, async ({ page }) => {
+      const t = TEXTOS[idioma];
+      const marco = await abrir(page, { idioma, app: 'tablero', vista: 'jugar' });
+      banco.salas.persona('p2', { name: 'Maximiliana Fernández de Castro' });
+      const sala = banco.salas.crear('p1', { game: 'cuatro', seats: 2 });
+      banco.salas.unirse('p2', { code: sala.code });
+      await marco.locator('.mz-mismesas').click();
+      await marco.locator('.mz-mia-cerrar').click();
+      const aviso = marco.locator('.mz-hoja').last();
+      const juego = await marco.locator('.mz-mia strong').textContent();
+      await expect(aviso).toContainText(t['m.mismesas.salir.titulo']);
+      await expect(aviso).toContainText(`${juego}. ${t['m.mismesas.con'].replace('{nombres}', 'Maximiliana Fernández de Castro')}.`);
+      await expect(aviso).toContainText(t['m.mismesas.salir.espera']);
+      expect(await aviso.evaluate((hoja) => [...hoja.querySelectorAll('h2,p,strong,button')].filter((uno) => uno.scrollWidth > uno.clientWidth + 1 && getComputedStyle(uno).display !== 'inline').map((uno) => uno.textContent))).toEqual([]);
+      await expect.poll(async () => {
+        const { x, y, width, height } = await aviso.locator('.mz-hoja-caja').boundingBox();
+        return x >= 0 && x + width <= 360 && y >= 0 && y + height <= 640;
+      }).toBe(true);
+    });
+  }
+
+  test('going back to a table that has just closed says so instead of showing a dead table', async ({ page }) => {
+    const marco = await abrir(page);
+    const sala = banco.salas.crear('p1', { game: 'saltarana', seats: 2, bots: [{ seat: 1, level: 'easy' }], start: true });
+    await marco.locator('.mz-mismesas').click();
+    await expect(marco.locator('.mz-mia .mz-aviso')).toHaveText(/Te toca|Turno de/);
+    banco.corte = new Set(['list']);
+    banco.salas.clausurar(sala, 'removed');
+    await marco.locator('.mz-mia .mz-primario').click();
+    await expect(marco.getByRole('alert')).toContainText(ES['m.error.room_not_found']);
+    await expect(marco.locator('.mz-salon')).toBeAttached();
+    await expect(marco.locator('.mz-partida')).toHaveCount(0);
+  });
+
+  for (const [caso, app, vista, datos, seOfrece] of [
+    ['no clock', 'tablero', 'jugar', { game: 'ajedrez' }, true],
+    ['time for each turn', 'tablero', 'jugar', { game: 'cuatro', turnSeconds: 60 }, false],
+    ['its own clock', 'tablero', 'jugar', { game: 'ajedrez', options: { clock: '5+0' } }, false],
+  ]) {
+    test(`with ${caso} leaving the game for later is ${seOfrece ? 'offered' : 'not offered, because the time keeps running'}`, async ({ page }) => {
+      const marco = await abrir(page, { app, vista });
+      const sala = banco.salas.crear('p1', { seats: 2, bots: [{ seat: 1, level: 'easy' }], start: true, ...datos });
+      await marco.locator('.mz-mismesas').click();
+      await marco.locator('.mz-mia .mz-primario').click();
+      await marco.locator('.mz-partida').waitFor();
+      expect(sala.turnSeconds).toBe(datos.turnSeconds ?? 0);
+      await boton(marco, ES['m.menu']).click();
+      await expect(boton(marco, ES['m.abandonar.si'])).toBeVisible();
+      await expect(boton(marco, ES['m.maq.luego'])).toHaveCount(seOfrece ? 1 : 0);
+    });
+  }
+
   test('leaving a game against machines does not talk about other people', async ({ page }) => {
     const marco = await abrir(page);
     await jugar(marco);
@@ -529,6 +622,39 @@ test.describe('playing the computer', () => {
     await pestana.goto('about:blank');
     banco.salas.clausurar(ultima(), 'removed');
     await pestana.goto(`${base}/jugador?${new URLSearchParams({ persona: 'p1', invitado: 'todos', maquinas: 1, room: code })}`);
+    await otraPartida(page.frameLocator('iframe').first(), id);
+  });
+
+  test('a guest who sat machines in the lobby gets the explanation after reloading, with the last level', async ({ page }) => {
+    const marco = await abrir(page, { invitado: 'todos', vista: 'cartas' });
+    await marco.locator('[data-juego=cartaalta]').first().click();
+    await boton(marco, ES['m.crear']).click();
+    await marco.locator('.mz-segmento', { hasText: /^2$/ }).click();
+    await boton(marco, ES['m.crear.ya']).click();
+    await marco.locator('#mz-nombre').fill('Lola');
+    await boton(marco, ES['m.nombre.seguir']).click();
+    await marco.locator('.mz-clave').waitFor();
+    const { id, code } = ultima();
+    const pestana = page.frames().at(-1);
+    await pestana.evaluate(() => {
+      window.apuntes = 0;
+      const { set } = window.trebello.prefs;
+      window.trebello.prefs.set = (clave, valor) => {
+        if (clave === 'maquinas' && valor.mesa) window.apuntes += 1;
+        return set(clave, valor);
+      };
+    });
+    await marco.locator('.mz-completar').click();
+    await expect.poll(() => pestana.evaluate(() => window.apuntes)).toBe(1);
+    banco.salas.persona('m1', { name: 'Noa' });
+    banco.salas.unirse('m1', { code }, { spectate: true });
+    await expect(marco.locator('.mz-ver-mirones')).toBeVisible();
+    expect(await pestana.evaluate(() => window.apuntes)).toBe(1);
+    banco.salas.maquina(ultima(), 'p1', { seat: 1, level: 'hard' });
+    await expect.poll(() => pestana.evaluate(() => JSON.parse(localStorage.getItem('banco.p1.maquinas')).mesa?.peticion?.bots)).toEqual([{ seat: 1, level: 'hard' }]);
+    await pestana.goto('about:blank');
+    banco.salas.clausurar(ultima(), 'removed');
+    await pestana.goto(`${base}/jugador?${new URLSearchParams({ persona: 'p1', invitado: 'todos', maquinas: 1, vista: 'cartas', room: code })}`);
     await otraPartida(page.frameLocator('iframe').first(), id);
   });
 

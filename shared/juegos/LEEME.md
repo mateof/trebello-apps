@@ -59,6 +59,7 @@ Todo es opcional menos `montar`. El `id` es el del juego en `definition.json`: s
 - `equipos` da el número de equipo (0, 1…) o `null`. Con él, la espera enseña las parejas y la partida marca a los tuyos con círculo y a los rivales con cuadrado y letra. Tiene que coincidir con los equipos de las reglas.
 - `motivos` traduce `result.reason`. Cada valor es un texto o una función `(foto) => texto`, para cuando depende de las opciones (a un juego, al mejor de 3). `errores` traduce el motivo de una jugada ilegal.
 - `estado` cambia la frase de la barra; si devuelve vacío, sale «Te toca» o «Turno de…».
+- `reloj(opciones)` dice si el juego lleva su propio reloj, como el ajedrez. Con reloj o con tiempo por turno, el menú no ofrece «Dejarla para luego».
 - `menu(api)` devuelve entradas `{ icono, etiqueta, alPulsar }` para el menú de la mesa mientras se juega.
 - Una opción de tipo `eleccion` puede llevar `contraMaquina`, otros `valores` con el mismo significado para jugar a solas de dos. Así «Puesto 1» y «Puesto 2» pasan a ser «Tú» y «La máquina».
 - `menosEsMejor`, `antihorario` y `sinRotulo` ajustan el marcador, el sentido y el nombre grabado en la mesa.
@@ -98,7 +99,7 @@ Todo es opcional menos `montar`. El `id` es el del juego en `definition.json`: s
 Ningún complemento tiene que ocuparse de esto:
 
 - **Cambiar sillas.** En la espera, el anfitrión toca a una persona y después otra silla, ocupada o libre, y las dos se cambian (`room.swap`). Así se eligen las parejas con la mesa llena. Tu asiento puede ser otro al empezar: usa `api.yo`, que se calcula al montar la partida, y no guardes asientos de antes.
-- **Mis mesas.** El botón de la cabecera del salón sale en todas las pestañas si tienes alguna mesa sin acabar, con cuántas son. Su hoja dice el juego, con quién y si te toca, y deja volver o cerrar. Sustituye al bloque «Tus partidas», que enseñaba lo mismo solo en la pestaña de juegos y sin poder cerrar.
+- **Mis mesas.** El botón de la cabecera del salón sale en todas las pestañas si tienes alguna mesa sin acabar, con cuántas son. Su hoja dice el juego, con quién y si te toca, y deja volver o cerrar. El aviso de cierre dice qué mesa es y, si la situación cambia mientras está abierto, vuelve a preguntar. Sustituye al bloque «Tus partidas», que enseñaba lo mismo solo en la pestaña de juegos y sin poder cerrar.
 - **Quien mira.** El anfitrión ve la lista y puede echar a alguien, también con la partida en marcha. No uses `foto.watchers` en un complemento: solo lo recibe el anfitrión.
 - **El código cambia** cada vez que se echa a alguien. La mesa pinta y comparte siempre el de la última foto. Si enseñas el código, léelo de `api.foto.code` cada vez.
 - **Invitar.** La hoja enseña el código y pide a Trebello su diálogo con `trebello.rooms.invite(code)`. El enlace y el QR los pone Trebello: la app nunca los ve.
@@ -123,10 +124,11 @@ Sin el módulo, sin `bots` o sin `trebello.sdk.has('rooms.bots')`, la ficha y la
 - **Ficha.** «Jugar contra la máquina» es el botón principal porque siempre empieza al momento. Crea la mesa privada, con las máquinas y ya empezada, en una sola llamada. Si falla, la ficha sigue abierta con el nivel elegido. Recuerda el último nivel y el último ritmo.
 - **Espera.** El anfitrión toca una silla libre para sentarse o sentar a una máquina, y toca una máquina para cambiarle el nivel, moverla o quitarla. «Completar con máquinas» no empieza la partida. Quien llega con la mesa llena ocupa la silla de la última máquina.
 - **Partida.** Si no hay más personas ni nadie mirando, no salen el chat ni las reacciones. El turno de una máquina no se anuncia cada vez, solo si tarda más de 4 segundos.
+- **Dejarla para luego.** Solo sale sin tiempo por turno y sin reloj. Trebello para el tiempo del turno cuando no queda nadie conectado a la app, pero en el salón sigue corriendo.
 - **Final.** La revancha empieza al momento y antes se puede cambiar el nivel.
 - **Clasificación.** Una partida con máquinas no cuenta y la clasificación no la espera (`foto.counts`).
-- **Historial.** Se guarda en `prefs`, por juego y nivel, solo de las partidas de una persona sola. Cada partida se cuenta una vez, al ver su final. Si `prefs` falla, no sale.
-- **Invitados.** Trebello cierra sus partidas contra la máquina cuando pasa un minuto sin nadie conectado. Al volver, la mesa lo explica y ofrece otra igual, también si se recargó la página.
+- **Historial.** Se guarda en `prefs`, por juego y nivel, solo de las partidas de una persona sola. Cada partida se cuenta una vez, al ver su final. Si `prefs` falla, no sale. `prefs.get` devuelve lo que la página leyó al abrirse o en su último guardado, y `prefs.set` trae lo guardado desde otros sitios. Por eso, antes de cambiar nada se guarda la clave `maquinas.pulso`, se relee y se aplica solo el cambio. Dos guardados en el mismo instante todavía pueden pisarse.
+- **Invitados.** Trebello cierra sus partidas contra la máquina cuando pasa un minuto sin nadie conectado. Al volver, la mesa lo explica y ofrece otra igual, también si se recargó la página. Lo que se repite se apunta al sentar máquinas y cada vez que cambian su nivel o las opciones.
 - **Siempre se dice quién es una máquina:** robot, barras de nivel y la palabra «máquina» en listas, hojas, final y etiquetas. Los nombres los pone Trebello y son sonidos, nunca nombres de persona.
 
 Trebello no tiene una orden para salir de una mesa por su `id`. «Mis mesas» la abre con `rooms.open(id)` y usa `leave()`. `rooms.open` devuelve siempre la misma sala mientras siga abierta, así que nunca se cierra la que está en pantalla.
