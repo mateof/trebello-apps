@@ -84,6 +84,7 @@
     let mirado = null;
     let elegida = null;
     let guardados = new Set();
+    let mano = '';
     let ocupado = false;
     let enviando = false;
     const gente = el('div', { class: 'gn-gente', role: 'group', 'aria-label': texto('generala.cartones'), data: api.asientos > 3 ? { muchos: '' } : {} });
@@ -291,7 +292,9 @@
           const bono = eventos.find(({ type }) => type === 'bonus');
           if (bono) await api.cinta(texto('generala.k.bono', { n: bono.points }), { ms: 700 });
         }
-        guardados = new Set(vista.rolls ? vista.kept : []);
+        const ahora = JSON.stringify([vista.turn, vista.rolls, vista.dice]);
+        if (ahora !== mano) guardados = new Set(vista.rolls ? vista.kept : []);
+        mano = ahora;
         personas.forEach(({ total }, i) => (total.textContent = String(vista.players[i].total)));
         ocupado = false;
         if (api.meToca) mirado = api.yo;

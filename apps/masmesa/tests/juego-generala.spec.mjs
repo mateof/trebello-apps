@@ -53,4 +53,28 @@ test.describe('generala on the table', () => {
     await expect.poll(() => game.room.status).toBe('finished');
     await game.over();
   });
+
+  test('the dice kept and dropped by hand stay so while other people come, talk and leave', async ({ open }) => {
+    const game = await open('generala', { asientos: 3 });
+    game.put((state) => Object.assign(state, { current: 0 }));
+    game.rig([5, 5, 2, 3, 1, 6, 4, 4]);
+    await dice(game).first().tap();
+    await expect(roll(game)).toBeEnabled({ timeout: 6000 });
+    await dice(game).nth(0).tap();
+    await dice(game).nth(1).tap();
+    await roll(game).tap();
+    await expect.poll(() => game.view().dice).toEqual([5, 5, 6, 4, 4]);
+    await expect(roll(game)).toBeEnabled({ timeout: 6000 });
+    await dice(game).nth(0).tap();
+    await dice(game).nth(3).tap();
+    const pressed = () => dice(game).evaluateAll((nodes) => nodes.map((node) => node.getAttribute('aria-pressed') === 'true'));
+    for (const [name, disturb] of game.disturbances()) {
+      disturb();
+      await game.page.waitForTimeout(500);
+      expect.soft(await pressed(), name).toEqual([false, true, false, true, false]);
+    }
+    await roll(game).tap();
+    await expect.poll(() => game.view().rolls).toBe(3);
+    expect(game.view().kept).toEqual([1, 3]);
+  });
 });
