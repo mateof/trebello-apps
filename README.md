@@ -46,12 +46,12 @@ Todas traen un asistente que conoce sus datos, con atajos para lo más habitual.
 | Inventario de casa | Lo que hay en cada estancia con foto, ticket, valor y garantía, con informe imprimible para el seguro | Código (SDK 1.8), 1 aviso |
 | Suscripciones del banco | Los cargos que se repiten en el banco, propuestos para confirmar, con aviso de subidas | Tarea con conexión (Enable Banking), 2 avisos |
 | Facturas de Gmail | Las facturas que llegan a Gmail con emisor, importe, vencimiento y adjuntos | Tarea con conexión (Gmail), 2 avisos |
-| La baraja | Brisca, tute, subastado, mus, escoba, chinchón, cinquillo, siete y media y pocha en línea, con la baraja española | Código con salas (SDK 1.11), Trebello 0.35.0 |
-| Juegos de mesa | Ajedrez, damas, hundir la flota, cuatro en raya, reversi, parchís, la oca, dominó, backgammon y molino en línea | Código con salas (SDK 1.11), Trebello 0.35.0 |
+| La baraja | Brisca, tute, subastado, mus, escoba, chinchón, cinquillo, siete y media y pocha en línea, con la baraja española | Código con salas (SDK 1.13), Trebello 0.40.0 |
+| Juegos de mesa | Ajedrez, damas, hundir la flota, cuatro en raya, reversi, parchís, la oca, dominó, backgammon y molino en línea | Código con salas (SDK 1.13), Trebello 0.40.0 |
 
 ### Juegos en línea
 
-**La baraja** y **Juegos de mesa** se juegan entre varias personas a la vez, cada una desde su móvil o su ordenador. Necesitan **Trebello 0.35.0 o posterior**: con una versión anterior, el catálogo no deja instalarlas.
+**La baraja** y **Juegos de mesa** se juegan entre varias personas a la vez, cada una desde su móvil o su ordenador. Necesitan **Trebello 0.40.0 o posterior**: con una versión anterior, el catálogo no deja instalarlas.
 
 | App | Juegos y personas |
 |---|---|
@@ -59,10 +59,11 @@ Todas traen un asistente que conoce sus datos, con atajos para lo más habitual.
 | Juegos de mesa | Ajedrez, damas, hundir la flota, cuatro en raya, reversi, backgammon y molino (2), parchís y dominó (2 a 4) y la oca (2 a 6) |
 
 - **Mesas**: partida rápida con quien esté esperando, o una mesa propia, pública o privada, con sus reglas y su tiempo por turno. Se entra con un código, un QR o un enlace. A cuatro, la brisca, el tute, el subastado, el mus, la escoba, el dominó y el parchís pueden ir por parejas.
+- **Contra la máquina**: se juega a solas o, al crear una mesa, se sientan máquinas en las sillas libres, con su nivel.
 - **Invitados**: con un enlace de invitado se juega sin cuenta, solo con un nombre.
 - **Solo mirar**: quien no juega puede ver la partida sin ver las cartas ni los barcos de nadie.
 - **Cómo se juega**: cada juego trae su guía con dibujos y sus reglas completas.
-- **Clasificación**: suma las partidas entre personas con cuenta. Las que tienen invitados no cuentan.
+- **Clasificación**: suma las partidas entre personas con cuenta. Las que tienen invitados o máquinas no cuentan.
 
 ## Añadir el catálogo a tu Trebello
 

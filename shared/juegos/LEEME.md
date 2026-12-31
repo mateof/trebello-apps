@@ -62,6 +62,7 @@ Todo es opcional menos `montar`. El `id` es el del juego en `definition.json`: s
 - `reloj(opciones)` dice si el juego lleva su propio reloj, como el ajedrez. Con reloj o con tiempo por turno, el menú no ofrece «Dejarla para luego».
 - `menu(api)` devuelve entradas `{ icono, etiqueta, alPulsar }` para el menú de la mesa mientras se juega.
 - Una opción de tipo `eleccion` puede llevar `contraMaquina`, otros `valores` con el mismo significado para jugar a solas de dos. Así «Puesto 1» y «Puesto 2» pasan a ser «Tú» y «La máquina».
+- `azar: true` es para un juego de pura suerte con un solo nivel, como la oca: donde irían los niveles, dice que todo es suerte.
 - `menosEsMejor`, `antihorario` y `sinRotulo` ajustan el marcador, el sentido y el nombre grabado en la mesa.
 
 ### Pintar
@@ -122,8 +123,11 @@ Un complemento no escribe nada para esto. Hace falta:
 Sin el módulo, sin `bots` o sin `trebello.sdk.has('rooms.bots')`, la ficha y la espera quedan como siempre. Lo que hace la mesa:
 
 - **Ficha.** «Jugar contra la máquina» es el botón principal porque siempre empieza al momento. Crea la mesa privada, con las máquinas y ya empezada, en una sola llamada. Si falla, la ficha sigue abierta con el nivel elegido. Recuerda el último nivel y el último ritmo.
-- **Espera.** El anfitrión toca una silla libre para sentarse o sentar a una máquina, y toca una máquina para cambiarle el nivel, moverla o quitarla. «Completar con máquinas» no empieza la partida. Quien llega con la mesa llena ocupa la silla de la última máquina.
-- **Partida.** Si no hay más personas ni nadie mirando, no salen el chat ni las reacciones. El turno de una máquina no se anuncia cada vez, solo si tarda más de 4 segundos.
+- **Crear mesa.** El formulario pregunta cuántas máquinas ocupan las sillas libres, de ninguna a todas menos la tuya, y su nivel. Por defecto, ninguna: quien crea una mesa suele esperar a personas. Van en `bots` al crear, en las últimas sillas, y la mesa se abre sin empezar.
+- **Niveles.** Con un solo nivel no hay selector, barras ni nombre de nivel en ningún sitio.
+- **Parejas.** Si juegas a solas con `equipos`, la ficha avisa de que tu pareja también es una máquina. `bots.seats` decide cuántos se sientan si no tocas nada.
+- **Espera.** Una silla libre dice «Máquina», con un más, a quien puede sentar una. El anfitrión toca una silla libre para sentarse o sentar a una máquina, y toca una máquina para cambiarle el nivel, moverla o quitarla. «Completar con máquinas» no empieza la partida. Quien llega con la mesa llena ocupa la silla de la última máquina.
+- **Partida.** Si no hay más personas ni nadie mirando, no salen el chat ni las reacciones. El turno de una máquina no se anuncia cada vez, solo si tarda más de 4 segundos. Entre manos, los juegos no esperan por su nombre a las máquinas, solo a personas: `foto.seats[i].bot` las distingue. Si solo faltan máquinas, el aviso es uno y no cambia.
 - **Dejarla para luego.** Solo sale sin tiempo por turno y sin reloj. Trebello para el tiempo del turno cuando no queda nadie conectado a la app, pero en el salón sigue corriendo.
 - **Final.** La revancha empieza al momento y antes se puede cambiar el nivel.
 - **Clasificación.** Una partida con máquinas no cuenta y la clasificación no la espera (`foto.counts`).
