@@ -6,5 +6,5 @@
   { "juego": "mancala", "niveles": ["easy", "normal", "hard"], "partidas": 40 },
   { "juego": "gomoku", "niveles": ["easy", "normal", "hard"], "partidas": 20 },
   { "juego": "hex", "niveles": ["easy", "normal", "hard"], "partidas": 12 },
-  { "juego": "hex", "opciones": { "size": 7 }, "niveles": ["easy", "normal", "hard"], "partidas": 20 }
+  { "juego": "hex", "opciones": { "size": 7 }, "niveles": ["easy", "normal", "hard"], "partidas": 40 }
 ]
