@@ -10,7 +10,7 @@ test('the word of the day leaves its result in the panel, measured in tries', as
   const { ui } = trebello.texts(APP);
   const slug = await trebello.install(APP);
   const { frame } = await trebello.open(slug, 'jugar', { custom: true });
-  await frame.locator('[data-juego=palabradia]').click();
+  await trebello.tap(frame.locator('[data-juego=palabradia]'));
   await frame.getByRole('button', { name: ui('p.ficha.reto'), exact: true }).click();
   const buena = MotorPalabraDia.normalizar(MotorPalabraDia.deHoy(hoy(), 5));
   for (const [fila, palabra] of [buena === 'canal' ? 'radio' : 'canal', buena].entries()) {
@@ -30,7 +30,7 @@ test('a klondike left halfway comes back with the same cards and its moves', asy
   const { ui } = trebello.texts(APP);
   const slug = await trebello.install(APP);
   const { frame } = await trebello.open(slug, 'jugar', { custom: true });
-  await frame.locator('[data-juego=klondike]').click();
+  await trebello.tap(frame.locator('[data-juego=klondike]'));
   await frame.getByRole('button', { name: ui('p.ficha.empezar') }).click();
   await frame.locator('.sl-carta').first().waitFor();
   const vistas = () => frame.locator('.sl-carta:not(.sl-tapada)').evaluateAll((cartas) => cartas.map((carta) => carta.dataset.carta).sort().join());
@@ -41,9 +41,20 @@ test('a klondike left halfway comes back with the same cards and its moves', asy
   const antes = await vistas();
   await page.waitForTimeout(1500);
   await trebello.open(slug, 'jugar', { custom: true });
-  await frame.getByRole('button', { name: ui('p.sigue.a').split('{')[0].trim() }).first().click();
+  await trebello.tap(frame.getByRole('button', { name: ui('p.sigue.a').split('{')[0].trim() }).first());
   await frame.locator('.sl-carta').first().waitFor();
   await expect(frame.locator('[data-util=deshacer]')).toBeEnabled();
   await expect.poll(vistas).toBe(antes);
+  trebello.expectNoErrors();
+});
+
+test('opening the app with all its games stays under the call limit of the panel and can save', async ({ page, trebello }) => {
+  const slug = await trebello.install(APP);
+  for (let vez = 0; vez < 3; vez += 1) {
+    const { frame } = await trebello.open(slug, 'jugar', { custom: true });
+    await expect(frame.locator('[data-juego]').first()).toBeVisible();
+    await page.waitForTimeout(2500);
+    await expect(frame.locator('.pt-aviso')).toHaveCount(0);
+  }
   trebello.expectNoErrors();
 });
