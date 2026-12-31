@@ -74,6 +74,7 @@ class Owner {
     this.counter = totpCounter();
     await this.call('POST', '/api/auth/step-up/password', { password: PASSWORD, method: 'totp', code: totp(this.secret, this.counter) });
     this.verifiedAt = Date.now();
+    await this.onSessionChange?.();
   }
 
   async fresh() {
@@ -147,6 +148,7 @@ export const test = base.extend({
     const base = owner.server.base;
     const api = caller(context.request, base);
     const syncCookies = async () => context.addCookies(await owner.cookies());
+    owner.onSessionChange = syncCookies;
     const helpers = {
       locale: appLocale,
       base,
@@ -230,6 +232,7 @@ export const test = base.extend({
       },
     };
     await use(helpers);
+    owner.onSessionChange = null;
     if (testInfo.status !== testInfo.expectedStatus) {
       await testInfo.attach('trebello.log', { body: owner.server.output().split('\n').slice(-300).join('\n'), contentType: 'text/plain' });
       if (errors.length) await testInfo.attach('page-errors.txt', { body: errors.join('\n'), contentType: 'text/plain' });

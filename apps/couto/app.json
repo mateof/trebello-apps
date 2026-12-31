@@ -1,0 +1,16 @@
+{
+  "id": "couto",
+  "release": "1.1.0",
+  "minTrebello": "0.37.0",
+  "sdk": "1.12",
+  "type": "custom",
+  "icon": "hourglass",
+  "color": "teal",
+  "category": "organize",
+  "tags": [
+    "familia",
+    "control parental",
+    "android",
+    "tiempo de pantalla"
+  ]
+}

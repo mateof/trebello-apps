@@ -1,0 +1,136 @@
+[
+  {
+    "id": "request",
+    "spec": {
+      "name": "%{rules.request.name}",
+      "enabled": true,
+      "trigger": {
+        "kind": "record",
+        "collection": "solicitudes",
+        "on": [
+          "create"
+        ],
+        "when": "origen == 'movil' && estado == 'pendiente'"
+      },
+      "recipients": {
+        "owner": true,
+        "roles": [
+          "gestiona"
+        ]
+      },
+      "template": {
+        "title": "%{rules.request.title}",
+        "body": "%{rules.request.body}"
+      },
+      "buttons": {
+        "open": true,
+        "actions": [
+          "aprobar",
+          "rechazar"
+        ]
+      },
+      "priority": "high"
+    }
+  },
+  {
+    "id": "newApp",
+    "spec": {
+      "name": "%{rules.newApp.name}",
+      "enabled": true,
+      "trigger": {
+        "kind": "record",
+        "collection": "avisos",
+        "on": [
+          "create"
+        ],
+        "when": "tipo == 'app_nueva'"
+      },
+      "recipients": {
+        "owner": true,
+        "roles": [
+          "gestiona"
+        ]
+      },
+      "template": {
+        "title": "%{rules.newApp.title}",
+        "body": "%{rules.newApp.body}"
+      },
+      "groupMinutes": 10
+    }
+  },
+  {
+    "id": "pinFailed",
+    "spec": {
+      "name": "%{rules.pinFailed.name}",
+      "enabled": true,
+      "trigger": {
+        "kind": "record",
+        "collection": "avisos",
+        "on": [
+          "create"
+        ],
+        "when": "tipo == 'pin_fallos'"
+      },
+      "recipients": {
+        "owner": true,
+        "roles": [
+          "gestiona"
+        ]
+      },
+      "template": {
+        "title": "%{rules.pinFailed.title}",
+        "body": "%{rules.pinFailed.body}"
+      }
+    }
+  },
+  {
+    "id": "pinOpened",
+    "spec": {
+      "name": "%{rules.pinOpened.name}",
+      "enabled": true,
+      "trigger": {
+        "kind": "record",
+        "collection": "avisos",
+        "on": [
+          "create"
+        ],
+        "when": "tipo == 'abierto_pin' || tipo == 'abierto_codigo' || tipo == 'codigo_usado'"
+      },
+      "recipients": {
+        "owner": true,
+        "roles": [
+          "gestiona"
+        ]
+      },
+      "template": {
+        "title": "%{rules.pinOpened.title}",
+        "body": "%{rules.pinOpened.body}"
+      }
+    }
+  },
+  {
+    "id": "offline",
+    "spec": {
+      "name": "%{rules.offline.name}",
+      "enabled": true,
+      "trigger": {
+        "kind": "record",
+        "collection": "avisos",
+        "on": [
+          "create"
+        ],
+        "when": "tipo == 'sin_conexion'"
+      },
+      "recipients": {
+        "owner": true,
+        "roles": [
+          "gestiona"
+        ]
+      },
+      "template": {
+        "title": "%{rules.offline.title}",
+        "body": "%{rules.offline.body}"
+      }
+    }
+  }
+]

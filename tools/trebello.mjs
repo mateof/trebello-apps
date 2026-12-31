@@ -36,6 +36,7 @@ export function resolveSample(value, { texts, refs, locale, today = todayUtc() }
     if (Array.isArray(item)) return item.map(walk);
     if (item && typeof item === 'object') {
       if ('$days' in item) return today + item.$days * DAY;
+      if ('$day' in item) return new Date(today + item.$day * DAY).toISOString().slice(0, 10);
       if ('$weekday' in item) return today - ((new Date(today).getUTCDay() + 6) % 7) * DAY + item.$weekday * DAY;
       if ('$hours' in item) return today + item.$hours * 3600000;
       if ('$year' in item) return new Date(today).getUTCFullYear() + item.$year;
