@@ -1,8 +1,8 @@
 (() => {
   const LEVELS = {
     easy: { sims: 60, slip: 0.35, loss: 0.12, saves: false },
-    normal: { sims: 400, slip: 0.2, loss: 0.06, saves: true },
-    hard: { sims: 3000, slip: 0.05, loss: 0.03, saves: true },
+    normal: { sims: 300, slip: 0.25, loss: 0.08, saves: true },
+    hard: { sims: 6000, slip: 0.03, loss: 0.02, saves: true },
     expert: { sims: 50000, slip: 0, loss: 0, saves: true },
   };
   const SPARE_MS = 25;

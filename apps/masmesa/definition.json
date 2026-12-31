@@ -92,6 +92,7 @@
         "mesa",
         "duelo",
         "dados",
+        "casillas",
         "juego-numeros",
         "juego-generala",
         "juego-diezmil",
@@ -484,6 +485,11 @@
       "id": "dados",
       "name": "dados",
       "file": "code/dados.js"
+    },
+    {
+      "id": "casillas",
+      "name": "casillas",
+      "file": "code/casillas.js"
     },
     {
       "id": "reglas-comun",
