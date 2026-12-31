@@ -80,6 +80,7 @@ test('a whole round is played by hand: clue, debate, vote and points', async ({ 
   await juego.marco.locator(`[data-voto="${elegido}"]`).tap();
   await juego.boton(/^Votar a/).tap();
   for (const i of [1, 2, 3]) juego.juega(i, { type: 'vote', seat: i === impostor ? 0 : impostor });
+  await expect.poll(() => juego.ve(0).phase).toBe('guess');
   juego.juega(impostor, { type: 'guess', text: 'nada' });
   await expect(juego.marco.locator('.im-palabras')).toContainText(juego.ve(0).secret.word);
   juego.todos({ type: 'continue' });
