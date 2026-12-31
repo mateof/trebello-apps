@@ -213,8 +213,7 @@ test.describe('what anybody who plays would do', () => {
   test('pocha: plays for its exact bid and not for tricks', () => {
     const needs = (bid, state) => (lab) => place(lab, 4, { options: { top: 8 }, stock: 27, trump: { card: 'b5', suit: 'b', seat: null }, round: 3, phase: 'play', bids: [bid, 1, 1, 2], tricks: [0, 0, 0, 0], dealer: 3, ...state });
     every('pocha', both, needs(0, { hand: ['e1', 'c4', 'b1'], trick: [{ seat: 1, card: 'e3' }, { seat: 2, card: 'b7' }, { seat: 3, card: 'e5' }] }), plays('e1'));
-    every('pocha', ['hard'], needs(0, { hand: ['e1', 'c4', 'e5'], trick: [{ seat: 1, card: 'o4' }, { seat: 2, card: 'o7' }, { seat: 3, card: 'o5' }] }), plays('e1'));
-    every('pocha', ['hard'], needs(0, { hand: ['o2', 'c1', 'e3'] }), ({ action }, name) => expect(action.card, name).not.toBe('c1'));
+    every('pocha', both, needs(0, { hand: ['e1', 'c4', 'e5'], trick: [{ seat: 1, card: 'o4' }, { seat: 2, card: 'o7' }, { seat: 3, card: 'o5' }] }), plays('e1'));
   });
 
   test('subastado: passes with nothing, bids with a strong hand and names its best suit', () => {

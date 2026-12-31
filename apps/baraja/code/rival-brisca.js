@@ -1,6 +1,6 @@
 Bazas.define('brisca', {
   levels: {
-    easy: { sims: 300, habit: 0.03, recall: 0, slip: 0.7, loss: 0.12 },
+    easy: { sims: 300, habit: 0.03, recall: 0, slip: 0.8, loss: 0.14 },
     normal: { sims: 400, habit: 0.02, recall: Bazas.HUGE, slip: 0.25, loss: 0.04 },
     hard: { sims: 4000, recall: Bazas.ALL, slip: 0, loss: 0 },
   },

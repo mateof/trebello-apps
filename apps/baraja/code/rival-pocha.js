@@ -58,8 +58,8 @@
 
   Bazas.define('pocha', {
     levels: {
-      easy: { sims: 300, habit: 0.06, recall: 0, slip: 0.7, loss: 0.1, misbid: 0.1 },
-      normal: { sims: 400, habit: 0.02, recall: Bazas.HUGE, slip: 0.45, loss: 0.06, misbid: 0.07 },
+      easy: { sims: 300, habit: 0.1, recall: 0, slip: 0.7, loss: 0.1, misbid: 0.1 },
+      normal: { sims: 400, habit: 0.08, recall: Bazas.HUGE, slip: 0.45, loss: 0.06, misbid: 0.07 },
       hard: { sims: 2500, guesses: 4, recall: Bazas.ALL, slip: 0, loss: 0, misbid: 0 },
     },
 

@@ -1,0 +1,9 @@
+[
+  { "juego": "brisca", "partidas": 400, "minimo": 0.55 },
+  { "juego": "brisca", "asientos": 4, "partidas": 400, "minimo": 0.55 },
+  { "juego": "tute", "partidas": 160, "minimo": 0.55 },
+  { "juego": "tute", "asientos": 4, "partidas": 300, "minimo": 0.55 },
+  { "juego": "pocha", "asientos": 4, "partidas": 240, "minimo": 0.55 },
+  { "juego": "subastado", "asientos": 4, "partidas": 80, "minimo": 0.55 },
+  { "juego": "subastado", "asientos": 3, "partidas": 120, "minimo": 0.55 }
+]

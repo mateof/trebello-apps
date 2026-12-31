@@ -147,6 +147,17 @@ Con suerte o cartas ocultas, `--asientos 4` llena la mesa con los dos niveles al
 
 `tools/bots/v1.js` es una copia de la biblioteca de Trebello (MIT). No se edita: se actualiza con `TREBELLO_DIR=<carpeta> npm run bots:sync`.
 
+### Rivales de bazas
+
+Brisca, tute, pocha y subastado usan `rival-bazas.js` (`Bazas.define`), una mesa ligera con cada mano en cuatro máscaras de bits. Las reglas completas son unas 19 veces más lentas. Una prueba juega las dos a la vez y exige las mismas manos, el mismo turno y las mismas bazas.
+
+- **Memoria.** `remember` guarda las cartas jugadas, las que se sabe quién tiene (cambio, cantes, triunfo robado) y la carta más alta que cada asiento puede tener de cada palo, según lo que no asistió o no superó. Si la memoria se pierde, sigue con lo que enseña la vista.
+- **Decisión.** Reparte lo oculto de una forma compatible, juega cada opción en ese mismo reparto y descarta pronto las peores. `bots.sample` con la misma mesa ligera tardaba el doble y ganaba menos (43 % en brisca de 2), porque aquí comparar todas las opciones en el mismo reparto quita mucha suerte.
+- **Cada juego** pone `levels`, `prepare` (devuelve `worth`, de 0 a 1, y si hace falta `policy` y `flat`) y, si puja o apuesta, `roots`. En la pocha los puntos de las cartas no cuentan (`flat`) y `likely` prefiere repartos que encajan con las apuestas.
+- **Niveles.** `recall` son las cartas que recuerda; `habit`, cuánto tira de la jugada de costumbre; `slip` y `loss`, cuándo y cuánto se equivoca al jugar; `misbid`, al pujar. Salvo en la pocha, los niveles con `habit` no echan un as o un tres a una baza que gana el rival ni dejan pasar una baza de 10 puntos que la jugada de costumbre ganaría.
+- **Cambiar el triunfo y cantar** se hace siempre que se puede: primero el cambio, luego el tute, las cuarenta y las veinte.
+- `hard` es siempre 0: el tiempo no puede decir nada de la mano.
+
 ## Pensado para el móvil
 
 El diseño principal es 360 × 640 en vertical y con una mano. La partida cabe entera sin desplazar. `raiz` (`.mz-escena`) es un contenedor de tamaño: mide con `cqw` y `cqh`, nunca con `vw`, y todo se adapta solo al girar.
