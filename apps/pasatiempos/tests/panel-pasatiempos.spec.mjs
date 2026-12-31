@@ -19,7 +19,7 @@ test('a finished game leaves one result in the panel and the ranking shows it', 
   const { ui } = trebello.texts(APP);
   const slug = await trebello.install(APP);
   const { frame } = await trebello.open(slug, 'jugar', { custom: true });
-  await frame.locator('[data-juego=sudoku]').click();
+  await trebello.tap(frame.locator('[data-juego=sudoku]'));
   await frame.getByRole('button', { name: ui('p.ficha.reto'), exact: true }).click();
   const final = frame.getByRole('heading', { name: ui('p.final.bien') });
   await frame.locator('[data-util=pista]').click();
@@ -46,7 +46,7 @@ test('a challenge already finished on another device is not counted twice nor ke
   const { ui } = trebello.texts(APP);
   const slug = await trebello.install(APP);
   const { frame } = await trebello.open(slug, 'jugar', { custom: true });
-  await frame.locator('[data-juego=parejas]').click();
+  await trebello.tap(frame.locator('[data-juego=parejas]'));
   await frame.getByRole('button', { name: ui('p.ficha.reto'), exact: true }).click();
   await frame.locator('.pj-carta').first().waitFor();
   const cuantas = await frame.locator('.pj-carta').count();

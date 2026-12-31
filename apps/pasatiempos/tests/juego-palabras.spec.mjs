@@ -81,6 +81,34 @@ test('six wrong words lose the game, tell the word and leave no score', async ({
   expect(marca.puntos).toBeUndefined();
 });
 
+for (const manera of ['keyboard', 'screen']) {
+  test(`${manera}: what is typed while the letters turn is kept in order, and nothing is left over when the game ends`, async ({ page }) => {
+    banco = await abrirJuego(page, 'palabradia', null, { diario: true });
+    const buena = MotorPalabraDia.normalizar(MotorPalabraDia.deHoy(hoy(), 5));
+    const [primera, segunda] = ['coche', 'silla', 'mundo'].filter((palabra) => palabra !== buena);
+    const pulsar = (ids) =>
+      page.evaluate(
+        ([teclas, fisico]) => {
+          const nombres = { enviar: 'Enter', borrar: 'Backspace' };
+          for (const id of teclas) {
+            if (fisico) document.body.dispatchEvent(new KeyboardEvent('keydown', { key: nombres[id] ?? id, bubbles: true, cancelable: true }));
+            else document.querySelector(`[data-tecla="${id}"]`).click();
+          }
+        },
+        [ids, manera === 'keyboard'],
+      );
+    await lista(page);
+    await pulsar([...primera, 'enviar', 'enviar', ...segunda.slice(0, 4), 'x', 'borrar', segunda[4], 'enviar', ...buena, 'enviar', ...primera, 'enviar']);
+    await expect(page.locator('.mz-hoja[open] h2')).toHaveText(ui['palabradia.bravo.3']);
+    expect(banco.marcas.filter(({ juego }) => juego === 'palabradia')).toHaveLength(1);
+    expect(banco.marcas.find(({ juego }) => juego === 'palabradia')).toMatchObject({ ganada: true, puntos: 3 });
+    await expect(page.locator('.pl-fila').nth(0).locator('.pl-letra')).toHaveText([...primera]);
+    await expect(page.locator('.pl-fila').nth(1).locator('.pl-letra')).toHaveText([...segunda]);
+    await expect(page.locator('.pl-fila').nth(2).locator('.pl-letra')).toHaveText([...buena]);
+    await expect(page.locator('.pl-fila').nth(3).locator('.pl-letra')).toHaveText(['', '', '', '', '']);
+  });
+}
+
 for (const [idioma, conEnie] of [['es', true], ['gl', true], ['en', false]]) {
   test(`${idioma}: the keyboard ${conEnie ? 'has' : 'does not have'} ñ and every key is big enough and inside the screen`, async ({ page }) => {
     for (const tam of [[360, 640], [640, 360], [320, 568]]) {

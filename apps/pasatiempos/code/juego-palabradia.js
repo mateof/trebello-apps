@@ -79,6 +79,7 @@
       let regalo = api.estado?.p ?? null;
       let escrita = '';
       let ocupada = false;
+      let enEspera = [];
       let viva = true;
       estilo('pl-estilo', CSS);
 
@@ -161,7 +162,11 @@
       }
 
       function pulsar(id) {
-        if (ocupada || api.terminada) return;
+        if (api.terminada) return;
+        if (ocupada) {
+          enEspera.push(id);
+          return;
+        }
         api.reloj.arrancar();
         if (id === 'enviar') {
           void enviar();
@@ -178,6 +183,13 @@
           void api.fx.latir(casillas[intentos.length][escrita.length - 1], 0.12);
         }
         pintarFila(intentos.length);
+      }
+
+      function aplicarEspera() {
+        while (enEspera.length && !ocupada) {
+          const id = enEspera.shift();
+          if (id !== 'enviar' || escrita) pulsar(id);
+        }
       }
 
       async function enviar() {
@@ -216,10 +228,12 @@
         ocupada = false;
         pintarFila(fila + 1);
         utiles();
+        aplicarEspera();
       }
 
       async function acabar(ultimas = []) {
         ocupada = true;
+        enEspera = [];
         const ganada = motor.acertada(intentos, solucion);
         api.reloj.parar();
         if (ganada) {
