@@ -126,11 +126,11 @@
           const enUna = n <= 7;
           const cols = enUna ? n : Math.ceil(n / 2);
           const bajo = mesa.nodo.clientHeight < 380;
-          const ancho = Math.min(enUna ? mesa.nodo.clientHeight * (bajo ? 0.2 : 0.18) : bajo ? 54 : 62, (abajo.clientWidth - 14 - 5 * (cols - 1)) / cols, 96);
+          const ancho = Math.min(enUna ? mesa.nodo.clientHeight * (bajo ? 0.2 : 0.18) : bajo ? 54 : 62, (abajo.clientWidth - 10 - 3 * (cols - 1)) / cols, 96);
           columnas.style.setProperty('--cols', String(cols));
           columnas.style.setProperty('--filas', String(enUna ? 1 : 2));
           columnas.style.setProperty('--naipe', `${Math.floor(ancho)}px`);
-          columnas.style.setProperty('--hueco', `${Math.min(12, Math.max(5, (abajo.clientWidth - 14 - ancho * cols) / Math.max(1, cols)))}px`);
+          columnas.style.setProperty('--hueco', `${Math.min(12, Math.max(3, (abajo.clientWidth - 10 - ancho * cols) / Math.max(1, cols)))}px`);
           [...columnas.children].forEach((columna, i) => {
             columna.style.gridRow = String(enUna || i < cols ? 1 : 2);
             columna.style.marginTop = !enUna && i >= cols ? `${50 - ancho * 1.54}px` : '';
