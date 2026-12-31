@@ -1,1 +1,5 @@
-[]
+[
+  { "juego": "cruzadas", "partidas": 12 },
+  { "juego": "trivial", "partidas": 100 },
+  { "juego": "trivial", "asientos": 4, "partidas": 100, "minimo": 0.6 }
+]
