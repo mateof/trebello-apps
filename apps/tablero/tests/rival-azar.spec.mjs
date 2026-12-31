@@ -329,3 +329,9 @@ test.describe('parchis', () => {
 test('oca has a single level because only the dice decide', () => {
   expect(labOf('oca').levels).toEqual(['normal']);
 });
+
+test('oca asks for the pause of a normal move, so that every roll is seen on the screen', () => {
+  const lab = labOf('oca');
+  lab.reseed(1);
+  expect(lab.start({}, 5).ask('normal').hard).toBe(0);
+});
