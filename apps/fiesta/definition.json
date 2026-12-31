@@ -1,0 +1,400 @@
+{
+  "collections": {
+    "resultados": {
+      "label": "%{c.results}",
+      "titleField": "nombre",
+      "order": "-fecha",
+      "fields": {
+        "juego": {
+          "type": "enum",
+          "label": "%{f.game}",
+          "values": [
+            "trivial",
+            "dibujar",
+            "cruzadas",
+            "impostor",
+            "claves"
+          ],
+          "valueLabels": {
+            "trivial": "%{g.trivial}",
+            "dibujar": "%{g.dibujar}",
+            "cruzadas": "%{g.cruzadas}",
+            "impostor": "%{g.impostor}",
+            "claves": "%{g.claves}"
+          },
+          "valueIcons": {
+            "trivial": "circle-question-mark",
+            "dibujar": "pencil",
+            "cruzadas": "a-large-small",
+            "impostor": "venetian-mask",
+            "claves": "key-round"
+          }
+        },
+        "persona": {
+          "type": "string",
+          "label": "%{f.person}",
+          "format": "person"
+        },
+        "nombre": {
+          "type": "string",
+          "label": "%{f.name}"
+        },
+        "ganada": {
+          "type": "boolean",
+          "label": "%{f.won}"
+        },
+        "empate": {
+          "type": "boolean",
+          "label": "%{f.drawn}"
+        },
+        "puntos": {
+          "type": "integer",
+          "label": "%{f.score}"
+        },
+        "jugadores": {
+          "type": "integer",
+          "label": "%{f.players}"
+        },
+        "fecha": {
+          "type": "datetime",
+          "label": "%{f.date}"
+        },
+        "sala": {
+          "type": "string",
+          "label": "%{f.room}",
+          "hidden": true
+        }
+      }
+    }
+  },
+  "views": [
+    {
+      "id": "jugar",
+      "type": "custom",
+      "label": "%{v.play}",
+      "icon": "play",
+      "module": "inicio",
+      "include": [
+        "nucleo",
+        "efectos",
+        "mesa-estilos",
+        "guia",
+        "maquinas",
+        "mesa",
+        "juego-trivial",
+        "juego-dibujar",
+        "juego-cruzadas",
+        "juego-impostor",
+        "juego-claves",
+        "guia-trivial",
+        "guia-dibujar",
+        "guia-cruzadas",
+        "guia-impostor",
+        "guia-claves"
+      ]
+    },
+    {
+      "id": "resultados",
+      "type": "table",
+      "label": "%{v.results}",
+      "icon": "trophy",
+      "collection": "resultados",
+      "columns": [
+        "fecha",
+        "juego",
+        "nombre",
+        "ganada",
+        "puntos"
+      ]
+    }
+  ],
+  "card": {
+    "kind": "count",
+    "collection": "resultados",
+    "label": "%{card}"
+  },
+  "roles": {
+    "jugador": {
+      "label": "%{roles.player}",
+      "description": "%{roles.player.hint}",
+      "icon": "gamepad-2",
+      "color": "amber",
+      "collections": {
+        "resultados": {
+          "read": "all"
+        }
+      },
+      "views": "*"
+    }
+  },
+  "rooms": {
+    "guests": true,
+    "games": [
+      {
+        "id": "trivial",
+        "name": "%{g.trivial}",
+        "description": "%{g.trivial.d}",
+        "icon": "circle-question-mark",
+        "module": "reglas-trivial",
+        "minPlayers": 2,
+        "maxPlayers": 8,
+        "turnSeconds": [
+          60,
+          30,
+          120,
+          0
+        ],
+        "spectators": true,
+        "bots": {
+          "engine": 1,
+          "module": "rival-trivial",
+          "levels": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "seats": 3
+        }
+      },
+      {
+        "id": "dibujar",
+        "name": "%{g.dibujar}",
+        "description": "%{g.dibujar.d}",
+        "icon": "pencil",
+        "module": "reglas-dibujar",
+        "minPlayers": 3,
+        "maxPlayers": 8,
+        "turnSeconds": [
+          60,
+          30,
+          120,
+          0
+        ],
+        "spectators": true
+      },
+      {
+        "id": "cruzadas",
+        "name": "%{g.cruzadas}",
+        "description": "%{g.cruzadas.d}",
+        "icon": "a-large-small",
+        "module": "reglas-cruzadas",
+        "minPlayers": 2,
+        "maxPlayers": 4,
+        "turnSeconds": [
+          60,
+          30,
+          120,
+          0
+        ],
+        "spectators": true,
+        "bots": {
+          "engine": 1,
+          "module": "rival-cruzadas",
+          "levels": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "seats": 2
+        }
+      },
+      {
+        "id": "impostor",
+        "name": "%{g.impostor}",
+        "description": "%{g.impostor.d}",
+        "icon": "venetian-mask",
+        "module": "reglas-impostor",
+        "minPlayers": 3,
+        "maxPlayers": 10,
+        "turnSeconds": [
+          60,
+          30,
+          120,
+          0
+        ],
+        "spectators": true
+      },
+      {
+        "id": "claves",
+        "name": "%{g.claves}",
+        "description": "%{g.claves.d}",
+        "icon": "key-round",
+        "module": "reglas-claves",
+        "minPlayers": 4,
+        "maxPlayers": 10,
+        "turnSeconds": [
+          60,
+          30,
+          120,
+          0
+        ],
+        "spectators": true
+      }
+    ],
+    "results": {
+      "collection": "resultados",
+      "fields": {
+        "game": "juego",
+        "person": "persona",
+        "name": "nombre",
+        "won": "ganada",
+        "drawn": "empate",
+        "score": "puntos",
+        "players": "jugadores",
+        "finishedAt": "fecha",
+        "room": "sala"
+      }
+    }
+  },
+  "agent": {
+    "description": "%{agent.description}",
+    "instructions": "Multiplayer games: trivial, dibujar, cruzadas, impostor, claves. People play in live rooms that this assistant cannot see, join or change.\nresultados holds one record per person and finished game: juego (game id), persona, nombre, ganada, empate, puntos, jugadores, fecha, sala. The server writes it: never create, change or delete it.\nA defeat has ganada and empate both false. Matches with guests are not recorded, so never treat the list as every game played.\npuntos means something different in each game: never add or compare points across games.\nWhen you explain rules, follow the most common Spanish rules and say that the options of the table can change them.\nfecha is epoch milliseconds. Speak to the person in their local time and language.",
+    "skills": [
+      {
+        "id": "ranking",
+        "label": "%{agent.skill.ranking.label}",
+        "prompt": "%{agent.skill.ranking.prompt}",
+        "icon": "trophy"
+      },
+      {
+        "id": "rules",
+        "label": "%{agent.skill.rules.label}",
+        "prompt": "%{agent.skill.rules.prompt}",
+        "icon": "book-open"
+      },
+      {
+        "id": "mine",
+        "label": "%{agent.skill.mine.label}",
+        "prompt": "%{agent.skill.mine.prompt}",
+        "icon": "clock"
+      }
+    ],
+    "tools": "read"
+  },
+  "code": [
+    {
+      "id": "nucleo",
+      "name": "nucleo",
+      "file": "shared:juegos/nucleo.js",
+      "strings": [
+        "shared:juegos/i18n"
+      ]
+    },
+    {
+      "id": "efectos",
+      "name": "efectos",
+      "file": "shared:juegos/efectos.js"
+    },
+    {
+      "id": "mesa-estilos",
+      "name": "mesa-estilos",
+      "file": "shared:juegos/mesa-estilos.js"
+    },
+    {
+      "id": "guia",
+      "name": "guia",
+      "file": "shared:juegos/guia.js",
+      "strings": "guia."
+    },
+    {
+      "id": "maquinas",
+      "name": "maquinas",
+      "file": "shared:juegos/maquinas.js"
+    },
+    {
+      "id": "mesa",
+      "name": "mesa",
+      "file": "shared:juegos/mesa.js"
+    },
+    {
+      "id": "juego-trivial",
+      "name": "juego-trivial",
+      "file": "code/juego-trivial.js"
+    },
+    {
+      "id": "guia-trivial",
+      "name": "guia-trivial",
+      "file": "code/guia-trivial.js"
+    },
+    {
+      "id": "reglas-trivial",
+      "name": "reglas-trivial",
+      "file": "code/reglas-trivial.js"
+    },
+    {
+      "id": "rival-trivial",
+      "name": "rival-trivial",
+      "file": "code/rival-trivial.js"
+    },
+    {
+      "id": "juego-dibujar",
+      "name": "juego-dibujar",
+      "file": "code/juego-dibujar.js"
+    },
+    {
+      "id": "guia-dibujar",
+      "name": "guia-dibujar",
+      "file": "code/guia-dibujar.js"
+    },
+    {
+      "id": "reglas-dibujar",
+      "name": "reglas-dibujar",
+      "file": "code/reglas-dibujar.js"
+    },
+    {
+      "id": "juego-cruzadas",
+      "name": "juego-cruzadas",
+      "file": "code/juego-cruzadas.js"
+    },
+    {
+      "id": "guia-cruzadas",
+      "name": "guia-cruzadas",
+      "file": "code/guia-cruzadas.js"
+    },
+    {
+      "id": "reglas-cruzadas",
+      "name": "reglas-cruzadas",
+      "file": "code/reglas-cruzadas.js"
+    },
+    {
+      "id": "rival-cruzadas",
+      "name": "rival-cruzadas",
+      "file": "code/rival-cruzadas.js"
+    },
+    {
+      "id": "juego-impostor",
+      "name": "juego-impostor",
+      "file": "code/juego-impostor.js"
+    },
+    {
+      "id": "guia-impostor",
+      "name": "guia-impostor",
+      "file": "code/guia-impostor.js"
+    },
+    {
+      "id": "reglas-impostor",
+      "name": "reglas-impostor",
+      "file": "code/reglas-impostor.js"
+    },
+    {
+      "id": "juego-claves",
+      "name": "juego-claves",
+      "file": "code/juego-claves.js"
+    },
+    {
+      "id": "guia-claves",
+      "name": "guia-claves",
+      "file": "code/guia-claves.js"
+    },
+    {
+      "id": "reglas-claves",
+      "name": "reglas-claves",
+      "file": "code/reglas-claves.js"
+    },
+    {
+      "id": "inicio",
+      "name": "inicio",
+      "file": "code/inicio.js"
+    }
+  ]
+}

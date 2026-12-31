@@ -1,0 +1,16 @@
+{
+  "id": "masmesa",
+  "release": "1.0.0",
+  "minTrebello": "0.40.0",
+  "sdk": "1.13",
+  "type": "custom",
+  "icon": "dices",
+  "color": "amber",
+  "category": "organize",
+  "tags": [
+    "juegos",
+    "tablero",
+    "dados",
+    "multijugador"
+  ]
+}

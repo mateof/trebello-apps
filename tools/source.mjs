@@ -49,7 +49,10 @@ export function loadApp(id, root = 'apps') {
   };
 }
 
-export function modulePath(entry, file) {
+export const LOCALE_SLOT = '{locale}';
+
+export function modulePath(entry, named, locale = entry.locales?.[0] ?? LOCALES[0]) {
+  const file = named.replaceAll(LOCALE_SLOT, locale);
   if (!file.startsWith(SHARED_PREFIX)) return join(entry.dir, file);
   const inside = normalize(file.slice(SHARED_PREFIX.length));
   if (inside.startsWith('..') || inside.startsWith('/')) throw new Error(`${file} leaves the shared folder`);
@@ -69,7 +72,7 @@ export function uiTexts(entry, module, locale) {
 }
 
 export function moduleSource(entry, module, locale) {
-  const text = readFileSync(modulePath(entry, module.file), 'utf8');
+  const text = readFileSync(modulePath(entry, module.file, locale), 'utf8');
   const body = SHORT_INDENT.has(entry.id) ? sangradoCorto(text) : text;
   if (!module.strings) return body;
   const texts = JSON.stringify(uiTexts(entry, module, locale));
@@ -79,7 +82,7 @@ export function moduleSource(entry, module, locale) {
 export function sharedPaths(entry) {
   const used = new Set();
   for (const module of entry.definition.code ?? []) {
-    if (module.file?.startsWith(SHARED_PREFIX)) used.add(modulePath(entry, module.file));
+    if (module.file?.startsWith(SHARED_PREFIX)) for (const locale of module.file.includes(LOCALE_SLOT) ? entry.locales : [undefined]) used.add(modulePath(entry, module.file, locale));
     for (const folder of Array.isArray(module.strings) ? module.strings : []) used.add(modulePath(entry, folder));
   }
   return [...used].sort();

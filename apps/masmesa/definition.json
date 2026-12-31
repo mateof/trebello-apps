@@ -1,0 +1,607 @@
+{
+  "collections": {
+    "resultados": {
+      "label": "%{c.results}",
+      "titleField": "nombre",
+      "order": "-fecha",
+      "fields": {
+        "juego": {
+          "type": "enum",
+          "label": "%{f.game}",
+          "values": [
+            "numeros",
+            "generala",
+            "diezmil",
+            "mancala",
+            "chinas",
+            "gomoku",
+            "hex",
+            "go"
+          ],
+          "valueLabels": {
+            "numeros": "%{g.numeros}",
+            "generala": "%{g.generala}",
+            "diezmil": "%{g.diezmil}",
+            "mancala": "%{g.mancala}",
+            "chinas": "%{g.chinas}",
+            "gomoku": "%{g.gomoku}",
+            "hex": "%{g.hex}",
+            "go": "%{g.go}"
+          },
+          "valueIcons": {
+            "numeros": "grid-3x3",
+            "generala": "dices",
+            "diezmil": "dices",
+            "mancala": "circle-dot",
+            "chinas": "star",
+            "gomoku": "grid-3x3",
+            "hex": "hexagon",
+            "go": "circle"
+          }
+        },
+        "persona": {
+          "type": "string",
+          "label": "%{f.person}",
+          "format": "person"
+        },
+        "nombre": {
+          "type": "string",
+          "label": "%{f.name}"
+        },
+        "ganada": {
+          "type": "boolean",
+          "label": "%{f.won}"
+        },
+        "empate": {
+          "type": "boolean",
+          "label": "%{f.drawn}"
+        },
+        "puntos": {
+          "type": "integer",
+          "label": "%{f.score}"
+        },
+        "jugadores": {
+          "type": "integer",
+          "label": "%{f.players}"
+        },
+        "fecha": {
+          "type": "datetime",
+          "label": "%{f.date}"
+        },
+        "sala": {
+          "type": "string",
+          "label": "%{f.room}",
+          "hidden": true
+        }
+      }
+    }
+  },
+  "views": [
+    {
+      "id": "jugar",
+      "type": "custom",
+      "label": "%{v.play}",
+      "icon": "play",
+      "module": "inicio",
+      "include": [
+        "nucleo",
+        "efectos",
+        "mesa-estilos",
+        "guia",
+        "maquinas",
+        "mesa",
+        "juego-numeros",
+        "juego-generala",
+        "juego-diezmil",
+        "juego-mancala",
+        "juego-chinas",
+        "juego-gomoku",
+        "juego-hex",
+        "juego-go",
+        "guia-numeros",
+        "guia-generala",
+        "guia-diezmil",
+        "guia-mancala",
+        "guia-chinas",
+        "guia-gomoku",
+        "guia-hex",
+        "guia-go"
+      ]
+    },
+    {
+      "id": "resultados",
+      "type": "table",
+      "label": "%{v.results}",
+      "icon": "trophy",
+      "collection": "resultados",
+      "columns": [
+        "fecha",
+        "juego",
+        "nombre",
+        "ganada",
+        "puntos"
+      ]
+    }
+  ],
+  "card": {
+    "kind": "count",
+    "collection": "resultados",
+    "label": "%{card}"
+  },
+  "roles": {
+    "jugador": {
+      "label": "%{roles.player}",
+      "description": "%{roles.player.hint}",
+      "icon": "gamepad-2",
+      "color": "amber",
+      "collections": {
+        "resultados": {
+          "read": "all"
+        }
+      },
+      "views": "*"
+    }
+  },
+  "rooms": {
+    "guests": true,
+    "games": [
+      {
+        "id": "numeros",
+        "name": "%{g.numeros}",
+        "description": "%{g.numeros.d}",
+        "icon": "grid-3x3",
+        "module": "reglas-numeros",
+        "minPlayers": 2,
+        "maxPlayers": 4,
+        "turnSeconds": [
+          60,
+          30,
+          120,
+          0
+        ],
+        "spectators": true,
+        "bots": {
+          "engine": 1,
+          "module": "rival-numeros",
+          "levels": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "seats": 4
+        }
+      },
+      {
+        "id": "generala",
+        "name": "%{g.generala}",
+        "description": "%{g.generala.d}",
+        "icon": "dices",
+        "module": "reglas-generala",
+        "minPlayers": 2,
+        "maxPlayers": 6,
+        "turnSeconds": [
+          60,
+          30,
+          120,
+          0
+        ],
+        "spectators": true,
+        "bots": {
+          "engine": 1,
+          "module": "rival-generala",
+          "levels": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "seats": 2
+        }
+      },
+      {
+        "id": "diezmil",
+        "name": "%{g.diezmil}",
+        "description": "%{g.diezmil.d}",
+        "icon": "dices",
+        "module": "reglas-diezmil",
+        "minPlayers": 2,
+        "maxPlayers": 8,
+        "turnSeconds": [
+          60,
+          30,
+          120,
+          0
+        ],
+        "spectators": true,
+        "bots": {
+          "engine": 1,
+          "module": "rival-diezmil",
+          "levels": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "seats": 2
+        }
+      },
+      {
+        "id": "mancala",
+        "name": "%{g.mancala}",
+        "description": "%{g.mancala.d}",
+        "icon": "circle-dot",
+        "module": "reglas-mancala",
+        "minPlayers": 2,
+        "maxPlayers": 2,
+        "turnSeconds": [
+          60,
+          30,
+          120,
+          0
+        ],
+        "spectators": true,
+        "bots": {
+          "engine": 1,
+          "module": "rival-mancala",
+          "levels": [
+            "easy",
+            "normal",
+            "hard",
+            "expert"
+          ],
+          "seats": 2
+        }
+      },
+      {
+        "id": "chinas",
+        "name": "%{g.chinas}",
+        "description": "%{g.chinas.d}",
+        "icon": "star",
+        "module": "reglas-chinas",
+        "minPlayers": 2,
+        "maxPlayers": 6,
+        "players": [
+          2,
+          3,
+          4,
+          6
+        ],
+        "turnSeconds": [
+          60,
+          30,
+          120,
+          0
+        ],
+        "spectators": true,
+        "bots": {
+          "engine": 1,
+          "module": "rival-chinas",
+          "levels": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "seats": 2
+        }
+      },
+      {
+        "id": "gomoku",
+        "name": "%{g.gomoku}",
+        "description": "%{g.gomoku.d}",
+        "icon": "grid-3x3",
+        "module": "reglas-gomoku",
+        "minPlayers": 2,
+        "maxPlayers": 2,
+        "turnSeconds": [
+          60,
+          30,
+          120,
+          0
+        ],
+        "spectators": true,
+        "bots": {
+          "engine": 1,
+          "module": "rival-gomoku",
+          "levels": [
+            "easy",
+            "normal",
+            "hard",
+            "expert"
+          ],
+          "seats": 2
+        }
+      },
+      {
+        "id": "hex",
+        "name": "%{g.hex}",
+        "description": "%{g.hex.d}",
+        "icon": "hexagon",
+        "module": "reglas-hex",
+        "minPlayers": 2,
+        "maxPlayers": 2,
+        "turnSeconds": [
+          60,
+          30,
+          120,
+          0
+        ],
+        "spectators": true,
+        "bots": {
+          "engine": 1,
+          "module": "rival-hex",
+          "levels": [
+            "easy",
+            "normal",
+            "hard",
+            "expert"
+          ],
+          "seats": 2
+        }
+      },
+      {
+        "id": "go",
+        "name": "%{g.go}",
+        "description": "%{g.go.d}",
+        "icon": "circle",
+        "module": "reglas-go",
+        "minPlayers": 2,
+        "maxPlayers": 2,
+        "turnSeconds": [
+          60,
+          30,
+          120,
+          0
+        ],
+        "spectators": true,
+        "bots": {
+          "engine": 1,
+          "module": "rival-go",
+          "levels": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "seats": 2
+        }
+      }
+    ],
+    "results": {
+      "collection": "resultados",
+      "fields": {
+        "game": "juego",
+        "person": "persona",
+        "name": "nombre",
+        "won": "ganada",
+        "drawn": "empate",
+        "score": "puntos",
+        "players": "jugadores",
+        "finishedAt": "fecha",
+        "room": "sala"
+      }
+    }
+  },
+  "agent": {
+    "description": "%{agent.description}",
+    "instructions": "Multiplayer games: numeros, generala, diezmil, mancala, chinas, gomoku, hex, go. People play in live rooms that this assistant cannot see, join or change.\nresultados holds one record per person and finished game: juego (game id), persona, nombre, ganada, empate, puntos, jugadores, fecha, sala. The server writes it: never create, change or delete it.\nA defeat has ganada and empate both false. Matches with guests are not recorded, so never treat the list as every game played.\npuntos means something different in each game: never add or compare points across games.\nWhen you explain rules, follow the most common Spanish rules and say that the options of the table can change them.\nfecha is epoch milliseconds. Speak to the person in their local time and language.",
+    "skills": [
+      {
+        "id": "ranking",
+        "label": "%{agent.skill.ranking.label}",
+        "prompt": "%{agent.skill.ranking.prompt}",
+        "icon": "trophy"
+      },
+      {
+        "id": "rules",
+        "label": "%{agent.skill.rules.label}",
+        "prompt": "%{agent.skill.rules.prompt}",
+        "icon": "book-open"
+      },
+      {
+        "id": "mine",
+        "label": "%{agent.skill.mine.label}",
+        "prompt": "%{agent.skill.mine.prompt}",
+        "icon": "clock"
+      }
+    ],
+    "tools": "read"
+  },
+  "code": [
+    {
+      "id": "nucleo",
+      "name": "nucleo",
+      "file": "shared:juegos/nucleo.js",
+      "strings": [
+        "shared:juegos/i18n"
+      ]
+    },
+    {
+      "id": "efectos",
+      "name": "efectos",
+      "file": "shared:juegos/efectos.js"
+    },
+    {
+      "id": "mesa-estilos",
+      "name": "mesa-estilos",
+      "file": "shared:juegos/mesa-estilos.js"
+    },
+    {
+      "id": "guia",
+      "name": "guia",
+      "file": "shared:juegos/guia.js",
+      "strings": "guia."
+    },
+    {
+      "id": "maquinas",
+      "name": "maquinas",
+      "file": "shared:juegos/maquinas.js"
+    },
+    {
+      "id": "mesa",
+      "name": "mesa",
+      "file": "shared:juegos/mesa.js"
+    },
+    {
+      "id": "juego-numeros",
+      "name": "juego-numeros",
+      "file": "code/juego-numeros.js"
+    },
+    {
+      "id": "guia-numeros",
+      "name": "guia-numeros",
+      "file": "code/guia-numeros.js"
+    },
+    {
+      "id": "reglas-numeros",
+      "name": "reglas-numeros",
+      "file": "code/reglas-numeros.js"
+    },
+    {
+      "id": "rival-numeros",
+      "name": "rival-numeros",
+      "file": "code/rival-numeros.js"
+    },
+    {
+      "id": "juego-generala",
+      "name": "juego-generala",
+      "file": "code/juego-generala.js"
+    },
+    {
+      "id": "guia-generala",
+      "name": "guia-generala",
+      "file": "code/guia-generala.js"
+    },
+    {
+      "id": "reglas-generala",
+      "name": "reglas-generala",
+      "file": "code/reglas-generala.js"
+    },
+    {
+      "id": "rival-generala",
+      "name": "rival-generala",
+      "file": "code/rival-generala.js"
+    },
+    {
+      "id": "juego-diezmil",
+      "name": "juego-diezmil",
+      "file": "code/juego-diezmil.js"
+    },
+    {
+      "id": "guia-diezmil",
+      "name": "guia-diezmil",
+      "file": "code/guia-diezmil.js"
+    },
+    {
+      "id": "reglas-diezmil",
+      "name": "reglas-diezmil",
+      "file": "code/reglas-diezmil.js"
+    },
+    {
+      "id": "rival-diezmil",
+      "name": "rival-diezmil",
+      "file": "code/rival-diezmil.js"
+    },
+    {
+      "id": "juego-mancala",
+      "name": "juego-mancala",
+      "file": "code/juego-mancala.js"
+    },
+    {
+      "id": "guia-mancala",
+      "name": "guia-mancala",
+      "file": "code/guia-mancala.js"
+    },
+    {
+      "id": "reglas-mancala",
+      "name": "reglas-mancala",
+      "file": "code/reglas-mancala.js"
+    },
+    {
+      "id": "rival-mancala",
+      "name": "rival-mancala",
+      "file": "code/rival-mancala.js"
+    },
+    {
+      "id": "juego-chinas",
+      "name": "juego-chinas",
+      "file": "code/juego-chinas.js"
+    },
+    {
+      "id": "guia-chinas",
+      "name": "guia-chinas",
+      "file": "code/guia-chinas.js"
+    },
+    {
+      "id": "reglas-chinas",
+      "name": "reglas-chinas",
+      "file": "code/reglas-chinas.js"
+    },
+    {
+      "id": "rival-chinas",
+      "name": "rival-chinas",
+      "file": "code/rival-chinas.js"
+    },
+    {
+      "id": "juego-gomoku",
+      "name": "juego-gomoku",
+      "file": "code/juego-gomoku.js"
+    },
+    {
+      "id": "guia-gomoku",
+      "name": "guia-gomoku",
+      "file": "code/guia-gomoku.js"
+    },
+    {
+      "id": "reglas-gomoku",
+      "name": "reglas-gomoku",
+      "file": "code/reglas-gomoku.js"
+    },
+    {
+      "id": "rival-gomoku",
+      "name": "rival-gomoku",
+      "file": "code/rival-gomoku.js"
+    },
+    {
+      "id": "juego-hex",
+      "name": "juego-hex",
+      "file": "code/juego-hex.js"
+    },
+    {
+      "id": "guia-hex",
+      "name": "guia-hex",
+      "file": "code/guia-hex.js"
+    },
+    {
+      "id": "reglas-hex",
+      "name": "reglas-hex",
+      "file": "code/reglas-hex.js"
+    },
+    {
+      "id": "rival-hex",
+      "name": "rival-hex",
+      "file": "code/rival-hex.js"
+    },
+    {
+      "id": "juego-go",
+      "name": "juego-go",
+      "file": "code/juego-go.js"
+    },
+    {
+      "id": "guia-go",
+      "name": "guia-go",
+      "file": "code/guia-go.js"
+    },
+    {
+      "id": "reglas-go",
+      "name": "reglas-go",
+      "file": "code/reglas-go.js"
+    },
+    {
+      "id": "rival-go",
+      "name": "rival-go",
+      "file": "code/rival-go.js"
+    },
+    {
+      "id": "inicio",
+      "name": "inicio",
+      "file": "code/inicio.js"
+    }
+  ]
+}

@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { botsProblems } from './bots.mjs';
 import { imageInfo } from './images.mjs';
-import { APP_ID, appIds, CATEGORIES, COLORS, DEFINITION_BYTES, ICON, LOCALES, loadApp, MODULE_BYTES, MODULE_COUNT, modulePath, moduleSource, placeholders, readJson, SCREENSHOT_BYTES, SCREENSHOT_NAME, SCREENSHOTS_PER_LOCALE, screenshotsOf, SEMVER, sharedPaths, sharedTexts, TOTAL_CODE_BYTES, translate, uiTexts } from './source.mjs';
+import { APP_ID, appIds, CATEGORIES, COLORS, DEFINITION_BYTES, ICON, LOCALE_SLOT, LOCALES, loadApp, MODULE_BYTES, MODULE_COUNT, modulePath, moduleSource, placeholders, readJson, SCREENSHOT_BYTES, SCREENSHOT_NAME, SCREENSHOTS_PER_LOCALE, screenshotsOf, SEMVER, sharedPaths, sharedTexts, TOTAL_CODE_BYTES, translate, uiTexts } from './source.mjs';
 
 const args = process.argv.slice(2);
 const base = args.includes('--base') ? args[args.indexOf('--base') + 1] : null;
@@ -100,8 +100,10 @@ for (const id of appIds()) {
       fail(where, error.message);
       continue;
     }
-    if (!existsSync(path)) {
-      fail(where, `${module.file} does not exist`);
+    const paths = module.file.includes(LOCALE_SLOT) ? locales.map((locale) => modulePath(entry, module.file, locale)) : [path];
+    const missing = paths.filter((item) => !existsSync(item));
+    if (missing.length) {
+      fail(where, `${missing.join(', ')} does not exist`);
       continue;
     }
     if (Array.isArray(module.strings)) {
@@ -117,12 +119,12 @@ for (const id of appIds()) {
     total += size;
     if (size > MODULE_BYTES) fail(where, `${module.file} is ${size} bytes with its texts; a module takes ${MODULE_BYTES}. Split it and use include`);
     if (module.strings && !Object.keys(uiTexts(entry, module, locales[0])).length) fail(where, `${module.file} asks for strings but i18n has no ui texts`);
-    const source = readFileSync(path, 'utf8');
+    const source = paths.map((item) => readFileSync(item, 'utf8')).join('\n');
     if (/\beval\s*\(|new\s+Function\s*\(|\bimport\s*\(|fetch\s*\(|XMLHttpRequest|WebSocket/.test(source)) fail(where, `${module.file} uses eval, Function, import(), or a network API`);
   }
   for (const locale of locales) {
     let bytes = Buffer.byteLength(JSON.stringify(definition));
-    for (const module of definition.code ?? []) if (module.file && existsSync(modulePath(entry, module.file))) bytes += Buffer.byteLength(JSON.stringify(moduleSource(entry, module, locale)));
+    for (const module of definition.code ?? []) if (module.file && existsSync(modulePath(entry, module.file, locale))) bytes += Buffer.byteLength(JSON.stringify(moduleSource(entry, module, locale)));
     if (bytes > DEFINITION_BYTES) fail(where, `${locale}: the definition takes ${bytes} bytes with its code; the limit is ${DEFINITION_BYTES}`);
   }
   if (total > TOTAL_CODE_BYTES) fail(where, `code adds up to ${total} bytes; the limit is ${TOTAL_CODE_BYTES}`);

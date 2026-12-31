@@ -7,6 +7,9 @@ import { loadRules } from './harness/rules.mjs';
 
 const PENDING = {
   baraja: [],
+  fiesta: ['trivial', 'dibujar', 'cruzadas', 'impostor', 'claves'],
+  francesa: ['holdem', 'corazones', 'picas', 'continental', 'gin', 'ocholoco', 'mentiroso'],
+  masmesa: ['numeros', 'generala', 'diezmil', 'mancala', 'chinas', 'gomoku', 'hex', 'go'],
   tablero: [],
 };
 
@@ -16,8 +19,8 @@ function guidesOf(entry) {
   const nada = new Proxy({}, { get: () => () => null });
   const window = { matchMedia: () => ({ matches: false }) };
   const context = createContext({ window, Nucleo: nada, Efectos: nada, Baraja: nada });
-  const file = entry.definition.code.find(({ id }) => id === 'guias').file;
-  runInContext(`${readFileSync(modulePath(entry, GUIDE), 'utf8')}\n;\n${readFileSync(modulePath(entry, file), 'utf8')}\n;globalThis.guide = Guia;`, context);
+  const own = entry.definition.code.filter(({ id }) => /^guia(s$|-)/.test(id)).map(({ file }) => readFileSync(modulePath(entry, file), 'utf8'));
+  runInContext(`${[readFileSync(modulePath(entry, GUIDE), 'utf8'), ...own].join('\n;\n')}\n;globalThis.guide = Guia;`, context);
   return context.guide;
 }
 
@@ -29,8 +32,8 @@ const apps = appIds().map((id) => loadApp(id)).filter((entry) => entry.definitio
 const written = apps.flatMap((app) => app.games.filter(({ id }) => app.guide.de(id)).map((game) => ({ ...app, game })));
 
 test.describe('how to play guides', () => {
-  test('both game apps carry the guide in the three languages', () => {
-    expect(apps.map(({ id }) => id)).toEqual(['baraja', 'tablero']);
+  test('every game app carries the guide in the three languages', () => {
+    expect(apps.map(({ id }) => id)).toEqual(Object.keys(PENDING));
     for (const { entry } of apps) expect([...entry.locales].sort()).toEqual([...LOCALES].sort());
   });
 
