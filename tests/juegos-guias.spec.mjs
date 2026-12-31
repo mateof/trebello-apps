@@ -7,7 +7,7 @@ import { loadRules } from './harness/rules.mjs';
 
 const PENDING = {
   baraja: [],
-  fiesta: ['trivial', 'dibujar', 'cruzadas', 'impostor', 'claves'],
+  fiesta: ['trivial', 'dibujar', 'impostor', 'claves'],
   francesa: ['holdem', 'corazones', 'picas', 'continental', 'gin', 'ocholoco', 'mentiroso'],
   masmesa: ['numeros', 'generala', 'diezmil', 'mancala', 'chinas', 'gomoku', 'hex', 'go'],
   tablero: [],

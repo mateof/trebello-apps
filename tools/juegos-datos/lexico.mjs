@@ -139,7 +139,7 @@ function agrupar(familias, idioma) {
 const AVISO = {
   es: 'Derivado del diccionario es_ES de RLA-ES (https://github.com/sbosio/rla-es), copyright Santiago Bosio y colaboradores, con licencia MPL 1.1 o posterior (https://www.mozilla.org/MPL/1.1/). Cambios: formas sin tildes, filtradas y agrupadas por finales. El reparto entre vocabulario común y raro usa frases de Tatoeba (https://tatoeba.org), CC BY 2.0 FR.',
   gl: 'Derivado das táboas de conxugación e dos lemas galegos do Wiktionary en inglés (https://en.wiktionary.org), extraídos por kaikki.org, coa licenza CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). O reparto entre vocabulario común e raro usa FrequencyWords (https://github.com/hermitdave/FrequencyWords), CC BY-SA 4.0. Cambios: formas sen acentos, filtradas e agrupadas por finais.',
-  en: 'Derived from SCOWL 2020.12.07 (http://wordlist.aspell.net), copyright 2000-2018 Kevin Atkinson and others; the full notice is in licencias/SCOWL.txt. Changes: filtered and grouped by endings.',
+  en: 'Derived from SCOWL 2020.12.07 (http://wordlist.aspell.net), copyright 2000-2018 Kevin Atkinson and others; the full notice follows the rare words. Changes: filtered and grouped by endings.',
 };
 
 function comprimir(raices) {
@@ -184,7 +184,7 @@ for (const idioma of pedidos.length ? pedidos : ['es', 'gl', 'en']) {
   grupos.forEach((grupo, i) => {
     const texto = [...grupo].sort(([, a], [, b]) => b.size - a.size).map(([finales, raices]) => `= ${finales}\n${partir(comprimir(raices))}`).join('\n');
     const cabecera = i === 0 ? `var LexicoFichas = ${JSON.stringify(letras)};\n` : '';
-    writeFileSync(join(SALIDA, `lexico-${['comun', 'resto'][i]}.${idioma}.js`), `var LexicoAviso${['', 'Resto'][i]} = ${JSON.stringify(AVISO[idioma])};\n${cabecera}var Lexico${['Comun', 'Resto'][i]} = \`\n${texto}\n\`;\n`);
+    writeFileSync(join(SALIDA, `lexico-${['comun', 'resto'][i]}.${idioma}.js`), `var LexicoAviso${['', 'Resto'][i]} = ${JSON.stringify(i === 1 && idioma === 'en' ? readFileSync(join(SALIDA, '..', 'licencias', 'SCOWL.txt'), 'utf8') : AVISO[idioma])};\n${cabecera}var Lexico${['Comun', 'Resto'][i]} = \`\n${texto}\n\`;\n`);
     console.log(idioma, i, 'formas', palabras[i].size, 'finales', grupo.size, 'bytes', Buffer.byteLength(texto));
   });
   console.log(Object.entries(letras).map(([letra, [n, puntos]]) => `${letra}${n}/${puntos}`).join(' '));
