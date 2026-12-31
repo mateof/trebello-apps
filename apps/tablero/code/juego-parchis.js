@@ -443,7 +443,7 @@
           void fx.sacudir(tablero_, 8);
           void api.cinta(texto('parchis.g.come'), { ms: 420 });
           api.globo(evento.owner, texto('parchis.g.ay'), 1500);
-          decir(texto('parchis.n.come', { nombre: api.nombre(seat), otro: api.nombre(evento.owner) }), evento.owner === api.yo);
+          decir(texto(seat === api.yo ? 'parchis.n.come.tu' : evento.owner === api.yo ? 'parchis.n.come.mia' : 'parchis.n.come', { nombre: api.nombre(seat), otro: api.nombre(evento.owner) }), evento.owner === api.yo);
           await aCasa(evento.owner, evento.piece, evento.at);
         } else if (type === 'home') {
           const nodo = fichas.get(`${evento.owner}-${evento.piece}`);
@@ -458,7 +458,7 @@
           else await fx.pausa(500);
         } else if (type === 'pass') {
           api.globo(seat, texto('parchis.g.pasa'), 1400);
-          decir(texto('parchis.n.pasa', { nombre: api.nombre(seat) }));
+          decir(texto(seat === api.yo ? 'parchis.n.pasa.tu' : 'parchis.n.pasa', { nombre: api.nombre(seat) }));
           await fx.pausa(420);
         } else if (type === 'bonus-lost') {
           api.globo(seat, texto('parchis.g.perdida', { n: evento.value }), 1600);

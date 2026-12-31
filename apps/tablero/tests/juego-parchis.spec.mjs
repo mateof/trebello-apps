@@ -36,3 +36,31 @@ for (const tam of MEDIDAS) {
     await mesa.cabe();
   });
 }
+
+const anuncios = async (mesa) => {
+  await mesa.marco.locator('body').evaluate((body) => {
+    window.dichos = [];
+    new MutationObserver(() => window.dichos.push(body.textContent)).observe(body, { childList: true, characterData: true, subtree: true });
+  });
+  return (frase) => expect.poll(() => mesa.marco.locator('body').evaluate((_, buscada) => window.dichos.some((texto) => texto.includes(buscada)), frase)).toBe(true);
+};
+
+test('passing speaks to you instead of naming you in third person', async ({ abrir }) => {
+  const mesa = await abrir('parchis');
+  mesa.poner((estado) => turno(estado, [[-1, -1, -1, -1], [71, 1, 2, 3]]));
+  mesa.trucar([3]);
+  const dicho = await anuncios(mesa);
+  await mesa.boton('Tirar').tap();
+  await dicho('No puedes mover y pasas.');
+});
+
+test('capturing speaks to you instead of naming you in third person', async ({ abrir }) => {
+  const mesa = await abrir('parchis', { asientos: 4 });
+  mesa.poner((estado) => turno(estado, [[1, 6, 20, 30], [-1, -1, 71, 65], [-1, -1, 54, 10], [21, 60, 71, 71]]));
+  mesa.trucar([3]);
+  const dicho = await anuncios(mesa);
+  await mesa.boton('Tirar').tap();
+  await mesa.marco.locator('.pc-chip:has([data-tipo=come])').tap();
+  await mesa.marco.locator('.mz-acciones button').first().tap();
+  await dicho('Te comes una ficha de');
+});
