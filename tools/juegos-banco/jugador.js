@@ -66,7 +66,7 @@
         fns[tipo].add(fn);
         return () => fns[tipo].delete(fn);
       },
-      act: op('act'), ready: op('ready'), sit: op('sit'), configure: op('configure'), start: op('start'), kick: op('kick'), swap: (a, b) => llamar('swap', { id: foto.id, valor: [a, b] }), rematch: op('rematch'), react: op('react'), say: op('say'), leave: op('leave'),
+      act: op('act'), ready: op('ready'), sit: op('sit'), configure: op('configure'), bot: (seat, level, { name } = {}) => llamar('bot', { id: foto.id, valor: { seat, level, name } }), fill: op('fill'), start: op('start'), kick: op('kick'), swap: (a, b) => llamar('swap', { id: foto.id, valor: [a, b] }), rematch: op('rematch'), react: op('react'), say: op('say'), leave: op('leave'),
       close: () => salas.delete(foto.id),
     };
   }
@@ -85,7 +85,7 @@
 
   window.trebello = {
     version: 1,
-    sdk: { version: '1.11', features: [], has: (nombre) => nombre !== 'ui.overlay' || datos.get('plena') !== 'no' },
+    sdk: { version: '1.13', features: [], has: (nombre) => ({ 'ui.overlay': datos.get('plena'), 'rooms.bots': datos.get('maquinas') })[nombre] !== 'no' },
     root: document.getElementById('app'),
     context: {
       app: { name: arranque.nombre, icon: 'spade', color: 'green' },

@@ -8,6 +8,14 @@ const error = (code, detail) => Object.assign(new Error(code), { code, ...(detai
 const TOPE = 2 ** 31 - 1;
 const acotar = (ms) => Math.min(TOPE, Math.max(0, Number(ms) || 0));
 const PIEZAS = ['q', 'r', 'b', 'n'];
+const NOMBRES_MAQUINA = ['Bip', 'Clac', 'Zum', 'Tac', 'Pling', 'Chas', 'Runrún', 'Tilín', 'Plof', 'Cric', 'Zas', 'Boing', 'Toc'];
+const RITMOS = { calm: 2, normal: 1, fast: 0.4 };
+const CON_MAQUINAS = { app: 20, reserva: 5, persona: 3, enlace: 6 };
+const plano = (nombre) => nombre.normalize('NFKC').toLowerCase().replace(/\s/gu, '');
+const mismoNombre = (a, b) => plano(a) === plano(b);
+const esMaquina = (asiento) => Boolean(asiento?.maquina);
+const paraAsiento = (eventos, asiento) => eventos.filter((evento) => !evento.to || (asiento !== null && evento.to.includes(asiento))).map(({ to: _para, ...evento }) => evento);
+const conMaquinas = (sala) => sala.seats.some(esMaquina);
 
 function deJugada(jugada) {
   if (jugada.path && jugada.piece === undefined) return { type: 'move', path: jugada.path };
@@ -52,9 +60,9 @@ export function jugadaLegal(vista, azar) {
 const claveMiron = (sala, quien) => createHash('sha256').update(`${sala.id}|${quien}`).digest('base64url').slice(0, 10);
 
 export class Salas {
-  constructor({ juegos, reglas, avisar = () => {}, alTerminar = () => {}, semilla, ritmoBots = 900 }) {
+  constructor({ juegos, reglas, avisar = () => {}, alTerminar = () => {}, semilla, ritmoBots = 900, pensar = () => null }) {
     this.codigos = 0;
-    Object.assign(this, { juegos, reglas, avisar, alTerminar, semilla, ritmoBots, salas: new Map(), personas: new Map(), cerradas: [], serie: 0 });
+    Object.assign(this, { juegos, reglas, avisar, alTerminar, semilla, ritmoBots, pensar, salas: new Map(), personas: new Map(), cerradas: [], serie: 0 });
   }
 
   persona(id, datos = {}) {
@@ -90,7 +98,53 @@ export class Salas {
     if (!this.personas.get(quien).play) throw error('forbidden');
   }
 
-  crear(quien, { game, seats, options, turnSeconds, visibility = 'private' }) {
+  quienEs(asiento) {
+    return asiento.maquina ? { name: asiento.maquina.name, guest: false, connected: true } : this.personas.get(asiento.persona);
+  }
+
+  nivelDe(game, level) {
+    if (!this.juegos.find((uno) => uno.id === game).bots?.levels.includes(level)) throw error('invalid_options', 'level');
+    return level;
+  }
+
+  nombreLibre(sala) {
+    return NOMBRES_MAQUINA.find((name) => !sala.seats.some((asiento) => asiento && mismoNombre(this.quienEs(asiento).name, name))) ?? NOMBRES_MAQUINA[0];
+  }
+
+  ultimaMaquina(sala) {
+    return sala.seats.reduce((ultima, asiento, i) => (esMaquina(asiento) && (ultima < 0 || asiento.maquina.orden > sala.seats[ultima].maquina.orden) ? i : ultima), -1);
+  }
+
+  huecoPara(sala) {
+    const libre = sala.seats.indexOf(null);
+    return libre < 0 ? this.ultimaMaquina(sala) : libre;
+  }
+
+  sentarMaquina(sala, asiento, level, name, ademas = []) {
+    this.nivelDe(sala.game, level);
+    const otros = [...ademas, ...sala.seats.flatMap((uno, i) => (uno && i !== asiento ? [this.quienEs(uno).name] : []))];
+    if (name && otros.some((otro) => mismoNombre(otro, name))) throw error('name_taken');
+    const antes = sala.seats[asiento];
+    const ultima = this.ultimaMaquina(sala);
+    const maquina = antes ? { ...antes.maquina, level, name: name ?? antes.maquina.name } : { level, name: name ?? this.nombreLibre(sala), orden: ultima < 0 ? 1 : sala.seats[ultima].maquina.orden + 1 };
+    sala.seats[asiento] = { persona: null, maquina, ready: true, left: false };
+  }
+
+  renombrarMaquinas(sala) {
+    const personas = sala.seats.filter((asiento) => asiento?.persona).map((asiento) => this.quienEs(asiento).name);
+    for (const asiento of sala.seats) if (esMaquina(asiento) && personas.some((name) => mismoNombre(name, asiento.maquina.name))) asiento.maquina.name = this.nombreLibre(sala);
+  }
+
+  exigirCupo(sala, quien) {
+    if (!conMaquinas(sala)) return;
+    const { guest } = this.personas.get(quien);
+    const jugando = [...this.salas.values()].filter((una) => una !== sala && una.status === 'playing' && conMaquinas(una));
+    const delEnlace = jugando.filter((una) => this.personas.get(una.seats[una.host]?.persona)?.guest);
+    const suyas = jugando.filter((una) => this.asientoDe(una, quien) !== null);
+    if (jugando.length >= CON_MAQUINAS.app - (guest ? CON_MAQUINAS.reserva : 0) || suyas.length >= CON_MAQUINAS.persona || (guest && delEnlace.length >= CON_MAQUINAS.enlace)) throw error('too_many_bot_games');
+  }
+
+  crear(quien, { game, seats, options, turnSeconds, visibility = 'private', bots = [], pace = 'normal', start = false }) {
     this.exigirJugar(quien);
     const juego = this.juegos.find((uno) => uno.id === game);
     if (!juego || !this.reglas[game]) throw error('game_not_found');
@@ -107,6 +161,7 @@ export class Salas {
       host: 0,
       options: this.normalizar(game, options, total),
       turnSeconds: turnSeconds ?? juego.turnSeconds?.[0] ?? 0,
+      pace,
       seats: Array(total).fill(null),
       spectators: new Set(),
       seq: 0,
@@ -116,9 +171,18 @@ export class Salas {
       finishedAt: null,
       deadline: null,
     };
+    for (const { seat, level, name } of bots) {
+      if (seat >= total || sala.seats[seat]) throw error('invalid_options', 'seat');
+      this.sentarMaquina(sala, seat, level, name, [this.personas.get(quien).name]);
+    }
+    sala.host = sala.seats.indexOf(null);
+    if (sala.host < 0) throw error('invalid_options', 'seat');
+    this.sentar(sala, quien, sala.host);
+    if (start && sala.seats.includes(null)) throw error('not_enough_players');
+    if (start) this.exigirCupo(sala, quien);
     this.salas.set(sala.id, sala);
-    this.sentar(sala, quien, 0);
-    this.difundir(sala);
+    if (start) this.empezar(sala);
+    else this.difundir(sala);
     return sala;
   }
 
@@ -139,16 +203,17 @@ export class Salas {
   sentar(sala, quien, asiento) {
     const actual = this.asientoDe(sala, quien);
     if (actual === asiento) return;
-    if (sala.seats[asiento]) throw error('room_full');
+    if (sala.seats[asiento] && !(actual === null && esMaquina(sala.seats[asiento]) && !sala.seats.includes(null))) throw error('room_full');
     if (actual !== null) sala.seats[actual] = null;
     sala.spectators.delete(quien);
     sala.seats[asiento] = { persona: quien, ready: false, left: false };
+    this.renombrarMaquinas(sala);
     if (actual !== null && sala.host === actual) sala.host = asiento;
   }
 
   rapida(quien, { game, seats }) {
     this.exigirJugar(quien);
-    const libre = [...this.salas.values()].find((sala) => sala.game === game && sala.status === 'lobby' && sala.visibility === 'public' && sala.seats.includes(null) && (!seats || sala.seats.length === seats));
+    const libre = [...this.salas.values()].find((sala) => sala.game === game && sala.status === 'lobby' && sala.visibility === 'public' && this.huecoPara(sala) >= 0 && (!seats || sala.seats.length === seats));
     if (!libre) return Object.assign(this.crear(quien, { game, seats, visibility: 'public' }), { rapida: true });
     return this.unirse(quien, { id: libre.id });
   }
@@ -159,7 +224,7 @@ export class Salas {
     if (this.asientoDe(sala, quien) !== null || (spectate && this.mira(sala, quien))) return sala;
     if (sala.echadas?.has(quien)) throw error('forbidden');
     if (spectate ? !this.personas.get(quien).watch || !this.admiteMirones(sala) : !this.personas.get(quien).play) throw error('forbidden');
-    const hueco = sala.seats.indexOf(null);
+    const hueco = this.huecoPara(sala);
     if (spectate) sala.spectators.add(quien);
     else if (sala.status !== 'lobby' || hueco < 0) throw error('room_full');
     else this.sentar(sala, quien, hueco);
@@ -169,24 +234,31 @@ export class Salas {
   }
 
   arrancarSola(sala) {
-    if (sala.rapida && sala.status === 'lobby' && !sala.seats.includes(null)) this.empezar(sala);
+    if (sala.rapida && sala.status === 'lobby' && !sala.seats.includes(null) && !conMaquinas(sala)) this.empezar(sala);
   }
 
   empezar(sala) {
     if (sala.status === 'playing') throw error('already_started');
     if (sala.seats.includes(null)) throw error('not_enough_players');
+    this.exigirCupo(sala, sala.seats[sala.host]?.persona);
+    for (const asiento of sala.seats) if (esMaquina(asiento)) Object.assign(asiento.maquina, { oidos: [], memoria: null });
     sala.status = 'playing';
     sala.startedAt = Math.max(Date.now(), (sala.startedAt ?? 0) + 1);
     sala.finishedAt = null;
     sala.rematch = [];
     sala.mesa = new Table(this.reglas[sala.game], { seats: sala.seats.length, options: sala.options, now: sala.startedAt, ...(this.semilla ? { seed: this.semilla } : {}) });
-    sala.mesa.players = sala.seats.map((asiento, seat) => ({ seat, name: this.personas.get(asiento.persona).name }));
+    sala.mesa.players = sala.seats.map((asiento, seat) => ({ seat, name: this.quienEs(asiento).name }));
     this.trasJugada(sala);
+  }
+
+  oir(sala) {
+    for (const [i, asiento] of sala.seats.entries()) if (esMaquina(asiento)) asiento.maquina.oidos = [...(asiento.maquina.oidos ?? []), ...paraAsiento(sala.mesa.events, i)];
   }
 
   trasJugada(sala) {
     clearTimeout(sala.reloj);
     clearTimeout(sala.bot);
+    this.oir(sala);
     const fin = sala.mesa.result() ?? sala.forzado ?? null;
     if (fin) {
       Object.assign(sala, { status: 'finished', result: fin, finishedAt: Date.now(), deadline: null });
@@ -200,15 +272,15 @@ export class Salas {
     sala.deadline = plazo === null ? null : Date.now() + plazo;
     this.difundir(sala, sala.mesa.events);
     if (plazo !== null) sala.reloj = setTimeout(() => this.vencer(sala), acotar(plazo + 150));
-    const bots = sala.mesa.turn().filter((asiento) => this.personas.get(sala.seats[asiento].persona)?.bot);
-    if (bots.length) sala.bot = setTimeout(() => this.jugarBot(sala, bots[0]), acotar(this.ritmoBots));
+    const bots = sala.mesa.turn().filter((asiento) => esMaquina(sala.seats[asiento]) || this.personas.get(sala.seats[asiento].persona)?.bot);
+    if (bots.length) sala.bot = setTimeout(() => this.jugarBot(sala, bots[0]), acotar(this.ritmoBots * (esMaquina(sala.seats[bots[0]]) ? RITMOS[sala.pace] : 1)));
   }
 
   jugarBot(sala, asiento) {
     if (sala.status !== 'playing' || !sala.mesa.turn().includes(asiento)) return;
     sala.mesa.now = Date.now();
     this.azar ??= randomFrom(this.semilla ?? this.serie + 1);
-    const accion = jugadaLegal(sala.mesa.view(asiento), this.azar);
+    const accion = (esMaquina(sala.seats[asiento]) && this.pensar(sala, asiento)) || jugadaLegal(sala.mesa.view(asiento), this.azar);
     try {
       if (accion) sala.mesa.act(asiento, accion);
       else sala.mesa.timeout(asiento);
@@ -256,7 +328,8 @@ export class Salas {
   configurar(sala, quien, cambios) {
     if (this.asientoDe(sala, quien) !== sala.host) throw error('not_host');
     if (cambios.seats && cambios.seats !== sala.seats.length) {
-      if (sala.seats.filter(Boolean).length > cambios.seats) throw error('room_full');
+      if (sala.seats.filter((asiento) => asiento?.persona).length > cambios.seats) throw error('room_full');
+      while (sala.seats.filter(Boolean).length > cambios.seats) sala.seats[this.ultimaMaquina(sala)] = null;
       const anfitrion = sala.seats[sala.host];
       const nuevas = Array.from({ length: cambios.seats }, (_nada, i) => sala.seats[i] ?? null);
       for (const asiento of sala.seats.slice(cambios.seats)) if (asiento) nuevas[nuevas.indexOf(null)] = asiento;
@@ -266,7 +339,31 @@ export class Salas {
     if (cambios.options) sala.options = this.normalizar(sala.game, cambios.options, sala.seats.length);
     if (cambios.turnSeconds !== undefined) sala.turnSeconds = cambios.turnSeconds;
     if (cambios.visibility) sala.visibility = cambios.visibility;
-    for (const [i, asiento] of sala.seats.entries()) if (asiento && i !== sala.host) asiento.ready = Boolean(this.personas.get(asiento.persona).bot);
+    if (cambios.pace) sala.pace = cambios.pace;
+    const cambiaElJuego = ['options', 'seats', 'turnSeconds'].some((clave) => cambios[clave] !== undefined);
+    if (cambiaElJuego) for (const [i, asiento] of sala.seats.entries()) if (asiento?.persona && i !== sala.host) asiento.ready = Boolean(this.personas.get(asiento.persona).bot);
+    this.difundir(sala);
+  }
+
+  maquina(sala, quien, { seat, level, name }) {
+    this.exigirAnfitrion(sala, quien);
+    if (sala.status === 'playing') throw error('already_started');
+    if (seat >= sala.seats.length) throw error('invalid_options', 'seat');
+    const actual = sala.seats[seat];
+    if (actual?.persona) throw error('room_full');
+    if (sala.status === 'finished' && (!actual || level === null)) throw error('already_started');
+    if (level === null && !actual) throw error('empty_seat');
+    if (level === null) sala.seats[seat] = null;
+    else this.sentarMaquina(sala, seat, level, name);
+    this.difundir(sala);
+  }
+
+  completar(sala, quien, level) {
+    this.exigirAnfitrion(sala, quien);
+    if (sala.status !== 'lobby') throw error('already_started');
+    this.nivelDe(sala.game, level);
+    if (!sala.seats.includes(null)) return;
+    while (sala.seats.includes(null)) this.sentarMaquina(sala, sala.seats.indexOf(null), level);
     this.difundir(sala);
   }
 
@@ -275,15 +372,15 @@ export class Salas {
     if (asiento === null) throw error('not_member');
     if (sala.status !== 'finished') throw error('not_finished');
     sala.rematch = [...new Set([...sala.rematch, asiento])];
-    if (sala.seats.some((uno, i) => !uno.left && !sala.rematch.includes(i))) return this.difundir(sala);
+    if (sala.seats.some((uno, i) => uno.persona && !uno.left && !sala.rematch.includes(i))) return this.difundir(sala);
     sala.forzado = null;
     if (sala.seats.every((uno) => !uno.left)) return this.empezar(sala);
     clearTimeout(sala.bot);
     const anfitrion = sala.seats[sala.host]?.persona;
-    sala.seats = sala.seats.map((uno) => (uno.left ? null : { ...uno, ready: Boolean(this.personas.get(uno.persona).bot) }));
+    sala.seats = sala.seats.map((uno) => (uno.left ? null : { ...uno, ready: esMaquina(uno) || Boolean(this.personas.get(uno.persona).bot) }));
     Object.assign(sala, { status: 'lobby', mesa: null, result: null, rematch: [], deadline: null, startedAt: null, finishedAt: null });
     sala.host = Math.max(this.asientoDe(sala, anfitrion) ?? -1, -1);
-    if (sala.host < 0) sala.host = sala.seats.findIndex(Boolean);
+    if (sala.host < 0) sala.host = sala.seats.findIndex((uno) => uno?.persona);
     return this.difundir(sala);
   }
 
@@ -304,11 +401,12 @@ export class Salas {
       if (!sala.seats[objetivo]) throw error('empty_seat');
       echada = sala.seats[objetivo].persona;
       sala.seats[objetivo] = null;
+      if (!echada) return this.difundir(sala);
     }
     sala.code = this.codigoNuevo();
     sala.echadas = new Set([...(sala.echadas ?? []), echada]);
     this.avisar(echada, { tipo: 'closed', sala: sala.id, motivo: 'kicked' });
-    this.difundir(sala);
+    return this.difundir(sala);
   }
 
   cambiarSillas(sala, quien, a, b) {
@@ -317,7 +415,7 @@ export class Salas {
     if (![a, b].every((i) => Number.isInteger(i) && i >= 0 && i < sala.seats.length)) throw error('invalid_options', 'seat');
     if (a === b || (!sala.seats[a] && !sala.seats[b])) return;
     const anfitrion = sala.seats[sala.host];
-    const movida = (asiento) => asiento && Object.assign(asiento, { ready: false });
+    const movida = (asiento) => asiento && Object.assign(asiento, { ready: esMaquina(asiento) });
     [sala.seats[a], sala.seats[b]] = [movida(sala.seats[b]), movida(sala.seats[a])];
     sala.host = sala.seats.indexOf(anfitrion);
     this.difundir(sala);
@@ -329,11 +427,12 @@ export class Salas {
     if (asiento === null) return this.difundir(sala);
     if (sala.status === 'lobby') {
       sala.seats[asiento] = null;
-      const siguiente = sala.seats.findIndex(Boolean);
+      const siguiente = sala.seats.findIndex((uno) => uno?.persona);
       if (siguiente < 0) this.salas.delete(sala.id);
       else if (sala.host === asiento) sala.host = siguiente;
       return this.difundir(sala);
     }
+    if (conMaquinas(sala) && !sala.seats.some((uno) => uno?.persona && uno.persona !== quien && !uno.left)) return this.clausurar(sala, 'left');
     sala.seats[asiento].left = true;
     if (sala.status !== 'playing') return this.difundir(sala);
     if (!sala.mesa.leave(asiento)) sala.forzado = { winners: sala.seats.flatMap((_uno, i) => (i === asiento ? [] : [i])), draw: false, scores: null, reason: 'left' };
@@ -351,14 +450,14 @@ export class Salas {
   }
 
   miembros(sala) {
-    return [...sala.seats.filter((asiento) => asiento && !asiento.left).map((asiento) => asiento.persona), ...sala.spectators];
+    return [...sala.seats.filter((asiento) => asiento?.persona && !asiento.left).map((asiento) => asiento.persona), ...sala.spectators];
   }
 
   difundir(sala, events = []) {
     sala.seq += 1;
     for (const quien of this.miembros(sala)) {
       const me = this.asientoDe(sala, quien);
-      this.avisar(quien, { tipo: 'update', sala: sala.id, foto: this.foto(sala, quien), eventos: events.filter((evento) => !evento.to || (me !== null && evento.to.includes(me))).map(({ to: _para, ...evento }) => evento) });
+      this.avisar(quien, { tipo: 'update', sala: sala.id, foto: this.foto(sala, quien), eventos: paraAsiento(events, me) });
     }
     this.avisar(null, { tipo: 'rooms' });
   }
@@ -371,8 +470,8 @@ export class Salas {
   asientos(sala) {
     return sala.seats.map((asiento) => {
       if (!asiento) return null;
-      const { name, guest, connected } = this.personas.get(asiento.persona);
-      return { name, initials: iniciales(name), guest, connected, ready: asiento.ready, left: asiento.left };
+      const { name, guest, connected } = this.quienEs(asiento);
+      return { name, initials: iniciales(name), guest, connected, ready: asiento.ready, left: asiento.left, bot: asiento.maquina ? { level: asiento.maquina.level } : null };
     });
   }
 
@@ -385,7 +484,7 @@ export class Salas {
 
   foto(sala, quien) {
     const me = this.asientoDe(sala, quien);
-    return JSON.parse(JSON.stringify({ id: sala.id, game: sala.game, code: sala.code, status: sala.status, visibility: sala.visibility, host: sala.host, me, options: sala.options, turnSeconds: sala.turnSeconds, seats: this.asientos(sala), spectators: sala.spectators.size, ...(me !== null && me === sala.host ? { watchers: this.mirones(sala) } : {}), seq: sala.seq, view: sala.mesa?.view(me) ?? null, turn: sala.status === 'playing' ? sala.mesa.turn() : [], deadline: sala.deadline, serverNow: Date.now(), result: sala.status === 'finished' ? sala.result : null, rematch: sala.rematch, createdAt: sala.createdAt, startedAt: sala.startedAt, finishedAt: sala.finishedAt }));
+    return JSON.parse(JSON.stringify({ id: sala.id, game: sala.game, code: sala.code, status: sala.status, visibility: sala.visibility, host: sala.host, me, options: sala.options, turnSeconds: sala.turnSeconds, pace: sala.pace, counts: sala.seats.every((asiento) => !asiento || (asiento.persona && !this.personas.get(asiento.persona).guest)), seats: this.asientos(sala), spectators: sala.spectators.size, ...(me !== null && me === sala.host ? { watchers: this.mirones(sala) } : {}), seq: sala.seq, view: sala.mesa?.view(me) ?? null, turn: sala.status === 'playing' ? sala.mesa.turn() : [], deadline: sala.deadline, serverNow: Date.now(), result: sala.status === 'finished' ? sala.result : null, rematch: sala.rematch, createdAt: sala.createdAt, startedAt: sala.startedAt, finishedAt: sala.finishedAt }));
   }
 
   lista(quien, { game, scope } = {}) {
@@ -395,9 +494,9 @@ export class Salas {
         const mine = this.esMiembro(sala, quien);
         const { play, watch } = this.personas.get(quien);
         const libre = !mine && !sala.echadas?.has(quien);
-        const canJoin = libre && play && sala.status === 'lobby' && sala.seats.includes(null);
+        const canJoin = libre && play && sala.status === 'lobby' && this.huecoPara(sala) >= 0;
         const canWatch = libre && watch && this.admiteMirones(sala) && sala.status !== 'finished' && sala.spectators.size < 50;
-        return { id: sala.id, game: sala.game, status: sala.status, visibility: sala.visibility, seats: this.asientos(sala).map((asiento) => asiento && { name: asiento.name, initials: asiento.initials, guest: asiento.guest }), spectators: sala.spectators.size, options: sala.options, turnSeconds: sala.turnSeconds, createdAt: sala.createdAt, mine, canJoin, canWatch };
+        return { id: sala.id, game: sala.game, status: sala.status, visibility: sala.visibility, seats: this.asientos(sala).map((asiento) => asiento && { name: asiento.name, initials: asiento.initials, guest: asiento.guest, bot: asiento.bot }), spectators: sala.spectators.size, options: sala.options, turnSeconds: sala.turnSeconds, createdAt: sala.createdAt, mine, canJoin, canWatch };
       })
       .filter((sala) => {
         if (scope === 'mine') return sala.mine;
