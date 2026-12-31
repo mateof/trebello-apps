@@ -34,8 +34,22 @@ jobs:
         run: npm ci
       - name: Test the rules and the rivals
         run: npm run test:reglas
+  tournaments:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [tablero, baraja]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install the test tools
+        run: npm ci
       - name: Play the short tournaments
-        run: npm run juegos:torneo -- --corto
+        run: npm run juegos:torneo -- --app ${{ matrix.app }} --corto
   apps:
     runs-on: ubuntu-latest
     timeout-minutes: 30
