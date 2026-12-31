@@ -90,6 +90,9 @@
         "guia",
         "maquinas",
         "mesa",
+        "duelo",
+        "dados",
+        "casillas",
         "juego-numeros",
         "juego-generala",
         "juego-diezmil",
@@ -151,6 +154,9 @@
         "description": "%{g.numeros.d}",
         "icon": "grid-3x3",
         "module": "reglas-numeros",
+        "include": [
+          "reglas-comun"
+        ],
         "minPlayers": 2,
         "maxPlayers": 4,
         "turnSeconds": [
@@ -177,6 +183,9 @@
         "description": "%{g.generala.d}",
         "icon": "dices",
         "module": "reglas-generala",
+        "include": [
+          "reglas-comun"
+        ],
         "minPlayers": 2,
         "maxPlayers": 6,
         "turnSeconds": [
@@ -203,6 +212,9 @@
         "description": "%{g.diezmil.d}",
         "icon": "dices",
         "module": "reglas-diezmil",
+        "include": [
+          "reglas-comun"
+        ],
         "minPlayers": 2,
         "maxPlayers": 8,
         "turnSeconds": [
@@ -217,7 +229,6 @@
           "module": "rival-diezmil",
           "levels": [
             "easy",
-            "normal",
             "hard"
           ],
           "seats": 2
@@ -229,18 +240,24 @@
         "description": "%{g.mancala.d}",
         "icon": "circle-dot",
         "module": "reglas-mancala",
+        "include": [
+          "reglas-comun"
+        ],
         "minPlayers": 2,
         "maxPlayers": 2,
         "turnSeconds": [
-          60,
+          0,
           30,
-          120,
-          0
+          60,
+          120
         ],
         "spectators": true,
         "bots": {
           "engine": 1,
           "module": "rival-mancala",
+          "include": [
+            "rival-comun"
+          ],
           "levels": [
             "easy",
             "normal",
@@ -256,6 +273,9 @@
         "description": "%{g.chinas.d}",
         "icon": "star",
         "module": "reglas-chinas",
+        "include": [
+          "reglas-comun"
+        ],
         "minPlayers": 2,
         "maxPlayers": 6,
         "players": [
@@ -274,6 +294,9 @@
         "bots": {
           "engine": 1,
           "module": "rival-chinas",
+          "include": [
+            "rival-comun"
+          ],
           "levels": [
             "easy",
             "normal",
@@ -288,18 +311,24 @@
         "description": "%{g.gomoku.d}",
         "icon": "grid-3x3",
         "module": "reglas-gomoku",
+        "include": [
+          "reglas-comun"
+        ],
         "minPlayers": 2,
         "maxPlayers": 2,
         "turnSeconds": [
-          60,
+          0,
           30,
-          120,
-          0
+          60,
+          120
         ],
         "spectators": true,
         "bots": {
           "engine": 1,
           "module": "rival-gomoku",
+          "include": [
+            "rival-comun"
+          ],
           "levels": [
             "easy",
             "normal",
@@ -315,13 +344,16 @@
         "description": "%{g.hex.d}",
         "icon": "hexagon",
         "module": "reglas-hex",
+        "include": [
+          "reglas-comun"
+        ],
         "minPlayers": 2,
         "maxPlayers": 2,
         "turnSeconds": [
-          60,
+          0,
           30,
-          120,
-          0
+          60,
+          120
         ],
         "spectators": true,
         "bots": {
@@ -342,6 +374,9 @@
         "description": "%{g.go.d}",
         "icon": "circle",
         "module": "reglas-go",
+        "include": [
+          "reglas-comun"
+        ],
         "minPlayers": 2,
         "maxPlayers": 2,
         "turnSeconds": [
@@ -354,6 +389,9 @@
         "bots": {
           "engine": 1,
           "module": "rival-go",
+          "include": [
+            "rival-comun"
+          ],
           "levels": [
             "easy",
             "normal",
@@ -437,6 +475,31 @@
       "id": "mesa",
       "name": "mesa",
       "file": "shared:juegos/mesa.js"
+    },
+    {
+      "id": "duelo",
+      "name": "duelo",
+      "file": "code/duelo.js"
+    },
+    {
+      "id": "dados",
+      "name": "dados",
+      "file": "code/dados.js"
+    },
+    {
+      "id": "casillas",
+      "name": "casillas",
+      "file": "code/casillas.js"
+    },
+    {
+      "id": "reglas-comun",
+      "name": "reglas-comun",
+      "file": "code/reglas-comun.js"
+    },
+    {
+      "id": "rival-comun",
+      "name": "rival-comun",
+      "file": "code/rival-comun.js"
     },
     {
       "id": "juego-numeros",
