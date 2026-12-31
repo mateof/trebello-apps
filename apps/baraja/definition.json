@@ -298,7 +298,16 @@
           120,
           0
         ],
-        "spectators": true
+        "spectators": true,
+        "bots": {
+          "engine": 1,
+          "module": "rival-escoba",
+          "levels": [
+            "easy",
+            "normal",
+            "hard"
+          ]
+        }
       },
       {
         "id": "chinchon",
@@ -609,6 +618,11 @@
       "id": "rival-mus",
       "name": "rival-mus",
       "file": "code/rival-mus.js"
+    },
+    {
+      "id": "rival-escoba",
+      "name": "rival-escoba",
+      "file": "code/rival-escoba.js"
     }
   ]
 }
