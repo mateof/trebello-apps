@@ -644,6 +644,7 @@ const Pasatiempos = (() => {
     const escena = el('div', { class: 'pt-escena' });
     const pie = el('div', { class: 'pt-pie', role: 'toolbar', 'aria-label': texto('p.herramientas') });
     const cinta = el('div', { class: 'pt-cinta', 'aria-hidden': 'true' });
+    escena.addEventListener('pointerdown', () => cinta.replaceChildren());
     const pausa = el('div', { class: 'pt-pausa', hidden: true }, el('h2', {}, texto('p.enpausa')), boton({ clase: 'mz-primario mz-grande', dibujo: 'jugar', etiqueta: texto('p.seguir'), alPulsar: () => pausar(false) }));
     const rotulo = diario ? texto('p.reto') : rotuloDeNivel(juego, nivel);
     const barra = el(
@@ -739,7 +740,7 @@ const Pasatiempos = (() => {
       return valor;
     }
 
-    async function terminar({ ganada = true, tiempo, puntos, detalles = [], titular, mensaje: frase } = {}) {
+    async function terminar({ ganada = true, tiempo, puntos, detalles = [], titular, mensaje: frase, lamina } = {}) {
       if (terminada || !viva) return;
       terminada = true;
       reloj.parar('fin');
@@ -756,7 +757,7 @@ const Pasatiempos = (() => {
       } else Sonido.tocar('derrota');
       anotarEnMemoria(marca);
       await Efectos.pausa(ganada ? 700 : 500);
-      if (viva) verFinal({ complemento, marca, antes, apuntada, detalles, titular, frase, cuenta, otraVez });
+      if (viva) verFinal({ complemento, marca, antes, apuntada, detalles, titular, frase, lamina, cuenta, otraVez });
     }
 
     const api = {
@@ -912,7 +913,7 @@ const Pasatiempos = (() => {
     return [...lista.slice(desde + 1), ...lista.slice(0, desde)].find((uno) => !retos[uno]) ?? null;
   }
 
-  function verFinal({ marca, antes, apuntada, detalles, titular, frase, cuenta, otraVez }) {
+  function verFinal({ marca, antes, apuntada, detalles, titular, frase, lamina, cuenta, otraVez }) {
     const { juego, ganada, diario } = marca;
     const medida = medidaDe(juego);
     const nueva = ganada && esMejor(juego, marca[medida.por], antes);
@@ -929,7 +930,7 @@ const Pasatiempos = (() => {
     const contenido = el(
       'div',
       { class: `pt-final ${ganada ? 'pt-final-bien' : ''}` },
-      el('div', { class: 'pt-final-lamina' }, portada(juego), el('span', { class: 'pt-sello', 'aria-hidden': 'true' }, icono(ganada ? 'visto' : 'cerrar', { tam: 26, grosor: 3 }))),
+      el('div', { class: 'pt-final-lamina' }, lamina ?? portada(juego), el('span', { class: 'pt-sello', 'aria-hidden': 'true' }, icono(ganada ? 'visto' : 'cerrar', { tam: 26, grosor: 3 }))),
       frase ? el('p', { class: 'pt-final-frase' }, frase) : null,
       nueva && antes ? el('p', { class: 'pt-record' }, icono('estrella', { tam: 18 }), texto('p.final.record')) : null,
       el('dl', { class: 'pt-cifras' }, fichas.map(([rotulo, valor]) => el('div', {}, el('dt', {}, rotulo), el('dd', {}, valor)))),

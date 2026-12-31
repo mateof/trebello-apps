@@ -230,7 +230,7 @@ const PasatiemposEstilos = `
 
 .pt-final{display:flex;flex-direction:column;gap:.8rem;text-align:center}
 .pt-final-lamina{position:relative;align-self:center;width:176px}
-.pt-final-lamina img{display:block;width:100%;height:auto;border-radius:18px;background:var(--j);box-shadow:0 0 0 5px var(--hoja),0 14px 22px -12px var(--sombra)}
+.pt-final-lamina img,.pt-final-lamina>svg{display:block;width:100%;height:auto;border-radius:18px;background:var(--j);box-shadow:0 0 0 5px var(--hoja),0 14px 22px -12px var(--sombra)}
 .pt-final:not(.pt-final-bien) .pt-final-lamina img{filter:saturate(.35)}
 .pt-final-lamina .pt-sello{top:auto;bottom:-12px;right:-12px;width:46px;height:46px;background:var(--mal);color:light-dark(#fff,#1b2340)}
 .pt-final-bien .pt-final-lamina .pt-sello{background:var(--bien)}
