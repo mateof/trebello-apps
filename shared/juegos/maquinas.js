@@ -1,5 +1,5 @@
 const Maquinas = (() => {
-  const { el, icono, texto, hoja, poner, dibujo } = Nucleo;
+  const { el, icono, texto, cuantos, hoja, poner, dibujo } = Nucleo;
   const NIVELES = ['easy', 'normal', 'hard', 'expert'];
   const RITMOS = ['calm', 'normal', 'fast'];
   const NOMBRES = ['Bip', 'Clac', 'Zum', 'Tac', 'Pling', 'Chas', 'Runrún', 'Tilín', 'Plof', 'Cric', 'Zas', 'Boing', 'Toc'];
@@ -36,7 +36,8 @@ const Maquinas = (() => {
 .mq-barras i.mq-llena{background:currentColor;opacity:1}
 .mz-maquina .mz-chapa{display:inline-flex;align-items:center;gap:.3rem}
 .mz-maquina .mz-chapa>span:first-child{overflow:hidden;text-overflow:ellipsis}
-.mz-partida:is([data-asientos="7"],[data-asientos="8"]) .mz-rivales .mz-maquina .mz-chapa{gap:2px;padding-inline:.25rem}.mz-partida:is([data-asientos="7"],[data-asientos="8"]) .mz-rivales .mq-barras{height:8px;gap:1px}.mz-partida:is([data-asientos="7"],[data-asientos="8"]) .mz-rivales .mq-barras i{width:2.5px}
+.mz-partida:is([data-asientos="5"],[data-asientos="6"],[data-asientos="7"],[data-asientos="8"]) .mz-rivales{& .mz-maquina .mz-chapa{gap:2px;padding-inline:.25rem}& .mq-barras{height:8px;gap:1px}& .mq-barras i{width:2.5px}}
+.mz-silla.mz-libre .mz-chapa{padding-inline:.25rem}
 .mq-bloque{display:flex;flex-direction:column;gap:.7rem}
 .mz-hoja-cuerpo .mq-bloque h3{margin:0}
 .mq-niveles .mz-segmentos{flex-wrap:nowrap}
@@ -69,6 +70,7 @@ const Maquinas = (() => {
   let memoria = {};
   let seGuarda = false;
   let cola = Promise.resolve();
+  let conNiveles = true;
 
   const esPasajero = (error) => Boolean(error?.code) && ![401, 403].includes(error.status);
 
@@ -105,10 +107,11 @@ const Maquinas = (() => {
     });
   }
 
-  const nivelPara = (niveles) => (niveles.includes(memoria.nivel) ? memoria.nivel : niveles.includes('normal') ? 'normal' : niveles[0]);
-  const nombreNivel = (nivel) => texto(`m.maq.${nivel}`);
-  const etiqueta = ({ name, bot }) => texto('m.maq.etiqueta', { nombre: name, nivel: nombreNivel(bot.level) });
-  const voz = ({ bot }) => texto('m.maq.voz', { nivel: nombreNivel(bot.level) });
+  const nivelPara = (niveles) => niveles.findLast((nivel) => NIVELES.indexOf(nivel) <= NIVELES.indexOf(memoria.nivel ?? 'normal')) ?? niveles[0];
+  const paraJuego = (niveles) => (conNiveles = niveles.length !== 1);
+  const nombreNivel = (nivel) => (conNiveles ? texto(`m.maq.${nivel}`) : '');
+  const etiqueta = ({ name, bot }) => texto(conNiveles ? 'm.maq.etiqueta' : 'm.maq.titulo', { nombre: name, nivel: nombreNivel(bot.level) });
+  const voz = ({ bot }) => texto(conNiveles ? 'm.maq.voz' : 'm.maq.una', { nivel: nombreNivel(bot.level) });
   const sumarLetras = (palabra) => [...palabra].reduce((suma, letra) => suma + letra.codePointAt(0), 0);
 
   function cara({ name }) {
@@ -118,6 +121,7 @@ const Maquinas = (() => {
   }
 
   function barras(nivel) {
+    if (!conNiveles) return '';
     const llenas = NIVELES.indexOf(nivel);
     return el('span', { class: 'mq-barras', 'aria-hidden': 'true', title: nombreNivel(nivel), data: { nivel } }, NIVELES.map((_nivel, i) => el('i', { class: i <= llenas ? 'mq-llena' : '', style: { '--b': i } })));
   }
@@ -147,7 +151,7 @@ const Maquinas = (() => {
 
   function historial(juego, nivel) {
     const dato = seGuarda ? memoria.historial?.[juego]?.[nivel] : null;
-    return dato?.n ? texto('m.maq.historial', { nivel: nombreNivel(nivel), g: dato.g, n: dato.n }) : '';
+    return dato?.n ? texto(conNiveles ? 'm.maq.historial' : 'm.maq.historial.uno', { nivel: nombreNivel(nivel), g: dato.g, n: dato.n }) : '';
   }
 
   let serie = 0;
@@ -169,8 +173,10 @@ const Maquinas = (() => {
 
   const asientosDe = (juego) => (juego.players?.length ? juego.players : Array.from({ length: juego.maxPlayers - juego.minPlayers + 1 }, (_nada, i) => juego.minPlayers + i)).filter((n) => n > 1);
 
+  const ritmoDe = () => (RITMOS.includes(memoria.ritmo) ? memoria.ritmo : 'normal');
+
   function deInicio(juego) {
-    return { seats: juego.botSeats ?? asientosDe(juego)[0], turnSeconds: juego.turnSeconds?.includes(0) ? 0 : (juego.turnSeconds?.[0] ?? 0), pace: RITMOS.includes(memoria.ritmo) ? memoria.ritmo : 'normal' };
+    return { seats: juego.botSeats ?? asientosDe(juego)[0], turnSeconds: juego.turnSeconds?.includes(0) ? 0 : (juego.turnSeconds?.[0] ?? 0), pace: ritmoDe() };
   }
 
   function peticion(juego, nivel, { seats, turnSeconds, pace, options }) {
@@ -194,7 +200,28 @@ const Maquinas = (() => {
     return boton;
   }
 
-  function bloque({ juego, estado, deTiempo, conResultados, jugar, ajustar }) {
+  const avisoAzar = (azar) => (azar ? el('p', { class: 'mq-nota' }, texto('m.maq.azar')) : null);
+
+  function enSillas({ niveles, azar, segmentos, alCambiar }) {
+    let nivel = nivelPara(niveles);
+    let cuantas = 0;
+    const eleccion = selector({ niveles, elegido: nivel, alCambiar: (nuevo) => apuntar({ nivel: (nivel = nuevo) }) }).nodo ?? avisoAzar(azar);
+    return {
+      pintar(sillas) {
+        cuantas = Math.min(cuantas, sillas - 1);
+        const libres = sillas - 1 - cuantas;
+        const cambiar = (valor) => { cuantas = valor; alCambiar(); };
+        const valores = Array.from({ length: sillas }, (_nada, n) => ({ valor: n, etiqueta: n ? String(n) : texto('m.maq.ninguna') }));
+        return [segmentos('mz-maquinas', texto('m.maq.cuantas'), valores, cuantas, cambiar, libres ? cuantos('m.maq.esperas', libres) : texto('m.maq.llena')), cuantas ? eleccion : null];
+      },
+      peticion(sillas) {
+        if (!cuantas) return {};
+        return { bots: Array.from({ length: cuantas }, (_nada, i) => ({ seat: sillas - cuantas + i, level: nivel })), pace: ritmoDe() };
+      },
+    };
+  }
+
+  function bloque({ juego, estado, azar, enPareja, deTiempo, conResultados, jugar, ajustar }) {
     const niveles = juego.botLevels;
     const linea = el('p', { class: 'mq-nota mq-historial' });
     const pintar = () => {
@@ -211,9 +238,10 @@ const Maquinas = (() => {
       'section',
       { class: 'mq-bloque', 'aria-label': texto('m.maq') },
       el('h3', {}, texto('m.maq')),
-      selector({ niveles, elegido: estado.nivel, alCambiar: cambia, conTitulo: false }).nodo,
+      selector({ niveles, elegido: estado.nivel, alCambiar: cambia, conTitulo: false }).nodo ?? avisoAzar(azar),
       botonJugar(texto('m.maq.jugar'), () => jugar(peticion(juego, estado.nivel, estado.ajuste))),
       el('div', { class: 'mq-datos' }, el('span', {}, `${texto('m.maq.asientos', { n: estado.ajuste.seats })} · ${deTiempo(estado.ajuste.turnSeconds)}`), el('button', { type: 'button', class: 'mz-boton', onclick: ajustar }, icono('ajustes', { tam: 17 }), texto('m.maq.ajustar'))),
+      enPareja ? el('p', { class: 'mq-nota' }, texto('m.maq.pareja')) : null,
       linea,
       conResultados ? el('p', { class: 'mq-nota' }, texto('m.maq.nocuenta')) : null,
     );
@@ -224,14 +252,14 @@ const Maquinas = (() => {
   function sentar({ silla, niveles }) {
     let nivel = nivelPara(niveles);
     let abierta;
-    const eleccion = selector({ niveles, elegido: nivel, titulo: texto('m.maq.sentar'), alCambiar: (nuevo) => (nivel = nuevo) });
+    const eleccion = selector({ niveles, elegido: nivel, titulo: texto('m.maq.sentar'), alCambiar: (nuevo) => apuntar({ nivel: (nivel = nuevo) }) });
     abierta = hoja({
       titulo: texto('m.maq.silla', { n: silla + 1 }),
       clase: 'mz-hoja-corta',
       contenido: [
         el('button', { type: 'button', class: 'mz-boton', onclick: () => abierta.cerrar({ aqui: true }) }, icono('silla'), texto('m.maq.aqui')),
         eleccion.nodo,
-        el('button', { type: 'button', class: 'mz-boton mz-primario', 'data-foco': '', onclick: () => { apuntar({ nivel }); abierta.cerrar({ nivel }); } }, icono('maquina'), texto('m.maq.sentar')),
+        el('button', { type: 'button', class: 'mz-boton mz-primario', 'data-foco': '', onclick: () => abierta.cerrar({ nivel }) }, icono('maquina'), texto('m.maq.sentar')),
       ],
     });
     return abierta;
@@ -284,7 +312,7 @@ const Maquinas = (() => {
   const mesaPerdida = (code) => (code && memoria.mesa?.code === code ? memoria.mesa : null);
 
   return {
-    css, recordar, apuntar, nivelPara, nombreNivel, etiqueta, voz, cara, barras, hayMaquina, solo, nivelComun, contar, asientosDe, deInicio, peticion, repetir, bloque, botonJugar, ritmos, sentar, cambiar, elegirNivel, caducada, recordarMesa, olvidarMesa, mesaPerdida,
+    css, recordar, apuntar, paraJuego, enSillas, nivelPara, nombreNivel, etiqueta, voz, cara, barras, hayMaquina, solo, nivelComun, contar, asientosDe, deInicio, peticion, repetir, bloque, botonJugar, ritmos, sentar, cambiar, elegirNivel, caducada, recordarMesa, olvidarMesa, mesaPerdida,
     saludo: (foto, i) => texto(`m.maq.hola.${1 + (sumarLetras(`${foto.id}${i}`) % 2)}`),
     despedida: (gana) => texto(gana ? 'm.maq.gana' : 'm.maq.pierde'),
   };

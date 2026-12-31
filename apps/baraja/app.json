@@ -1,8 +1,8 @@
 {
   "id": "baraja",
-  "release": "1.1.0",
-  "minTrebello": "0.35.0",
-  "sdk": "1.11",
+  "release": "1.2.0",
+  "minTrebello": "0.40.0",
+  "sdk": "1.13",
   "type": "custom",
   "icon": "spade",
   "color": "green",

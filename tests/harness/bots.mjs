@@ -4,6 +4,9 @@ import { loadApp, moduleSource } from '../../tools/source.mjs';
 import { randomFrom } from './rules.mjs';
 
 const NOW = 1_800_000_000_000;
+const HEARD_EVENTS = 100;
+const HEARD_BYTES = 16 * 1024;
+const ENDLESS = 20000;
 const clone = (value) => (value === undefined ? undefined : JSON.parse(JSON.stringify(value)));
 
 export function gameModules(appId, gameId) {
@@ -12,6 +15,17 @@ export function gameModules(appId, gameId) {
   if (!game?.bots) throw new Error(`${gameId} has no rival in ${appId}`);
   const read = (id) => ({ name: id, source: moduleSource(entry, entry.definition.code.find((item) => item.id === id), entry.locales[0]) });
   return { levels: game.bots.levels, rules: [...(game.include ?? []), game.module].map(read), include: (game.bots.include ?? []).map(read), rival: read(game.bots.module) };
+}
+
+function latest(events) {
+  let from = events.length;
+  let bytes = 1;
+  while (from > 0 && events.length - from < HEARD_EVENTS) {
+    bytes += Buffer.byteLength(JSON.stringify(events[from - 1])) + 1;
+    if (bytes > HEARD_BYTES) break;
+    from -= 1;
+  }
+  return events.slice(from);
 }
 
 export class BotLab {
@@ -47,35 +61,51 @@ export class BotLab {
     this.rules = this.games[gameId];
   }
 
-  reseed(seed) {
+  reseed(seed, luck) {
     this.random = randomFrom(seed);
+    this.lucky = false;
+    this.luck = luck === undefined ? this.random : Object.fromEntries(Object.entries(randomFrom(luck)).map(([name, draw]) => [name, (...args) => {
+      this.lucky = true;
+      return draw(...args);
+    }]));
   }
 
-  ctx(seat, extra = {}) {
-    return { seat, seats: 2, players: [0, 1].map((index) => ({ seat: index, name: `J${index + 1}` })), options: this.rules.options({}, { seats: 2 }), now: NOW, startedAt: NOW, ...extra };
+  ctx(seat, { seats = 2, ...extra } = {}) {
+    return { seat, seats, players: Array.from({ length: seats }, (_, index) => ({ seat: index, name: `J${index + 1}` })), options: this.rules.options({}, { seats }), now: NOW, startedAt: NOW, ...extra };
   }
 
-  ask(view, { level = 'expert', options, memory = null, events = [], now = NOW, budget = 1e9 } = {}) {
+  ask(view, { level = 'expert', options, seats = 2, memory = null, events = [], missed = false, now = NOW, budget = 1e9 } = {}) {
     this.kept = {};
     this.answer = null;
-    const ctx = this.ctx(view.me, { ...(options && { options }), now, level, memory: clone(memory), events: clone(events), missed: false });
+    const ctx = this.ctx(view.me, { seats, ...(options && { options }), now, level, memory: clone(memory), events: clone(events), missed });
     this.think({ call: 'decide', game: this.gameId, view: clone(view), seat: view.me, budget, ctx });
     return { ...this.answer, action: this.kept.decided, memory: this.kept.memory, options: this.kept.options };
   }
 
-  start(options = {}) {
-    const chosen = clone(this.rules.options(options, { seats: 2 }));
-    return new BotGame(this, chosen, this.rules.setup({ ...this.ctx(null, { options: chosen }), random: this.random }).state);
+  start(options = {}, seats = 2) {
+    const chosen = clone(this.rules.options(options, { seats }));
+    return new BotGame(this, chosen, seats, this.rules.setup({ ...this.ctx(null, { options: chosen, seats }), random: this.luck }));
   }
 }
 
 class BotGame {
-  constructor(lab, options, state) {
-    Object.assign(this, { lab, options, state: clone(state), memory: [null, null], events: [[], []], steps: 0 });
+  constructor(lab, options, seats, outcome) {
+    const each = (make) => Array.from({ length: seats }, make);
+    Object.assign(this, { lab, options, seats, now: NOW, memory: each(() => null), events: each(() => []), missed: each(() => false), steps: 0 });
+    this.follow(outcome);
   }
 
   get ctx() {
-    return this.lab.ctx(null, { options: this.options });
+    return this.lab.ctx(null, { options: this.options, seats: this.seats, now: this.now });
+  }
+
+  follow({ state, events = [] }) {
+    this.state = clone(state);
+    for (let seat = 0; seat < this.seats; seat += 1) {
+      const heard = [...this.events[seat], ...events.filter(({ to }) => to === undefined || to.includes(seat)).map(({ to: _to, ...event }) => clone(event))];
+      this.events[seat] = latest(heard);
+      this.missed[seat] ||= this.events[seat].length < heard.length;
+    }
   }
 
   turn() {
@@ -91,26 +121,36 @@ class BotGame {
   }
 
   act(action, seat = this.turn()) {
-    const outcome = this.lab.rules.act(this.state, clone(action), { ...this.ctx, seat, random: this.lab.random });
-    this.state = clone(outcome.state);
+    this.follow(this.lab.rules.act(this.state, clone(action), { ...this.ctx, seat, random: this.lab.luck }));
     this.steps += 1;
-    for (const events of this.events) events.push(...outcome.events.map(({ to: _to, ...event }) => event));
     return this;
   }
 
-  ask(level) {
-    const seat = this.turn();
-    const answer = this.lab.ask(this.view(seat), { level, options: this.options, memory: this.memory[seat], events: this.events[seat] });
+  rest() {
+    this.now += Math.max(0, this.lab.rules.timer?.(this.state, this.ctx) ?? 0);
+    this.follow(this.lab.rules.timeout(this.state, null, { ...this.ctx, random: this.lab.luck }));
+    this.steps += 1;
+  }
+
+  ask(level, seat = this.turn()) {
+    const asked = { view: this.view(seat), seat, seats: this.seats, options: this.options, memory: this.memory[seat], events: this.events[seat], missed: this.missed[seat] };
+    const answer = this.lab.ask(asked.view, { ...asked, level, now: this.now });
     this.memory[seat] = answer.memory;
     this.events[seat] = [];
-    return answer;
+    this.missed[seat] = false;
+    return { ...answer, asked };
   }
 
   play(levelOf, watch = () => {}) {
     while (!this.result()) {
+      if (this.steps > ENDLESS) throw new Error(`${this.lab.gameId} never ends`);
       const seat = this.turn();
+      if (seat === undefined) {
+        this.rest();
+        continue;
+      }
       const level = levelOf(seat);
-      const answer = this.ask(level);
+      const answer = this.ask(level, seat);
       watch({ seat, level, answer, game: this });
       this.act(answer.action, seat);
     }

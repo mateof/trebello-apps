@@ -249,6 +249,179 @@ test.describe('playing the computer', () => {
     expect(ultima().seats.filter(({ maquina }) => maquina)).toHaveLength(3);
   });
 
+  const alFormulario = async (marco, juego = 'cartaalta') => {
+    await marco.locator(`[data-juego=${juego}]`).first().click();
+    await boton(marco, ES['m.crear']).click();
+  };
+  const elegir = (marco, grupo, valor) => marco.locator(`.mz-segmento:has(input[name=${grupo}][value="${valor}"])`).click();
+  const nivelesDe = (sala) => sala.seats.map((asiento) => asiento?.maquina?.level ?? null);
+
+  test('creating a table asks for no machine unless someone chooses it', async ({ page }) => {
+    const marco = await abrir(page, { vista: 'cartas' });
+    await alFormulario(marco);
+    await expect(marco.locator('input[name=mz-maquinas][value="0"]')).toBeChecked();
+    await expect(marco.locator('.mq-niveles')).toHaveCount(0);
+    await boton(marco, ES['m.crear.ya']).click();
+    await marco.locator('.mz-clave').waitFor();
+    expect(banco.salas.foto(ultima(), 'p1')).toMatchObject({ status: 'lobby', visibility: 'public', seats: [{ bot: null }, null] });
+  });
+
+  test('a new table opens with the chosen machines seated and leaves the other seats to people', async ({ page }) => {
+    const marco = await abrir(page, { vista: 'cartas' });
+    await alFormulario(marco);
+    await elegir(marco, 'mz-asientos', 4);
+    await elegir(marco, 'mz-maquinas', 2);
+    await marco.locator('.mq-niveles .mz-segmento', { hasText: ES['m.maq.hard'] }).click();
+    await elegir(marco, 'mz-visible', 'private');
+    await expect(marco.locator('input[name=mz-maquinas][value="2"]')).toBeChecked();
+    await expect(marco.getByRole('radio', { name: ES['m.maq.hard'] })).toBeChecked();
+    await boton(marco, ES['m.crear.ya']).click();
+    await marco.locator('.mz-clave').waitFor();
+    expect(ultima()).toMatchObject({ status: 'lobby', visibility: 'private' });
+    expect(nivelesDe(ultima())).toEqual([null, null, 'hard', 'hard']);
+    await expect(marco.locator('[data-silla="1"].mz-libre')).toBeVisible();
+  });
+
+  test('taking seats away never leaves more machines than free seats', async ({ page }) => {
+    const marco = await abrir(page, { vista: 'cartas' });
+    await alFormulario(marco);
+    await elegir(marco, 'mz-asientos', 8);
+    await elegir(marco, 'mz-maquinas', 7);
+    await elegir(marco, 'mz-asientos', 3);
+    await expect(marco.locator('input[name=mz-maquinas]')).toHaveCount(3);
+    await expect(marco.locator('input[name=mz-maquinas][value="2"]')).toBeChecked();
+    await boton(marco, ES['m.crear.ya']).click();
+    await boton(marco, ES['m.empezar']).click();
+    await marco.locator('.mz-partida').waitFor();
+    expect(nivelesDe(ultima())).toEqual([null, 'normal', 'normal']);
+  });
+
+  test('a new table of a game with fewer levels keeps the level you chose for the others', async ({ page }) => {
+    let marco = await abrir(page, { app: 'tablero', vista: 'jugar' });
+    await marco.locator('[data-juego=ajedrez]').first().click();
+    await marco.locator('.mq-niveles .mz-segmento', { hasText: ES['m.maq.expert'] }).click();
+    await page.keyboard.press('Escape');
+    await expect(marco.locator('.mz-hoja')).toHaveCount(0);
+    await alFormulario(marco, 'oca');
+    await elegir(marco, 'mz-maquinas', 1);
+    await boton(marco, ES['m.crear.ya']).click();
+    await marco.locator('.mz-clave').waitFor();
+    marco = await abrir(page, { app: 'tablero', vista: 'jugar' });
+    await marco.locator('[data-juego=ajedrez]').first().click();
+    await expect(marco.getByRole('radio', { name: ES['m.maq.expert'] })).toBeChecked();
+  });
+
+  for (const [elegido, propuesto] of [[null, 'easy'], ['easy', 'easy'], ['hard', 'hard'], ['expert', 'hard']]) {
+    test(`without a normal level, someone who plays ${elegido ?? 'for the first time'} is offered ${propuesto}`, async ({ page }) => {
+      const marco = await abrir(page, { app: 'tablero', vista: 'jugar' });
+      if (elegido) {
+        await marco.locator('[data-juego=ajedrez]').first().click();
+        await marco.locator('.mq-niveles .mz-segmento', { hasText: ES[`m.maq.${elegido}`] }).click();
+        await page.keyboard.press('Escape');
+        await expect(marco.locator('.mz-hoja')).toHaveCount(0);
+      }
+      await marco.locator('[data-juego=parchis]').first().click();
+      await expect(marco.getByRole('radio', { name: ES[`m.maq.${propuesto}`] })).toBeChecked();
+    });
+  }
+
+  test('a free chair is called by the word it shows', async ({ page }) => {
+    const marco = await abrir(page, { vista: 'cartas' });
+    await crear(marco, 4);
+    const silla = marco.locator('button[data-silla="2"]');
+    await expect(silla).toContainText(ES['m.maq.poner']);
+    await expect(silla).toHaveAccessibleName(new RegExp(ES['m.maq.poner'], 'i'));
+  });
+
+  test('changing an open table does not offer machines that are seated from the chairs', async ({ page }) => {
+    const marco = await abrir(page, { vista: 'cartas' });
+    await crear(marco, 4);
+    await boton(marco, ES['m.cambiar.mesa']).click();
+    await expect(marco.locator('input[name=mz-visible]')).toHaveCount(2);
+    await expect(marco.locator('input[name=mz-maquinas]')).toHaveCount(0);
+  });
+
+  for (const [sillas, idioma] of [[2, 'es'], [4, 'es'], [8, 'es'], [8, 'gl'], [8, 'en']]) {
+    test(`with ${sillas} seats in ${idioma} every free chair and the fill button offer a machine without scrolling`, async ({ page }) => {
+      const T = TEXTOS[idioma];
+      const marco = await abrir(page, { vista: 'cartas', idioma });
+      await marco.locator('[data-juego=cartaalta]').first().click();
+      await boton(marco, T['m.crear']).click();
+      await elegir(marco, 'mz-asientos', sillas);
+      await boton(marco, T['m.crear.ya']).click();
+      const libres = marco.locator('.mz-libre .mz-chapa');
+      await expect(libres).toHaveText(Array(sillas - 1).fill(T['m.maq.poner']));
+      for (const chapa of await libres.all()) expect(await chapa.evaluate((uno) => uno.scrollWidth <= uno.clientWidth)).toBe(true);
+      await expect(boton(marco, T['m.maq.completar'])).toBeInViewport({ ratio: 1 });
+    });
+  }
+
+  test('pure chance has no levels anywhere and says why', async ({ page }) => {
+    const marco = await abrir(page, { app: 'tablero', vista: '', maquinas: 'normal' });
+    await marco.locator('[data-juego=oca]').first().click();
+    await expect(marco.locator('.mq-bloque').first()).toContainText(ES['m.maq.azar']);
+    await expect(marco.locator('.mq-niveles')).toHaveCount(0);
+    await boton(marco, ES['m.crear']).click();
+    await elegir(marco, 'mz-maquinas', 1);
+    await expect(marco.locator('.mz-hoja')).toContainText(ES['m.maq.azar']);
+    await boton(marco, ES['m.crear.ya']).click();
+    await expect(marco.locator('[data-silla="1"] .mz-coger')).toHaveAccessibleName('Bip, máquina');
+    await expect(marco.locator('.mq-barras')).toHaveCount(0);
+    await boton(marco, ES['m.empezar']).click();
+    await marco.locator('.mz-partida').waitFor();
+    await expect(marco.locator('.mz-rivales .mz-asiento .mz-voz').first()).not.toContainText('Normal');
+    await acabar(marco, ultima());
+    await expect(marco.locator('.mz-marcador')).not.toContainText('Normal');
+    await boton(marco, ES['m.alsalon']).click();
+    await marco.locator('[data-juego=oca]').first().click();
+    await expect(marco.locator('.mq-historial')).toHaveText('Has ganado 1 de 1');
+  });
+
+  test('playing alone in pairs says that the partner is a machine too', async ({ page }) => {
+    const marco = await abrir(page, { app: 'baraja', vista: '', maquinas: 'easy,normal,hard' });
+    await marco.locator('[data-juego=mus]').first().click();
+    await boton(marco, ES['m.maq.ajustar']).click();
+    await elegir(marco, 'mz-asientos', 4);
+    await boton(marco, ES['m.atras']).click();
+    await expect(marco.locator('.mq-bloque').first()).toContainText(ES['m.maq.pareja']);
+    await marco.locator('.mq-jugar').click();
+    await marco.locator('.mz-partida').waitFor();
+    await expect(marco.locator('.mz-rivales .mz-asiento[data-bando=mio].mz-maquina')).toHaveCount(1);
+    await expect(marco.locator('.mz-rivales .mz-asiento[data-bando=suyo].mz-maquina')).toHaveCount(2);
+  });
+
+  test('with five rivals on a phone every machine shows its whole name next to its level', async ({ page }) => {
+    const marco = await abrir(page, { vista: 'cartas' });
+    await marco.locator('[data-juego=cartaalta]').first().click();
+    await boton(marco, ES['m.maq.ajustar']).click();
+    await elegir(marco, 'mz-asientos', 6);
+    await boton(marco, ES['m.maq.jugar.ya']).click();
+    await marco.locator('.mz-partida').waitFor();
+    const nombres = marco.locator('.mz-rivales .mz-maquina .mz-chapa > span:first-child');
+    await expect(nombres).toHaveText(['Pling', 'Tac', 'Zum', 'Clac', 'Bip']);
+    expect(await nombres.evaluateAll((todos) => todos.filter((uno) => uno.scrollWidth > uno.clientWidth).map((uno) => uno.textContent))).toEqual([]);
+    await expect(marco.locator('.mz-rivales .mq-barras')).toHaveCount(5);
+  });
+
+  for (const juego of ['brisca', 'escoba', 'chinchon', 'cinquillo', 'sieteymedia']) {
+    test(`${juego}: after going on, three machines that go on one by one give a single notice`, async ({ page }) => {
+      const marco = await abrir(page, { app: 'baraja', vista: '', maquinas: 'easy,normal,hard' });
+      const sala = banco.salas.crear('p1', { game: juego, seats: 4, bots: [1, 2, 3].map((seat) => ({ seat, level: 'easy' })), start: true, ...(juego === 'brisca' && { options: { wins: 3 } }) });
+      while (sala.mesa.view(0).phase !== 'between') banco.salas.jugarBot(sala, sala.mesa.turn()[0]);
+      await marco.getByRole('button', { name: /^Mis mesas/ }).click();
+      await marco.locator('.mz-mia .mz-primario').click();
+      await marco.getByRole('button', { name: /^(Seguir|Siguiente mano)$/ }).click();
+      const espera = marco.locator('[data-accion=esperando], [data-es=esperando], [data-ch=esperando], [data-ci=esperando], [data-sm=esperando]');
+      await expect(espera).toHaveText(/enseguida/);
+      await espera.evaluate((nodo) => (nodo.dataset.primero = 'si'));
+      for (const asiento of [1, 2]) {
+        banco.salas.jugarBot(sala, asiento);
+        await pausa(400);
+        await expect(espera).toHaveAttribute('data-primero', 'si');
+      }
+    });
+  }
+
   test('the host seats a machine, changes its level and removes it without a new code', async ({ page }) => {
     const marco = await abrir(page, { vista: 'cartas' });
     const sala = await crear(marco, 4);

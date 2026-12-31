@@ -62,6 +62,7 @@ Todo es opcional menos `montar`. El `id` es el del juego en `definition.json`: s
 - `reloj(opciones)` dice si el juego lleva su propio reloj, como el ajedrez. Con reloj o con tiempo por turno, el menú no ofrece «Dejarla para luego».
 - `menu(api)` devuelve entradas `{ icono, etiqueta, alPulsar }` para el menú de la mesa mientras se juega.
 - Una opción de tipo `eleccion` puede llevar `contraMaquina`, otros `valores` con el mismo significado para jugar a solas de dos. Así «Puesto 1» y «Puesto 2» pasan a ser «Tú» y «La máquina».
+- `azar: true` es para un juego de pura suerte con un solo nivel, como la oca: donde irían los niveles, dice que todo es suerte.
 - `menosEsMejor`, `antihorario` y `sinRotulo` ajustan el marcador, el sentido y el nombre grabado en la mesa.
 
 ### Pintar
@@ -122,8 +123,11 @@ Un complemento no escribe nada para esto. Hace falta:
 Sin el módulo, sin `bots` o sin `trebello.sdk.has('rooms.bots')`, la ficha y la espera quedan como siempre. Lo que hace la mesa:
 
 - **Ficha.** «Jugar contra la máquina» es el botón principal porque siempre empieza al momento. Crea la mesa privada, con las máquinas y ya empezada, en una sola llamada. Si falla, la ficha sigue abierta con el nivel elegido. Recuerda el último nivel y el último ritmo.
-- **Espera.** El anfitrión toca una silla libre para sentarse o sentar a una máquina, y toca una máquina para cambiarle el nivel, moverla o quitarla. «Completar con máquinas» no empieza la partida. Quien llega con la mesa llena ocupa la silla de la última máquina.
-- **Partida.** Si no hay más personas ni nadie mirando, no salen el chat ni las reacciones. El turno de una máquina no se anuncia cada vez, solo si tarda más de 4 segundos.
+- **Crear mesa.** El formulario pregunta cuántas máquinas ocupan las sillas libres, de ninguna a todas menos la tuya, y su nivel. Por defecto, ninguna: quien crea una mesa suele esperar a personas. Van en `bots` al crear, en las últimas sillas, y la mesa se abre sin empezar.
+- **Niveles.** Con un solo nivel no hay selector, barras ni nombre de nivel en ningún sitio. Si el juego no tiene el último nivel elegido, propone el más alto que no lo supere.
+- **Parejas.** Si juegas a solas con `equipos`, la ficha avisa de que tu pareja también es una máquina. `bots.seats` decide cuántos se sientan si no tocas nada.
+- **Espera.** Una silla libre dice «Máquina», con un más, a quien puede sentar una. El anfitrión toca una silla libre para sentarse o sentar a una máquina, y toca una máquina para cambiarle el nivel, moverla o quitarla. «Completar con máquinas» no empieza la partida. Quien llega con la mesa llena ocupa la silla de la última máquina.
+- **Partida.** Si no hay más personas ni nadie mirando, no salen el chat ni las reacciones. El turno de una máquina no se anuncia cada vez, solo si tarda más de 4 segundos. Entre manos, los juegos no esperan por su nombre a las máquinas, solo a personas: `foto.seats[i].bot` las distingue. Si solo faltan máquinas, el aviso es uno y no cambia.
 - **Dejarla para luego.** Solo sale sin tiempo por turno y sin reloj. Trebello para el tiempo del turno cuando no queda nadie conectado a la app, pero en el salón sigue corriendo.
 - **Final.** La revancha empieza al momento y antes se puede cambiar el nivel.
 - **Clasificación.** Una partida con máquinas no cuenta y la clasificación no la espera (`foto.counts`).
@@ -137,9 +141,41 @@ Trebello no tiene una orden para salir de una mesa por su `id`. «Mis mesas» la
 
 Cada juego con máquina tiene un `rival-<juego>.js` que llama a `Rival.define` con `imagine`, `board`, `roots`, `played`, `fresh`, `levels`, `level`, `even`, `hopeless`, `note` y, si tiene aperturas, `book`. La máquina solo recibe la vista de su asiento. La fuerza se fija por nodos, no por tiempo, para que los torneos se puedan repetir.
 
+`decide` devuelve siempre `hard`, aunque sea 0. Sin él, Trebello acorta la pausa de las jugadas obligadas y la pantalla se salta tiradas.
+
+Los juegos de tablero con azar o piezas ocultas escriben su propio `decide`, sin `rival-comun`:
+
+- **Flota.** Cuenta en cuántos sitios cabe cada barco que queda y lo pasa a probabilidad de acertar. En una salva elige cada disparo como si el anterior hubiera fallado, para no amontonarlos. Esconde la suya al azar: buscar los bordes no ganaba más. Con la flota española, si hay salvas o los barcos se tocan, casi todo es suerte y el difícil y el normal quedan casi igualados. Imaginar flotas enteras no ahorra disparos frente a esa cuenta, así que no se hace.
+- **Dominó.** Reparte las fichas que no ve, juega cada mano imaginada hasta el final y elige la ficha que mejor sale. El difícil recuerda en `memory` qué números le faltan a cada uno, por sus pases y sus robos. Al robar solo se juega la última ficha, así que las demás de esa mano tampoco casaban.
+- **Backgammon.** Valora el turno entero con una suma de rasgos (carrera, fichas sueltas, puntos hechos, barreras). Los pesos salen de 180.000 partidas contra sí mismo ajustadas por diferencias temporales, y dan la probabilidad de ganar que usa el cubo. No distingue ganar doble o triple.
+- **Parchís.** El fácil valora cómo queda cada jugada: avance, riesgo de que la coman y premios. El difícil imagina además unos turnos con `bots.sample` y valora así dónde acaban.
+- **Oca.** Solo tira: un nivel.
+
 `npm run juegos:torneo -- --app tablero --juego ajedrez --partidas 100` enfrenta cada nivel con el anterior y le pide al menos el 65 % de los puntos. `--corto` juega la serie de `tests/torneos.json`, la misma de la CI. `npm run juegos:medir` mide la CPU en el proceso real de Trebello.
 
+Con suerte o cartas ocultas, `--asientos 4` llena la mesa con los dos niveles alternados: con 4, uno juega en los asientos 0 y 2 y el otro en 1 y 3, así que también sirve para parejas. El mismo reparto se juega con los niveles cambiados de asiento (2 partidas con asientos pares, 6 con 3 y 10 con 5) y esa tanda cuenta como un solo dato para el margen. Se puntúa la parte de la victoria que se lleva el nivel alto: 50 % es igualdad. En `torneos.json`, cada entrada admite `juego`, `opciones`, `asientos`, `niveles`, `partidas` y `minimo` (0,65 si no lo pones). Para que salgan en las tablas, `decide` devuelve también `nodes`, los nodos o partidas imaginadas, y `depth`.
+
 `tools/bots/v1.js` es una copia de la biblioteca de Trebello (MIT). No se edita: se actualiza con `TREBELLO_DIR=<carpeta> npm run bots:sync`.
+
+### Rivales de bazas
+
+Brisca, tute, pocha y subastado usan `rival-bazas.js` (`Bazas.define`), una mesa ligera con cada mano en cuatro máscaras de bits. Las reglas completas son unas 19 veces más lentas. Una prueba juega las dos a la vez y exige las mismas manos, el mismo turno y las mismas bazas.
+
+- **Memoria.** `remember` guarda las cartas jugadas, las que se sabe quién tiene (cambio, cantes, triunfo robado) y la carta más alta que cada asiento puede tener de cada palo, según lo que no asistió o no superó. Si la memoria se pierde, sigue con lo que enseña la vista.
+- **Decisión.** Reparte lo oculto de una forma compatible, juega cada opción en ese mismo reparto y descarta pronto las peores. `bots.sample` con la misma mesa ligera tardaba el doble y ganaba menos (43 % en brisca de 2), porque aquí comparar todas las opciones en el mismo reparto quita mucha suerte.
+- **Cada juego** pone `levels`, `prepare` (devuelve `worth`, de 0 a 1, y si hace falta `policy` y `flat`) y, si puja o apuesta, `roots`. En la pocha los puntos de las cartas no cuentan (`flat`) y `likely` prefiere repartos que encajan con las apuestas.
+- **Niveles.** `recall` son las cartas que recuerda; `habit`, cuánto tira de la jugada de costumbre; `slip` y `loss`, cuándo y cuánto se equivoca al jugar; `misbid`, al pujar. Salvo en la pocha, los niveles con `habit` no echan un as o un tres a una baza que gana el rival ni dejan pasar una baza de 10 puntos que la jugada de costumbre ganaría.
+- **Cambiar el triunfo y cantar** se hace siempre que se puede: primero el cambio, luego el tute, las cuarenta y las veinte.
+- `hard` es siempre 0: el tiempo no puede decir nada de la mano.
+
+### Rivales de mus, escoba, chinchón, cinquillo y siete y media
+
+Cada uno escribe su propio `decide` y devuelve siempre `hard: 0`: si tardara más o menos según su mano, quien juega lo notaría. Para que no se rompan al tocarlos:
+
+- **Mus.** Reparte las cartas que no ve de forma que encajen con lo que ya se sabe (quién quiso mus, cuántas tiró, quién tiene pares y juego y quién envidó) y compara cada respuesta por la probabilidad de ganar el juego, no por piedras. `BETS`, `CALLS` y `USUAL` describen cómo envida y quiere un rival corriente. Se midieron con partidas y van juntas: si cambia una, hay que volver a medir. En el nivel difícil se corrigen con lo que hace cada rival en la partida. Quien ya ha puesto mucho en un lance se retira menos (`CALLS` compara lo envidado con lo que se pide). Ante un órdago con la pareja aún por hablar, solo acepta si gana al menos `ALONE` de las veces; si no, decide ella. Tampoco sube de farol si retirarse después ya le haría perder el juego (`HOPE`).
+- **Chinchón.** No usa `view.plan`: cuenta con máscaras de bits lo que sobra en la mano. Si el mazo se acaba y ya no se baraja más, o si se cogen muchos descartes seguidos, roba del mazo. Sin eso, varias máquinas podían cogerse los descartes sin fin.
+- **Escoba y cinquillo.** Reparten lo que no se ve y juegan hasta el siguiente reparto o hasta el final de la mano. La escoba recuerda las cartas capturadas y el cinquillo, qué cartas le faltaban a quien pasó.
+- **Siete y media.** Calcula la probabilidad exacta con las cartas que ve. Supone que la banca se planta entre 5 y 6.
 
 ## Pensado para el móvil
 

@@ -1,0 +1,15 @@
+[
+  { "juego": "brisca", "partidas": 400, "minimo": 0.55 },
+  { "juego": "brisca", "asientos": 4, "partidas": 400, "minimo": 0.55 },
+  { "juego": "tute", "partidas": 160, "minimo": 0.55 },
+  { "juego": "tute", "asientos": 4, "partidas": 300, "minimo": 0.55 },
+  { "juego": "pocha", "asientos": 4, "partidas": 240, "minimo": 0.55 },
+  { "juego": "subastado", "asientos": 4, "partidas": 80, "minimo": 0.55 },
+  { "juego": "mus", "asientos": 4, "partidas": 400, "minimo": 0.55 },
+  { "juego": "escoba", "partidas": 120, "minimo": 0.55 },
+  { "juego": "escoba", "asientos": 4, "partidas": 300, "minimo": 0.55 },
+  { "juego": "chinchon", "partidas": 200, "minimo": 0.55 },
+  { "juego": "chinchon", "asientos": 4, "partidas": 300, "minimo": 0.55 },
+  { "juego": "cinquillo", "asientos": 4, "partidas": 200, "minimo": 0.55 },
+  { "juego": "sieteymedia", "asientos": 4, "partidas": 400, "minimo": 0.52 }
+]

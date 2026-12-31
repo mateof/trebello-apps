@@ -214,7 +214,7 @@ test.describe('guests', () => {
     await entrarComo(page, 'p2');
     await expect(page.locator('.mz-portada').first()).toBeVisible();
     await page.locator('.mz-portada').first().click();
-    await page.locator('.mz-hoja .mz-primario').first().click();
+    await page.getByRole('button', { name: 'Partida rápida', exact: true }).click();
     await nombre(page).fill('Lola');
     await page.locator('.mz-hoja .mz-primario').last().click();
     await expect(page.locator('.mz-espera')).toBeVisible();

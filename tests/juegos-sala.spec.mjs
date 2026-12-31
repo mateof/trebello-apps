@@ -123,7 +123,7 @@ test('sheets take the focus to their main control without asking the browser for
   page.on('console', (message) => message.type() === 'error' && !/404/.test(message.text()) && console.push(message.text()));
   let frame = await open(page, [360, 640], { app: 'baraja', juego: 'brisca', aislado: 1 });
   await frame.locator('[data-juego=brisca]').first().tap();
-  await expect(frame.getByRole('button', { name: texts.es['m.rapida'], exact: true })).toBeFocused();
+  await expect(frame.getByRole('button', { name: texts.es['m.maq.jugar'], exact: true })).toBeFocused();
   await frame.getByRole('button', { name: texts.es['m.reglas'], exact: true }).tap();
   await expect(frame.locator('.gu-sigue')).toBeFocused();
   frame = await open(page, [360, 640], { app: 'baraja', juego: 'brisca', asientos: 2, fase: 'partida', aislado: 1 });
