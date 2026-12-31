@@ -486,9 +486,9 @@ span.nu-ficha,.nu .nu-ficha{background:linear-gradient(168deg,#fffdf5 22%,#f3e7c
       if (enviando) return;
       enviando = true;
       mandar([]);
-      const vale = await api.actuar(accion);
+      await api.actuar(accion);
       enviando = false;
-      if (!vale && !ocupado) repintar();
+      if (!ocupado) repintar();
     }
 
     function confirmar() {
@@ -616,9 +616,10 @@ span.nu-ficha,.nu .nu-ficha{background:linear-gradient(168deg,#fffdf5 22%,#f3e7c
     async function pintar(foto, eventos, { entrada } = {}) {
       if (!foto.view) return;
       const primera = !vista;
+      const seguia = Boolean(vista?.turn.includes(api.yo)) && api.meToca && !ocupado;
       vista = foto.view;
       marcadores();
-      if (!primera && !eventos.length && firma === firmaDe(vista) && pasosHechos.length && api.meToca) {
+      if (seguia && !entrada && firma === firmaDe(vista)) {
         repintar();
         return;
       }
