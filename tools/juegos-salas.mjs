@@ -7,6 +7,7 @@ const error = (code, detail) => Object.assign(new Error(code), { code, ...(detai
 
 const TOPE = 2 ** 31 - 1;
 const acotar = (ms) => Math.min(TOPE, Math.max(0, Number(ms) || 0));
+const PALABRAS_SUELTAS = ['mesa', 'luna', 'verde', 'tren', 'queso', 'lluvia', 'campana', 'zapato', 'sopa', 'nube', 'martillo', 'isla', 'reloj', 'limón', 'puente', 'gato'];
 const PIEZAS = ['q', 'r', 'b', 'n'];
 const NOMBRES_MAQUINA = ['Bip', 'Clac', 'Zum', 'Tac', 'Pling', 'Chas', 'Runrún', 'Tilín', 'Plof', 'Cric', 'Zas', 'Boing', 'Toc'];
 const RITMOS = { calm: 2, normal: 1, fast: 0.4 };
@@ -26,6 +27,7 @@ function deJugada(jugada) {
 }
 
 function deLista(opcion, vista, azar) {
+  if (opcion.write) return { type: opcion.type, [opcion.write]: azar.pick(PALABRAS_SUELTAS) };
   if (opcion.choose) return { type: opcion.type, cards: azar.shuffle(vista.hand).slice(0, 1 + azar.int(opcion.choose.max)) };
   return opcion.amount?.min === undefined ? opcion : { type: opcion.type, amount: opcion.amount.min };
 }

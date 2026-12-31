@@ -333,5 +333,10 @@
   "m.maq.caducada.d": "Sen unha conta, as partidas contra a máquina péchanse cando pasa un minuto sen ninguén conectado.",
   "m.maq.otra": "Xogar outra partida",
   "m.error.too_many_bot_games": "Hai demasiadas partidas contra a máquina en marcha. Pecha algunha en «As miñas mesas» ou proba máis tarde.",
-  "m.error.name_taken": "Xa hai alguén con ese nome na mesa."
+  "m.error.name_taken": "Xa hai alguén con ese nome na mesa.",
+  "m.grupo": "Equipo {n}",
+  "m.tuequipo": "o teu equipo",
+  "m.grupos.manda": "Toca dúas cadeiras para cambiar os equipos.",
+  "m.grupos.espera": "O anfitrión pode cambiar os equipos.",
+  "m.grupos.ayuda": "Cambia de cadeira para escoller equipo."
 }
