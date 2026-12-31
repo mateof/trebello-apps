@@ -6,7 +6,7 @@ import { ABREVIATURAS, DE_DOS, OFENSIVAS, SIN_VOCAL } from './lexico-filtros.mjs
 
 const AQUI = dirname(fileURLToPath(import.meta.url));
 const SALIDA = join(AQUI, '../../apps/fiesta/code');
-const LARGO = { minimo: 2, lema: 8, rara: { es: 7, gl: 7, en: 6 }, maximo: 15 };
+const LARGO = { minimo: 2, lema: 8, rara: { es: 6, gl: 7, en: 6 }, maximo: 15 };
 const FICHAS = 96;
 const PARTE_MINIMA = 0.0015;
 const ANCHO = 118;
@@ -137,7 +137,7 @@ function agrupar(familias, idioma) {
 }
 
 const AVISO = {
-  es: 'Derivado del diccionario es_ES de RLA-ES (https://github.com/sbosio/rla-es), copyright Santiago Bosio y colaboradores, con licencia MPL 1.1 o posterior (https://www.mozilla.org/MPL/1.1/). Cambios: formas sin tildes, filtradas y agrupadas por finales. El reparto entre vocabulario común y raro usa frases de Tatoeba (https://tatoeba.org), CC BY 2.0 FR.',
+  es: 'Derivado del diccionario es_ES de RLA-ES (https://github.com/sbosio/rla-es), copyright Santiago Bosio y colaboradores, publicado bajo MPL 1.1 o posterior; aquí se usa la MPL 2.0. This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. Cambios, de diciembre de 2026: formas sin tildes, filtradas y agrupadas por finales. El reparto entre vocabulario común y raro usa frases de Tatoeba (https://tatoeba.org), CC BY 2.0 FR.',
   gl: 'Derivado das táboas de conxugación e dos lemas galegos do Wiktionary en inglés (https://en.wiktionary.org), extraídos por kaikki.org, coa licenza CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). O reparto entre vocabulario común e raro usa FrequencyWords (https://github.com/hermitdave/FrequencyWords), CC BY-SA 4.0. Cambios: formas sen acentos, filtradas e agrupadas por finais.',
   en: 'Derived from SCOWL 2020.12.07 (http://wordlist.aspell.net), copyright 2000-2018 Kevin Atkinson and others; the full notice follows the rare words. Changes: filtered and grouped by endings.',
 };

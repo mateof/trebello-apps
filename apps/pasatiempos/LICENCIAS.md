@@ -4,7 +4,7 @@ El código de la app sigue la licencia del repositorio. Las listas de palabras l
 
 | Datos | Fichero | Origen | Licencia |
 | --- | --- | --- | --- |
-| Palabras que se aceptan en español | `code/palabras-es.js`, `aceptadas` | [RLA-ES](https://github.com/sbosio/rla-es), de Santiago Bosio y colaboradores | [MPL 1.1](https://www.mozilla.org/MPL/1.1/) |
+| Palabras que se aceptan en español | `code/palabras-es.js`, `aceptadas` | [RLA-ES](https://github.com/sbosio/rla-es), de Santiago Bosio y colaboradores | [MPL 2.0](licencias/MPL-2.0.txt) |
 | Palabras que se aceptan en inglés | `code/palabras-en.js`, `aceptadas` | [SCOWL](http://wordlist.aspell.net) 2020.12.07, de Kevin Atkinson | [Permiso de SCOWL](licencias/scowl.txt), se copia entero |
 | Soluciones de «Palabra escondida» en los tres idiomas | `code/palabras-*.js`, `soluciones` | escritas para esta app | la del repositorio |
 | Temas de la sopa de letras | `code/temas-*.js` | escritos para esta app | la del repositorio |
@@ -12,9 +12,9 @@ El código de la app sigue la licencia del repositorio. Las listas de palabras l
 
 ## Español: RLA-ES
 
-El diccionario se publica bajo GPL 3 o posterior, LGPL 3 o posterior o MPL 1.1 o posterior, a elegir. Aquí se usa bajo **MPL 1.1**, que solo alcanza a `code/palabras-es.js`. El fichero lleva el aviso dentro, en `aviso`, y la app lo enseña en la ayuda del juego.
+El diccionario se publica bajo GPL 3 o posterior, LGPL 3 o posterior o MPL 1.1 o posterior, a elegir. Aquí se usa bajo **MPL 2.0**, una versión posterior de la misma licencia, que alcanza a todo `code/palabras-es.js` y a ningún otro fichero. El fichero lleva el aviso dentro, en `aviso`, y la app lo enseña en la ayuda del juego. El texto completo está en [`licencias/MPL-2.0.txt`](licencias/MPL-2.0.txt).
 
-Cambios sobre el original, hechos con `tools/juegos-datos/palabras.mjs`:
+Cambios sobre el original, hechos en diciembre de 2026 con `tools/juegos-datos/palabras.mjs`:
 
 - se aplican los sufijos y prefijos del diccionario para sacar todas las formas
 - quedan solo las de 4, 5 y 6 letras en minúscula

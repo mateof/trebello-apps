@@ -1,5 +1,5 @@
 const Palabras = {
-  aviso: 'Las palabras que se aceptan salen del diccionario RLA-ES, de Santiago Bosio y colaboradores (github.com/sbosio/rla-es), modificado: solo formas de 4, 5 y 6 letras sin tildes. Licencia MPL 1.1, mozilla.org/MPL/1.1. Las soluciones son de esta app.',
+  aviso: 'Las palabras que se aceptan salen del diccionario RLA-ES, copyright Santiago Bosio y colaboradores (github.com/sbosio/rla-es), publicado bajo MPL 1.1 o posterior; aquí se usa la MPL 2.0. Cambios, de diciembre de 2026: solo formas de 4, 5 y 6 letras, sin tildes y agrupadas. Las soluciones son de esta app. This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.',
   soluciones: {
     4: `
 agua aire ajos alas alba alma alta alto alud amar amor anís arca arco arma arpa arte asar asno aspa atar atún aula auto aves ayer azar azul años baja
