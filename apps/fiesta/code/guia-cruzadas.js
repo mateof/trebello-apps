@@ -87,7 +87,7 @@
 
   async function propone(e) {
     const rara = palabra('rara');
-    const lado = 36;
+    const lado = Math.min(36, 300 / rara.length - 3);
     const x = 160 - ((rara.length - 1) * (lado + 3)) / 2;
     [...rara].forEach((letra, i) => ficha(e, letra, [x + i * (lado + 3), 62], { lado }));
     e.rotulo(lineas('r.falta'), 160, 20, { tono: 'mal' });

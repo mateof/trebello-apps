@@ -12,6 +12,7 @@
 .cz-ventana:not([data-pasea]) .cz-mundo{transition:transform .34s cubic-bezier(.2,.9,.3,1)}
 .cz .cz-casilla,.cz-suelta.cz-casilla{position:relative;min-width:0;min-height:0;width:100%;height:100%;padding:0;margin:0;border:0;border-radius:0;background:light-dark(#f3ead4,#26444a);box-shadow:inset 0 0 0 .5px light-dark(#cdbf9d,#163238);color:light-dark(#6b5a3a,#cfe5e2);font:800 calc(var(--c)*.44)/1 var(--display);display:grid;place-items:center;cursor:pointer}
 .cz .cz-casilla:focus-visible{outline:2px solid #ffd668;outline-offset:-2px;z-index:6}
+.gu-cosa.cz-suelta{position:absolute}
 .cz-premio{width:78%;height:78%;display:grid;place-items:center;color:#fff}
 .cz-palabra3 .cz-premio,.cz-palabra2 .cz-premio{width:92%;height:92%;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
 .cz-letra3 .cz-premio,.cz-letra2 .cz-premio{border-radius:50%}
@@ -108,8 +109,8 @@
       return `<g transform="translate(${x} ${y})"><rect y="5" width="54" height="54" rx="10" fill="#7a4a12"/><rect width="54" height="54" rx="10" fill="#ffe6a6"/><path d="M8 5h38q3 0 3 3" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".9"/><text x="25" y="39" text-anchor="middle" font-family="Avenir Next,Avenir,Century Gothic,Trebuchet MS,sans-serif" font-weight="800" font-size="35" fill="#2a1a08">${letra}</text><text x="48" y="49" text-anchor="end" font-family="Avenir Next,Trebuchet MS,sans-serif" font-weight="700" font-size="11" fill="#2a1a08">${valueOf(letra.toLowerCase())}</text></g>`;
     };
     const [tumbada, erguida] = [T['cruzadas.portada.h'], T['cruzadas.portada.v']];
-    const cruce = 3;
-    const premios = { '0-0': ['#c93c34', 3], '4-0': ['#2a62b8', 2], '1-1': ['#24786c', 2], '3-1': ['#b8650c', 2], '0-4': ['#2a62b8', 3], '4-4': ['#c93c34', 3], '3-2': ['#24786c', 2], '1-4': ['#b8650c', 2] };
+    const cruce = 1;
+    const premios = { '0-0': ['#c93c34', 3], '4-0': ['#2a62b8', 2], '1-3': ['#24786c', 2], '3-3': ['#b8650c', 2], '0-4': ['#2a62b8', 3], '4-4': ['#c93c34', 3], '3-2': ['#24786c', 2], '1-4': ['#b8650c', 2] };
     const casillas = Array.from({ length: 25 }, (_nada, i) => {
       const [columna, fila] = [i % 5, Math.floor(i / 5)];
       const [x, y] = [30 + columna * 60, 62 + fila * 60];
