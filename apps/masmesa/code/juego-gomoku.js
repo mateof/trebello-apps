@@ -32,7 +32,7 @@
 .gk-pregunta p{margin:0;font-weight:700;font-size:.95rem;line-height:1.25;text-wrap:balance}
 .du .gk-pregunta .du-boton{justify-content:flex-start;height:auto;min-height:46px;padding:4px 10px;text-align:start;font-size:.92rem}
 .gk-pregunta .cs-ficha{width:29px;height:29px}
-@container (min-aspect-ratio:11/10){.gk-pregunta{grid-template-columns:minmax(0,1fr)}.gk-pregunta .cs-ficha{width:24px;height:24px}}
+@container (min-aspect-ratio:11/10){.gk-pregunta{grid-template-columns:minmax(0,1fr)}.du .gk-pregunta .du-boton{padding:3px 6px;font-size:.84rem}.gk-pregunta .cs-ficha{width:24px;height:24px}}
 `);
 
   function portada() {
