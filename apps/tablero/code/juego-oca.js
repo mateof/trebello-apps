@@ -141,6 +141,7 @@
   Duelo.dibujos.oca = { ARTE, FONDOS, JARDIN, PRADO_ALTO, RUTA, VOLANDO, bordear, casilla, lienzo };
 
   Mesa.registrar('oca', {
+    azar: true,
     antihorario: true,
     opciones: [
       { id: 'dice', tipo: 'eleccion', etiqueta: T['oca.o.dados'], valores: [{ valor: 1, etiqueta: T['oca.o.uno'] }, { valor: 2, etiqueta: T['oca.o.dos'] }], inicial: 1 },
