@@ -43,7 +43,7 @@
   };
 
   const tapa = async (e) => {
-    const t = pano(e, 'w32 w42 w52 b43 b31');
+    const t = pano(e, 'w32 w42 w52 b43 b24');
     await e.espera(400);
     const puntas = t.aros(['22', '62'], 'mal');
     e.rotulo(r(e, 'abierto'), 160, 32, { tono: 'mal' });

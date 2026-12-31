@@ -303,6 +303,7 @@
   };
 
   const FAIR_STONE = [2, 1];
+  const SAFE_RIM = 3;
   const OPENINGS = [[[1, 6], [3, 6], [4, 4]], [[2, 4], [1, 7], [5, 3]], [[0, 5], [3, 7], [4, 5]]];
 
   function turned([row, col], size, spin) {
@@ -317,6 +318,13 @@
     if (ctx.options.opening === 'swap') return free.get(turned(FAIR_STONE, size, ctx.random.int(8)));
     const fitting = Array.from({ length: OPENINGS.length * 8 }, (_, kind) => OPENINGS[kind >> 3].map((spot) => turned(spot, size, kind & 7))).filter((stones) => history.every((at, i) => stones[i] === at));
     return free.get(fitting.length ? ctx.random.pick(fitting)[history.length] : -1) ?? ctx.random.pick(roots);
+  }
+
+  function colourFor({ size, history }, roots) {
+    if (history.length !== 1) return null;
+    const [at] = history;
+    const [row, col] = [Math.floor(at / size), at % size].map((line) => Math.min(line, size - 1 - line));
+    return roots.find(({ move }) => move === (row + col > SAFE_RIM && Math.min(row, col) ? -TAKE_BLACK : -TAKE_WHITE));
   }
 
   function centred(view, ctx, roots) {
@@ -352,8 +360,7 @@
     levels: LEVELS,
     book(view, ctx) {
       const roots = this.roots(view);
-      if (view.phase === 'choose') return null;
-      const root = (view.phase === 'open' && openingStone(view, ctx, roots)) || (view.history.length < 2 && centred(view, ctx, roots)) || (ctx.level === 'easy' && guess(imagine(view, null, ctx), ctx, roots));
+      const root = view.phase === 'choose' ? colourFor(view, roots) : (view.phase === 'open' && openingStone(view, ctx, roots)) || (view.history.length < 2 && centred(view, ctx, roots)) || (ctx.level === 'easy' && guess(imagine(view, null, ctx), ctx, roots));
       if (!root) return null;
       return { ...root, move: -PASS };
     },
