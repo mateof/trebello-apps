@@ -141,6 +141,14 @@ Trebello no tiene una orden para salir de una mesa por su `id`. «Mis mesas» la
 
 Cada juego con máquina tiene un `rival-<juego>.js` que llama a `Rival.define` con `imagine`, `board`, `roots`, `played`, `fresh`, `levels`, `level`, `even`, `hopeless`, `note` y, si tiene aperturas, `book`. La máquina solo recibe la vista de su asiento. La fuerza se fija por nodos, no por tiempo, para que los torneos se puedan repetir.
 
+Los juegos de tablero con azar o piezas ocultas escriben su propio `decide`, sin `rival-comun`:
+
+- **Flota.** Cuenta en cuántos sitios cabe cada barco que queda. Imaginar flotas enteras no ahorra disparos frente a esa cuenta, así que no se hace.
+- **Dominó.** Reparte las fichas que no ve, juega cada mano imaginada hasta el final y elige la ficha que mejor sale. El difícil recuerda en `memory` qué números le faltan a cada uno, por sus pases y sus robos. Al robar solo se juega la última ficha, así que las demás de esa mano tampoco casaban.
+- **Backgammon.** Valora el turno entero con una suma de rasgos (carrera, fichas sueltas, puntos hechos, barreras). Los pesos salen de 180.000 partidas contra sí mismo ajustadas por diferencias temporales, y dan la probabilidad de ganar que usa el cubo. No distingue ganar doble o triple.
+- **Parchís.** Valora cómo queda cada jugada: avance, riesgo de que la coman, barreras y premios.
+- **Oca.** Solo tira: un nivel.
+
 `npm run juegos:torneo -- --app tablero --juego ajedrez --partidas 100` enfrenta cada nivel con el anterior y le pide al menos el 65 % de los puntos. `--corto` juega la serie de `tests/torneos.json`, la misma de la CI. `npm run juegos:medir` mide la CPU en el proceso real de Trebello.
 
 Con suerte o cartas ocultas, `--asientos 4` llena la mesa con los dos niveles alternados: con 4, uno juega en los asientos 0 y 2 y el otro en 1 y 3, así que también sirve para parejas. El mismo reparto se juega con los niveles cambiados de asiento (2 partidas con asientos pares, 6 con 3 y 10 con 5) y esa tanda cuenta como un solo dato para el margen. Se puntúa la parte de la victoria que se lleva el nivel alto: 50 % es igualdad. En `torneos.json`, cada entrada admite `juego`, `opciones`, `asientos`, `niveles`, `partidas` y `minimo` (0,65 si no lo pones). Para que salgan en las tablas, `decide` devuelve también `nodes`, los nodos o partidas imaginadas, y `depth`.
