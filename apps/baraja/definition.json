@@ -382,7 +382,16 @@
           120,
           0
         ],
-        "spectators": true
+        "spectators": true,
+        "bots": {
+          "engine": 1,
+          "module": "rival-sieteymedia",
+          "levels": [
+            "easy",
+            "normal"
+          ],
+          "seats": 4
+        }
       },
       {
         "id": "pocha",
@@ -651,6 +660,11 @@
       "id": "rival-cinquillo",
       "name": "rival-cinquillo",
       "file": "code/rival-cinquillo.js"
+    },
+    {
+      "id": "rival-sieteymedia",
+      "name": "rival-sieteymedia",
+      "file": "code/rival-sieteymedia.js"
     }
   ]
 }
