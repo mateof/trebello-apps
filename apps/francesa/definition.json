@@ -89,6 +89,9 @@
         "guia",
         "maquinas",
         "mesa",
+        "reglas-ronda",
+        "contrato",
+        "ligar",
         "juego-holdem",
         "juego-corazones",
         "juego-picas",
@@ -230,7 +233,8 @@
         "icon": "layers",
         "module": "reglas-continental",
         "include": [
-          "reglas-ronda"
+          "reglas-ronda",
+          "contrato"
         ],
         "minPlayers": 2,
         "maxPlayers": 6,
@@ -434,6 +438,16 @@
       "id": "reglas-ronda",
       "name": "reglas-ronda",
       "file": "code/reglas-ronda.js"
+    },
+    {
+      "id": "contrato",
+      "name": "contrato",
+      "file": "code/contrato.js"
+    },
+    {
+      "id": "ligar",
+      "name": "ligar",
+      "file": "code/ligar.js"
     },
     {
       "id": "reglas-holdem",
