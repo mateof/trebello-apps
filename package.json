@@ -8,11 +8,15 @@
   },
   "scripts": {
     "check": "node tools/check.mjs",
+    "bots:sync": "node tools/bots.mjs",
     "build": "node tools/build.mjs",
     "build:test": "node tools/build.mjs --ephemeral",
     "juegos": "node tools/juegos-banco.mjs",
+    "juegos:medir": "node tools/juegos-medir.mjs",
+    "juegos:torneo": "node tools/juegos-torneo.mjs",
     "keygen": "node tools/keygen.mjs",
     "test": "playwright test",
+    "test:reglas": "playwright test -c playwright.rules.config.mjs",
     "test:app": "node tools/test-app.mjs",
     "test:smoke": "playwright test tests/smoke.spec.mjs"
   },

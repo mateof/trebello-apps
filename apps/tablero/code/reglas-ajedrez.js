@@ -247,7 +247,7 @@ var Ajedrez = (() => {
     return bishops.every((shade) => shade === bishops[0]);
   }
 
-  const engine = { fromFen, perft, legalMoves, insufficient };
+  const engine = { fromFen, perft, legalMoves, insufficient, parse, candidates, play, unplay, attacked };
 
   const CLOCKS = {
     none: null,

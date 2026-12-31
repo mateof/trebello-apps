@@ -1,0 +1,7 @@
+{
+  "engine": 1,
+  "trebello": "0.40.0",
+  "source": "server/src/rooms/bots/v1.ts",
+  "sha256": "53131289a192d6069a999f5bcf2dcbbac116ee98b417be37b1b229a2269a4b77",
+  "license": "MIT"
+}
