@@ -269,7 +269,17 @@
           120,
           0
         ],
-        "spectators": true
+        "spectators": true,
+        "bots": {
+          "engine": 1,
+          "module": "rival-mus",
+          "levels": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "seats": 4
+        }
       },
       {
         "id": "escoba",
@@ -594,6 +604,11 @@
       "id": "rival-subastado",
       "name": "rival-subastado",
       "file": "code/rival-subastado.js"
+    },
+    {
+      "id": "rival-mus",
+      "name": "rival-mus",
+      "file": "code/rival-mus.js"
     }
   ]
 }
