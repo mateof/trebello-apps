@@ -723,6 +723,7 @@ test.describe('playing the computer', () => {
     await expect(marco.locator('.mz-hoja').last()).toContainText(ES['m.mismesas.salir.partida']);
     expect(sala.seats[0].left).toBe(false);
     await boton(marco, ES['m.cancelar']).last().click();
+    await expect(boton(marco, ES['m.salir'])).toHaveCount(0);
     await expect(marco.locator('.mz-mia')).toHaveCount(1);
     expect(sala.seats[0].left).toBe(false);
     await marco.locator('.mz-mia-cerrar').click();
