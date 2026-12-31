@@ -212,6 +212,10 @@
         escrita = '';
         intentos.push(intento);
         guardar();
+        if (motor.acabada(intentos, solucion)) {
+          api.reloj.parar();
+          api.decidir(resultado());
+        }
         utiles();
         const marcas = motor.evaluar(intento, solucion);
         const giros = [];
@@ -236,10 +240,15 @@
         aplicarEspera();
       }
 
+      function resultado() {
+        const ganada = motor.acertada(intentos, solucion);
+        return { ganada, ...(ganada ? { puntos: intentos.length } : {}) };
+      }
+
       async function acabar(ultimas = []) {
         ocupada = true;
         enEspera = [];
-        const ganada = motor.acertada(intentos, solucion);
+        const { ganada } = resultado();
         api.reloj.parar();
         if (ganada) {
           for (const nodo of ultimas) {
@@ -248,7 +257,7 @@
           }
         }
         await api.fx.pausa(300);
-        if (viva) void api.terminar({ ganada, ...(ganada ? { puntos: intentos.length } : {}), lamina: laminaFinal(), titular: ganada ? texto(`palabradia.bravo.${intentos.length}`) : texto('palabradia.era', { palabra: solucion }) });
+        if (viva) void api.terminar({ ...resultado(), lamina: laminaFinal(), titular: ganada ? texto(`palabradia.bravo.${intentos.length}`) : texto('palabradia.era', { palabra: solucion }) });
       }
 
       function laminaFinal() {

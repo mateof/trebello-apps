@@ -211,6 +211,7 @@
       async function ganar() {
         acabada = true;
         api.reloj.parar();
+        api.decidir({ ganada: true });
         plantarBanderas();
         const [ultima] = minas;
         await Promise.all(celdas.map((nodo, celda) => Efectos.animar(nodo, [{ scale: 1 }, { scale: 1.14, filter: 'brightness(1.3)' }, { scale: 1 }], { ms: 480, retraso: 200 + (Math.abs(Math.floor(celda / columnas) - Math.floor(ultima / columnas)) + (celda % columnas)) * 34 })));
@@ -231,6 +232,7 @@
         api.reloj.parar();
         pisada = mina;
         guardar();
+        api.decidir({ ganada: false });
         resaltarDerrota();
         visible[mina] = null;
         pintar();

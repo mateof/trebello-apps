@@ -181,8 +181,8 @@ test('dosmil: a blocked board given up during its last animation does not offer 
     }),
   });
   await rematar(page);
-  await SALIDAS['going back'](page);
   expect(estado.banco.marcas).toHaveLength(0);
+  await SALIDAS['going back'](page);
   await continuar(page);
   await expect(page.getByRole('heading', { name: ui['dosmil.sinhueco'] })).toBeVisible();
   await apuntadaUnaVez(page, 'dosmil', { ganada: false });

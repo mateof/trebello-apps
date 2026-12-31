@@ -655,7 +655,7 @@ const Pasatiempos = (() => {
       antes: [],
     };
     if (!datos.semilla) datos.semilla = diario ? Azar.semillaDelReto(juego, datos.dia, datos.nivel) : Azar.semillaNueva();
-    const cuenta = !diario || !(retos[juego] || repite);
+    const cuenta = previa?.decidida?.cuenta ?? (!diario || !(retos[juego] || repite));
     abrirPartida({ complemento, datos: { ...datos, antes: datos.antes ?? [] }, cuenta });
   }
 
@@ -723,7 +723,7 @@ const Pasatiempos = (() => {
       };
       const opcion = (dibujado, etiqueta, alPulsar, clase = '') => el('button', { type: 'button', class: clase, onclick: alPulsar }, icono(dibujado), etiqueta);
       const empezarOtra = async () => {
-        if (datos.estado !== null && !terminada && !(await confirmar({ titulo: texto('p.reiniciar.titulo'), detalle: texto(diario ? 'p.reiniciar.reto' : 'p.reiniciar.detalle'), aceptar: texto('p.reiniciar.si') }))) return;
+        if (datos.estado !== null && !terminada && !datos.decidida && !(await confirmar({ titulo: texto('p.reiniciar.titulo'), detalle: texto(diario ? 'p.reiniciar.reto' : 'p.reiniciar.detalle'), aceptar: texto('p.reiniciar.si') }))) return;
         otraVez();
       };
       const cuerpo = el(
@@ -750,8 +750,10 @@ const Pasatiempos = (() => {
     }
 
     function otraVez() {
-      const arrastre = terminada ? null : { dia: datos.dia, ms: Math.round(reloj.ms()), pistas: datos.pistas };
-      const repetido = terminada || !cuenta ? datos.dia : null;
+      const acabada = terminada || Boolean(datos.decidida);
+      if (datos.decidida) void apuntarLaMarca();
+      const arrastre = acabada ? null : { dia: datos.dia, ms: Math.round(reloj.ms()), pistas: datos.pistas };
+      const repetido = acabada || !cuenta ? datos.dia : null;
       terminada = true;
       if (diario) {
         void jugar(juego, { diario: true, nueva: true, repetido, arrastre });
@@ -796,18 +798,40 @@ const Pasatiempos = (() => {
       return valor;
     }
 
-    async function terminar({ ganada = true, tiempo, puntos, detalles = [], titular, mensaje: frase, lamina } = {}) {
-      if (terminada || !viva) return;
-      terminada = true;
+    function fijarResultado({ ganada = true, tiempo, puntos } = {}) {
+      if (datos.decidida) return;
       reloj.parar('fin');
-      herramientas([]);
       const segundos = tiempo ?? Math.max(1, Math.round(reloj.ms() / 1000));
+      const marca = { juego, nivel, dia: datos.dia, diario: diario && cuenta, fecha: Date.now(), ganada, tiempo: segundos, pistas: datos.pistas, ...(puntos === undefined ? {} : { puntos: Math.round(puntos) }), ...(complemento.porIdioma ? { idioma: api.idioma } : {}) };
+      datos.decidida = { marca: Marcas.firmar(marca), cuenta };
+      datos.antes = [];
+    }
+
+    let apunte = null;
+    function apuntarLaMarca() {
+      apunte ??= cuenta ? apuntarDecidida(datos) : Promise.resolve({ estado: 'repetido', marca: datos.decidida.marca });
+      return apunte;
+    }
+
+    function decidir(resultado) {
+      if (terminada || !viva || datos.decidida) return;
+      fijarResultado(resultado);
+      guardar();
+      void Guardado.escribirYa();
+    }
+
+    async function terminar({ detalles = [], titular, mensaje: frase, lamina, ...resultado } = {}) {
+      if (terminada || !viva) return;
+      fijarResultado(resultado);
+      reloj.parar('fin');
+      terminada = true;
+      herramientas([]);
       noDormir(false);
       Guardado.quitarPartida(datos);
-      const marca = { juego, nivel, dia: datos.dia, diario: diario && cuenta, fecha: Date.now(), ganada, tiempo: segundos, pistas: datos.pistas, ...(puntos === undefined ? {} : { puntos: Math.round(puntos) }), ...(complemento.porIdioma ? { idioma: api.idioma } : {}) };
+      const { marca } = datos.decidida;
       const antes = niveles.get(`${juego}|${nivel}`);
-      if (diario && cuenta) ponerReto(marca);
-      const apuntada = diario && !cuenta ? Promise.resolve({ estado: 'repetido', marca }) : Marcas.guardar(marca).then(confirmarReto);
+      const apuntada = apuntarLaMarca();
+      const { ganada } = marca;
       if (ganada) {
         Sonido.tocar('victoria');
         Efectos.fiesta();
@@ -852,9 +876,9 @@ const Pasatiempos = (() => {
         if (datos.estado !== null) datos.antes = [...datos.antes, datos.estado].slice(-300);
         api.guardar(estado, opciones);
       },
-      puedeDeshacer: () => datos.antes.length > 0,
+      puedeDeshacer: () => datos.antes.length > 0 && !datos.decidida,
       deshacer() {
-        if (!datos.antes.length) return null;
+        if (!datos.antes.length || datos.decidida) return null;
         datos.estado = datos.antes.at(-1);
         datos.antes = datos.antes.slice(0, -1);
         guardar();
@@ -871,6 +895,7 @@ const Pasatiempos = (() => {
       },
       ajuste: (id) => ajusteDe(juego, id),
       ponerAjuste: (id, valor) => ponerAjuste(juego, id, valor),
+      decidir,
       terminar,
       trabajar,
       mensaje,
@@ -905,6 +930,7 @@ const Pasatiempos = (() => {
       foco: escena,
       quitar() {
         guardarReloj();
+        if (datos.decidida && !terminada) void apuntarLaMarca();
         viva = false;
         noDormir(false);
         clearTimeout(relojCinta);
@@ -1103,8 +1129,25 @@ const Pasatiempos = (() => {
     }
   }
 
+  async function apuntarDecidida(previa) {
+    const { marca, estado } = previa.decidida;
+    if (estado) return { estado, marca };
+    if (marca.diario) ponerReto(marca);
+    const respuesta = confirmarReto(await Marcas.guardar(marca));
+    Guardado.anotarApunte(previa, respuesta);
+    return respuesta;
+  }
+
+  async function recogerDecididas() {
+    for (const previa of await Guardado.decididas(juegos())) {
+      if (previa.decidida.cuenta) await apuntarDecidida(previa);
+      if (previa.diario && previa.dia !== hoy) Guardado.quitarPartida(previa);
+    }
+  }
+
   async function volver() {
     const distinto = await ponerseAlDia({ tope: null });
+    void recogerDecididas();
     void Guardado.escribirYa();
     void Marcas.reintentar();
     if (partida) {
@@ -1151,6 +1194,7 @@ const Pasatiempos = (() => {
     window.addEventListener('focus', () => void volver());
     const llegada = trebello.context.nav;
     irAlSalon();
+    void recogerDecididas();
     void Marcas.reintentar();
     porEnlace(llegada);
   }

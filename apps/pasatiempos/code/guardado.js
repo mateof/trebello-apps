@@ -21,6 +21,7 @@ const Guardado = (() => {
   let ultima = -Infinity;
   let fallos = 0;
   let disponible = true;
+  let conPrisa = false;
   let avisos = { alFallar() {}, alRecuperar() {}, alAdelantarse() {} };
 
   const pausa = (ms) => new Promise((listo) => setTimeout(listo, ms));
@@ -103,7 +104,8 @@ const Guardado = (() => {
     enVuelo.add(clave);
     try {
       const aFondo = lote.some((cambio) => !cambio.partida);
-      if (aFondo || performance.now() - contacto > FRESCO) await repasar({ aFondo });
+      const decidida = lote.some(({ partida }) => partida?.decidida);
+      if (!decidida && (aFondo || performance.now() - contacto > FRESCO)) await repasar({ aFondo });
       const guardado = await pedir(clave);
       const valor = aplicar(lote, guardado);
       if (!iguales(valor, guardado)) {
@@ -115,14 +117,16 @@ const Guardado = (() => {
         cambios.delete(clave);
         valores.set(clave, valor);
         avisos.alAdelantarse(valor);
-        return;
+        return true;
       }
       if (jugada) conocidas.set(clave, jugada.fecha);
       valores.set(clave, aplicar(descontar(clave, lote), valor));
+      return true;
     } catch (error) {
-      if (sinRemedio(error)) descontar(clave, lote);
-      else fallos += 1;
+      const sinArreglo = sinRemedio(error);
+      if (sinArreglo) descontar(clave, lote);
       fallo(error);
+      return sinArreglo;
     } finally {
       enVuelo.delete(clave);
     }
@@ -132,18 +136,26 @@ const Guardado = (() => {
     clearTimeout(turno);
     turno = null;
     const claves = [...cambios.keys()].filter((clave) => !enVuelo.has(clave));
+    conPrisa ||= claves.length < cambios.size;
     if (!claves.length) return;
     if (sinRed()) {
       fallo();
       return;
     }
     ultima = performance.now();
-    await Promise.all(claves.map(escribir));
+    const resueltas = await Promise.all(claves.map(escribir));
+    if (resueltas.includes(false)) fallos += 1;
     programar();
   }
 
   function programar() {
     if (turno || !cambios.size) return;
+    if (conPrisa && !fallos) {
+      if (enVuelo.size) return;
+      conPrisa = false;
+      void escribirYa();
+      return;
+    }
     const falta = fallos ? ESPERAS_TRAS_FALLO[Math.min(fallos, ESPERAS_TRAS_FALLO.length) - 1] : ultima + ESPERA - performance.now();
     if (falta <= 0) void escribirYa();
     else turno = setTimeout(escribirYa, falta);
@@ -183,7 +195,7 @@ const Guardado = (() => {
     if (!mia) return false;
     const clave = claveDe(mia.juego, mia.diario);
     const primera = cambios.get(clave)?.find((cambio) => cambio.partida)?.primera ?? mia.fecha;
-    const hacer = (guardada) => (mandaLaGuardada(guardada, { conocida: conocidas.get(clave) ?? 0, primera, fecha: mia.fecha }) ? guardada : mia);
+    const hacer = (guardada) => (!mia.decidida && mandaLaGuardada(guardada, { conocida: conocidas.get(clave) ?? 0, primera, fecha: mia.fecha }) ? guardada : mia);
     valores.set(clave, mia);
     cambios.set(clave, [{ hacer, partida: mia, primera }]);
     programar();
@@ -207,6 +219,9 @@ const Guardado = (() => {
 
   const quitarPartida = (partida) => cambiar(claveDe(partida.juego, partida.diario), (guardada) => (guardada && !mismaPartida(guardada, partida) ? guardada : null));
 
+  const anotarApunte = (partida, { estado, marca }) =>
+    cambiar(claveDe(partida.juego, partida.diario), (guardada) => (guardada?.decidida && mismaPartida(guardada, partida) ? { ...guardada, decidida: { ...guardada.decidida, estado, marca } } : guardada));
+
   async function partidas(juegos, hoy) {
     const vivas = [];
     for (const juego of juegos) {
@@ -214,12 +229,18 @@ const Guardado = (() => {
       if (libre?.juego === juego) vivas.push(libre);
       if (reto?.juego !== juego) continue;
       if (reto.dia === hoy) vivas.push(reto);
-      else if (reto.dia < Azar.sumarDias(hoy, -DIAS_DE_UN_RETO)) quitarPartida(reto);
+      else if (!reto.decidida && reto.dia < Azar.sumarDias(hoy, -DIAS_DE_UN_RETO)) quitarPartida(reto);
     }
     return vivas.sort((a, b) => (b.fecha ?? 0) - (a.fecha ?? 0));
   }
 
   const partida = (juego, diario) => leer(claveDe(juego, diario));
+
+  async function decididas(juegos) {
+    const lista = [];
+    for (const juego of juegos) for (const diario of [false, true]) lista.push(await partida(juego, diario));
+    return lista.filter((una) => una?.decidida);
+  }
 
   async function abrirPartida(juego, diario) {
     const guardada = await partida(juego, diario);
@@ -241,5 +262,5 @@ const Guardado = (() => {
     });
   }
 
-  return { leer, releer, cambiar, ponerAjuste, escribirYa, ponerPartida, ponerReloj, quitarPartida, unirAjuste, partidas, partida, abrirPartida, encoger, vigilar, sinRed, disponible: () => disponible, BYTES_PARTIDA };
+  return { leer, releer, cambiar, ponerAjuste, escribirYa, ponerPartida, ponerReloj, quitarPartida, anotarApunte, unirAjuste, partidas, decididas, partida, abrirPartida, encoger, vigilar, sinRed, disponible: () => disponible, BYTES_PARTIDA };
 })();

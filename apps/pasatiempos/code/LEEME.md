@@ -85,7 +85,8 @@ Textos: en `ui` de los tres idiomas, con el prefijo del juego. El armazón lee `
 | `puedeDeshacer()`, `deshacer()` | `deshacer` devuelve el estado anterior, ya guardado, o `null` |
 | `reloj` | `ms()`, `arrancar()`, `parar()`, `seguir()`. Ya se para solo al ocultar la página, en pausa, con una hoja abierta y mientras se prepara el tablero |
 | `pista({ coste })`, `pistas` | cuenta una pista y suma 20 segundos al reloj, o los milisegundos de `coste` |
-| `terminar({ ganada, puntos, tiempo, titular, mensaje, detalles, lamina })` | acaba, apunta la marca y enseña el final. `tiempo` (segundos) sale del reloj si no lo das. `detalles` son pares `[rótulo, valor]`. `lamina` es un nodo que sale en el final en lugar de la portada. Espera antes a tu animación de cierre |
+| `decidir({ ganada, puntos, tiempo })` | la partida ya tiene resultado y falta la animación. Para el reloj, fija la marca y guarda sin esperar. Llámala con el estado final ya guardado |
+| `terminar({ ganada, puntos, tiempo, titular, mensaje, detalles, lamina })` | acaba, apunta la marca y enseña el final. `tiempo` (segundos) sale del reloj si no lo das. `detalles` son pares `[rótulo, valor]`. `lamina` es un nodo que sale en el final en lugar de la portada. Espera antes a tu animación de cierre. Si ya llamaste a `decidir`, vale aquel resultado |
 | `herramientas(lista)` | barra de botones: `{ id, icono, etiqueta, alPulsar, inactiva?, activa?, cuenta?, primaria? }`. Llámala en cada pintura, que solo cambia lo que toca. De 2 a 5 botones |
 | `trabajar(generador, { mensaje })` | ejecuta una función generadora (`function*`) a ratos de 10 ms, con un aviso si tarda. Devuelve su valor, o `null` si la persona se ha ido |
 | `ajuste(id)`, `ponerAjuste(id, valor)` | los `ajustes`, que se recuerdan por juego |
@@ -135,6 +136,7 @@ La colección `marcas` guarda una fila por partida terminada: `juego`, `nivel`, 
 - La escribe la app de cada persona al terminar. No hay un servidor que arbitre y la ayuda lo dice.
 - El rol `jugador` solo puede crear marcas a su nombre y nadie más que el dueño puede cambiarlas o borrarlas. `clave` es única: en los retos sale de día, juego, nivel y persona, así que solo cuenta el primer intento.
 - Trebello contesta a una `clave` repetida con un 502 genérico. Por eso, ante un fallo del servidor, la app mira si esa `clave` ya está antes de dejar la marca en espera.
+- `decidir` deja la marca firmada dentro de la partida guardada, en `decidida`. Se apunta al terminar, al volver a la portada, al empezar otra o, si la página se cerró en plena animación, al volver a abrir la app cualquier día, con su fecha. La partida sigue en «Continuar» hasta que se ve el final. Al reabrirla, el juego tiene que llamar a `terminar`. La `clave` ya está escrita, así que apuntarla dos veces no la repite.
 - La marca entra en `pendientes`, en `prefs`, antes de enviarse, y sale cuando el servidor contesta. Si falla, se reintenta al volver la conexión, al volver a la app, cada minuto y al abrirla.
 - La racha solo suma lo que cuenta en la clasificación. Si el reto ya estaba apuntado desde otro sitio, vale ese resultado.
 - Cada paquete de la app va en un idioma, así que en `palabradia` y `sopa` la mezcla solo pasa al reinstalar o actualizar en otro. El primer intento del día sigue siendo uno por juego, sea cual sea el idioma. Una partida a medias guarda su tablero o su palabra y se acaba en su idioma; como la lista de palabras del otro ya no está, ahí vale cualquier combinación.

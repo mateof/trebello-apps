@@ -76,10 +76,15 @@ const Marcas = (() => {
     return respuesta;
   }
 
+  function firmar(datos) {
+    if (!permiso.guardar) return datos;
+    const marca = { ...datos, persona: yo.id, nombre: yo.name };
+    return { ...marca, clave: claveDe(marca) };
+  }
+
   async function guardar(datos) {
     if (!permiso.guardar) return { estado: 'sin_permiso', marca: datos };
-    const marca = { ...datos, persona: yo.id, nombre: yo.name };
-    marca.clave = claveDe(marca);
+    const marca = datos.clave ? datos : firmar(datos);
     encolar(marca);
     return enviar(marca);
   }
@@ -187,5 +192,5 @@ const Marcas = (() => {
     }
   }
 
-  return { iniciar, guardar, reintentar, enEspera, retosSuperados, retoDeHoy, mejoresPorNivel, mias, misRetosDe, nombres, comparar, puestos, juntarPersonas, yo: () => yo, permiso: () => permiso, COLECCION };
+  return { iniciar, firmar, guardar, reintentar, enEspera, retosSuperados, retoDeHoy, mejoresPorNivel, mias, misRetosDe, nombres, comparar, puestos, juntarPersonas, yo: () => yo, permiso: () => permiso, COLECCION };
 })();

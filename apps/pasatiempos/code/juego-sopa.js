@@ -143,6 +143,10 @@
         acabada = halladas.length === palabras.length;
         quitarGuia();
         guardar();
+        if (acabada) {
+          api.reloj.parar();
+          api.decidir({ ganada: true });
+        }
         const linea = subrayar(cual);
         api.sonar(acabada ? 'listo' : 'moneda');
         api.vibrar(12);
@@ -155,7 +159,6 @@
           await api.fx.pausa(35);
         }
         if (acabada) {
-          api.reloj.parar();
           await api.fx.pausa(350);
           void api.terminar({ ganada: true });
         }

@@ -230,6 +230,7 @@
         api.reloj.parar();
         estado = { ...estado, cerrada: true };
         api.guardar(M.escribir(estado));
+        api.decidir(resultado());
         mejor = Math.max(mejor, estado.puntos);
         api.ponerAjuste(claveMejor, mejor);
         const orden = [...fichas].sort(([a], [b]) => estado.tablero[b] - estado.tablero[a]);
@@ -237,8 +238,10 @@
         cerrar();
       }
 
+      const resultado = () => ({ ganada: estado.lograda, puntos: estado.puntos });
+
       function cerrar() {
-        void api.terminar({ ganada: estado.lograda, puntos: estado.puntos, titular: estado.lograda ? undefined : texto('dosmil.sinhueco'), mensaje: estado.lograda ? undefined : texto('dosmil.casi', { meta: 2 ** meta }), detalles: [[texto('dosmil.mayor'), String(2 ** Math.max(...estado.tablero))]] });
+        void api.terminar({ ...resultado(), titular: estado.lograda ? undefined : texto('dosmil.sinhueco'), mensaje: estado.lograda ? undefined : texto('dosmil.casi', { meta: 2 ** meta }), detalles: [[texto('dosmil.mayor'), String(2 ** Math.max(...estado.tablero))]] });
       }
 
       function deshacer() {
