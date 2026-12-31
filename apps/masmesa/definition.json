@@ -96,6 +96,7 @@
         "juego-generala",
         "juego-diezmil",
         "juego-mancala",
+        "chinas-comun",
         "juego-chinas",
         "juego-gomoku",
         "juego-hex",
@@ -275,7 +276,8 @@
         "icon": "star",
         "module": "reglas-chinas",
         "include": [
-          "reglas-comun"
+          "reglas-comun",
+          "chinas-comun"
         ],
         "minPlayers": 2,
         "maxPlayers": 6,
@@ -295,9 +297,6 @@
         "bots": {
           "engine": 1,
           "module": "rival-chinas",
-          "include": [
-            "rival-comun"
-          ],
           "levels": [
             "easy",
             "normal",
@@ -579,6 +578,11 @@
       "id": "rival-mancala",
       "name": "rival-mancala",
       "file": "code/rival-mancala.js"
+    },
+    {
+      "id": "chinas-comun",
+      "name": "chinas-comun",
+      "file": "code/chinas-comun.js"
     },
     {
       "id": "juego-chinas",
