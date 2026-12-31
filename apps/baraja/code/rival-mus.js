@@ -6,8 +6,10 @@
   const SPARE_MS = 20;
   const USUAL = { bets: 0.55, folds: 0.6 };
   const BETS = { daring: 0.2, middle: 0.6, spread: 0.08 };
-  const CALLS = { middle: 0.4, slope: 0.025, spread: 0.09 };
+  const CALLS = { middle: 0.6, slope: 0.4, spread: 0.09 };
   const DOUBT = 12;
+  const ALONE = 0.6;
+  const HOPE = 0.05;
   const CUT = 0.62;
   const LEVELS = {
     easy: { deals: 60, draws: 8, reads: 0, adapts: false, bluff: 0.04, blind: 0.05, slip: 0.5, loss: 0.03, wobble: 0.22, ordago: 0.1 },
@@ -135,7 +137,7 @@
     const daring = clamp(BETS.daring + (often(habit.bets, habit.open, USUAL.bets) - USUAL.bets) / (1 - USUAL.bets), 0.02, 0.96);
     const folding = often(habit.folds, habit.faced, USUAL.folds);
     const bets = (share) => daring + (1 - daring) * rise((share - BETS.middle) / BETS.spread);
-    const calls = (share, stake) => rise((share - (stake === Infinity ? 0.93 : Math.min(0.82, CALLS.middle + CALLS.slope * (stake - 2))) - 1.1 * (folding - USUAL.folds)) / CALLS.spread);
+    const calls = (share, stake, paid = 1) => rise((share - (stake === Infinity ? 0.93 : CALLS.middle - CALLS.slope * paid / stake) - 1.1 * (folding - USUAL.folds)) / CALLS.spread);
     return { bets, calls, folding };
   }
 
@@ -265,9 +267,10 @@
     const later = bet.queue.slice(1);
     const mean = (measure) => deals.reduce((total, deal) => total + measure(deal), 0) / deals.length;
     const wins = (deal) => players[deal.winner[lance]].side === side;
-    const refused = (deal, stake) => rivals.reduce((all, other) => all * (1 - readers[other].calls(deal.held[other].odds[lance], stake)), 1);
-    const sure = mean((deal) => (wins(deal) ? 1 : 0));
     const opening = bet.seat === null;
+    const paid = opening ? 1 : bet.pending;
+    const refused = (deal, stake) => rivals.reduce((all, other) => all * (1 - readers[other].calls(deal.held[other].odds[lance], stake, paid)), 1);
+    const sure = mean((deal) => (wins(deal) ? 1 : 0));
     const options = [];
     const add = (action, value) => options.push({ action, value });
 
@@ -287,7 +290,7 @@
       const lost = (deal) => worth(deal, 'declined', bet.committed, 1 - side);
       const shown = (deal) => (bet.ordago ? (wins(deal) ? 1 : 0) : worth(deal, 'accepted', bet.pending));
       const stake = bet.ordago ? Infinity : bet.pending;
-      add({ type: 'accept' }, mean(shown));
+      if (!bet.ordago || partner === undefined || sure >= ALONE) add({ type: 'accept' }, mean(shown));
       add({ type: 'decline' }, partner === undefined ? mean(lost) : mean((deal) => {
         const helps = readers[partner].calls(deal.held[partner].odds[lance], stake);
         return helps * shown(deal) + (1 - helps) * lost(deal);
@@ -295,18 +298,17 @@
     }
 
     const raised = [];
-    const paid = opening ? 1 : bet.pending;
     const room = opening ? goal : goal - bet.pending;
     const press = (action, stake) => {
       let [plain, folded, called] = [0, 0, 0];
       for (const deal of deals) {
         const gone = refused(deal, stake);
-        const back = rivals.reduce((most, other) => Math.max(most, 0.5 * rise((deal.held[other].odds[lance] - 0.9) / 0.04)), 0) * (1 - gone);
+        const back = rivals.reduce((most, other) => Math.max(most, 0.6 * rise((deal.held[other].odds[lance] - 0.8) / 0.05)), 0) * (1 - gone);
         plain += gone * worth(deal, 'declined', paid, side) + (1 - gone - back) * worth(deal, 'accepted', stake);
         folded += back * worth(deal, 'declined', stake, 1 - side);
         called += back * worth(deal, 'accepted', stake + 4);
       }
-      raised.push({ action, value: (plain + Math.max(folded, called)) / deals.length });
+      raised.push({ action, value: (plain + Math.max(folded, called)) / deals.length, stake });
     };
     if (!bet.ordago) {
       if (room >= 2) for (const amount of [2, 3, 5, 8].filter((more) => more === 2 || more <= Math.min(room, goal - Math.min(...stones)))) press({ type: opening ? 'bet' : 'raise', amount }, (opening ? 0 : bet.pending) + amount);
@@ -322,9 +324,11 @@
     const behind = stones[1 - side] - stones[side] > goal / 5;
     const yielding = tune.adapts ? rivals.reduce((total, other) => total + readers[other].folding - USUAL.folds, 0) / rivals.length : 0;
     const daring = tune.bluff + (behind ? 0.12 : 0) + 2 * yielding;
-    const honest = sure >= 0.45 || ctx.random.int(1000) < daring * 1000;
+    const survives = ({ stake }) => opening || !stake || mean((deal) => worth(deal, 'declined', stake, 1 - side)) > HOPE;
+    const firm = sure >= 0.45;
+    const honest = firm || ctx.random.int(1000) < daring * 1000;
     if (!honest && raised.length && ctx.random.int(1000) < tune.blind * 1000) return raised[0].action;
-    return ctx.bots.choose(honest ? options.concat(raised) : options, ctx, { slip: tune.slip, loss: tune.loss });
+    return ctx.bots.choose(honest ? options.concat(firm ? raised : raised.filter(survives)) : options, ctx, { slip: tune.slip, loss: tune.loss });
   }
 
   function throwing(view, ctx, tune, memory) {

@@ -69,6 +69,73 @@ test('does not accept an ordago with a hand that loses to almost any other', () 
   often(LEVELS, (seed) => dealt(seed, [['o4', 'c5', 'e6', 'b7'], NUTS]).act({ type: 'pass' }, 0).act({ type: 'ordago' }, 1), (action) => action.type === 'decline');
 });
 
+const PLAYED = {
+  'the worst juego, with a partner that has none': {
+    hands: ['c3 b11 c1 c12', 'o12 o4 e6 c4', 'e12 e10 o10 e1', 'c10 e7 b12 b6'], mano: 1, stones: [18, 12], seat: 3,
+    before: 'pass bet2 decline decline pass pass pass pass pass bet5 decline bet8', raised: 'ordago',
+  },
+  'a poor grande, with a partner that has raised and still has to speak': {
+    hands: ['c3 o12 b1 e3', 'e12 o3 e10 c4', 'c1 b5 o7 c6', 'c2 e2 b2 c11'], mano: 1, stones: [14, 9], seat: 2,
+    before: 'bet8 decline raise5 ordago',
+  },
+  'a poor chica against somebody who keeps raising': {
+    hands: ['e12 b6 b4 c3', 'o2 c7 o5 e4', 'b1 c2 e3 o4', 'e2 c10 o6 o10'], mano: 0, stones: [5, 1], seat: 3,
+    before: 'bet8 decline decline pass bet8 raise5', raised: 'decline ordago',
+  },
+  'a poor grande, with a partner that has bet and still has to speak': {
+    hands: ['b10 b4 o12 b12', 'c10 o1 b6 c2', 'b11 o2 e11 c4', 'o10 c12 o4 c3'], mano: 1, stones: [9, 3], seat: 1,
+    before: 'pass pass bet8 ordago',
+  },
+  'one pair against somebody who has raised it': {
+    hands: ['c5 c10 e1 b7', 'o6 c12 b6 b12', 'e3 e6 e11 b11', 'o2 o7 o11 c1'], mano: 2, stones: [0, 14], seat: 2,
+    before: 'bet8 decline accept pass bet8 accept bet2 decline raise8', raised: 'decline ordago',
+  },
+};
+
+function played(seed, { hands, mano, stones, before }, more = '') {
+  const lab = labOf();
+  lab.reseed(seed, seed);
+  const game = lab.start({}, 4);
+  const { state } = game;
+  const used = hands.join(' ').split(' ');
+  Object.assign(state, { mano, dealer: (mano + 3) % 4, hands: hands.map((hand) => hand.split(' ')), stones: [...stones], stock: state.hands.flat().concat(state.stock).filter((card) => !used.includes(card)) });
+  game.act({ type: 'cut' }, mano);
+  return follow(game, `${before} ${more}`);
+}
+
+function follow(game, talk) {
+  for (const [, type, amount] of talk.matchAll(/([a-z]+)(\d*)/g)) game.act({ type, ...(amount && { amount: Number(amount) }) });
+  return game;
+}
+
+for (const [name, hand] of Object.entries(PLAYED)) {
+  test(`does not end up accepting an ordago with ${name}`, () => {
+    for (const level of ['normal', 'hard']) for (const seed of SEEDS.slice(0, 12)) {
+      const game = played(seed, hand);
+      expect(game.turn()).toBe(hand.seat);
+      let { action } = game.ask(level);
+      if (action.type === 'raise') {
+        follow(game.act(action), hand.raised);
+        expect(game.turn()).toBe(hand.seat);
+        ({ action } = game.ask(level));
+      }
+      if (game.state.bet.ordago) expect(action.type, `${level} ${seed}`).toBe('decline');
+      expect(action.type, `${level} ${seed}`).not.toBe('ordago');
+    }
+  });
+}
+
+test('accepts an ordago with a poor hand when letting go already loses the game', () => {
+  const lost = PLAYED['one pair against somebody who has raised it'];
+  for (const level of ['normal', 'hard']) for (const seed of SEEDS) {
+    expect(played(seed, lost, 'raise8 decline ordago').ask(level).action.type, `${level} ${seed}`).toBe('accept');
+  }
+});
+
+test('answers an ordago that it cannot lose without waiting for its partner', () => {
+  often(LEVELS, (seed) => dealt(seed, [NUTS, RAG, FAIR, ['o6', 'c5', 'e4', 'b7']]).act({ type: 'pass' }, 0).act({ type: 'pass' }, 1).act({ type: 'pass' }, 2).act({ type: 'ordago' }, 3), (action) => action.type === 'accept');
+});
+
 test('risks everything when letting go would lose the game, and not when it is far ahead', () => {
   const ordago = (action) => action.type === 'ordago';
   const lost = (seed) => dealt(seed, [['o12', 'c11', 'e7', 'b6'], RAG], { stones: [10, 39] });
