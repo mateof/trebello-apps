@@ -52,6 +52,12 @@ test('ten bags cost one hundred points and the count starts again', () => {
   expect(table.view(null)).toMatchObject({ score: [42, 20], bags: [1, 0] });
 });
 
+test('every ten bags of the same hand cost one hundred points and the rest are kept', () => {
+  const table = prepared('picas', 4, {}, ending([0, 3, 0, 3], [5, 0, 7, 0], { bags: [8, 0], score: [150, 90] }));
+  expect(finish(table)[0]).toMatchObject({ extra: 13, fine: -200, bags: 1, added: -387 });
+  expect(table.view(null)).toMatchObject({ bags: [1, 0] });
+});
+
 test('a nil adds or takes one hundred apart from the contract of the partner', () => {
   expect(finish(prepared('picas', 4, {}, ending([4, 0, 0, 5], [4, 0, 0, 8])))).toMatchObject([{ nil: 100, contract: 41 }, { nil: 100, contract: 53 }]);
   expect(finish(prepared('picas', 4, {}, ending([0, 3, 4, 3], [2, 3, 3, 4])))[0]).toMatchObject({ nil: -100, contract: 42, nils: [{ seat: 0, made: false }] });

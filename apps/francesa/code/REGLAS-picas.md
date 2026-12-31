@@ -29,7 +29,7 @@ Los marcadores por pareja (`score`, `bags`, `contract`, `won`) usan el bando com
 | Contrato cumplido | 10 por baza pedida y 1 por cada baza de más |
 | Contrato fallado | −10 por baza pedida |
 | Nil cumplido o roto | +100 o −100, además del contrato de la pareja |
-| 10 bolsas acumuladas | −100, y se quitan 10 bolsas |
+| Cada 10 bolsas acumuladas | −100, y se quitan 10 bolsas |
 
 Cada baza de más es una bolsa y las bolsas pasan de una mano a otra. Las bazas de un nil roto cuentan para el contrato de su pareja.
 

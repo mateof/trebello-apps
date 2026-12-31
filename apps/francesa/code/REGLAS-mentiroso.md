@@ -48,4 +48,4 @@ Errores: `bad_action`, `unknown_action`, `game_over`, `not_your_turn`, `wrong_ph
 ## Tiempo agotado y abandonos
 
 - En el turno se echan todas las cartas del número que toca o, si no hay, una cualquiera. En la duda, se da por bueno.
-- Las cartas de quien abandona salen del juego. Si su jugada era la última, el montón se retira. Si solo queda una persona, gana con `reason: 'abandon'`. En el resto, `reason` es `'empty'` o `'limit'`.
+- Las cartas de quien abandona salen del juego, y en `scores` cuenta con las que tenía al irse. Si su jugada era la última, el montón se retira. Si solo queda una persona, gana con `reason: 'abandon'`. En el resto, `reason` es `'empty'` o `'limit'`.

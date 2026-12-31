@@ -119,7 +119,7 @@
         const linea = (rotulo, valor) => el('p', {}, el('span', {}, rotulo), el('b', {}, F.signo(valor)));
         return F.papel(titulo, el('div', { class: 'pi-duelo' }, orden.map(({ side, nombre }) => {
           const { bid, tricks, made, contract, nils, fine } = rows[side];
-          return el('div', { class: 'pi-columna', data: { paso: 1, hecho: made ? 'si' : 'no' } }, el('h3', {}, nombre, el('span', {}, `${tricks}/${bid}`)), linea(texto(made ? 'picas.fin.contrato' : 'picas.fin.roto'), contract), nils.map((nil) => linea(texto('picas.fin.nil', { nombre: F.quien(api, nil.seat) }), nil.made ? 100 : -100)), fine ? linea(texto('picas.fin.bolsas'), fine) : null, el('p', {}, el('span', {}, texto('picas.bolsas')), el('b', {}, `${bags[side]}/${LIMITE}`)), el('p', { class: 'pi-gran' }, el('span', {}, texto('picas.fin.total')), F.contador(score[side], (n) => F.signo(n).replace('+', ''))));
+          return el('div', { class: 'pi-columna', data: { paso: 1, hecho: made ? 'si' : 'no' } }, el('h3', {}, nombre, el('span', {}, `${tricks}/${bid}`)), linea(texto(made ? 'picas.fin.contrato' : 'picas.fin.roto'), contract), nils.map((nil) => linea(texto('picas.fin.nil', { nombre: F.quien(api, nil.seat) }), nil.made ? 100 : -100)), Array.from({ length: fine / -100 }, () => linea(texto('picas.fin.bolsas'), -100)), el('p', {}, el('span', {}, texto('picas.bolsas')), el('b', {}, `${bags[side]}/${LIMITE}`)), el('p', { class: 'pi-gran' }, el('span', {}, texto('picas.fin.total')), F.contador(score[side], (n) => F.signo(n).replace('+', ''))));
         })), texto('picas.fin.pie', { n: vista.options.target }));
       }
 
@@ -196,7 +196,7 @@
             const mia = rows[suBando(vista, api) ?? 0];
             for (const nil of rows.flatMap(({ nils }) => nils)) if (nil.made) await mesa.cartel({ titulo: texto('picas.nil.hecho'), detalle: texto('picas.nil.hecho.de', { nombre: api.nombre(nil.seat) }), asiento: nil.seat, tono: 'oro', motas: 'confeti', sonido: 'moneda', ms: 700 });
             if (api.yo === null) return;
-            if (mia.fine) await mesa.cartel({ titulo: texto('picas.bolsas.multa'), detalle: texto('picas.bolsas.multa.pie'), arriba: dibujo(BOLSA), tono: 'mal', sonido: 'error', motas: 'humo', ms: 700 });
+            if (mia.fine) await mesa.cartel({ titulo: texto('picas.bolsas.multa'), detalle: texto('picas.bolsas.multa.pie', { n: -mia.fine }), arriba: dibujo(BOLSA), tono: 'mal', sonido: 'error', motas: 'humo', ms: 700 });
             else await mesa.cartel({ titulo: texto(mia.made ? 'picas.fin.cumplis' : 'picas.fin.fallais'), detalle: `${mia.tricks}/${mia.bid}`, tono: mia.made ? 'bien' : 'mal', sonido: mia.made ? 'listo' : 'error', motas: mia.made ? 'confeti' : null, ms: 560 });
           },
         },

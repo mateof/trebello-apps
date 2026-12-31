@@ -121,7 +121,7 @@
         let total = score[side] + (extra >= 0 ? bid * 10 : bid * -10);
         for (const who of [side, side + 2]) if (!bids[who]) total += tricks[who] ? -100 : 100;
         const held = bags[side] + Math.max(0, extra);
-        return total - (held >= 10 ? 100 : 0) - (held % 10) * 7;
+        return total - Math.floor(held / 10) * 100 - (held % 10) * 7;
       });
       const [us, them] = [after[mine], after[1 - mine]];
       const top = Math.max(us, them);

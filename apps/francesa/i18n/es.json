@@ -185,7 +185,7 @@
     "picas.marcador": "{nombre}: {puntos} puntos, {hechas} de {meta} bazas y {bolsas} bolsas",
     "picas.bolsas": "Bolsas",
     "picas.bolsas.multa": "¡Diez bolsas!",
-    "picas.bolsas.multa.pie": "Demasiadas bazas de más: 100 puntos menos",
+    "picas.bolsas.multa.pie": "Demasiadas bazas de más: {n} puntos menos",
     "picas.historia": "Mano a mano (hechas/pedidas y puntos)",
     "picas.detalle": "Cumplir da 10 puntos por baza pedida y 1 por cada una de más, que es una bolsa. No llegar resta 10 por baza pedida. Cada 10 bolsas se pierden 100 puntos.",
     "picas.fin.mano": "Fin de la mano {n}",
