@@ -378,7 +378,7 @@
           dentro = [boton('plantarse', T['sieteymedia.plantarme'], '', () => void mandar({ type: 'stand' })), boton('pedir', T['sieteymedia.pedir'], 'mz-oro', () => void mandar({ type: 'hit' }))];
         } else if (phase === 'between' && !animando) {
           const pie = pieDeMano();
-          if (pie.dataset.sm === 'seguir' && mandos.querySelector('[data-sm=seguir]')) return;
+          if (mandos.querySelector(`[data-sm=${pie.dataset.sm}]`)?.textContent === pie.textContent) return;
           const cuenta = resumen();
           dentro = [cuenta ? el('p', {}, cuenta) : null, pie].filter(Boolean);
         } else if (!animando && phase !== 'over') {
@@ -410,7 +410,7 @@
             if (!(await api.actuar({ type: 'continue' }))) pulsado.disabled = false;
           } }, T['sieteymedia.seguir']);
         }
-        const faltan = vista.ready ? vista.players.filter(({ seat, left, out }) => !left && !out && !vista.ready.includes(seat)).map(({ seat }) => api.nombre(seat)) : [];
+        const faltan = vista.ready ? vista.players.filter(({ seat, left, out }) => !left && !out && !vista.ready.includes(seat) && !api.foto.seats[seat]?.bot).map(({ seat }) => api.nombre(seat)) : [];
         const mensaje = !faltan.length ? T['sieteymedia.sigue'] : faltan.length > 3 ? texto('sieteymedia.esperan', { n: faltan.length }) : texto('sieteymedia.esperando', { quienes: new Intl.ListFormat(document.documentElement.lang || 'es').format(faltan) });
         return el('p', { class: 'sm-espera', role: 'status', tabindex: '-1', data: { sm: 'esperando' } }, mensaje);
       }
