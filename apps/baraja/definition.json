@@ -161,7 +161,20 @@
           120,
           0
         ],
-        "spectators": true
+        "spectators": true,
+        "bots": {
+          "engine": 1,
+          "module": "rival-brisca",
+          "include": [
+            "rival-bazas"
+          ],
+          "levels": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "seats": 2
+        }
       },
       {
         "id": "tute",
@@ -184,7 +197,20 @@
           120,
           0
         ],
-        "spectators": true
+        "spectators": true,
+        "bots": {
+          "engine": 1,
+          "module": "rival-tute",
+          "include": [
+            "rival-bazas"
+          ],
+          "levels": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "seats": 2
+        }
       },
       {
         "id": "subastado",
@@ -207,7 +233,20 @@
           120,
           0
         ],
-        "spectators": true
+        "spectators": true,
+        "bots": {
+          "engine": 1,
+          "module": "rival-subastado",
+          "include": [
+            "rival-bazas"
+          ],
+          "levels": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "seats": 4
+        }
       },
       {
         "id": "mus",
@@ -325,7 +364,20 @@
           120,
           0
         ],
-        "spectators": true
+        "spectators": true,
+        "bots": {
+          "engine": 1,
+          "module": "rival-pocha",
+          "include": [
+            "rival-bazas"
+          ],
+          "levels": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "seats": 4
+        }
       }
     ],
     "results": {
@@ -517,6 +569,31 @@
       "id": "reglas-pocha",
       "name": "reglas-pocha",
       "file": "code/reglas-pocha.js"
+    },
+    {
+      "id": "rival-bazas",
+      "name": "rival-bazas",
+      "file": "code/rival-bazas.js"
+    },
+    {
+      "id": "rival-brisca",
+      "name": "rival-brisca",
+      "file": "code/rival-brisca.js"
+    },
+    {
+      "id": "rival-tute",
+      "name": "rival-tute",
+      "file": "code/rival-tute.js"
+    },
+    {
+      "id": "rival-pocha",
+      "name": "rival-pocha",
+      "file": "code/rival-pocha.js"
+    },
+    {
+      "id": "rival-subastado",
+      "name": "rival-subastado",
+      "file": "code/rival-subastado.js"
     }
   ]
 }

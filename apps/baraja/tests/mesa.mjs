@@ -75,7 +75,7 @@ export function hidden(state, viewer) {
 
 const cardsIn = (value) => [...JSON.stringify(value).matchAll(CARD)].map((match) => match[1]);
 
-function reshuffled(state, viewer, random) {
+export function reshuffled(state, viewer, random) {
   const secret = [...hidden(state, viewer)];
   const mixed = random.shuffle(secret);
   const swap = (list) => list.map((card) => (secret.includes(card) ? mixed[secret.indexOf(card)] : card));
