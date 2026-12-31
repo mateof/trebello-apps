@@ -46,7 +46,7 @@
 @container (min-aspect-ratio:1/1){
 .dz{grid-template:minmax(0,1fr) auto auto/minmax(0,1fr) minmax(150px,42cqw);gap:6px 10px;padding:6px 8px}
 .dz-carrera{grid-row:1;grid-column:1}
-.dz-muchos .dz-calle b{font:750 .62rem/1.1 var(--t-font);letter-spacing:-.05em}
+.dz-muchos .dz-calle b{font:750 .6rem/1.1 var(--t-font);letter-spacing:-.05em}
 .dz-bote{grid-row:2;grid-column:1;min-height:46px}
 .dz-bote>b{font-size:2.1rem}
 .dz-frase{grid-row:3;grid-column:1;min-height:34px;align-content:center}
@@ -74,7 +74,7 @@
     let ocupado = false;
     let enviando = false;
     const { goal, entry } = api.foto.options;
-    const cifras = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, '\u202f');
+    const cifras = (n) => n < 10000 ? String(n) : String(n).replace(/\B(?=(\d{3})+$)/g, '\u202f');
     const carrera = el('div', { class: 'dz-carrera', role: 'list', 'aria-label': texto('diezmil.carrera', { n: cifras(goal) }) }, el('span', { class: 'dz-entrada' }, entry ? texto('diezmil.entrada', { n: cifras(entry) }) : ''), el('span', { class: 'dz-meta', 'aria-hidden': 'true' }, el('b', {}, cifras(goal))));
     const calles = Array.from({ length: api.asientos }, (_nada, i) => {
       const puntos = el('b', {}, '0');
