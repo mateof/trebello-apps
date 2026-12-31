@@ -9,7 +9,7 @@ const PENDING = {
   baraja: [],
   fiesta: ['trivial', 'dibujar', 'cruzadas', 'impostor', 'claves'],
   francesa: ['holdem', 'corazones', 'picas', 'continental', 'gin', 'ocholoco', 'mentiroso'],
-  masmesa: ['generala', 'diezmil', 'mancala', 'gomoku', 'hex'],
+  masmesa: [],
   tablero: [],
 };
 

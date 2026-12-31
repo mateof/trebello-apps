@@ -92,6 +92,8 @@
         "mesa",
         "duelo",
         "numeros-comun",
+        "dados",
+        "casillas",
         "juego-numeros",
         "juego-generala",
         "juego-diezmil",
@@ -231,7 +233,6 @@
           "module": "rival-diezmil",
           "levels": [
             "easy",
-            "normal",
             "hard"
           ],
           "seats": 2
@@ -249,10 +250,10 @@
         "minPlayers": 2,
         "maxPlayers": 2,
         "turnSeconds": [
-          60,
+          0,
           30,
-          120,
-          0
+          60,
+          120
         ],
         "spectators": true,
         "bots": {
@@ -318,10 +319,10 @@
         "minPlayers": 2,
         "maxPlayers": 2,
         "turnSeconds": [
-          60,
+          0,
           30,
-          120,
-          0
+          60,
+          120
         ],
         "spectators": true,
         "bots": {
@@ -351,18 +352,15 @@
         "minPlayers": 2,
         "maxPlayers": 2,
         "turnSeconds": [
-          60,
+          0,
           30,
-          120,
-          0
+          60,
+          120
         ],
         "spectators": true,
         "bots": {
           "engine": 1,
           "module": "rival-hex",
-          "include": [
-            "rival-comun"
-          ],
           "levels": [
             "easy",
             "normal",
@@ -482,6 +480,16 @@
       "id": "duelo",
       "name": "duelo",
       "file": "code/duelo.js"
+    },
+    {
+      "id": "dados",
+      "name": "dados",
+      "file": "code/dados.js"
+    },
+    {
+      "id": "casillas",
+      "name": "casillas",
+      "file": "code/casillas.js"
     },
     {
       "id": "reglas-comun",
