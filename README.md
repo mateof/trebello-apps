@@ -162,4 +162,4 @@ Ver [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licencia
 
-[MIT](LICENSE).
+[MIT](LICENSE). Algunos datos de las apps, como diccionarios y preguntas, llevan otra licencia: está en el `LICENCIAS.md` de cada app que los usa.
