@@ -51,6 +51,7 @@ export function playMany(game, seatsList, optionsList, { games = 12, watch = () 
   for (const seats of seatsList) for (const options of optionsList) for (let seed = 1; seed <= games; seed += 1) {
     const random = randomFrom(seed * 31 + seats);
     const table = seated(game, seats, options, seed);
+    watch(table);
     let steps = 0;
     while (!table.result()) {
       steps += 1;
@@ -58,7 +59,7 @@ export function playMany(game, seatsList, optionsList, { games = 12, watch = () 
       if (steps > limit || !waiting.length) throw new Error(`${game} ${seats} ${JSON.stringify(options)} ${seed} does not end`);
       const seat = random.pick(waiting);
       const roll = random.int(400);
-      if (roll === 0) table.leave(seat);
+      if (roll === 0) table.leave(random.pick(table.state.left.flatMap((left, other) => (left ? [] : [other]))));
       else if (roll < 12) table.timeout(seat);
       else table.act(seat, anyAction(table.view(seat), random));
       watch(table);
@@ -68,8 +69,24 @@ export function playMany(game, seatsList, optionsList, { games = 12, watch = () 
   }
 }
 
+function expectNothingHeard(table) {
+  const { state, events } = table;
+  const inPlay = [...state.hands.flat(), ...(state.stock ?? []), ...(state.plays ?? []).flatMap(({ cards }) => cards)];
+  const shown = [...(state.discard ?? []), ...events.flatMap(({ type, card, cards }) => (type === 'play' ? [card] : type === 'reveal' ? cards : []))];
+  for (let viewer = -1; viewer < state.seats; viewer += 1) {
+    const { gave = [], got = [] } = state.swapped?.[viewer] ?? {};
+    const own = (state.plays ?? []).filter(({ seat }) => seat === viewer).flatMap(({ cards }) => cards);
+    const known = new Set([...shown, ...(state.hands[viewer] ?? []), ...own, ...gave, ...got]);
+    for (const event of events.filter(({ type, to }) => type !== 'score' && (!to || to.includes(viewer)))) {
+      const leaked = [...cardsIn(event)].filter((card) => inPlay.includes(card) && !known.has(card));
+      if (leaked.length) expect(leaked, `heard by ${viewer < 0 ? null : viewer} in ${event.type}`).toEqual([]);
+    }
+  }
+}
+
 export function expectNothingHidden(table) {
   const { state } = table;
+  expectNothingHeard(table);
   if (state.over || state.phase === 'between') return;
   for (let viewer = -1; viewer < state.seats; viewer += 1) {
     const seat = viewer < 0 ? null : viewer;
