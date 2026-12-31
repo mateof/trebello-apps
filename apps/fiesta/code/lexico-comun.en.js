@@ -1,5 +1,5 @@
 var LexicoAviso = "Derived from SCOWL 2020.12.07 (http://wordlist.aspell.net), copyright 2000-2018 Kevin Atkinson and others; the full notice follows the rare words. Changes: filtered and grouped by endings.";
-var LexicoFichas = {"a":[7,1],"b":[2,3],"c":[3,2],"d":[4,2],"e":[10,1],"f":[2,4],"g":[3,3],"h":[2,3],"i":[7,1],"j":[1,8],"k":[1,5],"l":[5,1],"m":[3,3],"n":[6,1],"o":[6,1],"p":[3,3],"q":[1,10],"r":[7,1],"s":[8,1],"t":[6,1],"u":[3,2],"v":[1,5],"w":[1,5],"x":[1,8],"y":[2,4],"z":[1,8]};
+var LexicoFichas = {"a":[7,1],"b":[2,3],"c":[3,2],"d":[4,2],"e":[10,1],"f":[2,4],"g":[3,3],"h":[2,3],"i":[7,1],"j":[1,8],"k":[1,5],"l":[5,1],"m":[3,3],"n":[6,1],"o":[5,1],"p":[3,3],"q":[1,10],"r":[7,1],"s":[9,1],"t":[6,1],"u":[3,2],"v":[1,5],"w":[1,5],"x":[1,8],"y":[2,4],"z":[1,8]};
 var LexicoComun = `
 = - s
 aardvark 1bbey 3ot 2domen 2ode 3rtion 2sence 5tee 1cademic 2cident 3olade 2orn 3ustic 2reage 3obat 4nym 3ylic 2tivist

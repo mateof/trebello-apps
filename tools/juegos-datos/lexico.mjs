@@ -6,7 +6,7 @@ import { ABREVIATURAS, DE_DOS, OFENSIVAS, SIN_VOCAL } from './lexico-filtros.mjs
 
 const AQUI = dirname(fileURLToPath(import.meta.url));
 const SALIDA = join(AQUI, '../../apps/fiesta/code');
-const LARGO = { minimo: 2, lema: 8, rara: 7, maximo: 15 };
+const LARGO = { minimo: 2, lema: 8, rara: { es: 7, gl: 7, en: 6 }, maximo: 15 };
 const FICHAS = 96;
 const PARTE_MINIMA = 0.0015;
 const ANCHO = 118;
@@ -125,7 +125,7 @@ function agrupar(familias, idioma) {
     if (OFENSIVAS[idioma].test(plana(lema))) continue;
     const formas = [...new Set([...brutas].map(plana))].filter((forma) => admite(idioma, forma)).sort();
     const puesto = Math.min(...formas.map((forma) => uso.get(forma) ?? Infinity));
-    if (!formas.length || Math.min(...formas.map((forma) => forma.length)) > (puesto === Infinity ? LARGO.rara : LARGO.lema)) continue;
+    if (!formas.length || Math.min(...formas.map((forma) => forma.length)) > (puesto === Infinity ? LARGO.rara[idioma] : LARGO.lema)) continue;
     const comun = puesto <= FRECUENTES ? 0 : 1;
     let raiz = formas[0];
     for (const forma of formas) while (!forma.startsWith(raiz)) raiz = raiz.slice(0, -1);
