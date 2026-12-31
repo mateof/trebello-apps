@@ -736,7 +736,7 @@ const Pasatiempos = (() => {
       return valor;
     }
 
-    async function terminar({ ganada = true, tiempo, puntos, detalles = [], titular, mensaje: frase } = {}) {
+    async function terminar({ ganada = true, tiempo, puntos, detalles = [], titular, mensaje: frase, adorno } = {}) {
       if (terminada || !viva) return;
       terminada = true;
       reloj.parar('fin');
@@ -753,7 +753,8 @@ const Pasatiempos = (() => {
       } else Sonido.tocar('derrota');
       anotarEnMemoria(marca);
       await Efectos.pausa(ganada ? 700 : 500);
-      if (viva) verFinal({ complemento, marca, antes, apuntada, detalles, titular, frase, cuenta, otraVez });
+      await new Promise((listo) => setTimeout(listo, 0));
+      if (viva) verFinal({ complemento, marca, antes, apuntada, detalles, titular, frase, adorno, cuenta, otraVez });
     }
 
     const api = {
@@ -903,7 +904,7 @@ const Pasatiempos = (() => {
     return [...lista.slice(desde + 1), ...lista.slice(0, desde)].find((uno) => !retos[uno]) ?? null;
   }
 
-  function verFinal({ marca, antes, apuntada, detalles, titular, frase, cuenta, otraVez }) {
+  function verFinal({ marca, antes, apuntada, detalles, titular, frase, adorno, cuenta, otraVez }) {
     const { juego, ganada, diario } = marca;
     const medida = medidaDe(juego);
     const nueva = ganada && esMejor(juego, marca[medida.por], antes);
@@ -922,6 +923,7 @@ const Pasatiempos = (() => {
       { class: `pt-final ${ganada ? 'pt-final-bien' : ''}` },
       el('div', { class: 'pt-final-lamina' }, portada(juego), el('span', { class: 'pt-sello', 'aria-hidden': 'true' }, icono(ganada ? 'visto' : 'cerrar', { tam: 26, grosor: 3 }))),
       frase ? el('p', { class: 'pt-final-frase' }, frase) : null,
+      adorno ?? null,
       nueva && antes ? el('p', { class: 'pt-record' }, icono('estrella', { tam: 18 }), texto('p.final.record')) : null,
       el('dl', { class: 'pt-cifras' }, fichas.map(([rotulo, valor]) => el('div', {}, el('dt', {}, rotulo), el('dd', {}, valor)))),
       reto ? el('p', { class: 'pt-chip pt-chip-ancha' }, icono('fuego', { tam: 18 }), racha().actual ? cuantos('p.racha', racha().actual) : texto('p.racha.nada')) : null,
