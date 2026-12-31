@@ -36,6 +36,7 @@
   const casa = (mensaje) => parent.postMessage({ banco: true, persona, ...mensaje }, '*');
 
   const salas = new Map();
+  const adelantadas = new Map();
   const vigias = new Set();
   const fuente = new EventSource(`/eventos?persona=${persona}`);
   fuente.onmessage = ({ data }) => {
@@ -44,7 +45,10 @@
     if (aviso.tipo === 'change') lanzar('change', { collection: 'resultados' });
     if (aviso.tipo === 'corte') salas.forEach((sala) => sala.lanzar('connection', aviso.enLinea));
     const sala = salas.get(aviso.sala);
-    if (!sala) return;
+    if (!sala) {
+      if (aviso.tipo === 'update') adelantadas.set(aviso.sala, aviso.foto);
+      return;
+    }
     if (aviso.tipo === 'update' && aviso.foto.seq > sala.foto.seq) {
       sala.foto = aviso.foto;
       sala.lanzar('update', aviso.foto, aviso.eventos);
@@ -53,7 +57,10 @@
     if (aviso.tipo === 'closed') sala.lanzar('closed', aviso.motivo);
   };
 
-  function hacerSala(foto) {
+  function hacerSala(recibida) {
+    const adelantada = adelantadas.get(recibida.id);
+    const foto = adelantada?.seq > recibida.seq ? adelantada : recibida;
+    adelantadas.delete(foto.id);
     const abierta = salas.get(foto.id);
     if (abierta) {
       abierta.foto = foto;
