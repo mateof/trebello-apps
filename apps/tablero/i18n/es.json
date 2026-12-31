@@ -615,7 +615,7 @@
     "parchis.g.ay": "¡A casa!",
     "parchis.g.meta": "¡En la meta! +10",
     "parchis.g.tres": "Tres seguidos: ¡a casa!",
-    "parchis.g.pasa": "No puedo mover",
+    "parchis.g.pasa": "Paso",
     "parchis.g.perdida": "Pierdo los {n}",
     "guia.damas.paso.meta.titulo": "Deja a tu rival sin fichas",
     "guia.damas.paso.meta": "Ganas si capturas todas sus fichas o si no le dejas ningún movimiento.",

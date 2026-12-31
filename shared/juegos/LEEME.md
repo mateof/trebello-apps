@@ -124,7 +124,7 @@ Sin el módulo, sin `bots` o sin `trebello.sdk.has('rooms.bots')`, la ficha y la
 
 - **Ficha.** «Jugar contra la máquina» es el botón principal porque siempre empieza al momento. Crea la mesa privada, con las máquinas y ya empezada, en una sola llamada. Si falla, la ficha sigue abierta con el nivel elegido. Recuerda el último nivel y el último ritmo.
 - **Crear mesa.** El formulario pregunta cuántas máquinas ocupan las sillas libres, de ninguna a todas menos la tuya, y su nivel. Por defecto, ninguna: quien crea una mesa suele esperar a personas. Van en `bots` al crear, en las últimas sillas, y la mesa se abre sin empezar.
-- **Niveles.** Con un solo nivel no hay selector, barras ni nombre de nivel en ningún sitio.
+- **Niveles.** Con un solo nivel no hay selector, barras ni nombre de nivel en ningún sitio. Si el juego no tiene el último nivel elegido, propone el más alto que no lo supere.
 - **Parejas.** Si juegas a solas con `equipos`, la ficha avisa de que tu pareja también es una máquina. `bots.seats` decide cuántos se sientan si no tocas nada.
 - **Espera.** Una silla libre dice «Máquina», con un más, a quien puede sentar una. El anfitrión toca una silla libre para sentarse o sentar a una máquina, y toca una máquina para cambiarle el nivel, moverla o quitarla. «Completar con máquinas» no empieza la partida. Quien llega con la mesa llena ocupa la silla de la última máquina.
 - **Partida.** Si no hay más personas ni nadie mirando, no salen el chat ni las reacciones. El turno de una máquina no se anuncia cada vez, solo si tarda más de 4 segundos. Entre manos, los juegos no esperan por su nombre a las máquinas, solo a personas: `foto.seats[i].bot` las distingue. Si solo faltan máquinas, el aviso es uno y no cambia.

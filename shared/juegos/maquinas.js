@@ -107,7 +107,7 @@ const Maquinas = (() => {
     });
   }
 
-  const nivelPara = (niveles) => (niveles.includes(memoria.nivel) ? memoria.nivel : niveles.includes('normal') ? 'normal' : niveles[0]);
+  const nivelPara = (niveles) => niveles.findLast((nivel) => NIVELES.indexOf(nivel) <= NIVELES.indexOf(memoria.nivel ?? 'normal')) ?? niveles[0];
   const paraJuego = (niveles) => (conNiveles = niveles.length !== 1);
   const nombreNivel = (nivel) => (conNiveles ? texto(`m.maq.${nivel}`) : '');
   const etiqueta = ({ name, bot }) => texto(conNiveles ? 'm.maq.etiqueta' : 'm.maq.titulo', { nombre: name, nivel: nombreNivel(bot.level) });

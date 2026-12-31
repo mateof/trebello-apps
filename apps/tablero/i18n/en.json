@@ -615,7 +615,7 @@
     "parchis.g.ay": "Back to base!",
     "parchis.g.meta": "Home! +10",
     "parchis.g.tres": "Three in a row: back to base!",
-    "parchis.g.pasa": "I can't move",
+    "parchis.g.pasa": "I pass",
     "parchis.g.perdida": "I lose the {n}",
     "guia.damas.paso.meta.titulo": "Leave them with no pieces",
     "guia.damas.paso.meta": "You win by capturing every enemy piece, or by leaving your opponent with no moves.",

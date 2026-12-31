@@ -311,6 +311,20 @@ test.describe('playing the computer', () => {
     await expect(marco.getByRole('radio', { name: ES['m.maq.expert'] })).toBeChecked();
   });
 
+  for (const [elegido, propuesto] of [[null, 'easy'], ['easy', 'easy'], ['hard', 'hard'], ['expert', 'hard']]) {
+    test(`without a normal level, someone who plays ${elegido ?? 'for the first time'} is offered ${propuesto}`, async ({ page }) => {
+      const marco = await abrir(page, { app: 'tablero', vista: 'jugar' });
+      if (elegido) {
+        await marco.locator('[data-juego=ajedrez]').first().click();
+        await marco.locator('.mq-niveles .mz-segmento', { hasText: ES[`m.maq.${elegido}`] }).click();
+        await page.keyboard.press('Escape');
+        await expect(marco.locator('.mz-hoja')).toHaveCount(0);
+      }
+      await marco.locator('[data-juego=parchis]').first().click();
+      await expect(marco.getByRole('radio', { name: ES[`m.maq.${propuesto}`] })).toBeChecked();
+    });
+  }
+
   test('a free chair is called by the word it shows', async ({ page }) => {
     const marco = await abrir(page, { vista: 'cartas' });
     await crear(marco, 4);
