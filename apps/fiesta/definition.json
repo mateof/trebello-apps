@@ -65,6 +65,82 @@
           "hidden": true
         }
       }
+    },
+    "preguntas": {
+      "label": "%{c.questions}",
+      "titleField": "pregunta",
+      "order": "-createdAt",
+      "fields": {
+        "pregunta": {
+          "type": "string",
+          "label": "%{f.question}",
+          "required": true,
+          "maxLength": 140
+        },
+        "correcta": {
+          "type": "string",
+          "label": "%{f.right}",
+          "required": true,
+          "maxLength": 48
+        },
+        "falsa1": {
+          "type": "string",
+          "label": "%{f.wrong1}",
+          "required": true,
+          "maxLength": 48
+        },
+        "falsa2": {
+          "type": "string",
+          "label": "%{f.wrong2}",
+          "required": true,
+          "maxLength": 48
+        },
+        "falsa3": {
+          "type": "string",
+          "label": "%{f.wrong3}",
+          "required": true,
+          "maxLength": 48
+        },
+        "categoria": {
+          "type": "enum",
+          "label": "%{f.category}",
+          "required": true,
+          "default": "dia",
+          "values": [
+            "geo",
+            "his",
+            "cie",
+            "nat",
+            "art",
+            "cin",
+            "dep",
+            "cas",
+            "dia"
+          ],
+          "valueLabels": {
+            "geo": "%{cat.geo}",
+            "his": "%{cat.his}",
+            "cie": "%{cat.cie}",
+            "nat": "%{cat.nat}",
+            "art": "%{cat.art}",
+            "cin": "%{cat.cin}",
+            "dep": "%{cat.dep}",
+            "cas": "%{cat.cas}",
+            "dia": "%{cat.dia}"
+          },
+          "valueIcons": {
+            "geo": "globe",
+            "his": "landmark",
+            "cie": "flask-conical",
+            "nat": "leaf",
+            "art": "palette",
+            "cin": "clapperboard",
+            "dep": "trophy",
+            "cas": "map-pin",
+            "dia": "house"
+          }
+        }
+      }
     }
   },
   "views": [
@@ -109,6 +185,21 @@
         "ganada",
         "puntos"
       ]
+    },
+    {
+      "id": "preguntas",
+      "type": "list",
+      "label": "%{v.questions}",
+      "icon": "circle-question-mark",
+      "collection": "preguntas",
+      "title": "pregunta",
+      "subtitle": "correcta",
+      "fields": [
+        "categoria"
+      ],
+      "filters": [
+        "categoria"
+      ]
     }
   ],
   "card": {
@@ -125,6 +216,12 @@
       "collections": {
         "resultados": {
           "read": "all"
+        },
+        "preguntas": {
+          "read": "own",
+          "create": "all",
+          "update": "own",
+          "delete": "own"
         }
       },
       "views": "*"
@@ -142,9 +239,6 @@
         "minPlayers": 2,
         "maxPlayers": 8,
         "turnSeconds": [
-          60,
-          30,
-          120,
           0
         ],
         "spectators": true,
@@ -157,7 +251,11 @@
             "hard"
           ],
           "seats": 3
-        }
+        },
+        "include": [
+          "preguntas",
+          "preguntas-otdb"
+        ]
       },
       {
         "id": "dibujar",
@@ -256,7 +354,7 @@
   },
   "agent": {
     "description": "%{agent.description}",
-    "instructions": "Multiplayer games: trivial, dibujar, cruzadas, impostor, claves. People play in live rooms that this assistant cannot see, join or change.\nresultados holds one record per person and finished game: juego (game id), persona, nombre, ganada, empate, puntos, jugadores, fecha, sala. The server writes it: never create, change or delete it.\nA defeat has ganada and empate both false. Matches with guests are not recorded, so never treat the list as every game played.\npuntos means something different in each game: never add or compare points across games.\nWhen you explain rules, follow the most common Spanish rules and say that the options of the table can change them.\nfecha is epoch milliseconds. Speak to the person in their local time and language.",
+    "instructions": "Multiplayer games: trivial, dibujar, cruzadas, impostor, claves. People play in live rooms that this assistant cannot see, join or change.\nresultados holds one record per person and finished game: juego (game id), persona, nombre, ganada, empate, puntos, jugadores, fecha, sala. The server writes it: never create, change or delete it.\nA defeat has ganada and empate both false. Matches with guests are not recorded, so never treat the list as every game played.\npuntos means something different in each game: never add or compare points across games.\nWhen you explain rules, follow the most common Spanish rules and say that the options of the table can change them.\nfecha is epoch milliseconds. Speak to the person in their local time and language.\npreguntas holds the family's own trivia questions: pregunta, correcta, falsa1, falsa2, falsa3, categoria (geo, his, cie, nat, art, cin, dep, cas, dia). They are only asked at tables with the family questions option on. Never reveal correcta unless the person asks for that question's answer. Before you create one, check the fact, keep one right answer only and make the wrong ones plausible.",
     "skills": [
       {
         "id": "ranking",
@@ -313,6 +411,16 @@
       "id": "mesa",
       "name": "mesa",
       "file": "shared:juegos/mesa.js"
+    },
+    {
+      "id": "preguntas",
+      "name": "preguntas",
+      "file": "code/preguntas.{locale}.js"
+    },
+    {
+      "id": "preguntas-otdb",
+      "name": "preguntas-otdb",
+      "file": "code/preguntas-otdb.{locale}.js"
     },
     {
       "id": "juego-trivial",
