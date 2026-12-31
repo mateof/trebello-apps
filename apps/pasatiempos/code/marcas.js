@@ -32,7 +32,18 @@ const Marcas = (() => {
     } catch (error) {
       const codigo = String(error?.code ?? error?.message ?? '');
       if (REPETIDA.test(codigo)) return 'repetida';
-      return !error?.status || error.status >= 500 || error.status === 429 || SIN_CONEXION.test(codigo) ? 'pendiente' : 'rechazada';
+      if (error?.status && error.status < 500 && error.status !== 429 && !SIN_CONEXION.test(codigo)) return 'rechazada';
+      return (await yaApuntada(marca.clave)) ? 'repetida' : 'pendiente';
+    }
+  }
+
+  async function yaApuntada(clave) {
+    if (!permiso.leer) return false;
+    try {
+      const { items } = await trebello.records.list(COLECCION, { where: { clave }, limit: 1 });
+      return items.length > 0;
+    } catch {
+      return false;
     }
   }
 

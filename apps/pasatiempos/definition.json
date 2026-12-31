@@ -229,25 +229,25 @@
     "instructions": "Single player puzzles for a family: sudoku, nonogramas, buscaminas, dosmil, parejas, klondike, spider, cartablanca, palabradia and sopa. This assistant cannot see, start or change a game.\nmarcas holds one record per finished game: juego (game id), nivel (peques, facil, normal, dificil, experto), persona, nombre, fecha, dia (local day as YYYY-MM-DD), diario, ganada, tiempo, puntos, pistas and clave.\ndiario true is the daily challenge: the same board for everybody, at most one record per person, game, level and day. diario false is a free game.\ntiempo is in seconds and already includes 20 seconds for each hint in pistas. Say it as minutes and seconds. Less is better.\npuntos means something different in each game and some games leave it empty: never add or compare points across games.\nEach person's own app writes its results when a game ends and nothing verifies them. Never create, change or delete records here.\nA streak is a run of days in a row with at least one record with diario and ganada true.\nWhen asked about today use dia, not fecha. fecha is epoch milliseconds; speak in the local time and language of the person.",
     "skills": [
       {
-        "id": "today-challenge",
+        "id": "today",
         "label": "%{agent.skill.today.label}",
         "prompt": "%{agent.skill.today.prompt}",
         "icon": "calendar-check"
       },
       {
-        "id": "week-summary",
+        "id": "week",
         "label": "%{agent.skill.week.label}",
         "prompt": "%{agent.skill.week.prompt}",
         "icon": "trophy"
       },
       {
-        "id": "my-results",
+        "id": "mine",
         "label": "%{agent.skill.mine.label}",
         "prompt": "%{agent.skill.mine.prompt}",
         "icon": "star"
       },
       {
-        "id": "learn-puzzle",
+        "id": "learn",
         "label": "%{agent.skill.learn.label}",
         "prompt": "%{agent.skill.learn.prompt}",
         "icon": "book-open"
