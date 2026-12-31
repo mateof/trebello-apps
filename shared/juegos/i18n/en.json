@@ -299,7 +299,7 @@
   "m.maq.pareja": "Your partner is a computer player too.",
   "m.maq.historial.uno": "You have won {g} of {n}",
   "m.maq.silla": "Seat {n}",
-  "m.maq.silla.abrir": "Seat {n}, free. Choose who sits here",
+  "m.maq.silla.abrir": "Seat {n}, free. Choose computer or sit here",
   "m.maq.aqui": "Sit here",
   "m.maq.sentar": "Add a computer player",
   "m.maq.ocupar": "Take the seat of {nombre}, computer",

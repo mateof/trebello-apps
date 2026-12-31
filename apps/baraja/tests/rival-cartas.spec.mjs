@@ -50,7 +50,7 @@ for (const id of IDS) {
     expect(decisions).toBeGreaterThan(1000);
   });
 
-  test(`${id}: decides the same when only what it cannot see changes`, () => {
+  test(`${id}: its view hides what its seat cannot see and the same view gets the same answer`, () => {
     test.setTimeout(180000);
     let changed = 0;
     for (const [seats, options] of TABLES[id].slice(0, 3)) stroll(id, seats, options, 5, ({ lab, game, seat, level }) => {

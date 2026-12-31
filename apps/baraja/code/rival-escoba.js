@@ -160,8 +160,8 @@
             totals[index] += gains[side[seat]] - rest / (gains.length - 1);
           });
         }
-        tried.forEach((move, index) => {
-          move.value = totals[index] / Math.max(1, done);
+        if (done) tried.forEach((move, index) => {
+          move.value = totals[index] / done;
         });
       }
       return { action: ctx.bots.choose(tried.map(({ action, value }) => ({ action, value: value / 10 })), ctx, { slip: tune.slip, loss: tune.loss / 10 }), hard: 0, nodes: tune.deals };

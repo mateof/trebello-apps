@@ -299,7 +299,7 @@
   "m.maq.pareja": "A túa parella tamén é unha máquina.",
   "m.maq.historial.uno": "Gañaches {g} de {n}",
   "m.maq.silla": "Cadeira {n}",
-  "m.maq.silla.abrir": "Cadeira {n}, libre. Escoller quen senta",
+  "m.maq.silla.abrir": "Cadeira {n}, libre. Escoller máquina ou sentar ti",
   "m.maq.aqui": "Sentar aquí",
   "m.maq.sentar": "Sentar unha máquina",
   "m.maq.ocupar": "Ocupar a cadeira de {nombre}, máquina",

@@ -205,7 +205,7 @@ const Maquinas = (() => {
   function enSillas({ niveles, azar, segmentos, alCambiar }) {
     let nivel = nivelPara(niveles);
     let cuantas = 0;
-    const eleccion = selector({ niveles, elegido: nivel, alCambiar: (nuevo) => (nivel = nuevo) }).nodo ?? avisoAzar(azar);
+    const eleccion = selector({ niveles, elegido: nivel, alCambiar: (nuevo) => apuntar({ nivel: (nivel = nuevo) }) }).nodo ?? avisoAzar(azar);
     return {
       pintar(sillas) {
         cuantas = Math.min(cuantas, sillas - 1);
@@ -216,7 +216,6 @@ const Maquinas = (() => {
       },
       peticion(sillas) {
         if (!cuantas) return {};
-        apuntar({ nivel });
         return { bots: Array.from({ length: cuantas }, (_nada, i) => ({ seat: sillas - cuantas + i, level: nivel })), pace: ritmoDe() };
       },
     };
@@ -253,14 +252,14 @@ const Maquinas = (() => {
   function sentar({ silla, niveles }) {
     let nivel = nivelPara(niveles);
     let abierta;
-    const eleccion = selector({ niveles, elegido: nivel, titulo: texto('m.maq.sentar'), alCambiar: (nuevo) => (nivel = nuevo) });
+    const eleccion = selector({ niveles, elegido: nivel, titulo: texto('m.maq.sentar'), alCambiar: (nuevo) => apuntar({ nivel: (nivel = nuevo) }) });
     abierta = hoja({
       titulo: texto('m.maq.silla', { n: silla + 1 }),
       clase: 'mz-hoja-corta',
       contenido: [
         el('button', { type: 'button', class: 'mz-boton', onclick: () => abierta.cerrar({ aqui: true }) }, icono('silla'), texto('m.maq.aqui')),
         eleccion.nodo,
-        el('button', { type: 'button', class: 'mz-boton mz-primario', 'data-foco': '', onclick: () => { apuntar({ nivel }); abierta.cerrar({ nivel }); } }, icono('maquina'), texto('m.maq.sentar')),
+        el('button', { type: 'button', class: 'mz-boton mz-primario', 'data-foco': '', onclick: () => abierta.cerrar({ nivel }) }, icono('maquina'), texto('m.maq.sentar')),
       ],
     });
     return abierta;

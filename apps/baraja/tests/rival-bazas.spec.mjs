@@ -123,7 +123,7 @@ for (const id of TRICK_GAMES) test.describe(id, () => {
     expect(hands).toBeGreaterThan(8);
   });
 
-  test('never looks at what its seat cannot see', () => {
+  test('its view hides what its seat cannot see and the same view gets the same answer', () => {
     let compared = 0;
     for (const seats of GAMES[id]) wander(id, seats, 9, ({ lab, game, seat, view, random }) => {
       if (game.steps % 5 || view.phase === 'between') return;

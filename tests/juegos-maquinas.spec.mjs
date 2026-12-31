@@ -296,6 +296,29 @@ test.describe('playing the computer', () => {
     expect(nivelesDe(ultima())).toEqual([null, 'normal', 'normal']);
   });
 
+  test('a new table of a game with fewer levels keeps the level you chose for the others', async ({ page }) => {
+    let marco = await abrir(page, { app: 'tablero', vista: 'jugar' });
+    await marco.locator('[data-juego=ajedrez]').first().click();
+    await marco.locator('.mq-niveles .mz-segmento', { hasText: ES['m.maq.expert'] }).click();
+    await page.keyboard.press('Escape');
+    await expect(marco.locator('.mz-hoja')).toHaveCount(0);
+    await alFormulario(marco, 'oca');
+    await elegir(marco, 'mz-maquinas', 1);
+    await boton(marco, ES['m.crear.ya']).click();
+    await marco.locator('.mz-clave').waitFor();
+    marco = await abrir(page, { app: 'tablero', vista: 'jugar' });
+    await marco.locator('[data-juego=ajedrez]').first().click();
+    await expect(marco.getByRole('radio', { name: ES['m.maq.expert'] })).toBeChecked();
+  });
+
+  test('a free chair is called by the word it shows', async ({ page }) => {
+    const marco = await abrir(page, { vista: 'cartas' });
+    await crear(marco, 4);
+    const silla = marco.locator('button[data-silla="2"]');
+    await expect(silla).toContainText(ES['m.maq.poner']);
+    await expect(silla).toHaveAccessibleName(new RegExp(ES['m.maq.poner'], 'i'));
+  });
+
   test('changing an open table does not offer machines that are seated from the chairs', async ({ page }) => {
     const marco = await abrir(page, { vista: 'cartas' });
     await crear(marco, 4);

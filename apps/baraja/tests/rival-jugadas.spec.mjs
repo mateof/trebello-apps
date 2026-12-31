@@ -28,6 +28,16 @@ test.describe('escoba', () => {
     every('escoba', ALL, table(['c7', 'e2', 'b10'], ['o3', 'c5']), (action, name) => expect(action, name).toMatchObject({ card: 'c7', capture: expect.arrayContaining(['o3', 'c5']) }));
   });
 
+  test('still sweeps the table when there is no time to imagine a deal', () => {
+    const lab = labOf('escoba');
+    for (const level of ['normal', 'hard']) for (const seed of SEEDS) {
+      lab.reseed(seed, seed);
+      const game = table(['c7', 'e2', 'b10'], ['o3', 'c5'])(lab);
+      const answer = lab.ask(game.view(0), { level, memory: game.memory[0], events: game.events[0], budget: 10 });
+      expect(answer.action, `${level} ${seed}`).toMatchObject({ card: 'c7' });
+    }
+  });
+
   test('takes the seven of oros rather than an ordinary card', () => {
     every('escoba', ALL, table(['e10', 'e4', 'b2'], ['o7', 'c7', 'b12']), (action, name) => expect(action, name).toMatchObject({ card: 'e10', capture: ['o7'] }));
   });
