@@ -204,3 +204,28 @@ test('a frantic drawing over a slow network spends under sixty plays a minute an
   expect(ritmo).toBeLessThanOrEqual(JUGADAS_POR_MINUTO);
   expect(Math.max(...enviadas.map(({ bytes }) => bytes))).toBeLessThan(8192);
 });
+
+test('a whole game is played by hand, drawing and guessing, until someone wins', async ({ abrir }) => {
+  const juego = await abrir('dibujar', { asientos: 3, opciones: { rounds: 1 } });
+  for (let dibujo = 1; dibujo <= 3; dibujo += 1) {
+    const { artist } = juego.ve(0);
+    if (artist === 0) {
+      await juego.marco.locator('.db-palabra').nth(1).tap();
+      await traza(juego, vuelta(0.5, 0.5, 0.3));
+      await expect.poll(() => juego.ve(1).strokes.length).toBe(1);
+    } else {
+      juego.juega(artist, { type: 'choose', index: 1 });
+      await juego.marco.locator('.gr-linea input').fill(juego.ve(artist).word);
+      await juego.boton('Enviar').tap();
+      await expect.poll(() => juego.ve(artist).solved).toEqual([0]);
+    }
+    const { word } = juego.ve(artist);
+    for (const i of [1, 2]) if (i !== artist) juego.juega(i, { type: 'guess', text: word });
+    await expect(juego.marco.locator('.db-fin')).toContainText(word);
+    await juego.boton('Seguir').tap();
+    await expect.poll(() => juego.ve(0).waiting.includes(0)).toBe(false);
+    for (const i of [1, 2]) juego.juega(i, { type: 'continue' });
+  }
+  await expect(juego.boton('Revancha')).toBeVisible({ timeout: 20000 });
+  expect(Math.max(...juego.sala.result.scores)).toBeGreaterThan(10);
+});

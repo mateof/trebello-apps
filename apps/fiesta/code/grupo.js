@@ -110,7 +110,7 @@ const Corro = (() => {
     const TONOS = ['#d5432f', '#2f74c8', '#2b9159', '#c98211', '#8446b8'];
     const LETRAS = ['T', 'L', 'X', 'A', 'I'];
     return {
-      persona: (i, x, y, tam = 44) => e.pon(el('i', { class: 'gr-cara', style: { '--c': TONOS[i], 'font-size': `${tam * 0.42}px` } }, LETRAS[i]), x, y, { ancho: tam, alto: tam, z: 6 }),
+      persona: (i, x, y, tam = 44) => e.pon(el('i', { class: 'gr-cara', style: { '--c': TONOS[i], 'font-size': `${tam * 0.42}px` } }, LETRAS[i]), x, y, { ancho: tam, alto: tam, z: 8 }),
       nota: (escrito, x, y, { tono = '#fffaf0', tinta = '#241a2e', ancho = 92, alto = 36, z = 5 } = {}) => e.pon(el('span', { class: 'gr-nota', style: { background: tono, color: tinta } }, escrito), x, y, { ancho, alto, z }),
       dibujo: (codigo, x, y, ancho, alto = ancho, z = 4) => e.pon(el('span', { class: 'gr-estampa' }, Nucleo.dibujo(codigo)), x, y, { ancho, alto, z }),
     };
