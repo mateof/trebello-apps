@@ -96,6 +96,13 @@ test('a signal is one word and cannot be on the table', () => {
   expect(refusal(() => signal(game, 1, 'camiones'))).toBeNull();
 });
 
+test('a signal that starts with a short word of the table is refused, and one that only hides it inside is not', () => {
+  const game = table();
+  game.state.words = game.state.words.map((_word, i) => ['pan', 'sol', 'camión'][i] ?? 'xilófono');
+  for (const word of ['panadero', 'Soleado', 'supercamión', 'cami', 'pa']) expect(refusal(() => signal(game, 1, word)), word).toBe('on_board');
+  expect(refusal(() => signal(game, 1, 'consola'))).toBeNull();
+});
+
 test('with odd seats the crews differ in one and with fewer than two the game is lost', () => {
   const game = table({ seats: 5 });
   expect(game.leave(1).result()).toMatchObject({ winners: [0, 2, 4], reason: 'abandon' });

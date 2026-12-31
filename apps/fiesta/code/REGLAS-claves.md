@@ -19,7 +19,7 @@ Nombres del juego: el **faro** es quien ve el mapa y da la **señal** (una palab
 
 ## Turno
 
-1. `signal`: el faro manda `{ type: 'signal', word, count }`, con `count` de 1 a 9. No vale una palabra que siga boca arriba en la mesa, ni una parte de ella, ni otra que la contenga (`on_board`).
+1. `signal`: el faro manda `{ type: 'signal', word, count }`, con `count` de 1 a 9. No vale una palabra que siga sin descubrir en la mesa, ni una parte de ella, ni otra que la contenga (`on_board`). Si la más corta de las dos tiene tres letras o menos, solo cuenta cuando la otra empieza por ella: con PAN no vale «panadero» y sí «empanada», porque tan cortas aparecen por casualidad dentro de muchas.
 2. `search`: juega el resto del equipo.
    - `{ type: 'point', card }` señala una carta, y con `null` se retira. Lo ve toda la mesa.
    - `{ type: 'touch', card }` la descubre. Solo puede quien la está señalando (`point_first`), para que un toque sin querer no cueste la partida.

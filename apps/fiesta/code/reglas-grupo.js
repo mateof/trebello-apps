@@ -76,9 +76,16 @@ var Grupo = (() => {
     return b.some((part) => part.length > 2 && a.some((other) => kin(other, part)));
   }
 
+  function leaks(guess, word) {
+    const [text, full] = [joined(guess), joined(word)];
+    if (full.length < 4 && distance(parts(guess).join(''), full) < 2) return true;
+    const names = [full, ...[full, parts(word).join(''), ...parts(word)].flatMap(roots).filter((name) => name.length > 2)];
+    return names.some((name) => roots(text).some((root) => root.includes(name)));
+  }
+
   function overlaps(a, b) {
-    const [left, right] = [joined(a), joined(b)];
-    return same(a, b) || (Math.min(left.length, right.length) > 3 && (left.includes(right) || right.includes(left)));
+    const [short, long] = [joined(a), joined(b)].sort((x, y) => x.length - y.length);
+    return same(a, b) || (short.length > 3 ? long.includes(short) : long.startsWith(short));
   }
 
   const everyone = (state) => state.players.flatMap((player, seat) => (player.active ? [seat] : []));
@@ -165,5 +172,5 @@ var Grupo = (() => {
     });
   }
 
-  return { own, fail, choice, int, line, oneWord, plain, same, near, overlaps, everyone, finish, finishByPoints, wait, done, define };
+  return { own, fail, choice, int, line, oneWord, plain, same, near, leaks, overlaps, everyone, finish, finishByPoints, wait, done, define };
 })();

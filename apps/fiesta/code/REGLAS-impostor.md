@@ -28,7 +28,7 @@ De 3 a 10 personas, sin máquinas. Módulos: `reglas-grupo`, `palabras-impostor.
 ## Acciones
 
 - `{ type: 'ready' }` en `look` y `talk`. La fase acaba cuando lo mandan todos.
-- `{ type: 'clue', text }`: una palabra de hasta 24 caracteres. Sin `text` si es de viva voz. No vale la palabra propia ni una que la contenga (`own_word`), ni repetir (`repeated`). Al impostor de `blank` nunca se le dice que ha escrito la palabra: sería una pista.
+- `{ type: 'clue', text }`: una palabra de hasta 24 caracteres. Sin `text` si es de viva voz. No vale la palabra propia, ni una parte de ella, ni una que la contenga (`own_word`); si la más corta de las dos tiene tres letras o menos, solo cuenta cuando la otra empieza por ella: con PAN no vale «panadero» y sí «empanada». Tampoco vale repetir (`repeated`). Al impostor de `blank` nunca se le dice que ha escrito la palabra: sería una pista.
 - `{ type: 'vote', seat }`: ni a uno mismo ni a quien se ha ido (`bad_vote`).
 - `{ type: 'guess', text }`: con la misma tolerancia que en «Dibujar y adivinar».
 - `{ type: 'continue' }` en `reveal`.
