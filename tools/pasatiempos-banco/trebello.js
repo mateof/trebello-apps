@@ -5,8 +5,11 @@
   const acceso = datos.get('acceso') ?? 'jugador';
   const oyentes = { change: new Set(), nav: new Set(), viewport: new Set(), overlay: new Set() };
   const lanzar = (tipo, carga) => oyentes[tipo].forEach((fn) => fn(carga));
+  const conRed = () => (navigator.onLine ? Promise.resolve() : new Promise((listo) => window.addEventListener('online', listo, { once: true })));
   const llamar = async (op, args = {}) => {
-    const respuesta = await fetch('/api', { method: 'POST', body: JSON.stringify({ op, args, acceso }) });
+    const respuesta = await fetch('/api', { method: 'POST', body: JSON.stringify({ op, args, acceso }) }).catch(() => {
+      throw Object.assign(new Error('network_error'), { code: 'network_error', status: 0 });
+    });
     const cuerpo = await respuesta.json();
     if (!respuesta.ok) throw Object.assign(new Error(cuerpo.code), cuerpo, { status: respuesta.status });
     return cuerpo.valor;
@@ -36,6 +39,16 @@
   window.addEventListener('resize', () => lanzar('viewport', trebello.viewport()));
   const puede = { jugador: { read: true, create: true }, consulta: { read: true, create: false }, enlace: { read: true, create: false } }[acceso];
   let prefs = { ...arranque.prefs };
+  let escribiendo = 0;
+  const escribirPref = async (clave, valor) => {
+    if (escribiendo >= 16) throw Object.assign(new Error('busy'), { code: 'busy', status: 429 });
+    escribiendo += 1;
+    const escrita = conRed()
+      .then(() => llamar('prefs.set', { clave, valor }))
+      .finally(() => (escribiendo -= 1));
+    const tope = new Promise((_nada, fallar) => setTimeout(() => fallar(Object.assign(new Error('timeout'), { code: 'timeout' })), 15000));
+    return Promise.race([escrita, tope]);
+  };
   window.avisos = [];
 
   window.trebello = {
@@ -68,10 +81,10 @@
     },
     format: { number: (n) => new Intl.NumberFormat(arranque.idioma).format(n) },
     prefs: {
-      get: async (clave) => (datos.get('prefs') === 'no' ? Promise.reject(Object.assign(new Error('forbidden'), { code: 'forbidden', status: 403 })) : (prefs[clave] ?? null)),
+      get: async (clave) => (datos.get('prefs') === 'no' ? Promise.reject(Object.assign(new Error('forbidden'), { code: 'forbidden', status: 403 })) : clave === undefined ? { ...prefs } : (prefs[clave] ?? null)),
       set: async (clave, valor) => {
         if (datos.get('prefs') === 'no') throw Object.assign(new Error('forbidden'), { code: 'forbidden', status: 403 });
-        prefs = await llamar('prefs.set', { clave, valor });
+        prefs = await escribirPref(clave, valor);
       },
     },
     nav: {
@@ -89,7 +102,7 @@
         document.body.append(nota);
         setTimeout(() => nota.remove(), 2600);
       },
-      keepAwake: async () => true,
+      keepAwake: async (encendida) => (window.despierta = encendida),
       overlay: async (abrir = true) => {
         cambiarPlena(abrir !== false, 'code');
         return plena;

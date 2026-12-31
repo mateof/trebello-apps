@@ -41,6 +41,7 @@
     "f.score": "Points",
     "f.hints": "Hints",
     "f.won": "Solved",
+    "f.language": "Language",
     "f.key": "Key",
     "v.play": "Play",
     "v.marks": "Results",
@@ -173,7 +174,7 @@
     "p.reiniciar": "Start again",
     "p.reiniciar.titulo": "Give up this game?",
     "p.reiniciar.detalle": "Your progress is lost and a new board appears.",
-    "p.reiniciar.reto": "You go back to the start of the same board and the clock is reset.",
+    "p.reiniciar.reto": "You go back to the start of the same board. The clock keeps running from where it was and the hints you asked for still count.",
     "p.reiniciar.si": "Start",
     "p.pantalla": "Full screen",
     "p.salir": "Leave",
@@ -190,7 +191,7 @@
     "p.final.repetir": "Play again",
     "p.final.otra": "Play again",
     "p.final.familia": "Today's challenge in the family",
-    "p.final.pendiente": "No connection: the result will be saved when you open the app again.",
+    "p.final.pendiente": "No connection. The result will be saved as soon as it is back: leave the app open until then.",
     "p.final.yacontaba": "You had already finished this challenge, so this game does not change the ranking.",
     "p.final.rechazada": "The result could not be saved.",
     "p.pista": "Hint",
@@ -592,6 +593,16 @@
     "parejas.d.tambor": "drum",
     "parejas.d.caracol": "snail",
     "p.ayuda.pistas": "Each hint adds 20 seconds.",
-    "parejas.turnos": "turns"
+    "parejas.turnos": "turns",
+    "p.idioma": "en",
+    "p.idioma.es": "Spanish",
+    "p.idioma.gl": "Galician",
+    "p.idioma.en": "English",
+    "p.tabla.idioma": "Each language has its own words: only results from people who played in {idioma} are shown here.",
+    "p.rota": "This saved game is damaged and cannot be opened.",
+    "p.otraversion": "This game was saved by another version of the app and cannot be continued here.",
+    "p.otrositio": "You carried on with this game in another tab or device. It is now up to date.",
+    "p.recuperadas.uno": "Back online: {n} waiting result has been saved.",
+    "p.recuperadas.varios": "Back online: {n} waiting results have been saved."
   }
 }

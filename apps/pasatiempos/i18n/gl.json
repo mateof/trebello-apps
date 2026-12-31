@@ -41,6 +41,7 @@
     "f.score": "Puntos",
     "f.hints": "Pistas",
     "f.won": "Superada",
+    "f.language": "Idioma",
     "f.key": "Clave",
     "v.play": "Xogar",
     "v.marks": "Marcas",
@@ -173,7 +174,7 @@
     "p.reiniciar": "Comezar outra",
     "p.reiniciar.titulo": "Deixar esta partida?",
     "p.reiniciar.detalle": "Pérdese o que levas e sae un taboleiro novo.",
-    "p.reiniciar.reto": "Volves ao principio do mesmo taboleiro e o reloxo comeza de cero.",
+    "p.reiniciar.reto": "Volves ao principio do mesmo taboleiro. O reloxo segue por onde ía e as pistas que pediches tamén contan.",
     "p.reiniciar.si": "Comezar",
     "p.pantalla": "Pantalla completa",
     "p.salir": "Saír",
@@ -190,7 +191,7 @@
     "p.final.repetir": "Repetir",
     "p.final.otra": "Outra partida",
     "p.final.familia": "O reto de hoxe na familia",
-    "p.final.pendiente": "Non hai conexión: a marca gardarase cando volvas abrir a app.",
+    "p.final.pendiente": "Non hai conexión. A marca gardarase en canto volva: deixa a app aberta ata entón.",
     "p.final.yacontaba": "Este reto xa che contaba de antes, así que esta partida non cambia a clasificación.",
     "p.final.rechazada": "Non se puido gardar a marca.",
     "p.pista": "Pista",
@@ -592,6 +593,16 @@
     "parejas.d.tambor": "tambor",
     "parejas.d.caracol": "caracol",
     "p.ayuda.pistas": "Cada pista suma 20 segundos.",
-    "parejas.turnos": "xogadas"
+    "parejas.turnos": "xogadas",
+    "p.idioma": "gl",
+    "p.idioma.es": "castelán",
+    "p.idioma.gl": "galego",
+    "p.idioma.en": "inglés",
+    "p.tabla.idioma": "Cada idioma ten as súas palabras: aquí só saen as marcas de quen xogou en {idioma}.",
+    "p.rota": "Esta partida gardada está danada e non se pode abrir.",
+    "p.otraversion": "Esta partida gardouse con outra versión da app e aquí non se pode seguir.",
+    "p.otrositio": "Seguiches esta partida noutra lapela ou dispositivo. Xa a tes ao día.",
+    "p.recuperadas.uno": "Xa hai conexión: gardouse {n} marca que estaba á espera.",
+    "p.recuperadas.varios": "Xa hai conexión: gardáronse {n} marcas que estaban á espera."
   }
 }
