@@ -5,7 +5,7 @@
   const LONGEST = 400;
   const KEPT_CLAIMS = 24;
 
-  const counts = (state) => state.hands.map((hand) => hand.length);
+  const counts = (state) => state.hands.map((hand, seat) => state.heldOnLeaving[seat] ?? hand.length);
   const top = (state) => state.plays[state.plays.length - 1];
   const others = (state, seat) => {
     const list = [];
@@ -104,7 +104,7 @@
     scores: counts,
 
     start(state) {
-      Object.assign(state, { plays: [], gone: [], rank: 1, moves: 0, answers: {}, until: null });
+      Object.assign(state, { plays: [], gone: [], rank: 1, moves: 0, answers: {}, until: null, heldOnLeaving: {} });
     },
 
     deal(state, ctx, emit) {
@@ -146,8 +146,9 @@
         openTurn(state, M.after(state, seat), emit);
       },
       doubt(state, seat, action, ctx, emit) {
+        if (state.options.doubt === 'all' && state.phase !== 'doubt') throw illegal('wrong_phase');
         if (!state.plays.length) throw illegal('nothing_to_doubt');
-        if (state.phase === 'play' || state.options.doubt === 'next') {
+        if (state.options.doubt === 'next') {
           reveal(state, seat, emit);
           return;
         }
@@ -184,6 +185,7 @@
 
     leave(state, seat, ctx, emit) {
       const accused = state.plays.length ? top(state).seat : null;
+      state.heldOnLeaving[seat] = state.hands[seat].length;
       state.hands[seat] = [];
       if (accused === seat) state.plays = [];
       else if (state.phase === 'doubt') {
