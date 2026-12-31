@@ -1,7 +1,7 @@
 Bazas.define('tute', {
   levels: {
     easy: { sims: 300, habit: 0.03, recall: 0, slip: 0.8, loss: 0.15 },
-    normal: { sims: 400, habit: 0.02, recall: Bazas.HUGE, slip: 0.25, loss: 0.04 },
+    normal: { sims: 400, habit: 0.02, recall: Bazas.HUGE, slip: 0.4, loss: 0.05 },
     hard: { sims: 3000, recall: Bazas.ALL, slip: 0, loss: 0 },
   },
 

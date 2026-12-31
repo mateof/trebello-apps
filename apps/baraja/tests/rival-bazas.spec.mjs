@@ -191,7 +191,9 @@ test.describe('what anybody who plays would do', () => {
   });
 
   test('tute: keeps the king and the knight it may still meld', () => {
-    every('tute', both, (lab) => place(lab, 2, { hand: ['b12', 'b11', 'o12', 'o11', 'e12', 'e11', 'e10', 'c7'], trick: [{ seat: 1, card: 'c5' }], face: 'b1', stock: 12 }), plays('c7'));
+    const answers = (lab) => place(lab, 2, { hand: ['b12', 'b11', 'o12', 'o11', 'e12', 'e11', 'e10', 'c7'], trick: [{ seat: 1, card: 'c5' }], face: 'b1', stock: 12 });
+    every('tute', ['normal'], answers, ({ action }, name) => expect(['e10', 'c7'], name).toContain(action.card));
+    every('tute', ['hard'], answers, plays('c7'));
   });
 
   test('tute: counts the trumps, and cashes its ace before losing the lead once there are none left', () => {
