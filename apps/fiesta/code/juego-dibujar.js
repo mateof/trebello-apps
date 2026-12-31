@@ -3,6 +3,8 @@
   const REINTENTO_MS = 2500;
   const INTENTOS = 3;
   const TOPE_LOTE = 6000;
+  const MANCHAS = 40;
+  const TINTA = 37000;
   const NOMBRES_COLOR = ['papel', 'negro', 'gris', 'rojo', 'naranja', 'amarillo', 'lima', 'verde', 'celeste', 'azul', 'morado', 'rosa', 'marron', 'piel'];
   const PINCEL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
   const DIBUJOS = {
@@ -202,10 +204,16 @@
         };
 
         function andar(ahora) {
+          if (lienzo.ocupado()) {
+            antes = ahora;
+            cuadro = requestAnimationFrame(andar);
+            return;
+          }
+          const tope = performance.now() + 12;
           const atraso = cola.reduce((suma, paso) => suma + paso.ms, 0);
           let queda = Math.min(80, ahora - antes) * Math.max(1, atraso / 1300);
           antes = ahora;
-          while (cola.length && queda > 0) {
+          while (cola.length && queda > 0 && performance.now() < tope) {
             const [paso] = cola;
             if (paso.ms > queda) {
               paso.ms -= queda;
@@ -221,12 +229,12 @@
           reponer,
           parar,
           seguir(trazos, ms) {
-            if (!sigue(trazos) || fx.reducido() || document.hidden) {
+            if (!sigue(trazos) || (trazos.at(-1) === 'x' && visto.at(-1) !== 'x')) {
               if (trazos.length !== visto.length || trazos.some((trazo, i) => trazo !== visto[i])) reponer(trazos, ms);
               return;
             }
             const lista = trozos(trazos);
-            const dura = Math.min(4000, Math.max(120, ms - msVistos));
+            const dura = fx.reducido() || document.hidden ? 0 : Math.min(4000, Math.max(120, ms - msVistos));
             visto = trazos;
             msVistos = ms;
             if (!lista.length) return;
@@ -347,9 +355,17 @@
           return { x: paso((clientX - caja.left) / caja.width), y: paso((clientY - caja.top) / caja.height) };
         };
 
+        const lleno = () => locales.at(-1) !== 'x' && (util.modo === 'bote' ? locales.filter((hecho) => hecho[0] === 'f').length >= MANCHAS : mide(locales) > TINTA);
+
         function bajar(punto) {
           cerrarCajas();
           if (!ops.length) empezado = performance.now();
+          if (lleno()) {
+            api.sonar('error');
+            api.anunciar(texto('dibujar.error.lleno'), true);
+            trebello.ui.toast(texto('dibujar.error.lleno'), 'danger');
+            return;
+          }
           if (util.modo === 'bote') {
             const op = Trazos.mancha(util.color, punto);
             sumar(op);

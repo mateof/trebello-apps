@@ -7,6 +7,7 @@ const Trazos = (() => {
   const ESCAPE = 89;
   const DETALLE = 1.6;
   const PARECIDO = 120;
+  const TRAMO_MS = 12;
 
   const letra = (n) => String.fromCharCode(n < 57 ? n + 35 : n + 36);
   const cifra = (codigo) => (codigo < 92 ? codigo - 35 : codigo - 36);
@@ -79,10 +80,21 @@ const Trazos = (() => {
   function lienzo(nodo) {
     nodo.width = LADO;
     nodo.height = LADO;
-    const g = nodo.getContext('2d', { willReadFrequently: true });
+    const visible = nodo.getContext('2d', { willReadFrequently: true });
+    let g = visible;
+    let aparte = null;
+    let faltan = [];
+    let cuadro = 0;
     let pluma = null;
 
     function limpiar(transparente = false) {
+      cancelAnimationFrame(cuadro);
+      faltan = [];
+      g = visible;
+      vaciar(transparente);
+    }
+
+    function vaciar(transparente = false) {
       pluma = null;
       g.clearRect(0, 0, LADO, LADO);
       if (transparente) return;
@@ -152,7 +164,7 @@ const Trazos = (() => {
       g.putImageData(imagen, 0, 0);
     }
 
-    function poner(trazo) {
+    function pintar(trazo) {
       const leido = leer(trazo);
       if (leido.relleno) {
         if (leido.puntos[0]) rellenar(leido.puntos[0], leido.color);
@@ -162,12 +174,32 @@ const Trazos = (() => {
       leido.puntos.forEach(seguir);
     }
 
-    function todo(trazos) {
-      limpiar();
-      for (const trazo of trazos.slice(trazos.lastIndexOf('x') + 1)) poner(trazo);
+    function poner(trazo) {
+      if (faltan.length) faltan.push(trazo);
+      else pintar(trazo);
     }
 
-    return { nodo, limpiar, empezar, seguir, rellenar, poner, todo };
+    function avanzar() {
+      const tope = performance.now() + TRAMO_MS;
+      while (faltan.length && performance.now() < tope) pintar(faltan.shift());
+      if (faltan.length) {
+        cuadro = requestAnimationFrame(avanzar);
+        return;
+      }
+      g = visible;
+      g.drawImage(aparte.canvas, 0, 0);
+    }
+
+    function todo(trazos) {
+      cancelAnimationFrame(cuadro);
+      aparte ??= Object.assign(document.createElement('canvas'), { width: LADO, height: LADO }).getContext('2d', { willReadFrequently: true });
+      g = aparte;
+      vaciar();
+      faltan = trazos.slice(trazos.lastIndexOf('x') + 1);
+      avanzar();
+    }
+
+    return { nodo, limpiar, empezar, seguir, rellenar, poner, todo, ocupado: () => faltan.length > 0 };
   }
 
   return { LADO, COLORES, GROSORES, codificar, descifrar, simplificar, leer, nuevo, mancha, lienzo };
