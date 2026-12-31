@@ -104,6 +104,16 @@ test('a clue is one new word that does not contain your own, and the refusal nev
   expect(refusal(() => game.act(impostor, { type: 'clue', text: 'manzana' }))).toBeNull();
 });
 
+test('a clue cannot start with your own word when it is short', () => {
+  const game = table();
+  all(game, { type: 'ready' });
+  game.state.secret = { category: 'x', word: 'pan', decoy: 'sol' };
+  game.state.impostors = [game.state.queue[1].seat];
+  const [honest] = game.turn();
+  expect(refusal(() => game.act(honest, { type: 'clue', text: 'Panadero' }))).toBe('own_word');
+  expect(refusal(() => game.act(honest, { type: 'clue', text: 'empanada' }))).toBeNull();
+});
+
 test('two impostors play only from six people and know each other', () => {
   expect(rulesOf('impostor').options({ impostors: 2 }, { seats: 5 }).impostors).toBe(1);
   const game = table({ seats: 7, options: { impostors: 2 } });

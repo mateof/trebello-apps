@@ -6,8 +6,10 @@ const stroke = (points = '####%%%%') => `s#$${points}`;
 const drawing = (table, ops, ms = 900) => table.act(table.state.artist, { type: 'draw', n: table.state.batches + 1, ms, ops });
 const others = (table) => Array.from({ length: table.seats }, (_nothing, seat) => seat).filter((seat) => seat !== table.state.artist);
 
-function started(settings = {}, word = 'camión/camioneta') {
-  const table = tableOf('dibujar', { seats: 4, seed: 7, ...settings });
+const fill = 'f%####';
+
+function started(settings = {}, word = 'camión/camioneta', locale = 'es') {
+  const table = tableOf('dibujar', { seats: 4, seed: 7, ...settings }, locale);
   table.act(table.state.artist, { type: 'choose', index: 0 });
   table.state.word = word;
   table.state.spots = table.options.hints ? [0, 3] : [];
@@ -53,15 +55,36 @@ test('a phrase with the word inside does not solve it nor give it away', () => {
   expect(JSON.stringify(table.view(blind))).not.toContain('camion');
 });
 
+test('the word stuck to something else, or one letter away when it is short, is hidden without calling it near', () => {
+  for (const [word, guesses] of [['camión/camioneta', ['elcamion', 'SuperCamión', 'doscamiones', 'micamioneta']], ['sol', ['soll', 'soldado', 'sal', 'el sil']], ['pez', ['lospeces', 'pes']], ['té', ['elte']], ['casa de árbol', ['lacasadearbol', 'micasaarbol']], ['ice cream', ['myicecream']]]) {
+    for (const text of guesses) {
+      const table = started({}, word);
+      const [seat, solver, blind] = others(table);
+      table.act(solver, { type: 'guess', text: word.split('/')[0] });
+      table.act(seat, { type: 'guess', text });
+      const { artist } = table.state;
+      const reads = (who) => table.view(who).feed.some((entry) => entry.text === text);
+      expect(table.state.solved, text).toEqual([solver]);
+      expect(table.events.map(({ to }) => to), text).toEqual([[seat, artist, solver]]);
+      expect([seat, solver, artist, blind, null].map(reads), text).toEqual([true, true, true, false, false]);
+    }
+  }
+  const table = started({}, 'sol');
+  const [seat, blind] = others(table);
+  for (const text of ['soldado', 'sal']) table.act(seat, { type: 'guess', text });
+  expect(table.view(seat).feed).toEqual(['soldado', 'sal'].map((text) => ({ seat, kind: 'miss', text })));
+  table.act(seat, { type: 'guess', text: 'luna' });
+  expect(table.view(blind).feed).toEqual([{ seat, kind: 'miss', text: 'luna' }]);
+});
+
 test('nobody who has not solved it receives the word, not even in the events', () => {
-  for (const locale of LOCALES) {
-    const table = started({ seed: 11 }, undefined);
+  for (const [locale, word, traces] of [['es', 'camión', /cami[oó]n/i], ['gl', 'bolboreta', /bolboreta/i], ['en', 'butterfly', /butterfly/i]]) {
+    const table = started({ seed: 11 }, word, locale);
     const [solver, blind] = others(table);
-    table.act(solver, { type: 'guess', text: 'camión' });
-    const told = JSON.stringify([table.view(blind), table.view(null), table.events]);
-    expect(told, locale).not.toMatch(/cami[oó]n/i);
-    expect(table.view(solver).word).toBe('camión');
-    expect(refusal(() => table.act(solver, { type: 'guess', text: 'camión' }))).toBe('not_your_turn');
+    table.act(solver, { type: 'guess', text: word });
+    expect(JSON.stringify([table.view(blind), table.view(null), table.events]), locale).not.toMatch(traces);
+    expect(table.view(solver).word).toBe(word);
+    expect(refusal(() => table.act(solver, { type: 'guess', text: word }))).toBe('not_your_turn');
   }
 });
 
@@ -122,6 +145,33 @@ test('malformed strokes are refused and the drawing never outgrows the view', ()
   expect(full).toBe('paper_full');
   expect(JSON.stringify(table.view(0)).length).toBeLessThan(60 * 1024);
   expect(refusal(() => table.act(others(table)[0], { type: 'draw', n: 1, ms: 0, ops: [] }))).toBe('wrong_phase');
+});
+
+test('forty fills fit on the paper and one more is refused until something is undone or wiped', () => {
+  const table = started();
+  drawing(table, Array(40).fill(fill));
+  expect(refusal(() => drawing(table, [fill]))).toBe('paper_full');
+  expect(refusal(() => drawing(table, ['u', fill]))).toBeNull();
+  expect(refusal(() => drawing(table, ['x', fill]))).toBeNull();
+  expect(table.view(null).strokes).toEqual([fill]);
+});
+
+test('a full paper can always be wiped', () => {
+  const table = started();
+  drawing(table, [stroke('%'.repeat(7000))]);
+  for (let i = 0; i < 4; i += 1) drawing(table, [stroke('%'.repeat(7000))]);
+  drawing(table, [stroke('%'.repeat(40000 - table.state.ink - 6))]);
+  expect(table.state.ink).toBe(40000);
+  expect(refusal(() => drawing(table, ['c%']))).toBe('paper_full');
+  expect(refusal(() => drawing(table, ['x']))).toBeNull();
+  expect(refusal(() => drawing(table, [stroke()]))).toBeNull();
+  expect(table.view(null).strokes).toEqual([stroke()]);
+});
+
+test('the round never goes past the last one, not even when the game is over', () => {
+  const table = tableOf('dibujar', { seats: 3, seed: 5, options: { rounds: 2 } });
+  while (!table.result()) expire(table);
+  expect(table.view(0)).toMatchObject({ round: 2, rounds: 2 });
 });
 
 test('when the time runs out the word is shown and the next artist is not skipped', () => {

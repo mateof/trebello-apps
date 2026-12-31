@@ -133,6 +133,74 @@ test('someone who guesses sees the drawing grow and ends with exactly the same p
   await expect.poll(async () => lejos(await huella(juego), animado)).toBeLessThan(12);
 });
 
+const lleno = () => Array.from({ length: 40 }, (_nada, i) => Trazos.mancha(1 + (i % 13), { x: 12, y: 12 }));
+const rayas = () => Array.from({ length: 20 }, (_nada, i) => Trazos.nuevo(1, 0, vuelta(0.5, 0.5, 0.02 * (i + 2), 60).map(([x, y]) => ({ x: Math.round(x * 1023), y: Math.round(y * 1023) }))));
+
+test('coming in with the paper full of fills never freezes the screen and ends with the whole drawing', async ({ abrir, page }) => {
+  await page.addInitScript(() => {
+    window.largas = [];
+    new PerformanceObserver((lista) => window.largas.push(...lista.getEntries().map(({ startTime, duration }) => ({ startTime, duration })))).observe({ type: 'longtask', buffered: true });
+  });
+  const juego = await abrir('dibujar', { asientos: 3 });
+  const autor = juego.ve(0).artist || 1;
+  hastaDibujar(juego, autor);
+  juego.juega(autor, { type: 'choose', index: 0 });
+  juego.juega(autor, { type: 'draw', n: 1, ms: 100, ops: rayas() });
+  juego.juega(autor, { type: 'draw', n: 2, ms: 100, ops: lleno() });
+  await juego.marco.locator('body').evaluate(() => location.reload());
+  await juego.ampliar();
+  await expect(juego.marco.locator('.gr-linea')).toBeVisible();
+  const esperado = Trazos.COLORES[1 + (39 % 13)];
+  const tarda = await juego.marco.locator('.db-papel canvas').first().evaluate(async (lienzo, color) => {
+    const g = lienzo.getContext('2d');
+    while (`#${[...g.getImageData(12, 12, 1, 1).data].slice(0, 3).map((n) => n.toString(16).padStart(2, '0')).join('')}` !== color) await new Promise((listo) => setTimeout(listo, 20));
+    return { fin: performance.now(), largas: window.largas.map(({ duration }) => duration) };
+  }, esperado);
+  test.info().annotations.push({ type: 'entrada', description: JSON.stringify(tarda) });
+  expect(Math.max(0, ...tarda.largas)).toBeLessThan(400);
+});
+
+test('who guesses sees the paper wiped at once and the drawing back if it is undone', async ({ abrir }) => {
+  const juego = await abrir('dibujar', { asientos: 3 });
+  const autor = juego.ve(0).artist || 1;
+  hastaDibujar(juego, autor);
+  juego.juega(autor, { type: 'choose', index: 0 });
+  await expect(juego.marco.locator('.gr-linea')).toBeVisible();
+  const limpio = await huella(juego);
+  juego.juega(autor, { type: 'draw', n: 1, ms: 100, ops: rayas() });
+  await expect.poll(async () => lejos(await huella(juego), limpio)).toBeGreaterThan(40);
+  juego.juega(autor, { type: 'draw', n: 2, ms: 100, ops: ['x'] });
+  await expect.poll(async () => lejos(await huella(juego), limpio)).toBe(0);
+  juego.juega(autor, { type: 'draw', n: 3, ms: 100, ops: ['u'] });
+  await expect.poll(async () => lejos(await huella(juego), limpio)).toBeGreaterThan(40);
+});
+
+test('the paint pot stops at forty fills, says so and the paper can be wiped', async ({ abrir }) => {
+  const juego = await abrir('dibujar', { asientos: 3 });
+  await empiezo(juego);
+  juego.juega(0, { type: 'draw', n: 1, ms: 100, ops: lleno() });
+  await expect(juego.boton('Deshacer')).toBeEnabled();
+  await juego.boton('Rellenar').tap();
+  await traza(juego, [[0.5, 0.5]]);
+  await expect(juego.marco.getByText('No cabe más pintura').first()).toBeVisible();
+  await juego.boton('Borrar todo').tap();
+  await expect.poll(() => juego.ve(1).strokes.at(-1)).toBe('x');
+  await traza(juego, [[0.5, 0.5]]);
+  await expect.poll(() => juego.ve(1).strokes.length).toBe(1);
+});
+
+test('the pencil stops before the ink runs out, so wiping the paper is never lost', async ({ abrir }) => {
+  const juego = await abrir('dibujar', { asientos: 3 });
+  await empiezo(juego);
+  for (let n = 1; n <= 6; n += 1) juego.juega(0, { type: 'draw', n, ms: 100, ops: [`s$#${'%'.repeat(6400)}`] });
+  await expect(juego.boton('Deshacer')).toBeEnabled();
+  await traza(juego, [[0.2, 0.2], [0.6, 0.6]]);
+  await expect(juego.marco.getByText('No cabe más pintura').first()).toBeVisible();
+  expect(juego.ve(1).strokes).toHaveLength(6);
+  await juego.boton('Borrar todo').tap();
+  await expect.poll(() => juego.ve(1).strokes.at(-1)).toBe('x');
+});
+
 test('guessing: a near miss warns only its author and a hit hides the box', async ({ abrir }) => {
   const juego = await abrir('dibujar', { asientos: 3 });
   const autor = juego.ve(0).artist || 1;

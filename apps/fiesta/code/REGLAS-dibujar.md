@@ -45,14 +45,17 @@ El papel mide 1024 × 1024. Los números van en base 91, un carácter por cifra,
 | `u` | deshacer lo último |
 | `x` | borrar todo. Se puede deshacer hasta el siguiente trazo |
 
-La goma es un trazo del color del papel. El dibujo entero no pasa de 40 000 caracteres, para caber en la vista de 64 KiB: después, `paper_full`.
+La goma es un trazo del color del papel. El dibujo entero no pasa de 40 000 caracteres, para caber en la vista de 64 KiB, ni de 40 rellenos, que son lo que más tarda en repetirse: después, `paper_full`. `x` no gasta, así que siempre se puede borrar todo. La pantalla avisa y no deja empezar otro trazo un poco antes de llegar.
+
+Quien entra o vuelve repite el dibujo en otro lienzo, a ratos de 12 ms por cuadro, y lo ve cuando está entero. Lo que llega mientras tanto espera su turno.
 
 La pantalla junta los puntos en tandas de 1,1 segundos como mínimo, los simplifica (nunca se aparta más de 1,6 unidades de 1024) y las manda de una en una: con la red lenta las tandas crecen y su número baja. En una prueba con dibujo continuo y 180 ms de retraso el gasto se queda por debajo de 60 jugadas por minuto, la mitad del límite de Trebello.
 
 ## Aciertos
 
 - Dan igual mayúsculas, tildes, guiones, artículos y plurales. Algunas palabras tienen sinónimos, separados por `/` en la lista.
-- «Casi»: una letra de diferencia (dos en palabras de más de siete) o una de las palabras de un nombre compuesto.
+- «Casi»: una letra de diferencia (dos en palabras de más de siete) o una de las palabras de un nombre compuesto. En palabras de tres letras o menos no se dice nunca por una letra: «sal» no es casi «sol».
+- Se ocultan a los demás, además de los «casi», los intentos que llevan pegada la palabra, un sinónimo o una de sus partes («elcamion», «soldado» con «sol») y los que están a una letra de una palabra de tres o menos. Salen como `miss`, también para su autor.
 - Puntos por orden: 10, 8, 7, 6, 5, 4 y 3. Quien dibuja gana 5 con el primer acierto y 1 con cada uno de los demás.
 - Pistas: una letra por cada tres que tenga la palabra, tres como mucho, repartidas por el tiempo.
 
@@ -60,7 +63,7 @@ La pantalla junta los puntos en tandas de 1,1 segundos como mínimo, los simplif
 
 Además de los campos comunes: `artist`, `round`, `rounds`, `seconds`, `choices` (solo quien dibuja), `word` (quien dibuja, quien ha acertado y todos en `reveal`), `mask` (`_` por letra oculta), `nextHint`, `strokes`, `batches`, `drawnMs`, `solved`, `gains`, `feed` (`{ seat, kind: 'miss' | 'near' | 'solved', text }`), `players` (`{ score, active }`) y `until`. `history` guarda `{ seat, word, solved }`.
 
-Los intentos `near` solo salen en la vista y en los eventos de su autor, de quien dibuja y de quien ya acertó. Quien mira sin jugar no ve la palabra. La vista lleva el dibujo entero, así que quien vuelve o llega tarde lo ve completo.
+Los intentos `near` y los ocultos solo salen en la vista y en los eventos de su autor, de quien dibuja y de quien ya acertó. Quien mira sin jugar no ve la palabra. La vista lleva el dibujo entero, así que quien vuelve o llega tarde lo ve completo.
 
 ## Eventos
 

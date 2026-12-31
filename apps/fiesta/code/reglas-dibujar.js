@@ -6,6 +6,7 @@
   const HINT_AT = [[], [0.5], [0.4, 0.7], [0.35, 0.55, 0.75]];
   const LEVELS = { easy: ['easy', 'easy', 'easy'], mixed: ['easy', 'normal', 'hard'], hard: ['normal', 'hard', 'hard'] };
   const MAX_INK = 40000;
+  const MAX_FILLS = 40;
   const MAX_OPS = 60;
   const MAX_FEED = 24;
   const CODE = '[#-\\[\\]-~]';
@@ -13,7 +14,7 @@
 
   const letters = (word) => [...word].flatMap((char, i) => (/[\p{L}\p{N}]/u.test(char) ? [i] : []));
   const shown = (item) => item.split('/')[0];
-  const cost = (stroke) => stroke.length + 3;
+  const cost = (stroke) => (stroke === 'x' ? 0 : stroke.length + 3);
 
   function pick(state, level, random) {
     const all = PalabrasDibujar[level].split(',').map((item) => item.trim());
@@ -98,8 +99,9 @@
       return;
     }
     const kind = names.some((name) => Grupo.near(text, name)) ? 'near' : 'miss';
-    note(state, { seat, kind, text });
-    emit('guess', { seat, kind, text }, kind === 'near' ? [seat, state.artist, ...state.solved] : undefined);
+    const hidden = kind === 'near' || names.some((name) => Grupo.leaks(text, name));
+    note(state, { seat, kind, text, hidden });
+    emit('guess', { seat, kind, text }, hidden ? [seat, state.artist, ...state.solved] : undefined);
   }
 
   function applyStroke(state, op) {
@@ -128,7 +130,7 @@
     if (n > state.batches + 1) Grupo.fail('out_of_order');
     for (const op of ops) applyStroke(state, op);
     state.ink = state.strokes.reduce((total, stroke) => total + cost(stroke), 0);
-    if (state.ink > MAX_INK) Grupo.fail('paper_full');
+    if (state.ink > MAX_INK || state.strokes.filter((stroke) => stroke[0] === 'f').length > MAX_FILLS) Grupo.fail('paper_full');
     state.batches = n;
     state.drawnMs += ms;
   }
@@ -175,7 +177,7 @@
       const open = state.spots.slice(0, state.hinted);
       return {
         artist: state.artist,
-        round: Math.floor(state.at / ctx.seats) + 1,
+        round: Math.min(ctx.options.rounds, Math.floor(state.at / ctx.seats) + 1),
         rounds: ctx.options.rounds,
         seconds: ctx.options.seconds,
         choices: isArtist ? state.choices.map(shown) : null,
@@ -187,7 +189,7 @@
         drawnMs: state.drawnMs,
         solved: state.solved,
         gains: state.phase === 'reveal' ? state.gains : [],
-        feed: state.feed.filter((entry) => entry.kind !== 'near' || knows || entry.seat === seat),
+        feed: state.feed.filter((entry) => !entry.hidden || knows || entry.seat === seat).map(({ hidden: _hidden, ...entry }) => entry),
       };
     },
     timeout(state, ctx, emit) {
