@@ -64,7 +64,7 @@ Cada juego tiene dos ficheros. `motor-<id>.js` es lógica pura, sin DOM, que se 
 | `ajustes` | interruptores del menú: `{ id, etiqueta, ayuda?, inicial }` |
 | `relojAlJugar` | el reloj no arranca hasta `api.reloj.arrancar()`. Sin esto arranca al acabar `montar` |
 | `ayuda` | de 3 a 5 pasos `{ titulo, texto, figura? }`, con figuras de 112 × 112 |
-| `montar(raiz, api)` | puede ser asíncrona. Devuelve `{ redimensionar?, destruir?, alAjustar? }` |
+| `montar(raiz, api)` | puede ser asíncrona. Si el estado guardado ya está resuelto, llama a `api.terminar`: la persona se fue durante la animación final. Devuelve `{ redimensionar?, destruir?, alAjustar? }` |
 
 Textos: en `ui` de los tres idiomas, con el prefijo del juego. El armazón lee `<id>.titulo`, `<id>.corto` (bajo la portada) y `<id>.lema` (en la ficha).
 
@@ -122,7 +122,7 @@ La colección `marcas` guarda una fila por partida terminada: `juego`, `nivel`, 
 
 **Nonogramas.** Peques, Fácil y Difícil son dibujos de `dibujos-nonogramas.js` (también en espejo) y salen antes los que faltan en el álbum. Normal y Experto son mosaicos simétricos generados. Todos se resuelven línea a línea, sin suponer nada. Un dibujo nuevo es una lista de filas con una letra por color (`.` es vacío): las pruebas fallan si no se puede resolver o le falta el nombre en algún idioma.
 
-**Buscaminas.** 7 × 9, 8 × 11 y 10 × 14, que en apaisado se giran. El campo se crea con el primer toque, que deja libre su casilla y las de alrededor, y se descarta si en algún momento obliga a adivinar. En el reto el primer claro ya viene abierto, para que el campo sea el mismo para todos. Pisar una mina termina la partida.
+**Buscaminas.** 7 × 9, 8 × 11 y 10 × 14, que en apaisado se giran. El campo se crea con el primer toque, que deja libre su casilla y las de alrededor, y se descarta si en algún momento obliga a adivinar. En el reto el primer claro ya viene abierto, para que el campo sea el mismo para todos. Pisar una mina termina la partida: se guarda al momento y, si alguien se va durante la explosión, la derrota se apunta al volver a abrirla.
 
 **Suma y dobla.** Cada nivel pide una ficha: 256 en 5 × 5, 512, 1024 y 2048 en 4 × 4, y 256 en 3 × 3. Llegar cuenta como superado y se puede seguir sumando puntos. La ficha que sale en cada turno depende solo de la semilla y del número de turno, así que deshacer no cambia la suerte. Se deshace entre 2 y 10 veces según el nivel.
 

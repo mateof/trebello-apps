@@ -103,10 +103,10 @@ const MotorDosmil = (() => {
 
   const consejo = (tablero, lado) => mejorJugada(tablero, lado, 2).rumbo;
 
-  const escribir = ({ tablero, puntos, turno, deshechos, lograda }) => [tablero.map((valor) => valor.toString(36)).join(''), puntos.toString(36), turno.toString(36), deshechos, lograda ? 1 : 0].join('|');
+  const escribir = ({ tablero, puntos, turno, deshechos, lograda, cerrada }) => [tablero.map((valor) => valor.toString(36)).join(''), puntos.toString(36), turno.toString(36), deshechos, lograda ? 1 : 0, cerrada ? 1 : 0].join('|');
   function leer(guardado) {
-    const [tablero, puntos, turno, deshechos, lograda] = guardado.split('|');
-    return { tablero: [...tablero].map((letra) => parseInt(letra, 36)), puntos: parseInt(puntos, 36), turno: parseInt(turno, 36), deshechos: Number(deshechos), lograda: lograda === '1' };
+    const [tablero, puntos, turno, deshechos, lograda, cerrada] = guardado.split('|');
+    return { tablero: [...tablero].map((letra) => parseInt(letra, 36)), puntos: parseInt(puntos, 36), turno: parseInt(turno, 36), deshechos: Number(deshechos), lograda: lograda === '1', ...(cerrada === '1' ? { cerrada: true } : {}) };
   }
 
   return { NIVELES, RUMBOS, mover, brotar, empezar, puedeMover, consejo, escribir, leer };

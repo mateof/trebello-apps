@@ -269,9 +269,11 @@
         }
       }
 
+      const resuelto = () => valores.every((valor, celda) => valor === solucion[celda]);
+
       async function comprobarFinal() {
         if (valores.some((valor) => !valor)) return;
-        if (valores.some((valor, celda) => valor !== solucion[celda])) {
+        if (!resuelto()) {
           api.mensaje(texto('sudoku.casi'), { tono: 'mal' });
           return;
         }
@@ -285,7 +287,7 @@
       }
 
       const alTeclear = (evento) => {
-        if (evento.ctrlKey || evento.metaKey || document.querySelector('.mz-hoja[open]')) return;
+        if (evento.ctrlKey || evento.metaKey || document.querySelector('.mz-hoja[open]') || raiz.inert) return;
         const cifra = Number(evento.key);
         if (cifra >= 1 && cifra <= n) void poner(cifra);
         else if (evento.key === 'Backspace' || evento.key === 'Delete' || evento.key === '0') borrar();
@@ -303,6 +305,7 @@
       tablero.addEventListener('focusin', alEnfocar);
       pintar();
       void Efectos.animar(tablero, [{ opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1 }], { muelle: 'vivo' });
+      if (resuelto()) void api.terminar({ ganada: true });
       return {
         alAjustar: pintar,
         destruir() {
