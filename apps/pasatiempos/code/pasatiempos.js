@@ -4,6 +4,8 @@ const Pasatiempos = (() => {
   const PESTANAS = [['jugar', 'rejilla'], ['hoy', 'calendario'], ['tabla', 'trofeo'], ['mias', 'estrella']];
   const PERIODOS = ['hoy', 'semana', 'siempre'];
   const PENALIZACION = 20000;
+  const FORMATO = 1;
+  const TOPE_DE_FICHA = 700;
   const ICONOS = {
     rejilla: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
     calendario: '<rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16"/><path d="M8.5 3.5v4"/><path d="M15.5 3.5v4"/><path d="m9 15 2.2 2.2L15.5 13"/>',
@@ -26,6 +28,8 @@ const Pasatiempos = (() => {
   let hoy = Azar.dia();
   let retos = {};
   let rachaGuardada = null;
+  let retosAlDia = Promise.resolve();
+  let abriendoFicha = false;
   let diasHechos = new Set();
   let ajustes = {};
   let niveles = new Map();
@@ -49,6 +53,8 @@ const Pasatiempos = (() => {
     const { diario, niveles: posibles } = de(juego);
     return (typeof diario === 'function' ? diario(dia, Azar.diaDeLaSemana(dia)) : diario) ?? posibles[0].id;
   };
+  const idiomaDe = (juego) => (de(juego).porIdioma ? texto('p.idioma') : undefined);
+  const versionDe = (juego) => `${FORMATO}.${de(juego).version ?? 1}`;
   const conColor = (juego) => ({ '--j': de(juego)?.color ?? '#3b6fd4' });
 
   function registrar(id, complemento) {
@@ -114,6 +120,7 @@ const Pasatiempos = (() => {
     nueva.nodo.classList.add('pt-vista');
     raiz.prepend(nueva.nodo);
     antes?.remove();
+    if (antes) Nucleo.enfocar(nueva.foco);
     void Efectos.animar(nueva.nodo, [{ opacity: 0, translate: '0 10px' }, { opacity: 1, translate: '0 0' }], { ms: 260 });
   }
 
@@ -176,7 +183,7 @@ const Pasatiempos = (() => {
 
   function ponerAjuste(juego, id, valor) {
     ajustes = { ...ajustes, [juego]: { ...ajustes[juego], [id]: valor } };
-    Guardado.poner('ajustes', ajustes);
+    Guardado.ponerAjuste(juego, id, valor);
   }
 
   function segmentos({ nombre, opciones, valor, alElegir, etiqueta }) {
@@ -197,6 +204,9 @@ const Pasatiempos = (() => {
   const enCurso = (juego, diario) => Guardado.partida(juego, diario).then((previa) => (previa && (!diario || previa.dia === hoy) ? previa : null));
 
   async function abrirFicha(juego) {
+    if (abriendoFicha) return;
+    abriendoFicha = true;
+    await ponerseAlDia({ tope: TOPE_DE_FICHA }).finally(() => (abriendoFicha = false));
     const { niveles: posibles } = de(juego);
     const [libre, reto] = await Promise.all([enCurso(juego, false), enCurso(juego, true)]);
     let nivel = nivelDe(juego, ajustes[juego]?.nivel)?.id ?? de(juego).nivelInicial ?? posibles[0].id;
@@ -318,7 +328,10 @@ const Pasatiempos = (() => {
     return el('p', { class: 'pt-aviso', role: 'note' }, icono('candado', { tam: 18 }), texto(Guardado.disponible() ? 'p.sinpermiso' : 'p.singuardar'));
   }
 
-  const racha = () => Azar.racha(diasHechos, hoy);
+  function racha() {
+    const { actual, mejor } = Azar.racha(diasHechos, hoy);
+    return { actual, mejor: Math.max(mejor, rachaGuardada?.mejor ?? 0) };
+  }
 
   function semana() {
     const lunes = Azar.sumarDias(hoy, -Azar.diaDeLaSemana(hoy));
@@ -380,10 +393,13 @@ const Pasatiempos = (() => {
     return el('li', { class: soyYo(persona) ? 'pt-yo' : '' }, el('b', { class: 'pt-puesto', data: { puesto } }, puesto ? String(puesto) : '-'), inicialesDe(nombre), el('span', {}, el('strong', {}, nombre), detalle ? el('small', {}, detalle) : null), el('span', { class: 'pt-valor' }, valor));
   }
 
+  const notaDeIdioma = (idioma) => el('p', { class: 'pt-nota' }, texto('p.tabla.idioma', { idioma: texto(`p.idioma.${idioma}`) }));
+
   async function tablas(juego, periodo) {
-    const partes = [];
+    const idioma = juego ? idiomaDe(juego) : undefined;
+    const partes = idioma ? [notaDeIdioma(idioma)] : [];
     if (juego && periodo === 'hoy') {
-      const filas = await Marcas.retoDeHoy({ juego, dia: hoy, medida: medidaDe(juego) });
+      const filas = await Marcas.retoDeHoy({ juego, dia: hoy, medida: medidaDe(juego), idioma });
       partes.push(
         el('h2', {}, texto('p.tabla.reto', { nivel: rotuloDeNivel(juego, nivelDelReto(juego)) })),
         filas.length
@@ -392,10 +408,10 @@ const Pasatiempos = (() => {
       );
       return partes;
     }
-    const retosHechos = await Marcas.retosSuperados({ juego, periodo, hoy });
+    const retosHechos = await Marcas.retosSuperados({ juego, periodo, hoy, idioma });
     partes.push(el('h2', {}, texto('p.tabla.retos')), retosHechos.length ? el('ol', { class: 'pt-lista' }, retosHechos.map((fila) => filaDePersona({ ...fila, valor: String(fila.total) }))) : el('p', { class: 'pt-nada' }, texto('p.tabla.nadie')));
     if (!juego) return partes;
-    const [porNivel, nombres] = await Promise.all([Marcas.mejoresPorNivel({ juego, periodo, hoy, medida: medidaDe(juego) }), Marcas.nombres()]);
+    const [porNivel, nombres] = await Promise.all([Marcas.mejoresPorNivel({ juego, periodo, hoy, medida: medidaDe(juego), idioma }), Marcas.nombres()]);
     for (const { persona, nombre } of retosHechos) if (!nombres.has(persona)) nombres.set(persona, nombre);
     for (const { id } of de(juego).niveles) {
       const filas = (porNivel.get(id) ?? []).slice(0, 3);
@@ -408,7 +424,7 @@ const Pasatiempos = (() => {
     return partes;
   }
 
-  const reintento = (mensaje, alPulsar) => el('div', { class: 'pt-nada' }, el('p', {}, mensaje), boton({ dibujo: 'repetir', etiqueta: texto('p.reintentar'), alPulsar }));
+  const reintento = (mensaje, alPulsar, etiqueta = texto('p.reintentar')) => el('div', { class: 'pt-nada' }, el('p', {}, mensaje), boton({ dibujo: 'repetir', etiqueta, alPulsar }));
 
   async function panelTabla(zona) {
     if (!Marcas.permiso().leer) {
@@ -554,7 +570,7 @@ const Pasatiempos = (() => {
       zona.setAttribute('aria-labelledby', `pt-tira-${pestana}`);
       return PANELES[pestana](zona);
     };
-    return { nodo, pintar, salon: true };
+    return { nodo, pintar, foco: zona, salon: true };
   }
 
   function abrirPestana(id) {
@@ -568,10 +584,11 @@ const Pasatiempos = (() => {
   function irAlSalon() {
     partida = null;
     salirPlena();
-    revisarDia();
+    const cambiaElDia = revisarDia();
     const nuevo = salon();
     cambiar(nuevo);
     void nuevo.pintar();
+    if (cambiaElDia) void retosAlDia.then(() => pantalla === nuevo && irAlSalon());
     if (trebello.context.nav?.query?.juego) Promise.resolve(trebello.nav?.set?.({ query: {} })).catch(() => {});
   }
 
@@ -608,23 +625,37 @@ const Pasatiempos = (() => {
     };
   }
 
-  async function jugar(juego, { nivel, diario = false, nueva = false, repetir = false } = {}) {
+  async function ponerseAlDia(opciones) {
     revisarDia();
+    const distinto = await Guardado.releer(opciones);
+    await retosAlDia;
+    ajustes = (await Guardado.leer('ajustes')) ?? {};
+    return distinto;
+  }
+
+  async function jugar(juego, { nivel, diario = false, nueva = false, repetido = null, arrastre = null } = {}) {
+    await ponerseAlDia();
     const complemento = de(juego);
-    const previa = nueva || repetir ? null : await enCurso(juego, diario);
+    const guardada = await Guardado.abrirPartida(juego, diario);
+    const repite = repetido === hoy;
+    const previa = nueva || (diario && guardada?.dia !== hoy) ? null : guardada;
+    const sigue = arrastre?.dia === hoy ? arrastre : null;
     const datos = previa ?? {
       juego,
       diario,
+      v: versionDe(juego),
       dia: hoy,
       nivel: diario ? nivelDelReto(juego) : (nivel ?? complemento.nivelInicial ?? complemento.niveles[0].id),
-      ms: 0,
+      ...(complemento.porIdioma ? { idioma: idiomaDe(juego) } : {}),
+      fecha: guardada?.fecha ?? 0,
+      ms: sigue?.ms ?? 0,
       progreso: 0,
-      pistas: 0,
+      pistas: sigue?.pistas ?? 0,
       estado: null,
       antes: [],
     };
     if (!datos.semilla) datos.semilla = diario ? Azar.semillaDelReto(juego, datos.dia, datos.nivel) : Azar.semillaNueva();
-    const cuenta = !diario || !(retos[juego] || repetir);
+    const cuenta = previa?.decidida?.cuenta ?? (!diario || !(retos[juego] || repite));
     abrirPartida({ complemento, datos: { ...datos, antes: datos.antes ?? [] }, cuenta });
   }
 
@@ -633,6 +664,8 @@ const Pasatiempos = (() => {
     let instancia = null;
     let terminada = false;
     let viva = true;
+    const retomada = datos.estado !== null;
+    const deOtraVersion = retomada && (datos.v ?? versionDe(juego)) !== versionDe(juego);
     const cifras = el('span', { class: 'pt-tiempo' });
     const reloj = Reloj.crear({
       inicial: datos.ms ?? 0,
@@ -641,11 +674,11 @@ const Pasatiempos = (() => {
         if (cifras.textContent !== escrito) cifras.textContent = escrito;
       },
     });
-    const escena = el('div', { class: 'pt-escena' });
     const pie = el('div', { class: 'pt-pie', role: 'toolbar', 'aria-label': texto('p.herramientas') });
     const cinta = el('div', { class: 'pt-cinta', 'aria-hidden': 'true' });
     const pausa = el('div', { class: 'pt-pausa', hidden: true }, el('h2', {}, texto('p.enpausa')), boton({ clase: 'mz-primario mz-grande', dibujo: 'jugar', etiqueta: texto('p.seguir'), alPulsar: () => pausar(false) }));
     const rotulo = diario ? texto('p.reto') : rotuloDeNivel(juego, nivel);
+    const escena = el('div', { class: 'pt-escena', role: 'group', tabindex: '-1', 'aria-label': `${titulo(juego)}, ${rotulo}` });
     const barra = el(
       'header',
       { class: 'pt-barra' },
@@ -657,10 +690,16 @@ const Pasatiempos = (() => {
     nodo.addEventListener('pointerdown', () => cinta.replaceChildren());
     const herramientas = crearHerramientas(pie);
 
+    const guardarReloj = () => {
+      if (terminada || !viva || datos.estado === null || deOtraVersion) return;
+      datos.ms = Math.round(reloj.ms());
+      Guardado.ponerReloj(datos);
+    };
+
     const guardar = () => {
       if (terminada || !viva || datos.estado === null) return;
       datos.ms = Math.round(reloj.ms());
-      datos.fecha = Date.now();
+      datos.fecha = Math.max(Date.now(), (datos.fecha ?? 0) + 1);
       if (!Guardado.ponerPartida(datos)) avisar(texto('p.nocabe'), 'danger');
     };
 
@@ -671,7 +710,7 @@ const Pasatiempos = (() => {
       escena.classList.toggle('pt-tapada', valor);
       if (valor) {
         reloj.parar('pausa');
-        guardar();
+        guardarReloj();
         Nucleo.enfocar(pausa.querySelector('button'));
       } else reloj.seguir('pausa');
     }
@@ -684,14 +723,14 @@ const Pasatiempos = (() => {
       };
       const opcion = (dibujado, etiqueta, alPulsar, clase = '') => el('button', { type: 'button', class: clase, onclick: alPulsar }, icono(dibujado), etiqueta);
       const empezarOtra = async () => {
-        if (datos.estado !== null && !terminada && !(await confirmar({ titulo: texto('p.reiniciar.titulo'), detalle: texto(diario ? 'p.reiniciar.reto' : 'p.reiniciar.detalle'), aceptar: texto('p.reiniciar.si') }))) return;
+        if (datos.estado !== null && !terminada && !datos.decidida && !(await confirmar({ titulo: texto('p.reiniciar.titulo'), detalle: texto(diario ? 'p.reiniciar.reto' : 'p.reiniciar.detalle'), aceptar: texto('p.reiniciar.si') }))) return;
         otraVez();
       };
       const cuerpo = el(
         'div',
         { class: 'pt-menu' },
         opcion('reglas', texto('p.ayuda'), cerrarY(() => void verAyuda(juego))),
-        opcion('repetir', texto('p.reiniciar'), cerrarY(() => void empezarOtra())),
+        diario && cuenta && complemento.sinReinicio ? null : opcion('repetir', texto('p.reiniciar'), cerrarY(() => void empezarOtra())),
         !plena && trebello.sdk?.has?.('ui.overlay') ? opcion('ampliar', texto('p.pantalla'), cerrarY(() => void entrarPlena())) : null,
         (complemento.ajustes ?? []).map((ajuste) =>
           interruptor({
@@ -711,10 +750,29 @@ const Pasatiempos = (() => {
     }
 
     function otraVez() {
+      const acabada = terminada || Boolean(datos.decidida);
+      if (datos.decidida) void apuntarLaMarca();
+      const arrastre = acabada ? null : { dia: datos.dia, ms: Math.round(reloj.ms()), pistas: datos.pistas };
+      const repetido = acabada || !cuenta ? datos.dia : null;
       terminada = true;
-      Guardado.quitarPartida(juego, diario);
-      if (diario) void jugar(juego, { diario: true, repetir: !cuenta });
-      else void jugar(juego, { nivel, nueva: true });
+      if (diario) {
+        void jugar(juego, { diario: true, nueva: true, repetido, arrastre });
+        return;
+      }
+      Guardado.quitarPartida(datos);
+      void jugar(juego, { nivel, nueva: true });
+    }
+
+    async function seguirLaMasReciente() {
+      if (terminada || !viva) return;
+      terminada = true;
+      await jugar(juego, { diario });
+      avisar(texto('p.otrositio'));
+    }
+
+    async function compararConLaGuardada() {
+      const guardada = await Guardado.partida(juego, diario);
+      if (guardada && guardada.dia === (diario ? datos.dia : guardada.dia) && guardada.fecha > (datos.fecha ?? 0)) await seguirLaMasReciente();
     }
 
     let relojCinta = null;
@@ -740,17 +798,40 @@ const Pasatiempos = (() => {
       return valor;
     }
 
-    async function terminar({ ganada = true, tiempo, puntos, detalles = [], titular, mensaje: frase, lamina } = {}) {
-      if (terminada || !viva) return;
-      terminada = true;
+    function fijarResultado({ ganada = true, tiempo, puntos } = {}) {
+      if (datos.decidida) return;
       reloj.parar('fin');
-      herramientas([]);
       const segundos = tiempo ?? Math.max(1, Math.round(reloj.ms() / 1000));
-      Guardado.quitarPartida(juego, diario);
-      const marca = { juego, nivel, dia: datos.dia, diario: diario && cuenta, fecha: Date.now(), ganada, tiempo: segundos, pistas: datos.pistas, ...(puntos === undefined ? {} : { puntos: Math.round(puntos) }) };
+      const marca = { juego, nivel, dia: datos.dia, diario: diario && cuenta, fecha: Date.now(), ganada, tiempo: segundos, pistas: datos.pistas, ...(puntos === undefined ? {} : { puntos: Math.round(puntos) }), ...(complemento.porIdioma ? { idioma: api.idioma } : {}) };
+      datos.decidida = { marca: Marcas.firmar(marca), cuenta };
+      datos.antes = [];
+    }
+
+    let apunte = null;
+    function apuntarLaMarca() {
+      apunte ??= cuenta ? apuntarDecidida(datos) : Promise.resolve({ estado: 'repetido', marca: datos.decidida.marca });
+      return apunte;
+    }
+
+    function decidir(resultado) {
+      if (terminada || !viva || datos.decidida) return;
+      fijarResultado(resultado);
+      guardar();
+      void Guardado.escribirYa();
+    }
+
+    async function terminar({ detalles = [], titular, mensaje: frase, lamina, ...resultado } = {}) {
+      if (terminada || !viva) return;
+      fijarResultado(resultado);
+      reloj.parar('fin');
+      terminada = true;
+      herramientas([]);
+      noDormir(false);
+      Guardado.quitarPartida(datos);
+      const { marca } = datos.decidida;
       const antes = niveles.get(`${juego}|${nivel}`);
-      if (diario && cuenta) apuntarReto(marca);
-      const apuntada = diario && !cuenta ? Promise.resolve('repetido') : Marcas.guardar(marca);
+      const apuntada = apuntarLaMarca();
+      const { ganada } = marca;
       if (ganada) {
         Sonido.tocar('victoria');
         Efectos.fiesta();
@@ -766,6 +847,7 @@ const Pasatiempos = (() => {
       nivel,
       diario,
       dia: datos.dia,
+      idioma: datos.idioma ?? texto('p.idioma'),
       semilla: datos.semilla,
       azar: Azar.crear(datos.semilla),
       get estado() {
@@ -784,17 +866,19 @@ const Pasatiempos = (() => {
         return terminada;
       },
       guardar(estado, { progreso } = {}) {
+        const nueva = JSON.stringify([estado, progreso ?? datos.progreso]) !== JSON.stringify([datos.estado, datos.progreso]);
         datos.estado = estado;
         if (progreso !== undefined) datos.progreso = progreso;
-        guardar();
+        if (nueva) guardar();
+        else guardarReloj();
       },
       apuntar(estado, opciones) {
         if (datos.estado !== null) datos.antes = [...datos.antes, datos.estado].slice(-300);
         api.guardar(estado, opciones);
       },
-      puedeDeshacer: () => datos.antes.length > 0,
+      puedeDeshacer: () => datos.antes.length > 0 && !datos.decidida,
       deshacer() {
-        if (!datos.antes.length) return null;
+        if (!datos.antes.length || datos.decidida) return null;
         datos.estado = datos.antes.at(-1);
         datos.antes = datos.antes.slice(0, -1);
         guardar();
@@ -811,6 +895,7 @@ const Pasatiempos = (() => {
       },
       ajuste: (id) => ajusteDe(juego, id),
       ponerAjuste: (id, valor) => ponerAjuste(juego, id, valor),
+      decidir,
       terminar,
       trabajar,
       mensaje,
@@ -834,19 +919,20 @@ const Pasatiempos = (() => {
     const alVerse = () => {
       if (document.hidden) {
         reloj.parar('oculta');
-        guardar();
+        guardarReloj();
         void Guardado.escribirYa();
       } else reloj.seguir('oculta');
     };
     document.addEventListener('visibilitychange', alVerse);
-    const latido = setInterval(() => !document.hidden && !reloj.parado() && guardar(), 15000);
     const medidor = new ResizeObserver(() => instancia?.redimensionar?.());
     cambiar({
       nodo,
+      foco: escena,
       quitar() {
-        guardar();
+        guardarReloj();
+        if (datos.decidida && !terminada) void apuntarLaMarca();
         viva = false;
-        clearInterval(latido);
+        noDormir(false);
         clearTimeout(relojCinta);
         medidor.disconnect();
         document.removeEventListener('visibilitychange', alVerse);
@@ -855,11 +941,19 @@ const Pasatiempos = (() => {
         void Guardado.escribirYa();
       },
     });
-    partida = { reloj, api };
+    partida = { reloj, api, juego, diario, compararConLaGuardada, seguirLaMasReciente };
     reloj.repasar();
     alVerse();
-    void Promise.resolve(trebello.ui.keepAwake?.(true)).catch(() => {});
-    Promise.resolve(complemento.montar(escena, api)).then(
+    noDormir(true);
+    const noSePuede = (mensajeDeFallo) => {
+      herramientas([]);
+      escena.replaceChildren(reintento(texto(mensajeDeFallo), otraVez, texto(retomada ? 'p.reiniciar' : 'p.reintentar')));
+    };
+    if (deOtraVersion) {
+      noSePuede('p.otraversion');
+      return;
+    }
+    new Promise((listo) => listo(complemento.montar(escena, api))).then(
       (montada) => {
         if (!viva) {
           montada?.destruir?.();
@@ -871,10 +965,12 @@ const Pasatiempos = (() => {
       },
       (error) => {
         console.error(error);
-        escena.replaceChildren(reintento(texto('p.fallo'), otraVez));
+        if (viva) noSePuede(retomada ? 'p.rota' : 'p.fallo');
       },
     );
   }
+
+  const noDormir = (encendida) => void Promise.resolve(trebello.ui.keepAwake?.(encendida)).catch(() => {});
 
   function anotarEnMemoria(marca) {
     const clave = `${marca.juego}|${marca.nivel}`;
@@ -889,16 +985,37 @@ const Pasatiempos = (() => {
     });
   }
 
-  function apuntarReto(marca) {
-    if (marca.dia === hoy) {
-      retos = { ...retos, [marca.juego]: { nivel: marca.nivel, ganada: marca.ganada, tiempo: marca.tiempo, pistas: marca.pistas, ...(marca.puntos === undefined ? {} : { puntos: marca.puntos }) } };
-      Guardado.poner('retos', { dia: hoy, hechos: retos });
+  const resumenDe = ({ nivel, ganada, tiempo, pistas, puntos }) => ({ nivel, ganada, tiempo, pistas, ...(puntos === undefined ? {} : { puntos }) });
+
+  function ponerReto(marca) {
+    if (marca.dia === hoy) retos = { ...retos, [marca.juego]: resumenDe(marca) };
+  }
+
+  function confirmarReto(respuesta) {
+    const { estado, marca } = respuesta;
+    if (!marca.diario) return respuesta;
+    if (estado === 'rechazada') {
+      if (marca.dia === hoy) retos = Object.fromEntries(Object.entries(retos).filter(([juego]) => juego !== marca.juego));
+      return respuesta;
     }
-    if (!marca.ganada) return;
-    diasHechos.add(marca.dia);
-    const { actual, mejor } = racha();
-    rachaGuardada = { ultimo: marca.dia, dias: actual, mejor };
-    Guardado.poner('racha', rachaGuardada);
+    ponerReto(marca);
+    Guardado.cambiar('retos', (guardados) => {
+      if (guardados?.dia > marca.dia) return guardados;
+      return { dia: marca.dia, hechos: { ...(guardados?.dia === marca.dia ? guardados.hechos : {}), [marca.juego]: resumenDe(marca) } };
+    });
+    if (marca.ganada) {
+      diasHechos.add(marca.dia);
+      if (estado !== 'pendiente') guardarRacha();
+    }
+    return respuesta;
+  }
+
+  function guardarRacha() {
+    const ultimo = [...diasHechos].sort().at(-1);
+    const { actual: dias, mejor } = Azar.racha(diasHechos, ultimo);
+    rachaGuardada = { ultimo, dias, mejor: Math.max(mejor, rachaGuardada?.mejor ?? 0) };
+    const mia = rachaGuardada;
+    Guardado.cambiar('racha', (guardada) => ({ ...(guardada?.ultimo > mia.ultimo ? guardada : mia), mejor: Math.max(mia.mejor, guardada?.mejor ?? 0) }));
   }
 
   const esMejor = (juego, valor, previa) => {
@@ -914,6 +1031,8 @@ const Pasatiempos = (() => {
     return [...lista.slice(desde + 1), ...lista.slice(0, desde)].find((uno) => !retos[uno]) ?? null;
   }
 
+  const claveDelFinal = { pendiente: 'p.final.pendiente', repetida: 'p.final.yacontaba', repetido: 'p.final.yacontaba', rechazada: 'p.final.rechazada', sin_permiso: 'p.sinpermiso' };
+
   function verFinal({ marca, antes, apuntada, detalles, titular, frase, lamina, cuenta, otraVez }) {
     const { juego, ganada, diario } = marca;
     const medida = medidaDe(juego);
@@ -923,6 +1042,12 @@ const Pasatiempos = (() => {
     const aviso = el('p', { class: 'pt-nota', role: 'status' });
     const reto = diario || !cuenta;
     const siguiente = reto ? siguienteReto(juego) : null;
+    const llama = reto ? el('p', { class: 'pt-chip pt-chip-ancha', hidden: true }) : null;
+    const pintarRacha = () => {
+      const { actual } = racha();
+      llama.replaceChildren(icono('fuego', { tam: 18 }), actual ? cuantos('p.racha', actual) : texto('p.racha.nada'));
+      llama.hidden = false;
+    };
     let abierta;
     const luego = (hacer) => () => {
       abierta.cerrar('sigue');
@@ -935,7 +1060,7 @@ const Pasatiempos = (() => {
       frase ? el('p', { class: 'pt-final-frase' }, frase) : null,
       nueva && antes ? el('p', { class: 'pt-record' }, icono('estrella', { tam: 18 }), texto('p.final.record')) : null,
       el('dl', { class: 'pt-cifras' }, fichas.map(([rotulo, valor]) => el('div', {}, el('dt', {}, rotulo), el('dd', {}, valor)))),
-      reto ? el('p', { class: 'pt-chip pt-chip-ancha' }, icono('fuego', { tam: 18 }), racha().actual ? cuantos('p.racha', racha().actual) : texto('p.racha.nada')) : null,
+      llama,
       zona,
       aviso,
       siguiente ? boton({ dibujo: 'repetir', etiqueta: texto('p.final.repetir'), alPulsar: luego(otraVez) }) : null,
@@ -947,13 +1072,13 @@ const Pasatiempos = (() => {
         : { etiqueta: texto(reto ? 'p.final.repetir' : 'p.final.otra'), primaria: true, foco: true, alPulsar: luego(otraVez) },
     ];
     abierta = hoja({ titulo: titular ?? texto(ganada ? 'p.final.bien' : 'p.final.mal'), contenido, acciones, clase: 'mz-hoja-corta', alCerrar: (valor) => valor !== 'sigue' && setTimeout(() => !pantalla.salon && irAlSalon(), 0) }, juego);
-    void apuntada.then(async (estado) => {
-      const claves = { pendiente: 'p.final.pendiente', repetida: 'p.final.yacontaba', repetido: 'p.final.yacontaba', rechazada: 'p.final.rechazada', sin_permiso: 'p.sinpermiso' };
-      if (claves[estado]) aviso.textContent = texto(claves[estado]);
+    void apuntada.then(async ({ estado }) => {
+      if (claveDelFinal[estado]) aviso.textContent = texto(claveDelFinal[estado]);
+      if (reto) pintarRacha();
       if (!reto || !Marcas.permiso().leer) return;
       try {
-        const filas = await Marcas.retoDeHoy({ juego, dia: marca.dia, medida });
-        if (filas.length) zona.append(el('h3', {}, texto('p.final.familia')), el('ol', { class: 'pt-lista' }, filas.slice(0, 5).map((fila) => filaDePersona({ ...fila, puesto: fila.ganada ? fila.puesto : null, valor: fila.ganada ? escribirMedida(juego, fila[medida.por]) : texto('p.reto.fallado') }))));
+        const filas = await Marcas.retoDeHoy({ juego, dia: marca.dia, medida, idioma: marca.idioma });
+        if (filas.length) zona.append(el('h3', {}, texto('p.final.familia')), el('ol', { class: 'pt-lista' }, filas.slice(0, 5).map((fila) => filaDePersona({ ...fila, puesto: fila.ganada ? fila.puesto : null, valor: fila.ganada ? escribirMedida(juego, fila[medida.por]) : texto('p.reto.fallado') }))), ...(marca.idioma ? [notaDeIdioma(marca.idioma)] : []));
       } catch {
         zona.append(el('p', { class: 'pt-nota' }, texto('p.tabla.fallo')));
       }
@@ -965,29 +1090,81 @@ const Pasatiempos = (() => {
     if (ahora === hoy) return false;
     hoy = ahora;
     retos = {};
+    retosAlDia = leerRetos().catch(() => avisar(texto('p.tabla.fallo'), 'danger'));
     return true;
   }
+
+  async function leerRetos() {
+    const dia = hoy;
+    const deHoy = (marcas) => marcas.filter((marca) => marca.diario && marca.dia === dia).map((marca) => [marca.juego, resumenDe(marca)]);
+    const guardados = await Guardado.leer('retos');
+    const enEspera = await Marcas.enEspera();
+    retos = { ...(guardados?.dia === dia ? guardados.hechos : {}), ...Object.fromEntries(deHoy(enEspera)) };
+    const apuntadas = await Marcas.misRetosDe(dia);
+    if (dia === hoy) retos = { ...retos, ...Object.fromEntries(deHoy(apuntadas)) };
+  }
+
+  const diasDeLaRacha = ({ ultimo, dias } = {}) => Array.from({ length: Math.min(dias ?? 0, 3650) }, (_nada, i) => Azar.sumarDias(ultimo, -i));
 
   async function leerMias() {
     const datos = await Marcas.mias(hoy);
     if (!datos) return null;
     niveles = datos.niveles;
-    for (const dia of datos.dias.keys()) diasHechos.add(dia);
+    const leidos = [...datos.dias.keys()];
+    const primero = [...leidos].sort()[0];
+    const anteriores = datos.faltanDias ? diasDeLaRacha(rachaGuardada ?? {}).filter((dia) => dia < primero) : [];
+    const enEspera = (await Marcas.enEspera()).filter((marca) => marca.diario && marca.ganada).map(({ dia }) => dia);
+    diasHechos = new Set([...leidos, ...anteriores, ...enEspera]);
     return datos;
   }
 
   async function recordar() {
-    const [guardados, previos, deRacha] = await Promise.all([Guardado.leer('ajustes'), Guardado.leer('retos'), Guardado.leer('racha')]);
-    ajustes = guardados ?? {};
-    retos = previos?.dia === hoy ? previos.hechos : {};
-    rachaGuardada = deRacha;
-    if (rachaGuardada) for (let i = 0; i < Math.min(rachaGuardada.dias, 3650); i += 1) diasHechos.add(Azar.sumarDias(rachaGuardada.ultimo, -i));
+    ajustes = (await Guardado.leer('ajustes')) ?? {};
+    rachaGuardada = await Guardado.leer('racha');
+    diasHechos = new Set(diasDeLaRacha(rachaGuardada ?? {}));
     try {
-      const [, deHoy] = await Promise.all([leerMias(), Marcas.misRetosDe(hoy)]);
-      for (const marca of deHoy) if (!retos[marca.juego]) retos[marca.juego] = { nivel: marca.nivel, ganada: marca.ganada, tiempo: marca.tiempo, pistas: marca.pistas, puntos: marca.puntos };
+      await Promise.all([leerMias(), leerRetos()]);
     } catch {
       avisar(texto('p.tabla.fallo'), 'danger');
     }
+  }
+
+  async function apuntarDecidida(previa) {
+    const { marca, estado } = previa.decidida;
+    if (estado) return { estado, marca };
+    if (marca.diario) ponerReto(marca);
+    const respuesta = confirmarReto(await Marcas.guardar(marca));
+    Guardado.anotarApunte(previa, respuesta);
+    return respuesta;
+  }
+
+  async function recogerDecididas() {
+    for (const previa of await Guardado.decididas(juegos())) {
+      if (previa.decidida.cuenta) await apuntarDecidida(previa);
+      if (previa.diario && previa.dia !== hoy) Guardado.quitarPartida(previa);
+    }
+  }
+
+  async function volver() {
+    const distinto = await ponerseAlDia({ tope: null });
+    void recogerDecididas();
+    void Guardado.escribirYa();
+    void Marcas.reintentar();
+    if (partida) {
+      await partida.compararConLaGuardada();
+      return;
+    }
+    if (!distinto || !pantalla?.salon) return;
+    await leerRetos().catch(() => avisar(texto('p.tabla.fallo'), 'danger'));
+    if (pantalla?.salon && ['jugar', 'hoy'].includes(pestana)) void pantalla.pintar();
+  }
+
+  async function alRecuperarMarcas(respuestas) {
+    respuestas.forEach(confirmarReto);
+    await leerMias().catch(() => avisar(texto('p.tabla.fallo'), 'danger'));
+    const cuantas = respuestas.filter(({ estado }) => estado === 'guardada').length;
+    if (cuantas) avisar(cuantos('p.recuperadas', cuantas), 'success');
+    if (pantalla?.salon) void pantalla.pintar();
   }
 
   function porEnlace(nav) {
@@ -1006,14 +1183,19 @@ const Pasatiempos = (() => {
     trebello.on('change', (cambio) => {
       if (cambio?.collection === Marcas.COLECCION && pantalla?.salon && ['tabla', 'mias'].includes(pestana)) void pantalla.pintar();
     });
-    Guardado.vigilar(() => avisar(texto('p.singuardar'), 'danger'));
-    await Promise.all([Sonido.recordar(), Marcas.iniciar(Guardado)]);
-    await recordar();
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden && pantalla?.salon && revisarDia()) irAlSalon();
+    Guardado.vigilar({
+      alFallar: () => avisar(texto('p.singuardar'), 'danger'),
+      alRecuperar: () => void Marcas.reintentar(),
+      alAdelantarse: ({ juego, diario }) => partida?.juego === juego && partida.diario === diario && void partida.seguirLaMasReciente(),
     });
+    await Promise.all([Sonido.recordar(), Marcas.iniciar(Guardado, { alRecuperar: alRecuperarMarcas }), Guardado.releer()]);
+    await recordar();
+    document.addEventListener('visibilitychange', () => !document.hidden && void volver());
+    window.addEventListener('focus', () => void volver());
     const llegada = trebello.context.nav;
     irAlSalon();
+    void recogerDecididas();
+    void Marcas.reintentar();
     porEnlace(llegada);
   }
 

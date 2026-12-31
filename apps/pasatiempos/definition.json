@@ -118,6 +118,15 @@
           "type": "integer",
           "label": "%{f.hints}"
         },
+        "idioma": {
+          "type": "enum",
+          "label": "%{f.language}",
+          "values": [
+            "es",
+            "gl",
+            "en"
+          ]
+        },
         "clave": {
           "type": "string",
           "label": "%{f.key}",
@@ -233,7 +242,7 @@
   },
   "agent": {
     "description": "%{agent.description}",
-    "instructions": "Single player puzzles for a family: sudoku, nonogramas, buscaminas, dosmil, parejas, klondike, spider, cartablanca, palabradia and sopa. This assistant cannot see, start or change a game.\nmarcas holds one record per finished game: juego (game id), nivel (peques, facil, normal, dificil, experto), persona, nombre, fecha, dia (local day as YYYY-MM-DD), diario, ganada, tiempo, puntos, pistas and clave.\ndiario true is the daily challenge: the same board for everybody, at most one record per person, game, level and day. diario false is a free game.\ntiempo is in seconds and already includes 20 seconds for each hint in pistas. Say it as minutes and seconds. Less is better.\npuntos means something different in each game and some games leave it empty: never add or compare points across games.\nEach person's own app writes its results when a game ends and nothing verifies them. Never create, change or delete records here.\nA streak is a run of days in a row with at least one record with diario and ganada true.\nWhen asked about today use dia, not fecha. fecha is epoch milliseconds; speak in the local time and language of the person.",
+    "instructions": "Single player puzzles for a family: sudoku, nonogramas, buscaminas, dosmil, parejas, klondike, spider, cartablanca, palabradia and sopa. This assistant cannot see, start or change a game.\nmarcas holds one record per finished game: juego (game id), nivel (peques, facil, normal, dificil, experto), persona, nombre, fecha, dia (local day as YYYY-MM-DD), diario, ganada, tiempo, puntos, pistas and clave.\nidioma (es, gl, en) is only set in palabradia and sopa, whose words change with the language: never compare results with a different idioma there.\ndiario true is the daily challenge: the same board for everybody, at most one record per person, game, level and day. diario false is a free game.\ntiempo is in seconds and already includes 20 seconds for each hint in pistas. Say it as minutes and seconds. Less is better.\npuntos means something different in each game and some games leave it empty: never add or compare points across games.\nEach person's own app writes its results when a game ends and nothing verifies them. Never create, change or delete records here.\nA streak is a run of days in a row with at least one record with diario and ganada true.\nWhen asked about today use dia, not fecha. fecha is epoch milliseconds; speak in the local time and language of the person.",
     "skills": [
       {
         "id": "today",

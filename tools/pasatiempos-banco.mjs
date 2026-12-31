@@ -11,11 +11,12 @@ const GENTE = [['owner', 'Sabela Rey'], ['participant:ana', 'Ana Belén'], ['par
 const YO = GENTE[0][0];
 const PREFS = { valor: 4096, total: 32 * 1024, claves: 50 };
 const DIA = 86400000;
+const DE_PALABRAS = ['palabradia', 'sopa'];
 const TIPOS = { string: 'string', enum: 'string', boolean: 'boolean', integer: 'number', datetime: 'number' };
 
 const diaLocal = (ms) => new Date(ms - new Date(ms).getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 
-export function historial(juegos, ahora = Date.now()) {
+export function historial(juegos, ahora = Date.now(), idioma = 'es') {
   const filas = [];
   for (let atras = 0; atras < 16; atras += 1) {
     GENTE.forEach(([persona, nombre], j) => {
@@ -24,7 +25,7 @@ export function historial(juegos, ahora = Date.now()) {
         if (suerte > 7 - j || (atras === 0 && j === 0)) return;
         const fecha = ahora - atras * DIA - (j * 13 + k * 7) * 60000;
         const dia = diaLocal(ahora - atras * DIA);
-        filas.push({ juego, nivel: 'normal', persona, nombre, fecha, dia, diario: true, ganada: suerte !== 4, tiempo: 95 + suerte * 41 + j * 23, puntos: 900 + suerte * 310, pistas: suerte % 3, clave: `reto|${dia}|${juego}|normal|${persona}` });
+        filas.push({ juego, nivel: 'normal', persona, nombre, fecha, dia, diario: true, ganada: suerte !== 4, tiempo: 95 + suerte * 41 + j * 23, puntos: 900 + suerte * 310, pistas: suerte % 3, clave: `reto|${dia}|${juego}|normal|${persona}`, ...(DE_PALABRAS.includes(juego) ? { idioma } : {}) });
       });
     });
   }
@@ -41,7 +42,7 @@ export class BancoDePasatiempos {
     this.entrada = loadApp(APP);
     this.vista = this.entrada.definition.views.find((vista) => vista.type === 'custom');
     this.campos = this.entrada.definition.collections.marcas.fields;
-    this.marcas = this.opciones.vacio ? [] : historial(this.campos.juego.values);
+    this.marcas = this.opciones.vacio ? [] : historial(this.campos.juego.values, Date.now(), this.opciones.idioma);
   }
 
   codigo(idioma, prueba) {

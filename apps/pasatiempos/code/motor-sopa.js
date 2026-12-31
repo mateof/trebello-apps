@@ -136,5 +136,19 @@ const MotorSopa = (() => {
     return palabras.findIndex((una) => una.celdas.join() === clave || una.celdas.join() === alReves);
   }
 
-  return { NIVELES, normalizar, apariciones, crear, tramo, hallada };
+  const escribirFijo = ({ lado, tema, rejilla, palabras }) => [lado, tema, rejilla.join(''), palabras.map(({ palabra, celdas }) => `${palabra}:${celdas[0]}:${celdas.at(-1)}`).join()].join('|');
+
+  function leerFijo(texto) {
+    const [ancho, tema, letras, lista] = texto.split('|');
+    const lado = Number(ancho);
+    const rejilla = [...letras];
+    const palabras = lista.split(',').map((escrita) => {
+      const [palabra, desde, hasta] = escrita.split(':');
+      return { palabra, limpia: normalizar(palabra), celdas: tramo(Number(desde), Number(hasta), lado) };
+    });
+    if (rejilla.length !== lado * lado || palabras.some(({ limpia, celdas }) => celdas.map((celda) => rejilla[celda]).join('') !== limpia)) throw new Error('word_search_damaged');
+    return { lado, tema, rejilla, palabras };
+  }
+
+  return { NIVELES, normalizar, apariciones, crear, escribirFijo, leerFijo, tramo, hallada };
 })();

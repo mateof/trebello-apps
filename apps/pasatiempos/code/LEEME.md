@@ -62,6 +62,9 @@ Cada juego tiene dos ficheros. `motor-<id>.js` es lógica pura, sin DOM, que se 
 | `diario` | nivel del reto, o función `(dia, semana)` con `semana` de 0 (lunes) a 6 |
 | `medida` | con qué se ordenan las marcas. Por defecto `{ por: 'tiempo' }`. Admite `{ por: 'puntos', mayorEsMejor, formato: (n) => '' }` |
 | `ajustes` | interruptores del menú: `{ id, etiqueta, ayuda?, inicial }` |
+| `porIdioma` | el juego depende de las palabras de cada idioma: la partida y la marca apuntan su idioma y la clasificación solo compara a quienes jugaron en el mismo |
+| `sinReinicio` | el reto no se puede empezar de nuevo, porque lo ya visto daría ventaja |
+| `version` | súbela cuando una partida guardada con el código anterior ya no se pueda seguir. Por defecto, 1 |
 | `relojAlJugar` | el reloj no arranca hasta `api.reloj.arrancar()`. Sin esto arranca al acabar `montar` |
 | `ayuda` | de 3 a 5 pasos `{ titulo, texto, figura? }`, con figuras de 112 × 112 |
 | `montar(raiz, api)` | puede ser asíncrona. Si el estado guardado ya está resuelto, llama a `api.terminar`: la persona se fue durante la animación final. Devuelve `{ redimensionar?, destruir?, alAjustar? }` |
@@ -73,6 +76,7 @@ Textos: en `ui` de los tres idiomas, con el prefijo del juego. El armazón lee `
 | | |
 | --- | --- |
 | `id`, `nivel`, `diario`, `dia` | qué se juega |
+| `idioma` | el de la partida, que puede no ser el de la app si se dejó a medias en otro |
 | `semilla`, `azar` | texto de la semilla y un azar ya creado con ella: `siguiente()`, `entero(n)`, `entre(a, b)`, `elegir(lista)`, `barajar(lista)`, `probable(p)`. La semilla del reto sale de juego, fecha local y nivel, así que es la misma para toda la familia |
 | `estado` | lo último guardado, o `null` si la partida es nueva |
 | `fijar(valor)`, `fijo` | lo que no cambia en toda la partida (el tablero generado), guardado una sola vez. Llama a `fijar` antes del primer `guardar` |
@@ -81,7 +85,8 @@ Textos: en `ui` de los tres idiomas, con el prefijo del juego. El armazón lee `
 | `puedeDeshacer()`, `deshacer()` | `deshacer` devuelve el estado anterior, ya guardado, o `null` |
 | `reloj` | `ms()`, `arrancar()`, `parar()`, `seguir()`. Ya se para solo al ocultar la página, en pausa, con una hoja abierta y mientras se prepara el tablero |
 | `pista({ coste })`, `pistas` | cuenta una pista y suma 20 segundos al reloj, o los milisegundos de `coste` |
-| `terminar({ ganada, puntos, tiempo, titular, mensaje, detalles, lamina })` | acaba, apunta la marca y enseña el final. `tiempo` (segundos) sale del reloj si no lo das. `detalles` son pares `[rótulo, valor]`. `lamina` es un nodo que sale en el final en lugar de la portada. Espera antes a tu animación de cierre |
+| `decidir({ ganada, puntos, tiempo })` | la partida ya tiene resultado y falta la animación. Para el reloj, fija la marca y guarda sin esperar. Llámala con el estado final ya guardado |
+| `terminar({ ganada, puntos, tiempo, titular, mensaje, detalles, lamina })` | acaba, apunta la marca y enseña el final. `tiempo` (segundos) sale del reloj si no lo das. `detalles` son pares `[rótulo, valor]`. `lamina` es un nodo que sale en el final en lugar de la portada. Espera antes a tu animación de cierre. Si ya llamaste a `decidir`, vale aquel resultado |
 | `herramientas(lista)` | barra de botones: `{ id, icono, etiqueta, alPulsar, inactiva?, activa?, cuenta?, primaria? }`. Llámala en cada pintura, que solo cambia lo que toca. De 2 a 5 botones |
 | `trabajar(generador, { mensaje })` | ejecuta una función generadora (`function*`) a ratos de 10 ms, con un aviso si tarda. Devuelve su valor, o `null` si la persona se ha ido |
 | `ajuste(id)`, `ponerAjuste(id, valor)` | los `ajustes`, que se recuerdan por juego |
@@ -99,8 +104,26 @@ Variables de color, claras y oscuras: `--papel`, `--hoja`, `--hoja-2`, `--tinta`
 
 - Las partidas a medias van en `prefs`: 4 KiB por valor y 32 KiB por persona entre todos los juegos, con una libre y un reto por juego. Por eso cada partida tiene **1.400 bytes** para su estado. El historial para deshacer usa lo que sobre: se guardan las últimas jugadas que quepan, y con la página abierta están todas (hasta 300).
 - Guarda el estado compacto: una cadena mejor que una lista de objetos. El tablero va en `fijar`, para no repetirlo en cada paso del historial. Lo que sale de la semilla no hace falta guardarlo si se genera al momento.
-- La primera escritura sale al momento y las siguientes, como mucho una cada 0,9 segundos. Al ocultar o cerrar la página se escribe lo que falte.
-- El reto de otro día se borra al abrir la app.
+- La primera escritura sale al momento y las siguientes, como mucho una cada 0,9 segundos. Al ocultar o cerrar la página se escribe lo que falte. Pensar sin mover no escribe nada.
+- Si `montar` lanza un error, la persona ve un aviso y puede empezar otra. Comprueba lo guardado al leerlo y lanza si no cuadra: es mejor que una mesa rota.
+- Cada partida lleva `v`, con el formato del armazón (`FORMATO`) y la `version` del juego. Una partida de otra versión no se abre ni se borra: sale un aviso, y solo se pierde si la persona empieza otra.
+- El reto de hace dos días o más se borra al abrir la app. El de ayer y los de fecha posterior se quedan, porque pueden ser de un dispositivo con otra hora.
+- «Empezar otra» en un reto conserva el reloj y las pistas.
+
+### Varias pestañas y dispositivos
+
+`Guardado` no escribe valores, apunta cambios. Al ir a escribir lee lo que hay, aplica encima sus cambios y no hace nada si el resultado es igual.
+
+- **Partidas.** `fecha` es la de la última jugada. Si alguien siguió la partida antes de que aquí se empezara a mover, manda la suya y la mesa se pone al día. Si se jugó a la vez en dos sitios, manda la última jugada. El reloj solo se actualiza sobre la misma jugada.
+- **Ajustes, retos, racha y marcas en espera** se unen: `vistos` suma, los que empiezan por `mejor` se quedan con el mayor y de los demás manda el último cambio.
+- **Se relee** al abrir la app, la ficha o una partida y al volver a la página.
+- **Sin conexión** no se envía nada. Hay como mucho una escritura en marcha por clave, lo que falla se conserva y se reintenta solo, y todo sale al volver la conexión.
+
+Trebello guarda en memoria las preferencias de cada pestaña y no se entera de lo que cambian las demás. Lo único que las trae frescas es la respuesta a una escritura, así que para releer se borra la clave `repaso`, que no existe. Quedan estos huecos:
+
+- Una jugada escrita menos de 10 segundos después de la última respuesta del servidor no vuelve a preguntar. Si en ese rato se movió la misma partida en otro sitio, manda la jugada escrita al final.
+- Leer y escribir son dos pasos: dos dispositivos que escriben en el mismo instante pueden pisarse.
+- Lo que se juega sin conexión vive en la página. Si se cierra antes de que vuelva, se pierde, y la app avisa.
 
 ## Generar
 
@@ -108,12 +131,15 @@ El mismo reto tiene que salir igual en todos los dispositivos: limita el trabajo
 
 ## Marcas
 
-La colección `marcas` guarda una fila por partida terminada: `juego`, `nivel`, `persona`, `nombre`, `fecha`, `dia` (AAAA-MM-DD, local), `diario`, `ganada`, `tiempo` (segundos), `puntos`, `pistas` y `clave`.
+La colección `marcas` guarda una fila por partida terminada: `juego`, `nivel`, `persona`, `nombre`, `fecha`, `dia` (AAAA-MM-DD, local), `diario`, `ganada`, `tiempo` (segundos), `puntos`, `pistas`, `clave` e `idioma`, que solo llevan los juegos con `porIdioma`.
 
 - La escribe la app de cada persona al terminar. No hay un servidor que arbitre y la ayuda lo dice.
 - El rol `jugador` solo puede crear marcas a su nombre y nadie más que el dueño puede cambiarlas o borrarlas. `clave` es única: en los retos sale de día, juego, nivel y persona, así que solo cuenta el primer intento.
 - Trebello contesta a una `clave` repetida con un 502 genérico. Por eso, ante un fallo del servidor, la app mira si esa `clave` ya está antes de dejar la marca en espera.
-- Sin conexión, la marca espera en `prefs` y se manda al volver a abrir.
+- `decidir` deja la marca firmada dentro de la partida guardada, en `decidida`. Se apunta al terminar, al volver a la portada, al empezar otra o, si la página se cerró en plena animación, al volver a abrir la app cualquier día, con su fecha. La partida sigue en «Continuar» hasta que se ve el final. Al reabrirla, el juego tiene que llamar a `terminar`. La `clave` ya está escrita, así que apuntarla dos veces no la repite.
+- La marca entra en `pendientes`, en `prefs`, antes de enviarse, y sale cuando el servidor contesta. Si falla, se reintenta al volver la conexión, al volver a la app, cada minuto y al abrirla.
+- La racha solo suma lo que cuenta en la clasificación. Si el reto ya estaba apuntado desde otro sitio, vale ese resultado.
+- Cada paquete de la app va en un idioma, así que en `palabradia` y `sopa` la mezcla solo pasa al reinstalar o actualizar en otro. El primer intento del día sigue siendo uno por juego, sea cual sea el idioma. Una partida a medias guarda su tablero o su palabra y se acaba en su idioma; como la lista de palabras del otro ya no está, ahí vale cualquier combinación.
 - Con un enlace o un rol sin permiso se juega igual y la app lo avisa.
 
 ## Los juegos

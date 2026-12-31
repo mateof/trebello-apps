@@ -146,6 +146,7 @@
         if (acaba) {
           quieta = true;
           api.reloj.parar();
+          api.decidir(resultado());
         }
         await Efectos.pausa(280);
         if (!viva) return;
@@ -161,10 +162,14 @@
         cerrar();
       }
 
-      function cerrar() {
+      function resultado() {
         const segundos = Math.max(1, Math.round(api.reloj.ms() / 1000));
+        return { ganada: true, tiempo: segundos, puntos: M.puntuar({ parejas, fallos, pistas: api.pistas, segundos }) };
+      }
+
+      function cerrar() {
         const limpia = fallos === 0;
-        void api.terminar({ ganada: true, tiempo: segundos, puntos: M.puntuar({ parejas, fallos, pistas: api.pistas, segundos }), mensaje: limpia ? texto('parejas.perfecta') : undefined, detalles: [[texto('parejas.turnos'), String(jugadas)]] });
+        void api.terminar({ ...resultado(), mensaje: limpia ? texto('parejas.perfecta') : undefined, detalles: [[texto('parejas.turnos'), String(jugadas)]] });
       }
 
       async function ensenar(cuales, ms) {

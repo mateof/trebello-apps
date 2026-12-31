@@ -336,8 +336,19 @@ const MesaSolitario = (() => {
       return true;
     }
 
+    function resultado(final) {
+      return { ganada: true, ...juego.final(final, { segundos: Math.max(1, Math.round(api.reloj.ms() / 1000)), jugadas: partida.jugadas.filter(({ sola }) => !sola).length }) };
+    }
+
+    function decidir() {
+      let final = estado();
+      while (!motor.ganada(final)) final = motor.mover(final, motor.rematar(final));
+      api.decidir(resultado(final));
+    }
+
     async function rematar() {
       api.reloj.parar();
+      decidir();
       api.mensaje(texto('sl.remate'));
       await sinPrisa(420);
       while (viva && !motor.ganada(estado())) {
@@ -412,10 +423,11 @@ const MesaSolitario = (() => {
 
     async function celebrar() {
       api.reloj.parar();
+      decidir();
       ocupada = true;
       await sinPrisa(300);
       if (viva && !menosMovimiento()) await cascada();
-      if (viva) await api.terminar({ ganada: true, ...juego.final(estado(), { segundos: Math.max(1, Math.round(api.reloj.ms() / 1000)), jugadas: partida.jugadas.filter(({ sola }) => !sola).length }) });
+      if (viva) await api.terminar(resultado(estado()));
     }
 
     async function cascada() {

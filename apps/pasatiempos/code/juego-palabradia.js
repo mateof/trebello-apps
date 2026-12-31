@@ -59,6 +59,8 @@
     color: COLOR,
     portada,
     niveles: Object.entries(LARGOS).map(([id, n]) => ({ id, etiqueta: texto('palabradia.n', { n }), detalle: texto(`palabradia.n.${id}.detalle`) })),
+    porIdioma: true,
+    sinReinicio: true,
     nivelInicial: 'normal',
     diario: 'normal',
     medida: { por: 'puntos', formato: (n) => texto(n === 1 ? 'palabradia.intentos.uno' : 'palabradia.intentos.varios', { n }) },
@@ -73,9 +75,12 @@
     montar(raiz, api) {
       const largo = LARGOS[api.nivel];
       const motor = MotorPalabraDia;
-      const solucion = api.diario ? motor.deHoy(api.dia, largo) : motor.alAzar(api.azar, largo);
+      if (!api.fijo) api.fijar(api.diario ? motor.deHoy(api.dia, largo) : motor.alAzar(api.azar, largo));
+      const solucion = api.fijo;
       const buena = motor.normalizar(solucion);
       const intentos = (api.estado?.i ?? '').split(',').filter(Boolean);
+      if ([motor.normalizar(solucion), ...intentos].some((palabra) => palabra.length !== largo)) throw new Error('hidden_word_damaged');
+      const vale = (palabra) => (api.idioma === texto('p.idioma') ? motor.vale(palabra, largo) : palabra.length === largo);
       let regalo = api.estado?.p ?? null;
       let escrita = '';
       let ocupada = false;
@@ -91,7 +96,7 @@
         teclas.set(id, nodo);
         return nodo;
       };
-      const renglones = (FILAS[document.documentElement.lang] ?? FILAS.es).map((letras, i, todas) => {
+      const renglones = FILAS[api.idioma].map((letras, i, todas) => {
         const suyas = [...letras].map((letra) => tecla(letra, letra, '', letra.toUpperCase()));
         const ultima = i === todas.length - 1;
         return el('div', { class: 'pl-renglon' }, ultima ? tecla('enviar', api.icono('visto', { tam: 22, grosor: 3 }), 'pl-ancha pl-enviar', texto('palabradia.enviar')) : null, suyas, ultima ? tecla('borrar', api.icono('goma', { tam: 24 }), 'pl-ancha', texto('palabradia.borrar')) : null);
@@ -197,7 +202,7 @@
           negar('palabradia.corta');
           return;
         }
-        if (!motor.vale(escrita, largo)) {
+        if (!vale(escrita)) {
           negar('palabradia.desconocida');
           return;
         }
@@ -207,6 +212,10 @@
         escrita = '';
         intentos.push(intento);
         guardar();
+        if (motor.acabada(intentos, solucion)) {
+          api.reloj.parar();
+          api.decidir(resultado());
+        }
         utiles();
         const marcas = motor.evaluar(intento, solucion);
         const giros = [];
@@ -231,10 +240,15 @@
         aplicarEspera();
       }
 
+      function resultado() {
+        const ganada = motor.acertada(intentos, solucion);
+        return { ganada, ...(ganada ? { puntos: intentos.length } : {}) };
+      }
+
       async function acabar(ultimas = []) {
         ocupada = true;
         enEspera = [];
-        const ganada = motor.acertada(intentos, solucion);
+        const { ganada } = resultado();
         api.reloj.parar();
         if (ganada) {
           for (const nodo of ultimas) {
@@ -243,7 +257,7 @@
           }
         }
         await api.fx.pausa(300);
-        if (viva) void api.terminar({ ganada, ...(ganada ? { puntos: intentos.length } : {}), lamina: laminaFinal(), titular: ganada ? texto(`palabradia.bravo.${intentos.length}`) : texto('palabradia.era', { palabra: solucion }) });
+        if (viva) void api.terminar({ ...resultado(), lamina: laminaFinal(), titular: ganada ? texto(`palabradia.bravo.${intentos.length}`) : texto('palabradia.era', { palabra: solucion }) });
       }
 
       function laminaFinal() {

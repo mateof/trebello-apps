@@ -112,7 +112,20 @@ test('without permission to save the game works, says so and records nothing', a
   expect(banco.marcas).toHaveLength(0);
 });
 
-test('a result finished without connection is recorded when the app opens again', async ({ page }) => {
+test('a result finished without connection, not even for the preferences, is recorded by itself when it comes back', async ({ page }) => {
+  await abrir(page, { banco: { vacio: true } });
+  await empezar(page);
+  for (const op of ['records.create', 'records.list', 'prefs.set']) banco.cortes.add(op);
+  await resolver(page, 3);
+  await expect(page.locator('.pt-final')).toContainText(ui['p.final.pendiente']);
+  await page.waitForTimeout(1500);
+  expect(banco.prefs.pendientes).toBeUndefined();
+  banco.cortes.clear();
+  await expect.poll(() => banco.marcas.length, { timeout: 15000 }).toBe(1);
+  await expect.poll(() => banco.prefs.pendientes).toBeUndefined();
+});
+
+test('a result that only the ranking refused is recorded when the app opens again', async ({ page }) => {
   await abrir(page, { banco: { vacio: true } });
   banco.cortes.add('records.create');
   await empezar(page);

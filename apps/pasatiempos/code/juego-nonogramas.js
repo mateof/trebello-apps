@@ -400,6 +400,7 @@
       async function acabar() {
         acabada = true;
         api.reloj.parar();
+        api.decidir({ ganada: true });
         olvidarPista();
         pintar();
         const primera = apuntarEnElAlbum();

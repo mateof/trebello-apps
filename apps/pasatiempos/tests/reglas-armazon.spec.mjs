@@ -97,3 +97,10 @@ test('solved comes before not solved, then the measure of the game decides', () 
   expect([...marcas].sort(Marcas.comparar({ por: 'puntos', mayorEsMejor: true })).map(({ nombre }) => nombre)).toEqual(['b', 'c', 'a']);
   expect(Array.from(Marcas.puestos([{ v: 5 }, { v: 5 }, { v: 3 }], (fila) => fila.v), ({ puesto }) => puesto)).toEqual([1, 1, 3]);
 });
+
+test('what each device discovered or beat in a game is joined, and the other settings keep the last choice', () => {
+  expect(Guardado.unirAjuste('vistos', 'gato casa', 'gato pez')).toBe('gato casa pez');
+  expect(Guardado.unirAjuste('mejor-normal', 900, 400)).toBe(900);
+  expect(Guardado.unirAjuste('mejor-normal', undefined, 400)).toBe(400);
+  expect(Guardado.unirAjuste('avisar', true, false)).toBe(false);
+});

@@ -279,6 +279,7 @@
         }
         const centro = elegida;
         api.reloj.parar();
+        api.decidir({ ganada: true });
         elegida = null;
         claves = [];
         pintar();

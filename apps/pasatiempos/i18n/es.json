@@ -41,6 +41,7 @@
     "f.score": "Puntos",
     "f.hints": "Pistas",
     "f.won": "Superada",
+    "f.language": "Idioma",
     "f.key": "Clave",
     "v.play": "Jugar",
     "v.marks": "Marcas",
@@ -173,7 +174,7 @@
     "p.reiniciar": "Empezar otra",
     "p.reiniciar.titulo": "¿Dejar esta partida?",
     "p.reiniciar.detalle": "Se pierde lo que llevas y sale un tablero nuevo.",
-    "p.reiniciar.reto": "Vuelves al principio del mismo tablero y el reloj empieza de cero.",
+    "p.reiniciar.reto": "Vuelves al principio del mismo tablero. El reloj sigue por donde iba y las pistas que has pedido también cuentan.",
     "p.reiniciar.si": "Empezar",
     "p.pantalla": "Pantalla completa",
     "p.salir": "Salir",
@@ -190,7 +191,7 @@
     "p.final.repetir": "Repetir",
     "p.final.otra": "Otra partida",
     "p.final.familia": "El reto de hoy en la familia",
-    "p.final.pendiente": "No hay conexión: la marca se guardará cuando vuelvas a abrir la app.",
+    "p.final.pendiente": "No hay conexión. La marca se guardará en cuanto vuelva: deja la app abierta hasta entonces.",
     "p.final.yacontaba": "Este reto ya te contaba de antes, así que esta partida no cambia la clasificación.",
     "p.final.rechazada": "No se ha podido guardar la marca.",
     "p.pista": "Pista",
@@ -592,6 +593,16 @@
     "parejas.d.tambor": "tambor",
     "parejas.d.caracol": "caracol",
     "p.ayuda.pistas": "Cada pista suma 20 segundos.",
-    "parejas.turnos": "jugadas"
+    "parejas.turnos": "jugadas",
+    "p.idioma": "es",
+    "p.idioma.es": "español",
+    "p.idioma.gl": "gallego",
+    "p.idioma.en": "inglés",
+    "p.tabla.idioma": "Cada idioma tiene sus palabras: aquí solo salen las marcas de quienes jugaron en {idioma}.",
+    "p.rota": "Esta partida guardada está dañada y no se puede abrir.",
+    "p.otraversion": "Esta partida se guardó con otra versión de la app y aquí no se puede seguir.",
+    "p.otrositio": "Has seguido esta partida en otra pestaña o dispositivo. Ya la tienes al día.",
+    "p.recuperadas.uno": "Ya hay conexión: se ha guardado {n} marca que estaba en espera.",
+    "p.recuperadas.varios": "Ya hay conexión: se han guardado {n} marcas que estaban en espera."
   }
 }
