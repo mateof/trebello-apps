@@ -10,6 +10,7 @@ const { values } = parseArgs({
   options: {
     app: { type: 'string', default: 'tablero' },
     juego: { type: 'string', multiple: true },
+    opciones: { type: 'string', default: '{}' },
     partidas: { type: 'string', default: '3' },
     trebello: { type: 'string', default: process.env.TREBELLO_DIR },
     guardar: { type: 'string' },
@@ -27,7 +28,7 @@ async function preparar() {
     const vistas = [];
     for (let semilla = 1; semilla <= Number(values.partidas); semilla += 1) {
       banco.reseed(semilla);
-      const partida = banco.start();
+      const partida = banco.start(JSON.parse(values.opciones));
       const vividas = [];
       partida.play(() => 'normal', ({ seat, game }) => vividas.push({ view: game.view(seat), seat, options: game.options }));
       for (const momento of MOMENTOS) vistas.push(vividas[Math.floor(momento * vividas.length)]);
