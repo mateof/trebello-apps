@@ -36,7 +36,7 @@ legal      { moves: [{ from, to, path, swap? }] }
 - Se mueve un paso o una cadena de saltos, nunca las dos cosas. Se salta sobre una sola ficha vecina.
 - No se puede parar en una punta que no sea la propia ni la meta. Sí se puede pasar saltando.
 - Una ficha que entra en la meta no sale de ella.
-- **Contra los bloqueos.** Cuando alguien ha movido 30 veces, sus fichas que sigan en su punta dejan de cerrar esa meta: quien va hacia ella puede entrar en su casilla y las dos fichas se cambian. Se probó a obligar a salir a quien se queda, pero una ficha encerrada en el fondo no siempre puede y la partida se atascaba.
+- **Contra los bloqueos.** Cuando alguien ha movido 30 veces, sus fichas que sigan en su punta dejan de cerrar esa meta: quien va hacia ella puede entrar en su casilla y las dos fichas se cambian. Se probó a obligar a salir a quien se queda, pero una ficha encerrada en el fondo no siempre puede y la partida se atascaba. Si el cambio deja en casa la última ficha de quien bloqueaba, esa persona también llega. Si llegan los dos en la misma jugada, va primero quien ha movido.
 - A los 150 movimientos de alguien la partida se cierra. Cuentan las fichas en la meta y, si hay empate, la distancia que falta.
 - El tiempo agotado hace el movimiento que más avanza. Quien se va retira sus fichas y queda en último lugar, salvo que ya hubiera llegado.
 - `scores` es el puesto: 1 es el mejor.

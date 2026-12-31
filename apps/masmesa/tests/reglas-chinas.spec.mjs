@@ -78,6 +78,16 @@ test('a piece may jump through the point of someone else but not stop there', ()
   expect(foreign.length).toBeGreaterThan(0);
 });
 
+test('a chain of jumps goes in and out of a foreign point', () => {
+  const [from, middle, end] = [at(4, -2), at(6, -2), at(4, 0)];
+  const [mine] = plan(3, 10);
+  expect(mine.rests[middle]).toBe(false);
+  const game = tableWith([[from, at(5, -2), at(5, -1)], [at(-4, 4)], [at(-4, 0)]]);
+  expect(reachable(game, from)).not.toContain(middle);
+  move(game, from, end);
+  expect(eventOf(game, 'move').path).toEqual([from, middle, end]);
+});
+
 test('a piece that has reached the goal can move inside it but not leave', () => {
   const [edge] = ours.target.filter((cell) => CELLS[cell][1] === -5);
   const game = tableWith([[edge], theirs.target]);
@@ -166,4 +176,32 @@ test('games played forward finish with every piece still on the board', () => {
     });
     expect([...game.result().scores].sort()).toEqual(Array.from({ length: seats }, (_nothing, i) => i + 1));
   }
+});
+
+const LADDER = { from: at(-1, 5), to: at(1, -5), overs: [at(-1, 4), at(-1, 2), at(-1, 0), at(-1, -2), at(0, -4)] };
+
+test('a swap that puts the last piece of the rival at home makes the rival arrive', () => {
+  const spare = ours.target.filter((cell) => cell !== LADDER.to).slice(0, 4);
+  const pieces = [[LADDER.from, ...LADDER.overs, ...spare], [LADDER.to, ...theirs.target.filter((cell) => cell !== LADDER.from)]];
+  const game = tableWith(pieces, { state: { moved: [40, 40] } });
+  move(game, LADDER.from, LADDER.to);
+  expect(eventOf(game, 'move').swapped).toBe(1);
+  expect(eventOf(game, 'arrive')).toEqual({ type: 'arrive', seat: 1, place: 1 });
+  expect(game.events.filter(({ type }) => type === 'home')).toEqual([{ type: 'home', seat: 0, count: 5 }, { type: 'home', seat: 1, count: 10 }]);
+  expect(game.result()).toEqual({ winners: [1], draw: false, scores: [2, 1], reason: 'arrived' });
+});
+
+test('when a swap takes both home, whoever moved arrives first', () => {
+  const sides = plan(4, 10);
+  const pieces = [
+    [LADDER.from, ...sides[0].target.filter((cell) => cell !== LADDER.to)],
+    [...LADDER.overs, at(4, 0)],
+    [LADDER.to, ...sides[2].target.filter((cell) => cell !== LADDER.from)],
+    [at(-4, 0)],
+  ];
+  const game = tableWith(pieces, { state: { moved: [40, 0, 40, 0] } });
+  move(game, LADDER.from, LADDER.to);
+  expect(game.events.filter(({ type }) => type === 'arrive')).toEqual([{ type: 'arrive', seat: 0, place: 1 }, { type: 'arrive', seat: 2, place: 2 }]);
+  expect(game.view(null).order).toEqual([0, 2]);
+  expect(game.turn()).toEqual([1]);
 });
