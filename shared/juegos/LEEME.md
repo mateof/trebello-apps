@@ -6,12 +6,15 @@ Lo que comparten las apps de juegos multijugador: salón, sala de espera, partid
 | --- | --- | --- |
 | `nucleo.js` | `Nucleo` | nodos sin HTML a mano, textos, hojas, avisos, arrastrar, tocar, teclado |
 | `efectos.js` | `Sonido`, `Efectos` | sonidos sintetizados, vibración, movimiento, partículas, dado, cola |
-| `baraja.js` | `Baraja` | las 48 cartas y los dos comodines en SVG, la mano y el mazo |
+| `naipes.js` | `Naipes` | lo común a las dos barajas: carta, dorso, mano, mazo y su CSS |
+| `baraja.js` | `Baraja` | la baraja española: 48 cartas y dos comodines en SVG |
+| `francesa.js` | `Baraja` | la baraja francesa: 52 cartas y dos comodines en SVG |
 | `portadas-baraja.js`, `portadas-tablero.js` | `PortadasBaraja`, `PortadasTablero` | portada y color de cada juego |
 | `mesa-estilos.js`, `mesa.js` | `Mesa` | todas las pantallas y el contrato del complemento |
 | `maquinas.js` | `Maquinas` | jugar contra la máquina: robots, niveles, ajustes, hojas e historial propio |
 | `guia.js` | `Guia` | la guía ilustrada «Cómo se juega»: pasos con escena, reglas y opciones de la mesa |
 | `i18n/` | textos `m.*`, `b.*` y `g.*` | los tres idiomas |
+| `i18n-francesa/` | palos y figuras de la francesa (`b.*`) | los tres idiomas |
 
 ## Montar una app
 
@@ -21,7 +24,7 @@ Los módulos se incluyen en este orden, y todos comparten el mismo ámbito: no r
 { "id": "nucleo", "name": "nucleo", "file": "shared:juegos/nucleo.js", "strings": ["shared:juegos/i18n"] }
 ```
 
-`nucleo` va siempre el primero: con `strings` recibe los textos compartidos y encima los de `ui` de la app, en la constante `T`. La vista incluye `nucleo`, `efectos`, `baraja` (solo cartas), la portada que toque, `mesa-estilos`, `guia`, `maquinas` (si algún juego tiene rivales), `mesa`, un módulo por juego y, al final, `guias` con las guías de la app.
+`nucleo` va siempre el primero: con `strings` recibe los textos compartidos y encima los de `ui` de la app, en la constante `T`. La vista incluye `nucleo`, `efectos`, `naipes` y `baraja` o `francesa` (solo cartas; las dos definen `Baraja`, así que va una por app), la portada que toque, `mesa-estilos`, `guia`, `maquinas` (si algún juego tiene rivales), `mesa`, un módulo por juego y, al final, `guias` con las guías de la app.
 
 `guia` lleva `"strings": "guia."`: los textos de `ui` que empiezan por ese prefijo viajan en su módulo y no en `nucleo`, y se añaden a la misma `T`. Así ninguno se acerca a los 128 KiB por módulo. Su módulo principal hace:
 
@@ -56,7 +59,7 @@ Todo es opcional menos `montar`. El `id` es el del juego en `definition.json`: s
 
 - `color` y `portada` salen de `portadas-*.js` si no los das. La portada es el interior de un SVG de 300 × 400.
 - `reglas` es texto con `## `, `- ` y `**negrita**`, o una función que devuelve un nodo. Solo se ve si el juego no tiene guía.
-- `equipos` da el número de equipo (0, 1…) o `null`. Con él, la espera enseña las parejas y la partida marca a los tuyos con círculo y a los rivales con cuadrado y letra. Tiene que coincidir con los equipos de las reglas.
+- `equipos` da el número de equipo (0, 1…) o `null`. Con él, la espera enseña las parejas y la partida marca a los tuyos con círculo y a los rivales con cuadrado y letra. Tiene que coincidir con los equipos de las reglas. Con más de dos personas por bando, la mesa habla de equipos y no de parejas.
 - `motivos` traduce `result.reason`. Cada valor es un texto o una función `(foto) => texto`, para cuando depende de las opciones (a un juego, al mejor de 3). `errores` traduce el motivo de una jugada ilegal.
 - `estado` cambia la frase de la barra; si devuelve vacío, sale «Te toca» o «Turno de…».
 - `reloj(opciones)` dice si el juego lleva su propio reloj, como el ajedrez. Con reloj o con tiempo por turno, el menú no ofrece «Dejarla para luego».
@@ -218,6 +221,15 @@ Un toque levanta la carta y otro la juega; el segundo no cuenta si llega antes d
 
 `Baraja.carta(id, { boton, clave, tapada })`, `dorso({ clave })`, `descubrir(nodo, id)`, `tapar(nodo)`, `mazo(nodo)`, `simbolo(palo, tam)`, `nombre(id)` y `tintar('rojo' | 'azul' | 'verde' | 'tinta')`. El tamaño es la variable `--naipe`, que se pone en un contenedor.
 
+#### Baraja francesa
+
+Mismos métodos con otros identificadores: `p1` a `p13` picas, `h` corazones, `d` diamantes, `t` tréboles y `j1`, `j2` los comodines. Con dos barajas mezcladas, la segunda copia lleva una letra detrás (`p7` y `p7b`): se dibujan igual y se distinguen en `data-carta` y `data-fx`. Los palos son `picas`, `corazones`, `diamantes` y `treboles`. Pide además `shared:juegos/i18n-francesa` en los `strings` de `nucleo`.
+
+- `await Baraja.recordar()` antes de `Mesa.iniciar` pone los dos o cuatro colores que eligió la persona.
+- `Baraja.menu()` da la entrada para cambiarlos: `menu: () => [Baraja.menu()]` en cada juego.
+- `simbolo(palo, tam)` toma el color de su clase y cambia solo. `tintaDe(palo)` da el color actual.
+- `pieza.palo(palo, x, y, escala, color)`, `pieza.figura(palo, 'J' | 'Q' | 'K')` y `pieza.estrella(x, y, radio, color)` dan marcado SVG para portadas.
+
 ## Efectos
 
 - `fx.flip(raiz, cambiar, { entra, sale, arco, muelle, escalonado, alLlegar })`: cambias el DOM en `cambiar` y lo que lleve `data-fx` viaja de donde estaba a donde está. `entra` es de dónde sale lo nuevo (el mazo, un avatar) y `sale`, adónde va lo que desaparece.
@@ -297,10 +309,10 @@ npm run juegos -- --puerto 5000
 
 Abre varias personas en la misma página, contra unas salas simuladas que ejecutan las reglas de verdad y se portan como el servidor: salas privadas por defecto, códigos de error, manos ocultas, mesa rápida que empieza sola, revancha que vuelve a la espera si falta alguien, cambio de sillas, código nuevo al echar a alguien y resultados que no cuentan si hay invitados. Cada llamada a `records` y a `rooms` se revisa con los límites de Trebello, que están en `tools/juegos-contrato.mjs`. Con `TREBELLO_DIR` se revisan también con sus esquemas reales las llamadas y las respuestas, y una prueba compara las dos cosas. Si alguna no vale, `banco.cerrar()` falla y la prueba con él, aunque la app se calle el error.
 
-Los asientos sin panel los llevan jugadores automáticos, que solo existen aquí y hacen siempre jugadas legales. Se portan como personas: no son las máquinas de Trebello.
+Los asientos sin panel los llevan jugadores automáticos, que solo existen aquí y hacen siempre jugadas legales. Si una jugada de `legal` lleva `write` (el nombre de un campo), el jugador automático escribe en él una palabra cualquiera. Se portan como personas: no son las máquinas de Trebello.
 
 Las máquinas de Trebello también se simulan: `bots`, `pace` y `start` al crear, `bot` y `fill`, los límites de partidas, el nombre repetido y la revancha que solo espera a personas. Si el juego tiene módulo de rival y está la copia de la biblioteca (`tools/bots.mjs`), juega ese rival. Si no, la máquina hace una jugada legal al azar. Con `maquinas=1` todos los juegos ofrecen los cuatro niveles aunque no declaren rival; con `maquinas=easy,hard`, solo esos; con `maquinas=no`, la plataforma no conoce las máquinas.
 
-Se controla con la dirección: `app`, `vista`, `juego`, `asientos` (2 a 8), `paneles`, `fase` (`salon`, `espera`, `partida`), `tema` (`claro`, `oscuro`), `idioma`, `tam` (`360x640`), `ritmo` (milisegundos por jugada automática), `semilla`, `opciones` (JSON), `tiempo`, `invitado` (`1`, todos menos la primera persona; `todos`, también ella), `maquinas`, `mirar` (`1` o la persona que solo puede mirar, como `p8`), `prefs=no` (guardar preferencias falla), `llena=1`, `vacio=1`, `plena=no`, `panel=1` (cabecera, barra de abajo y márgenes como en Trebello), `aislado=1` (el marco en otro origen, como en Trebello), `mirones` (0 a 4 personas mirando), `retraso` (milisegundos hasta que sale el resultado, 3000 si no lo dices), `fallo` (código con el que falla la primera orden, por ejemplo `rules_busy`) y `solo=1` (sin controles, para capturas).
+Se controla con la dirección: `app`, `vista`, `juego`, `asientos` (2 a 10), `paneles`, `fase` (`salon`, `espera`, `partida`), `tema` (`claro`, `oscuro`), `idioma`, `tam` (`360x640`), `ritmo` (milisegundos por jugada automática), `semilla`, `opciones` (JSON), `tiempo`, `invitado` (`1`, todos menos la primera persona; `todos`, también ella), `maquinas`, `mirar` (`1` o la persona que solo puede mirar, como `p8`), `prefs=no` (guardar preferencias falla), `llena=1`, `vacio=1`, `plena=no`, `panel=1` (cabecera, barra de abajo y márgenes como en Trebello), `aislado=1` (el marco en otro origen, como en Trebello), `mirones` (0 a 4 personas mirando), `retraso` (milisegundos hasta que sale el resultado, 3000 si no lo dices), `fallo` (código con el que falla la primera orden, por ejemplo `rules_busy`) y `solo=1` (sin controles, para capturas).
 
 `Banco`, en `tools/juegos-banco.mjs`, se usa también desde las pruebas: `tests/juegos.spec.mjs` tiene ejemplos con dedo, teclado y varios tamaños, y `tests/juegos-maquinas.spec.mjs`, los de jugar contra la máquina.

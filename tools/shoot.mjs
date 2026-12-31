@@ -44,7 +44,7 @@ for (const { id, slug, sample, dir } of installed) {
   if (existsSync(folder)) for (const name of readdirSync(folder)) rmSync(join(folder, name));
   mkdirSync(folder, { recursive: true });
   for (const [i, shot] of (sample.shots ?? []).entries()) {
-    const { name, view = name, tab, room } = typeof shot === 'string' ? { name: shot } : shot;
+    const { name, view = name, tab, room, taps = [] } = typeof shot === 'string' ? { name: shot } : shot;
     const file = join(folder, `${String(i + 1).padStart(2, '0')}-${name}.jpg`);
     if (room) await fotografiarSala(page, { app: id, locale, room, file, quality: QUALITY });
     else {
@@ -57,6 +57,10 @@ for (const { id, slug, sample, dir } of installed) {
         await page.waitForTimeout(800);
         const { y } = await strip.boundingBox();
         await page.evaluate((top) => window.scrollBy(0, top), y - UNDER_HEADER);
+      }
+      for (const target of taps) {
+        await page.frameLocator('iframe[title]').first().locator(target).first().tap();
+        await page.waitForTimeout(450);
       }
       await page.waitForTimeout(1200);
       await page.screenshot({ path: file, type: 'jpeg', quality: QUALITY });

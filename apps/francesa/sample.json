@@ -1,0 +1,529 @@
+{
+  "shots": [
+    "jugar",
+    {
+      "name": "holdem",
+      "room": {
+        "game": "holdem",
+        "seats": 5,
+        "seed": 7,
+        "moves": 9
+      }
+    },
+    {
+      "name": "corazones",
+      "room": {
+        "game": "corazones",
+        "seats": 4,
+        "seed": 5,
+        "moves": 26
+      }
+    },
+    {
+      "name": "continental",
+      "room": {
+        "game": "continental",
+        "seats": 4,
+        "seed": 5,
+        "rivals": "normal",
+        "moves": 46
+      }
+    },
+    {
+      "name": "gin",
+      "room": {
+        "game": "gin",
+        "seats": 2,
+        "seed": 3,
+        "moves": 11
+      }
+    },
+    {
+      "name": "guia",
+      "room": {
+        "game": "holdem",
+        "guide": true
+      }
+    },
+    {
+      "name": "clasificacion",
+      "view": "jugar",
+      "tab": 3
+    },
+    "resultados"
+  ],
+  "records": [
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "holdem",
+        "persona": "participant:lucia",
+        "nombre": "Lucía Ferreiro",
+        "ganada": true,
+        "empate": false,
+        "puntos": 8000,
+        "jugadores": 5,
+        "fecha": {
+          "$hours": -2.5
+        },
+        "sala": "partida-8"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "holdem",
+        "persona": "owner",
+        "nombre": "Sabela Rey",
+        "ganada": false,
+        "empate": false,
+        "puntos": 0,
+        "jugadores": 5,
+        "fecha": {
+          "$hours": -2.5
+        },
+        "sala": "partida-8"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "holdem",
+        "persona": "participant:martin",
+        "nombre": "Martín Osorio",
+        "ganada": false,
+        "empate": false,
+        "puntos": 0,
+        "jugadores": 5,
+        "fecha": {
+          "$hours": -2.5
+        },
+        "sala": "partida-8"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "holdem",
+        "persona": "participant:iago",
+        "nombre": "Iago Souto",
+        "ganada": false,
+        "empate": false,
+        "puntos": 0,
+        "jugadores": 5,
+        "fecha": {
+          "$hours": -2.5
+        },
+        "sala": "partida-8"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "holdem",
+        "persona": "participant:noa",
+        "nombre": "Noa Prieto",
+        "ganada": false,
+        "empate": false,
+        "puntos": 0,
+        "jugadores": 5,
+        "fecha": {
+          "$hours": -2.5
+        },
+        "sala": "partida-8"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "corazones",
+        "persona": "owner",
+        "nombre": "Sabela Rey",
+        "ganada": true,
+        "empate": false,
+        "puntos": 34,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -4
+        },
+        "sala": "partida-7"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "corazones",
+        "persona": "participant:lucia",
+        "nombre": "Lucía Ferreiro",
+        "ganada": false,
+        "empate": false,
+        "puntos": 101,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -4
+        },
+        "sala": "partida-7"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "corazones",
+        "persona": "participant:martin",
+        "nombre": "Martín Osorio",
+        "ganada": false,
+        "empate": false,
+        "puntos": 102,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -4
+        },
+        "sala": "partida-7"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "corazones",
+        "persona": "participant:iago",
+        "nombre": "Iago Souto",
+        "ganada": false,
+        "empate": false,
+        "puntos": 103,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -4
+        },
+        "sala": "partida-7"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "gin",
+        "persona": "participant:lucia",
+        "nombre": "Lucía Ferreiro",
+        "ganada": true,
+        "empate": false,
+        "puntos": 108,
+        "jugadores": 2,
+        "fecha": {
+          "$hours": -26
+        },
+        "sala": "partida-6"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "gin",
+        "persona": "owner",
+        "nombre": "Sabela Rey",
+        "ganada": false,
+        "empate": false,
+        "puntos": 61,
+        "jugadores": 2,
+        "fecha": {
+          "$hours": -26
+        },
+        "sala": "partida-6"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "mentiroso",
+        "persona": "participant:martin",
+        "nombre": "Martín Osorio",
+        "ganada": true,
+        "empate": false,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -28.5
+        },
+        "sala": "partida-5"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "mentiroso",
+        "persona": "owner",
+        "nombre": "Sabela Rey",
+        "ganada": false,
+        "empate": false,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -28.5
+        },
+        "sala": "partida-5"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "mentiroso",
+        "persona": "participant:lucia",
+        "nombre": "Lucía Ferreiro",
+        "ganada": false,
+        "empate": false,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -28.5
+        },
+        "sala": "partida-5"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "mentiroso",
+        "persona": "participant:iago",
+        "nombre": "Iago Souto",
+        "ganada": false,
+        "empate": false,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -28.5
+        },
+        "sala": "partida-5"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "continental",
+        "persona": "participant:lucia",
+        "nombre": "Lucía Ferreiro",
+        "ganada": true,
+        "empate": false,
+        "puntos": 45,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -50
+        },
+        "sala": "partida-4"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "continental",
+        "persona": "owner",
+        "nombre": "Sabela Rey",
+        "ganada": false,
+        "empate": false,
+        "puntos": 160,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -50
+        },
+        "sala": "partida-4"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "continental",
+        "persona": "participant:martin",
+        "nombre": "Martín Osorio",
+        "ganada": false,
+        "empate": false,
+        "puntos": 161,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -50
+        },
+        "sala": "partida-4"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "continental",
+        "persona": "participant:iago",
+        "nombre": "Iago Souto",
+        "ganada": false,
+        "empate": false,
+        "puntos": 162,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -50
+        },
+        "sala": "partida-4"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "holdem",
+        "persona": "participant:lucia",
+        "nombre": "Lucía Ferreiro",
+        "ganada": true,
+        "empate": false,
+        "puntos": 8000,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -74
+        },
+        "sala": "partida-3"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "holdem",
+        "persona": "owner",
+        "nombre": "Sabela Rey",
+        "ganada": false,
+        "empate": false,
+        "puntos": 0,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -74
+        },
+        "sala": "partida-3"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "holdem",
+        "persona": "participant:martin",
+        "nombre": "Martín Osorio",
+        "ganada": false,
+        "empate": false,
+        "puntos": 0,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -74
+        },
+        "sala": "partida-3"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "holdem",
+        "persona": "participant:iago",
+        "nombre": "Iago Souto",
+        "ganada": false,
+        "empate": false,
+        "puntos": 0,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -74
+        },
+        "sala": "partida-3"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "picas",
+        "persona": "owner",
+        "nombre": "Sabela Rey",
+        "ganada": true,
+        "empate": false,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -99
+        },
+        "sala": "partida-2"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "picas",
+        "persona": "participant:lucia",
+        "nombre": "Lucía Ferreiro",
+        "ganada": false,
+        "empate": false,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -99
+        },
+        "sala": "partida-2"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "picas",
+        "persona": "participant:martin",
+        "nombre": "Martín Osorio",
+        "ganada": true,
+        "empate": false,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -99
+        },
+        "sala": "partida-2"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "picas",
+        "persona": "participant:iago",
+        "nombre": "Iago Souto",
+        "ganada": false,
+        "empate": false,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -99
+        },
+        "sala": "partida-2"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "ocholoco",
+        "persona": "participant:iago",
+        "nombre": "Iago Souto",
+        "ganada": true,
+        "empate": false,
+        "puntos": 100,
+        "jugadores": 3,
+        "fecha": {
+          "$hours": -122.5
+        },
+        "sala": "partida-1"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "ocholoco",
+        "persona": "owner",
+        "nombre": "Sabela Rey",
+        "ganada": false,
+        "empate": false,
+        "puntos": 20,
+        "jugadores": 3,
+        "fecha": {
+          "$hours": -122.5
+        },
+        "sala": "partida-1"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "ocholoco",
+        "persona": "participant:lucia",
+        "nombre": "Lucía Ferreiro",
+        "ganada": false,
+        "empate": false,
+        "puntos": 21,
+        "jugadores": 3,
+        "fecha": {
+          "$hours": -122.5
+        },
+        "sala": "partida-1"
+      }
+    }
+  ]
+}

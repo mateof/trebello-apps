@@ -16,7 +16,7 @@
     }
   },
   "views": [
-    { "id": "cartas", "type": "custom", "label": "%{v.cards}", "module": "inicio-cartas", "include": ["nucleo", "efectos", "baraja", "portadas-baraja", "mesa-estilos", "mesa", "juego-cartaalta"] },
+    { "id": "cartas", "type": "custom", "label": "%{v.cards}", "module": "inicio-cartas", "include": ["nucleo", "efectos", "naipes", "baraja", "portadas-baraja", "mesa-estilos", "mesa", "juego-cartaalta"] },
     { "id": "tablero", "type": "custom", "label": "%{v.board}", "module": "inicio-tablero", "include": ["nucleo", "efectos", "portadas-tablero", "mesa-estilos", "mesa", "juego-saltarana"] }
   ],
   "rooms": {
@@ -30,6 +30,7 @@
   "code": [
     { "id": "nucleo", "name": "nucleo", "file": "shared:juegos/nucleo.js", "strings": ["shared:juegos/i18n"] },
     { "id": "efectos", "name": "efectos", "file": "shared:juegos/efectos.js" },
+    { "id": "naipes", "name": "naipes", "file": "shared:juegos/naipes.js" },
     { "id": "baraja", "name": "baraja", "file": "shared:juegos/baraja.js" },
     { "id": "portadas-baraja", "name": "portadas", "file": "shared:juegos/portadas-baraja.js" },
     { "id": "portadas-tablero", "name": "portadas", "file": "shared:juegos/portadas-tablero.js" },

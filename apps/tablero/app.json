@@ -1,6 +1,6 @@
 {
   "id": "tablero",
-  "release": "1.2.0",
+  "release": "1.2.1",
   "minTrebello": "0.40.0",
   "sdk": "1.13",
   "type": "custom",

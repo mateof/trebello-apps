@@ -335,6 +335,22 @@ test.describe('words', () => {
       await expect(await motivo(page, juego, opciones)).toHaveText(esperado);
     });
 
+  for (const [app, juego, asientos, winners] of [['baraja', 'chinchon', 3, [1]], ['tablero', 'oca', 3, [1]], ['tablero', 'parchis', 4, [1]], ['fiesta', 'claves', 6, [1, 3, 5]]])
+    test(`the end of ${juego} for ${asientos} names who wins to those who lose and to those who watch`, async ({ page }) => {
+      await montar({ app, juego, asientos, fase: 'partida', ritmo: 1e6, mirar: 'p8' });
+      const sala = laSala();
+      const titulo = winners.length > 1 ? 'Gana Equipo B' : `Gana ${banco.salas.personas.get(sala.seats[1].persona).name}`;
+      const mirona = await page.context().newPage();
+      mirona.on('pageerror', (error) => errores.push(error.message));
+      for (const [pagina, persona] of [[page, 'p1'], [mirona, 'p8']]) {
+        await entrarComo(pagina, persona, { room: sala.code });
+        await pagina.locator('.mz-partida').waitFor();
+      }
+      expect(sala.spectators.has('p8')).toBe(true);
+      acabar(sala, { winners });
+      for (const pagina of [page, mirona]) await expect(pagina.locator('#mz-final-titulo')).toHaveText(titulo);
+    });
+
   test('the results table names every game in the three languages', () => {
     for (const app of APPS) {
       const { definition, i18n } = loadApp(app);

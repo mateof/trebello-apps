@@ -1,0 +1,420 @@
+{
+  "shots": [
+    "jugar",
+    {
+      "name": "numeros",
+      "room": {
+        "game": "numeros",
+        "seats": 3,
+        "seed": 4,
+        "rivals": "normal",
+        "moves": 31
+      }
+    },
+    {
+      "name": "generala",
+      "room": {
+        "game": "generala",
+        "seats": 3,
+        "seed": 3,
+        "rivals": "normal",
+        "moves": 88
+      }
+    },
+    {
+      "name": "mancala",
+      "room": {
+        "game": "mancala",
+        "seats": 2,
+        "seed": 4,
+        "rivals": "normal",
+        "moves": 14
+      }
+    },
+    {
+      "name": "chinas",
+      "room": {
+        "game": "chinas",
+        "seats": 6,
+        "seed": 3,
+        "moves": 30
+      }
+    },
+    {
+      "name": "guia",
+      "room": {
+        "game": "numeros",
+        "guide": true
+      }
+    },
+    {
+      "name": "clasificacion",
+      "view": "jugar",
+      "tab": 3
+    },
+    "resultados"
+  ],
+  "records": [
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "numeros",
+        "persona": "participant:lucia",
+        "nombre": "Lucía Ferreiro",
+        "ganada": true,
+        "empate": false,
+        "puntos": 96,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -2.5
+        },
+        "sala": "partida-8"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "numeros",
+        "persona": "owner",
+        "nombre": "Sabela Rey",
+        "ganada": false,
+        "empate": false,
+        "puntos": -31,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -2.5
+        },
+        "sala": "partida-8"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "numeros",
+        "persona": "participant:martin",
+        "nombre": "Martín Osorio",
+        "ganada": false,
+        "empate": false,
+        "puntos": -30,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -2.5
+        },
+        "sala": "partida-8"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "numeros",
+        "persona": "participant:iago",
+        "nombre": "Iago Souto",
+        "ganada": false,
+        "empate": false,
+        "puntos": -29,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -2.5
+        },
+        "sala": "partida-8"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "generala",
+        "persona": "owner",
+        "nombre": "Sabela Rey",
+        "ganada": true,
+        "empate": false,
+        "puntos": 241,
+        "jugadores": 3,
+        "fecha": {
+          "$hours": -4
+        },
+        "sala": "partida-7"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "generala",
+        "persona": "participant:lucia",
+        "nombre": "Lucía Ferreiro",
+        "ganada": false,
+        "empate": false,
+        "puntos": 188,
+        "jugadores": 3,
+        "fecha": {
+          "$hours": -4
+        },
+        "sala": "partida-7"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "generala",
+        "persona": "participant:martin",
+        "nombre": "Martín Osorio",
+        "ganada": false,
+        "empate": false,
+        "puntos": 189,
+        "jugadores": 3,
+        "fecha": {
+          "$hours": -4
+        },
+        "sala": "partida-7"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "chinas",
+        "persona": "participant:lucia",
+        "nombre": "Lucía Ferreiro",
+        "ganada": true,
+        "empate": false,
+        "jugadores": 3,
+        "fecha": {
+          "$hours": -26
+        },
+        "sala": "partida-6"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "chinas",
+        "persona": "owner",
+        "nombre": "Sabela Rey",
+        "ganada": false,
+        "empate": false,
+        "jugadores": 3,
+        "fecha": {
+          "$hours": -26
+        },
+        "sala": "partida-6"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "chinas",
+        "persona": "participant:martin",
+        "nombre": "Martín Osorio",
+        "ganada": false,
+        "empate": false,
+        "jugadores": 3,
+        "fecha": {
+          "$hours": -26
+        },
+        "sala": "partida-6"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "mancala",
+        "persona": "participant:martin",
+        "nombre": "Martín Osorio",
+        "ganada": true,
+        "empate": false,
+        "puntos": 27,
+        "jugadores": 2,
+        "fecha": {
+          "$hours": -28.5
+        },
+        "sala": "partida-5"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "mancala",
+        "persona": "owner",
+        "nombre": "Sabela Rey",
+        "ganada": false,
+        "empate": false,
+        "puntos": 21,
+        "jugadores": 2,
+        "fecha": {
+          "$hours": -28.5
+        },
+        "sala": "partida-5"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "diezmil",
+        "persona": "participant:lucia",
+        "nombre": "Lucía Ferreiro",
+        "ganada": true,
+        "empate": false,
+        "puntos": 10250,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -50
+        },
+        "sala": "partida-4"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "diezmil",
+        "persona": "owner",
+        "nombre": "Sabela Rey",
+        "ganada": false,
+        "empate": false,
+        "puntos": 6400,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -50
+        },
+        "sala": "partida-4"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "diezmil",
+        "persona": "participant:martin",
+        "nombre": "Martín Osorio",
+        "ganada": false,
+        "empate": false,
+        "puntos": 6401,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -50
+        },
+        "sala": "partida-4"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "diezmil",
+        "persona": "participant:iago",
+        "nombre": "Iago Souto",
+        "ganada": false,
+        "empate": false,
+        "puntos": 6402,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -50
+        },
+        "sala": "partida-4"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "numeros",
+        "persona": "participant:lucia",
+        "nombre": "Lucía Ferreiro",
+        "ganada": true,
+        "empate": false,
+        "puntos": 74,
+        "jugadores": 3,
+        "fecha": {
+          "$hours": -74
+        },
+        "sala": "partida-3"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "numeros",
+        "persona": "owner",
+        "nombre": "Sabela Rey",
+        "ganada": false,
+        "empate": false,
+        "puntos": -22,
+        "jugadores": 3,
+        "fecha": {
+          "$hours": -74
+        },
+        "sala": "partida-3"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "numeros",
+        "persona": "participant:martin",
+        "nombre": "Martín Osorio",
+        "ganada": false,
+        "empate": false,
+        "puntos": -21,
+        "jugadores": 3,
+        "fecha": {
+          "$hours": -74
+        },
+        "sala": "partida-3"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "go",
+        "persona": "owner",
+        "nombre": "Sabela Rey",
+        "ganada": true,
+        "empate": false,
+        "jugadores": 2,
+        "fecha": {
+          "$hours": -99
+        },
+        "sala": "partida-2"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "go",
+        "persona": "participant:lucia",
+        "nombre": "Lucía Ferreiro",
+        "ganada": false,
+        "empate": false,
+        "jugadores": 2,
+        "fecha": {
+          "$hours": -99
+        },
+        "sala": "partida-2"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "hex",
+        "persona": "participant:iago",
+        "nombre": "Iago Souto",
+        "ganada": true,
+        "empate": false,
+        "jugadores": 2,
+        "fecha": {
+          "$hours": -122.5
+        },
+        "sala": "partida-1"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "hex",
+        "persona": "owner",
+        "nombre": "Sabela Rey",
+        "ganada": false,
+        "empate": false,
+        "jugadores": 2,
+        "fecha": {
+          "$hours": -122.5
+        },
+        "sala": "partida-1"
+      }
+    }
+  ]
+}

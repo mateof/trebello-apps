@@ -10,11 +10,12 @@ import { Salas } from './juegos-salas.mjs';
 import { appIds, loadApp, modulePath, moduleSource, translate } from './source.mjs';
 
 const AQUI = join(dirname(fileURLToPath(import.meta.url)), 'juegos-banco');
-const NOMBRES = ['Sabela Rey', 'Lola Ferreiro', 'Xurxo', 'Ana Belén', 'Iago Souto', 'Carmen', 'Uxía Vidal', 'Breixo'];
+const NOMBRES = ['Sabela Rey', 'Lola Ferreiro', 'Xurxo', 'Ana Belén', 'Iago Souto', 'Carmen', 'Uxía Vidal', 'Breixo', 'Marta Lois', 'Antón'];
 const NIVELES = ['easy', 'normal', 'hard', 'expert'];
 const MAQUINAS = { id: 'maquinas', name: 'maquinas', file: 'shared:juegos/maquinas.js' };
 const MIRONES = ['Noa Prieto', 'Antía', 'Roi Lema', 'Sira'];
 const DEMO = 'demo';
+const RESULTADOS = 'resultados';
 const ORDENES = new Set(['act', 'ready', 'sit', 'configure', 'bot', 'fill', 'start', 'kick', 'swap', 'rematch', 'react', 'say']);
 
 export function conJuegos() {
@@ -40,7 +41,7 @@ export function cargar(id, idioma = 'es', niveles = []) {
   const modulos = new Map(definicion.code.map((modulo) => [modulo.id, modulo]));
   const reglas = {};
   for (const juego of definicion.rooms.games) {
-    const rutas = [...(juego.include ?? []), juego.module].map((modulo) => modulePath(entrada, modulos.get(modulo).file));
+    const rutas = [...(juego.include ?? []), juego.module].map((modulo) => modulePath(entrada, modulos.get(modulo).file, idioma));
     if (rutas.every(existsSync)) Object.assign(reglas, loadRules(rutas));
   }
   const fuentes = (ids) => ids.map((modulo) => moduleSource(entrada, modulos.get(modulo), idioma));
@@ -71,6 +72,7 @@ export class Banco {
     this.esperas = new Set();
     this.rechazos = [];
     this.reales = null;
+    this.registros = {};
     this.preparar();
   }
 
@@ -141,7 +143,7 @@ export class Banco {
     }
     const abierta = this.salas.crear('p4', { game: juego.id, seats: 4, visibility: 'public' });
     this.salas.unirse('p5', { id: abierta.id });
-    this.salas.crear('p6', { game: juego.id, seats: 2, visibility: 'public' });
+    this.salas.crear('p6', { game: juego.id, seats: Math.max(2, juego.minPlayers), visibility: 'public' });
   }
 
   guardar(sala) {
@@ -156,6 +158,10 @@ export class Banco {
         this.avisar(null, { tipo: 'change' });
       }, Number(this.opciones.retraso ?? 3000)),
     );
+  }
+
+  filasDe(coleccion) {
+    return coleccion === RESULTADOS ? this.resultados : (this.registros[coleccion] ?? []);
   }
 
   avisar(quien, aviso) {
@@ -226,8 +232,8 @@ export class Banco {
       react: () => deSala((sala) => salas.mensaje(sala, quien, 'reaction', args.valor)),
       say: () => deSala((sala) => salas.mensaje(sala, quien, 'text', args.valor)),
       leave: () => deSala((sala) => salas.salir(sala, quien)),
-      'records.list': () => ({ items: listar(this.resultados, args.consulta).map((data, i) => ({ id: `r${i}`, version: 1, createdAt: data.fecha, updatedAt: data.fecha, createdBy: null, data })), cursor: null, total: null }),
-      'records.aggregate': () => agregar(this.resultados, args.consulta),
+      'records.list': () => ({ items: listar(this.filasDe(args.coleccion), args.consulta).map((data, i) => ({ id: `r${i}`, version: 1, createdAt: data.fecha ?? 0, updatedAt: data.fecha ?? 0, createdBy: null, data })), cursor: null, total: null }),
+      'records.aggregate': () => agregar(this.filasDe(args.coleccion), args.consulta),
     };
     if (!ops[op]) throw Object.assign(new Error('invalid_message'), { code: 'invalid_message' });
     const motivo = revisar(op, args, { reales: this.reales, colecciones: this.app.definicion.collections });

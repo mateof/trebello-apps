@@ -1,0 +1,629 @@
+{
+  "collections": {
+    "resultados": {
+      "label": "%{c.results}",
+      "titleField": "nombre",
+      "order": "-fecha",
+      "fields": {
+        "juego": {
+          "type": "enum",
+          "label": "%{f.game}",
+          "values": [
+            "holdem",
+            "corazones",
+            "picas",
+            "continental",
+            "gin",
+            "ocholoco",
+            "mentiroso"
+          ],
+          "valueLabels": {
+            "holdem": "%{g.holdem}",
+            "corazones": "%{g.corazones}",
+            "picas": "%{g.picas}",
+            "continental": "%{g.continental}",
+            "gin": "%{g.gin}",
+            "ocholoco": "%{g.ocholoco}",
+            "mentiroso": "%{g.mentiroso}"
+          },
+          "valueIcons": {
+            "holdem": "spade",
+            "corazones": "heart",
+            "picas": "spade",
+            "continental": "layers",
+            "gin": "layers",
+            "ocholoco": "sparkles",
+            "mentiroso": "venetian-mask"
+          }
+        },
+        "persona": {
+          "type": "string",
+          "label": "%{f.person}",
+          "format": "person"
+        },
+        "nombre": {
+          "type": "string",
+          "label": "%{f.name}"
+        },
+        "ganada": {
+          "type": "boolean",
+          "label": "%{f.won}"
+        },
+        "empate": {
+          "type": "boolean",
+          "label": "%{f.drawn}"
+        },
+        "puntos": {
+          "type": "integer",
+          "label": "%{f.score}"
+        },
+        "jugadores": {
+          "type": "integer",
+          "label": "%{f.players}"
+        },
+        "fecha": {
+          "type": "datetime",
+          "label": "%{f.date}"
+        },
+        "sala": {
+          "type": "string",
+          "label": "%{f.room}",
+          "hidden": true
+        }
+      }
+    }
+  },
+  "views": [
+    {
+      "id": "jugar",
+      "type": "custom",
+      "label": "%{v.play}",
+      "icon": "play",
+      "module": "inicio",
+      "include": [
+        "nucleo",
+        "efectos",
+        "naipes",
+        "francesa",
+        "mesa-estilos",
+        "guia",
+        "maquinas",
+        "mesa",
+        "reglas-ronda",
+        "contrato",
+        "ligar",
+        "juego-holdem",
+        "juego-bazas52",
+        "juego-corazones",
+        "juego-picas",
+        "juego-continental",
+        "juego-gin",
+        "juego-ocholoco",
+        "juego-mentiroso",
+        "guia-holdem",
+        "guia-corazones",
+        "guia-picas",
+        "guia-continental",
+        "guia-gin",
+        "guia-ocholoco",
+        "guia-mentiroso"
+      ]
+    },
+    {
+      "id": "resultados",
+      "type": "table",
+      "label": "%{v.results}",
+      "icon": "trophy",
+      "collection": "resultados",
+      "columns": [
+        "fecha",
+        "juego",
+        "nombre",
+        "ganada",
+        "puntos"
+      ]
+    }
+  ],
+  "card": {
+    "kind": "count",
+    "collection": "resultados",
+    "label": "%{card}"
+  },
+  "roles": {
+    "jugador": {
+      "label": "%{roles.player}",
+      "description": "%{roles.player.hint}",
+      "icon": "gamepad-2",
+      "color": "amber",
+      "collections": {
+        "resultados": {
+          "read": "all"
+        }
+      },
+      "views": "*"
+    }
+  },
+  "rooms": {
+    "guests": true,
+    "games": [
+      {
+        "id": "holdem",
+        "name": "%{g.holdem}",
+        "description": "%{g.holdem.d}",
+        "icon": "spade",
+        "module": "reglas-holdem",
+        "include": [
+          "reglas-ronda"
+        ],
+        "minPlayers": 2,
+        "maxPlayers": 8,
+        "turnSeconds": [
+          60,
+          30,
+          120,
+          0
+        ],
+        "spectators": true,
+        "bots": {
+          "engine": 1,
+          "module": "rival-holdem",
+          "levels": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "seats": 6
+        }
+      },
+      {
+        "id": "corazones",
+        "name": "%{g.corazones}",
+        "description": "%{g.corazones.d}",
+        "icon": "heart",
+        "module": "reglas-corazones",
+        "include": [
+          "reglas-mesa52",
+          "reglas-bazas52"
+        ],
+        "minPlayers": 4,
+        "maxPlayers": 4,
+        "turnSeconds": [
+          60,
+          30,
+          120,
+          0
+        ],
+        "spectators": true,
+        "bots": {
+          "engine": 1,
+          "module": "rival-corazones",
+          "include": [
+            "rival-bazas52"
+          ],
+          "levels": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "seats": 4
+        }
+      },
+      {
+        "id": "picas",
+        "name": "%{g.picas}",
+        "description": "%{g.picas.d}",
+        "icon": "spade",
+        "module": "reglas-picas",
+        "include": [
+          "reglas-mesa52",
+          "reglas-bazas52"
+        ],
+        "minPlayers": 4,
+        "maxPlayers": 4,
+        "turnSeconds": [
+          60,
+          30,
+          120,
+          0
+        ],
+        "spectators": true,
+        "bots": {
+          "engine": 1,
+          "module": "rival-picas",
+          "include": [
+            "rival-bazas52"
+          ],
+          "levels": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "seats": 4
+        }
+      },
+      {
+        "id": "continental",
+        "name": "%{g.continental}",
+        "description": "%{g.continental.d}",
+        "icon": "layers",
+        "module": "reglas-continental",
+        "include": [
+          "reglas-ronda",
+          "contrato"
+        ],
+        "minPlayers": 2,
+        "maxPlayers": 6,
+        "turnSeconds": [
+          60,
+          30,
+          120,
+          0
+        ],
+        "spectators": true,
+        "bots": {
+          "engine": 1,
+          "module": "rival-continental",
+          "levels": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "seats": 4
+        }
+      },
+      {
+        "id": "gin",
+        "name": "%{g.gin}",
+        "description": "%{g.gin.d}",
+        "icon": "layers",
+        "module": "reglas-gin",
+        "include": [
+          "reglas-ronda"
+        ],
+        "minPlayers": 2,
+        "maxPlayers": 2,
+        "turnSeconds": [
+          60,
+          30,
+          120,
+          0
+        ],
+        "spectators": true,
+        "bots": {
+          "engine": 1,
+          "module": "rival-gin",
+          "levels": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "seats": 2
+        }
+      },
+      {
+        "id": "ocholoco",
+        "name": "%{g.ocholoco}",
+        "description": "%{g.ocholoco.d}",
+        "icon": "sparkles",
+        "module": "reglas-ocholoco",
+        "include": [
+          "reglas-mesa52"
+        ],
+        "minPlayers": 2,
+        "maxPlayers": 7,
+        "turnSeconds": [
+          60,
+          30,
+          120,
+          0
+        ],
+        "spectators": true,
+        "bots": {
+          "engine": 1,
+          "module": "rival-ocholoco",
+          "levels": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "seats": 4
+        }
+      },
+      {
+        "id": "mentiroso",
+        "name": "%{g.mentiroso}",
+        "description": "%{g.mentiroso.d}",
+        "icon": "venetian-mask",
+        "module": "reglas-mentiroso",
+        "include": [
+          "reglas-mesa52"
+        ],
+        "minPlayers": 3,
+        "maxPlayers": 8,
+        "turnSeconds": [
+          60,
+          30,
+          120,
+          0
+        ],
+        "spectators": true,
+        "bots": {
+          "engine": 1,
+          "module": "rival-mentiroso",
+          "levels": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "seats": 4
+        }
+      }
+    ],
+    "results": {
+      "collection": "resultados",
+      "fields": {
+        "game": "juego",
+        "person": "persona",
+        "name": "nombre",
+        "won": "ganada",
+        "drawn": "empate",
+        "score": "puntos",
+        "players": "jugadores",
+        "finishedAt": "fecha",
+        "room": "sala"
+      }
+    }
+  },
+  "agent": {
+    "description": "%{agent.description}",
+    "instructions": "Multiplayer games: holdem, corazones, picas, continental, gin, ocholoco, mentiroso. People play in live rooms that this assistant cannot see, join or change.\nresultados holds one record per person and finished game: juego (game id), persona, nombre, ganada, empate, puntos, jugadores, fecha, sala. The server writes it: never create, change or delete it.\nA defeat has ganada and empate both false. Matches with guests are not recorded, so never treat the list as every game played.\npuntos means something different in each game: never add or compare points across games.\nWhen you explain rules, follow the most common Spanish rules and say that the options of the table can change them.\nfecha is epoch milliseconds. Speak to the person in their local time and language.",
+    "skills": [
+      {
+        "id": "ranking",
+        "label": "%{agent.skill.ranking.label}",
+        "prompt": "%{agent.skill.ranking.prompt}",
+        "icon": "trophy"
+      },
+      {
+        "id": "rules",
+        "label": "%{agent.skill.rules.label}",
+        "prompt": "%{agent.skill.rules.prompt}",
+        "icon": "book-open"
+      },
+      {
+        "id": "mine",
+        "label": "%{agent.skill.mine.label}",
+        "prompt": "%{agent.skill.mine.prompt}",
+        "icon": "clock"
+      }
+    ],
+    "tools": "read"
+  },
+  "code": [
+    {
+      "id": "nucleo",
+      "name": "nucleo",
+      "file": "shared:juegos/nucleo.js",
+      "strings": [
+        "shared:juegos/i18n",
+        "shared:juegos/i18n-francesa"
+      ]
+    },
+    {
+      "id": "efectos",
+      "name": "efectos",
+      "file": "shared:juegos/efectos.js"
+    },
+    {
+      "id": "naipes",
+      "name": "naipes",
+      "file": "shared:juegos/naipes.js"
+    },
+    {
+      "id": "francesa",
+      "name": "francesa",
+      "file": "shared:juegos/francesa.js"
+    },
+    {
+      "id": "mesa-estilos",
+      "name": "mesa-estilos",
+      "file": "shared:juegos/mesa-estilos.js"
+    },
+    {
+      "id": "guia",
+      "name": "guia",
+      "file": "shared:juegos/guia.js",
+      "strings": "guia."
+    },
+    {
+      "id": "maquinas",
+      "name": "maquinas",
+      "file": "shared:juegos/maquinas.js"
+    },
+    {
+      "id": "mesa",
+      "name": "mesa",
+      "file": "shared:juegos/mesa.js"
+    },
+    {
+      "id": "juego-holdem",
+      "name": "juego-holdem",
+      "file": "code/juego-holdem.js"
+    },
+    {
+      "id": "guia-holdem",
+      "name": "guia-holdem",
+      "file": "code/guia-holdem.js"
+    },
+    {
+      "id": "reglas-ronda",
+      "name": "reglas-ronda",
+      "file": "code/reglas-ronda.js"
+    },
+    {
+      "id": "contrato",
+      "name": "contrato",
+      "file": "code/contrato.js"
+    },
+    {
+      "id": "ligar",
+      "name": "ligar",
+      "file": "code/ligar.js"
+    },
+    {
+      "id": "reglas-holdem",
+      "name": "reglas-holdem",
+      "file": "code/reglas-holdem.js"
+    },
+    {
+      "id": "rival-holdem",
+      "name": "rival-holdem",
+      "file": "code/rival-holdem.js"
+    },
+    {
+      "id": "juego-bazas52",
+      "name": "juego-bazas52",
+      "file": "code/juego-bazas52.js"
+    },
+    {
+      "id": "juego-corazones",
+      "name": "juego-corazones",
+      "file": "code/juego-corazones.js"
+    },
+    {
+      "id": "guia-corazones",
+      "name": "guia-corazones",
+      "file": "code/guia-corazones.js"
+    },
+    {
+      "id": "reglas-mesa52",
+      "name": "reglas-mesa52",
+      "file": "code/reglas-mesa52.js"
+    },
+    {
+      "id": "reglas-bazas52",
+      "name": "reglas-bazas52",
+      "file": "code/reglas-bazas52.js"
+    },
+    {
+      "id": "reglas-corazones",
+      "name": "reglas-corazones",
+      "file": "code/reglas-corazones.js"
+    },
+    {
+      "id": "rival-bazas52",
+      "name": "rival-bazas52",
+      "file": "code/rival-bazas52.js"
+    },
+    {
+      "id": "rival-corazones",
+      "name": "rival-corazones",
+      "file": "code/rival-corazones.js"
+    },
+    {
+      "id": "juego-picas",
+      "name": "juego-picas",
+      "file": "code/juego-picas.js"
+    },
+    {
+      "id": "guia-picas",
+      "name": "guia-picas",
+      "file": "code/guia-picas.js"
+    },
+    {
+      "id": "reglas-picas",
+      "name": "reglas-picas",
+      "file": "code/reglas-picas.js"
+    },
+    {
+      "id": "rival-picas",
+      "name": "rival-picas",
+      "file": "code/rival-picas.js"
+    },
+    {
+      "id": "juego-continental",
+      "name": "juego-continental",
+      "file": "code/juego-continental.js"
+    },
+    {
+      "id": "guia-continental",
+      "name": "guia-continental",
+      "file": "code/guia-continental.js"
+    },
+    {
+      "id": "reglas-continental",
+      "name": "reglas-continental",
+      "file": "code/reglas-continental.js"
+    },
+    {
+      "id": "rival-continental",
+      "name": "rival-continental",
+      "file": "code/rival-continental.js"
+    },
+    {
+      "id": "juego-gin",
+      "name": "juego-gin",
+      "file": "code/juego-gin.js"
+    },
+    {
+      "id": "guia-gin",
+      "name": "guia-gin",
+      "file": "code/guia-gin.js"
+    },
+    {
+      "id": "reglas-gin",
+      "name": "reglas-gin",
+      "file": "code/reglas-gin.js"
+    },
+    {
+      "id": "rival-gin",
+      "name": "rival-gin",
+      "file": "code/rival-gin.js"
+    },
+    {
+      "id": "juego-ocholoco",
+      "name": "juego-ocholoco",
+      "file": "code/juego-ocholoco.js"
+    },
+    {
+      "id": "guia-ocholoco",
+      "name": "guia-ocholoco",
+      "file": "code/guia-ocholoco.js"
+    },
+    {
+      "id": "reglas-ocholoco",
+      "name": "reglas-ocholoco",
+      "file": "code/reglas-ocholoco.js"
+    },
+    {
+      "id": "rival-ocholoco",
+      "name": "rival-ocholoco",
+      "file": "code/rival-ocholoco.js"
+    },
+    {
+      "id": "juego-mentiroso",
+      "name": "juego-mentiroso",
+      "file": "code/juego-mentiroso.js"
+    },
+    {
+      "id": "guia-mentiroso",
+      "name": "guia-mentiroso",
+      "file": "code/guia-mentiroso.js"
+    },
+    {
+      "id": "reglas-mentiroso",
+      "name": "reglas-mentiroso",
+      "file": "code/reglas-mentiroso.js"
+    },
+    {
+      "id": "rival-mentiroso",
+      "name": "rival-mentiroso",
+      "file": "code/rival-mentiroso.js"
+    },
+    {
+      "id": "inicio",
+      "name": "inicio",
+      "file": "code/inicio.js"
+    }
+  ]
+}

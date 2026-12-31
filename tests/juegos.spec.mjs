@@ -10,19 +10,19 @@ import { randomFrom, Table } from './harness/rules.mjs';
 
 const ESTRENO = 1700;
 
-function kit() {
+function kit(baraja = ['baraja', 'portadas-baraja'], textos = []) {
   const nodo = () => ({ style: {}, dataset: {}, append() {}, setAttribute() {} });
   const globals = {
     setTimeout,
     clearTimeout,
     encodeURIComponent,
     window: { matchMedia: () => ({ matches: false }), addEventListener() {}, innerWidth: 360, innerHeight: 640 },
-    document: { hidden: false, getElementById: () => null, createElement: nodo, head: { append() {} }, addEventListener() {} },
+    document: { hidden: false, documentElement: { toggleAttribute() {} }, querySelectorAll: () => [], getElementById: () => null, createElement: nodo, head: { append() {} }, addEventListener() {} },
     navigator: {},
     trebello: { prefs: {}, ui: {} },
   };
-  const contexto = loadShared(['juegos/nucleo.js', 'juegos/efectos.js', 'juegos/baraja.js', 'juegos/portadas-baraja.js', 'juegos/portadas-tablero.js', 'juegos/mesa-estilos.js', 'juegos/mesa.js'], { globals, strings: ['juegos/i18n'] });
-  return runInContext('({ Nucleo, Efectos, Baraja, Mesa, PortadasBaraja, PortadasTablero })', contexto);
+  const contexto = loadShared(['nucleo', 'efectos', 'naipes', ...baraja, 'portadas-tablero', 'mesa-estilos', 'mesa'].map((modulo) => `juegos/${modulo}.js`), { globals, strings: ['juegos/i18n', ...textos] });
+  return runInContext(`({ Nucleo, Efectos, Baraja, Mesa${baraja.includes('portadas-baraja') ? ', PortadasBaraja' : ''}, PortadasTablero })`, contexto);
 }
 
 const pausa = (ms) => new Promise((listo) => setTimeout(listo, ms));
@@ -110,6 +110,33 @@ test.describe('games kit', { tag: '@node' }, () => {
     expect(Baraja.nombre('e1')).not.toContain('b.');
     const cartas = [...'oceb'].flatMap((palo) => Array.from({ length: 12 }, (_nada, i) => `${palo}${i + 1}`)).concat('j1', 'j2');
     expect(new Set(cartas.map((carta) => Baraja.marcado(carta))).size).toBe(50);
+  });
+
+  test('the French deck reads card ids, two mixed decks included, and draws every card differently', () => {
+    const { Baraja: Francesa } = kit(['francesa'], ['juegos/i18n-francesa']);
+    const cartas = [...'phdt'].flatMap((palo) => Array.from({ length: 13 }, (_nada, i) => `${palo}${i + 1}`)).concat('j1', 'j2');
+    expect(cartas.map((carta) => Francesa.id(carta))).toEqual(cartas);
+    expect(new Set(cartas.map((carta) => Francesa.marcado(carta))).size).toBe(54);
+    expect(Francesa.id('p7b')).toBe('p7b');
+    expect(Francesa.marcado('p7b')).toBe(Francesa.marcado('p7'));
+    expect(['p1', 'h12b', 't10', 'd11'].map((carta) => Francesa.nombre(carta))).toEqual(['As de picas', 'Dama de corazones', '10 de tréboles', 'Jota de diamantes']);
+    for (const mala of ['', 'p14', 'p0', 'o7', 'j3', null, undefined]) expect(Francesa.leer(mala)).toBeNull();
+  });
+
+  test('four colours tell the four suits of the French deck apart and two colours come back', () => {
+    const { Baraja: Francesa } = kit(['francesa'], ['juegos/i18n-francesa']);
+    const deDos = Francesa.marcado('d7');
+    expect(new Set(Francesa.PALOS.map((palo) => Francesa.tintaDe(palo))).size).toBe(2);
+    Francesa.pintarDe(4);
+    expect(new Set(Francesa.PALOS.map((palo) => Francesa.tintaDe(palo))).size).toBe(4);
+    expect(Francesa.marcado('d7')).not.toBe(deDos);
+    Francesa.pintarDe(2);
+    expect(Francesa.marcado('d7')).toBe(deDos);
+  });
+
+  test('both decks offer the games the same way to draw and move cards', () => {
+    const { Baraja: Francesa } = kit(['francesa'], ['juegos/i18n-francesa']);
+    expect(Object.keys(Baraja).filter((metodo) => !(metodo in Francesa))).toEqual([]);
   });
 
   test('the hand fits in 350 px and leaves part of every card to tap', () => {

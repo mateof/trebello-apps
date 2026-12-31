@@ -1,0 +1,1474 @@
+cas 0
+¿Qué se comen en España con cada campanada de Nochevieja?|Uvas|Cerezas|Castañas|Aceitunas
+Que se come en España con cada badalada de fin de ano?|Uvas|Cereixas|Castañas|Olivas
+What do people in Spain eat with each stroke of midnight on New Year's Eve?|Grapes|Cherries|Chestnuts|Olives
+
+cas 0
+¿Cuántas uvas se comen en Nochevieja?|12|10|7|24
+Cantas uvas se comen en Fin de Ano?
+How many grapes do people in Spain eat at New Year?
+
+cas 0
+¿Quién trae regalos en España la noche del 5 de enero?|Los Reyes Magos|El Ratoncito Pérez|El hada madrina|El conejo de Pascua
+Quen trae agasallos en España a noite do 5 de xaneiro?|Os Reis Magos|O Rato Pérez|A fada madriña|O coello de Pascua
+Who brings presents in Spain on the night of 5 January?|The Three Wise Men|The Tooth Mouse|The Fairy Godmother|The Easter Bunny
+
+cas 0
+¿Quién deja una moneda cuando se te cae un diente en España?|El Ratoncito Pérez|El gato con botas|El lobo feroz|El pato Donald
+Quen deixa unha moeda cando che cae un dente?|O Rato Pérez|O gato con botas|O lobo feroz|O pato Donald
+Who leaves a coin for a lost tooth in Spain?|Pérez the Mouse|Puss in Boots|The Big Bad Wolf|The Easter Bunny
+
+cas 1
+¿Con qué se hace el gazpacho andaluz?|Con tomate|Con calabaza|Con lentejas|Con zanahoria
+Con que se fai o gazpacho andaluz?|Con tomate|Con cabaza|Con lentellas|Con cenoria
+What is the main ingredient of Andalusian gazpacho?|Tomato|Pumpkin|Lentils|Carrot
+
+cas 0
+¿Con qué dos ingredientes se hace siempre la tortilla española?|Huevo y patata|Pan y queso|Arroz y pollo|Harina y miel
+Con que dous ingredientes se fai sempre a tortilla española?|Ovo e pataca|Pan e queixo|Arroz e polo|Fariña e mel
+Which two ingredients are always in a Spanish omelette?|Eggs and potatoes|Bread and cheese|Rice and chicken|Flour and honey
+
+cas 1
+¿De qué comunidad es típica la paella?|De la Comunitat Valenciana|De Galicia|De Asturias|De Extremadura
+De que comunidade é típica a paella?|Da Comunitat Valenciana|De Galicia|De Asturias|De Estremadura
+Which Spanish region is paella from?|Valencia|Galicia|Asturias|Extremadura
+
+cas 1
+¿En qué ciudad se celebran las Fallas?|En Valencia|En Sevilla|En Bilbao|En Zaragoza
+En que cidade se celebran as Fallas?|En Valencia|En Sevilla|En Bilbao|En Zaragoza
+In which city is the Fallas festival held?|Valencia|Seville|Bilbao|Zaragoza
+
+cas 1
+¿En qué ciudad se corren los encierros de San Fermín?|En Pamplona|En Burgos|En Logroño|En Toledo
+En que cidade se corren os encerros de San Fermín?|En Pamplona|En Burgos|En Logroño|En Toledo
+In which city do the San Fermín bull runs take place?|Pamplona|Burgos|Logroño|Toledo
+
+cas 2
+¿Qué se lanzan en la fiesta de Buñol?|Tomates|Harina|Naranjas|Huevos
+Que se guinda na festa de Buñol?|Tomates|Fariña|Laranxas|Ovos
+What do people throw at the festival in Buñol?|Tomatoes|Flour|Oranges|Eggs
+
+cas 1
+¿Cuál es la montaña más alta de España?|El Teide|El Mulhacén|El Aneto|El Naranjo de Bulnes
+Cal é a montaña máis alta de España?|O Teide|O Mulhacén|O Aneto|O Naranjo de Bulnes
+What is the highest mountain in Spain?|Teide|Mulhacén|Aneto|Naranjo de Bulnes
+
+cas 2
+¿Cuál es la montaña más alta de la península ibérica?|El Mulhacén|El Teide|El Aneto|El Veleta
+Cal é a montaña máis alta da península ibérica?|O Mulhacén|O Teide|O Aneto|O Veleta
+What is the highest mountain on the Iberian Peninsula?|Mulhacén|Teide|Aneto|Veleta
+
+cas 1
+¿Cuál es el río más largo que discurre solo por España?|El Ebro|El Tajo|El Duero|El Miño
+Cal é o río máis longo que discorre só por España?|O Ebro|O Texo|O Douro|O Miño
+What is the longest river that flows only through Spain?|The Ebro|The Tagus|The Douro|The Minho
+
+cas 2
+¿Qué río pasa por Sevilla?|El Guadalquivir|El Guadiana|El Ebro|El Tajo
+Que río pasa por Sevilla?|O Guadalquivir|O Guadiana|O Ebro|O Texo
+Which river flows through Seville?|The Guadalquivir|The Guadiana|The Ebro|The Tagus
+
+cas 2
+¿Qué río pasa por Zaragoza?|El Ebro|El Duero|El Júcar|El Segura
+Que río pasa por Zaragoza?|O Ebro|O Douro|O Júcar|O Segura
+Which river flows through Zaragoza?|The Ebro|The Douro|The Júcar|The Segura
+
+cas 2
+¿Cuántas comunidades autónomas tiene España?|17|15|19|50
+Cantas comunidades autónomas ten España?
+How many autonomous communities does Spain have?
+
+cas 2
+¿Cuántas provincias tiene España?|50|17|48|52
+Cantas provincias ten España?
+How many provinces does Spain have?
+
+cas 3
+¿En qué año se aprobó la Constitución española actual?|1978|1931|1975|1986
+En que ano se aprobou a Constitución española actual?
+In which year was Spain's current constitution approved?
+
+cas 3
+¿En qué año entró España en la Comunidad Económica Europea?|1986|1975|1992|1999
+En que ano entrou España na Comunidade Económica Europea?
+In which year did Spain join the European Economic Community?
+
+cas 2
+¿En qué ciudad fue la Exposición Universal de 1992?|En Sevilla|En Barcelona|En Madrid|En Valencia
+En que cidade foi a Exposición Universal de 1992?|En Sevilla|En Barcelona|En Madrid|En Valencia
+Which Spanish city hosted the 1992 Universal Exposition?|Seville|Barcelona|Madrid|Valencia
+
+cas 1
+¿Qué arquitecto diseñó la Sagrada Familia?|Antoni Gaudí|Santiago Calatrava|Rafael Moneo|Le Corbusier
+Que arquitecto deseñou a Sagrada Familia?
+Which architect designed the Sagrada Família?
+
+cas 2
+¿En qué ciudad está la Mezquita con arcos rojos y blancos?|En Córdoba|En Granada|En Málaga|En Toledo
+En que cidade está a Mesquita con arcos vermellos e brancos?|En Córdoba|En Granada|En Málaga|En Toledo
+In which Spanish city is the mosque with red and white arches?|Córdoba|Granada|Málaga|Toledo
+
+cas 1
+¿En qué ciudad está el acueducto romano más famoso de España?|En Segovia|En Cádiz|En Oviedo|En Murcia
+En que cidade está o acueduto romano máis famoso de España?|En Segovia|En Cádiz|En Oviedo|En Murcia
+Which city has Spain's most famous Roman aqueduct?|Segovia|Cádiz|Oviedo|Murcia
+
+cas 2
+¿En qué comunidad está la cueva de Altamira?|En Cantabria|En Asturias|En Navarra|En Aragón
+En que comunidade está a cova de Altamira?|En Cantabria|En Asturias|En Navarra|En Aragón
+In which Spanish region is the Altamira cave?|Cantabria|Asturias|Navarre|Aragon
+
+cas 2
+¿En qué ciudad están las Casas Colgadas?|En Cuenca|En Ronda|En Ávila|En Soria
+En que cidade están as Casas Colgadas?|En Cuenca|En Ronda|En Ávila|En Soria
+Which Spanish city is known for its Hanging Houses?|Cuenca|Ronda|Ávila|Soria
+
+cas 2
+¿Qué ciudad española conserva entera su muralla medieval?|Ávila|Madrid|Bilbao|Málaga
+Que cidade española conserva enteira a súa muralla medieval?|Ávila|Madrid|Bilbao|Málaga
+Which Spanish city still has its complete medieval wall?|Ávila|Madrid|Bilbao|Málaga
+
+cas 1
+¿A qué archipiélago pertenece Tenerife?|A las Canarias|A las Baleares|A las Cíes|A las Azores
+A que arquipélago pertence Tenerife?|Ás Canarias|Ás Baleares|Ás Cíes|Ás Azores
+Which group of islands does Tenerife belong to?|The Canaries|The Balearics|The Cíes|The Azores
+
+cas 1
+¿Cuál de estas islas está en las Baleares?|Menorca|La Palma|Lanzarote|La Gomera
+Cal destas illas está nas Baleares?|Menorca|La Palma|Lanzarote|La Gomera
+Which of these islands is in the Balearics?|Menorca|La Palma|Lanzarote|La Gomera
+
+cas 2
+¿Cuál es la isla más grande de España?|Mallorca|Tenerife|Fuerteventura|Ibiza
+Cal é a illa máis grande de España?|Mallorca|Tenerife|Fuerteventura|Ibiza
+What is Spain's largest island?|Majorca|Tenerife|Fuerteventura|Ibiza
+
+cas 2
+¿Qué es un «silbo gomero»?|Un lenguaje silbado|Un queso|Un baile|Un viento
+Que é o «silbo gomero»?|Unha linguaxe asubiada|Un queixo|Un baile|Un vento
+What is the “silbo gomero” of La Gomera?|A whistled language|A cheese|A dance|A wind
+
+cas 2
+¿De dónde es típica la fabada?|De Asturias|De Murcia|De Andalucía|De Canarias
+De onde é típica a fabada?|De Asturias|De Murcia|De Andalucía|De Canarias
+Which Spanish region is the bean stew fabada from?|Asturias|Murcia|Andalusia|The Canary Islands
+
+cas 2
+¿De qué isla es típica la ensaimada?|De Mallorca|De Tenerife|De Lanzarote|De La Palma
+De que illa é típica a ensaimada?|De Mallorca|De Tenerife|De Lanzarote|De La Palma
+Which island is the pastry called ensaimada from?|Majorca|Tenerife|Lanzarote|La Palma
+
+cas 1
+¿Qué instrumento acompaña casi siempre al flamenco?|La guitarra|El violín|La gaita|El piano
+Que instrumento acompaña case sempre o flamenco?|A guitarra|O violín|A gaita|O piano
+Which instrument usually accompanies flamenco?|The guitar|The violin|The bagpipes|The piano
+
+cas 3
+¿Qué rey mandó construir el monasterio de El Escorial?|Felipe II|Carlos III|Alfonso X|Fernando VII
+Que rei mandou construír o mosteiro do Escorial?|Filipe II|Carlos III|Afonso X|Fernando VII
+Which king had the monastery of El Escorial built?|Philip II|Charles III|Alfonso X|Ferdinand VII
+
+cas 3
+¿Qué rey tenía el apodo de «el Sabio»?|Alfonso X|Felipe II|Carlos I|Pedro I
+Que rei tiña o alcume de «o Sabio»?|Afonso X|Filipe II|Carlos I|Pedro I
+Which Castilian king was known as “the Wise”?|Alfonso X|Philip II|Charles I|Peter I
+
+cas 1
+¿Quiénes eran los Reyes Católicos?|Isabel y Fernando|Carlos e Isabel|Felipe y María|Juana y Felipe
+Quen eran os Reis Católicos?|Isabel e Fernando|Carlos e Isabel|Filipe e María|Xoana e Filipe
+Who were Spain's Catholic Monarchs?|Isabella and Ferdinand|Charles and Isabella|Philip and Mary|Joanna and Philip
+
+cas 1
+¿Cómo se llamaba el caballo de don Quijote?|Rocinante|Babieca|Pegaso|Bucéfalo
+Como se chamaba o cabalo de don Quixote?|Rocinante|Babieca|Pegaso|Bucéfalo
+What was the name of Don Quixote's horse?|Rocinante|Babieca|Pegasus|Bucephalus
+
+cas 1
+¿Quién era el escudero de don Quijote?|Sancho Panza|El Lazarillo|El Cid|Juan Tenorio
+Quen era o escudeiro de don Quixote?|Sancho Panza|O Lazarillo|O Cid|Xoán Tenorio
+Who was Don Quixote's squire?|Sancho Panza|Lazarillo|El Cid|Don Juan
+
+cas 2
+¿Cómo se llamaba el caballo del Cid?|Babieca|Rocinante|Tornado|Platero
+Como se chamaba o cabalo do Cid?
+What was the name of El Cid's horse?
+
+cas 1
+¿Con qué confundió don Quijote los molinos de viento?|Con gigantes|Con dragones|Con castillos|Con árboles
+Con que confundiu don Quixote os muíños de vento?|Con xigantes|Con dragóns|Con castelos|Con árbores
+What did Don Quixote think the windmills were?|Giants|Dragons|Castles|Trees
+
+cas 0
+¿De qué colores es la bandera de España?|Roja y amarilla|Azul y blanca|Verde y roja|Blanca y negra
+De que cores é a bandeira de España?|Vermella e amarela|Azul e branca|Verde e vermella|Branca e negra
+What colours are the stripes on the Spanish flag?|Red and yellow|Blue and white|Green and red|Black and white
+
+cas 0
+¿Cuál es la capital de España?|Madrid|Barcelona|Sevilla|Valencia
+Cal é a capital de España?|Madrid|Barcelona|Sevilla|Valencia
+What is the capital of Spain?|Madrid|Barcelona|Seville|Valencia
+
+cas 2
+¿Qué día es la fiesta nacional de España?|El 12 de octubre|El 6 de diciembre|El 2 de mayo|El 25 de julio
+Que día é a festa nacional de España?|O 12 de outubro|O 6 de decembro|O 2 de maio|O 25 de xullo
+On which date is Spain's national day?|12 October|6 December|2 May|25 July
+
+cas 1
+¿Cuál es la capital de Galicia?|Santiago de Compostela|A Coruña|Vigo|Lugo
+Cal é a capital de Galicia?
+What is the capital of Galicia?
+
+cas 0
+¿Cuántas provincias tiene Galicia?|4|3|5|8
+Cantas provincias ten Galicia?
+How many provinces does Galicia have?
+
+cas 1
+¿Qué día se celebra el Día de Galicia?|El 25 de julio|El 17 de mayo|El 12 de octubre|El 1 de noviembre
+Que día se celebra o Día de Galicia?|O 25 de xullo|O 17 de maio|O 12 de outubro|O 1 de novembro
+On which date is the Day of Galicia?|25 July|17 May|12 October|1 November
+
+cas 1
+¿Qué día se celebran las Letras Gallegas?|El 17 de mayo|El 25 de julio|El 23 de abril|El 24 de junio
+Que día se celebran as Letras Galegas?|O 17 de maio|O 25 de xullo|O 23 de abril|O 24 de xuño
+On which date is Galician Literature Day?|17 May|25 July|23 April|24 June
+
+cas 2
+¿A quién se dedicó el primer Día de las Letras Gallegas, en 1963?|A Rosalía de Castro|A Castelao|A Curros Enríquez|A Emilia Pardo Bazán
+A quen se lle dedicou o primeiro Día das Letras Galegas, en 1963?|A Rosalía de Castro|A Castelao|A Curros Enríquez|A Emilia Pardo Bazán
+Who was honoured on the first Galician Literature Day, in 1963?|Rosalía de Castro|Castelao|Curros Enríquez|Emilia Pardo Bazán
+
+cas 1
+¿Cómo se llama la torre romana de A Coruña que es un faro?|Torre de Hércules|Torre del Oro|Torre de Breogán|Torre de Belém
+Como se chama a torre romana da Coruña que é un faro?|Torre de Hércules|Torre do Ouro|Torre de Breogán|Torre de Belém
+What is the Roman lighthouse in A Coruña called?|Tower of Hercules|Torre del Oro|Tower of Breogán|Belém Tower
+
+cas 1
+¿Qué ciudad gallega está rodeada por una muralla romana completa?|Lugo|Vigo|Ferrol|Ourense
+Que cidade galega está arrodeada por unha muralla romana completa?
+Which Galician city is surrounded by a complete Roman wall?
+
+cas 2
+¿Qué ciudad gallega es famosa por sus aguas termales?|Ourense|A Coruña|Ferrol|Pontevedra
+Que cidade galega é famosa polas súas augas termais?
+Which Galician city is famous for its hot springs?
+
+cas 1
+¿Qué fruto se asa en las fiestas del magosto?|La castaña|La nuez|La bellota|La avellana
+Que froito se asa nas festas do magosto?|A castaña|A noz|A landra|A abelá
+What is roasted at the Galician magosto festivals?|Chestnuts|Walnuts|Acorns|Hazelnuts
+
+cas 1
+¿Cuál es el río más largo de Galicia?|El Miño|El Sil|El Ulla|El Tambre
+Cal é o río máis longo de Galicia?|O Miño|O Sil|O Ulla|O Tambre
+What is the longest river in Galicia?|The Minho|The Sil|The Ulla|The Tambre
+
+cas 2
+¿Con qué país hace frontera el Miño en su último tramo?|Con Portugal|Con Francia|Con Andorra|Con Marruecos
+Con que país fai fronteira o Miño no seu último treito?|Con Portugal|Con Francia|Con Andorra|Con Marrocos
+The last stretch of the River Minho is a border with which country?|Portugal|France|Andorra|Morocco
+
+cas 1
+¿Qué crustáceo se arranca de las rocas en la Costa da Morte?|El percebe|El camarón|El bogavante|La cigala
+Que crustáceo se arrinca das rochas na Costa da Morte?|O percebe|O camarón|O lumbrigante|A cigala
+Which shellfish is pulled off the rocks on the Costa da Morte?|Goose barnacles|Shrimps|Lobsters|Prawns
+
+cas 0
+¿Qué animal se come «á feira», con aceite y pimentón?|El pulpo|El cerdo|La sardina|El pollo
+Que animal se come «á feira», con aceite e pemento?|O polbo|O porco|A sardiña|O polo
+Which animal is eaten “á feira”, with oil and paprika, in Galicia?|Octopus|Pig|Sardines|Chicken
+
+cas 1
+¿Con qué se hace la tarta de Santiago?|Con almendra|Con chocolate|Con manzana|Con limón
+Con que se fai a torta de Santiago?|Con améndoa|Con chocolate|Con mazá|Con limón
+What is the main ingredient of a Santiago cake?|Almonds|Chocolate|Apples|Lemons
+
+cas 1
+¿Qué pimientos «unos pican y otros no»?|Los de Padrón|Los del Piquillo|Los de Gernika|Los de Espelette
+Que pementos «uns pican e outros non»?|Os de Padrón|Os do Piquillo|Os de Gernika|Os de Espelette
+Which Spanish peppers are said to be “some hot, some not”?|Padrón|Piquillo|Gernika|Espelette
+
+cas 1
+¿Qué instrumento es típico de la música gallega?|La gaita|El saxofón|El arpa|El banjo
+Que instrumento é típico da música galega?|A gaita|O saxofón|A harmónica|O banjo
+Which instrument is typical of Galician music?|The bagpipes|The saxophone|The harmonica|The banjo
+
+cas 1
+¿A dónde lleva el Camino de Santiago?|A la catedral de Santiago|A la Sagrada Familia|A la Alhambra|A la catedral de Burgos
+A onde leva o Camiño de Santiago?|Á catedral de Santiago|Á Sagrada Familia|Á Alhambra|Á catedral de Burgos
+Where does the Camino de Santiago end?|Santiago Cathedral|The Sagrada Família|The Alhambra|Burgos Cathedral
+
+cas 1
+¿Qué símbolo llevan los peregrinos del Camino de Santiago?|Una concha de vieira|Una estrella de mar|Una pluma de águila|Una hoja de roble
+Que símbolo levan os peregrinos do Camiño de Santiago?|Unha cuncha de vieira|Unha estrela de mar|Unha pluma de aguia|Unha folla de carballo
+What symbol do pilgrims on the Camino de Santiago carry?|A scallop shell|A starfish|An eagle feather|An oak leaf
+
+cas 2
+¿Cómo se llama el incensario gigante de la catedral de Santiago?|Botafumeiro|Berenguela|Pórtico|Obradoiro
+Como se chama o incensario xigante da catedral de Santiago?
+What is the giant incense burner in Santiago Cathedral called?
+
+cas 3
+¿Quién esculpió el Pórtico de la Gloria?|El maestro Mateo|Gregorio Fernández|El maestro Esteban|Alonso Berruguete
+Quen esculpiu o Pórtico da Gloria?|O mestre Mateo|Gregorio Fernández|O mestre Estevo|Alonso Berruguete
+Who carved the Pórtico da Gloria?|Master Mateo|Gregorio Fernández|Master Esteban|Alonso Berruguete
+
+cas 2
+¿Frente a qué ciudad están las islas Cíes?|Frente a Vigo|Frente a Ferrol|Frente a A Coruña|Frente a Ribadeo
+Fronte a que cidade están as illas Cíes?|Fronte a Vigo|Fronte a Ferrol|Fronte á Coruña|Fronte a Ribadeo
+The Cíes Islands lie off which city?|Vigo|Ferrol|A Coruña|Ribadeo
+
+cas 2
+¿En qué provincia está la playa de As Catedrais?|En Lugo|En A Coruña|En Pontevedra|En Asturias
+En que provincia está a praia das Catedrais?|En Lugo|Na Coruña|En Pontevedra|En Asturias
+In which province is As Catedrais beach?|Lugo|A Coruña|Pontevedra|Asturias
+
+cas 2
+¿Qué cabo gallego creían los romanos que era el fin del mundo?|Fisterra|Ortegal|Estaca de Bares|Vilán
+Que cabo galego crían os romanos que era a fin do mundo?
+Which Galician cape did the Romans think was the end of the world?
+
+cas 2
+¿Qué autor gallego escribió y dibujó «Cousas da vida»?|Castelao|Celso Emilio Ferreiro|Manuel Rivas|Eduardo Pondal
+Que autor galego escribiu e debuxou «Cousas da vida»?
+Which Galician author wrote and drew “Cousas da vida”?
+
+cas 3
+¿Quién escribió la letra del himno gallego?|Eduardo Pondal|Rosalía de Castro|Curros Enríquez|Ramón Cabanillas
+Quen escribiu a letra do himno galego?
+Who wrote the words of the Galician anthem?
+
+cas 3
+¿Quién escribió «Los pazos de Ulloa»?|Emilia Pardo Bazán|Rosalía de Castro|Concepción Arenal|Carmen Laforet
+Quen escribiu «Los pazos de Ulloa»?
+Who wrote the novel “Los pazos de Ulloa”?
+
+cas 1
+¿Cómo se llama a las brujas en Galicia?|Meigas|Mouras|Lavandeiras|Xanas
+Que nome lles dan en Galicia ás mulleres con poderes máxicos?|Meigas|Fadas|Sereas|Ninfas
+What are witches called in Galicia?|Meigas|Mouras|Lavandeiras|Xanas
+
+cas 2
+¿Qué es un hórreo?|Un granero sobre pilares|Un molino de agua|Un horno de pan|Un puente de piedra
+Que é un hórreo?|Un celeiro sobre pés|Un muíño de auga|Un forno de pan|Unha ponte de pedra
+What is an hórreo?|A granary on pillars|A water mill|A bread oven|A stone bridge
+
+cas 2
+¿Qué personajes del carnaval de Verín llevan cencerros?|Los cigarróns|Los peliqueiros|Las pantallas|Los boteiros
+Que personaxes do Entroido de Verín levan chocas?|Os cigarróns|Os peliqueiros|As pantallas|Os boteiros
+Which carnival characters from Verín wear cowbells?|Cigarróns|Peliqueiros|Pantallas|Boteiros
+
+cas 2
+¿Cómo se llama el carnaval en gallego?|Entroido|Magosto|Samaín|Romaría
+Como se chama tamén o carnaval en Galicia?|Entroido|Magosto|Samaín|Romaría
+What is carnival called in Galician?|Entroido|Magosto|Samaín|Romaría
+
+cas 1
+¿Qué mar baña la costa de Asturias?|El Cantábrico|El Mediterráneo|El Báltico|El de Alborán
+Que mar baña a costa de Asturias?|O Cantábrico|O Mediterráneo|O Báltico|O de Alborán
+Which sea lies off the coast of Asturias?|The Cantabrian Sea|The Mediterranean|The Baltic|The Alboran Sea
+
+cas 1
+¿Qué se bebe en Asturias escanciando desde lo alto?|Sidra|Horchata|Vino tinto|Leche merengada
+Que se bebe en Asturias botándoa desde o alto?|Sidra|Horchata|Cervexa|Leite
+Which drink is poured from a height in Asturias?|Cider|Horchata|Red wine|Beer
+
+cas 1
+¿Con qué se hace la horchata valenciana?|Con chufas|Con almendras|Con arroz|Con avena
+Con que se fai a horchata valenciana?|Con chufas|Con améndoas|Con arroz|Con avea
+What is Valencian horchata made from?|Tiger nuts|Almonds|Rice|Oats
+
+cas 2
+¿Qué ciudad celebra la Tamborrada el 20 de enero?|San Sebastián|Santander|Gijón|Huelva
+Que cidade celebra a Tamborrada o 20 de xaneiro?|San Sebastián|Santander|Xixón|Huelva
+Which city holds the Tamborrada on 20 January?|San Sebastián|Santander|Gijón|Huelva
+
+cas 1
+¿Qué se regala con un libro el día de Sant Jordi?|Una rosa|Una vela|Un reloj|Una naranja
+Que se regala cun libro o día de Sant Jordi?|Unha rosa|Unha candea|Un reloxo|Unha laranxa
+What is given along with a book on Saint George's Day in Catalonia?|A rose|A candle|A watch|An orange
+
+cas 2
+¿Qué famoso museo de arte de Madrid se abrió en 1819?|El Prado|El Reina Sofía|El Thyssen|El Sorolla
+Que famoso museo de arte de Madrid abriu en 1819?|O Prado|O Raíña Sofía|O Thyssen|O Sorolla
+Which famous Madrid art museum opened in 1819?|The Prado|The Reina Sofía|The Thyssen|The Sorolla
+
+cas 2
+¿Qué animal protegido vive en Doñana y tiene pinceles en las orejas?|El lince ibérico|El oso pardo|El lobo ibérico|El gato montés
+Que animal protexido vive en Doñana e ten pinceis nas orellas?|O lince ibérico|O oso pardo|O lobo ibérico|O gato montés
+Which protected animal with tufted ears lives in Doñana?|The Iberian lynx|The brown bear|The Iberian wolf|The wildcat
+
+cas 3
+¿Qué científica gallega fue pionera en el estudio del plancton marino?|Ángeles Alvariño|Margarita Salas|María Moliner|Clara Campoamor
+Que científica galega foi unha pioneira no estudo do plancto mariño?|Ángeles Alvariño|Margarita Salas|María Moliner|Clara Campoamor
+Which Galician scientist was a pioneer in the study of marine plankton?|Ángeles Alvariño|Margarita Salas|María Moliner|Clara Campoamor
+
+cas 2
+¿Quién defendió en 1931 el voto de las mujeres en España?|Clara Campoamor|María Moliner|Emilia Pardo Bazán|Isabel II
+Quen defendeu en 1931 o voto das mulleres en España?|Clara Campoamor|María Moliner|Emilia Pardo Bazán|Sabela II
+Who championed votes for women in Spain in 1931?|Clara Campoamor|María Moliner|Emilia Pardo Bazán|Isabella II
+
+cas 3
+¿Quién ganó el Nobel de Medicina en 1906 por estudiar las neuronas?|Santiago Ramón y Cajal|Severo Ochoa|Gregorio Marañón|Isaac Peral
+Quen gañou o Nobel de Medicina en 1906 por estudar as neuronas?
+Which Spaniard won the 1906 Nobel Prize in Medicine for work on neurons?
+
+cas 3
+¿Quién inventó el autogiro, antecesor del helicóptero?|Juan de la Cierva|Isaac Peral|Leonardo Torres Quevedo|Narcís Monturiol
+Quen inventou o autoxiro, antecesor do helicóptero?
+Who invented the autogyro, a forerunner of the helicopter?
+
+cas 2
+¿Quién diseñó un submarino eléctrico botado en Cádiz en 1888?|Isaac Peral|Juan de la Cierva|Severo Ochoa|Blas de Lezo
+Quen deseñou un submarino eléctrico botado en Cádiz en 1888?
+Who designed an electric submarine launched in Cádiz in 1888?
+
+cas 1
+¿Cuántos kilómetros mide aproximadamente la península de este a oeste?|Unos 1000|Unos 100|Unos 5000|Unos 20 000
+Cantos quilómetros mide aproximadamente a península de leste a oeste?|Uns 1000|Uns 100|Uns 5000|Uns 20 000
+About how many kilometres wide is the Iberian Peninsula?|About 1,000|About 100|About 5,000|About 20,000
+
+dia 0
+¿Qué color sale al mezclar azul y amarillo?|Verde|Naranja|Morado|Marrón
+Que cor sae ao mesturar azul e amarelo?|Verde|Laranxa|Morado|Marrón
+What colour do you get by mixing blue and yellow?|Green|Orange|Purple|Brown
+
+dia 0
+¿Qué color sale al mezclar rojo y amarillo?|Naranja|Verde|Morado|Gris
+Que cor sae ao mesturar vermello e amarelo?|Laranxa|Verde|Morado|Gris
+What colour do you get by mixing red and yellow?|Orange|Green|Purple|Grey
+
+dia 0
+¿Qué color sale al mezclar rojo y blanco?|Rosa|Verde|Naranja|Azul
+Que cor sae ao mesturar vermello e branco?|Rosa|Verde|Laranxa|Azul
+What colour do you get by mixing red and white?|Pink|Green|Orange|Blue
+
+dia 0
+¿Cuántos días tiene una semana?|7|5|10|12
+Cantos días ten unha semana?
+How many days are in a week?
+
+dia 0
+¿Cuántos meses tiene un año?|12|10|7|24
+Cantos meses ten un ano?
+How many months are in a year?
+
+dia 0
+¿Qué día va después del jueves?|El viernes|El miércoles|El sábado|El lunes
+Que día vai despois do xoves?|O venres|O mércores|O sábado|O luns
+Which day comes after Thursday?|Friday|Wednesday|Saturday|Monday
+
+dia 0
+¿Cuántos minutos tiene una hora?|60|30|100|24
+Cantos minutos ten unha hora?
+How many minutes are in an hour?
+
+dia 0
+¿Cuántas horas tiene un día?|24|12|60|10
+Cantas horas ten un día?
+How many hours are in a day?
+
+dia 0
+¿Qué mes va después de marzo?|Abril|Febrero|Mayo|Enero
+Que mes vai despois de marzo?|Abril|Febreiro|Maio|Xaneiro
+Which month comes after March?|April|February|May|January
+
+dia 0
+En España, ¿en qué estación del año hace más calor?|En verano|En invierno|En otoño|En primavera
+En España, en que estación do ano fai máis calor?|No verán|No inverno|No outono|Na primavera
+Which season is the hottest in Spain?|Summer|Winter|Autumn|Spring
+
+dia 0
+¿En qué estación se les caen las hojas a muchos árboles?|En otoño|En primavera|En verano|En ninguna
+En que estación lles caen as follas a moitas árbores?|No outono|Na primavera|No verán|En ningunha
+In which season do many trees lose their leaves?|Autumn|Spring|Summer|None
+
+dia 0
+¿De qué color tiene que estar el semáforo para poder cruzar?|Verde|Rojo|Amarillo|Azul
+De que cor ten que estar o semáforo para poder cruzar?|Verde|Vermello|Amarelo|Azul
+What colour must the light be before you cross the road?|Green|Red|Amber|Blue
+
+dia 0
+¿Con qué se hace el queso?|Con leche|Con huevos|Con harina|Con miel
+Con que se fai o queixo?|Con leite|Con ovos|Con fariña|Con mel
+What is cheese made from?|Milk|Eggs|Flour|Honey
+
+dia 0
+¿Con qué se hace el pan?|Con harina|Con miel|Con queso|Con chocolate
+Con que se fai o pan?|Con fariña|Con mel|Con queixo|Con chocolate
+What is bread mainly made from?|Flour|Honey|Cheese|Chocolate
+
+dia 0
+¿De qué fruta salen las pasas?|De la uva|Del plátano|De la sandía|Del limón
+De que froita saen as pasas?|Da uva|Do plátano|Da sandía|Do limón
+Which fruit are raisins made from?|Grapes|Bananas|Watermelons|Lemons
+
+dia 0
+¿Qué fruta es amarilla y se pela con la mano?|El plátano|La fresa|La sandía|La uva
+Que froita é amarela e se pela coa man?|O plátano|O amorodo|A sandía|A uva
+Which fruit is yellow and easy to peel by hand?|The banana|The strawberry|The watermelon|The grape
+
+dia 0
+¿Qué usamos para ver la hora?|Un reloj|Una regla|Un termómetro|Una brújula
+Que usamos para ver a hora?|Un reloxo|Unha regra|Un termómetro|Un compás
+What do we use to tell the time?|A clock|A ruler|A thermometer|A compass
+
+dia 0
+¿Para qué sirve un termómetro?|Para medir la temperatura|Para medir el peso|Para ver las estrellas|Para cortar papel
+Para que serve un termómetro?|Para medir a temperatura|Para medir o peso|Para ver as estrelas|Para cortar papel
+What does a thermometer measure?|Temperature|Weight|Length|Time
+
+dia 0
+¿Cuántas ruedas tiene un triciclo?|3|2|4|6
+Cantas rodas ten un triciclo?
+How many wheels does a tricycle have?
+
+dia 0
+¿Cuántas ruedas tiene una bicicleta?|2|1|3|4
+Cantas rodas ten unha bicicleta?
+How many wheels does a bicycle have?
+
+dia 0
+¿Cuántos colores se dice que tiene el arcoíris?|7|5|10|12
+Cantas cores se di que ten o arco da vella?
+How many colours is a rainbow said to have?
+
+dia 0
+¿Quién apaga los incendios?|Los bomberos|Los carteros|Los panaderos|Los pintores
+Quen apaga os incendios?|Os bombeiros|Os carteiros|Os panadeiros|Os pintores
+Who puts out fires?|Firefighters|Postal workers|Bakers|Painters
+
+dia 0
+¿Quién cura a los animales?|El veterinario|El dentista|El arquitecto|El piloto
+Quen cura os animais?|O veterinario|O dentista|O arquitecto|O piloto
+Who looks after sick animals?|A vet|A dentist|An architect|A pilot
+
+dia 0
+¿Dónde se guardan los helados para que no se derritan?|En el congelador|En el horno|En el armario|En la lavadora
+Onde se gardan os xeados para que non se derretan?|No conxelador|No forno|No armario|Na lavadora
+Where do you keep ice cream so it does not melt?|In the freezer|In the oven|In the wardrobe|In the washing machine
+
+dia 0
+¿Cuánto es 5 + 3?|8|7|9|6
+Canto é 5 + 3?
+What is 5 + 3?
+
+dia 0
+¿Cuánto es 10 − 4?|6|5|7|4
+Canto é 10 − 4?
+What is 10 − 4?
+
+dia 0
+¿Cuánto es 3 × 4?|12|7|9|14
+Canto é 3 × 4?
+What is 3 × 4?
+
+dia 0
+¿Cuál es el doble de 6?|12|8|10|16
+Cal é o dobre de 6?
+What is double 6?
+
+dia 0
+¿Cuántos lados tiene un triángulo?|3|4|5|6
+Cantos lados ten un triángulo?
+How many sides does a triangle have?
+
+dia 0
+¿Cuántas cosas hay en una docena?|12|6|10|20
+Cantas cousas hai nunha ducia?
+How many things are in a dozen?
+
+dia 0
+¿Qué hay que ponerse en el coche antes de arrancar?|El cinturón|El casco|El bañador|El paraguas
+Que hai que poñer no coche antes de arrancar?|O cinto|O casco|O bañador|O paraugas
+What must you put on in a car before it sets off?|A seat belt|A helmet|A swimsuit|Goggles
+
+dia 1
+¿Cuántos días tiene un año bisiesto?|366|365|364|360
+Cantos días ten un ano bisesto?
+How many days are in a leap year?
+
+dia 1
+¿Cuántos años son un siglo?|100|10|50|1000
+Cantos anos son un século?
+How many years are in a century?
+
+dia 1
+¿Cuántos gramos son un kilo?|1000|100|10|500
+Cantos gramos son un quilo?
+How many grams are in a kilogram?
+
+dia 1
+¿A cuántos grados Celsius hierve el agua al nivel del mar?|A 100|A 50|A 80|A 150
+A cantos graos Celsius ferve a auga ao nivel do mar?|A 100|A 50|A 80|A 150
+At how many degrees Celsius does water boil at sea level?|100|50|80|150
+
+dia 1
+¿Cuántas cartas tiene una baraja francesa sin comodines?|52|40|48|54
+Cantas cartas ten unha baralla francesa sen comodíns?
+How many cards are in a standard deck without jokers?
+
+dia 1
+¿Cuáles son los palos de la baraja española?|Oros, copas, espadas y bastos|Picas, corazones, rombos y tréboles|Soles, lunas, copas y picas|Oros, picas, copas y rombos
+Cales son os paus da baralla española?|Ouros, copas, espadas e bastos|Picas, corazóns, rombos e trevos|Soles, lúas, copas e picas|Ouros, picas, copas e rombos
+What are the suits of a Spanish deck?|Coins, cups, swords and clubs|Spades, hearts, diamonds and clubs|Suns, moons, cups and spades|Coins, spades, cups and hearts
+
+dia 1
+¿Cuántas casillas tiene un tablero de ajedrez?|64|32|81|100
+Cantas casas ten un taboleiro de xadrez?
+How many squares are on a chessboard?
+
+dia 1
+En ajedrez, ¿qué pieza se mueve en forma de L?|El caballo|El alfil|La torre|La dama
+En xadrez, que peza se move en forma de L?|O cabalo|O alfil|A torre|A dama
+In chess, which piece moves in an L shape?|The knight|The bishop|The rook|The queen
+
+dia 1
+¿Cuánto suman las caras opuestas de un dado?|7|6|8|9
+Canto suman as caras opostas dun dado?
+What do opposite faces of a die add up to?
+
+dia 1
+¿De qué país es típico el sushi?|De Japón|De Tailandia|De México|De Grecia
+De que país é típico o sushi?|Do Xapón|De Tailandia|De México|De Grecia
+Which country is sushi from?|Japan|Thailand|Mexico|Greece
+
+dia 1
+¿De qué país es típica la pizza?|De Italia|De Grecia|De Francia|De Turquía
+De que país é típica a pizza?|De Italia|De Grecia|De Francia|De Turquía
+Which country is pizza from?|Italy|Greece|France|Turkey
+
+dia 1
+¿De qué país son típicos los tacos?|De México|De Brasil|De Portugal|De Cuba
+De que país son típicos os tacos?|De México|Do Brasil|De Portugal|De Cuba
+Which country are tacos from?|Mexico|Brazil|Portugal|Cuba
+
+dia 2
+¿Con qué se hace el hummus?|Con garbanzos|Con lentejas|Con berenjena|Con judías
+Con que se fai o hummus?|Con garavanzos|Con lentellas|Con berenxena|Con fabas
+What is hummus made from?|Chickpeas|Lentils|Aubergine|Beans
+
+dia 2
+¿Con qué se hace el guacamole?|Con aguacate|Con pepino|Con guisantes|Con kiwi
+Con que se fai o guacamole?|Con aguacate|Con cogombro|Con chícharos|Con kiwi
+What is guacamole made from?|Avocado|Cucumber|Peas|Kiwi
+
+dia 2
+¿De qué planta se saca el chocolate?|Del cacao|Del café|De la vainilla|De la caña
+De que planta se saca o chocolate?|Do cacao|Do café|Da vainilla|Da cana
+Which plant does chocolate come from?|Cacao|Coffee|Vanilla|Sugar cane
+
+dia 2
+¿En qué país nació el queso feta?|En Grecia|En Suiza|En Italia|En Dinamarca
+En que país naceu o queixo feta?|En Grecia|En Suíza|En Italia|En Dinamarca
+Which country is feta cheese from?|Greece|Switzerland|Italy|Denmark
+
+dia 2
+¿Qué metal líquido había en los termómetros antiguos?|El mercurio|El plomo|El hierro|La plata
+Que metal líquido había nos termómetros antigos?|O mercurio|O chumbo|O ferro|A prata
+Which liquid metal was used in old thermometers?|Mercury|Lead|Iron|Silver
+
+dia 2
+¿Qué día se celebra el Día Internacional de la Mujer?|El 8 de marzo|El 1 de mayo|El 14 de febrero|El 25 de abril
+Que día se celebra o Día Internacional da Muller?|O 8 de marzo|O 1 de maio|O 14 de febreiro|O 25 de abril
+When is International Women's Day?|8 March|1 May|14 February|25 April
+
+dia 2
+¿Cuántos ceros tiene un millón?|6|5|7|9
+Cantos ceros ten un millón?
+How many zeros are in a million?
+
+nat 0
+¿Qué animal hace la miel?|La abeja|La hormiga|La mariposa|La mosca
+Que animal fai o mel?|A abella|A formiga|A bolboreta|A mosca
+Which animal makes honey?|The bee|The ant|The butterfly|The fly
+
+nat 0
+¿Cuántas patas tiene una araña?|8|6|4|10
+Cantas patas ten unha araña?
+How many legs does a spider have?
+
+nat 0
+¿Qué animal tiene el cuello más largo?|La jirafa|El camello|El caballo|El elefante
+Que animal ten o pescozo máis longo?|A xirafa|O camelo|O cabalo|O elefante
+Which animal has the longest neck?|The giraffe|The camel|The horse|The elephant
+
+nat 0
+¿En qué se convierte una oruga?|En mariposa|En araña|En lombriz|En libélula
+En que se converte unha eiruga?|En bolboreta|En araña|En miñoca|En libeliña
+What does a caterpillar turn into?|A butterfly|A spider|A worm|A dragonfly
+
+nat 0
+¿En qué se convierte un renacuajo?|En rana|En pez|En serpiente|En lagarto
+En que se converte un cágado?|En ra|En peixe|En serpe|En lagarto
+What does a tadpole turn into?|A frog|A fish|A snake|A lizard
+
+nat 0
+¿Qué animal lleva a su cría en una bolsa?|El canguro|El conejo|El zorro|El oso
+Que animal leva a súa cría nunha bolsa?|O canguro|O coello|O raposo|O oso
+Which animal carries its baby in a pouch?|The kangaroo|The rabbit|The fox|The bear
+
+nat 0
+¿Cómo se llama la cría de la vaca?|Ternero|Potro|Cordero|Lechón
+Como se chama a cría da vaca?|Becerro|Poldro|Año|Leitón
+What is a baby cow called?|A calf|A foal|A lamb|A piglet
+
+nat 0
+¿Cómo se llama la cría de la oveja?|Cordero|Ternero|Cabrito|Potro
+Como se chama a cría da ovella?|Año|Becerro|Cabrito|Poldro
+What is a baby sheep called?|A lamb|A calf|A kid|A foal
+
+nat 0
+¿Qué come un panda?|Bambú|Pescado|Hormigas|Miel
+Que come un panda?|Bambú|Peixe|Formigas|Mel
+What does a panda eat?|Bamboo|Fish|Ants|Honey
+
+nat 0
+¿Dónde viven los pingüinos emperador?|En la Antártida|En el Polo Norte|En el desierto|En la selva
+Onde viven os pingüíns emperador?|Na Antártida|No Polo Norte|No deserto|Na selva
+Where do emperor penguins live?|Antarctica|The North Pole|The desert|The jungle
+
+nat 0
+¿Qué animal es el rey de la selva en los cuentos?|El león|El tigre|El lobo|El mono
+Que animal é o rei da selva nos contos?|O león|O tigre|O lobo|O mono
+Which animal is called the king of the jungle?|The lion|The tiger|The wolf|The monkey
+
+nat 0
+¿Qué animal tiene trompa?|El elefante|El rinoceronte|El hipopótamo|El cocodrilo
+Que animal ten trompa?|O elefante|O rinoceronte|O hipopótamo|O crocodilo
+Which animal has a trunk?|The elephant|The rhinoceros|The hippopotamus|The crocodile
+
+nat 0
+¿Qué animal tiene rayas blancas y negras?|La cebra|La jirafa|El leopardo|El ciervo
+Que animal ten raias brancas e negras?|A cebra|A xirafa|O leopardo|O cervo
+Which animal has black and white stripes?|The zebra|The giraffe|The leopard|The deer
+
+nat 0
+¿Qué necesitan las plantas para vivir?|Agua y luz|Leche y pan|Sal y arena|Humo y frío
+Que precisan as plantas para vivir?|Auga e luz|Leite e pan|Sal e area|Fume e frío
+What do plants need to live?|Water and light|Milk and bread|Salt and sand|Smoke and cold
+
+nat 0
+¿Qué parte de la planta está bajo tierra?|La raíz|La flor|La hoja|El fruto
+Que parte da planta está baixo terra?|A raíz|A flor|A folla|O froito
+Which part of a plant is usually underground?|The root|The flower|The leaf|The fruit
+
+nat 0
+¿De qué árbol salen las bellotas?|Del roble|Del pino|Del manzano|De la palmera
+De que árbore saen as landras?|Do carballo|Do piñeiro|Da maceira|Da palmeira
+Which tree do acorns come from?|The oak|The pine|The apple tree|The palm
+
+nat 0
+¿Qué animal duerme colgado boca abajo?|El murciélago|El búho|El gato|La tortuga
+Que animal dorme colgado cabeza abaixo?|O morcego|O moucho|O gato|A tartaruga
+Which animal sleeps hanging upside down?|The bat|The owl|The cat|The tortoise
+
+nat 1
+¿Qué ave no vuela y corre muy rápido?|El avestruz|El cisne|El buitre|La gaviota
+Que ave non voa e corre moi rápido?|A avestruz|O cisne|O voitre|A gaivota
+Which bird cannot fly but runs very fast?|The ostrich|The swan|The vulture|The seagull
+
+nat 1
+¿Qué es un delfín?|Un mamífero|Un pez|Un reptil|Un anfibio
+Que é un golfiño?|Un mamífero|Un peixe|Un réptil|Un anfibio
+What kind of animal is a dolphin?|A mammal|A fish|A reptile|An amphibian
+
+nat 1
+¿Qué animal cambia de color para camuflarse o comunicarse?|El camaleón|El canguro|La cebra|El erizo
+Que animal cambia de cor para camuflarse ou comunicarse?|O camaleón|O canguro|A cebra|O ourizo
+Which animal is famous for changing colour?|The chameleon|The kangaroo|The zebra|The hedgehog
+
+nat 1
+¿Qué animal guarda grasa en las jorobas?|El camello|El búfalo|El caballo|La llama
+Que animal garda graxa nas chepas?|O camelo|O búfalo|O cabalo|A llama
+Which animal stores fat in its humps?|The camel|The buffalo|The horse|The llama
+
+nat 1
+¿Cuántas jorobas tiene un dromedario?|1|2|3|0
+Cantas chepas ten un dromedario?
+How many humps does a dromedary have?
+
+nat 1
+¿Qué comen los koalas?|Hojas de eucalipto|Bambú|Peces|Insectos
+Que comen os coalas?|Follas de eucalipto|Bambú|Peixes|Insectos
+What do koalas eat?|Eucalyptus leaves|Bamboo|Fish|Insects
+
+nat 1
+¿Cuál es el mamífero que vuela de verdad?|El murciélago|La ardilla voladora|El colugo|El delfín
+Cal é o mamífero que voa de verdade?|O morcego|O esquío voador|O colugo|O golfiño
+Which mammal can truly fly?|The bat|The flying squirrel|The colugo|The dolphin
+
+nat 1
+¿Qué dinosaurio tenía tres cuernos en la cabeza?|El tricerátops|El tiranosaurio|El diplodocus|El velocirráptor
+Que dinosauro tiña tres cornos na cabeza?|O tricerátops|O tiranosauro|O diplodocus|O velociraptor
+Which dinosaur had three horns on its head?|Triceratops|Tyrannosaurus|Diplodocus|Velociraptor
+
+nat 2
+¿Qué insecto produce la seda?|El gusano de seda|La abeja|La cigarra|El grillo
+Que insecto produce a seda?|O verme da seda|A abella|A cigarra|O grilo
+Which insect produces silk for cloth?|The silkworm|The bee|The cicada|The cricket
+
+nat 2
+¿Cuál es el pez más grande del mundo?|El tiburón ballena|El tiburón blanco|El atún rojo|La manta raya
+Cal é o peixe máis grande do mundo?|A quenlla balea|A quenlla branca|O atún vermello|A manta raia
+What is the largest fish in the world?|The whale shark|The great white shark|The bluefin tuna|The manta ray
+
+nat 2
+¿Cuál es el ave más pequeña del mundo?|El colibrí zunzuncito|El gorrión|El petirrojo|El jilguero
+Cal é a ave máis pequena do mundo?|O colibrí abella|O pardal|O paporrubio|O xílgaro
+What is the smallest bird in the world?|The bee hummingbird|The sparrow|The robin|The goldfinch
+
+nat 2
+¿Qué caballito de mar lleva los huevos en su bolsa?|El macho|La hembra|Los dos|Ninguno
+Que cabaliño de mar leva os ovos na súa bolsa?|O macho|A femia|Os dous|Ningún
+Which seahorse carries the eggs in its pouch?|The male|The female|Both|Neither
+
+nat 2
+¿Qué árboles son los más altos del mundo?|Las secuoyas|Los olivos|Las palmeras|Los cedros
+Que árbores son as máis altas do mundo?|As secuoias|As oliveiras|As palmeiras|Os cedros
+Which trees are the tallest in the world?|Redwoods|Olive trees|Palm trees|Cedars
+
+nat 2
+¿Cuál es el único continente sin hormigas nativas?|La Antártida|Oceanía|Europa|América
+Cal é o único continente sen formigas nativas?|A Antártida|Oceanía|Europa|América
+Which is the only continent with no native ants?|Antarctica|Oceania|Europe|South America
+
+nat 2
+¿Qué mamífero pone huevos?|El ornitorrinco|El murciélago|La nutria|El castor
+Que mamífero pon ovos?|O ornitorrinco|O morcego|A lontra|O castor
+Which mammal lays eggs?|The platypus|The bat|The otter|The beaver
+
+nat 3
+¿Cuántos ojos simples y compuestos tiene en total una abeja?|5|2|4|8
+Cantos ollos, simples e compostos, ten en total unha abella?
+How many eyes, simple and compound, does a bee have in total?
+
+nat 3
+¿De qué se alimentan sobre todo las ballenas azules?|De kril|De atunes|De focas|De algas
+De que se alimentan sobre todo as baleas azuis?|De krill|De atúns|De focas|De algas
+What do blue whales mainly eat?|Krill|Tuna|Seals|Seaweed
+
+cie 0
+¿Qué estrella nos da luz y calor?|El Sol|La Luna|Venus|La estrella polar
+Que estrela nos dá luz e calor?|O Sol|A Lúa|Venus|A estrela polar
+Which star gives us light and heat?|The Sun|The Moon|Venus|The North Star
+
+cie 0
+¿En qué se convierte el agua cuando se congela?|En hielo|En vapor|En sal|En nubes
+En que se converte a auga cando se conxela?|En xeo|En vapor|En sal|En nubes
+What does water become when it freezes?|Ice|Steam|Salt|Clouds
+
+cie 0
+¿Con qué parte del cuerpo olemos?|Con la nariz|Con los ojos|Con las orejas|Con las manos
+Con que parte do corpo ulimos?|Co nariz|Cos ollos|Coas orellas|Coas mans
+Which part of the body do we smell with?|The nose|The eyes|The ears|The hands
+
+cie 0
+¿Cuántos dedos tienes entre las dos manos?|10|5|8|20
+Cantos dedos tes entre as dúas mans?
+How many fingers and thumbs do two hands have?
+
+cie 0
+¿En qué planeta vivimos?|En la Tierra|En Marte|En Júpiter|En Venus
+En que planeta vivimos?|Na Terra|En Marte|En Xúpiter|En Venus
+Which planet do we live on?|Earth|Mars|Jupiter|Venus
+
+cie 0
+¿Qué planeta tiene los anillos más llamativos?|Saturno|Marte|Venus|Mercurio
+Que planeta ten os aneis máis rechamantes?|Saturno|Marte|Venus|Mercurio
+Which planet has the most striking rings?|Saturn|Mars|Venus|Mercury
+
+cie 0
+¿Qué órgano bombea la sangre?|El corazón|El cerebro|El estómago|El pulmón
+Que órgano bombea o sangue?|O corazón|O cerebro|O estómago|O pulmón
+Which organ pumps blood?|The heart|The brain|The stomach|The lung
+
+cie 0
+¿Qué atrae un imán?|El hierro|La madera|El papel|El plástico
+Que atrae un imán?|O ferro|A madeira|O papel|O plástico
+What does a magnet attract?|Iron|Wood|Paper|Plastic
+
+cie 0
+¿Con qué parte del cuerpo pensamos?|Con el cerebro|Con el corazón|Con el estómago|Con los pulmones
+Con que parte do corpo pensamos?|Co cerebro|Co corazón|Co estómago|Cos pulmóns
+Which part of the body do we think with?|The brain|The heart|The stomach|The lungs
+
+cie 1
+¿Qué planeta se conoce como el planeta rojo?|Marte|Venus|Saturno|Neptuno
+Que planeta se coñece como o planeta vermello?|Marte|Venus|Saturno|Neptuno
+Which planet is known as the red planet?|Mars|Venus|Saturn|Neptune
+
+cie 1
+¿Cuál es la fórmula del agua?|H₂O|CO₂|O₂|NaCl
+Cal é a fórmula da auga?
+What is the formula for water?
+
+cie 1
+¿Qué gas necesitamos respirar para vivir?|Oxígeno|Helio|Metano|Hidrógeno
+Que gas precisamos respirar para vivir?|Osíxeno|Helio|Metano|Hidróxeno
+Which gas do we need to breathe to live?|Oxygen|Helium|Methane|Hydrogen
+
+cie 1
+¿Cuánto tarda la Tierra en dar una vuelta al Sol?|Un año|Un día|Un mes|Una semana
+Canto tarda a Terra en dar unha volta ao Sol?|Un ano|Un día|Un mes|Unha semana
+How long does the Earth take to go round the Sun?|A year|A day|A month|A week
+
+cie 2
+¿Quién ganó el Nobel en dos ciencias distintas, Física y Química?|Marie Curie|Albert Einstein|Niels Bohr|Isaac Newton
+Quen gañou o Nobel en dúas ciencias distintas, Física e Química?
+Who won Nobel Prizes in two sciences, Physics and Chemistry?
+
+cie 2
+¿Qué científico propuso la teoría de la evolución por selección natural?|Charles Darwin|Isaac Newton|Louis Pasteur|Nikola Tesla
+Que científico propuxo a teoría da evolución por selección natural?
+Which scientist proposed evolution by natural selection?
+
+cie 2
+¿Qué instrumento mide los terremotos?|El sismógrafo|El barómetro|El altímetro|El higrómetro
+Que instrumento mide os terremotos?|O sismógrafo|O barómetro|O altímetro|O higrómetro
+Which instrument records earthquakes?|A seismograph|A barometer|An altimeter|A hygrometer
+
+cie 2
+¿Qué grupo sanguíneo es el donante universal de glóbulos rojos?|0 negativo|AB positivo|A positivo|B negativo
+Que grupo sanguíneo é o doador universal de glóbulos vermellos?|0 negativo|AB positivo|A positivo|B negativo
+Which blood group is the universal red cell donor?|O negative|AB positive|A positive|B negative
+
+cie 3
+¿Con qué cifras empieza el número pi?|3,1415|3,1614|3,1145|3,4115
+Con que cifras empeza o número pi?|3,1415|3,1614|3,1145|3,4115
+What are the first digits of pi?|3.1415|3.1614|3.1145|3.4115
+
+cie 3
+¿Qué partícula del átomo tiene carga negativa?|El electrón|El protón|El neutrón|El fotón
+Que partícula do átomo ten carga negativa?|O electrón|O protón|O neutrón|O fotón
+Which particle in an atom has a negative charge?|The electron|The proton|The neutron|The nucleus
+
+cie 3
+¿A quién se atribuye el primer programa para una máquina de calcular?|Ada Lovelace|Alan Turing|Grace Hopper|Blaise Pascal
+A quen se lle atribúe o primeiro programa para unha máquina de calcular?|Ada Lovelace|Alan Turing|Grace Hopper|Blaise Pascal
+Who is credited with the first program for a calculating machine?|Ada Lovelace|Alan Turing|Grace Hopper|Blaise Pascal
+
+cin 0
+¿Cómo se llama el muñeco vaquero de «Toy Story»?|Woody|Buzz|Rex|Slinky
+Como se chama o boneco vaqueiro de «Toy Story»?
+What is the cowboy in “Toy Story” called?
+
+cin 0
+¿Qué clase de pez es Nemo?|Un pez payaso|Un tiburón|Un pez globo|Una sardina
+Que clase de peixe é Nemo?|Un peixe pallaso|Unha quenlla|Un peixe globo|Unha sardiña
+What kind of fish is Nemo?|A clownfish|A shark|A pufferfish|A sardine
+
+cin 0
+¿Cómo se llama el muñeco de nieve de «Frozen»?|Olaf|Sven|Kristoff|Hans
+Como se chama o boneco de neve de «Frozen»?
+What is the snowman in “Frozen” called?
+
+cin 0
+¿Qué le crece a Pinocho cuando miente?|La nariz|Las orejas|Los pies|El pelo
+Que lle medra a Pinocho cando mente?|O nariz|As orellas|Os pés|O pelo
+What grows when Pinocchio tells a lie?|His nose|His ears|His feet|His hair
+
+cin 0
+¿Qué perdió Cenicienta en el baile?|Un zapato|Un anillo|La corona|Un guante
+Que perdeu a Cincenta no baile?|Un zapato|Un anel|A coroa|Unha luva
+What did Cinderella lose at the ball?|A slipper|A ring|Her crown|A glove
+
+cin 0
+¿Cuántos enanitos acompañan a Blancanieves?|7|5|3|9
+Cantos ananos acompañan a Brancaneves?
+How many dwarfs live with Snow White?
+
+cin 0
+¿De qué color es Shrek?|Verde|Azul|Rojo|Amarillo
+De que cor é Shrek?|Verde|Azul|Vermello|Amarelo
+What colour is Shrek?|Green|Blue|Red|Yellow
+
+cin 0
+¿Quién se comió a la abuela de Caperucita?|El lobo|El oso|El zorro|El cazador
+Quen comeu á avoa de Carapuchiña?|O lobo|O oso|O raposo|O cazador
+Who ate Little Red Riding Hood's grandmother?|The wolf|The bear|The fox|The hunter
+
+cin 0
+¿Con qué material hizo su casa el cerdito más trabajador?|Con ladrillos|Con paja|Con madera|Con papel
+Con que material fixo a súa casa o porquiño máis traballador?|Con ladrillos|Con palla|Con madeira|Con papel
+What did the wisest of the three little pigs build his house with?|Bricks|Straw|Sticks|Paper
+
+cin 0
+¿Cómo se llama el león que será rey en «El rey león»?|Simba|Scar|Timón|Pumba
+Como se chama o león que será rei en «O rei león»?|Simba|Scar|Timón|Pumba
+What is the young lion in “The Lion King” called?|Simba|Scar|Timon|Pumbaa
+
+cin 1
+¿En qué se transforma la carroza de Cenicienta a medianoche?|En calabaza|En ratón|En manzana|En piedra
+En que se transforma a carroza da Cincenta á medianoite?|En cabaza|En rato|En mazá|En pedra
+What does Cinderella's carriage turn into at midnight?|A pumpkin|A mouse|An apple|A stone
+
+cin 1
+¿A qué colegio de magia va Harry Potter?|A Hogwarts|A Beauxbatons|A Durmstrang|A Narnia
+A que colexio de maxia vai Harry Potter?|A Hogwarts|A Beauxbatons|A Durmstrang|A Narnia
+Which school of magic does Harry Potter attend?|Hogwarts|Beauxbatons|Durmstrang|Narnia
+
+cin 1
+¿Quién es el padre de Luke Skywalker?|Darth Vader|Obi-Wan Kenobi|Han Solo|Yoda
+Quen é o pai de Luke Skywalker?
+Who is Luke Skywalker's father?
+
+cin 1
+¿De qué color es la piel de los na'vi en «Avatar»?|Azul|Verde|Roja|Morada
+De que cor é a pel dos na'vi en «Avatar»?|Azul|Verde|Vermella|Morada
+What colour is the skin of the Na'vi in “Avatar”?|Blue|Green|Red|Purple
+
+cin 1
+¿Qué superhéroe es en realidad Bruce Wayne?|Batman|Superman|Spider-Man|Iron Man
+Que superheroe é en realidade Bruce Wayne?
+Which superhero is really Bruce Wayne?
+
+cin 1
+¿Qué superhéroe es en realidad Peter Parker?|Spider-Man|Batman|Thor|Hulk
+Que superheroe é en realidade Peter Parker?
+Which superhero is really Peter Parker?
+
+cin 1
+¿En qué casa vive Bob Esponja?|En una piña|En una concha|En una calabaza|En un barco
+En que casa vive Bob Esponja?|Nunha piña|Nunha cuncha|Nunha cabaza|Nun barco
+What does SpongeBob live in?|A pineapple|A shell|A pumpkin|A boat
+
+cin 1
+¿Qué hay que tirar al fuego en «El señor de los anillos»?|El anillo único|La espada rota|La corona del rey|El mapa del enano
+Que hai que botar ao lume en «O señor dos aneis»?|O anel único|A espada rota|A coroa do rei|O mapa do anano
+What must be thrown into the fire in “The Lord of the Rings”?|The One Ring|The broken sword|The king's crown|The dwarf's map
+
+cin 1
+¿Qué estatuilla dorada entrega la Academia de Hollywood?|El Óscar|El Goya|La Palma de Oro|El Oso de Oro
+Que estatua dourada entrega a Academia de Hollywood?|O Óscar|O Goya|A Palma de Ouro|O Oso de Ouro
+Which golden statuette does the Hollywood Academy award?|The Oscar|The Goya|The Palme d'Or|The Golden Bear
+
+cin 2
+¿Cómo se llaman los premios del cine español?|Goya|Óscar|César|BAFTA
+Como se chaman os premios do cine español?
+What are Spain's main film awards called?
+
+cin 2
+¿Cómo se llaman los premios del audiovisual gallego?|Mestre Mateo|Goya|Gaudí|Feroz
+Como se chaman os premios do audiovisual galego?
+What are Galicia's film and TV awards called?
+
+cin 2
+¿En qué ciudad se entrega la Palma de Oro?|En Cannes|En Venecia|En Berlín|En San Sebastián
+En que cidade se entrega a Palma de Ouro?|En Cannes|En Venecia|En Berlín|En San Sebastián
+In which city is the Palme d'Or awarded?|Cannes|Venice|Berlin|San Sebastián
+
+cin 2
+¿Qué premio da el festival de San Sebastián a la mejor película?|La Concha de Oro|El León de Oro|El Oso de Oro|La Palma de Oro
+Que premio lle dá o festival de San Sebastián á mellor película?|A Cuncha de Ouro|O León de Ouro|O Oso de Ouro|A Palma de Ouro
+What is the top prize at the San Sebastián film festival?|The Golden Shell|The Golden Lion|The Golden Bear|The Palme d'Or
+
+cin 2
+¿Qué actriz fue Leia en «La guerra de las galaxias»?|Carrie Fisher|Sigourney Weaver|Meryl Streep|Jodie Foster
+Que actriz foi Leia en «A guerra das galaxias»?
+Who played Princess Leia in “Star Wars”?
+
+cin 2
+¿Quién interpretó a Indiana Jones en «En busca del arca perdida»?|Harrison Ford|Sean Connery|Mel Gibson|Tom Hanks
+Quen interpretou a Indiana Jones en «Na procura da arca perdida»?
+Who played Indiana Jones in “Raiders of the Lost Ark”?
+
+cin 2
+¿Qué actriz española ganó el Óscar por «Vicky Cristina Barcelona»?|Penélope Cruz|Carmen Maura|Maribel Verdú|Victoria Abril
+Que actriz española gañou o Óscar por «Vicky Cristina Barcelona»?
+Which Spanish actress won an Oscar for “Vicky Cristina Barcelona”?
+
+cin 3
+¿Quién es el Gordo de «El Gordo y el Flaco»?|Oliver Hardy|Stan Laurel|Buster Keaton|Harold Lloyd
+Quen é o Gordo de «O Gordo e o Fraco»?|Oliver Hardy|Stan Laurel|Buster Keaton|Harold Lloyd
+In Laurel and Hardy, who was the larger one?|Oliver Hardy|Stan Laurel|Buster Keaton|Harold Lloyd
+
+cin 3
+¿Qué hermanos hicieron una famosa proyección de cine en París en 1895?|Los Lumière|Los Marx|Los Grimm|Los Wright
+Que irmáns fixeron unha famosa proxección de cine en París en 1895?|Os Lumière|Os Marx|Os Grimm|Os Wright
+Which brothers held a famous film screening in Paris in 1895?|Lumière|Marx|Grimm|Wright
+
+cin 3
+¿Qué palabra susurra Kane al morir en «Ciudadano Kane»?|Rosebud|Xanadu|Susan|Charles
+Que palabra murmura Kane ao morrer en «Cidadán Kane»?
+Which word does Kane whisper as he dies in “Citizen Kane”?
+
+dep 0
+¿Con qué parte del cuerpo no se puede tocar el balón en fútbol?|Con las manos|Con los pies|Con la cabeza|Con el pecho
+Con que parte do corpo non se pode tocar o balón en fútbol?|Coas mans|Cos pés|Coa cabeza|Co peito
+Which part of the body may footballers not use to play the ball?|The hands|The feet|The head|The chest
+
+dep 0
+¿En qué deporte se mete el balón en una canasta?|En baloncesto|En fútbol|En tenis|En natación
+En que deporte se mete o balón nunha canastra?|En baloncesto|En fútbol|En tenis|En natación
+In which sport do you throw the ball through a hoop?|Basketball|Football|Tennis|Swimming
+
+dep 0
+¿Qué medalla gana quien queda primero?|La de oro|La de plata|La de bronce|La de hierro
+Que medalla gaña quen queda en primeiro lugar?|A de ouro|A de prata|A de bronce|A de ferro
+Which medal does the winner get?|Gold|Silver|Bronze|Iron
+
+dep 0
+¿En qué deporte se usa una raqueta y una red en el medio?|En tenis|En fútbol|En judo|En ciclismo
+En que deporte se usan unha raqueta e unha rede no medio?|En tenis|En fútbol|En xudo|En ciclismo
+Which sport uses a racket and a net across the court?|Tennis|Football|Judo|Cycling
+
+dep 0
+¿Qué lleva un ciclista en la cabeza para protegerse?|Un casco|Una gorra|Una corona|Un gorro de lana
+Que leva un ciclista na cabeza para protexerse?|Un casco|Unha gorra|Unha coroa|Unha pucha
+What does a cyclist wear to protect their head?|A helmet|A cap|A crown|A woolly hat
+
+dep 1
+¿Cada cuántos años se celebran los Juegos Olímpicos de verano?|Cada 4|Cada 2|Cada 5|Cada 10
+Cada cantos anos se celebran os Xogos Olímpicos de verán?|Cada 4|Cada 2|Cada 5|Cada 10
+How often are the Summer Olympics held?|Every 4 years|Every 2 years|Every 5 years|Every 10 years
+
+dep 1
+¿Cuántos aros tiene el símbolo olímpico?|5|4|6|7
+Cantos aros ten o símbolo olímpico?
+How many rings are in the Olympic symbol?
+
+dep 1
+¿Cuántos jugadores de cada equipo hay en pista en baloncesto?|5|6|7|11
+Cantos xogadores de cada equipo hai na pista en baloncesto?
+How many players per team are on court in basketball?
+
+dep 1
+¿Cuántos puntos vale un triple en baloncesto?|3|1|2|4
+Cantos puntos vale un triplo en baloncesto?
+How many points is a shot from beyond the arc worth in basketball?
+
+dep 1
+¿De qué color es el maillot del líder del Tour de Francia?|Amarillo|Rojo|Rosa|Verde
+De que cor é o maillot do líder do Tour de Francia?|Amarelo|Vermello|Rosa|Verde
+What colour jersey does the Tour de France leader wear?|Yellow|Red|Pink|Green
+
+dep 2
+¿De qué color es el maillot del líder del Giro de Italia?|Rosa|Amarillo|Rojo|Azul
+De que cor é o maillot do líder do Giro de Italia?|Rosa|Amarelo|Vermello|Azul
+What colour jersey does the leader of the Giro d'Italia wear?|Pink|Yellow|Red|Blue
+
+dep 2
+¿Quién marcó el gol de España en la final del Mundial de 2010?|Andrés Iniesta|David Villa|Fernando Torres|Xavi Hernández
+Quen marcou o gol de España na final do Mundial de 2010?
+Who scored Spain's goal in the 2010 World Cup final?
+
+dep 2
+¿Qué selección ganó el Mundial femenino de fútbol de 2023?|España|Inglaterra|Estados Unidos|Alemania
+Que selección gañou o Mundial feminino de fútbol de 2023?|España|Inglaterra|Os Estados Unidos|Alemaña
+Which team won the 2023 Women's World Cup?|Spain|England|The United States|Germany
+
+dep 1
+¿Qué torneo ganó Rafa Nadal 14 veces?|Roland Garros|Wimbledon|El Abierto de Australia|El Abierto de EE. UU.
+Que torneo gañou Rafa Nadal 14 veces?|Roland Garros|Wimbledon|O Aberto de Australia|O Aberto dos EUA
+Which tournament did Rafael Nadal win 14 times?|The French Open|Wimbledon|The Australian Open|The US Open
+
+dep 2
+¿En qué superficie se juega Wimbledon?|En hierba|En tierra batida|En pista dura|En moqueta
+En que superficie se xoga Wimbledon?|En herba|En terra batida|En pista dura|En moqueta
+What surface is Wimbledon played on?|Grass|Clay|Hard court|Carpet
+
+dep 2
+¿Cuántos kilómetros tiene una maratón, más o menos?|42|21|50|100
+Cantos quilómetros ten unha maratón, máis ou menos?
+About how many kilometres long is a marathon?
+
+dep 2
+¿De qué país es el velocista Usain Bolt?|De Jamaica|De Estados Unidos|De Kenia|De Cuba
+De que país é o velocista Usain Bolt?|De Xamaica|Dos Estados Unidos|De Kenya|De Cuba
+Which country is the sprinter Usain Bolt from?|Jamaica|The United States|Kenya|Cuba
+
+dep 2
+¿En qué deporte destacó Michael Phelps?|En natación|En atletismo|En remo|En gimnasia
+En que deporte destacou Michael Phelps?|En natación|En atletismo|En remo|En ximnasia
+In which sport did Michael Phelps excel?|Swimming|Athletics|Rowing|Gymnastics
+
+dep 2
+¿Qué gallego fue cinco veces campeón del mundo de triatlón?|Javier Gómez Noya|David Cal|Óscar Pereiro|Iván Raña
+Que galego foi cinco veces campión do mundo de tríatlon?|Javier Gómez Noya|David Cal|Óscar Pereiro|Iván Raña
+Which Galician athlete was world triathlon champion five times?|Javier Gómez Noya|David Cal|Óscar Pereiro|Iván Raña
+
+dep 3
+¿En qué deporte ganó cinco medallas olímpicas el gallego David Cal?|En piragüismo|En vela|En remo|En ciclismo
+En que deporte gañou cinco medallas olímpicas o galego David Cal?|En piragüismo|En vela|En remo|En ciclismo
+In which sport did the Galician David Cal win five Olympic medals?|Canoeing|Sailing|Rowing|Cycling
+
+dep 2
+¿Qué equipo juega en el estadio de Balaídos?|El Celta de Vigo|El Deportivo|El Racing de Ferrol|El Lugo
+Que equipo xoga no estadio de Balaídos?|O Celta de Vigo|O Deportivo|O Racing de Ferrol|O Lugo
+Which team plays at Balaídos stadium?|Celta Vigo|Deportivo|Racing de Ferrol|Lugo
+
+dep 2
+¿Qué equipo juega en el estadio de Riazor?|El Deportivo|El Celta de Vigo|El Compostela|El Pontevedra
+Que equipo xoga no estadio de Riazor?|O Deportivo|O Celta de Vigo|O Compostela|O Pontevedra
+Which team plays at Riazor stadium?|Deportivo|Celta Vigo|Compostela|Pontevedra
+
+dep 3
+¿En qué año ganó la Liga el Deportivo de La Coruña?|2000|1994|1996|2004
+En que ano gañou a Liga o Deportivo da Coruña?
+In which year did Deportivo win the Spanish league?
+
+dep 3
+¿Cuántos jugadores saca al campo un equipo de rugby union?|15|11|13|7
+Cantos xogadores saen ao campo nun equipo de rugby union?|15|11|13|7
+How many players does a rugby union team field?|15|11|13|7
+
+dep 2
+¿Cuántos jugadores hay en pista en un equipo de voleibol?|6|5|7|11
+Cantos xogadores hai na pista nun equipo de voleibol?
+How many players per team are on court in volleyball?
+
+dep 3
+¿En qué país nació el judo?|En Japón|En China|En Corea del Sur|En Brasil
+En que país naceu o xudo?|No Xapón|Na China|En Corea do Sur|No Brasil
+In which country did judo begin?|Japan|China|South Korea|Brazil
+
+art 0
+¿Cuántas cuerdas tiene una guitarra española?|6|4|5|8
+Cantas cordas ten unha guitarra española?
+How many strings does a classical guitar have?
+
+art 0
+¿Qué instrumento tiene teclas blancas y negras?|El piano|La flauta|El tambor|La guitarra
+Que instrumento ten teclas brancas e negras?|O piano|A frauta|O tambor|A guitarra
+Which instrument has black and white keys?|The piano|The flute|The drum|The guitar
+
+art 0
+¿Qué nota va después de do, re, mi?|Fa|Sol|La|Si
+Que nota vai despois de do, re, mi?
+Which note comes after do, re, mi?|Fa|So|La|Ti
+
+art 0
+¿Qué instrumento se toca con baquetas?|El tambor|La trompeta|El violín|La flauta
+Que instrumento se toca con baquetas?|O tambor|A trompeta|O violín|A frauta
+Which instrument is played with sticks?|The drum|The trumpet|The violin|The flute
+
+art 1
+¿Qué pintor se cortó parte de una oreja?|Vincent van Gogh|Pablo Picasso|Salvador Dalí|Claude Monet
+Que pintor cortou parte dunha orella?
+Which painter cut off part of his ear?
+
+art 1
+¿En qué ciudad nació Pablo Picasso?|En Málaga|En Barcelona|En Sevilla|En Madrid
+En que cidade naceu Pablo Picasso?|En Málaga|En Barcelona|En Sevilla|En Madrid
+In which city was Pablo Picasso born?|Málaga|Barcelona|Seville|Madrid
+
+art 1
+¿De qué ciudad inglesa eran The Beatles?|De Liverpool|De Londres|De Mánchester|De Bristol
+De que cidade inglesa eran The Beatles?|De Liverpool|De Londres|De Manchester|De Bristol
+Which English city were The Beatles from?|Liverpool|London|Manchester|Bristol
+
+art 1
+¿Quién fue el cantante de Queen?|Freddie Mercury|David Bowie|Elton John|Mick Jagger
+Quen foi o cantante de Queen?
+Who was the lead singer of Queen?
+
+art 1
+¿A qué cantante llamaban «el rey del pop»?|Michael Jackson|Elvis Presley|Prince|Stevie Wonder
+A que cantante lle chamaban «o rei do pop»?
+Which singer was called “the King of Pop”?
+
+art 1
+¿De qué país es la cantante Shakira?|De Colombia|De México|De Argentina|De Cuba
+De que país é a cantante Shakira?|De Colombia|De México|Da Arxentina|De Cuba
+Which country is the singer Shakira from?|Colombia|Mexico|Argentina|Cuba
+
+art 2
+¿Qué cantante compuso y grabó primero «Un ramito de violetas»?|Cecilia|Mari Trini|Rocío Jurado|Massiel
+Que cantante compuxo e gravou primeiro «Un ramito de violetas»?|Cecilia|Mari Trini|Rocío Jurado|Massiel
+Which Spanish singer wrote and first recorded “Un ramito de violetas”?|Cecilia|Mari Trini|Rocío Jurado|Massiel
+
+art 2
+¿Qué grupo gallego cantaba «Miña terra galega»?|Siniestro Total|Os Resentidos|Golpes Bajos|Luar na Lubre
+Que grupo galego cantaba «Miña terra galega»?
+Which Galician band sang “Miña terra galega”?
+
+art 2
+¿Qué instrumento toca Carlos Núñez?|La gaita|El piano|El violín|La batería
+Que instrumento toca Carlos Núñez?|A gaita|O piano|O violín|A batería
+Which instrument is Carlos Núñez known for?|The bagpipes|The piano|The violin|The drums
+
+art 2
+¿Qué cantante ganó Eurovisión en 1968 con «La, la, la»?|Massiel|Salomé|Karina|Rocío Jurado
+Que cantante gañou Eurovisión en 1968 con «La, la, la»?
+Which Spanish singer won Eurovision in 1968 with “La, la, la”?
+
+art 2
+¿Qué compositor siguió creando música después de quedarse sordo?|Beethoven|Mozart|Vivaldi|Chopin
+Que compositor seguiu creando música despois de quedar xordo?
+Which composer kept writing music after going deaf?
+
+art 2
+¿Con qué movimiento se relaciona a Claude Monet?|El impresionismo|El cubismo|El surrealismo|El barroco
+Con que movemento se relaciona a Claude Monet?|O impresionismo|O cubismo|O surrealismo|O barroco
+Which movement is Claude Monet associated with?|Impressionism|Cubism|Surrealism|Baroque
+
+art 2
+¿Quién esculpió el «David» de mármol que está en Florencia?|Miguel Ángel|Leonardo da Vinci|Rodin|Botticelli
+Quen esculpiu o «David» de mármore que está en Florencia?|Miguel Anxo|Leonardo da Vinci|Rodin|Botticelli
+Who carved the marble “David” in Florence?|Michelangelo|Leonardo da Vinci|Rodin|Botticelli
+
+art 3
+¿Quién esculpió «El pensador»?|Auguste Rodin|Miguel Ángel|Bernini|Donatello
+Quen esculpiu «O pensador»?|Auguste Rodin|Miguel Anxo|Bernini|Donatello
+Who made the sculpture “The Thinker”?|Auguste Rodin|Michelangelo|Bernini|Donatello
+
+art 1
+En el cuento, ¿qué usó Hansel para marcar el camino la segunda vez?|Migas de pan|Piedras blancas|Hojas secas|Caramelos
+No conto, que usou Hansel para marcar o camiño a segunda vez?|Faragullas de pan|Pedras brancas|Follas secas|Caramelos
+What did Hansel drop to mark the path the second time?|Breadcrumbs|White stones|Dry leaves|Sweets
+
+art 1
+¿Qué detective creó Arthur Conan Doyle?|Sherlock Holmes|Hércules Poirot|Miss Marple|Maigret
+Que detective creou Arthur Conan Doyle?|Sherlock Holmes|Hércules Poirot|Miss Marple|Maigret
+Which detective did Arthur Conan Doyle create?|Sherlock Holmes|Hercule Poirot|Miss Marple|Maigret
+
+art 1
+¿Cómo se llama el perro de Tintín?|Milú|Idéfix|Snoopy|Pluto
+Como se chama o can de Tintín?|Milú|Idéfix|Snoopy|Pluto
+What is Tintin's dog called?|Snowy|Dogmatix|Snoopy|Pluto
+
+art 1
+¿Qué galo se cayó en la marmita de poción cuando era pequeño?|Obélix|Astérix|Panorámix|Abraracúrcix
+Que galo caeu na marmita da poción cando era pequeno?|Obélix|Astérix|Panorámix|Abraracúrcix
+Which Gaul fell into the magic potion as a baby?|Obelix|Asterix|Getafix|Vitalstatistix
+
+art 1
+¿Quién dibujó a Mortadelo y Filemón?|Francisco Ibáñez|Quino|Jan|Escobar
+Quen debuxou a Mortadelo y Filemón?
+Who created the comic “Mortadelo y Filemón”?
+
+his 0
+¿Dónde pintaban animales las personas de la prehistoria?|En cuevas|En castillos|En barcos|En iglesias
+Onde pintaban animais as persoas da prehistoria?|En covas|En castelos|En barcos|En igrexas
+Where did prehistoric people paint animals?|In caves|In castles|On ships|In churches
+
+his 0
+¿Quién vivía en los castillos de la Edad Media?|Los nobles y los reyes|Los dinosaurios|Los astronautas|Los robots
+Quen vivía nos castelos da Idade Media?|Os nobres e os reis|Os dinosauros|Os astronautas|Os robots
+Who lived in castles in the Middle Ages?|Lords and kings|Dinosaurs|Astronauts|Robots
+
+his 0
+¿En qué país construyeron los faraones las pirámides de Guiza?|En Egipto|En México|En Grecia|En China
+En que país construíron os faraóns as pirámides de Guiza?|En Exipto|En México|En Grecia|Na China
+In which country did the pharaohs build the pyramids of Giza?|Egypt|Mexico|Greece|China
+
+his 1
+¿En qué año llegó Cristóbal Colón a América?|1492|1392|1592|1789
+En que ano chegou Cristovo Colón a América?
+In which year did Columbus reach the Americas?
+
+his 1
+¿Cómo se llamaban las tres naves de Colón?|La Pinta, la Niña y la Santa María|La Trinidad, la Victoria y la Concepción|La Niña, la Victoria y la Santa Ana|La Pinta, la Trinidad y la Santiago
+Como se chamaban as tres naves de Colón?|A Pinta, a Niña e a Santa María|A Trinidad, a Victoria e a Concepción|A Niña, a Victoria e a Santa Ana|A Pinta, a Trinidad e a Santiago
+What were Columbus's three ships called?|Pinta, Niña and Santa María|Trinidad, Victoria and Concepción|Niña, Victoria and Santa Ana|Pinta, Trinidad and Santiago
+
+his 1
+¿Qué escritura usaban los antiguos egipcios en sus templos?|Jeroglíficos|Runas|Letras latinas|Ideogramas chinos
+Que escritura usaban os antigos exipcios nos seus templos?|Xeroglíficos|Runas|Letras latinas|Ideogramas chineses
+Which writing did the ancient Egyptians use in temples?|Hieroglyphs|Runes|Latin letters|Chinese characters
+
+his 1
+¿Qué pueblo construyó el Coliseo?|Los romanos|Los griegos|Los egipcios|Los vikingos
+Que pobo construíu o Coliseo?|Os romanos|Os gregos|Os exipcios|Os viquingos
+Who built the Colosseum?|The Romans|The Greeks|The Egyptians|The Vikings
+
+his 1
+¿Qué pueblo construyó Machu Picchu?|Los incas|Los mayas|Los aztecas|Los olmecas
+Que pobo construíu Machu Picchu?|Os incas|Os maias|Os aztecas|Os olmecas
+Who built Machu Picchu?|The Incas|The Maya|The Aztecs|The Olmecs
+
+his 2
+¿En qué año cayó el Muro de Berlín?|1989|1961|1975|1999
+En que ano caeu o Muro de Berlín?
+In which year did the Berlin Wall fall?
+
+his 2
+¿Quién completó la primera vuelta al mundo tras morir Magallanes?|Juan Sebastián Elcano|Hernán Cortés|Vasco da Gama|Francisco Pizarro
+Quen completou a primeira volta ao mundo tras morrer Magalláns?
+Who completed the first voyage round the world after Magellan died?
+
+his 2
+¿En qué siglo empezó la Revolución francesa?|En el XVIII|En el XVI|En el XVII|En el XIX
+En que século empezou a Revolución francesa?|No XVIII|No XVI|No XVII|No XIX
+In which century did the French Revolution begin?|The 18th|The 16th|The 17th|The 19th
+
+his 2
+¿Quién fue la primera mujer en viajar al espacio?|Valentina Tereshkova|Sally Ride|Amelia Earhart|Marie Curie
+Quen foi a primeira muller en viaxar ao espazo?|Valentina Tereshkova|Sally Ride|Amelia Earhart|Marie Curie
+Who was the first woman in space?|Valentina Tereshkova|Sally Ride|Amelia Earhart|Marie Curie
+
+his 2
+¿Quién fue la primera persona en viajar al espacio?|Yuri Gagarin|Neil Armstrong|John Glenn|Buzz Aldrin
+Quen foi a primeira persoa en viaxar ao espazo?|Iuri Gagarin|Neil Armstrong|John Glenn|Buzz Aldrin
+Who was the first person in space?|Yuri Gagarin|Neil Armstrong|John Glenn|Buzz Aldrin
+
+his 2
+¿Quién introdujo la imprenta de tipos móviles en Europa?|Johannes Gutenberg|Leonardo da Vinci|Galileo Galilei|Martín Lutero
+Quen introduciu a imprenta de tipos móbiles en Europa?|Johannes Gutenberg|Leonardo da Vinci|Galileo Galilei|Martiño Lutero
+Who introduced movable-type printing to Europe?|Johannes Gutenberg|Leonardo da Vinci|Galileo Galilei|Martin Luther
+
+his 3
+¿En qué año cayó el Imperio romano de Occidente?|476|325|711|1066
+En que ano caeu o Imperio romano de Occidente?
+In which year did the Western Roman Empire fall?
+
+his 3
+¿Qué volcán sepultó Pompeya?|El Vesubio|El Etna|El Estrómboli|El Teide
+Que volcán sepultou Pompeia?|O Vesuvio|O Etna|O Stromboli|O Teide
+Which volcano buried Pompeii?|Vesuvius|Etna|Stromboli|Teide
+
+his 3
+¿Qué piedra ayudó a descifrar los jeroglíficos?|La piedra de Rosetta|La piedra del Sol|La piedra filosofal|La piedra de Blarney
+Que pedra axudou a descifrar os xeroglíficos?|A pedra de Rosetta|A pedra do Sol|A pedra filosofal|A pedra de Blarney
+Which stone helped to decipher hieroglyphs?|The Rosetta Stone|The Sun Stone|The Philosopher's Stone|The Blarney Stone
+
+geo 0
+¿Qué forma tiene la Tierra, más o menos?|De bola|De cubo|De plato|De estrella
+Que forma ten a Terra, máis ou menos?|De bóla|De cubo|De prato|De estrela
+What shape is the Earth, more or less?|A ball|A cube|A plate|A star
+
+geo 0
+¿Qué es más grande?|Un océano|Un río|Un charco|Un lago
+Que é máis grande?|Un océano|Un río|Unha poza|Un lago
+Which is the biggest?|An ocean|A river|A puddle|A lake
+
+geo 0
+¿Qué sale de un volcán cuando entra en erupción?|Lava|Nieve|Arena de playa|Agua del grifo
+Que sae dun volcán cando entra en erupción?|Lava|Neve|Area de praia|Auga da billa
+What comes out of an erupting volcano?|Lava|Snow|Beach sand|Tap water
+
+geo 0
+¿En qué país está la torre Eiffel?|En Francia|En Italia|En España|En Japón
+En que país está a torre Eiffel?|En Francia|En Italia|En España|No Xapón
+In which country is the Eiffel Tower?|France|Italy|Spain|Japan
+
+geo 1
+¿Cuál es el océano más grande?|El Pacífico|El Atlántico|El Índico|El Ártico
+Cal é o océano máis grande?|O Pacífico|O Atlántico|O Índico|O Ártico
+What is the largest ocean?|The Pacific|The Atlantic|The Indian|The Arctic
+
+geo 1
+¿Qué país tiene forma de bota?|Italia|Grecia|Portugal|Noruega
+Que país ten forma de bota?|Italia|Grecia|Portugal|Noruega
+Which country is shaped like a boot?|Italy|Greece|Portugal|Norway
+
+geo 1
+¿Con qué país comparte España su frontera más larga?|Con Portugal|Con Francia|Con Andorra|Con Marruecos
+Con que país comparte España a súa fronteira máis longa?|Con Portugal|Con Francia|Con Andorra|Con Marrocos
+Which country shares the longest border with Spain?|Portugal|France|Andorra|Morocco
+
+geo 2
+¿Qué línea imaginaria divide la Tierra en norte y sur?|El ecuador|El meridiano de Greenwich|El trópico de Cáncer|El círculo polar
+Que liña imaxinaria divide a Terra en norte e sur?|O ecuador|O meridiano de Greenwich|O trópico de Cáncer|O círculo polar
+Which imaginary line divides the Earth into north and south?|The Equator|The Greenwich meridian|The Tropic of Cancer|The polar circle
+
+geo 2
+¿Qué ciudad está en dos continentes, Europa y Asia?|Estambul|Atenas|El Cairo|Moscú
+Que cidade está en dous continentes, Europa e Asia?|Istambul|Atenas|O Cairo|Moscova
+Which city lies in both Europe and Asia?|Istanbul|Athens|Cairo|Moscow
+
+geo 3
+¿Cuál es la fosa oceánica más profunda?|La de las Marianas|La de Puerto Rico|La de Tonga|La de Japón
+Cal é a fosa oceánica máis profunda?|A das Marianas|A de Porto Rico|A de Tonga|A do Xapón
+What is the deepest ocean trench?|The Mariana Trench|The Puerto Rico Trench|The Tonga Trench|The Japan Trench

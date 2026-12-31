@@ -1,0 +1,637 @@
+{
+  "shots": [
+    "jugar",
+    {
+      "name": "trivial",
+      "room": {
+        "game": "trivial",
+        "seats": 5,
+        "seed": 4,
+        "moves": 12
+      }
+    },
+    {
+      "name": "dibujar",
+      "room": {
+        "game": "dibujar",
+        "seats": 5,
+        "seed": 366,
+        "play": [
+          [3, { "type": "choose", "index": 0 }],
+          [3, { "type": "draw", "n": 1, "ms": 1100, "ops": ["s/$%1*&}%h+O}*X+S}+O)~}(<*,}%1*&", "f&((*m"] }],
+          [2, { "type": "guess", "text": { "es": "sombrero", "gl": "sombreiro", "en": "hat" } }],
+          [3, { "type": "draw", "n": 2, "ms": 1100, "ops": ["s/$(2*&}(0'[}(6$s", "s$$(P%5}(T)U}+7)O}*&'G}(P%5", "f()1(P"] }],
+          [4, { "type": "guess", "text": { "es": "cometa", "gl": "papaventos", "en": "kite" } }],
+          [3, { "type": "draw", "n": 3, "ms": 1100, "ops": ["s$$'p%h}'l)U}%t)O}&q'f}'p%h", "f+'=(e", "s&$(6$s})1$J}(8$0}(6$s"] }],
+          [0, { "type": "guess", "text": { "es": "tienda de campaña", "gl": "tenda de campaña", "en": "tent" } }],
+          [1, { "type": "guess", "text": { "es": "isla", "gl": "illa", "en": "island" } }],
+          [3, { "type": "draw", "n": 4, "ms": 1100, "ops": ["s,$#A+ln]nRnFnAnFnSn[n]nRnFnAnFnSn]n[nQnFnAnGnSn]n[nQnFnAnGnSn]n[nQnFnA", "s,$#`,ad]dRdFdAdFdSd[d]dRdFdAdFdSd]d[dQdFdAdGdSd]d[dQdFdAdGdSd]d[dQdFdA", "s'$-7%+LfGdAa>^;W9R9L;G>AA>G;L9R9W;^>aAdGfLfRdWa^^aWdRf", "s'$,>#jO#", "s'$+%%5#S"] }],
+          [2, { "type": "guess", "text": { "es": "barco", "gl": "barco", "en": "boat" } }],
+          [4, { "type": "guess", "text": { "es": "playa", "gl": "praia", "en": "beach" } }]
+        ]
+      }
+    },
+    {
+      "name": "cruzadas",
+      "room": {
+        "game": "cruzadas",
+        "seats": 3,
+        "seed": { "es": 18, "gl": 15, "en": 18 },
+        "rivals": "easy",
+        "moves": 8
+      }
+    },
+    {
+      "name": "claves",
+      "room": {
+        "game": "claves",
+        "seats": 6,
+        "seed": 3,
+        "play": {
+          "es": [
+            [5, { "type": "signal", "word": "huerta", "count": 2 }],
+            [1, { "type": "point", "card": 13 }],
+            [1, { "type": "touch", "card": 13 }],
+            [1, { "type": "point", "card": 24 }],
+            [1, { "type": "touch", "card": 24 }],
+            [1, { "type": "end" }],
+            [4, { "type": "signal", "word": "museo", "count": 2 }],
+            [2, { "type": "point", "card": 11 }],
+            [2, { "type": "touch", "card": 11 }],
+            [2, { "type": "point", "card": 3 }],
+            [2, { "type": "touch", "card": 3 }],
+            [2, { "type": "point", "card": 21 }],
+            [2, { "type": "touch", "card": 21 }],
+            [5, { "type": "signal", "word": "atraco", "count": 2 }],
+            [3, { "type": "point", "card": 15 }],
+            [3, { "type": "touch", "card": 15 }],
+            [3, { "type": "point", "card": 22 }],
+            [3, { "type": "touch", "card": 22 }],
+            [3, { "type": "end" }],
+            [4, { "type": "signal", "word": "granja", "count": 2 }],
+            [2, { "type": "point", "card": 1 }],
+            [2, { "type": "touch", "card": 1 }],
+            [2, { "type": "point", "card": 9 }]
+          ],
+          "gl": [
+            [3, { "type": "signal", "word": "temporal", "count": 2 }],
+            [1, { "type": "point", "card": 24 }],
+            [1, { "type": "touch", "card": 24 }],
+            [1, { "type": "point", "card": 3 }],
+            [1, { "type": "touch", "card": 3 }],
+            [1, { "type": "end" }],
+            [4, { "type": "signal", "word": "castelo", "count": 2 }],
+            [2, { "type": "point", "card": 6 }],
+            [2, { "type": "touch", "card": 6 }],
+            [2, { "type": "point", "card": 12 }],
+            [2, { "type": "touch", "card": 12 }],
+            [2, { "type": "point", "card": 10 }],
+            [2, { "type": "touch", "card": 10 }],
+            [3, { "type": "signal", "word": "moeda", "count": 2 }],
+            [5, { "type": "point", "card": 22 }],
+            [5, { "type": "touch", "card": 22 }],
+            [5, { "type": "point", "card": 21 }],
+            [5, { "type": "touch", "card": 21 }],
+            [5, { "type": "end" }],
+            [4, { "type": "signal", "word": "vaqueiro", "count": 2 }],
+            [2, { "type": "point", "card": 4 }],
+            [2, { "type": "touch", "card": 4 }],
+            [2, { "type": "point", "card": 13 }]
+          ],
+          "en": [
+            [3, { "type": "signal", "word": "winter", "count": 2 }],
+            [1, { "type": "point", "card": 24 }],
+            [1, { "type": "touch", "card": 24 }],
+            [1, { "type": "point", "card": 3 }],
+            [1, { "type": "touch", "card": 3 }],
+            [1, { "type": "end" }],
+            [4, { "type": "signal", "word": "desert", "count": 2 }],
+            [2, { "type": "point", "card": 6 }],
+            [2, { "type": "touch", "card": 6 }],
+            [2, { "type": "point", "card": 12 }],
+            [2, { "type": "touch", "card": 12 }],
+            [2, { "type": "point", "card": 11 }],
+            [2, { "type": "touch", "card": 11 }],
+            [3, { "type": "signal", "word": "vault", "count": 2 }],
+            [5, { "type": "point", "card": 22 }],
+            [5, { "type": "touch", "card": 22 }],
+            [5, { "type": "point", "card": 20 }],
+            [5, { "type": "touch", "card": 20 }],
+            [5, { "type": "end" }],
+            [4, { "type": "signal", "word": "face", "count": 2 }],
+            [2, { "type": "point", "card": 14 }],
+            [2, { "type": "touch", "card": 14 }],
+            [2, { "type": "point", "card": 16 }]
+          ]
+        }
+      }
+    },
+    {
+      "name": "guia",
+      "room": {
+        "game": "trivial",
+        "guide": true
+      }
+    },
+    {
+      "name": "clasificacion",
+      "view": "jugar",
+      "tab": 3
+    },
+    "resultados"
+  ],
+  "records": [
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "trivial",
+        "persona": "participant:lucia",
+        "nombre": "Lucía Ferreiro",
+        "ganada": true,
+        "empate": false,
+        "puntos": 1840,
+        "jugadores": 5,
+        "fecha": {
+          "$hours": -2.5
+        },
+        "sala": "partida-8"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "trivial",
+        "persona": "owner",
+        "nombre": "Sabela Rey",
+        "ganada": false,
+        "empate": false,
+        "puntos": 1120,
+        "jugadores": 5,
+        "fecha": {
+          "$hours": -2.5
+        },
+        "sala": "partida-8"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "trivial",
+        "persona": "participant:martin",
+        "nombre": "Martín Osorio",
+        "ganada": false,
+        "empate": false,
+        "puntos": 1121,
+        "jugadores": 5,
+        "fecha": {
+          "$hours": -2.5
+        },
+        "sala": "partida-8"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "trivial",
+        "persona": "participant:iago",
+        "nombre": "Iago Souto",
+        "ganada": false,
+        "empate": false,
+        "puntos": 1122,
+        "jugadores": 5,
+        "fecha": {
+          "$hours": -2.5
+        },
+        "sala": "partida-8"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "trivial",
+        "persona": "participant:noa",
+        "nombre": "Noa Prieto",
+        "ganada": false,
+        "empate": false,
+        "puntos": 1123,
+        "jugadores": 5,
+        "fecha": {
+          "$hours": -2.5
+        },
+        "sala": "partida-8"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "dibujar",
+        "persona": "owner",
+        "nombre": "Sabela Rey",
+        "ganada": true,
+        "empate": false,
+        "puntos": 41,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -4
+        },
+        "sala": "partida-7"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "dibujar",
+        "persona": "participant:lucia",
+        "nombre": "Lucía Ferreiro",
+        "ganada": false,
+        "empate": false,
+        "puntos": 22,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -4
+        },
+        "sala": "partida-7"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "dibujar",
+        "persona": "participant:martin",
+        "nombre": "Martín Osorio",
+        "ganada": false,
+        "empate": false,
+        "puntos": 23,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -4
+        },
+        "sala": "partida-7"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "dibujar",
+        "persona": "participant:iago",
+        "nombre": "Iago Souto",
+        "ganada": false,
+        "empate": false,
+        "puntos": 24,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -4
+        },
+        "sala": "partida-7"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "cruzadas",
+        "persona": "participant:lucia",
+        "nombre": "Lucía Ferreiro",
+        "ganada": true,
+        "empate": false,
+        "puntos": 212,
+        "jugadores": 3,
+        "fecha": {
+          "$hours": -26
+        },
+        "sala": "partida-6"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "cruzadas",
+        "persona": "owner",
+        "nombre": "Sabela Rey",
+        "ganada": false,
+        "empate": false,
+        "puntos": 148,
+        "jugadores": 3,
+        "fecha": {
+          "$hours": -26
+        },
+        "sala": "partida-6"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "cruzadas",
+        "persona": "participant:martin",
+        "nombre": "Martín Osorio",
+        "ganada": false,
+        "empate": false,
+        "puntos": 149,
+        "jugadores": 3,
+        "fecha": {
+          "$hours": -26
+        },
+        "sala": "partida-6"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "claves",
+        "persona": "participant:martin",
+        "nombre": "Martín Osorio",
+        "ganada": true,
+        "empate": false,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -28.5
+        },
+        "sala": "partida-5"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "claves",
+        "persona": "owner",
+        "nombre": "Sabela Rey",
+        "ganada": false,
+        "empate": false,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -28.5
+        },
+        "sala": "partida-5"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "claves",
+        "persona": "participant:lucia",
+        "nombre": "Lucía Ferreiro",
+        "ganada": true,
+        "empate": false,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -28.5
+        },
+        "sala": "partida-5"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "claves",
+        "persona": "participant:iago",
+        "nombre": "Iago Souto",
+        "ganada": false,
+        "empate": false,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -28.5
+        },
+        "sala": "partida-5"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "impostor",
+        "persona": "participant:lucia",
+        "nombre": "Lucía Ferreiro",
+        "ganada": true,
+        "empate": false,
+        "puntos": 9,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -50
+        },
+        "sala": "partida-4"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "impostor",
+        "persona": "owner",
+        "nombre": "Sabela Rey",
+        "ganada": false,
+        "empate": false,
+        "puntos": 4,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -50
+        },
+        "sala": "partida-4"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "impostor",
+        "persona": "participant:martin",
+        "nombre": "Martín Osorio",
+        "ganada": false,
+        "empate": false,
+        "puntos": 5,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -50
+        },
+        "sala": "partida-4"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "impostor",
+        "persona": "participant:iago",
+        "nombre": "Iago Souto",
+        "ganada": false,
+        "empate": false,
+        "puntos": 6,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -50
+        },
+        "sala": "partida-4"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "trivial",
+        "persona": "participant:lucia",
+        "nombre": "Lucía Ferreiro",
+        "ganada": true,
+        "empate": false,
+        "puntos": 1610,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -74
+        },
+        "sala": "partida-3"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "trivial",
+        "persona": "owner",
+        "nombre": "Sabela Rey",
+        "ganada": false,
+        "empate": false,
+        "puntos": 930,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -74
+        },
+        "sala": "partida-3"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "trivial",
+        "persona": "participant:martin",
+        "nombre": "Martín Osorio",
+        "ganada": false,
+        "empate": false,
+        "puntos": 931,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -74
+        },
+        "sala": "partida-3"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "trivial",
+        "persona": "participant:iago",
+        "nombre": "Iago Souto",
+        "ganada": false,
+        "empate": false,
+        "puntos": 932,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -74
+        },
+        "sala": "partida-3"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "dibujar",
+        "persona": "owner",
+        "nombre": "Sabela Rey",
+        "ganada": true,
+        "empate": false,
+        "puntos": 38,
+        "jugadores": 5,
+        "fecha": {
+          "$hours": -99
+        },
+        "sala": "partida-2"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "dibujar",
+        "persona": "participant:lucia",
+        "nombre": "Lucía Ferreiro",
+        "ganada": false,
+        "empate": false,
+        "puntos": 19,
+        "jugadores": 5,
+        "fecha": {
+          "$hours": -99
+        },
+        "sala": "partida-2"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "dibujar",
+        "persona": "participant:martin",
+        "nombre": "Martín Osorio",
+        "ganada": false,
+        "empate": false,
+        "puntos": 20,
+        "jugadores": 5,
+        "fecha": {
+          "$hours": -99
+        },
+        "sala": "partida-2"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "dibujar",
+        "persona": "participant:iago",
+        "nombre": "Iago Souto",
+        "ganada": false,
+        "empate": false,
+        "puntos": 21,
+        "jugadores": 5,
+        "fecha": {
+          "$hours": -99
+        },
+        "sala": "partida-2"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "dibujar",
+        "persona": "participant:noa",
+        "nombre": "Noa Prieto",
+        "ganada": false,
+        "empate": false,
+        "puntos": 22,
+        "jugadores": 5,
+        "fecha": {
+          "$hours": -99
+        },
+        "sala": "partida-2"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "cruzadas",
+        "persona": "participant:iago",
+        "nombre": "Iago Souto",
+        "ganada": true,
+        "empate": false,
+        "puntos": 267,
+        "jugadores": 2,
+        "fecha": {
+          "$hours": -122.5
+        },
+        "sala": "partida-1"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "cruzadas",
+        "persona": "owner",
+        "nombre": "Sabela Rey",
+        "ganada": false,
+        "empate": false,
+        "puntos": 205,
+        "jugadores": 2,
+        "fecha": {
+          "$hours": -122.5
+        },
+        "sala": "partida-1"
+      }
+    }
+  ]
+}
