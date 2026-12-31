@@ -396,7 +396,7 @@
     "guia.go.mesa.starts.random": "**At random.**",
     "guia.go.mesa.starts.seat0": "**The first seat.**",
     "guia.go.mesa.starts.seat1": "**The second seat.**",
-    "guia.go.mesa.tiempo": "If you run out while playing, you lose. While checking dead stones, it counts as agreeing.",
+    "guia.go.mesa.tiempo": "If you run out while playing, you lose. While checking dead stones, the automatic proposal is counted.",
     "guia.go.r.ocho": "8 crossings held",
     "guia.go.r.cruce": "On the crossings",
     "guia.go.r.ultima": "Last liberty",

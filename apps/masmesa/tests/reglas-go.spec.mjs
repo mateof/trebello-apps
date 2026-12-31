@@ -160,3 +160,55 @@ test('random games always end and never repeat a position', () => {
     });
   }
 });
+
+const DISPUTED = '. . . . X O . . .\n'.repeat(9);
+
+test('whoever does not answer the count in time gets the automatic proposal, not the marks of the rival', () => {
+  const game = tableWith(DISPUTED);
+  pass(game);
+  pass(game);
+  expect(game.view(0)).toMatchObject({ dead: [], scores: [45, 43] });
+  game.act(0, { type: 'agree' });
+  game.act(1, { type: 'mark', at: at(4, 0) });
+  game.act(1, { type: 'agree' });
+  game.timeout(0);
+  expect(game.result()).toEqual({ winners: [0], draw: false, scores: [45, 43], reason: 'score' });
+});
+
+test('marks that both agreed on count, and a silent rival leaves the proposal open to the other', () => {
+  const agreed = tableWith(SETTLED);
+  pass(agreed);
+  pass(agreed);
+  agreed.act(1, { type: 'mark', at: at(7, 6) });
+  for (const seat of [0, 1]) agreed.act(seat, { type: 'agree' });
+  expect(agreed.result().scores[0]).toBeLessThan(36);
+  const silent = tableWith(SETTLED);
+  pass(silent);
+  pass(silent);
+  silent.act(1, { type: 'mark', at: at(7, 6) });
+  silent.timeout(0);
+  expect(silent.view(1)).toMatchObject({ dead: [at(7, 6)], agreed: [true, false], turn: [1], scores: [36, 52] });
+});
+
+const THREE_KOS = `
+  . X O . . . . . .
+  X . X O . . . . .
+  . X O . . . . . .
+  . X O . . . . . .
+  X O . O . . . . .
+  . X O . . . . . .
+  . X O . . . . . .
+  X . X O . . . . .
+  . X O . . . . . .`;
+
+test('a cycle through three kos cannot bring back a position from six turns before', () => {
+  const game = tableWith(THREE_KOS, { state: { current: 1 } });
+  const cycle = [at(1, 1), at(2, 4), at(1, 7), at(2, 1), at(1, 4), at(2, 7)];
+  for (const point of cycle) {
+    place(game, point);
+    expect(eventOf(game, 'capture').points).toHaveLength(1);
+  }
+  expect(game.view(null).board).toBe(boardOf(THREE_KOS));
+  expect(game.view(1).banned).toEqual([at(1, 1), at(1, 7)]);
+  for (const point of [at(1, 1), at(1, 7)]) expect(rejection(() => place(game, point))).toBe('repeated');
+});

@@ -396,7 +396,7 @@
     "guia.go.mesa.starts.random": "**Al azar.**",
     "guia.go.mesa.starts.seat0": "**El primer asiento.**",
     "guia.go.mesa.starts.seat1": "**El segundo asiento.**",
-    "guia.go.mesa.tiempo": "Si se te acaba jugando, pierdes. Al repasar las piedras muertas, vale como estar de acuerdo.",
+    "guia.go.mesa.tiempo": "Si se te acaba jugando, pierdes. Al repasar las piedras muertas, se cuenta con la propuesta automática.",
     "guia.go.r.ocho": "8 cruces rodeados",
     "guia.go.r.cruce": "En los cruces",
     "guia.go.r.ultima": "Última libertad",

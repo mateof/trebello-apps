@@ -20,30 +20,41 @@ var Goban = (() => {
   const PLAY_AWAY = 10;
   const HANDICAPS = { 9: [[2, 2], [6, 6], [6, 2], [2, 6], [4, 4]], 13: [[3, 3], [9, 9], [9, 3], [3, 9], [6, 6]] };
   const DEAD = 0.42;
-  let shapes = null;
+  let halves = null;
 
-  function shapeTable() {
-    if (shapes) return shapes;
-    shapes = new Uint8Array(65536);
+  function shapeSigns() {
+    const found = new Set();
     const turnRight = (rows) => [0, 1, 2].map((x) => [2, 1, 0].map((y) => rows[y][x]).join(''));
     const mirror = (rows) => rows.map((row) => [...row].reverse().join(''));
-    const mark = (signs, i, index) => {
-      if (i === 8) {
-        shapes[index] = 1;
-        return;
-      }
-      for (const value of MEANING[signs[i]]) mark(signs, i + 1, index | (value << (2 * i)));
-    };
     for (const shape of SHAPES) for (const flipped of [shape, mirror(shape)]) {
       let rows = flipped;
       for (let turns = 0; turns < 4; turns += 1) {
-        const signs = [...(rows[0] + rows[1][0] + rows[1][2] + rows[2])];
-        mark(signs, 0, 0);
-        mark(signs.map((sign) => ({ X: 'O', O: 'X', x: 'o', o: 'x' })[sign] ?? sign), 0, 0);
+        const signs = rows[0] + rows[1][0] + rows[1][2] + rows[2];
+        found.add(signs);
+        found.add([...signs].map((sign) => ({ X: 'O', O: 'X', x: 'o', o: 'x' })[sign] ?? sign).join(''));
         rows = turnRight(rows);
       }
     }
-    return shapes;
+    return [...found];
+  }
+
+  function shapeHalves() {
+    if (halves) return halves;
+    const signs = shapeSigns();
+    const words = Math.ceil(signs.length / 32);
+    const fits = new Int32Array(8 * 4 * words);
+    signs.forEach((shape, k) => {
+      for (let i = 0; i < 8; i += 1) for (const value of MEANING[shape[i]]) fits[(i * 4 + value) * words + (k >> 5)] |= 1 << (k & 31);
+    });
+    const [low, high] = [0, 4].map((first) => {
+      const half = new Int32Array(256 * words);
+      for (let key = 0; key < 256; key += 1) for (let word = 0; word < words; word += 1) {
+        half[key * words + word] = fits[(first * 4 + (key & 3)) * words + word] & fits[((first + 1) * 4 + ((key >> 2) & 3)) * words + word] & fits[((first + 2) * 4 + ((key >> 4) & 3)) * words + word] & fits[((first + 3) * 4 + (key >> 6)) * words + word];
+      }
+      return half;
+    });
+    halves = { low, high, words };
+    return halves;
   }
 
   function make(size) {
@@ -56,7 +67,6 @@ var Goban = (() => {
     const SIDES = [-W, -1, 1, W];
     const CORNERS = [-W - 1, -W + 1, W - 1, W + 1];
     const AROUND = [-W - 1, -W, -W + 1, -1, 1, W - 1, W, W + 1];
-    const table = shapeTable();
     const color = new Int8Array(LENGTH).fill(WALL);
     const head = new Int16Array(LENGTH);
     const next = new Int16Array(LENGTH);
@@ -229,7 +239,11 @@ var Goban = (() => {
     function matches(point) {
       let key = 0;
       for (let i = 0; i < 8; i += 1) key |= color[point + AROUND[i]] << (2 * i);
-      return table[key] === 1;
+      const { low, high, words } = halves ?? shapeHalves();
+      const left = (key & 255) * words;
+      const right = (key >> 8) * words;
+      for (let word = 0; word < words; word += 1) if (low[left + word] & high[right + word]) return true;
+      return false;
     }
 
     function rescue(group, side) {
@@ -287,7 +301,8 @@ var Goban = (() => {
     function playout(side, previous) {
       let passes = 0;
       const limit = total * 3;
-      for (let turn = 0; turn < limit && passes < 2; turn += 1) {
+      let turn = 0;
+      for (; turn < limit && passes < 2; turn += 1) {
         const point = answer(previous, side) || wander(side);
         if (point) {
           play(point, side);
@@ -300,6 +315,7 @@ var Goban = (() => {
         previous = point;
         side = 3 - side;
       }
+      return turn;
     }
 
     function ownerOf(point) {
@@ -387,18 +403,19 @@ var Goban = (() => {
     return { owners, black: owners.filter((owner) => owner === 1).length, white: owners.filter((owner) => owner === 2).length };
   }
 
-  function forecast(cells, size, games, seed) {
+  function forecast(cells, size, games, seed, moves = Infinity) {
     const board = on(size);
     const held = [0, 1, 2].map(() => new Float64Array(size * size));
     board.sow(seed);
     board.load(cells);
     board.save();
-    for (let game = 0; game < games; game += 1) {
+    let game = 0;
+    for (let spent = 0; game < games && spent < moves; game += 1) {
       board.restore();
-      board.playout(1 + (game & 1), 0);
-      for (let i = 0; i < size * size; i += 1) held[board.ownerOf(board.at[i])][i] += 1 / games;
+      spent += board.playout(1 + (game & 1), 0);
+      for (let i = 0; i < size * size; i += 1) held[board.ownerOf(board.at[i])][i] += 1;
     }
-    return held;
+    return held.map((list) => list.map((times) => times / game));
   }
 
   function deadFrom(cells, size, held) {
@@ -408,7 +425,7 @@ var Goban = (() => {
     }).sort((one, other) => one - other);
   }
 
-  const deadOf = (cells, size, games, seed) => deadFrom(cells, size, forecast(cells, size, games, seed));
+  const deadOf = (cells, size, games, seed, moves) => deadFrom(cells, size, forecast(cells, size, games, seed, moves));
 
   return { on, region, groupsOf, areas, forecast, deadFrom, deadOf, nearOf, HANDICAPS };
 })();
