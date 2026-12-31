@@ -143,6 +143,8 @@ Cada juego con máquina tiene un `rival-<juego>.js` que llama a `Rival.define` c
 
 `npm run juegos:torneo -- --app tablero --juego ajedrez --partidas 100` enfrenta cada nivel con el anterior y le pide al menos el 65 % de los puntos. `--corto` juega la serie de `tests/torneos.json`, la misma de la CI. `npm run juegos:medir` mide la CPU en el proceso real de Trebello.
 
+Con suerte o cartas ocultas, `--asientos 4` llena la mesa con los dos niveles alternados: con 4, uno juega en los asientos 0 y 2 y el otro en 1 y 3, así que también sirve para parejas. El mismo reparto se juega con los niveles cambiados de asiento (2 partidas con asientos pares, 6 con 3 y 10 con 5) y esa tanda cuenta como un solo dato para el margen. Se puntúa la parte de la victoria que se lleva el nivel alto: 50 % es igualdad. En `torneos.json`, cada entrada admite `juego`, `opciones`, `asientos`, `niveles`, `partidas` y `minimo` (0,65 si no lo pones). Para que salgan en las tablas, `decide` devuelve también `nodes`, los nodos o partidas imaginadas, y `depth`.
+
 `tools/bots/v1.js` es una copia de la biblioteca de Trebello (MIT). No se edita: se actualiza con `TREBELLO_DIR=<carpeta> npm run bots:sync`.
 
 ## Pensado para el móvil
