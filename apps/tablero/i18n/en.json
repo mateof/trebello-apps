@@ -2,7 +2,7 @@
   "name": "Board games",
   "summary": "Chess, draughts, parchís, sea battle and six more classics to play online from your phone.",
   "description": "## What you can play\n- **Chess**: The classic, with a clock if you like.\n- **Draughts**: Spanish, English or international. Capturing is compulsory.\n- **Sea battle**: Hide your ships and find the enemy fleet.\n- **Four in a row**: Drop your discs and line up four.\n- **Reversi**: Trap your rival’s discs and flip them.\n- **Parchís**: Bring your pieces out, capture and get home first.\n- **Game of the goose**: From goose to goose, past the well, the prison and death.\n- **Dominoes**: Match your tiles and go out first. Four play in pairs.\n- **Backgammon**: Dice and strategy to bear off your fifteen pieces.\n- **Nine men’s morris**: Line up three pieces and take one from your rival.\n\n## Invite anyone\nCreate a table and share the code, the QR or the link. With a guest link people play without an account. You can also join a quick game or watch others.\n\n## Made for phones\nEverything is played with one hand. If you lose the connection, you come back to the game where it was.\n\n## Ranking\nIt counts games between people with an account. Games with guests do not count.",
-  "changes": "First version.",
+  "changes": "Play chess, draughts, four in a row, reversi and nine men's morris against the computer, with four levels. And My tables shows your open tables, so you can go back to them or close them.",
   "shots": {
     "ajedrez": "Chess, with captured pieces in view",
     "parchis": "Parchís for four",

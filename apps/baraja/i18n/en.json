@@ -2,7 +2,7 @@
   "name": "Spanish cards",
   "summary": "Nine Spanish card games to play online with anyone, from your phone.",
   "description": "## What you can play\n- **Brisca**: Win tricks and score the most points. Four play in pairs.\n- **Tute**: Tricks, declarations and ten for the last one. Two people or two pairs.\n- **Subastado**: Bid for the points you will make and deliver. Four play in pairs.\n- **Mus**: Grande, chica, pares and juego, with raises and all-in bets.\n- **Escoba**: Add up to fifteen with the cards on the table and sweep them all.\n- **Chinchón**: Meld your seven cards and close before anyone else.\n- **Cinquillo**: Grow the runs from the fives and empty your hand.\n- **Seven and a half**: Get close to seven and a half without going over and beat the bank.\n- **Pocha**: Guess exactly how many tricks you will win each round.\n\n## Invite anyone\nCreate a table and share the code, the QR or the link. With a guest link people play without an account. You can also join a quick game or watch others.\n\n## Made for phones\nEverything is played with one hand. If you lose the connection, you come back to the game where it was.\n\n## Ranking\nIt counts games between people with an account. Games with guests do not count.",
-  "changes": "First version.",
+  "changes": "My tables shows your open tables, so you can go back to them or close them.",
   "shots": {
     "mus": "Mus in pairs, with bets and going all in",
     "chinchon": "Chinchón: build your sets and close",

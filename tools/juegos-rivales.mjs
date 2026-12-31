@@ -1,12 +1,8 @@
-import { existsSync } from 'node:fs';
 import { createContext, runInContext } from 'node:vm';
 import { randomFrom } from '../tests/harness/rules.mjs';
 
 const PRESUPUESTO = 1e9;
-const COPIA = new URL('./bots.mjs', import.meta.url);
 const copiar = (valor) => (valor === undefined ? undefined : JSON.parse(JSON.stringify(valor)));
-
-export const bibliotecaDeRivales = async () => (existsSync(COPIA) ? (await import(COPIA.href)).botsLibrary() : null);
 
 export class Rival {
   constructor({ juego, biblioteca, reglas, modulos, semilla = 1 }) {

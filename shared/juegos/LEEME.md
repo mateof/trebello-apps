@@ -131,6 +131,14 @@ Sin el módulo, sin `bots` o sin `trebello.sdk.has('rooms.bots')`, la ficha y la
 
 Trebello no tiene una orden para salir de una mesa por su `id`. «Mis mesas» la abre con `rooms.open(id)` y usa `leave()`. `rooms.open` devuelve siempre la misma sala mientras siga abierta, así que nunca se cierra la que está en pantalla.
 
+### El rival
+
+Cada juego con máquina tiene un `rival-<juego>.js` que llama a `Rival.define` con `imagine`, `board`, `roots`, `played`, `fresh`, `levels`, `level`, `even`, `hopeless`, `note` y, si tiene aperturas, `book`. La máquina solo recibe la vista de su asiento. La fuerza se fija por nodos, no por tiempo, para que los torneos se puedan repetir.
+
+`npm run juegos:torneo -- --app tablero --juego ajedrez --partidas 100` enfrenta cada nivel con el anterior y le pide al menos el 65 % de los puntos. `--corto` juega la serie de `tests/torneos.json`, la misma de la CI. `npm run juegos:medir` mide la CPU en el proceso real de Trebello.
+
+`tools/bots/v1.js` es una copia de la biblioteca de Trebello (MIT). No se edita: se actualiza con `TREBELLO_DIR=<carpeta> npm run bots:sync`.
+
 ## Pensado para el móvil
 
 El diseño principal es 360 × 640 en vertical y con una mano. La partida cabe entera sin desplazar. `raiz` (`.mz-escena`) es un contenedor de tamaño: mide con `cqw` y `cqh`, nunca con `vw`, y todo se adapta solo al girar.

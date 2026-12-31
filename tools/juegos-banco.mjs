@@ -3,8 +3,9 @@ import { createServer } from 'node:http';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadRules } from '../tests/harness/rules.mjs';
+import { botsLibrary } from './bots.mjs';
 import { agregar, esquemasReales, listar, revisar } from './juegos-contrato.mjs';
-import { bibliotecaDeRivales, Rival } from './juegos-rivales.mjs';
+import { Rival } from './juegos-rivales.mjs';
 import { Salas } from './juegos-salas.mjs';
 import { appIds, loadApp, modulePath, moduleSource, translate } from './source.mjs';
 
@@ -294,7 +295,7 @@ export class Banco {
 
   async escuchar(puerto = 0) {
     this.reales = await esquemasReales();
-    this.biblioteca = await bibliotecaDeRivales();
+    this.biblioteca = botsLibrary();
     this.servidor = createServer((peticion, respuesta) => this.atender(peticion, respuesta));
     return new Promise((listo) => this.servidor.listen(puerto, '127.0.0.1', () => listo(this.servidor.address().port)));
   }

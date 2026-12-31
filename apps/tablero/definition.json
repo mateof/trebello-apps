@@ -95,6 +95,7 @@
         "portadas-tablero",
         "mesa-estilos",
         "guia",
+        "maquinas",
         "mesa",
         "duelo",
         "juego-ajedrez",
@@ -472,6 +473,11 @@
       "name": "guia",
       "file": "shared:juegos/guia.js",
       "strings": "guia."
+    },
+    {
+      "id": "maquinas",
+      "name": "maquinas",
+      "file": "shared:juegos/maquinas.js"
     },
     {
       "id": "mesa",
