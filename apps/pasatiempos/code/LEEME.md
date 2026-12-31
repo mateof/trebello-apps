@@ -1,0 +1,124 @@
+# Pasatiempos: armazón y contrato
+
+La app son diez pasatiempos para jugar a solas. El armazón pone todo lo que comparten: portada, niveles, reto del día, guardado, reloj, pistas, final, marcas y clasificación. Cada juego escribe solo su tablero.
+
+| Módulo | Da | Para |
+| --- | --- | --- |
+| `nucleo.js`, `efectos.js` | `Nucleo`, `Sonido`, `Efectos` | los del armazón de juegos (`shared/juegos/LEEME.md`): nodos, arrastrar, teclado, sonidos, animaciones |
+| `azar.js` | `Azar` | azar con semilla, días locales, rachas y trabajo a ratos |
+| `reloj.js` | `Reloj` | cronómetro con motivos de pausa |
+| `guardado.js` | `Guardado` | partidas a medias en `prefs`, con freno de escrituras |
+| `marcas.js` | `Marcas` | la colección `marcas` y sus consultas |
+| `estilos.js`, `pasatiempos.js` | `Pasatiempos` | pantallas y contrato |
+
+Cada juego tiene dos ficheros. `motor-<id>.js` es lógica pura, sin DOM, que se prueba en Node con cientos de semillas. `juego-<id>.js` es la pantalla y llama a `Pasatiempos.registrar`. Todos los módulos comparten ámbito: envuelve cada fichero en `{ }` y expón, como mucho, un nombre. Un juego sin registrar no sale en ningún sitio.
+
+## Registrar un juego
+
+```js
+{
+  const { texto } = Nucleo;
+
+  Pasatiempos.registrar('sopa', {
+    color: '#2f8f83',
+    portada: () => '<rect width="320" height="240" fill="#2f8f83"/>…',
+    niveles: [
+      { id: 'facil', etiqueta: texto('sopa.n.facil'), detalle: '8 × 8' },
+      { id: 'normal', etiqueta: texto('sopa.n.normal'), detalle: '10 × 10' },
+    ],
+    nivelInicial: 'facil',
+    diario: (dia, semana) => (semana > 4 ? 'normal' : 'facil'),
+    ayuda: [{ titulo: texto('sopa.ayuda.1.titulo'), texto: texto('sopa.ayuda.1'), figura: () => Nucleo.dibujo('<svg viewBox="0 0 112 112">…</svg>') }],
+    async montar(raiz, api) {
+      const tablero = await api.trabajar(MotorSopa.crear(api.semilla, api.nivel));
+      if (!tablero) return {};
+      let halladas = api.estado ?? [];
+      const pintar = () => {
+        raiz.replaceChildren(dibujarRejilla(tablero, halladas, encontrar));
+        api.herramientas([{ id: 'pista', icono: 'idea', etiqueta: texto('p.pista'), cuenta: api.pistas || null, alPulsar: darPista }]);
+      };
+      const encontrar = (palabra) => {
+        halladas = [...halladas, palabra];
+        api.guardar(halladas, { progreso: halladas.length / tablero.palabras.length });
+        pintar();
+        if (halladas.length === tablero.palabras.length) void api.terminar({ ganada: true });
+      };
+      if (!api.estado) api.guardar(halladas);
+      pintar();
+      return { redimensionar: pintar, destruir() {}, alAjustar(id, valor) {} };
+    },
+  });
+}
+```
+
+`tools/pasatiempos-banco/prueba.js` es un juego entero y mínimo del que copiar.
+
+| Campo | |
+| --- | --- |
+| `color` | color propio, con contraste suficiente para texto blanco. Llega a todo como `--j` |
+| `portada()` | interior de un SVG de 320 × 240. Va suelto en una imagen: sin fuentes propias ni `id` ajenos |
+| `niveles` | `{ id, etiqueta, detalle? }`. Los `id` son `peques`, `facil`, `normal`, `dificil` y `experto`: los usa el campo `nivel` de `marcas`. La etiqueta puede ser otra («2 palos») |
+| `nivelInicial` | el que sale elegido la primera vez |
+| `diario` | nivel del reto, o función `(dia, semana)` con `semana` de 0 (lunes) a 6 |
+| `medida` | con qué se ordenan las marcas. Por defecto `{ por: 'tiempo' }`. Admite `{ por: 'puntos', mayorEsMejor, formato: (n) => '' }` |
+| `ajustes` | interruptores del menú: `{ id, etiqueta, ayuda?, inicial }` |
+| `relojAlJugar` | el reloj no arranca hasta `api.reloj.arrancar()`. Sin esto arranca al acabar `montar` |
+| `ayuda` | de 3 a 5 pasos `{ titulo, texto, figura? }`, con figuras de 112 × 112 |
+| `montar(raiz, api)` | puede ser asíncrona. Devuelve `{ redimensionar?, destruir?, alAjustar? }` |
+
+Textos: en `ui` de los tres idiomas, con el prefijo del juego. El armazón lee `<id>.titulo`, `<id>.corto` (bajo la portada) y `<id>.lema` (en la ficha).
+
+## `api`
+
+| | |
+| --- | --- |
+| `id`, `nivel`, `diario`, `dia` | qué se juega |
+| `semilla`, `azar` | texto de la semilla y un azar ya creado con ella: `siguiente()`, `entero(n)`, `entre(a, b)`, `elegir(lista)`, `barajar(lista)`, `probable(p)`. La semilla del reto sale de juego, fecha local y nivel, así que es la misma para toda la familia |
+| `estado` | lo último guardado, o `null` si la partida es nueva |
+| `guardar(estado, { progreso })` | guarda sin apuntar en el historial. `progreso` va de 0 a 1 |
+| `apuntar(estado, { progreso })` | igual, y deja el estado anterior para deshacer |
+| `puedeDeshacer()`, `deshacer()` | `deshacer` devuelve el estado anterior, ya guardado, o `null` |
+| `reloj` | `ms()`, `arrancar()`, `parar()`, `seguir()`. Ya se para solo al ocultar la página, en pausa, con una hoja abierta y mientras se prepara el tablero |
+| `pista({ coste })`, `pistas` | cuenta una pista y suma 20 segundos al reloj, o los milisegundos de `coste` |
+| `terminar({ ganada, puntos, tiempo, titular, mensaje, detalles })` | acaba, apunta la marca y enseña el final. `tiempo` (segundos) sale del reloj si no lo das. `detalles` son pares `[rótulo, valor]`. Espera antes a tu animación de cierre |
+| `herramientas(lista)` | barra de botones: `{ id, icono, etiqueta, alPulsar, inactiva?, activa?, cuenta?, primaria? }`. Llámala en cada pintura, que solo cambia lo que toca. De 2 a 5 botones |
+| `trabajar(generador, { mensaje })` | ejecuta una función generadora (`function*`) a ratos de 10 ms, con un aviso si tarda. Devuelve su valor, o `null` si la persona se ha ido |
+| `ajuste(id)`, `ponerAjuste(id, valor)` | los `ajustes`, que se recuerdan por juego |
+| `mensaje(texto, { ms, tono })` | cinta sobre el tablero, leída en voz alta. `tono: 'mal'` en rojo |
+| `anunciar(texto)` | solo para lectores de pantalla |
+| `hoja`, `confirmar`, `elegir`, `ayuda` | diálogos, que paran el reloj |
+| `sonar(nombre)`, `vibrar(pulso)`, `fx` | los de `efectos.js` |
+| `el`, `svg`, `dibujo`, `icono`, `texto`, `cuantos` | nodos y textos. `icono` añade a los de `nucleo.js`: `deshacer`, `lapiz`, `goma`, `aspa`, `bloque`, `pala`, `lupa`, `varita`, `estrella`, `fuego`, `calendario`, `rejilla` |
+
+`raiz` es un contenedor de tamaño: mide con `cqw` y `cqh`. En vertical a 360 × 640 mide unos 344 × 506 y en apaisado a 640 × 360, unos 418 × 344. En apaisado, el botón de cerrar de Trebello tapa la esquina de arriba a la derecha: no pongas ahí nada que se toque.
+
+Variables de color, claras y oscuras: `--papel`, `--hoja`, `--hoja-2`, `--tinta`, `--tinta-2`, `--filo`, `--bien`, `--mal`, `--marca` y las del juego, `--j`, `--j-honda`, `--j-clara` (fondo suave) y `--j-tinta` (texto). `--display` es la letra de los títulos. Mete tu estilo con `Nucleo.estilo('sp-estilo', css)` y prefija tus clases. El SDK trae `button:hover`, que gana a una clase sola: usa dos.
+
+## Guardar
+
+- Las partidas a medias van en `prefs`: 4 KiB por valor y 32 KiB por persona entre todos los juegos, con una libre y un reto por juego. Por eso cada partida tiene **1.400 bytes** para su estado. El historial para deshacer usa lo que sobre: se guardan las últimas jugadas que quepan, y con la página abierta están todas (hasta 300).
+- Guarda el estado compacto: una cadena mejor que una lista de objetos. Lo que sale de la semilla no hace falta guardarlo, salvo que tarde en generarse.
+- La primera escritura sale al momento y las siguientes, como mucho una cada 0,9 segundos. Al ocultar o cerrar la página se escribe lo que falte.
+- El reto de otro día se borra al abrir la app.
+
+## Generar
+
+El mismo reto tiene que salir igual en todos los dispositivos: limita el trabajo por número de intentos, nunca por tiempo, y no uses `Math.random`, `Math.sin` ni nada que dependa del navegador. Una función generadora cede con `yield` cada pocos milisegundos de trabajo. En las pruebas, `Azar.deUnTiron(generador)` la ejecuta entera.
+
+## Marcas
+
+La colección `marcas` guarda una fila por partida terminada: `juego`, `nivel`, `persona`, `nombre`, `fecha`, `dia` (AAAA-MM-DD, local), `diario`, `ganada`, `tiempo` (segundos), `puntos`, `pistas` y `clave`.
+
+- La escribe la app de cada persona al terminar. No hay un servidor que arbitre y la ayuda lo dice.
+- El rol `jugador` solo puede crear marcas a su nombre y nadie más que el dueño puede cambiarlas o borrarlas. `clave` es única: en los retos sale de día, juego, nivel y persona, así que solo cuenta el primer intento.
+- Sin conexión, la marca espera en `prefs` y se manda al volver a abrir.
+- Con un enlace o un rol sin permiso se juega igual y la app lo avisa.
+
+## Banco de pruebas
+
+```
+npm run pasatiempos
+npm run pasatiempos -- --puerto 5001 --vacio
+```
+
+Abre la app sin Trebello, con marcas de mentira y los límites reales de `prefs` y de las consultas. En la dirección: `idioma`, `tema=oscuro`, `acceso=enlace` o `consulta`, `prefs=no`, `plena=no` y `prueba=1` para el juego de ejemplo. En las pruebas, `new BancoDePasatiempos({ vacio, prueba })` da también `marcas`, `prefs` y `cortes` (operaciones que fallan), y `cerrar()` falla si la app hizo una llamada que Trebello no admite.

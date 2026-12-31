@@ -1,0 +1,426 @@
+{
+  "collections": {
+    "marcas": {
+      "label": "%{c.marks}",
+      "titleField": "nombre",
+      "order": "-fecha",
+      "indexes": [
+        {
+          "fields": [
+            "clave"
+          ],
+          "unique": true
+        },
+        {
+          "fields": [
+            "dia"
+          ]
+        }
+      ],
+      "fields": {
+        "juego": {
+          "type": "enum",
+          "label": "%{f.game}",
+          "required": true,
+          "values": [
+            "sudoku",
+            "nonogramas",
+            "buscaminas",
+            "dosmil",
+            "parejas",
+            "klondike",
+            "spider",
+            "cartablanca",
+            "palabradia",
+            "sopa"
+          ],
+          "valueLabels": {
+            "sudoku": "%{g.sudoku}",
+            "nonogramas": "%{g.nonogramas}",
+            "buscaminas": "%{g.buscaminas}",
+            "dosmil": "%{g.dosmil}",
+            "parejas": "%{g.parejas}",
+            "klondike": "%{g.klondike}",
+            "spider": "%{g.spider}",
+            "cartablanca": "%{g.cartablanca}",
+            "palabradia": "%{g.palabradia}",
+            "sopa": "%{g.sopa}"
+          },
+          "valueIcons": {
+            "sudoku": "grid-3x3",
+            "nonogramas": "grid-2x2",
+            "buscaminas": "bomb",
+            "dosmil": "plus",
+            "parejas": "copy",
+            "klondike": "spade",
+            "spider": "spade",
+            "cartablanca": "club",
+            "palabradia": "type",
+            "sopa": "search"
+          }
+        },
+        "nivel": {
+          "type": "enum",
+          "label": "%{f.level}",
+          "required": true,
+          "values": [
+            "peques",
+            "facil",
+            "normal",
+            "dificil",
+            "experto"
+          ],
+          "valueLabels": {
+            "peques": "%{n.peques}",
+            "facil": "%{n.facil}",
+            "normal": "%{n.normal}",
+            "dificil": "%{n.dificil}",
+            "experto": "%{n.experto}"
+          }
+        },
+        "persona": {
+          "type": "string",
+          "label": "%{f.person}",
+          "format": "person",
+          "required": true
+        },
+        "nombre": {
+          "type": "string",
+          "label": "%{f.name}"
+        },
+        "fecha": {
+          "type": "datetime",
+          "label": "%{f.date}",
+          "required": true
+        },
+        "dia": {
+          "type": "string",
+          "label": "%{f.day}",
+          "required": true
+        },
+        "diario": {
+          "type": "boolean",
+          "label": "%{f.daily}"
+        },
+        "ganada": {
+          "type": "boolean",
+          "label": "%{f.won}"
+        },
+        "tiempo": {
+          "type": "integer",
+          "label": "%{f.time}"
+        },
+        "puntos": {
+          "type": "integer",
+          "label": "%{f.score}"
+        },
+        "pistas": {
+          "type": "integer",
+          "label": "%{f.hints}"
+        },
+        "clave": {
+          "type": "string",
+          "label": "%{f.key}",
+          "required": true,
+          "hidden": true
+        }
+      }
+    }
+  },
+  "views": [
+    {
+      "id": "jugar",
+      "type": "custom",
+      "label": "%{v.play}",
+      "icon": "puzzle",
+      "module": "inicio",
+      "include": [
+        "nucleo",
+        "efectos",
+        "azar",
+        "reloj",
+        "guardado",
+        "marcas",
+        "estilos",
+        "pasatiempos",
+        "motor-sudoku",
+        "juego-sudoku",
+        "dibujos-nonogramas",
+        "motor-nonogramas",
+        "juego-nonogramas",
+        "motor-buscaminas",
+        "juego-buscaminas",
+        "motor-dosmil",
+        "juego-dosmil",
+        "dibujos-parejas",
+        "motor-parejas",
+        "juego-parejas",
+        "cartas",
+        "motor-klondike",
+        "juego-klondike",
+        "motor-spider",
+        "juego-spider",
+        "motor-cartablanca",
+        "juego-cartablanca",
+        "palabras",
+        "motor-palabradia",
+        "juego-palabradia",
+        "motor-sopa",
+        "juego-sopa"
+      ]
+    },
+    {
+      "id": "marcas",
+      "type": "table",
+      "label": "%{v.marks}",
+      "icon": "trophy",
+      "collection": "marcas",
+      "columns": [
+        "fecha",
+        "juego",
+        "nivel",
+        "nombre",
+        "ganada",
+        "tiempo",
+        "puntos",
+        "diario"
+      ]
+    }
+  ],
+  "card": {
+    "kind": "count",
+    "collection": "marcas",
+    "label": "%{card}",
+    "where": {
+      "ganada": true
+    }
+  },
+  "roles": {
+    "jugador": {
+      "label": "%{roles.player}",
+      "description": "%{roles.player.hint}",
+      "icon": "puzzle",
+      "color": "sky",
+      "collections": {
+        "marcas": {
+          "read": "all",
+          "create": {
+            "where": "persona == me.actor && contains(clave, me.actor)"
+          }
+        }
+      },
+      "views": "*"
+    },
+    "consulta": {
+      "label": "%{roles.reader}",
+      "description": "%{roles.reader.hint}",
+      "icon": "eye",
+      "color": "slate",
+      "collections": {
+        "marcas": {
+          "read": "all"
+        }
+      },
+      "views": "*"
+    }
+  },
+  "agent": {
+    "description": "%{agent.description}",
+    "instructions": "Single player puzzles for a family: sudoku, nonogramas, buscaminas, dosmil, parejas, klondike, spider, cartablanca, palabradia and sopa. This assistant cannot see, start or change a game.\nmarcas holds one record per finished game: juego (game id), nivel (peques, facil, normal, dificil, experto), persona, nombre, fecha, dia (local day as YYYY-MM-DD), diario, ganada, tiempo, puntos, pistas and clave.\ndiario true is the daily challenge: the same board for everybody, at most one record per person, game, level and day. diario false is a free game.\ntiempo is in seconds and already includes 20 seconds for each hint in pistas. Say it as minutes and seconds. Less is better.\npuntos means something different in each game and some games leave it empty: never add or compare points across games.\nEach person's own app writes its results when a game ends and nothing verifies them. Never create, change or delete records here.\nA streak is a run of days in a row with at least one record with diario and ganada true.\nWhen asked about today use dia, not fecha. fecha is epoch milliseconds; speak in the local time and language of the person.",
+    "skills": [
+      {
+        "id": "today-challenge",
+        "label": "%{agent.skill.today.label}",
+        "prompt": "%{agent.skill.today.prompt}",
+        "icon": "calendar-check"
+      },
+      {
+        "id": "week-summary",
+        "label": "%{agent.skill.week.label}",
+        "prompt": "%{agent.skill.week.prompt}",
+        "icon": "trophy"
+      },
+      {
+        "id": "my-results",
+        "label": "%{agent.skill.mine.label}",
+        "prompt": "%{agent.skill.mine.prompt}",
+        "icon": "star"
+      },
+      {
+        "id": "learn-puzzle",
+        "label": "%{agent.skill.learn.label}",
+        "prompt": "%{agent.skill.learn.prompt}",
+        "icon": "book-open"
+      }
+    ],
+    "tools": "read"
+  },
+  "code": [
+    {
+      "id": "nucleo",
+      "name": "nucleo",
+      "file": "shared:juegos/nucleo.js",
+      "strings": true
+    },
+    {
+      "id": "efectos",
+      "name": "efectos",
+      "file": "shared:juegos/efectos.js"
+    },
+    {
+      "id": "azar",
+      "name": "azar",
+      "file": "code/azar.js"
+    },
+    {
+      "id": "reloj",
+      "name": "reloj",
+      "file": "code/reloj.js"
+    },
+    {
+      "id": "guardado",
+      "name": "guardado",
+      "file": "code/guardado.js"
+    },
+    {
+      "id": "marcas",
+      "name": "marcas",
+      "file": "code/marcas.js"
+    },
+    {
+      "id": "estilos",
+      "name": "estilos",
+      "file": "code/estilos.js"
+    },
+    {
+      "id": "pasatiempos",
+      "name": "pasatiempos",
+      "file": "code/pasatiempos.js"
+    },
+    {
+      "id": "motor-sudoku",
+      "name": "motor-sudoku",
+      "file": "code/motor-sudoku.js"
+    },
+    {
+      "id": "juego-sudoku",
+      "name": "juego-sudoku",
+      "file": "code/juego-sudoku.js"
+    },
+    {
+      "id": "dibujos-nonogramas",
+      "name": "dibujos-nonogramas",
+      "file": "code/dibujos-nonogramas.js"
+    },
+    {
+      "id": "motor-nonogramas",
+      "name": "motor-nonogramas",
+      "file": "code/motor-nonogramas.js"
+    },
+    {
+      "id": "juego-nonogramas",
+      "name": "juego-nonogramas",
+      "file": "code/juego-nonogramas.js"
+    },
+    {
+      "id": "motor-buscaminas",
+      "name": "motor-buscaminas",
+      "file": "code/motor-buscaminas.js"
+    },
+    {
+      "id": "juego-buscaminas",
+      "name": "juego-buscaminas",
+      "file": "code/juego-buscaminas.js"
+    },
+    {
+      "id": "motor-dosmil",
+      "name": "motor-dosmil",
+      "file": "code/motor-dosmil.js"
+    },
+    {
+      "id": "juego-dosmil",
+      "name": "juego-dosmil",
+      "file": "code/juego-dosmil.js"
+    },
+    {
+      "id": "dibujos-parejas",
+      "name": "dibujos-parejas",
+      "file": "code/dibujos-parejas.js"
+    },
+    {
+      "id": "motor-parejas",
+      "name": "motor-parejas",
+      "file": "code/motor-parejas.js"
+    },
+    {
+      "id": "juego-parejas",
+      "name": "juego-parejas",
+      "file": "code/juego-parejas.js"
+    },
+    {
+      "id": "cartas",
+      "name": "cartas",
+      "file": "code/cartas.js"
+    },
+    {
+      "id": "motor-klondike",
+      "name": "motor-klondike",
+      "file": "code/motor-klondike.js"
+    },
+    {
+      "id": "juego-klondike",
+      "name": "juego-klondike",
+      "file": "code/juego-klondike.js"
+    },
+    {
+      "id": "motor-spider",
+      "name": "motor-spider",
+      "file": "code/motor-spider.js"
+    },
+    {
+      "id": "juego-spider",
+      "name": "juego-spider",
+      "file": "code/juego-spider.js"
+    },
+    {
+      "id": "motor-cartablanca",
+      "name": "motor-cartablanca",
+      "file": "code/motor-cartablanca.js"
+    },
+    {
+      "id": "juego-cartablanca",
+      "name": "juego-cartablanca",
+      "file": "code/juego-cartablanca.js"
+    },
+    {
+      "id": "palabras",
+      "name": "palabras",
+      "file": "code/palabras-{locale}.js"
+    },
+    {
+      "id": "motor-palabradia",
+      "name": "motor-palabradia",
+      "file": "code/motor-palabradia.js"
+    },
+    {
+      "id": "juego-palabradia",
+      "name": "juego-palabradia",
+      "file": "code/juego-palabradia.js"
+    },
+    {
+      "id": "motor-sopa",
+      "name": "motor-sopa",
+      "file": "code/motor-sopa.js"
+    },
+    {
+      "id": "juego-sopa",
+      "name": "juego-sopa",
+      "file": "code/juego-sopa.js"
+    },
+    {
+      "id": "inicio",
+      "name": "inicio",
+      "file": "code/inicio.js"
+    }
+  ]
+}
