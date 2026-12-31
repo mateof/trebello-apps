@@ -41,6 +41,7 @@ Todas traen un asistente que conoce sus datos, con atajos para lo más habitual.
 | Retos familiares | Clasificación semanal de kilómetros de la familia y retos compartidos, con Strava o a mano | Código (SDK 1.8), tarea con conexión opcional (Strava), 1 aviso |
 | Comunidad de vecinos | Cuotas de cada piso, incidencias, votaciones con recuento, actas y avisos | Código (SDK 1.8), 3 avisos |
 | Club deportivo | Equipos, jugadores, convocatorias con confirmación de asistencia, resultados, cuotas y calendario .ics | Código (SDK 1.8), 2 avisos |
+| Couto | Límites y horarios para los móviles y tabletas Android de los hijos: aplicaciones, tiempo diario, descansos, bloqueo, solicitudes, ubicación y modo perdido. Necesita la aplicación Couto en cada dispositivo | Código (SDK 1.12), dispositivos vinculados, roles, 2 tareas, 5 avisos, Trebello 0.37.0 |
 | Mascotas | Vacunas, desparasitaciones, gráfica de peso y visitas al veterinario de cada mascota | Código (SDK 1.8), 3 avisos |
 | Bebé | Tomas, pañales, sueño y crecimiento apuntados con un toque, con el resumen del día | Código (SDK 1.8), 1 aviso |
 | Inventario de casa | Lo que hay en cada estancia con foto, ticket, valor y garantía, con informe imprimible para el seguro | Código (SDK 1.8), 1 aviso |
@@ -140,7 +141,7 @@ Para rehacer las capturas hace falta un Trebello local con este catálogo como o
 PLAYWRIGHT_CORE=<ruta a playwright-core> CHROME_EXE=<ruta a Chrome> node tools/shoot.mjs http://localhost:3000 <código de alta> es [apps]
 ```
 
-Instala cada app con su `sample.json` (textos por idioma, fechas relativas a hoy con `$days`, `$hours` y `$weekday`, referencias con `$ref`) y fotografía en modo usuario las vistas de `shots`. Cada elemento de `shots` es el id de una vista o un objeto con el `name` de la captura (su pie va en `shots.<name>` de cada idioma) y:
+Instala cada app con su `sample.json` (textos por idioma, fechas relativas a hoy con `$days`, `$hours` y `$weekday`, el día como texto `AAAA-MM-DD` con `$day`, referencias con `$ref`) y fotografía en modo usuario las vistas de `shots`. Cada elemento de `shots` es el id de una vista o un objeto con el `name` de la captura (su pie va en `shots.<name>` de cada idioma) y:
 
 - `view` y `tab`: abre esa vista y pulsa su pestaña número `tab`.
 - `taps`: selectores que se tocan en orden dentro de la vista antes de la foto, para llegar a una pantalla que no tiene vista propia.

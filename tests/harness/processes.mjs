@@ -78,6 +78,7 @@ export async function startTrebello({ catalogUrl, catalogKey, breachUrl, label }
       PORT: String(port),
       LAN_PORT: '0',
       PUBLIC_URL: base,
+      SHARE_URL: `http://127.0.0.1:${port}`,
       TZ: process.env.TZ || 'Europe/Madrid',
       LOG_LEVEL: 'warn',
       OTEL_SDK_DISABLED: 'true',
