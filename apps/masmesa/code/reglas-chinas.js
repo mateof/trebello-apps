@@ -46,20 +46,24 @@
     return close(state, 'limit', ctx, emit);
   }
 
+  function settle(state, side, seat, from, to, emit) {
+    const count = homeCount(state, side, seat);
+    if (side.inside.has(to) && !side.inside.has(from)) emit('home', { seat, count });
+    if (count < side.target.length) return;
+    state.order.push(seat);
+    emit('arrive', { seat, place: state.order.length });
+  }
+
   function travel(state, seat, { from, to, path, swap = false }, ctx, emit) {
-    const side = sidesOf(ctx)[seat];
+    const sides = sidesOf(ctx);
     const other = swap ? Number(state.board[to]) : null;
     state.board = put(put(state.board, from, swap ? state.board[to] : '.'), to, String(seat));
     state.moved[seat] += 1;
     state.last = { seat, path };
     Mesa.record(state, [seat, from, to], HISTORY);
     emit('move', { seat, from, dest: to, path, swapped: other });
-    const count = homeCount(state, side, seat);
-    if (side.inside.has(to) && !side.inside.has(from)) emit('home', { seat, count });
-    if (count === side.target.length) {
-      state.order.push(seat);
-      emit('arrive', { seat, place: state.order.length });
-    }
+    settle(state, sides[seat], seat, from, to, emit);
+    if (swap) settle(state, sides[other], other, to, from, emit);
     advance(state, ctx, emit);
   }
 

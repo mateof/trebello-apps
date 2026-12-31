@@ -137,3 +137,56 @@ test('a game with a short pile is played with the finger to the results', async 
   expect(sala.status).toBe('finished');
   await expect(marco.getByRole('button', { name: 'Revancha' })).toBeVisible({ timeout: 15000 });
 });
+
+test('the turn being prepared survives someone else leaving', async ({ abrir }) => {
+  const juego = await abrir('numeros', { asientos: 3 });
+  const { marco, sala } = juego;
+  await juego.poner((estado) => {
+    preparar({ mano: [ficha(7, AZUL), ficha(1, NEGRO), ficha(5, VERDE)], mesa: [escalera(3, 6, AZUL)] })(estado);
+    Object.assign(estado, { hands: [...estado.hands, [estado.stock.pop()]], opened: [true, true, true] });
+  });
+  await marco.locator(`[data-ficha="${ficha(7, AZUL)}"]`).tap({ force: true });
+  await marco.locator(`[data-ficha="${ficha(4, AZUL)}"]`).tap({ force: true });
+  await expect.poll(() => enMesa(marco)).toEqual([escalera(3, 7, AZUL)]);
+  await juego.page.waitForTimeout(500);
+  await marco.locator(`[data-ficha="${ficha(1, NEGRO)}"]`).tap({ force: true });
+  await juego.poner(() => sala.mesa.leave(2), [{ type: 'leave', seat: 2 }]);
+  expect(juego.vista().players[2].active).toBe(false);
+  expect(await enMesa(marco)).toEqual([escalera(3, 7, AZUL)]);
+  await expect(marco.locator('.nu-elegida')).toHaveAttribute('data-ficha', String(ficha(1, NEGRO)));
+  await marco.locator(`[data-ficha="${ficha(1, NEGRO)}"]`).tap({ force: true });
+  await juego.boton('Confirmar').tap();
+  await expect.poll(() => juego.vista().table).toEqual([escalera(3, 7, AZUL)]);
+});
+
+test('chosen tiles stay chosen when the same table arrives again', async ({ abrir }) => {
+  const juego = await abrir('numeros');
+  const { marco } = juego;
+  await juego.poner(preparar({ mano: [ficha(7, AZUL), ficha(1, NEGRO)], mesa: [escalera(3, 6, AZUL)] }));
+  await marco.locator(`[data-ficha="${ficha(7, AZUL)}"]`).tap({ force: true });
+  await expect(marco.locator('.nu-elegida')).toHaveCount(1);
+  await juego.poner(() => {});
+  await expect(marco.locator('.nu-elegida')).toHaveCount(1);
+});
+
+test('the next round starts with its button even when the answer comes after the deal', async ({ abrir }) => {
+  const juego = await abrir('numeros', { opciones: { rounds: 3 } });
+  const { page, sala } = juego;
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await juego.poner((estado) => {
+    preparar({ mano: [ficha(7, AZUL)], mesa: [escalera(3, 6, AZUL)] })(estado);
+    estado.starter = 1;
+  });
+  sala.mesa.act(0, { type: 'play', groups: [escalera(3, 7, AZUL)] });
+  sala.mesa.act(1, { type: 'continue' });
+  await juego.poner(() => {});
+  await page.route('**/api?*', async (ruta) => {
+    const respuesta = await ruta.fetch();
+    if (ruta.request().postData()?.includes('"act"')) await page.waitForTimeout(3000);
+    await ruta.fulfill({ response: respuesta });
+  });
+  await juego.boton('Seguir').tap();
+  await expect.poll(() => juego.vista().phase).toBe('play');
+  expect(juego.vista().turn).toEqual([0]);
+  await expect(juego.boton('Robar')).toBeEnabled({ timeout: 8000 });
+});

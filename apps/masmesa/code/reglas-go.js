@@ -2,6 +2,7 @@
   const [EMPTY, BLACK] = [0, 1];
   const RESUMES = 2;
   const FORECASTS = { 9: 60, 13: 30 };
+  const FORECAST_MOVES = 2000;
   const HISTORY = 420;
   const LETTERS = '.bw';
 
@@ -61,7 +62,8 @@
   }
 
   function stop(state, ctx, emit) {
-    state.dead = Goban.deadOf(cellsOf(state), state.size, FORECASTS[state.size], 1 + ctx.random.int(1e9));
+    state.proposed = Goban.deadOf(cellsOf(state), state.size, FORECASTS[state.size], 1 + ctx.random.int(1e9), FORECAST_MOVES);
+    state.dead = state.proposed;
     state.passes = 0;
     if (!state.resumes) {
       settle(state, emit);
@@ -117,6 +119,7 @@
         moves: 0,
         resumes: RESUMES,
         dead: [],
+        proposed: [],
         agreed: [false, false],
         seen: [pack(cells)],
       });
@@ -195,8 +198,10 @@
       };
     },
     timeout(state, seat, ctx, emit) {
-      if (state.phase === 'mark') agree(state, seat, emit);
-      else Mesa.loseOnTime(state, seat, ctx, emit);
+      if (state.phase === 'mark') {
+        state.dead = state.proposed;
+        agree(state, seat, emit);
+      } else Mesa.loseOnTime(state, seat, ctx, emit);
     },
   });
 })();

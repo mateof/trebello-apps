@@ -113,6 +113,7 @@
       if (spent.nodes > most && spent.round > 2) throw STOP;
       if ((spent.nodes & 63) === 0 && ctx.left() < SPARE_MS) throw STOP;
       if (table.done(other)) return -WON - depth;
+      if (table.done(side)) return WON + depth;
       if (!depth) return table.total[side] - table.total[other];
       const list = table.gather(side, -1.2).sort(byGain).slice(0, width);
       if (!list.length) return table.total[side] - table.total[other];
@@ -177,7 +178,8 @@
         if (ctx.left() < SPARE_MS * 2 && done.length) break;
         table.play(seat, root);
         const helped = depth > 1 && !root.guest ? others.reduce((sum, other, i) => sum + Math.max(-3, chance(other) - usual[i]), 0) : 0;
-        done.push({ ...root, value: root.gain + ahead(steps - 1, FADE, wide) - WARY * helped });
+        const gift = root.guest && table.done(root.guest.seat) && !table.done(seat) ? WON : 0;
+        done.push({ ...root, value: root.gain + ahead(steps - 1, FADE, wide) - WARY * helped - gift });
         table.undo(seat, root);
       }
       return done.sort((one, other) => other.value - one.value);

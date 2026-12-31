@@ -53,3 +53,15 @@ test('it swaps with a piece that shuts the goal instead of waiting for it', () =
   const { action } = lab.ask(view, { level: 'hard' });
   expect(view.legal.moves.find(({ from, to }) => from === action.from && to === action.to).swap).toBe(true);
 });
+
+test('it does not hand the victory to the rival with a swap', () => {
+  const [mine, other] = plan(2, 10);
+  const [from, to] = [at(-1, 5), at(1, -5)];
+  const chain = [at(-1, 4), at(-1, 2), at(-1, 0), at(-1, -2), at(0, -4)];
+  const view = viewOf([[from, ...chain, ...mine.target.filter((cell) => cell !== to).slice(0, 4)], [to, ...other.target.filter((cell) => cell !== from)]], { moved: [40, 40] });
+  expect(view.legal.moves.some((move) => move.from === from && move.to === to && move.swap)).toBe(true);
+  for (const level of ['easy', 'normal', 'hard']) for (let seed = 1; seed <= 8; seed += 1) {
+    lab.reseed(seed);
+    expect(lab.ask(view, { level }).action, `${level} ${seed}`).not.toEqual({ type: 'move', from, to });
+  }
+});

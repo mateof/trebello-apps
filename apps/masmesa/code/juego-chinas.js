@@ -278,7 +278,7 @@ ${TINTES.map((_tinte, i) => `.ch-j${i}{background-image:${Duelo.imagen(enCaja(i)
           if (evento.swapped !== null) api.globo(seat, texto('chinas.g.cambio'), 1500);
         } else if (type === 'home') {
           api.sonar('moneda');
-          const casa = hoyos[vista.last?.path.at(-1) ?? 0];
+          const casa = hoyos[vista.last?.path.at(vista.last.seat === seat ? -1 : 0) ?? 0];
           void fx.onda(casa, { color: TINTES[seat], tam: 90 });
           fx.particulas('chispas', casa, { cuantas: 14, colores: [TINTES[seat], '#ffd668', '#fff'] });
         } else if (type === 'arrive') {
