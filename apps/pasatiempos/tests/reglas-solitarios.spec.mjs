@@ -159,3 +159,20 @@ test('carta blanca: the hint says so when a position can no longer be won', () =
   const perdida = { columnas: rojas.map((roja, cual) => [...otras.filter((_carta, i) => i % 8 === cual), roja]), celdas: reyes, bases: [0, 0, 0, 0] };
   expect(ResolverCartaBlanca.resolver(perdida, { nodos: 20000 }).gana).toBe(false);
 });
+
+for (const [lista, { motor, opciones }] of Object.entries(JUEGOS)) {
+  test(`${lista}: a very long game still fits in the 1400 bytes each saved game has`, () => {
+    let mayor = 0;
+    for (let semilla = 1; semilla <= 40; semilla += 1) {
+      const azar = Azar.crear(`largo-${semilla}`);
+      let estado = motor.empezar({ semilla, ...opciones });
+      for (let i = 0; i < 300; i += 1) {
+        const jugadas = [...motor.jugadas(estado)];
+        if (!jugadas.length) break;
+        estado = motor.mover(estado, azar.elegir(jugadas));
+        mayor = Math.max(mayor, JSON.stringify({ s: 2001000000, b: estado, j: 'x'.repeat(800) }).length);
+      }
+    }
+    expect(mayor).toBeLessThanOrEqual(1400);
+  });
+}

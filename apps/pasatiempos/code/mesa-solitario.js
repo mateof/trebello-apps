@@ -4,7 +4,7 @@ const MesaSolitario = (() => {
   const PALOS = ['picas', 'corazones', 'diamantes', 'treboles'];
   const RANGOS = { 1: 'A', 11: 'J', 12: 'Q', 13: 'K' };
   const PROPORCION = 308 / 200;
-  const JUGADAS_GUARDADAS = 500;
+  const JUGADAS_GUARDADAS = 400;
   const JUGADAS_DE_COLA = 200;
   const UMBRAL = 6;
   const LETRA = "'Avenir Next Condensed','Roboto Condensed','Helvetica Neue','Arial Narrow',system-ui,sans-serif";

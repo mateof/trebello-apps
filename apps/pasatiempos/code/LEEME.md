@@ -144,7 +144,7 @@ Abre la app sin Trebello, con marcas de mentira y los límites reales de `prefs`
 - Una carta es un entero: `carta % 13 + 1` es el valor, `Math.floor(carta / 13) % 4` el palo y `Math.floor(carta / 52)` la copia de la baraja.
 - Una jugada es un texto: de dónde sale, a dónde va y cuántas cartas en base 36. `c3c52` pasa dos cartas de la columna 3 a la 5.
 - Todos los motores dan `empezar`, `vale`, `mover`, `jugadas`, `ganada`, `resuelta`, `automatica` y `alTocar`. Los estados no se modifican: `mover` devuelve otro.
-- Se guarda `{ s, j }`: la semilla y las jugadas, a dos letras cada una. A partir de 500 se añade `b`, un estado intermedio, y se quedan las últimas 200.
+- Se guarda `{ s, j }`: la semilla y las jugadas, a dos letras cada una. A partir de 400 se añade `b`, un estado intermedio, y se quedan las últimas 200.
 - `repartos.js` lista las semillas que se pueden ganar, como saltos en base 36 desde la anterior. Las saca `node tools/juegos-datos/repartos.mjs [lista…]`, que resuelve cada reparto y repite la solución en el motor de la app. Si cambias cómo reparte un motor, hay que volver a sacarlas.
 
 ## Palabras
