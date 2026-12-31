@@ -181,6 +181,27 @@ test.describe('flota', () => {
 });
 
 test.describe('domino', () => {
+  test('what it remembers of a hand never contradicts the tiles that are really there', () => {
+    test.setTimeout(120000);
+    const lab = labOf('domino');
+    let checked = 0;
+    for (const seats of [2, 3]) for (const seed of SEEDS) {
+      lab.reseed(seed);
+      const game = lab.start({}, seats);
+      game.play(() => 'hard', ({ answer, seat }) => {
+        (answer.memory?.hands ?? []).forEach((groups, other) => {
+          if (other === seat) return;
+          for (const [count, lacks] of groups) {
+            if (!lacks) continue;
+            checked += 1;
+            expect(game.state.hands[other].filter((tile) => tile.every((number) => !(lacks & (1 << number)))).length).toBeGreaterThanOrEqual(count);
+          }
+        });
+      });
+    }
+    expect(checked).toBeGreaterThan(100);
+  });
+
   const line = (...tiles) => tiles.map((tile, order) => ({ tile, seat: order % 2 }));
   const round = (extra) => (state) => Object.assign(state, { opening: null, current: 0, passed: [], history: [], stock: [], ...extra });
 
@@ -245,14 +266,23 @@ test.describe('backgammon', () => {
 
   test('the turn it plans is the one it plays, even if it forgets the plan half way', () => {
     const lab = labOf('backgammon');
-    const [first] = whole('hard', [6, 4]);
-    lab.reseed(1);
-    const game = rolled(lab, [6, 4]);
-    while (game.state.phase === 'move' && game.turn() === 0) {
-      game.memory[0] = null;
-      game.act(game.ask('hard').action);
+    for (const dice of [[6, 4], [5, 2], [1, 1, 1, 1], [2, 2, 2, 2], [3, 3, 3, 3]]) {
+      const [first] = whole('hard', dice);
+      lab.reseed(1);
+      const game = rolled(lab, dice);
+      while (game.state.phase === 'move' && game.turn() === 0) {
+        game.memory[0] = null;
+        game.act(game.ask('hard').action);
+      }
+      expect(game.state.men[0], text(dice)).toEqual(first);
     }
-    expect(game.state.men[0].reduce((total, count, pip) => total + count * pip, 0)).toBe(first.reduce((total, count, pip) => total + count * pip, 0));
+  });
+
+  test('with one move of a double left it plans one move, not four', () => {
+    const lab = labOf('backgammon');
+    const game = rolled(lab, [1], { 0: 13, 2: 1, 1: 1 }, { 0: 10, 3: 5 });
+    game.state.roll.dice = [1, 1];
+    expect(game.ask('hard').action.from).toBe(1);
   });
 
   function cube(phase, one, other, score = [0, 0]) {

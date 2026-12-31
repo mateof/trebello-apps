@@ -36,7 +36,7 @@
       const key = String.fromCharCode(...men, ...foes);
       if (!found.has(key)) found.set(key, { mine: men, theirs: foes, steps });
     };
-    walk(mine, theirs, dice[0] === dice[1] ? [dice[0], dice[0], dice[0], dice[0]] : dice, [], 24);
+    walk(mine, theirs, dice, [], 24);
     return [...found.values()];
   }
 
@@ -111,7 +111,7 @@
   function afterReply(mine, theirs) {
     let total = 0;
     for (let high = 1; high <= 6; high += 1) for (let low = 1; low <= high; low += 1) {
-      const plays = playsOf(theirs, mine, [high, low]);
+      const plays = playsOf(theirs, mine, high === low ? [high, high, high, high] : [high, low]);
       const best = plays.length ? plays.reduce((top, play) => Math.max(top, chanceOf(play.mine, play.theirs)), 0) : chanceOf(theirs, mine);
       total += (high === low ? 1 : 2) * (1 - best);
     }

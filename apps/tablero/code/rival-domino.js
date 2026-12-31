@@ -41,7 +41,7 @@
     if (type === 'draw') hand.push([1, 0]);
     if (type === 'place') {
       const numbers = (1 << tile[0]) | (1 << tile[1]);
-      const from = hand.findLast((group) => group[0] && !(group[1] & numbers)) ?? hand.at(-1);
+      const from = hand.find((group) => group[0] && !(group[1] & numbers)) ?? hand.at(-1);
       if (from) from[0] -= 1;
       known.ends = [ends && side === 'right' ? ends[0] : tile[0], ends && side === 'left' ? ends[1] : tile[1]];
       known.hands[seat] = hand.filter((group) => group[0] > 0);
