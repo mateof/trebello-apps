@@ -644,7 +644,6 @@ const Pasatiempos = (() => {
     const escena = el('div', { class: 'pt-escena' });
     const pie = el('div', { class: 'pt-pie', role: 'toolbar', 'aria-label': texto('p.herramientas') });
     const cinta = el('div', { class: 'pt-cinta', 'aria-hidden': 'true' });
-    escena.addEventListener('pointerdown', () => cinta.replaceChildren());
     const pausa = el('div', { class: 'pt-pausa', hidden: true }, el('h2', {}, texto('p.enpausa')), boton({ clase: 'mz-primario mz-grande', dibujo: 'jugar', etiqueta: texto('p.seguir'), alPulsar: () => pausar(false) }));
     const rotulo = diario ? texto('p.reto') : rotuloDeNivel(juego, nivel);
     const barra = el(
@@ -655,6 +654,7 @@ const Pasatiempos = (() => {
       el('button', { type: 'button', class: 'mz-redondo', 'aria-label': texto('p.menu'), 'data-menu': '', onclick: () => menu() }, icono('puntos')),
     );
     const nodo = el('main', { class: 'pt-partida', style: conColor(juego), 'data-juego': juego }, barra, el('div', { class: 'pt-hueco' }, escena, cinta, pausa), pie);
+    nodo.addEventListener('pointerdown', () => cinta.replaceChildren());
     const herramientas = crearHerramientas(pie);
 
     const guardar = () => {

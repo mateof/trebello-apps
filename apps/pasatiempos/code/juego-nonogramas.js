@@ -375,10 +375,7 @@
         senalada = paso.linea;
         nuevas = paso.nuevas.map(({ celda }) => celda);
         cursor = null;
-        const llenas = paso.nuevas.filter(({ valor }) => valor === M.LLENA).length;
-        const donde = texto(paso.linea < lado ? 'nonogramas.fila' : 'nonogramas.columna', { n: (paso.linea % lado) + 1 });
         api.sonar('turno');
-        api.mensaje(texto(llenas ? 'nonogramas.pista.llenas' : 'nonogramas.pista.vacias', { donde, numeros: pistas[paso.linea].join(' ') || '0' }), { ms: 7000, evita: celdas[nuevas[0]] });
         const deLaPista = [...nuevas];
         const linea = senalada;
         cerrarJugada(deLaPista);
@@ -386,6 +383,9 @@
         senalada = linea;
         nuevas = deLaPista;
         pintar();
+        const llenas = paso.nuevas.filter(({ valor }) => valor === M.LLENA).length;
+        const donde = texto(paso.linea < lado ? 'nonogramas.fila' : 'nonogramas.columna', { n: (paso.linea % lado) + 1 });
+        api.mensaje(texto(llenas ? 'nonogramas.pista.llenas' : 'nonogramas.pista.vacias', { donde, numeros: pistas[paso.linea].join(' ') || '0' }), { ms: 7000, evita: celdas[nuevas[0]] });
       }
 
       function verAlbum() {
