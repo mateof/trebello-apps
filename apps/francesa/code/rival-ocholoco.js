@@ -181,12 +181,22 @@
 
   const copy = (game) => ({ ...game, hands: game.hands.map((hand) => hand.slice()), stock: game.stock.slice(), pile: game.pile.slice() });
 
-  function rootsOf(view) {
+  function worthNaming(view, seat, memory) {
+    const many = SUITS.map((suit) => view.hand.filter((card) => rankOf(card) !== 8 && suitOf(card) === suit).length);
+    const most = Math.max(...many);
+    let next = seat;
+    do next = (next + view.direction + view.players.length) % view.players.length;
+    while (view.players[next].left && next !== seat);
+    const lacks = memory?.lacks?.[next] ?? 0;
+    return (suit) => many[SUITS.indexOf(suit)] === most || (lacks & (1 << SUITS.indexOf(suit))) !== 0;
+  }
+
+  function rootsOf(view, names = () => true) {
     return view.legal.flatMap((option) => {
       if (option.type === 'draw') return [{ action: { type: 'draw' }, play: drawTurn }];
       if (option.type === 'pass') return [{ action: { type: 'pass' }, play: (game) => step(game, 1) }];
       const card = cardOf(option.card);
-      return (option.suits ?? [null]).map((suit) => ({ action: { type: 'play', card: option.card, ...(suit ? { suit } : {}) }, play: (game) => lay(game, card, SUITS.indexOf(suit)) }));
+      return (option.suits?.filter(names) ?? [null]).map((suit) => ({ action: { type: 'play', card: option.card, ...(suit ? { suit } : {}) }, play: (game) => lay(game, card, SUITS.indexOf(suit)) }));
     });
   }
 
@@ -224,7 +234,7 @@
       if (actions.length === 1) return { action: view.phase === 'between' ? actions[0] : finish(actions[0]), hard: 0 };
       mark = 1 + ctx.random.int(2147483646);
       const deal = tableFor(view, seat, ctx.memory, level);
-      const all = rootsOf(view).map((root) => ({ ...root, total: 0, squares: 0, runs: 0, value: 0 }));
+      const all = rootsOf(view, worthNaming(view, seat, level.recalls ? ctx.memory : null)).map((root) => ({ ...root, total: 0, squares: 0, runs: 0, value: 0 }));
       let alive = all;
       let nodes = 0;
       for (let wave = 1; wave <= WAVES && alive.length > 1; wave += 1) {

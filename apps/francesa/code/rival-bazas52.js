@@ -260,7 +260,8 @@ var Rival52 = (() => {
     const cards = legal(game).slice();
     const roots = [];
     for (let suit = 0; suit < 4; suit += 1) {
-      const known = game.gone[suit] | game.hands[game.turn * 4 + suit];
+      const winning = game.placed && suit === game.suit ? 1 << game.power : 0;
+      const known = (game.gone[suit] | game.hands[game.turn * 4 + suit]) & ~winning;
       for (let power = 0, twin = false; power < 13; power += 1) {
         const bit = 1 << power;
         const card = suit * 13 + power;
