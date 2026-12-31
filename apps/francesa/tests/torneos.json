@@ -1,1 +1,6 @@
-[]
+[
+  { "juego": "gin", "partidas": 120, "minimo": 0.58 },
+  { "juego": "continental", "partidas": 120, "minimo": 0.54, "opciones": { "hands": 5 } },
+  { "juego": "continental", "asientos": 4, "partidas": 120, "minimo": 0.54, "opciones": { "hands": 5 } },
+  { "juego": "holdem", "partidas": 400, "minimo": 0.52 }
+]
