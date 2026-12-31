@@ -79,15 +79,15 @@
 
   function decide(view, seat, ctx) {
     const { moves } = view.legal;
-    if (!moves || moves.length === 1) return { action: options(view)[0] };
+    if (!moves || moves.length === 1) return { action: options(view)[0], hard: 0 };
     if (ctx.level !== 'easy') {
       const { action, sims } = ctx.bots.sample(view, seat, ctx, SHORT);
-      return { action, nodes: sims };
+      return { action, hard: 0, nodes: sims };
     }
     const table = tableOf(imagine(view, seat), seat, ctx);
     const values = moves.map((move) => worthOf(after(table, move), GLANCE));
     const top = Math.max(...values);
-    return { action: ctx.bots.choose(moves.map((move, index) => ({ action: actionOf(move), value: Math.max(0, 0.9 - (top - values[index]) / 100) })), ctx, EASY) };
+    return { action: ctx.bots.choose(moves.map((move, index) => ({ action: actionOf(move), value: Math.max(0, 0.9 - (top - values[index]) / 100) })), ctx, EASY), hard: 0 };
   }
 
   defineBot('parchis', {

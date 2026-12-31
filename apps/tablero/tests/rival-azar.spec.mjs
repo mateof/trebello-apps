@@ -54,6 +54,7 @@ for (const [id, seats, options] of GAMES) test.describe(`${id} for ${seats} ${te
         expect(answer.options.length).toBeGreaterThan(0);
         if (id !== 'flota') expect(answer.options).toContainEqual(answer.action);
         expect(text(answer.memory).length).toBeLessThan(MEMORY_BYTES);
+        expect(answer.hard, 'without it Trebello shortens the pause and the screen skips moves').toEqual(expect.any(Number));
       });
       expect(game.result().reason).not.toBe('timeout');
     }
@@ -328,10 +329,4 @@ test.describe('parchis', () => {
 
 test('oca has a single level because only the dice decide', () => {
   expect(labOf('oca').levels).toEqual(['normal']);
-});
-
-test('oca asks for the pause of a normal move, so that every roll is seen on the screen', () => {
-  const lab = labOf('oca');
-  lab.reseed(1);
-  expect(lab.start({}, 5).ask('normal').hard).toBe(0);
 });

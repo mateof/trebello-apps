@@ -141,6 +141,8 @@ Trebello no tiene una orden para salir de una mesa por su `id`. «Mis mesas» la
 
 Cada juego con máquina tiene un `rival-<juego>.js` que llama a `Rival.define` con `imagine`, `board`, `roots`, `played`, `fresh`, `levels`, `level`, `even`, `hopeless`, `note` y, si tiene aperturas, `book`. La máquina solo recibe la vista de su asiento. La fuerza se fija por nodos, no por tiempo, para que los torneos se puedan repetir.
 
+`decide` devuelve siempre `hard`, aunque sea 0. Sin él, Trebello acorta la pausa de las jugadas obligadas y la pantalla se salta tiradas.
+
 Los juegos de tablero con azar o piezas ocultas escriben su propio `decide`, sin `rival-comun`:
 
 - **Flota.** Cuenta en cuántos sitios cabe cada barco que queda y lo pasa a probabilidad de acertar. En una salva elige cada disparo como si el anterior hubiera fallado, para no amontonarlos. Esconde la suya al azar: buscar los bordes no ganaba más. Con la flota española, si hay salvas o los barcos se tocan, casi todo es suerte y el difícil y el normal quedan casi igualados. Imaginar flotas enteras no ahorra disparos frente a esa cuenta, así que no se hace.
