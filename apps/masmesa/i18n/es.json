@@ -445,7 +445,7 @@
     "generala.n.tira": "Le toca tirar a {nombre}",
     "generala.n.piensa": "{nombre} está eligiendo",
     "generala.e.tira": "Te toca: tira",
-    "generala.e.quedan": "Te quedan {n} tiradas",
+    "generala.e.quedan": "Tiradas que quedan: {n}",
     "generala.k.generala": "¡Generala!",
     "generala.k.doble": "¡Doble generala!",
     "generala.k.servida": "¡Servida!",
