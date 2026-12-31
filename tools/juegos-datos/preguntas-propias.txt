@@ -276,7 +276,7 @@ Which shellfish is pulled off the rocks on the Costa da Morte?|Goose barnacles|S
 cas 0
 ¿Qué animal se come «á feira», con aceite y pimentón?|El pulpo|El cerdo|La sardina|El pollo
 Que animal se come «á feira», con aceite e pemento?|O polbo|O porco|A sardiña|O polo
-Which animal is eaten “á feira”, with oil and paprika, in Galicia?|Octopus|Pork|Sardines|Chicken
+Which animal is eaten “á feira”, with oil and paprika, in Galicia?|Octopus|Pig|Sardines|Chicken
 
 cas 1
 ¿Con qué se hace la tarta de Santiago?|Con almendra|Con chocolate|Con manzana|Con limón
@@ -289,7 +289,7 @@ Que pementos «uns pican e outros non»?|Os de Padrón|Os do Piquillo|Os de Gern
 Which Spanish peppers are said to be “some hot, some not”?|Padrón|Piquillo|Gernika|Espelette
 
 cas 1
-¿Qué instrumento es típico de la música gallega?|La gaita|El acordeón|El arpa|El banjo
+¿Qué instrumento es típico de la música gallega?|La gaita|El saxofón|El arpa|El banjo
 Que instrumento é típico da música galega?|A gaita|O saxofón|A harmónica|O banjo
 Which instrument is typical of Galician music?|The bagpipes|The saxophone|The harmonica|The banjo
 
@@ -599,7 +599,7 @@ Cantos gramos son un quilo?
 How many grams are in a kilogram?
 
 dia 1
-¿A cuántos grados hierve el agua al nivel del mar?|A 100|A 50|A 80|A 212
+¿A cuántos grados Celsius hierve el agua al nivel del mar?|A 100|A 50|A 80|A 150
 A cantos graos Celsius ferve a auga ao nivel do mar?|A 100|A 50|A 80|A 150
 At how many degrees Celsius does water boil at sea level?|100|50|80|150
 
@@ -664,7 +664,7 @@ En que país naceu o queixo feta?|En Grecia|En Suíza|En Italia|En Dinamarca
 Which country is feta cheese from?|Greece|Switzerland|Italy|Denmark
 
 dia 2
-¿Qué metal es líquido en los termómetros antiguos?|El mercurio|El plomo|El hierro|La plata
+¿Qué metal líquido había en los termómetros antiguos?|El mercurio|El plomo|El hierro|La plata
 Que metal líquido había nos termómetros antigos?|O mercurio|O chumbo|O ferro|A prata
 Which liquid metal was used in old thermometers?|Mercury|Lead|Iron|Silver
 
@@ -774,7 +774,7 @@ Que é un golfiño?|Un mamífero|Un peixe|Un réptil|Un anfibio
 What kind of animal is a dolphin?|A mammal|A fish|A reptile|An amphibian
 
 nat 1
-¿Qué animal cambia de color para camuflarse?|El camaleón|El canguro|La cebra|El erizo
+¿Qué animal cambia de color para camuflarse o comunicarse?|El camaleón|El canguro|La cebra|El erizo
 Que animal cambia de cor para camuflarse ou comunicarse?|O camaleón|O canguro|A cebra|O ourizo
 Which animal is famous for changing colour?|The chameleon|The kangaroo|The zebra|The hedgehog
 
@@ -944,7 +944,7 @@ Que partícula do átomo ten carga negativa?|O electrón|O protón|O neutrón|O 
 Which particle in an atom has a negative charge?|The electron|The proton|The neutron|The nucleus
 
 cie 3
-¿Quién escribió el primer programa pensado para una máquina de calcular?|Ada Lovelace|Alan Turing|Grace Hopper|Blaise Pascal
+¿A quién se atribuye el primer programa para una máquina de calcular?|Ada Lovelace|Alan Turing|Grace Hopper|Blaise Pascal
 A quen se lle atribúe o primeiro programa para unha máquina de calcular?|Ada Lovelace|Alan Turing|Grace Hopper|Blaise Pascal
 Who is credited with the first program for a calculating machine?|Ada Lovelace|Alan Turing|Grace Hopper|Blaise Pascal
 
@@ -1329,7 +1329,7 @@ Como se chama o can de Tintín?|Milú|Idéfix|Snoopy|Pluto
 What is Tintin's dog called?|Snowy|Dogmatix|Snoopy|Pluto
 
 art 1
-¿Qué cae dentro de la marmita de poción cuando es pequeño?|Obélix|Astérix|Panorámix|Abraracúrcix
+¿Qué galo se cayó en la marmita de poción cuando era pequeño?|Obélix|Astérix|Panorámix|Abraracúrcix
 Que galo caeu na marmita da poción cando era pequeno?|Obélix|Astérix|Panorámix|Abraracúrcix
 Which Gaul fell into the magic potion as a baby?|Obelix|Asterix|Getafix|Vitalstatistix
 
@@ -1339,7 +1339,7 @@ Quen debuxou a Mortadelo y Filemón?
 Who created the comic “Mortadelo y Filemón”?
 
 his 0
-¿Dónde vivían las primeras personas que pintaban animales en la pared?|En cuevas|En pisos|En castillos|En barcos
+¿Dónde pintaban animales las personas de la prehistoria?|En cuevas|En castillos|En barcos|En iglesias
 Onde pintaban animais as persoas da prehistoria?|En covas|En castelos|En barcos|En igrexas
 Where did prehistoric people paint animals?|In caves|In castles|On ships|In churches
 

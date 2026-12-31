@@ -55,7 +55,7 @@ cas1|What is roasted at the Galician magosto festivals?|Chestnuts|Walnuts|Acorns
 cas1|What is the longest river in Galicia?|The Minho|The Sil|The Ulla|The Tambre
 cas2|The last stretch of the River Minho is a border with which country?|Portugal|France|Andorra|Morocco
 cas1|Which shellfish is pulled off the rocks on the Costa da Morte?|Goose barnacles|Shrimps|Lobsters|Prawns
-cas0|Which animal is eaten “á feira”, with oil and paprika, in Galicia?|Octopus|Pork|Sardines|Chicken
+cas0|Which animal is eaten “á feira”, with oil and paprika, in Galicia?|Octopus|Pig|Sardines|Chicken
 cas1|What is the main ingredient of a Santiago cake?|Almonds|Chocolate|Apples|Lemons
 cas1|Which Spanish peppers are said to be “some hot, some not”?|Padrón|Piquillo|Gernika|Espelette
 cas1|Which instrument is typical of Galician music?|The bagpipes|The saxophone|The harmonica|The banjo
@@ -490,7 +490,7 @@ cin1|Who directed “Titanic”?|James Cameron|Charlie Chaplin|George Lucas|Ridl
 cin1|Who directed “Jaws”?|Steven Spielberg|George Lucas|Charlie Chaplin|Hayao Miyazaki
 cin1|Who directed “E.T. the Extra-Terrestrial”?|Steven Spielberg|Peter Jackson|Pedro Almodóvar|Hayao Miyazaki
 cin1|Who directed “Jurassic Park”?|Steven Spielberg|Charlie Chaplin|Hayao Miyazaki|Peter Jackson
-cin1|Who directed “Star Wars (1977)”?|George Lucas|Peter Jackson|Charlie Chaplin|Christopher Nolan
+cin1|Who directed “Star Wars” (1977)?|George Lucas|Peter Jackson|Charlie Chaplin|Christopher Nolan
 cin1|Who directed “Avatar”?|James Cameron|Charlie Chaplin|Peter Jackson|Christopher Nolan
 cin1|Who directed “Modern Times”?|Charlie Chaplin|Roberto Benigni|Peter Jackson|Steven Spielberg
 cin1|Who directed “The Lord of the Rings: The Fellowship of the Ring”?|Peter Jackson|Charlie Chaplin|James Cameron|Hayao Miyazaki
@@ -502,7 +502,7 @@ cin2|Who directed “2001: A Space Odyssey”?|Stanley Kubrick|Steven Spielberg|
 cin2|Who directed “The Shining”?|Stanley Kubrick|Steven Spielberg|Quentin Tarantino|Robert Zemeckis
 cin2|Who directed “Alien”?|Ridley Scott|Pedro Almodóvar|James Cameron|Stanley Kubrick
 cin2|Who directed “Blade Runner”?|Ridley Scott|Hayao Miyazaki|Stanley Kubrick|Quentin Tarantino
-cin2|Who directed “Gladiator (2000)”?|Ridley Scott|Stanley Kubrick|James Cameron|Tim Burton
+cin2|Who directed “Gladiator” (2000)?|Ridley Scott|Stanley Kubrick|James Cameron|Tim Burton
 cin2|Who directed “The Terminator”?|James Cameron|Steven Spielberg|Quentin Tarantino|Roberto Benigni
 cin2|Who directed “Inception”?|Christopher Nolan|Roberto Benigni|Quentin Tarantino|Guillermo del Toro
 cin2|Who directed “Interstellar”?|Christopher Nolan|Roberto Benigni|Pedro Almodóvar|Steven Spielberg
@@ -531,7 +531,7 @@ cin3|Who directed “Some Like It Hot”?|Billy Wilder|Jonathan Demme|Federico F
 cin3|Who directed “Parasite”?|Bong Joon-ho|Fritz Lang|Luis Buñuel|Alfred Hitchcock
 cin3|Who directed “Amélie”?|Jean-Pierre Jeunet|Vittorio De Sica|David Fincher|Alejandro Amenábar
 cin3|Who directed “The Sea Inside”?|Alejandro Amenábar|Jean-Pierre Jeunet|Federico Fellini|Clint Eastwood
-cin3|Who directed “Metropolis (1927)”?|Fritz Lang|Michael Curtiz|Luis Buñuel|John G. Avildsen
+cin3|Who directed “Metropolis” (1927)?|Fritz Lang|Michael Curtiz|Luis Buñuel|John G. Avildsen
 cin3|Who directed “Million Dollar Baby”?|Clint Eastwood|Víctor Erice|Roman Polanski|Mario Camus
 cin3|Who directed “The Silence of the Lambs”?|Jonathan Demme|Ingmar Bergman|Sergio Leone|Martin Scorsese
 cin3|Who directed “The Good, the Bad and the Ugly”?|Sergio Leone|Roman Polanski|David Lean|Víctor Erice

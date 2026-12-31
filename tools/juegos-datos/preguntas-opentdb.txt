@@ -1,3 +1,7 @@
+# Preguntas de Open Trivia DB (https://opentdb.com), de PIXELTAIL GAMES LLC y sus colaboradores.
+# Licencia CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Este fichero se comparte con la misma licencia.
+# Cambios, de diciembre de 2026: selección, traducción, correcciones y respuestas nuevas.
+
 cie 2
 ¿Cuál es la unidad de temperatura del Sistema Internacional?|El kelvin|El grado Celsius|El grado Fahrenheit|El julio
 Cal é a unidade de temperatura do Sistema Internacional?|O kelvin|O grao Celsius|O grao Fahrenheit|O joule
@@ -806,7 +810,7 @@ Near which Chinese city is the Terracotta Army?|Xi'an|Beijing|Shanghai|Hong Kong
 geo 1
 ¿Qué país pequeño está entre España y Francia?|Andorra|San Marino|Mónaco|Liechtenstein
 Que país pequeno está entre España e Francia?
-Which small country lies between Spain and France?
+Which small country lies between Spain and France?|Andorra|San Marino|Monaco|Liechtenstein
 
 geo 3
 ¿Cuál de estas lenguas no tiene ninguna lengua emparentada conocida?|El euskera|El gallego|El maltés|El húngaro
