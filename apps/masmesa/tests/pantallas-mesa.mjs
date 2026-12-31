@@ -35,6 +35,16 @@ export const test = base.extend({
           room.mesa.events = events;
           banco.salas.trasJugada(room);
         },
+        disturbances() {
+          const { salas } = banco;
+          salas.persona('mirona', { name: 'Mirona' });
+          return Object.entries({
+            'someone comes in to watch': () => salas.unirse('mirona', { id: room.id }, { spectate: true }),
+            'someone reacts': () => salas.mensaje(room, 'p2', 'reaction', 'clap'),
+            'someone talks': () => salas.mensaje(room, 'p2', 'text', 'hola'),
+            'another player leaves': () => salas.salir(room, 'p3'),
+          });
+        },
         rig(values) {
           const original = room.mesa.context.bind(room.mesa);
           const queue = [...values];

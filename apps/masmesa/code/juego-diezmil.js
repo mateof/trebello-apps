@@ -71,6 +71,7 @@
     const { el, fx, texto } = api;
     let vista = null;
     let elegidos = new Set();
+    let tirada = '';
     let ocupado = false;
     let enviando = false;
     const { goal, entry } = api.foto.options;
@@ -310,7 +311,9 @@
             if (evento.type === 'last-round') await api.cinta(texto('diezmil.k.ultima'), { ms: 800 });
           }
         }
-        elegidos.clear();
+        const ahora = JSON.stringify([vista.turn, vista.dice, vista.aside, vista.points]);
+        if (ahora !== tirada) elegidos.clear();
+        tirada = ahora;
         repartirDados();
         ocupado = false;
         pintarTurno();
