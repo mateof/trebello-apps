@@ -270,7 +270,7 @@ var Trivial = (() => {
         turn,
         phase: state.phase,
         legal: seat !== null && turn.includes(seat) ? LEGAL[state.phase](state) : null,
-        bank: state.phase === 'intro' ? questions().length : null,
+        bank: questions().length,
         round: state.round + 1,
         rounds: ctx.options.count,
         double: shown !== null && isLast(state),
