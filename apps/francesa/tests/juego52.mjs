@@ -142,13 +142,14 @@ export class Match {
       for (const selector of visible) await expect(this.frame.locator(selector).first(), `${selector} at ${size.width}`).toBeVisible();
       const wrong = await this.frame.locator('.f5').evaluate((node) => {
         const room = { right: window.innerWidth, bottom: window.innerHeight };
+        const board = node.getBoundingClientRect();
         const name = (item) => item.className || item.textContent;
         const shown = (item) => item.getClientRects().length > 0 && getComputedStyle(item).visibility !== 'hidden';
         const parts = [node, ...node.querySelectorAll('.f5-panel,.f5-papel,.f5-tabla,.f5-izq > *,.f5-der > *,.f5-mandos,button:not(.naipe)')].filter(shown);
         return {
           outside: parts.filter((item) => {
             const box = item.getBoundingClientRect();
-            return box.left < -1 || box.top < -1 || box.right > room.right + 1 || box.bottom > room.bottom + 1;
+            return box.left < -1 || box.top < board.top - 1 || box.right > room.right + 1 || box.bottom > room.bottom + 1;
           }).map(name),
           small: parts.filter((item) => item.tagName === 'BUTTON' && Math.min(item.offsetWidth, item.offsetHeight) < 43.5).map((item) => `${name(item)} ${item.offsetWidth}x${item.offsetHeight}`),
           scrolls: parts.filter((item) => /auto|scroll/.test(getComputedStyle(item).overflowY) && item.scrollHeight > item.clientHeight + 1).map(name),

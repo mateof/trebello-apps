@@ -49,6 +49,7 @@
 .pi-columna p{display:flex;justify-content:space-between;gap:6px;margin:0}
 .pi-columna .pi-gran{align-items:baseline;border-top:1.5px solid rgb(30 20 60/.25);padding-top:6px;font-weight:750}
 .pi-gran b{font:800 1.5rem/1 var(--display)}
+@container (max-aspect-ratio:1/1) and (max-height:700px){.pi .f5-panel{gap:6px}.pi-dichas{display:none}}
 @container (min-aspect-ratio:1/1){.pi-lados{grid-template-columns:minmax(0,1fr)}.pi-fichas{grid-template-columns:repeat(7,1fr);gap:5px 7px}.pi-lado>.pi-nombre{grid-column:1}.pi-lado>b{text-align:right}.pi-lado>.pi-barra{grid-column:1;align-self:center}.pi-lado>.pi-llevan{grid-column:2;grid-row:2}.pi-cabeza{flex-direction:row;justify-content:center;gap:4px 16px}.pi-pie{flex-direction:row;align-items:center}.pi-pie>*{flex:1}}
 @container (min-aspect-ratio:1/1) and (max-height:380px){.pi-columna{padding:6px 9px;gap:2px;font-size:.8rem}.pi-gran b{font-size:1.2rem}}
 `);
