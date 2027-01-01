@@ -231,6 +231,19 @@ test('classic: reloading in any phase brings back the same screen and the same c
   }
 });
 
+test('classic: reloading while the questions are being prepared still sends what has been seen and starts the game', async ({ open }) => {
+  const { page, frame, put, room } = await open('quesitos', { asientos: 3 });
+  await frame.locator('.qs').evaluate(() => localStorage.setItem('banco.p1.trivial.vistas', JSON.stringify({ total: 1359, bits: '8'.padEnd(340, '0') })));
+  put((state) => {
+    phase('intro', { current: null })(state);
+    Object.assign(state, { seen: '', done: state.done.map((_done, seat) => seat > 0) });
+  });
+  await page.frames().at(-1).evaluate(() => location.reload());
+  await expect.poll(() => room.mesa.state.phase).toBe('roll');
+  expect(room.mesa.state.seen).toMatch(/^8/);
+  await expect(frame.locator('.qs-ficha')).toHaveCount(3);
+});
+
 test('classic: with reduced motion the piece is already there and its last square is dotted', async ({ open, page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const { frame, put, room } = await open('quesitos', { asientos: 3 });
@@ -245,15 +258,26 @@ test('classic: with reduced motion the piece is already there and its last squar
 
 test('classic: text over every category keeps a contrast of 4.5 and no two share a colour', async ({ open }) => {
   const { frame, put } = await open('quesitos', { asientos: 3 });
-  put(phase('pick'));
-  await expect(frame.locator('.qs-categoria')).toHaveCount(6);
-  const colours = await frame.locator('.qs-categoria').evaluateAll((nodes) => nodes.map((node) => [getComputedStyle(node).backgroundColor, getComputedStyle(node).color]));
-  const light = (colour) => colour.match(/\d+/g).slice(0, 3).map((part) => part / 255).map((part) => (part <= 0.04045 ? part / 12.92 : ((part + 0.055) / 1.055) ** 2.4)).reduce((sum, part, i) => sum + part * [0.2126, 0.7152, 0.0722][i], 0);
-  for (const [back, ink] of colours) {
-    const [dark, bright] = [light(back), light(ink)].sort((a, b) => a - b);
-    expect((bright + 0.05) / (dark + 0.05), back).toBeGreaterThanOrEqual(4.5);
+  const light = (colour) => colour.map((part) => part / 255).map((part) => (part <= 0.04045 ? part / 12.92 : ((part + 0.055) / 1.055) ** 2.4)).reduce((sum, part, i) => sum + part * [0.2126, 0.7152, 0.0722][i], 0);
+  for (const current of [0, 1]) {
+    put(phase('pick', { current }));
+    await expect(frame.locator(`.qs-categoria:${current ? 'disabled' : 'enabled'}`)).toHaveCount(6);
+    await frame.locator('.qs-capa').evaluate(() => Promise.allSettled(document.getAnimations().filter((one) => one instanceof CSSTransition).map((one) => one.finished)));
+    const colours = await frame.locator('.qs-categoria').evaluateAll((nodes) => {
+      const brush = new OffscreenCanvas(1, 1).getContext('2d');
+      const painted = (colour) => {
+        brush.fillStyle = colour;
+        brush.fillRect(0, 0, 1, 1);
+        return [...brush.getImageData(0, 0, 1, 1).data].slice(0, 3);
+      };
+      return nodes.map((node) => [painted(getComputedStyle(node).backgroundColor), painted(getComputedStyle(node).color)]);
+    });
+    for (const [back, ink] of colours) {
+      const [dark, bright] = [light(back), light(ink)].sort((a, b) => a - b);
+      expect((bright + 0.05) / (dark + 0.05), back.join()).toBeGreaterThanOrEqual(4.5);
+    }
+    expect(new Set(colours.map(([back]) => back.join())).size).toBe(6);
   }
-  expect(new Set(colours.map(([back]) => back)).size).toBe(6);
 });
 
 test('classic: whoever leaves loses the piece and keeps a faded wheel', async ({ open }) => {
@@ -287,6 +311,135 @@ test('classic: with the six wedges the centre, the vote and a right answer win t
   await expect.poll(() => room.mesa.state.question?.stake).toBe('final');
   await expect(frame.locator('.tv-nota')).toHaveText('Pregunta final');
   await option(frame, room.mesa.state.question.correct).tap();
-  await expect(frame.locator('.mz-final-motivo').first()).toHaveText('Acertó la pregunta final.');
+  await expect(frame.locator('.mz-final-motivo').first()).toHaveText('Has acertado la pregunta final.');
   expect(room.mesa.state.over.scores[0]).toBe(6);
+});
+
+const ended = (winner, reason, stake = 'final') => (state) => {
+  answered(1, { ...SEVEN, stake }, { current: winner })(state);
+  Object.assign(state, { phase: 'over', over: { winners: [winner], draw: false, scores: state.players.map(() => 6), reason } });
+};
+
+test('classic: the others read that the winner got the final question right', async ({ open }) => {
+  const { frame, put } = await open('quesitos', { asientos: 3 });
+  put(ended(1, 'won'));
+  await expect(frame.locator('.qs-dicho')).toHaveText('Acertó la pregunta final.');
+  await expect(frame.locator('.mz-final-motivo').first()).toHaveText('Acertó la pregunta final.');
+});
+
+test('classic: when the other of two leaves, the one who stays wins without having got any final question', async ({ open }) => {
+  const { frame, put, room, banco } = await open('quesitos', { asientos: 2 });
+  put(answered(0));
+  await expect(frame.locator('.qs-dicho')).toHaveText('Esta vez no. Pasa el turno.');
+  room.mesa.leave(1);
+  banco.salas.trasJugada(room);
+  await expect(frame.locator('.mz-final-motivo').first()).toBeVisible();
+  expect(room.mesa.state.over).toMatchObject({ winners: [0], reason: 'abandon' });
+  await expect(frame.locator('.qs-dicho')).not.toContainText('pregunta final');
+  await expect(frame.locator('.mz-final-motivo').first()).not.toContainText('pregunta final');
+});
+
+test('classic: another vote moves neither the focus nor the button that is being pressed', async ({ open }) => {
+  const { page, frame, put, room } = await open('quesitos', { size: [1280, 800], asientos: 5 });
+  const voted = (seat) => [(state) => {
+    state.votes[seat] = 'h';
+    state.voted[seat] = true;
+  }, [{ type: 'vote', seat, category: 'h' }]];
+  put(voting);
+  const science = frame.locator('[data-categoria=c]');
+  await expect(science).toBeEnabled();
+  await science.focus();
+  put(...voted(2));
+  await expect(frame.locator('.tv-quien')).toHaveCount(1);
+  await expect(science).toBeFocused();
+  await page.mouse.move(...(await centreOf(science)));
+  await page.mouse.down();
+  put(...voted(3));
+  await expect(frame.locator('.tv-quien')).toHaveCount(2);
+  await page.mouse.up();
+  await expect.poll(() => room.mesa.state.votes[0]).toBe('c');
+});
+
+test('classic: someone who comes to watch takes away neither the focused target nor the one half chosen', async ({ open }) => {
+  const { page, frame, put, room, banco, button } = await open('quesitos', { asientos: 3 });
+  put(moving(0, 6));
+  const last = frame.locator('button.qs-destino').last();
+  await expect(last).toBeVisible();
+  await last.focus();
+  const cell = await last.getAttribute('data-destino');
+  const notices = [];
+  const arrives = async (who) => {
+    await frame.locator('.qs').evaluate((board) => {
+      window.repainted = new Promise((resolve) => new MutationObserver(resolve).observe(board.querySelector('.qs-ficha'), { childList: true }));
+    });
+    banco.salas.unirse(who, { id: room.id }, { spectate: true });
+    notices.push(await frame.locator('.qs').evaluate(() => window.repainted.then(() => true)));
+  };
+  await arrives('p7');
+  await expect(target(frame, cell)).toBeFocused();
+  const [[ax, ay], [bx, by]] = [await centreOf(target(frame, 26)), await centreOf(target(frame, 60))];
+  await page.touchscreen.tap((ax + bx) / 2 + 2, (ay + by) / 2);
+  await expect(frame.locator('[data-elegido]')).toHaveCount(1);
+  await expect(button(/^Ir a /)).toBeVisible();
+  await arrives('p8');
+  await expect(frame.locator('[data-elegido]')).toHaveCount(1);
+  await button(/^Ir a /).tap();
+  await expect.poll(() => room.mesa.state.phase).not.toBe('move');
+  expect(notices).toEqual([true, true]);
+});
+
+test('classic: while a category is chosen or voted nobody is said to be answering, and a vote stands out', async ({ open }) => {
+  const { frame, put } = await open('quesitos', { asientos: 3, size: [1280, 800] });
+  put(phase('pick', { current: 1 }));
+  await expect(frame.locator('.tv-pregunta')).toContainText('elige categoría');
+  await expect(frame.locator('.qs-quien span:visible')).toHaveCount(0);
+  put(voting);
+  await frame.locator('[data-categoria=c]').tap();
+  await expect(frame.locator('.qs-categoria:disabled')).toHaveCount(6);
+  await expect(frame.locator('.qs-quien span:visible')).toHaveCount(0);
+  const back = (category) => frame.locator(`[data-categoria=${category}]`).evaluate((node) => getComputedStyle(node).backgroundColor);
+  expect(await back('c')).toBe('rgb(36, 104, 201)');
+  expect(await back('h')).not.toBe('rgb(79, 43, 158)');
+});
+
+for (const size of ALL_SIZES) test(`classic: with a one the piece stays in sight between its two targets at ${size.join('x')}`, async ({ open }) => {
+  const { page, frame, put, room } = await open('quesitos', { size, asientos: 4 });
+  for (const at of [2, 27]) {
+    put(moving(at, 1));
+    await expect(frame.locator('button.qs-destino')).toHaveCount(2);
+    const { piece, rings } = await frame.locator('.qs-tablero').evaluate((board) => {
+      const seen = (node) => ({ z: Number(getComputedStyle(node).zIndex), ...JSON.parse(JSON.stringify(node.getBoundingClientRect())) });
+      return { piece: seen(board.querySelector('[data-turno]')), rings: [...board.querySelectorAll('.qs-destino')].map(seen) };
+    });
+    for (const ring of rings) {
+      expect(piece.z).toBeGreaterThan(ring.z);
+      const apart = Math.hypot(piece.x + piece.width / 2 - ring.x - ring.width / 2, piece.y + piece.height / 2 - ring.y - ring.height / 2);
+      expect(apart - piece.width / 2).toBeGreaterThan(ring.width * 0.16);
+    }
+  }
+  await page.touchscreen.tap(...(await centreOf(target(frame, destinos(27, 1)[0]))));
+  await expect.poll(() => room.mesa.state.phase).not.toBe('move');
+});
+
+for (const locale of ['es', 'gl', 'en']) for (const category of ['c', 'e', 'a']) test(`classic: a long name fits between the category ${category} and the clock on a phone in ${locale}`, async ({ open }) => {
+  const { frame, put, banco } = await open('quesitos', { asientos: 6, idioma: locale });
+  banco.salas.personas.get('p2').name = 'Maximiliana Fernández';
+  for (const state of [asking({ ...SEVEN, category }, { current: 1 }), answered(1, { ...SEVEN, category }, { current: 1 })]) {
+    put(state);
+    await expect(frame.locator('.qs-nombre')).toHaveText('Maximiliana Fernández');
+    await expect(frame.locator('.tv-tema')).toBeVisible();
+    const gaps = await frame.locator('.tv-cinta').evaluate((strip) => {
+      const [topic, wheel, name, clock] = ['.tv-tema', '.qs-quien>i', '.qs-nombre', '.tv-reloj'].map((one) => strip.querySelector(one).getBoundingClientRect());
+      const words = document.createRange();
+      words.selectNodeContents(strip.querySelector('.tv-tema'));
+      return [wheel.left - topic.right, clock.left - name.right, name.width - 24, topic.right - words.getBoundingClientRect().right];
+    });
+    expect(Math.min(...gaps), gaps.join()).toBeGreaterThanOrEqual(0);
+  }
+});
+
+test('classic: a question of the family says so', async ({ open }) => {
+  const { frame, put } = await open('quesitos', { asientos: 2 });
+  put(asking({ ...SEVEN, id: null, family: true }));
+  await expect(frame.locator('.tv-nota')).toHaveText('De la familia');
 });

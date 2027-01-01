@@ -37,6 +37,8 @@ var QuesitosDibujos = (() => {
 .qs-rueda small{position:absolute;inset:64% 0 auto;text-align:center;font:800 max(10px,2.4cqw)/1 var(--t-font);color:#fff}
 .qs-ficha{width:calc(10.8cqw*var(--e,1));z-index:2;filter:drop-shadow(0 1cqw .6cqw rgb(0 0 0/.45))}
 .qs-ficha[data-turno]{z-index:3}
+.qs-tablero[data-elige] .qs-ficha[data-turno]{z-index:5;pointer-events:none}
+.qs-tablero[data-pegados] .qs-ficha[data-turno]{scale:.74}
 .qs-ficha.qs-salta{z-index:6}
 .qs-huella{width:9cqw;border:3px dotted ${CREMA};border-radius:50%;z-index:1}
 .qs .qs-destino{min-width:24px;width:12.4cqw;padding:0;border:1.3cqw solid #fff;border-radius:50%;background:none;box-shadow:0 0 0 .7cqw ${TINTA},inset 0 0 0 .7cqw ${TINTA};z-index:4}
@@ -56,6 +58,8 @@ var QuesitosDibujos = (() => {
 .qs-capa .tv-tema{grid-column:1}.qs-capa .tv-reloj{grid-column:3}
 .qs-quien{grid-column:2;display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;color:#fff;font:750 .82rem/1.1 var(--t-font)}
 .qs-quien>i{flex:none;font-style:normal;width:44px;height:44px}
+.qs-nombre{display:none;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qs-capa[data-panel] .qs-quien span{display:none}
 .qs-dicho{margin:0;font:750 .95rem/1.25 var(--t-font);text-wrap:balance}
 .qs-dicho:empty{display:none}
 .qs-capa[data-panel] .tv-juego{grid-template:auto auto auto/minmax(0,1fr);align-content:center}
@@ -63,10 +67,12 @@ var QuesitosDibujos = (() => {
 .qs-capa[data-panel] .tv-opciones{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .qs .qs-categoria{position:relative;display:grid;justify-items:center;align-content:center;gap:3px;min-height:58px;padding:5px 2px;border:0;border-radius:15px;background:var(--c);color:var(--t);font:800 13px/1.1 var(--t-font);box-shadow:0 0 0 2px ${CREMA},0 4px 9px rgb(0 0 0/.3)}
 .qs .qs-categoria:disabled{opacity:1;cursor:default}
+.qs .qs-categoria:disabled:not([aria-pressed=true]){background:color-mix(in oklab,var(--c) 32%,#211a33);color:#fff;box-shadow:inset 0 0 0 1px rgb(255 255 255/.22)}
 .qs .qs-categoria:focus-visible{outline:3px solid #fff;outline-offset:4px}
 .qs .qs-categoria[aria-pressed=true]{box-shadow:0 0 0 4px #fff,0 0 0 7px ${TINTA}}
 .qs-categoria svg{width:24px;height:24px}
 .qs-categoria .tv-quienes{position:absolute;inset:-7px 2px auto auto}
+@container (max-width:479px){.qs-capa .tv-tema{width:min-content}.qs-capa .qs-responde{display:none}.qs-capa:not([data-panel]) .qs-nombre{display:block}}
 @container (max-width:719px){.qs-capa[data-resuelta] .tv-pregunta{font-size:min(var(--tv-letra),1.05rem)}}
 @container (max-aspect-ratio:6/5) and (max-height:420px){.qs-capa .tv-tarjeta{gap:3px;padding-block:15px 6px}.qs-capa .tv-pregunta{font-size:min(var(--tv-letra),1.1rem)}.qs-capa[data-resuelta] .tv-pregunta{font-size:min(var(--tv-letra),.86rem)}.qs-dicho{font-size:.86rem}}
 @container (min-width:400px){.qs-capa[data-panel] .tv-opciones{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -156,7 +162,7 @@ var QuesitosDibujos = (() => {
       { id: 'seconds', tipo: 'eleccion', etiqueta: T['trivial.o.tiempo'], valores: [10, 20, 30, 45].map((valor) => ({ valor, etiqueta: Nucleo.texto('trivial.segundos', { n: valor }) })), inicial: 30 },
       { id: 'family', tipo: 'interruptor', etiqueta: T['trivial.o.familia'], ayuda: T['trivial.o.familia.ayuda'], inicial: false },
     ],
-    motivos: { won: T['quesitos.fin.final'], abandon: T['m.motivo.abandono'] },
+    motivos: { won: ({ view }) => T[view.over.winners.includes(view.me) ? 'quesitos.fin.final.tu' : 'quesitos.fin.final'], abandon: T['m.motivo.abandono'] },
     errores: { bad_move: T['quesitos.error.destino'], too_late: T['trivial.error.too_late'] },
     reloj: () => true,
     estado(foto, api) {
@@ -206,6 +212,7 @@ var QuesitosDibujos = (() => {
     let botones = [];
     let ordenes = [];
     let elegida = null;
+    let pintados = null;
     let pintada = null;
     let recordada = null;
     let preparada = false;
@@ -249,6 +256,11 @@ var QuesitosDibujos = (() => {
     const guardarFoco = () => (conFoco ||= enJuego(document.activeElement));
 
     function enfocar() {
+      const activo = document.activeElement;
+      if (activo !== document.body && enJuego(activo) && !activo.disabled && activo.checkVisibility() && !activo.closest('[inert]')) {
+        conFoco = false;
+        return;
+      }
       const nodo = tablero_.querySelector('.qs-destino[tabindex="0"]') ?? [...opciones.children].find((boton) => !boton.disabled && !capa.hidden) ?? document.querySelector('[data-accion]:enabled');
       if (!conFoco || !nodo || !vista.legal || (document.activeElement !== document.body && !enJuego(document.activeElement))) return;
       conFoco = false;
@@ -305,7 +317,7 @@ var QuesitosDibujos = (() => {
         Object.assign(pequena.style, { width: '18px', height: '18px' });
         if (active) api.marcas(asiento, { nodo: el('span', {}, pequena, String(gajos[asiento].length)) });
       });
-      if (vista.current !== null) quien.replaceChildren(el('i', {}, dibujarRueda(vista.current, { activa: false })), ...(juegoYo() ? [] : [el('span', {}, texto('quesitos.n.responde', { nombre: api.nombre(vista.current) }))]));
+      if (vista.current !== null) quien.replaceChildren(el('i', {}, dibujarRueda(vista.current, { activa: false })), ...(juegoYo() ? [] : [el('span', { class: 'qs-responde' }, texto('quesitos.n.responde', { nombre: api.nombre(vista.current) })), el('span', { class: 'qs-nombre', 'aria-hidden': 'true' }, api.nombre(vista.current))]));
     }
 
     function montarPiezas() {
@@ -346,13 +358,21 @@ var QuesitosDibujos = (() => {
 
     function quitarDestinos() {
       elegida = null;
+      pintados = null;
       tablero_.removeAttribute('data-elige');
+      tablero_.removeAttribute('data-pegados');
       for (const nodo of tablero_.querySelectorAll('.qs-destino,.qs-huella')) nodo.remove();
       for (const nodo of tablero_.querySelectorAll('[data-va]')) nodo.removeAttribute('data-va');
     }
 
+    const claveDestinos = () => (vista.phase === 'move' ? JSON.stringify([vista.current, vista.players[vista.current].at, vista.targets, vista.until, Boolean(vista.legal)]) : null);
+    const siguenDestinos = () => pintados !== null && pintados === claveDestinos();
+
     function pintarDestinos() {
+      if (siguenDestinos()) return;
+      pintados = claveDestinos();
       tablero_.setAttribute('data-elige', '');
+      tablero_.toggleAttribute('data-pegados', vista.targets.some((i) => QuesitosTablero.vecinos(vista.players[vista.current].at).includes(i)));
       tablero_.append(...vista.targets.map((i) => {
         casilla(i).setAttribute('data-va', '');
         const datos = { class: 'qs-destino', data: { destino: i } };
@@ -409,7 +429,7 @@ var QuesitosDibujos = (() => {
 
     function resultado() {
       const { reveal, question, current, over } = vista;
-      if (over) return texto('quesitos.fin.final');
+      if (over) return texto(over.reason === 'abandon' ? 'm.motivo.abandono' : juegoYo() ? 'quesitos.fin.final.tu' : 'quesitos.fin.final');
       if (reveal.won && question.stake === 'wedge') return juegoYo() && gajos[current].length === LADOS ? texto('quesitos.n.seis.tu') : segun(current, 'quesito', { categoria: nombreDe(question.category) });
       if (reveal.won) return segun(current, 'bien');
       if (reveal.pick === null) return texto('quesitos.n.tiempo');
@@ -464,25 +484,35 @@ var QuesitosDibujos = (() => {
       pintarRespuestas();
     }
 
+    function crearCategorias() {
+      opciones.setAttribute('aria-label', texto('quesitos.v.titulo'));
+      botones = [...QuesitosTablero.ORDEN].map((category) => {
+        const { color, tinta, icono } = CATEGORIAS[category];
+        return el('button', { type: 'button', class: 'qs-categoria', style: { '--c': color, '--t': tinta }, data: { categoria: category }, onclick: () => void enviar({ type: vista.phase, category }) }, TrivialDibujos.dibujar(icono), nombreDe(category), el('span', { class: 'tv-quienes' }));
+      });
+      opciones.replaceChildren(...botones);
+    }
+
     function abrirPanel() {
       const { phase, legal, votes, turn, current } = vista;
       const vota = phase === 'vote';
       const miVoto = votes[vista.me];
       const esperan = vota && turn.length ? api.cuantos('quesitos.v.faltan', turn.length) : '';
-      pintada = null;
+      const nuevo = pintada?.panel !== phase;
+      pintada = { panel: phase };
       tema.hidden = true;
       nota.hidden = true;
       capa.style.setProperty('--tv-c', COLOR);
       tarjeta.style.setProperty('--tv-letra', '1.15rem');
       pregunta.textContent = vota ? texto(juegoYo() ? 'quesitos.v.espera' : vista.me === null ? 'quesitos.p.final' : 'quesitos.e.vote') : juegoYo() ? texto('quesitos.v.titulo') : texto('quesitos.n.elige', { nombre: api.nombre(current) });
       dicho.textContent = vota ? (legal ? texto('quesitos.v.final', { nombre: api.nombre(current) }) : esperan) : juegoYo() ? texto('quesitos.v.centro') : '';
-      opciones.setAttribute('aria-label', texto('quesitos.v.titulo'));
-      botones = [...QuesitosTablero.ORDEN].map((category) => {
-        const { color, tinta, icono } = CATEGORIAS[category];
-        const votantes = votes.flatMap((voto, asiento) => (voto === category ? [el('i', { class: 'tv-quien', style: { '--a': api.color(asiento) }, title: api.nombre(asiento) }, letrasDe(asiento))] : []));
-        return el('button', { type: 'button', class: 'qs-categoria', style: { '--c': color, '--t': tinta }, disabled: !legal, 'aria-pressed': vota ? String(miVoto === category) : null, data: { categoria: category }, onclick: () => void enviar({ type: phase, category }) }, TrivialDibujos.dibujar(icono), nombreDe(category), el('span', { class: 'tv-quienes' }, votantes));
-      });
-      opciones.replaceChildren(...botones);
+      if (nuevo) crearCategorias();
+      for (const boton of botones) {
+        const { categoria } = boton.dataset;
+        boton.disabled = !legal;
+        if (vota) boton.setAttribute('aria-pressed', String(miVoto === categoria));
+        boton.lastChild.replaceChildren(...votes.flatMap((voto, asiento) => (voto === categoria ? [el('i', { class: 'tv-quien', style: { '--a': api.color(asiento) }, title: api.nombre(asiento) }, letrasDe(asiento))] : [])));
+      }
       if (abrirCapa(true)) api.anunciar(pregunta.textContent, Boolean(legal));
     }
 
@@ -583,7 +613,8 @@ var QuesitosDibujos = (() => {
       puestos = players.map(({ at }) => at);
       gajos = players.map(({ wedges }) => wedges);
       if (die) cubo.fijar(die);
-      quitarDestinos();
+      const siguen = siguenDestinos();
+      if (!siguen) quitarDestinos();
       if (['intro', 'roll', 'move'].includes(phase)) cerrarCapa();
       pintarRuedas();
       colocar();
@@ -592,7 +623,7 @@ var QuesitosDibujos = (() => {
       dado.disabled = phase !== 'roll' || !legal;
       dado.setAttribute('aria-label', texto(dado.disabled ? 'quesitos.a.dado' : 'quesitos.b.tirar', { n: die ?? '-' }));
       cuento.textContent = narrar();
-      if (!['roll', 'reveal'].includes(phase) || !legal) mandar([]);
+      if (!siguen && (!['roll', 'reveal'].includes(phase) || !legal)) mandar([]);
       fases[phase](conEntrada);
       andarReloj();
       recordar();
@@ -618,11 +649,12 @@ var QuesitosDibujos = (() => {
         vista = foto.view;
         ocupado = true;
         guardarFoco();
-        quitarDestinos();
+        const siguen = siguenDestinos();
+        if (!siguen) quitarDestinos();
         dado.disabled = true;
         if (primera) montarPiezas();
         if (!primera && !salto) {
-          if (!vista.reveal) mandar([]);
+          if (!vista.reveal && !siguen) mandar([]);
           for (const evento of eventos) await animaciones[evento.type]?.(evento);
         }
         if (vista !== foto.view) return;

@@ -704,6 +704,7 @@
     "quesitos.a.centro": "Centro",
     "quesitos.a.dado": "Última tirada: {n}",
     "quesitos.fin.final": "Acertó la pregunta final.",
+    "quesitos.fin.final.tu": "Has acertado la pregunta final.",
     "quesitos.error.destino": "No llegas a esa casilla con esta tirada.",
     "guia.quesitos.paso.tira.titulo": "Tira y elige",
     "guia.quesitos.paso.tira": "Avanza **justo** lo que marca el dado, hacia donde quieras, sin retroceder.",

@@ -704,6 +704,7 @@
     "quesitos.a.centro": "Centre",
     "quesitos.a.dado": "Last roll: {n}",
     "quesitos.fin.final": "They got the final question right.",
+    "quesitos.fin.final.tu": "You got the final question right.",
     "quesitos.error.destino": "You cannot reach that square with this roll.",
     "guia.quesitos.paso.tira.titulo": "Roll and choose",
     "guia.quesitos.paso.tira": "Move **exactly** what you rolled, any way you like, without doubling back.",
