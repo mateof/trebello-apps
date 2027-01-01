@@ -899,6 +899,7 @@
     "una.una": "Una!",
     "una.voz.echa": "{nombre} plays {cartas}",
     "una.voz.cuela": "{nombre} jumps in with {cartas}",
+    "una.voz.arriba": "On top, {carta}",
     "una.voz.roba.uno": "{nombre} draws {n} card",
     "una.voz.roba.varios": "{nombre} draws {n} cards",
     "una.voz.robas.uno": "You draw {n} card",

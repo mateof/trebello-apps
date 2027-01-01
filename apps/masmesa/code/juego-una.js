@@ -14,6 +14,8 @@
   const PASTILLAS = 3;
   const MAZO_QUIETO = 600;
   const PASTILLAS_QUIETAS = 350;
+  const MESA_GRANDE = 7;
+  const CADA_RESUMEN = 8000;
   const TARDE = ['too_late', 'no_match', 'not_your_card', 'not_your_turn', 'wrong_phase', 'already_called'];
 
   const corto = (nombre) => nombre.split(' ')[0];
@@ -24,6 +26,7 @@
   const enJuego = (vista) => vista.players.map(({ active, place }) => active && place === null);
   const mismaMesa = (antes, vista) => ['round', 'top', 'color', 'debt', 'drawn', 'hand'].every((dato) => String(antes[dato]) === String(vista[dato]));
   const mismoTurno = (antes, vista) => mismaMesa(antes, vista) && (antes.turnsLeft === vista.turnsLeft || String(enJuego(antes)) !== String(enJuego(vista)));
+  const esGrande = (vista) => enJuego(vista).filter(Boolean).length >= MESA_GRANDE;
   const aPuntos = ({ final }) => PUNTOS.includes(final);
   const sinTurno = () => Boolean(trebello.sdk?.has?.('rooms.outOfTurn'));
   const conCarreras = ({ jump, call }) => jump || call === 'catch';
@@ -305,6 +308,7 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
       let pastillaQuitadaEn = -MAZO_QUIETO;
       let pastillasMovidasEn = 0;
       let rondaDicha = null;
+      let relojResumen = null;
       const resueltas = new Set();
       const sala = yo !== null && sinTurno() && conCarreras(api.foto.options) ? Promise.resolve(trebello.rooms.open(api.foto.id)).catch(() => null) : null;
       const [enTurno, colado, salvado] = [deUnaEnUna(), deUnaEnUna(), deUnaEnUna()];
@@ -892,14 +896,69 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
         skip: ({ seats }) => [seats.includes(yo) && texto('una.salta.tu')],
       };
 
-      function contar(eventos, vista, antes) {
-        const dichos = eventos.flatMap((suceso) => {
-          const { titulo, detalle } = LETREROS[suceso.type]?.(suceso, vista, antes) ?? {};
-          return [titulo, detalle, ...(VOCES[suceso.type]?.(suceso, vista) ?? [])];
+      const meAfecta = (eventos, vista, antes) => api.meToca || antes?.turn.includes(yo) || (Boolean(sala) && vista.jump?.length > 0) || eventos.some(({ type, seat, with: otra, by, against, seats }) => ['rotate', 'out', 'score'].includes(type) || [seat, otra, by, against].includes(yo) || seats?.includes(yo));
+
+      function loDeArriba(vista) {
+        const { comodin, datos } = norma(vista);
+        return [texto('una.voz.arriba', { carta: C.nombre(vista.top) }), comodin && texto('una.sigue', datos)];
+      }
+
+      function olvidarResumen() {
+        clearTimeout(relojResumen);
+        relojResumen = null;
+      }
+
+      function resumir() {
+        relojResumen = null;
+        const faltan = Una.order(enJuego(actual), actual.turn[0], actual.direction).indexOf(yo);
+        anunciarFrases([...loDeArriba(actual), faltan > 0 && texto('una.faltan', { n: faltan })]);
+      }
+
+      function robadasSinSuceso(eventos, vista, antes) {
+        if (eventos.length || !antes?.hand || vista.round !== antes.round || antes.hand.some((carta) => !vista.hand.includes(carta))) return [];
+        const nuevas = vista.hand.length - antes.hand.length;
+        return nuevas ? [cuantos('una.voz.robas', nuevas)] : [];
+      }
+
+      function recienSolas(eventos, vista, antes, dichas) {
+        return vista.players.flatMap(({ count }, i) => {
+          if (i === yo || count !== 1 || !antes || antes.players[i].count === 1 || dichas.includes(i)) return [];
+          const avisa = eventos.some(({ type, seat, called }) => type === 'play' && seat === i && called);
+          return [`${api.nombre(i)}: ${cuantos('una.cartas.n', 1)}`, avisa && texto('una.una')];
         });
-        const relato = dichos.filter(Boolean).map(frase).join(' ');
-        if (eventos.some(({ type }) => type === 'score')) rondaDicha = vista.round;
+      }
+
+      const anunciarFrases = (frases) => {
+        const relato = frases.filter(Boolean).map(frase).join(' ');
         if (relato) api.anunciar(relato);
+      };
+
+      const narrar = (eventos, vista, antes) => eventos.flatMap((suceso) => {
+        const { titulo, detalle } = LETREROS[suceso.type]?.(suceso, vista, antes) ?? {};
+        return [titulo, detalle, ...(VOCES[suceso.type]?.(suceso, vista) ?? [])];
+      });
+
+      function abreviar(eventos, vista, antes) {
+        const entero = meAfecta(eventos, vista, antes);
+        const contadas = entero ? eventos.filter(({ type }) => type === 'play') : [];
+        const jugada = contadas.length > 0;
+        const pendiente = relojResumen !== null || vista.top !== antes?.top;
+        const arriba = api.meToca && pendiente && !jugada ? loDeArriba(vista) : [];
+        if (jugada || api.meToca || vista.phase === 'summary' || acabada) olvidarResumen();
+        else if (pendiente || String(vista.turn) !== String(antes.turn)) relojResumen ??= setTimeout(resumir, CADA_RESUMEN);
+        const solas = recienSolas(eventos, vista, antes, contadas.filter(({ left }) => left === 1).map(({ seat }) => seat));
+        const contados = entero ? eventos : eventos.filter(({ type }) => type === 'call');
+        return [...arriba, ...narrar(contados, vista, antes), ...robadasSinSuceso(eventos, vista, antes), ...solas];
+      }
+
+      function contar(eventos, vista, antes) {
+        if (eventos.some(({ type }) => type === 'score')) rondaDicha = vista.round;
+        if (esGrande(vista)) {
+          anunciarFrases(abreviar(eventos, vista, antes));
+          return;
+        }
+        olvidarResumen();
+        anunciarFrases(narrar(eventos, vista, antes));
       }
 
       const SUCESOS = {
@@ -1054,6 +1113,7 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
         destruir() {
           clearTimeout(relojNota);
           clearTimeout(relojSolas);
+          olvidarResumen();
           responder?.(null);
           mano?.quitar();
         },

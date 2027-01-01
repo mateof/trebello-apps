@@ -491,6 +491,55 @@ test('a screen reader hears each move of somebody else once, with its card, its 
   expect((await mueve(['g1b', 'g2b'], { current: 1 }, 1, { type: 'draw' }))[0]).toMatch(/^Lola Ferreiro roba 1 carta\.$/);
 });
 
+test('at a table for twelve the moves of the others are summed up, and what touches whoever listens is told whole', async ({ abrir }) => {
+  test.setTimeout(60000);
+  const juego = await abrir('una', { asientos: 12, opciones: { ...CARRERAS, call: 'auto' } });
+  const oir = await escuchar(juego);
+  const cae = async (mano, cambio, asiento, accion, espera = 900) => {
+    await juego.poner((estado) => {
+      reparte(['r2a', 'b8a', 'y4a'], cambio)(estado);
+      estado.hands[asiento] = mano;
+    });
+    await oir();
+    juego.actuar(asiento, accion);
+    await juego.page.waitForTimeout(espera);
+    return oir();
+  };
+  await juego.poner((estado) => {
+    reparte(['y1a', 'b8a', 'y4a'], { current: 1 })(estado);
+    for (let i = 1; i < 9; i += 1) estado.hands[i] = [`r${i}a`, 'g1b', 'g2b', 'g3b'];
+  });
+  await juego.page.waitForTimeout(8500);
+  await oir();
+  for (let i = 1; i < 9; i += 1) {
+    juego.actuar(i, { type: 'play', cards: [`r${i}a`] });
+    await juego.page.waitForTimeout(450);
+  }
+  expect(await oir()).toEqual([]);
+  await expect.poll(oir, { timeout: 9000 }).toEqual(['Arriba, 8 rojo. Te toca en 3.']);
+  expect(await cae(['g1b', 'g2b', 'r4a'], { current: 11 }, 11, { type: 'draw' })).toEqual([expect.stringMatching(/^Arriba, 7 rojo\. .* roba 1 carta\.$/)]);
+  expect(await cae(['rda', 'g1b', 'g2b'], { current: 11 }, 11, { type: 'play', cards: ['rda'] })).toEqual([expect.stringMatching(/ echa Más dos rojo\. Robas 2 cartas\.$/)]);
+  expect(await cae(['rsa', 'g1b', 'g2b'], { current: 11 }, 11, { type: 'play', cards: ['rsa'] })).toEqual([expect.stringMatching(/ echa Salta rojo\. ¡Te saltan!$/)]);
+  expect(await cae(['r4a', 'g1b'], { current: 3 }, 3, { type: 'play', cards: ['r4a'], call: true })).toEqual(['Ana Belén: 1 carta. ¡Una!']);
+  expect(await cae(['r4a', 'g1b', 'g2b'], { current: 3 }, 3, { type: 'play', cards: ['r4a'] })).toEqual([]);
+  await juego.poner((estado) => {
+    reparte(['r2a', 'b8a', 'r9b'], { current: 3 })(estado);
+    estado.hands[3] = ['r9a', 'g1b', 'g2b'];
+  });
+  await oir();
+  juego.actuar(3, { type: 'play', cards: ['r9a'] });
+  await expect(juego.marco.locator('.un-igual')).toHaveCount(1);
+  expect(await oir()).toEqual(['Ana Belén echa 9 rojo.']);
+  await juego.poner((estado) => {
+    estado.chance = null;
+    estado.hands[0].push('y1a', 'y2a');
+  });
+  expect(await oir()).toEqual(['Robas 2 cartas.']);
+  await juego.poner((estado) => (estado.hands[5] = ['g1b']));
+  expect(await oir()).toEqual([expect.stringMatching(/: 1 carta\.$/)]);
+  expect((await cae(['r4a'], { current: 3 }, 3, { type: 'play', cards: ['r4a'] })).join(' ')).toMatch(/Ana Belén/);
+});
+
 test('where people have to be caught, nothing that is heard says who forgot to call', async ({ abrir }) => {
   const juego = await abrir('una', { asientos: 4, opciones: { ...A_MEDIDA, call: 'catch' } });
   const oir = await escuchar(juego);

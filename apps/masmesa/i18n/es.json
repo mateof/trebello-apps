@@ -899,6 +899,7 @@
     "una.una": "¡Una!",
     "una.voz.echa": "{nombre} echa {cartas}",
     "una.voz.cuela": "{nombre} se cuela con {cartas}",
+    "una.voz.arriba": "Arriba, {carta}",
     "una.voz.roba.uno": "{nombre} roba {n} carta",
     "una.voz.roba.varios": "{nombre} roba {n} cartas",
     "una.voz.robas.uno": "Robas {n} carta",
