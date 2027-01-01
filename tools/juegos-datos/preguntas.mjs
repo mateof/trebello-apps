@@ -202,11 +202,27 @@ function abreviar(pregunta, comienzos) {
   return usado ? `${usado[0]}~${sinCierre.slice(usado[1].length)}` : sinCierre;
 }
 
+function respuestasRepetidas(respuestas) {
+  const veces = new Map();
+  for (const respuesta of respuestas) veces.set(respuesta, (veces.get(respuesta) ?? 0) + 1);
+  const repetidas = [];
+  for (const [respuesta, cuantas] of [...veces].sort((a, b) => b[1] - a[1])) {
+    const largo = Buffer.byteLength(respuesta);
+    if (cuantas * (largo - marcaDe(repetidas.length).length) > largo + 1) repetidas.push(respuesta);
+  }
+  return repetidas;
+}
+
+const marcaDe = (puesto) => `~${puesto.toString(36)}`;
+
 IDIOMAS.forEach((idioma, i) => {
   const comienzos = comienzosRepetidos(todas.map(({ textos }) => textos[i][0]));
+  const repetidas = respuestasRepetidas(todas.flatMap(({ textos }) => textos[i].slice(1)));
+  const marcas = new Map(repetidas.map((respuesta, puesto) => [respuesta, marcaDe(puesto)]));
   for (const [nombre, { fichero, preguntas }] of Object.entries(BLOQUES)) {
-    const lineas = preguntas.map(({ categoria, nivel, clasica = '', textos: { [i]: [pregunta, ...respuestas] } }) => `${categoria}${nivel}${clasica}|${[abreviar(pregunta, comienzos), ...respuestas].join('|')}`).join('\n');
-    const tabla = nombre === 'Preguntas' ? `var PreguntasComienzos = ${JSON.stringify(comienzos, null, 2)};\n` : '';
+    const cabeceras = preguntas.map(({ categoria, nivel, clasica = '' }) => `${categoria}${nivel}${clasica}`);
+    const lineas = preguntas.map(({ textos: { [i]: [pregunta, ...respuestas] } }, n) => `${cabeceras[n] === cabeceras[n - 1] ? '' : cabeceras[n]}|${[abreviar(pregunta, comienzos), ...respuestas.map((respuesta) => marcas.get(respuesta) ?? respuesta)].join('|')}`).join('\n');
+    const tabla = nombre === 'Preguntas' ? `var PreguntasComienzos = ${JSON.stringify(comienzos, null, 2)};\nvar PreguntasRespuestas = ${JSON.stringify(repetidas.join('|'))};\n` : '';
     writeFileSync(join(SALIDA, `${fichero}.${idioma}.js`), `var ${nombre}Aviso = ${JSON.stringify(AVISOS[nombre][idioma])};\n${tabla}var ${nombre} = \`\n${lineas}\n\`;\n`);
     console.log(fichero, idioma, preguntas.length, Buffer.byteLength(lineas));
   }

@@ -8,11 +8,13 @@ const KIB = 1024;
 
 const sourceOf = (file, locale) => readFileSync(new URL(`../code/${file}.${locale}.js`, import.meta.url), 'utf8');
 
+const withHeads = (lines) => lines.reduce((heads, line) => [...heads, line.split('|')[0] || heads.at(-1)], []);
+
 function readBank(locale) {
   const sandbox = createContext({});
   runInContext([...Object.keys(MODULES).map((file) => sourceOf(file, locale)), readFileSync(new URL('../code/trivial-comun.js', import.meta.url), 'utf8')].join('\n;\n'), sandbox);
   const questions = JSON.parse(JSON.stringify(sandbox.Trivial.questions()));
-  const lines = Object.entries(MODULES).flatMap(([file, name]) => sandbox[name].trim().split('\n').map((line) => ({ file, head: line.split('|')[0] })));
+  const lines = Object.entries(MODULES).flatMap(([file, name]) => withHeads(sandbox[name].trim().split('\n')).map((head) => ({ file, head })));
   return questions.map((question, at) => ({ ...question, ...lines[at] }));
 }
 

@@ -22,10 +22,14 @@ var Trivial = (() => {
   }
 
   function questions() {
-    bank ??= [Preguntas, PreguntasOtdb, PreguntasClasico].flatMap((block) => block.trim().split('\n')).map((line, id) => {
-      const [head, packed, ...answers] = line.split('|');
+    if (bank) return bank;
+    const repeated = PreguntasRespuestas.split('|');
+    let head = '';
+    bank = [Preguntas, PreguntasOtdb, PreguntasClasico].flatMap((block) => block.trim().split('\n')).map((line, id) => {
+      const [own, packed, ...answers] = line.split('|');
+      head = own || head;
       const category = head.slice(0, 3);
-      return { id, category, level: Number(head[3]), classic: head[4] ?? CLASSIC[category], text: readText(packed), answers };
+      return { id, category, level: Number(head[3]), classic: head[4] ?? CLASSIC[category], text: readText(packed), answers: answers.map((answer) => (answer[0] === '~' ? repeated[parseInt(answer.slice(1), 36)] : answer)) };
     });
     return bank;
   }
