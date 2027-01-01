@@ -6,7 +6,7 @@ import { loadRules, Table } from '../../../tests/harness/rules.mjs';
 
 const LOCALES = ['es', 'gl', 'en'];
 const pathOf = (name) => fileURLToPath(new URL(`../code/${name}.js`, import.meta.url));
-const modulesOf = (locale) => [`preguntas.${locale}`, `preguntas-otdb.${locale}`, 'trivial-comun', 'reglas-trivial'].map(pathOf);
+const modulesOf = (locale) => [`preguntas.${locale}`, `preguntas-otdb.${locale}`, `preguntas-clasico.${locale}`, 'trivial-comun', 'reglas-trivial'].map(pathOf);
 const rules = loadRules(modulesOf('es')).trivial;
 
 function bankOf(locale) {

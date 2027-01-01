@@ -1,6 +1,6 @@
 # Trivial rápido
 
-De 2 a 8 personas, con máquinas de tres niveles. Módulos: `preguntas.{locale}.js`, `preguntas-otdb.{locale}.js`, `trivial-comun.js`, `reglas-trivial.js`, `juego-trivial.js`, `saber-trivial.js`, `rival-trivial.js` y `guia-trivial.js`.
+De 2 a 8 personas, con máquinas de tres niveles. Módulos: `preguntas.{locale}.js`, `preguntas-otdb.{locale}.js`, `preguntas-clasico.{locale}.js`, `trivial-comun.js`, `reglas-trivial.js`, `juego-trivial.js`, `saber-trivial.js`, `rival-trivial.js` y `guia-trivial.js`.
 
 ## Opciones
 
@@ -16,7 +16,7 @@ La mesa no tiene tiempo por turno: el juego lleva su propio reloj.
 
 ## Preguntas
 
-- Hay 1074, las mismas y en el mismo orden en los tres idiomas. Cada línea es `categoría+nivel|pregunta|correcta|falsa|falsa|falsa`. El nivel va de 0 (peques) a 3 (difícil). Se generan con `tools/juegos-datos/preguntas.mjs`.
+- Hay 1359, las mismas y en el mismo orden en los tres idiomas. Cada línea es `categoría+nivel|pregunta|correcta|falsa|falsa|falsa`, sin el signo de cierre de la pregunta. Detrás del nivel puede ir una letra, que solo usa el juego de tablero. Los comienzos que más se repiten están en `PreguntasComienzos`, y `b~Francia` es el comienzo `b` seguido de «Francia». El nivel va de 0 (peques) a 3 (difícil). Se generan con `tools/juegos-datos/preguntas.mjs`.
 - Al empezar, cada dispositivo envía las que ya ha visto (`trivial.vistas` en `trebello.prefs`, un bit por pregunta). Se juntan las de toda la mesa y se eligen otras mientras queden. Cuando un dispositivo ha visto el 85 %, empieza de cero.
 - Se reparten las categorías y se evita repetir el mismo tipo de pregunta en una partida.
 

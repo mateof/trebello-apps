@@ -4,21 +4,21 @@ import { expect, test } from '@playwright/test';
 
 const LOCALES = ['es', 'gl', 'en'];
 const MODULES = { preguntas: 'Preguntas', 'preguntas-otdb': 'PreguntasOtdb', 'preguntas-clasico': 'PreguntasClasico' };
-const USUAL = { geo: 'g', his: 'h', cie: 'c', nat: 'c', art: 'a', cin: 'e', dep: 'd' };
 const KIB = 1024;
 
 const sourceOf = (file, locale) => readFileSync(new URL(`../code/${file}.${locale}.js`, import.meta.url), 'utf8');
 
-function readModule(file, locale) {
+function readBank(locale) {
   const sandbox = createContext({});
-  runInContext(sourceOf(file, locale), sandbox);
-  return sandbox[MODULES[file]].trim().split('\n').map((line) => {
-    const [head, text, ...answers] = line.split('|');
-    return { head, text, answers, category: head.slice(0, 3), level: Number(head[3]), classic: head[4] ?? USUAL[head.slice(0, 3)] };
-  });
+  runInContext([...Object.keys(MODULES).map((file) => sourceOf(file, locale)), readFileSync(new URL('../code/trivial-comun.js', import.meta.url), 'utf8')].join('\n;\n'), sandbox);
+  const questions = JSON.parse(JSON.stringify(sandbox.Trivial.questions()));
+  const lines = Object.entries(MODULES).flatMap(([file, name]) => sandbox[name].trim().split('\n').map((line) => ({ file, head: line.split('|')[0] })));
+  return questions.map((question, at) => ({ ...question, ...lines[at] }));
 }
 
-const allOf = (locale) => Object.keys(MODULES).flatMap((file) => readModule(file, locale));
+const BANKS = Object.fromEntries(LOCALES.map((locale) => [locale, readBank(locale)]));
+const allOf = (locale) => BANKS[locale];
+const readModule = (file, locale) => allOf(locale).filter((question) => question.file === file);
 
 for (const file of Object.keys(MODULES)) test(`${file} has the same questions in the same order in every language`, () => {
   const heads = readModule(file, 'es').map(({ head }) => head);
@@ -29,6 +29,10 @@ test('every header says the category, the level and the classic category only wh
   for (const locale of LOCALES) {
     expect(allOf(locale).filter(({ head }) => !/^(?:(?:geo|his|cie|nat|cin|dep)[0-3]|art[0-3]e?|(?:cas|dia)[0-3][ghcaed])$/.test(head))).toEqual([]);
   }
+});
+
+test('no question keeps the mark of a repeated beginning', () => {
+  for (const locale of LOCALES) expect(allOf(locale).filter(({ text }) => /~|undefined/.test(text) || (locale === 'es') !== text.includes('¿'))).toEqual([]);
 });
 
 test('every question of the three modules is different and has four different answers that fit', () => {

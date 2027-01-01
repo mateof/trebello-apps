@@ -263,6 +263,7 @@
         "include": [
           "preguntas",
           "preguntas-otdb",
+          "preguntas-clasico",
           "trivial-comun",
           "tablero-quesitos"
         ]
@@ -295,6 +296,7 @@
         "include": [
           "preguntas",
           "preguntas-otdb",
+          "preguntas-clasico",
           "trivial-comun"
         ]
       },
@@ -478,6 +480,11 @@
       "id": "preguntas-otdb",
       "name": "preguntas-otdb",
       "file": "code/preguntas-otdb.{locale}.js"
+    },
+    {
+      "id": "preguntas-clasico",
+      "name": "preguntas-clasico",
+      "file": "code/preguntas-clasico.{locale}.js"
     },
     {
       "id": "trivial-comun",

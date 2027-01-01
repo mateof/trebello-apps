@@ -4,13 +4,13 @@ import { createContext, runInContext } from 'node:vm';
 import { expect, test } from '@playwright/test';
 import { loadRules, randomFrom, Table } from '../../../tests/harness/rules.mjs';
 
-const MODULES = ['preguntas.es', 'preguntas-otdb.es', 'trivial-comun', 'tablero-quesitos', 'reglas-quesitos'];
+const MODULES = ['preguntas.es', 'preguntas-otdb.es', 'preguntas-clasico.es', 'trivial-comun', 'tablero-quesitos', 'reglas-quesitos'];
 const pathOf = (name) => fileURLToPath(new URL(`../code/${name}.js`, import.meta.url));
 const rules = loadRules(MODULES.map(pathOf)).quesitos;
 
-function sandboxWith(extra = '') {
+function sandboxWith(more = []) {
   const sandbox = createContext({ defineGame() {} });
-  runInContext([extra, ...MODULES.map((name) => readFileSync(pathOf(name), 'utf8'))].join('\n;\n'), sandbox);
+  runInContext([...MODULES.map((name) => readFileSync(pathOf(name), 'utf8')), `PreguntasClasico = PreguntasClasico.trimEnd() + ${JSON.stringify(more.map((line) => `\n${line}`).join(''))};`].join('\n;\n'), sandbox);
   return sandbox;
 }
 
@@ -128,18 +128,14 @@ test.describe('the board', () => {
 });
 
 test.describe('the bank', () => {
-  test('every question has one of the six categories, and Spain and everyday life have theirs', () => {
+  test('every question has one of the six categories', () => {
     expect(new Set(bank.map(({ classic }) => classic))).toEqual(new Set(LETTERS));
-    const classicOf = (category) => new Set(bank.filter((question) => question.category === category).map(({ classic }) => classic));
-    expect(classicOf('cas')).toEqual(new Set(['g']));
-    expect(classicOf('dia')).toEqual(new Set(['e']));
   });
 
-  test('a third block goes after the others and its letter decides the category', () => {
-    const extra = 'var PreguntasClasico = `\nart2e|¿Uno?|a|b|c|d\nhis0|¿Dos?|a|b|c|d\n`;';
-    const wider = plain(sandboxWith(extra).Trivial.questions());
+  test('the letter of the header decides the category and new questions go after the others', () => {
+    const wider = plain(sandboxWith(['art2e|¿Uno|a|b|c|d', 'his0|¿Dos|a|b|c|d', 'dia1|¿Tres|a|b|c|d', 'cas1|¿Cuatro|a|b|c|d']).Trivial.questions());
     expect(wider.slice(0, bank.length)).toEqual(bank);
-    expect(wider.slice(bank.length)).toMatchObject([{ id: bank.length, category: 'art', level: 2, classic: 'e', text: '¿Uno?' }, { id: bank.length + 1, category: 'his', level: 0, classic: 'h' }]);
+    expect(wider.slice(bank.length)).toMatchObject([{ id: bank.length, category: 'art', level: 2, classic: 'e', text: '¿Uno?' }, { id: bank.length + 1, category: 'his', level: 0, classic: 'h' }, { classic: 'e' }, { classic: 'g' }]);
   });
 });
 
@@ -518,7 +514,7 @@ test.describe('which questions come up', () => {
   });
 
   test('a map saved before the bank grew still counts', () => {
-    const wider = sandboxWith(`var PreguntasClasico = \`\n${Array.from({ length: 9 }, (_, i) => `dep1d|¿Nueva ${i}?|a|b|c|d`).join('\n')}\n\`;`).Trivial;
+    const wider = sandboxWith(Array.from({ length: 9 }, (_, i) => `dep1|¿Nueva ${i}|a|b|c|d`)).Trivial;
     const saved = 'f'.repeat(Math.ceil(bank.length / 4));
     expect(wider.questions().length).toBe(bank.length + 9);
     expect(wider.isSeen(saved)).toBe(true);

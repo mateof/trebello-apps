@@ -1,6 +1,6 @@
 # Trivial
 
-El juego clásico de tablero y quesitos, con id `quesitos`. De 2 a 6 personas, con máquinas de tres niveles. Módulos: `preguntas.{locale}.js`, `preguntas-otdb.{locale}.js`, `trivial-comun.js`, `tablero-quesitos.js`, `reglas-quesitos.js`, `saber-trivial.js` y `rival-quesitos.js`.
+El juego clásico de tablero y quesitos, con id `quesitos`. De 2 a 6 personas, con máquinas de tres niveles. Módulos: `preguntas.{locale}.js`, `preguntas-otdb.{locale}.js`, `preguntas-clasico.{locale}.js`, `trivial-comun.js`, `tablero-quesitos.js`, `reglas-quesitos.js`, `saber-trivial.js` y `rival-quesitos.js`.
 
 ## Opciones
 
@@ -24,7 +24,7 @@ La mesa no tiene tiempo por turno: el juego lleva su propio reloj. Una partida c
 | `e` | Entretenimiento | `cin`, `dia` |
 | `d` | Deportes | `dep` |
 
-Una pregunta puede llevar su letra detrás del nivel (`art2e`), y entonces manda la letra. Las preguntas de `PreguntasClasico`, si el paquete lo trae, van detrás de las demás.
+Una pregunta puede llevar su letra detrás del nivel (`art2e`), y entonces manda la letra. Las de `cas` y `dia` del banco la llevan siempre; las que escribe la familia van a la categoría de la tabla.
 
 ## Tablero
 

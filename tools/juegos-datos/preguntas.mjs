@@ -85,6 +85,7 @@ const TRAMPAS = {
   Brazil: ['Río de Janeiro', 'Río de Xaneiro', 'Rio de Janeiro'], Switzerland: ['Zúrich', 'Zúric', 'Zurich'], Morocco: ['Casablanca', 'Casablanca', 'Casablanca'], 'New Zealand': ['Auckland', 'Auckland', 'Auckland'], India: ['Bombay', 'Bombai', 'Mumbai'],
   Ecuador: ['Guayaquil', 'Guayaquil', 'Guayaquil'], Pakistan: ['Karachi', 'Karachi', 'Karachi'], Kazakhstan: ['Almaty', 'Almaty', 'Almaty'], Russia: ['San Petersburgo', 'San Petersburgo', 'Saint Petersburg'], Netherlands: ['Róterdam', 'Rotterdam', 'Rotterdam'],
 };
+const VECES_MINIMAS = 3;
 const INCOMPATIBLES = [['Germany', 'West Germany'], ['Atlantic', 'North Sea'], ['Mediterranean', 'Adriatic'], ['Bay of Bengal', 'Arabian Sea']];
 
 function sorteo(semilla) {
@@ -155,7 +156,7 @@ function revisar(preguntas) {
     if (textos.length !== IDIOMAS.length) fallos.push(`idiomas: ${nombre}`);
     textos.forEach(([pregunta, ...respuestas], i) => {
       if (respuestas.length !== 4 || new Set(respuestas.map((x) => x.toLowerCase())).size !== 4) fallos.push(`respuestas ${IDIOMAS[i]}: ${pregunta} ${respuestas.join('/')}`);
-      if ([pregunta, ...respuestas].some((x) => !x || x !== x.trim() || /[`\\—$]/.test(x))) fallos.push(`texto ${IDIOMAS[i]}: ${pregunta}`);
+      if ([pregunta, ...respuestas].some((x) => !x || x !== x.trim() || /[`\\—$~]/.test(x))) fallos.push(`texto ${IDIOMAS[i]}: ${pregunta}`);
       if (!pregunta.endsWith('?') || pregunta.length > 110 || respuestas.some((x) => x.length > 48)) fallos.push(`largo ${IDIOMAS[i]}: ${pregunta} ${respuestas.join('/')}`);
       if (vistas.has(`${i}${pregunta.toLowerCase()}`)) fallos.push(`repetida: ${pregunta}`);
       vistas.add(`${i}${pregunta.toLowerCase()}`);
@@ -171,11 +172,44 @@ const BLOQUES = {
 };
 revisar(Object.values(BLOQUES).flatMap(({ preguntas }) => preguntas));
 
-for (const [nombre, { fichero, preguntas }] of Object.entries(BLOQUES)) IDIOMAS.forEach((idioma, i) => {
-  const lineas = preguntas.map(({ categoria, nivel, clasica = '', textos }) => `${categoria}${nivel}${clasica}|${textos[i].join('|')}`).join('\n');
-  writeFileSync(join(SALIDA, `${fichero}.${idioma}.js`), `var ${nombre}Aviso = ${JSON.stringify(AVISOS[nombre][idioma])};\nvar ${nombre} = \`\n${lineas}\n\`;\n`);
-  console.log(fichero, idioma, preguntas.length, Buffer.byteLength(lineas));
-});
 const todas = Object.values(BLOQUES).flatMap(({ preguntas }) => preguntas);
+
+function masRepetido(textos) {
+  const veces = new Map();
+  for (const texto of textos) for (const { index } of texto.slice(0, -1).matchAll(/(?<=[ «“])/g)) {
+    const comienzo = texto.slice(0, index);
+    veces.set(comienzo, (veces.get(comienzo) ?? 0) + 1);
+  }
+  const ahorro = ([comienzo, cuantas]) => cuantas * (Buffer.byteLength(comienzo) - 2) - Buffer.byteLength(comienzo) - 6;
+  return [...veces].reduce((mejor, uno) => (ahorro(uno) > ahorro(mejor) ? uno : mejor), ['', 0]);
+}
+
+function comienzosRepetidos(textos) {
+  const comienzos = {};
+  let sueltos = textos;
+  for (const letra of 'abcdefghijklmnopqrstuvwxyz') {
+    const [comienzo, veces] = masRepetido(sueltos);
+    if (veces < VECES_MINIMAS) break;
+    comienzos[letra] = comienzo;
+    sueltos = sueltos.filter((texto) => !texto.startsWith(comienzo));
+  }
+  return comienzos;
+}
+
+function abreviar(pregunta, comienzos) {
+  const sinCierre = pregunta.slice(0, -1);
+  const usado = Object.entries(comienzos).find(([, comienzo]) => pregunta.startsWith(comienzo));
+  return usado ? `${usado[0]}~${sinCierre.slice(usado[1].length)}` : sinCierre;
+}
+
+IDIOMAS.forEach((idioma, i) => {
+  const comienzos = comienzosRepetidos(todas.map(({ textos }) => textos[i][0]));
+  for (const [nombre, { fichero, preguntas }] of Object.entries(BLOQUES)) {
+    const lineas = preguntas.map(({ categoria, nivel, clasica = '', textos: { [i]: [pregunta, ...respuestas] } }) => `${categoria}${nivel}${clasica}|${[abreviar(pregunta, comienzos), ...respuestas].join('|')}`).join('\n');
+    const tabla = nombre === 'Preguntas' ? `var PreguntasComienzos = ${JSON.stringify(comienzos, null, 2)};\n` : '';
+    writeFileSync(join(SALIDA, `${fichero}.${idioma}.js`), `var ${nombre}Aviso = ${JSON.stringify(AVISOS[nombre][idioma])};\n${tabla}var ${nombre} = \`\n${lineas}\n\`;\n`);
+    console.log(fichero, idioma, preguntas.length, Buffer.byteLength(lineas));
+  }
+});
 for (const categoria of CATEGORIAS) console.log(categoria, [0, 1, 2, 3].map((nivel) => todas.filter((una) => una.categoria === categoria && una.nivel === String(nivel)).length).join(' '));
 for (const [letra, nombre] of Object.entries(CLASICAS)) console.log(nombre, [0, 1, 2, 3].map((nivel) => todas.filter((una) => clasicaDe(una) === letra && una.nivel === String(nivel)).length).join(' '));

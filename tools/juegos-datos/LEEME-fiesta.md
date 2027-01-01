@@ -14,7 +14,7 @@ Los guiones se ejecutan desde la raíz del repositorio. `descargas/` es una carp
 | `frec/gl.txt` | `gl_full.txt` o `gl_50k.txt` de FrequencyWords |
 | `scowl/scowl-2020.12.07/` | SCOWL 2020.12.07 descomprimido |
 
-`lexico-formato.mjs` empaqueta las familias de palabras; el formato está en `REGLAS-cruzadas.md` y lo lee `cruzadas-comun.js`. `lexico-filtros.mjs` tiene las palabras de dos letras admitidas, las abreviaturas y los insultos que se quitan. Las letras, cuántas hay y lo que valen se calculan con las palabras de hasta ocho letras. Con las mismas descargas el resultado es siempre el mismo.
+`lexico-formato.mjs` empaqueta las familias de palabras; el formato está en `REGLAS-cruzadas.md` y lo lee `cruzadas-comun.js`. Antes, `lexico-reparto.mjs` parte las familias con finales poco comunes en otras que comparten los suyos con muchas palabras: el vocabulario es el mismo y ocupa menos. `lexico-filtros.mjs` tiene las palabras de dos letras admitidas, las abreviaturas y los insultos que se quitan. Las letras, cuántas hay y lo que valen se calculan con las palabras de hasta ocho letras. Con las mismas descargas el resultado es siempre el mismo.
 
 El largo de las palabras raras (`LARGO.rara`) está ajustado para que cada idioma quepa en el límite de código de una app.
 

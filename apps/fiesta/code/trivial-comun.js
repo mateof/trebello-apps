@@ -16,13 +16,16 @@ var Trivial = (() => {
   const isRecord = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
   const oneOf = (value, list, usual) => (list.includes(value) ? value : usual);
 
-  const blocks = () => [Preguntas, PreguntasOtdb, ...(typeof PreguntasClasico === 'string' ? [PreguntasClasico] : [])];
+  function readText(packed) {
+    const [, start, rest] = /^(?:([a-z])~)?(.*)$/.exec(packed);
+    return `${start ? PreguntasComienzos[start] : ''}${rest}?`;
+  }
 
   function questions() {
-    bank ??= blocks().flatMap((block) => block.trim().split('\n')).map((line, id) => {
-      const [head, text, ...answers] = line.split('|');
+    bank ??= [Preguntas, PreguntasOtdb, PreguntasClasico].flatMap((block) => block.trim().split('\n')).map((line, id) => {
+      const [head, packed, ...answers] = line.split('|');
       const category = head.slice(0, 3);
-      return { id, category, level: Number(head[3]), classic: head[4] ?? CLASSIC[category], text, answers };
+      return { id, category, level: Number(head[3]), classic: head[4] ?? CLASSIC[category], text: readText(packed), answers };
     });
     return bank;
   }
