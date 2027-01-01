@@ -77,8 +77,8 @@ De 2 a 12 personas. Se echa una carta del mismo color, número o dibujo que la d
 ## Siempre acaba
 
 - Sin mazo se barajan los descartes, menos la carta de arriba. Una deuda mayor que las cartas que quedan se cobra con las que hay.
-- Si toda la mesa pasa seguida sin poder robar, gana quien tenga menos puntos (`blocked`).
-- Al llegar a `max(600, 60 × personas en juego)` turnos, gana quien tenga menos puntos (`limit`). La cuenta empieza en cada reparto, cada vez que alguien se queda sin cartas y cada vez que alguien se va.
+- Si toda la mesa pasa seguida sin poder robar, gana quien tenga menos puntos (`blocked`). Con `final: 'last'`, si ya había salido alguien, gana quien salió primero.
+- Al llegar a `max(600, 60 × personas en juego)` turnos, gana quien tenga menos puntos (`limit`), con la misma salvedad. La cuenta empieza en cada reparto, cada vez que alguien se queda sin cartas y cada vez que alguien se va.
 - En los dos casos, con `'last'` se ordena así a quienes siguen jugando. Los empates se deshacen por número de cartas y después por cercanía a quien reparte.
 - A puntos, tras 60 manos gana el total más alto.
 

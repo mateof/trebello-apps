@@ -51,6 +51,20 @@ async function echar(juego, id) {
   await tocar(juego, id);
 }
 
+async function escuchar({ marco }) {
+  const cuerpo = marco.locator('body');
+  await cuerpo.evaluate((nodo) => {
+    window.dichos = [];
+    new MutationObserver((cambios) => {
+      for (const { addedNodes } of cambios) for (const nuevo of addedNodes) for (const linea of nuevo.matches?.('.mz-voz[aria-live]') ? nuevo.children : nuevo.matches?.('.mz-voz[aria-live] > p') ? [nuevo] : []) window.dichos.push(linea.textContent);
+    }).observe(nodo, { childList: true, subtree: true });
+  });
+  return async () => {
+    const dichos = await cuerpo.evaluate(() => window.dichos.splice(0));
+    return dichos.filter((dicho) => !/^(Turno de|Te toca)/.test(dicho));
+  };
+}
+
 const mesa = (marco) => marco.locator('.mz-partida').evaluate((nodo) => {
   const ve = (pieza) => pieza.getClientRects().length > 0 && getComputedStyle(pieza).visibility !== 'hidden';
   const cajas = (donde) => [...nodo.querySelectorAll(donde)].filter(ve).map((pieza) => pieza.getBoundingClientRect());
@@ -374,6 +388,142 @@ for (const [gente, marchan] of [[2, [1]], [3, [2, 1]]]) {
     });
   }
 }
+
+test('a screen reader hears each move of somebody else once, with its card, its colour and what everybody draws', async ({ abrir }) => {
+  const juego = await abrir('una', { asientos: 4, opciones: { ...CARRERAS, call: 'auto' } });
+  const oir = await escuchar(juego);
+  const mueve = async (mano, cambio, asiento, accion) => {
+    await juego.poner((estado) => {
+      reparte(['r2a', 'b8a', 'y4a'], cambio)(estado);
+      estado.hands[asiento] = mano;
+    });
+    await oir();
+    juego.actuar(asiento, accion);
+    await juego.page.waitForTimeout(1500);
+    return oir();
+  };
+  expect(await mueve(['r4a', 'g1b', 'g2b'], { current: 1 }, 1, { type: 'play', cards: ['r4a'] })).toEqual(['Lola Ferreiro echa 4 rojo.']);
+  expect(await mueve(['rda', 'g1b', 'g2b'], { current: 3 }, 3, { type: 'play', cards: ['rda'] })).toEqual(['Ana Belén echa Más dos rojo. Robas 2 cartas.']);
+  expect(await mueve(['w1', 'g1b', 'g2b'], { current: 1 }, 1, { type: 'play', cards: ['w1'], color: 'b' })).toEqual(['Lola Ferreiro echa Comodín. Se juega a azul.']);
+  expect(await mueve(['rsa', 'g1b', 'g2b'], { current: 3 }, 3, { type: 'play', cards: ['rsa'] })).toEqual(['Ana Belén echa Salta rojo. ¡Te saltan!']);
+  expect(await mueve(['r4a', 'g1b'], { current: 1 }, 1, { type: 'play', cards: ['r4a'], call: true })).toEqual(['Lola Ferreiro echa 4 rojo. 1 carta. ¡Una!']);
+  expect(await mueve(['r4a', 'g1b'], { current: 1 }, 1, { type: 'play', cards: ['r4a'] })).toEqual(['Lola Ferreiro echa 4 rojo. ¡No avisó! Lola Ferreiro roba 2 cartas.']);
+  expect(await mueve(['r9b', 'g1b', 'g2b'], { current: 1, discard: ['r9a'], chance: { seat: 3 } }, 2, { type: 'jump', card: 'r9b' })).toEqual(['Xurxo se cuela con 9 rojo.']);
+  expect((await mueve(['g1b', 'g2b'], { current: 1 }, 1, { type: 'draw' }))[0]).toMatch(/^Lola Ferreiro roba 1 carta\.$/);
+});
+
+test('where people have to be caught, nothing that is heard says who forgot to call', async ({ abrir }) => {
+  const juego = await abrir('una', { asientos: 4, opciones: { ...A_MEDIDA, call: 'catch' } });
+  const oir = await escuchar(juego);
+  await juego.poner((estado) => {
+    reparte(['r2a', 'b8a', 'y4a'], { current: 1 })(estado);
+    estado.hands[1] = ['r4a', 'g1b'];
+  });
+  await oir();
+  juego.actuar(1, { type: 'play', cards: ['r4a'] });
+  await expect(juego.marco.locator('.un-pilla')).toHaveCount(1);
+  await juego.page.waitForTimeout(600);
+  expect(await oir()).toEqual(['Lola Ferreiro echa 4 rojo. 1 carta.']);
+  juego.actuar(2, { type: 'catch', seat: 1 });
+  await juego.page.waitForTimeout(1200);
+  expect(await oir()).toEqual(['Xurxo pilla a Lola. Lola Ferreiro roba 2 cartas.']);
+});
+
+test('a +4 is explained once with the time there is, and takes the focus only from the game', async ({ abrir, page }) => {
+  const juego = await abrir('una', { asientos: 3 });
+  const { marco } = juego;
+  const oir = await escuchar(juego);
+  const lanzar = async (antes) => {
+    await juego.poner((estado) => {
+      reparte(['r2a', 'b8a', 'y4a'], { current: 2 })(estado);
+      estado.hands[2] = ['f1', 'g1b', 'g2b'];
+    });
+    await antes();
+    await oir();
+    juego.actuar(2, { type: 'play', cards: ['f1'], color: 'g' });
+    await expect(marco.locator('.un-panel')).toBeVisible();
+    return oir();
+  };
+  const dichos = await lanzar(() => carta(marco, 'b8a').focus());
+  expect(dichos).toHaveLength(1);
+  expect(dichos[0]).toMatch(/^Xurxo te echa un \+4\. Se juega a verde\. Si tenía rojo, roba 4 y juegas tú\. Si no tenía, robas 6\. Puedes desafiar o robar\. Tienes (19|20) segundos\.$/);
+  await expect(marco.locator('.un-panel')).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(marco.locator('[data-reto=si]')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(marco.locator('.un-panel')).toBeHidden();
+  await expect(marco.locator('.naipes-mano .naipe:focus')).toHaveCount(1);
+  await lanzar(() => marco.locator('.mz-barra button').first().focus());
+  await expect(marco.locator('.mz-barra button').first()).toBeFocused();
+});
+
+test('the focus goes back to the hand when the button that had it goes away', async ({ abrir, page }) => {
+  const juego = await abrir('una', { asientos: 4, opciones: { ...A_MEDIDA, call: 'catch' } });
+  const { marco } = juego;
+  const enMano = marco.locator('.naipes-mano .naipe:focus');
+  await juego.poner(reparte(['b2a', 'b3a']));
+  await juego.boton('Robar').focus();
+  await page.keyboard.press('Enter');
+  await expect(marco.locator('.naipes-mano .naipe')).toHaveCount(3);
+  await expect(enMano).toHaveCount(1);
+  await juego.poner(reparte(['r2a', 'r3a'], { current: 1, alone: [sola(2)] }));
+  await juego.page.waitForTimeout(400);
+  await marco.locator('.un-pilla').focus();
+  await page.keyboard.press('Enter');
+  await expect(marco.locator('.un-pilla')).toHaveCount(0);
+  await expect(enMano).toHaveCount(1);
+  await juego.poner(reparte(['r2a', 'r3a'], { current: 1, alone: [{ ...sola(2), until: Date.now() + 2500 }] }));
+  await marco.locator('.un-pilla').focus();
+  await expect(marco.locator('.un-pilla')).toHaveCount(0);
+  await expect(enMano).toHaveCount(1);
+  await juego.poner((estado) => {
+    reparte(['r2a', 'b8a'], { phase: 'challenge', discard: ['r7b', 'f2'], color: 'g', debt: 4, debtKind: 'f', claim: { seat: 1, color: 'b', count: 4, guilty: true } })(estado);
+    estado.answerUntil = juego.sala.mesa.context().now + 20000;
+  });
+  await marco.locator('[data-reto=no]').focus();
+  await page.keyboard.press('Enter');
+  await expect(marco.locator('.naipes-mano .naipe')).toHaveCount(6);
+  await expect(enMano).toHaveCount(1);
+});
+
+test('a catch that the network loses can be tried again, and one that is turned down cannot', async ({ abrir, page }) => {
+  const juego = await abrir('una', { asientos: 4, opciones: { ...A_MEDIDA, call: 'catch' } });
+  const { marco } = juego;
+  const pastillas = marco.locator('.un-pilla');
+  let cortes = 1;
+  await page.route('**/*', (ruta) => {
+    const { op, args } = JSON.parse(ruta.request().postData() ?? '{}');
+    if (op !== 'act' || args.valor.type !== 'catch' || !cortes) return ruta.fallback();
+    cortes -= 1;
+    return ruta.abort();
+  });
+  await juego.poner(reparte(['r2a', 'r3a'], { current: 1, alone: [sola(2), sola(3, true)] }));
+  await page.waitForTimeout(400);
+  await pastillas.first().click();
+  await expect(marco.locator('.un-aviso')).toBeVisible();
+  await expect(pastillas).toHaveCount(2);
+  await expect(pastillas.first()).toBeEnabled();
+  expect(juego.vista().players[2].count).toBe(1);
+  await pastillas.first().click();
+  await expect.poll(() => juego.vista().players[2].count).toBe(3);
+  await expect(pastillas).toHaveCount(1);
+  await page.waitForTimeout(400);
+  await pastillas.first().click();
+  await expect(pastillas).toHaveCount(0);
+});
+
+test('with a game stuck after somebody went out, the reason names the first one out and not the points', async ({ abrir }) => {
+  for (const [lugar, motivo] of [[1, 'Nadie podía jugar ni robar. Gana quien salió primero.'], [null, 'Nadie podía jugar ni robar. Gana quien tiene menos puntos.']]) {
+    const juego = await abrir('una', { asientos: 3, opciones: { ...A_MEDIDA, final: 'last' } });
+    await juego.poner((estado) => {
+      reparte(['b2a', 'b3a'], { stock: [], discard: ['r7b'], passes: lugar ? 1 : 2 })(estado);
+      estado.place = [null, lugar, null];
+      if (lugar) estado.hands[1] = [];
+    });
+    await juego.boton('Robar').click();
+    await expect(juego.marco.locator('.mz-final')).toContainText(motivo);
+  }
+});
 
 test('reloading in the middle of a debt paints the same table', async ({ abrir, page }) => {
   const juego = await abrir('una', { opciones: { mode: 'house' } });

@@ -25,10 +25,17 @@
   const aPuntos = ({ final }) => PUNTOS.includes(final);
   const sinTurno = () => Boolean(trebello.sdk?.has?.('rooms.outOfTurn'));
   const conCarreras = ({ jump, call }) => jump || call === 'catch';
+  const DEFINITIVOS = ['illegal_move', 'not_your_turn'];
+  const frase = (mensaje) => (/[.!?]$/.test(mensaje) ? mensaje : `${mensaje}.`);
   const iguales = (cartas, carta) => cartas.filter((otra) => Una.faceOf(otra) === Una.faceOf(carta));
 
   function persona(api, i, clase = '') {
     return el('span', { class: `un-chapa ${clase}`, style: { '--a': api.color(i) }, 'aria-hidden': 'true' }, api.foto.seats[i]?.initials || Nucleo.iniciales(api.nombre(i)));
+  }
+
+  function porQue(motivo, { final }, resumen) {
+    const habiaSalido = final === 'last' && resumen?.counts[resumen.winner] === 0;
+    return texto(`una.motivo.${motivo}${habiaSalido ? '.salida' : ''}`);
   }
 
   function norma(vista) {
@@ -260,7 +267,7 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
       interruptor('same', false),
       interruptor('end', true),
     ],
-    motivos: { ...Object.fromEntries(['empty', 'last', 'blocked', 'limit', 'abandon'].map((motivo) => [motivo, texto(`una.motivo.${motivo}`)])), target: ({ options }) => texto('una.motivo.target', { n: options.final }) },
+    motivos: { ...Object.fromEntries(['empty', 'last', 'abandon'].map((motivo) => [motivo, texto(`una.motivo.${motivo}`)])), ...Object.fromEntries(['blocked', 'limit'].map((motivo) => [motivo, ({ options, view }) => porQue(motivo, options, view?.summary)])), target: ({ options }) => texto('una.motivo.target', { n: options.final }) },
     errores: Object.fromEntries(['bad_cards', 'not_your_card', 'only_drawn', 'not_same', 'no_match', 'must_answer', 'no_special_end', 'choose_color', 'choose_player', 'already_drew', 'draw_first', 'no_challenge', 'wrong_phase'].map((clave) => [clave, texto(`una.error.${clave}`)])),
     estado,
     montar(raiz, api) {
@@ -276,7 +283,7 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
       const centro = el('div', { class: 'un-centro' }, tapete);
       const aviso = el('button', { type: 'button', class: 'un-voz', 'aria-pressed': 'false', hidden: true, onclick: () => (olvidada() ? void salvarse() : avisarUltima(!avisado)) });
       const pastillas = el('div', { class: 'un-pillar' });
-      const panel = el('div', { class: 'un-panel', role: 'group', hidden: true });
+      const panel = el('div', { class: 'un-panel', role: 'group', tabindex: '-1', hidden: true });
       const abajo = el('div', {});
       const despedida = el('p', { class: 'un-fuera', hidden: true });
       const zona = el('div', { class: 'un-mano' }, yo === null ? null : [abajo, despedida]);
@@ -301,6 +308,7 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
       let relojSolas = null;
       let pastillaQuitadaEn = -MAZO_QUIETO;
       let pastillasMovidasEn = 0;
+      let rondaDicha = null;
       const resueltas = new Set();
       const sala = yo !== null && sinTurno() && conCarreras(api.foto.options) ? Promise.resolve(trebello.rooms.open(api.foto.id)).catch(() => null) : null;
       const [enTurno, colado, salvado] = [deUnaEnUna(), deUnaEnUna(), deUnaEnUna()];
@@ -320,6 +328,22 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
         evento.stopPropagation();
         responder(null);
       });
+
+      function enfocarMano() {
+        const naipe = abajo.querySelector('.naipe[tabindex="0"]') ?? abajo.querySelector('.naipe');
+        (naipe?.getClientRects().length ? naipe : mazo).focus({ preventScroll: true });
+      }
+
+      const enElJuego = (pieza) => nodo.contains(pieza) || Boolean(pieza?.closest('.mz-acciones'));
+
+      function sinPerderFoco(cambiar) {
+        const tenia = document.activeElement;
+        const dentro = enElJuego(tenia);
+        cambiar();
+        if (dentro && !(tenia.isConnected && tenia.getClientRects().length) && [document.body, tenia].includes(document.activeElement)) enfocarMano();
+      }
+
+      const ofrecer = (acciones) => sinPerderFoco(() => api.acciones(acciones));
 
       function avisar(mensaje) {
         clearTimeout(relojNota);
@@ -344,13 +368,14 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
         };
       }
 
-      async function mandarA(mesa, accion) {
+      async function mandarA(mesa, accion, alRechazar) {
         try {
           await mesa.act(accion);
           return true;
         } catch (error) {
           const detalle = error?.detail ?? error?.details?.detail;
           if (error?.code === 'rules_busy') return api.actuar(accion);
+          if (DEFINITIVOS.includes(error?.code)) alRechazar?.();
           if (error?.code === 'not_your_turn' || (error?.code === 'illegal_move' && TARDE.includes(detalle))) avisar(texto('una.tarde'));
           else if (detalle === 'did_call') avisar(texto('una.pillar.aviso', { nombre: sinDudas(accion.seat) }));
           else {
@@ -361,9 +386,9 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
         }
       }
 
-      async function enviar(accion) {
+      async function enviar(accion, alRechazar) {
         const mesa = await sala;
-        return mesa ? mandarA(mesa, accion) : api.actuar(accion);
+        return mesa ? mandarA(mesa, accion, alRechazar) : api.actuar(accion);
       }
 
       const jugar = (accion) => enTurno(() => enviar(accion));
@@ -392,17 +417,21 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
 
       async function pillar(boton, clave, asiento) {
         if (performance.now() - pastillasMovidasEn < PASTILLAS_QUIETAS) return;
+        const enfocado = boton === document.activeElement;
+        let resuelta = false;
+        const resolver = () => (resuelta = true);
         boton.disabled = true;
-        await enviar({ type: 'catch', seat: asiento });
-        resueltas.add(clave);
+        if (await enviar({ type: 'catch', seat: asiento }, resolver)) resolver();
+        if (resuelta) resueltas.add(clave);
+        boton.disabled = false;
+        if (enfocado && document.activeElement === document.body) boton.focus({ preventScroll: true });
         pintarSolas();
+        if (enfocado && document.activeElement === document.body) enfocarMano();
       }
 
       function pastilla(clave, { seat, until }) {
         const nombre = sinDudas(seat);
-        const boton = el('button', { type: 'button', class: 'un-pilla', style: { '--ms': `${until - api.ahora()}ms` }, data: { clave }, onclick: () => void pillar(boton, clave, seat) }, persona(api, seat), el('span', { class: 'un-recorte' }, texto('una.pillar', { nombre })));
-        api.anunciar(`${nombre}: ${cuantos('una.cartas.n', 1)}`);
-        return boton;
+        return el('button', { type: 'button', class: 'un-pilla', style: { '--ms': `${until - api.ahora()}ms` }, data: { clave }, onclick: ({ currentTarget }) => void pillar(currentTarget, clave, seat) }, persona(api, seat), el('span', { class: 'un-recorte' }, texto('una.pillar', { nombre })));
       }
 
       function pintarSolas() {
@@ -412,7 +441,7 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
         const nuevas = new Map(puedo ? vivas.filter(({ seat }) => seat !== yo).map((una) => [`${una.seat}-${una.until}`, una]).filter(([clave]) => !resueltas.has(clave)).slice(-PASTILLAS) : []);
         for (const boton of [...pastillas.children]) {
           if (nuevas.has(boton.dataset.clave)) continue;
-          boton.remove();
+          sinPerderFoco(() => boton.remove());
           pastillaQuitadaEn = pastillasMovidasEn = performance.now();
         }
         for (const [clave, una] of nuevas) {
@@ -444,7 +473,6 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
       async function cartel({ titulo, detalle, asiento = null, tono = '', ms = 700, sonido = 'listo' }) {
         const letrero = el('div', { class: 'un-cartel', data: { tono }, 'aria-hidden': 'true' }, el('strong', {}, titulo), detalle ? el('span', {}, detalle) : null);
         nodo.append(letrero);
-        api.anunciar([titulo, detalle].filter(Boolean).join('. '));
         api.sonar(sonido);
         if (asiento !== null) void fx.latir(api.avatar(asiento), 0.2);
         void fx.animar(letrero.firstElementChild, [{ opacity: 0, scale: 0.3, rotate: '6deg' }, { opacity: 1, scale: 1, rotate: '-2deg' }], { muelle: 'rebote' });
@@ -472,8 +500,10 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
       function mandar(firma, crear) {
         if (firma === null) {
           if (!panel.hidden) pastillasMovidasEn = performance.now();
-          panel.hidden = true;
-          panel.replaceChildren();
+          sinPerderFoco(() => {
+            panel.hidden = true;
+            panel.replaceChildren();
+          });
           delete panel.dataset.firma;
           return;
         }
@@ -596,8 +626,8 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
         const espera = aQuienEspera(api.foto, yo);
         if (espera && espera !== esperaDicha) api.anunciar(espera);
         esperaDicha = espera;
-        if (espera) api.acciones([{ id: 'esperando', etiqueta: espera, inactiva: true }]);
-        else api.acciones(api.meToca ? accionesDe(vista) : []);
+        if (espera) ofrecer([{ id: 'esperando', etiqueta: espera, inactiva: true }]);
+        else ofrecer(api.meToca ? accionesDe(vista) : []);
       }
 
       function pintarColor(color) {
@@ -660,11 +690,17 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
         if (responder) return;
         const { seat, color } = vista.claim;
         const datos = { nombre: corto(api.nombre(seat)), color: C.nombreColor(color) };
-        mandar(`reto-${vista.round}-${vista.turnsLeft}`, () => [
+        const firma = `reto-${vista.round}-${vista.turnsLeft}`;
+        if (panel.dataset.firma === firma) return;
+        const jugaba = enElJuego(document.activeElement);
+        const quedan = api.restante();
+        api.anunciar([frase(texto('una.reto', datos)), frase(texto('una.sigue', { color: C.nombreColor(vista.color) })), texto('una.reto.ayuda', { ...datos, n: vista.debt, m: vista.debt + 2 }), quedan === null ? '' : texto('una.reto.voz', { n: Math.round(quedan / 1000) })].filter(Boolean).join(' '), true);
+        mandar(firma, () => [
           el('p', { class: 'un-titulo' }, texto('una.reto', datos)),
           el('p', {}, texto('una.reto.ayuda', { ...datos, n: vista.debt, m: vista.debt + 2 })),
           el('div', { class: 'un-dos' }, el('button', { type: 'button', class: 'mz-boton', data: { reto: 'si' }, onclick: () => jugar({ type: 'challenge' }) }, texto('una.reto.si')), el('button', { type: 'button', class: 'mz-boton mz-oro', data: { reto: 'no' }, onclick: robar }, texto('una.robar.n', { n: vista.debt }))),
         ]);
+        if (jugaba) panel.focus({ preventScroll: true });
       }
 
       function filaDe(vista, i) {
@@ -696,7 +732,7 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
         const papel = papelDe(vista);
         cuenta.replaceChildren(papel);
         cuenta.hidden = false;
-        api.anunciar(papel.querySelector('h2').textContent);
+        if (rondaDicha !== vista.round) api.anunciar(papel.querySelector('h2').textContent);
         void fx.animar(papel, [{ opacity: 0, translate: '0px 40px', scale: 0.94 }, { opacity: 1, translate: '0px 0px', scale: 1 }], { muelle: 'vivo' });
       }
 
@@ -717,7 +753,7 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
         const tarde = Boolean(sala) && olvidada();
         const cabe = tarde || (api.meToca && api.foto.options.call !== 'off' && vista.hand?.length > 1 && jugadas(vista).some(({ cards }) => cards.length >= vista.hand.length - 1));
         if (aviso.hidden === cabe) avisarUltima(false);
-        aviso.hidden = !cabe;
+        sinPerderFoco(() => (aviso.hidden = !cabe));
       }
 
       function pintarDespedida(vista) {
@@ -773,6 +809,59 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
 
       const manoAntesDe = (vista, cola) => Una.without(vista.hand ?? [], cola.filter(({ type }) => type === 'hand').flatMap(({ cards }) => cards));
 
+      const nombres = (asientos) => asientos.map((i) => corto(api.nombre(i)));
+      const LETREROS = {
+        catch({ seat, by }) {
+          const [pillada, quien] = nombres([seat, by]);
+          if (seat === yo) return { titulo: texto('una.pillada.tu'), detalle: texto('una.pillada.detalle', { nombre: quien }) };
+          return { titulo: by === yo ? texto('una.pillada.mia', { nombre: pillada }) : texto('una.pillada', { a: quien, b: pillada }) };
+        },
+        swap({ seat, with: otra }) {
+          const [a, b] = nombres([seat, otra]);
+          return { titulo: texto('una.trueque.hecho', { a, b }) };
+        },
+        rotate({ direction }, vista) {
+          const dentro = enJuego(vista);
+          return { titulo: texto('una.giran'), detalle: yo !== null && dentro[yo] ? texto('una.giran.de', { nombre: corto(api.nombre(Una.follow(dentro, yo, -direction))) }) : '' };
+        },
+        challenge({ against, won }, _vista, antes) {
+          const color = antes?.claim ? C.nombreColor(antes.claim.color) : '';
+          return { titulo: texto(won ? 'una.reto.gana' : 'una.reto.pierde'), detalle: color && against !== yo ? texto(won ? 'una.reto.tenia' : 'una.reto.no', { nombre: corto(api.nombre(against)), color }) : '' };
+        },
+        out: ({ seat, place }) => ({ titulo: seat === yo ? texto('una.sale.puesto', { n: place }) : texto('una.sale.otro', { nombre: corto(api.nombre(seat)), n: place }) }),
+        score({ winner, reason }, vista) {
+          return { titulo: winner === yo ? texto('una.fin.ganas') : texto('una.fin.gana', { nombre: corto(api.nombre(winner)) }), detalle: ['blocked', 'limit'].includes(reason) ? porQue(reason, api.foto.options, vista.summary) : '' };
+        },
+      };
+      const VOCES = {
+        play({ seat, cards, color, left, called, jumped }, vista) {
+          if (seat === yo) return [];
+          const una = left === 1 && vista.players[seat].count === 1 && cuantos('una.cartas.n', 1);
+          const avisa = called && texto('una.una');
+          if (api.meToca && vista.claim?.seat === seat) return [una && `${api.nombre(seat)}: ${una}`, avisa];
+          const echa = texto(jumped ? 'una.voz.cuela' : 'una.voz.echa', { nombre: api.nombre(seat), cartas: cards.map(C.nombre).join(', ') });
+          return [echa, Una.isWild(cards[0]) && texto('una.sigue', { color: C.nombreColor(color) }), una, avisa];
+        },
+        call: ({ seat }) => [`${api.nombre(seat)}: ${texto('una.una')}`],
+        draw({ seat, count, why }) {
+          const avisa = why === 'forgot' && texto('una.olvido');
+          if (seat === yo) return why === 'caught' ? [] : avisa ? [avisa, texto('una.olvido.tuyo', { n: count })] : [cuantos('una.voz.robas', count)];
+          return [avisa, cuantos('una.voz.roba', count, { nombre: api.nombre(seat) })];
+        },
+        reverse: () => [texto('una.sentido')],
+        skip: ({ seats }) => [seats.includes(yo) && texto('una.salta.tu')],
+      };
+
+      function contar(eventos, vista, antes) {
+        const dichos = eventos.flatMap((suceso) => {
+          const { titulo, detalle } = LETREROS[suceso.type]?.(suceso, vista, antes) ?? {};
+          return [titulo, detalle, ...(VOCES[suceso.type]?.(suceso, vista) ?? [])];
+        });
+        const relato = dichos.filter(Boolean).map(frase).join(' ');
+        if (eventos.some(({ type }) => type === 'score')) rondaDicha = vista.round;
+        if (relato) api.anunciar(relato);
+      }
+
       const SUCESOS = {
         async open({ card }) {
           await fx.flip(tapete, () => poner(card), { entra: montones.nodo, arco: 0.2 });
@@ -790,16 +879,13 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
           await Promise.race([vuelo, fx.pausa(300)]);
           pintarColor(color);
           if (Una.isWild(cards[0])) {
-            const nombre = C.nombreColor(color);
-            flotar(texto('una.cambia', { color: nombre }), centro, 'oro');
-            api.anunciar(`${texto('una.cambia.de', { nombre: api.nombre(seat) })}: ${nombre}`);
+            flotar(texto('una.cambia', { color: C.nombreColor(color) }), centro, 'oro');
             api.sonar('listo');
             void fx.latir(ficha, 0.2);
             await fx.pausa(360);
           }
           if (jumped) {
             flotar(texto('una.cuela'), centro, 'oro');
-            api.anunciar(texto('una.cuela.de', { nombre: api.nombre(seat) }));
             void fx.latir(api.avatar(seat), 0.24);
           }
           const suma = { [Una.DRAW_TWO]: 2, [Una.DRAW_FOUR]: 4 }[Una.faceOf(cards[0])];
@@ -808,14 +894,14 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
         },
         call({ seat }) {
           api.globo(seat, texto('una.una'), 1800);
-          api.anunciar(`${api.nombre(seat)}: ${texto('una.una')}`);
           void fx.latir(api.avatar(seat), 0.24);
           api.sonar('listo');
         },
-        async catch({ seat, by }) {
+        async catch(suceso, vista) {
+          const { seat, by } = suceso;
           const mia = seat === yo;
           pintarSolas();
-          await cartel({ titulo: mia ? texto('una.pillada.tu') : by === yo ? texto('una.pillada.mia', { nombre: corto(api.nombre(seat)) }) : texto('una.pillada', { a: corto(api.nombre(by)), b: corto(api.nombre(seat)) }), detalle: mia ? texto('una.pillada.detalle', { nombre: corto(api.nombre(by)) }) : '', asiento: by, tono: mia ? 'mal' : 'oro', sonido: mia ? 'error' : 'listo', ms: mia ? 700 : 420 });
+          await cartel({ ...LETREROS.catch(suceso, vista), asiento: by, tono: mia ? 'mal' : 'oro', sonido: mia ? 'error' : 'listo', ms: mia ? 700 : 420 });
         },
         async draw({ seat, count, why }, vista, cola) {
           const mia = seat === yo;
@@ -840,27 +926,28 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
           }
           montones.pintar(vista.stock);
         },
-        async swap({ seat, with: otra }, vista, cola) {
+        async swap(suceso, vista, cola) {
+          const { seat, with: otra } = suceso;
           const mia = seat === yo || otra === yo;
           const [una, dos] = [api.avatar(seat), api.avatar(otra)];
           void fx.volar(C.dorso(), { ...fx.centro(una), ancho: 44, alto: 68 }, dos, { apagar: true, arco: 0.3 });
           void fx.volar(C.dorso(), { ...fx.centro(dos), ancho: 44, alto: 68 }, una, { apagar: true, arco: 0.3 });
-          await cartel({ titulo: texto('una.trueque.hecho', { a: corto(api.nombre(seat)), b: corto(api.nombre(otra)) }), asiento: seat, sonido: 'barajar', ms: mia ? 800 : 420 });
+          await cartel({ ...LETREROS.swap(suceso, vista), asiento: seat, sonido: 'barajar', ms: mia ? 800 : 420 });
           if (mia) await fx.flip(abajo, () => tener(manoAntesDe(vista, cola)), { entra: api.avatar(seat === yo ? otra : seat), sale: api.avatar(seat === yo ? otra : seat), escalonado: 20 });
         },
-        async rotate({ direction }, vista, cola) {
+        async rotate(suceso, vista, cola) {
+          const { direction } = suceso;
           const dentro = enJuego(vista);
           dentro.forEach((sigue, i) => sigue && void fx.volar(C.dorso(), { ...fx.centro(api.avatar(i)), ancho: 44, alto: 68 }, api.avatar(Una.follow(dentro, i, direction)), { apagar: true, arco: 0.2 }));
           const mia = yo !== null && dentro[yo];
           const de = mia ? Una.follow(dentro, yo, -direction) : null;
-          await cartel({ titulo: texto('una.giran'), detalle: mia ? texto('una.giran.de', { nombre: corto(api.nombre(de)) }) : '', sonido: 'barajar', ms: 800 });
+          await cartel({ ...LETREROS.rotate(suceso, vista), sonido: 'barajar', ms: 800 });
           if (mia) await fx.flip(abajo, () => tener(manoAntesDe(vista, cola)), { entra: api.avatar(de), sale: api.avatar(Una.follow(dentro, yo, direction)), escalonado: 20 });
         },
         async reverse({ direction }) {
           tapete.dataset.dir = String(direction);
           void fx.animar(tapete.querySelector('.un-rueda'), [{ opacity: 0.34 }, { opacity: 0.95 }, { opacity: 0.34 }], { ms: 800 });
           flotar(texto('una.sentido'), centro, 'oro');
-          api.anunciar(texto('una.sentido'));
           api.sonar('dado');
           await fx.pausa(360);
         },
@@ -869,15 +956,13 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
             flotar(texto(seat === yo ? 'una.salta.tu' : 'una.salta.otro'), seat === yo ? zona : api.avatar(seat), 'mal');
             void fx.sacudir(api.avatar(seat), 6);
           }
-          if (seats.includes(yo)) api.anunciar(texto('una.salta.tu'), true);
           api.sonar('ficha');
           await fx.pausa(360);
         },
-        async challenge({ seat, against, won }, _vista, _cola, antes) {
+        async challenge(suceso, vista, _cola, antes) {
+          const { seat, won } = suceso;
           mandar(null);
-          const color = antes?.claim ? C.nombreColor(antes.claim.color) : '';
-          const nombre = corto(api.nombre(against));
-          await cartel({ titulo: texto(won ? 'una.reto.gana' : 'una.reto.pierde'), detalle: color && against !== yo ? texto(won ? 'una.reto.tenia' : 'una.reto.no', { nombre, color }) : '', asiento: seat, tono: won ? 'oro' : 'mal', ms: 1000 });
+          await cartel({ ...LETREROS.challenge(suceso, vista, antes), asiento: seat, tono: won ? 'oro' : 'mal', ms: 1000 });
         },
         async pass({ seat }) {
           if (seat !== yo) await fx.pausa(120);
@@ -889,13 +974,14 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
           flotar(texto('una.baraja'), montones.nodo);
           await fx.pausa(360);
         },
-        async out({ seat, place }) {
-          if (seat === yo) fx.fiesta();
-          await cartel({ titulo: seat === yo ? texto('una.sale.puesto', { n: place }) : texto('una.sale.otro', { nombre: corto(api.nombre(seat)), n: place }), asiento: seat, tono: 'oro', sonido: 'moneda' });
+        async out(suceso, vista) {
+          if (suceso.seat === yo) fx.fiesta();
+          await cartel({ ...LETREROS.out(suceso, vista), asiento: suceso.seat, tono: 'oro', sonido: 'moneda' });
         },
-        async score({ winner, reason }) {
-          if (winner === yo) fx.fiesta();
-          await cartel({ titulo: winner === yo ? texto('una.fin.ganas') : texto('una.fin.gana', { nombre: corto(api.nombre(winner)) }), detalle: ['blocked', 'limit'].includes(reason) ? texto(`una.motivo.${reason}`) : '', asiento: winner, tono: winner === yo ? 'oro' : '', sonido: 'moneda', ms: 800 });
+        async score(suceso, vista) {
+          const gano = suceso.winner === yo;
+          if (gano) fx.fiesta();
+          await cartel({ ...LETREROS.score(suceso, vista), asiento: suceso.winner, tono: gano ? 'oro' : '', sonido: 'moneda', ms: 800 });
         },
       };
 
@@ -906,7 +992,8 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
         const antes = actual;
         actual = vista;
         if (responder && !api.meToca) responder(null);
-        if (!api.meToca) api.acciones([]);
+        if (!api.meToca) ofrecer([]);
+        contar(eventos, vista, antes);
         const cola = [...eventos];
         if (entrada && !cola.some(({ type }) => type === 'deal')) await repartir(vista, vista.hand ?? [], vista.dealer);
         while (cola.length) {
