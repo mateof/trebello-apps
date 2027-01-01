@@ -10,7 +10,7 @@ import { Salas } from './juegos-salas.mjs';
 import { appIds, loadApp, modulePath, moduleSource, translate } from './source.mjs';
 
 const AQUI = join(dirname(fileURLToPath(import.meta.url)), 'juegos-banco');
-const NOMBRES = ['Sabela Rey', 'Lola Ferreiro', 'Xurxo', 'Ana Belén', 'Iago Souto', 'Carmen', 'Uxía Vidal', 'Breixo', 'Marta Lois', 'Antón'];
+const NOMBRES = ['Sabela Rey', 'Lola Ferreiro', 'Xurxo', 'Ana Belén', 'Iago Souto', 'Carmen', 'Uxía Vidal', 'Breixo', 'Marta Lois', 'Antón', 'Noa Pardo', 'Brais'];
 const NIVELES = ['easy', 'normal', 'hard', 'expert'];
 const MAQUINAS = { id: 'maquinas', name: 'maquinas', file: 'shared:juegos/maquinas.js' };
 const MIRONES = ['Noa Prieto', 'Antía', 'Roi Lema', 'Sira'];
