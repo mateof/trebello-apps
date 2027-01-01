@@ -2,6 +2,7 @@ import { createReadStream, existsSync, readFileSync, writeFileSync } from 'node:
 import { dirname, join } from 'node:path';
 import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
+import { empaquetar } from './lexico-formato.mjs';
 import { ABREVIATURAS, DE_DOS, OFENSIVAS, SIN_VOCAL } from './lexico-filtros.mjs';
 
 const AQUI = dirname(fileURLToPath(import.meta.url));
@@ -9,7 +10,6 @@ const SALIDA = join(AQUI, '../../apps/fiesta/code');
 const LARGO = { minimo: 2, lema: 8, rara: { es: 6, gl: 7, en: 6 }, maximo: 15 };
 const FICHAS = 96;
 const PARTE_MINIMA = 0.0015;
-const ANCHO = 118;
 const FRECUENTES = 11000;
 const AJENA_AL_GALLEGO = /lh|ss|ç|j|k|w|y|g[eiéí]|(?<!u)nh/;
 const DEL_ESPANOL = 'RESGDIX';
@@ -119,7 +119,7 @@ const USO = {
 
 function agrupar(familias, idioma) {
   const uso = USO[idioma]();
-  const grupos = [new Map(), new Map()];
+  const grupos = [[], []];
   const palabras = [new Set(), new Set()];
   for (const [lema, brutas] of familias) {
     if (OFENSIVAS[idioma].test(plana(lema))) continue;
@@ -129,8 +129,7 @@ function agrupar(familias, idioma) {
     const comun = puesto <= FRECUENTES ? 0 : 1;
     let raiz = formas[0];
     for (const forma of formas) while (!forma.startsWith(raiz)) raiz = raiz.slice(0, -1);
-    const finales = comprimir(formas.map((forma) => forma.slice(raiz.length))).map((final) => final || '-').join(' ');
-    grupos[comun].set(finales, (grupos[comun].get(finales) ?? new Set()).add(raiz || '-'));
+    grupos[comun].push({ raiz, finales: formas.map((forma) => forma.slice(raiz.length)) });
     for (const forma of formas) palabras[comun].add(forma);
   }
   return { grupos, palabras };
@@ -141,25 +140,6 @@ const AVISO = {
   gl: 'Derivado das táboas de conxugación e dos lemas galegos do Wiktionary en inglés (https://en.wiktionary.org), extraídos por kaikki.org, coa licenza CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). O reparto entre vocabulario común e raro usa FrequencyWords (https://github.com/hermitdave/FrequencyWords), CC BY-SA 4.0. Cambios: formas sen acentos, filtradas e agrupadas por finais.',
   en: 'Derived from SCOWL 2020.12.07 (http://wordlist.aspell.net), copyright 2000-2018 Kevin Atkinson and others; the full notice follows the rare words. Changes: filtered and grouped by endings.',
 };
-
-function comprimir(raices) {
-  let previa = '';
-  return [...raices].sort().map((raiz) => {
-    let iguales = 0;
-    while (iguales < Math.min(9, raiz.length, previa.length) && raiz[iguales] === previa[iguales]) iguales += 1;
-    previa = raiz;
-    return iguales ? `${iguales}${raiz.slice(iguales)}` : raiz;
-  });
-}
-
-function partir(trozos) {
-  const lineas = [''];
-  for (const trozo of trozos) {
-    if (lineas.at(-1).length + trozo.length > ANCHO) lineas.push('');
-    lineas[lineas.length - 1] += `${lineas.at(-1) ? ' ' : ''}${trozo}`;
-  }
-  return lineas.join('\n');
-}
 
 function repartirFichas(palabras) {
   const cuenta = {};
@@ -182,10 +162,10 @@ for (const idioma of pedidos.length ? pedidos : ['es', 'gl', 'en']) {
   const { grupos, palabras } = agrupar(await FUENTES[idioma](), idioma);
   const letras = repartirFichas(new Set([...palabras[0], ...palabras[1]]));
   grupos.forEach((grupo, i) => {
-    const texto = [...grupo].sort(([, a], [, b]) => b.size - a.size).map(([finales, raices]) => `= ${finales}\n${partir(comprimir(raices))}`).join('\n');
+    const texto = empaquetar(grupo);
     const cabecera = i === 0 ? `var LexicoFichas = ${JSON.stringify(letras)};\n` : '';
-    writeFileSync(join(SALIDA, `lexico-${['comun', 'resto'][i]}.${idioma}.js`), `var LexicoAviso${['', 'Resto'][i]} = ${JSON.stringify(i === 1 && idioma === 'en' ? readFileSync(join(SALIDA, '..', 'licencias', 'SCOWL.txt'), 'utf8') : AVISO[idioma])};\n${cabecera}var Lexico${['Comun', 'Resto'][i]} = \`\n${texto}\n\`;\n`);
-    console.log(idioma, i, 'formas', palabras[i].size, 'finales', grupo.size, 'bytes', Buffer.byteLength(texto));
+    writeFileSync(join(SALIDA, `lexico-${['comun', 'resto'][i]}.${idioma}.js`), `var LexicoAviso${['', 'Resto'][i]} = ${JSON.stringify(i === 1 && idioma === 'en' ? readFileSync(join(SALIDA, '..', 'licencias', 'SCOWL.txt'), 'utf8') : AVISO[idioma])};\n${cabecera}var Lexico${['Comun', 'Resto'][i]} = \`${texto}\`;\n`);
+    console.log(idioma, i, 'formas', palabras[i].size, 'familias', grupo.length, 'bytes', Buffer.byteLength(texto));
   });
   console.log(Object.entries(letras).map(([letra, [n, puntos]]) => `${letra}${n}/${puntos}`).join(' '));
 }

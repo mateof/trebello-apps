@@ -1,380 +1,282 @@
 var LexicoAviso = "Derivado das táboas de conxugación e dos lemas galegos do Wiktionary en inglés (https://en.wiktionary.org), extraídos por kaikki.org, coa licenza CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). O reparto entre vocabulario común e raro usa FrequencyWords (https://github.com/hermitdave/FrequencyWords), CC BY-SA 4.0. Cambios: formas sen acentos, filtradas e agrupadas por finais.";
 var LexicoFichas = {"a":[12,1],"b":[2,3],"c":[4,2],"d":[4,2],"e":[12,1],"f":[1,5],"g":[2,4],"h":[1,7],"i":[7,1],"l":[3,3],"m":[3,3],"n":[5,2],"ñ":[1,7],"o":[8,1],"p":[2,3],"q":[1,8],"r":[9,1],"s":[9,1],"t":[3,3],"u":[4,2],"v":[1,5],"x":[1,5],"z":[1,7]};
 var LexicoComun = `
-= - s
-abandono 2ella 2ra 4zo 3igo 1ccion 2eite 3no 4to 2ordo 2uario 3billo 1diviña 1gasallo 2osto 2uante 3ia 3lla 1ire 1la
-2cume 2dea 2egre 5ia 3n 4to 3ta 2fombra 2godon 2lo 2ma 3ofada 4rzo 2pendre 2ta 3ura 1ma 3ble 2bicion 4ente 2eaza 2izade
-1naco 3lise 3rquia 2gulo 2ima 3novo 2o 3rexia 2sia 2te 2xo 1parato 4ello 2elido 3rta 2io 2oio 1rabe 3me 2bore 2co
-2dente 2ea 2ma 4dura 4rio 2pon 2quivo 2te 3igo 4sta 1sedio 3nto 2pecto 2unto 1tallo 3que 2encion 1udicion 2ga 2mento
-2sencia 5te 2xilio 1ve 3nida 4tura 2ion 3so 2oa 1xencia 4te 2uda 1zucre bagoa 2ila 4e 3xa 2la 3bordo 3con 3ea 3on 2mbu
-2nca 4o 3da 4eira 4o 4ullo 3quete 2rba 3ca 4o 3on 3ra 4eira 4iga 3ullo 2se 3tante 2talla 6on 3eria 2ñeira 3o 1ebe 3ida
-2cho 2ira 3xo 3zo 5n 2leza 2n 3vida 2rce 3ro 2sta 1ica 3i 3o 2gote 2lla 2spo 1oa 2bina 2ca 2la 3etin 3sa 2ndade 2rdo
-2sque 2ta 3ella 3in 3on 2xeo 1raga 3nca 3zo 2etema 3ve 2igada 3nde 1uraco 2sca cabana 4za 3elo 4za 3le 3o 3ra 2charro
-4o 5la 2dea 4ira 4la 3ro 2fe 2ida 3xa 4on 2ldeiro 3idade 3o 3uga 3zon 2ma 4ra 3bio 3ion 4sa 4ño 3pa 4ion 4o 2n 3ada
-4lla 3cion 3dea 4o 3ela 3le 3on 3sazo 3tante 4eira 4iga 2pa 3ela 3itulo 2ra 3bon 3cere 3ga 3idade 3ne 3raxe 4eira 5ta
-4o 3ta 4eira 4o 5n 2sa 3callo 4o 3te 5lo 4ro 6n 2usa 2za 1ea 2bola 2la 3ula 2nsura 3tro 2o 2pillo 2rca 5do 3ebro 3vexa
-4o 2spede 1ha 3ira 3lana 3ma 4paña 3ntaxe 4zo 3peu 3queta 3ve 2ea 3iro 3minea 3que 2isco 4te 2oio 4va 2uvia 1iclo 2dade
-2encia 2ma 2nta 4o 2rculo 3urxia 1lan 2emente 2ima 3nica 1obado 3ra 2ca 3he 3iña 2digo 2ello 2ida 4o 3ro 2la 3chon
-3exio 3leita 3o 4nia 3umna 2ma 3edia 4rcio 4zo 3ida 3oda 3paña 6ia 3un 2n 3cello 3dado 3flito 3greso 3sello 4igna 4umo
-3to 5rna 4ra 6to 3versa 4ite 2pia 2ra 4xe 4zon 3da 4eiro 3isco 3no 3oa 3po 3ra 4e 5a 5nte 5o 3te 5llo 4ina 2sta 4ume
-2ta 2usa 2va 4rde 2xa 1ranio 3vo 2eacion 3ba 3go 3nte 4za 2ianza 3sto 3tica 2uceiro 1uba 3o 2co 2estion 2lpa 3tura 2me
-3io 2nca 2ra 3ma 3ro 3so 3va 2sta 4o dama 2to 1e 2beda 3uxo 2cada 3embro 4nte 3ision 3reto 2do 2mo 2nte 4ista 2porte
-2rrota 2sastre 3conto 3erto 4xo 3feita 3graza 3pacho 4ensa 2usa 2vocion 1ia 3logo 3mante 3ño 2namita 2scurso 3tante 2ta
-4dura 2vision 3orcio 2ñeiro 1o 2bre 2ce 2ente 4za 2mingo 2na 3cela 1ragon 1ubida 2cia eche 2onomia 1dicion 3ficio
-1goista 1ido 1le 3ccion 3gante 3mento 2o 1mblema 2e 2ision 2ocion 2pezo 3rego 1ncanto 3ontro 2derezo 2erxia 2gano 2igma
-2saio 2trada 2vexa 1poca 1quipaxe 5o 1rro 2upcion 1scala 4pe 4seza 3ola 5la 4peta 4ura 3rita 3udo 2encia 2forzo 2mola
-2pada 4zo 3ecie 4llo 3ia 4rito 2quezo 4ina 2table 4ca 5ion 4do 4lo 4me 4tua 3omago 3rada 4ela 3udio 5o 1uro 1vidente
-1xemplo 3rcito fa 2brica 2cenda 3hada 4enda 2da 2go 2iado 2la 3la 3o 3ta 2me 3ilia 2n 3tasia 6ma 2riña 2scismo 3e 1eble
-3re 5iro 2cha 2ira 3xe 4on 2nda 3omeno 2rida 2sta 1iccion 2estra 2gado 3ura 2lla 4o 3me 2n 2o 2rma 4e 2ta 1luxo 1ogo
-3uete 2lga 3la 2nda 3te 2rma 4iga 6on 4ula 3no 3te 4una 3za 2to 1racaso 3ga 3se 2echa 3sca 2oita 5o 3nte 3ta 1ume
-2ncion 3da 2racan gabia 2iola 2leria 3iña 3leta 3o 2mma 2na 2raxe 3da 2solina 1oberno 2lpe 2ma 2rxa 2ta 1ran 4ada 4de
-4xa 3o 3vata 3xa 2ipe 2upo 1uerra 2itarra 2sto habito 2rmonia 1ectarea 2rba 3danza 2tero 1imno 2storia 1ome 4naxe 3iño
-2ra 3rible 3ta 1umidade 4lde ida 3de 2ea 2iota 1grexa 1lla 1maxe 2pacto 3erio 1ncendio 3rible 2ferno 2ocente 2secto
-3tante 3ulto 2tre 2vasion 3erno 1ra 3qui 2ma 2onia 1sraeli la 2bazada 3io 2do 3rillo 2go 4a 2ma 3pada 2nza 2ranxa 2ta
-3ego 2va 2zo 1ea 3ldade 2bre 2ccion 2dicia 2i 3ra 3te 4o 2nda 3te 2ria 2ste 2tra 4eiro 2vada 3e 1ibra 4e 4o 2cenza 2ma
-3ite 3on 2ngua 6xe 2orta 2sca 3ta 2tro 2xo 2ña 1ogo 3ro 2ita 4o 2mbo 2nxe 2strego 2te 2ucura 1ua 2me 2va machada 6o 4o
-2deira 3re 4iña 2fia 2goa 2io 4ria 2ldade 3eta 3leira 2ma 4i 2n 3cha 3da 3eira 3sion 3ta 4eiga 2pa 2quina 2rca 4o 3ea
-3iña 3more 3ron 3ta 4elo 3xe 3zo 2sa 3cara 4ota 2ta 4nza 3e 3o 2za 2ña 1edalla 3ia 4odia 3ra 2irande 2llora 3odia 2mbro
-3oria 2nsaxe 3te 4ira 2rcado 2sa 3tura 2tade 3odo 3ralla 4o 1i 2ga 2lagre 3leiro 4o 5n 2na 3oria 3uto 2olo 2rada 2sa
-3to 2tin 1ocidade 2delo 3o 2eda 4eiro 2mento 2nstro 3taña 4e 4on 3xa 2rea 3fina 3gado 3riña 4o 3te 2sca 3tra 2to
-1udanza 2iño 2lta 2nicion 2ro 2sculo 3eo 3ica nacion 2i 2ta 3ureza 2valla 3e 1eboa 2gra 2na 2rvio 2ve 4ira 1inguen 2ño
-1o 2bre 5za 2cion 2ite 4iña 2me 2rte 2va 3ela 4mbro 3idade 2xo 1ube 2cleo 2mero obra 3iga 2xecto 1casion 2eano 1dio
-1este 1ferta 2icina 1ido 1la 2iva 2lada 3o 1mbreiro 4o 1nda 1pcion 2era 2inion 1racion 2bita 2de 2ella 2gano 3ullo 2ixe
-1so 2tra 1uteiro 3ono 3ubro 1vella 2o pa 2ciente 2dre 2ga 2i 3saxe 3xon 2labra 3la 5so 3ma 3pebra 2n 3ca 3ico 3o 3talon
-5sma 4era 2pa 2ra 4da 4iso 4mo 3ede 4lla 4nte 3que 3te 4ido 3va 5da 2sada 4xe 3cua 3o 3ta 2ta 4ca 4da 3ria 5ota 2u 2vo
-2xina 2zo 1e 2cado 2dazo 3ra 2ga 4da 2irao 3to 3xe 2lexa 3o 4ta 2menta 2na 3dente 2rda 3igo 4odo 3na 3soa 2sadelo 3ca
-4ozo 3o 2ta 3o 3roleo 2za 1ica 3he 3o 2edade 2ng 4a 3ta 4ura 2pa 2rata 2scina 3o 2to 1laca 3neta 4ta 3stico 2uma 1o 2bo
-3re 5za 2dre 2ema 3sia 2la 3icia 4tica 3o 3vora 2mba 2nte 2rca 3que 3ta 4o 2sible 4cion 3ta 4e 2ta 2usada 2xa 2zo
-2ñente 1rado 3ia 3to 3za 2egunta 3nsa 3sa 4ente 6za 4ion 4tamo 3zo 2ima 3sion 2oba 5ble 4lema 3ceso 3duto 3grama 5eso
-3mesa 3posta 3testa 3veito 3xecto 2udente 1ulmon 3o 3so 2nta 4o 2reza 2ño que 3ima 4xa 5o 3nda 4te 2ilo ra 2baño 3ia 3o
-2cha 3ismo 2dio 2ia 3o 3ña 2ma 2pariga 4za 2stro 2ta 3o 2za 3oable 4n 1eaccion 3lista 2canto 3eita 4nte 3ordo 3uncho
-2de 2fen 3orma 2galo 4to 3reso 2ino 3xa 2lacion 3ixion 3oxo 2medio 2nda 2scate 3pecto 4osta 3to 3umo 2torno 2vista
-3olta 2xente 3ion 2zo 1ia 2beira 2o 2queza 2sco 2tmo 1obot 2ca 3ha 2da 3eo 2lda 2sa 3tro 2ubo 3pa 1ua 2ido 3n 4a 2la sa
-2ba 4do 3elo 2co 2ia 3da 3n 3o 2lsa 3vaxe 2ngue 2rdiña 2telite 1e 2ca 3cion 3ulo 2da 2gredo 3uinte 2la 3o 2mana 3ente
-2n 3tido 2o 2ran 3ea 3pe 3ra 3vizo 2tembro 1ilencio 3veira 2mbolo 3ple 2natura 3tese 4oma 2stema 2tio 1oa 2briña 2fa
-2gra 2ldo 3o 3ta 3ucion 2mbra 2n 3a 3o 2pa 2ro 3riso 3te 2speita 2to 2ño 1uba 2ceso 2icidio 2ma tabaco 3erna 3oa 2lla
-2rde 3efa 3xeta 2xa 3ista 2za 1e 2a 3tro 2bra 2cido 3nica 2ima 2le 4fono 2mpada 4lo 4o 2nda 3ente 3to 2oria 2rmo 3ra
-2soira 4uro 3ta 2ta 2xto 1ia 2gre 2na 3ta 2ra 3o 2tulo 1oalla 2la 3emia 2mada 4te 2nelada 2rmenta 3neo 3pe 3re 3ta 4ura
-2uciño 3ro 1raballo 3izon 3ma 3po 3seira 4lado 3tado 4o 3xe 5dia 2eboada 3n 2ibo 3ste 6za 5ura 2oco 3nco 4o 3pa 1ubo
-2rba 3ista unidade 3forme 3on 3verso 2lla 1rxencia 5te 1so 1tero vaca 2ga 3on 2lado 3ente 3o 2ntaxe 2ra 3on 2so 1ea
-2hiculo 2la 3eno 2nda 3ta 4o 4re 2o 2ran 3ba 4o 3dade 4e 4ura 3gonza 5ña 3me 3sion 2spera 1ia 3xe 2ctoria 2da 3e 4o 3ro
-2la 2nganza 2ra 3tude 3xe 2sado 3ible 4on 3ta 2tamina 3ima 3oria 2uva 2venda 2xia 2ña 3o 1oda 2itre 2lcan 3ta 3ume
-2ntade 2o 2stede 2tacion 4nte 3o xa 2mon 2neiro 4la 2rdin 1eada 2ito 2nero 3io 3te 2o 3nllo 2racion 3sei 2sto 1igante
-2mnasio 2ra 3o 1oga 3o 3uete 2ia 2ve 1ugo 2izo 2lgado 3lo 2nta 5nza 2ra 3o 2stiza 2ño zapato 1ona 2rra 1ume
-= a 1ba 3des 3mos 3n 3s 1ches 1da 3s 2e 3s 2o 3s 1mos 1n 2do 1r 2a 3des 3mos 3n 3s 2des 2edes 3i 3mos 3n 3s 2ia 4des 4mos 4n 4s 2mos 2on 1s 2e 3des 3mos 3n 3s 2tes e 1des 1i 1mos 1n 1s o 1u
-abaix 3ndon 2ond 1cab 3d 2ept 2ompañ 3rd 2redit 2tiv 2ubill 1destr 2iant 3viñ 2mir 2oit 3pt 3r 1fast 2eit 2irm 2orr
-2ront 1gard 4r 3sall 2och 1legr 3nt 2fombr 2iment 3vi 2le 1m 2ant 3ñ 2ol 3s 1nd 2ox 2unci 1parell 4t 2elid 3rt 2oi 3st
-1quel 1r 2bitr 3or 2ranx 3efri 1s 2asin 2egur 3nt 2in 2oci 2ubi 1t 2op 2ur 1ument 2xili 1vant 2entur 2is 1xeit 2ud bago
-2il 3x 2leir 2ndex 2tall 2ñ 1eix 2rr 1obin 2t 2xe 1rind cach 2dr 2l 2mbi 3iñ 2ns 3t 2p 3t 4ur 2rret 2s 2us 2v 1e 2lebr
-2nsur 2pill 1ham 2eir 2oi 3r 1obr 2ciñ 2id 2labor 3leit 2merci 3ich 3par 4ost 4r 2ncret 3den 3fes 4irm 3sol 3t 4inu
-3vers 4id 2oper 2pi 2ro 3t 1re 3b 1ulp 2r 3v 2st debux 2cat 3im 3lar 3or 4t 2it 3x 2mand 3ostr 2nt 3unci 2riv 3rub 2sex
-4ñ 3pex 2tall 1ispar 2t 2vorci 1o 2br 2min 2ur 1ubid 2r elimin 1mpurr 1ncade 4ix 4nt 3ontr 2fad 3erm 2gan 2sin 2terr
-3orn 3r 4ab 2vex 3i 1scap 3oit 3ud 4s 2got 2per 5t 3i 2tal 3e 3im 4r 3oup 5r 3r 4el 3ud 1tiquet 1vit 1xplor fad 2i 2l
-3s 3t 2n 2rt 1ech 2rr 1i 2ll 3m 2n 2rm 2t 2x 1um 2r gaf 2l 2rd 2st 2ñ 1obern 2lpe 1rit 1ui 3nd 2st habit ide 1gnor 1ll
-1maxin 2it 2port 1ncendi 2sult 2teres 3imid 2vent 4rn lat 2v 1e 2mbr 2ri 2v 3ant 1iber 3r 2m 3it 3p 2x 1oit mago 2lv 2m
-2nch 3d 3ex 2rch 3e 2sacr 1edr 2llor 2stur 1ilit 2r 1odel 2lest 2nt 2str 1ud 2r nad 1ecesit 2goci 2v 1ome 2t 1umer obr
-2serv 1di 1ll 1r 2bit pap 2r 2s 3e 2trull 2xin 1ech 2dich 2l 3ex 2ns 2s 3cud 2t 1ill 2nt 2s 2t 1lane 1od 2rt 2us 2x
-1recis 3gunt 3par 3sent 4t 2iv 2ob 3test 3xect 1ul 2x qued 3im 4x 3nt 3rel 2it rabi 2ch 2i 1ebent 2cord 3uper 2d 2flex
-2gal 3res 3ul 2in 2mat 2par 2scat 3erv 3pect 4ir 3taur 3ult 2vist 2xeit 3istr 1if 1od 3e 2ld 2ub 2x 1u salt 3v 2ngr 2ud
-1el 2mell 4nt 2nt 2par 2rr 1ilenci 2nal 1o 2b 2l 3d 3t 2speit 2terr 2ñ 1u tall 2p 2rd 1eim 3t 2lefon 3l 2nt 2rm 2st
-1imbr 2r 1ole 2m 2rn 3r 3tur 1raball 3slad 3t 2iunf us val 2r 3i 1el 2nt 2s 2x 1iax 2r 2sit 2xi 1o 2lt 2t xant 1e 1ir
-1unt 2r zo
-= a 1s o 1s
-abert 2ond 2solut 3urd 2urrid 1cabad 2id 2tiv 1diviñ 2oit 2ult 1ere 1fastad 2eit 2rican 1gochad 1liad 2le 2t 2umn 1m
-2arel 4g 2ig 1nan 2gost 2onim 2sios 2tig 1post 1ri 2meni 1sad 3sin 2iatic 1tad 2omic 1utonom 1vogad 1ñ babec 2i 3x
-2leir 2rat 3bar 4eir 3reir 2sic 3t 1ebed 3id 2l 2nvid 1onec 3it 2t 1ranc 4d 3v 2ut 3x 1urr cadel 3rad 2lad 3d 3m 2ns 3t
-2r 3teir 2sad 3eir 3tañ 2tiv 3olic 1eg 2los 2rt 1hair 2e 2ul 1lar 3sic 2inic 1olorad 2mod 3plet 6x 2ncret 3tent 4inu
-3xunt 2rd 3t 3v 2t 2x 2ñecid 1ruzad 1uart 2ban 3ert 2rt 3v 2x 2ñad d 1ad 1efunt 2ixad 2lgad 3icad 2reit 2sfeit 1iari
-2stint 2t 2vers 3in 1oad 2loros 2n 2urad 3tr 1ur efectiv 1lect 1nferm 2teir 3reg 1rrad 1scas 3rav 3ur 2pid 3os 2querd
-2te 3rad 5ñ 1tern 2ic 1urope 1xact 2pert 2trem fals 3t 2ment 2natic 2rt 2t 1e 2ch 2it 2minin 2rmos 3r 4eir 1in 2sic 2t
-2x 1lorid 1ond 1ranc 2esc 2i 1urad 3ios 2tur 2xitiv gaf 2leg 2ns 2t 1ord 1rax 2eg 2ol 1uap herdeir 1uman incomod 2di
-2imig 2mens 2segur 2tens 4rn 3im 2xenu 3ust 1ronic 1talian labreg 2rg 1ed 2nt 2xitim 1imp 2nd 2quid 2s 2xeir 1ob 2ir
-2ng 2uc 2xic maimiñ 2l 2neir 2riñ 2siv 2xic 4m 1ecanic 2di 4c 2niñ 2sm 2xican 1inim 4str 2ud 1odest 2it 2lest 2n 2ren
-3t 2z 1ud 2nd 2sic n 1ad 2morad 1egativ 3r 2n 2rvios 2t 1octurn 2mead 2s 2utr 2v 3en 2xent obreir 3igad 2vi 1c 2upad
-1itav 1utr pacific 2g 2lid 2nd 2ralel 3v 2sad 2t 2xar 1ech 2g 3ad 2quen 2rdid 3fect 3igos 3petu 2sad 1int 4ad 1lan
-1obriñ 2deros 2l 3ac 3itic 2rc 3teir 2uc 1r 2ecios 5s 3s 3t 2im 4eir 3vad 2ofund 3nt 3pi 3xim 2usian 1ublic 2r qued
-2iet 3mic 3nt ranch 2parig 3id 3os 2r 2s 1en 1ic 2dicul 2quiñ 1oman 2x 1ubi 2s sabi 4d 2grad 2id 2lv 2nt 1ec 3ret 2gur
-2nsat 2tim 2ver 2xt 1incer 3xel 1obriñ 2gr 2ldad 3id 3t 4eir 2nor 1uci 2iz 2xeit tamañ 2rd 1ecnic 2it 2llad 2nr 2oric
-2rceir 3re 3z 2st 1i 2mid 2nt 2p 3ic 1oc 2d 2l 3leit 2rt 2xic 1raseir 3xic 2emend 2ig 1urc ultim 1nic 1rban vaqueir
-1eciñ 2ll 2ncid 2rdug 3mell 2stid 2teran 1indeir 2olent 2uv 2v 1os xead 2melg 2neros 1ord 1unt 2st zorr
-= -
-abaixo 2ofe 2ril 2ur 1ca 2eiro 2o 3tio 1demais 2iante 1gas 2ora 1h 1i 2nda 1la 2go 3uen 4res 2i 2o 1modo 1ncho 2das
-2tes 1pos 1qui 1restora 2re 4o 1semade 2i 1ta 2ras 1vante 1xiña basta 1eisbol 2nvidos 1oas 2h cada 2lma 3quera 3zons
-2nda 2os 2rbono 3tos 2s 3e 2torce 3ro 1ecais 2do 2n 2ro 1humbo 1inco 3e 1obre 2idado 2migo 3o 2nnosco 3sigo 3tigo
-3vosco 2razons 3enta 2xegas 1uartos dabondo 2quela 2tos 1ebaixo 2cote 2ica 2nde 3tro 2s 3de 3pois 2tras 2z 3aoito 4sete
-1iante 2sque 1urante ei 2s 1n 2sino 2ton 3re 1rga 1s 1tica fe 1isica 1ora 1utbol gando 1olf 1raciñas 3tis 3zas 2is hoxe
-inda 2ternet 1so lapis 1entes 2ña 1ouza 2xica 1uns mais 2lia 2rtes 1edicina 3o 2nos 3tres 2rcores 4urio nada 4l 1in
-3gures 2so 1on 2s 2vas 3e 4nta 1unca oh 1itenta 3o 1nce 2de 2te 1ra 2iente 1sixeno 1u 2ro pais 2rabens 4ugas 3ias
-1erante 3o 1oida 3s 2r 3en 3que 1ra 3ta quen 3r 2imica 3nce 3tas 3za 5bes 5is ren 1iba santos 2ude 1e 2guido 2ica 3s
-2mpre 2non 3so 2quera 2senta 2te 4nta 1intoo 1o 2amente 2bre tamen 3pouco 2n 1ebras 2nis 2soiras 1ras 2ece 3s 2inta 1u
-vaites 1elai 4qui 2nres 3tas 1inte 1os xamais 1o 2ves
-= - es
-adeus 1ltar 2uguer 1mor 1nterior 1r 2redor 1scensor bar 1enestar cadaver 2l 3or 2racter 1ircular 1olar 3or 2medor 2r 2s
-1rater 1uller debil 1olar 2r escolar 2tandar familiar 1lor 1ogar 1raxil gas horror inmobil 2terior 1ogur lar 1ecer
-1imiar 1ugar maior 2l 2r 1el 2nor 2s 1il 1obil 2r 1uller nuclear pais 1olgar 2pular 1rol rancor 1edor 2volver sabor 2l
-1ol 3por 1uor 2r tal 3ler 1emor 2rror val 3or 2por 1ilar 1ulgar
-= is l
-actua 1lcoho 1ne 2ima 2ua catedra 1entra 2rea 1olonia 1rimina 3sta 2ue 1ultura dixita esencia 2pacia 2tata fie 1orma
-1unera globa habitua 1ospita 2te idea 1gua 1lega 1mperia 1nicia 2morta lea 2ga 1oca materia 1enta 2ta 1inera 1ora 3ta
-1usica naciona 2tura 1ive orienta 3xina pape 2rcia 2ste 1ena 2rsoa 1orta 1untua 2ña racia 2dica 1ea 1ura sexua 1ina
-3dica 1ocia teatra 2mpora 1ota 1une vertica 1ita xera 1orna 1udicia
-= ca 2ba 4des 4mos 4n 4s 2ches 2da 4s 3e 4s 3o 4s 2mos 2n 3do 2r 3a 4des 4mos 4n 4s 3des 3edes 4i 4mos 4n 4s 3ia 5des 5mos 5n 5s 3mos 3on 2s 3e 4des 4mos 4n 4s 3tes 1o 2u que 3des 3i 3mos 3n 3s
-an 1par 2li 1rrin 4s 1ta bi 1rin 1us cas 1er 1his 2o 1olo 2mpli 1riti 1u edu 1xpli fi impli 1ndi lis man 2r 2s 1edi 2r
-1os pes 1i 1ubli ris sa 1e to 1rabu 2o 2u verifi
-= a 1ba 3des 3mos 3n 3s 1ches 1da 3s 2e 3s 2o 3s 1mos 1n 2do 1r 2a 3des 3mos 3n 3s 2des 2edes 3i 3mos 3n 3s 2ia 4des 4mos 4n 4s 2mos 2on 1s 2e 3des 3mos 3n 3s 2tes o 1u ue 2des 2i 2mos 2n 2s
-abrig 1cheg 2oug 1fog 1lberg 2ug 1pag 1vog cabalg 2rg 2stig 1eg 1heg 1olg drog empreg 1ncarg 2treg 2xerg 1smag 2trag
-folg 2rmig larg 1ig madrug 1ig neg obrig peg 1ing seg trag 2ig vag 1ing xog 1ulg
-= a 1des 1mos 1n 1s e 1de 3s 1mos 1n 2do 1r 2a 3des 3mos 3n 3s 2des 2edes 3i 3mos 3n 3s 2ia 4des 4mos 4n 4s 2mos 2on 1s 2e 3des 3mos 3n 3s 2tes 1u ia 2des 2mos 2n 2s 1ches 1da 3s 2o 3s 1n o
-ard 1tend 2rev bat 1eb com 3bat 2nced 2rr 2s deb 2fend ench 2tend 1scond 2tend fed 2nd 2rv met 1ov ocorr 1fend pend 2rd
-1rem 3tend 2oced 3tex rend 2spond suced tem 1rem vend 2rt
-= a 1des 1mos 1n 1s e 1n 1s ia 2des 2mos 2n 2s 1ches 1da 3s 2e 3s 2o 3s 1mos 1n 2do 1r 2a 3des 3mos 3n 3s 2des 2edes 3i 3mos 3n 3s 2ia 4des 4mos 4n 4s 2mos 2on 1se 3des 3mos 3n 3s 2tes 1u o
-aburr 1dquir 1fund 1sist 2um 1tinx brand compart 2nsist 4tru decid 2fin 2stru 1irix 2vid engad 1scud 2ix 1xist gan
-2rant inclu 2sist 2vad lat part 1ermit 1rohib 1u recib 2quir 2sum 1ub viv
-= - a 1s es
-aquel 1utor chines 1ondutor 2rredor 1reador del 2us 1irector 1outor editor 1scoces 3ritor frances gales holandes ingles
-1rlandes loitador nel orador pescador 1intor 1rodutor 3fesor salvador 1enador 2ñor traidor vendedor xapones 1ogador
-= ce 2des 2i 2mos 2n 2s za 2ba 4des 4mos 4n 4s 2ches 2da 4s 3e 4s 3o 4s 2mos 2n 3do 2r 3a 4des 4mos 4n 4s 3des 3edes 4i 4mos 4n 4s 3ia 5des 5mos 5n 5s 3mos 3on 2s 3e 4des 4mos 4n 4s 3tes 1o 2u
-abra 1lcan 2mor 1mea 1utori 1van ca 1ome dan 1espre empe 1ndere 1sfor for go ma 1obili organi re utili ve
-= ce 2de 4s 2mos 2n 3do 2r 3a 4des 4mos 4n 4s 3des 3edes 4i 4mos 4n 4s 3ia 5des 5mos 5n 5s 3mos 3on 2s 3e 4des 4mos 4n 4s 3tes 2u 1ia 3des 3mos 3n 3s 2ches 2da 4s 3o 4s 2n za 2des 2mos 2n 2s 1o
-agrade 1men 1pare 2ete coñe 1re empe 1sco 2que mere obede 1fre pa 2re 1erten recoñe te ven xa
-= - n 1s s
-alema 1ncia barba capita 1ha 1idada 2rurxia 1otia 1ristia 1urma gardia louza musulma sa 1oa va
-= ces z
-actri 1rro 4a capa 1icatri 1ru feli 2ro lu nari 1ene pa rai ve 1o xui
-= - a 1s s
-avo co don mandarin 1edran pailan 2span 1illaban so testan
-= ede 3s 1mos 1n 2de 4s 3o 1r 2a 3n 3s 2des 2edes 3i 3mos 3n 3s 2ia 4des 4mos 4n 4s 2mos 1s 1ña 3des 3mos 3n 3s 2en 2o ida 3s 2o 3s 1veches 3mos 3n 3r 4a 5des 5mos 5n 5s 4des 4en 5s 4mos 4on 3se 5des 5mos 5n 5s 4tes 2o 1ña 3des 3mos 3n 3s
+=-s
+abandono2ella2ra4zo3igo1ccion2eite3no4to2ordo2uario3billo1diviña1gasallo2osto2uante3ia3lla1ire1la2cume2dea2egre5ia3n
+4to3ta2fombra2godon2lo2ma3ofada4rzo2pendre2ta3ura1ma3ble2bicion4ente2eaza2izade1naco3lise3rquia2gulo2ima3novo2o3rexia
+2sia2te2xo1parato4ello2elido3rta2io2oio1rabe3me2bore2co2dente2ea2ma4dura4rio2pon2quivo2te3igo4sta1sedio3nto2pecto2unto
+1tallo3que2encion1udicion2ga2mento2sencia5te2xilio1ve3nida4tura2ion3so2oa1xencia4te2uda1zucre bagoa2ila4e3xa2la3bordo
+3con3ea3on2mbu2nca4o3da4eira4o4ullo3quete2rba3ca4o3on3ra4eira4iga3ullo2se3tante2talla6on3eria2ñeira3o1ebe3ida2cho2ira
+3xo3zo5n2leza2n3vida2rce3ro2sta1ica3i3o2gote2lla2spo1oa2bina2ca2la3etin3sa2ndade2rdo2sque2ta3ella3in3on2xeo1raga3nca
+3zo2etema3ve2igada3nde1uraco2sca cabana4za3elo4za3le3o3ra2charro4o5la2dea4ira4la3ro2fe2ida3xa4on2ldeiro3idade3o3uga
+3zon2ma4ra3bio3ion4sa4ño3pa4ion4o2n3ada4lla3cion3dea4o3ela3le3on3sazo3tante4eira4iga2pa3ela3itulo2ra3bon3cere3ga3idade
+3ne3raxe4eira5ta4o3ta4eira4o5n2sa3callo4o3te5lo4ro6n2usa2za1ea2bola2la3ula2nsura3tro2o2pillo2rca5do3ebro3vexa4o2spede
+1ha3ira3lana3ma4paña3ntaxe4zo3peu3queta3ve2ea3iro3minea3que2isco4te2oio4va2uvia1iclo2dade2encia2ma2nta4o2rculo3urxia
+1lan2emente2ima3nica1obado3ra2ca3he3iña2digo2ello2ida4o3ro2la3chon3exio3leita3o4nia3umna2ma3edia4rcio4zo3ida3oda3paña
+6ia3un2n3cello3dado3flito3greso3sello4igna4umo3to5rna4ra6to3versa4ite2pia2ra4xe4zon3da4eiro3isco3no3oa3po3ra4e5a5nte5o
+3te5llo4ina2sta4ume2ta2usa2va4rde2xa1ranio3vo2eacion3ba3go3nte4za2ianza3sto3tica2uceiro1uba3o2co2estion2lpa3tura2me3io
+2nca2ra3ma3ro3so3va2sta4o dama2to1e2beda3uxo2cada3embro4nte3ision3reto2do2mo2nte4ista2porte2rrota2sastre3conto3erto4xo
+3feita3graza3pacho4ensa2usa2vocion1ia3logo3mante3ño2namita2scurso3tante2ta4dura2vision3orcio2ñeiro1o2bre2ce2ente4za
+2mingo2na3cela1ragon1ubida2cia eche2onomia1dicion3ficio1goista1ido1le3ccion3gante3mento2o1mblema2e2ision2ocion2pezo
+3rego1ncanto3ontro2derezo2erxia2gano2igma2saio2trada2vexa1poca1quipaxe5o1rro2upcion1scala4pe4seza3ola5la4peta4ura3rita
+3udo2encia2forzo2mola2pada4zo3ecie4llo3ia4rito2quezo4ina2table4ca5ion4do4lo4me4tua3omago3rada4ela3udio5o1uro1vidente
+1xemplo3rcito fa2brica2cenda3hada4enda2da2go2iado2la3la3o3ta2me3ilia2n3tasia6ma2riña2scismo3e1eble3re5iro2cha2ira3xe
+4on2nda3omeno2rida2sta1iccion2estra2gado3ura2lla4o3me2n2o2rma4e2ta1luxo1ogo3uete2lga3la2nda3te2rma4iga6on4ula3no3te
+4una3za2to1racaso3ga3se2echa3sca2oita5o3nte3ta1ume2ncion3da2racan gabia2iola2leria3iña3leta3o2mma2na2raxe3da2solina
+1oberno2lpe2ma2rxa2ta1ran4ada4de4xa3o3vata3xa2ipe2upo1uerra2itarra2sto habito2rmonia1ectarea2rba3danza2tero1imno
+2storia1ome4naxe3iño2ra3rible3ta1umidade4lde ida3de2ea2iota1grexa1lla1maxe2pacto3erio1ncendio3rible2ferno2ocente2secto
+3tante3ulto2tre2vasion3erno1ra3qui2ma2onia1sraeli la2bazada3io2do3rillo2go4a2ma3pada2nza2ranxa2ta3ego2va2zo1ea3ldade
+2bre2ccion2dicia2i3ra3te4o2nda3te2ria2ste2tra4eiro2vada3e1ibra4e4o2cenza2ma3ite3on2ngua6xe2orta2sca3ta2tro2xo2ña1ogo
+3ro2ita4o2mbo2nxe2strego2te2ucura1ua2me2va machada6o4o2deira3re4iña2fia2goa2io4ria2ldade3eta3leira2ma4i2n3cha3da3eira
+3sion3ta4eiga2pa2quina2rca4o3ea3iña3more3ron3ta4elo3xe3zo2sa3cara4ota2ta4nza3e3o2za2ña1edalla3ia4odia3ra2irande2llora
+3odia2mbro3oria2nsaxe3te4ira2rcado2sa3tura2tade3odo3ralla4o1i2ga2lagre3leiro4o5n2na3oria3uto2olo2rada2sa3to2tin
+1ocidade2delo3o2eda4eiro2mento2nstro3taña4e4on3xa2rea3fina3gado3riña4o3te2sca3tra2to1udanza2iño2lta2nicion2ro2sculo3eo
+3ica nacion2i2ta3ureza2valla3e1eboa2gra2na2rvio2ve4ira1inguen2ño1o2bre5za2cion2ite4iña2me2rte2va3ela4mbro3idade2xo1ube
+2cleo2mero obra3iga2xecto1casion2eano1dio1este1ferta2icina1ido1la2iva2lada3o1mbreiro4o1nda1pcion2era2inion1racion2bita
+2de2ella2gano3ullo2ixe1so2tra1uteiro3ono3ubro1vella2o pa2ciente2dre2ga2i3saxe3xon2labra3la5so3ma3pebra2n3ca3ico3o
+3talon5sma4era2pa2ra4da4iso4mo3ede4lla4nte3que3te4ido3va5da2sada4xe3cua3o3ta2ta4ca4da3ria5ota2u2vo2xina2zo1e2cado2dazo
+3ra2ga4da2irao3to3xe2lexa3o4ta2menta2na3dente2rda3igo4odo3na3soa2sadelo3ca4ozo3o2ta3o3roleo2za1ica3he3o2edade2ng4a3ta
+4ura2pa2rata2scina3o2to1laca3neta4ta3stico2uma1o2bo3re5za2dre2ema3sia2la3icia4tica3o3vora2mba2nte2rca3que3ta4o2sible
+4cion3ta4e2ta2usada2xa2zo2ñente1rado3ia3to3za2egunta3nsa3sa4ente6za4ion4tamo3zo2ima3sion2oba5ble4lema3ceso3duto3grama
+5eso3mesa3posta3testa3veito3xecto2udente1ulmon3o3so2nta4o2reza2ño que3ima4xa5o3nda4te2ilo ra2baño3ia3o2cha3ismo2dio2ia
+3o3ña2ma2pariga4za2stro2ta3o2za3oable4n1eaccion3lista2canto3eita4nte3ordo3uncho2de2fen3orma2galo4to3reso2ino3xa2lacion
+3ixion3oxo2medio2nda2scate3pecto4osta3to3umo2torno2vista3olta2xente3ion2zo1ia2beira2o2queza2sco2tmo1obot2ca3ha2da3eo
+2lda2sa3tro2ubo3pa1ua2ido3n4a2la sa2ba4do3elo2co2ia3da3n3o2lsa3vaxe2ngue2rdiña2telite1e2ca3cion3ulo2da2gredo3uinte2la
+3o2mana3ente2n3tido2o2ran3ea3pe3ra3vizo2tembro1ilencio3veira2mbolo3ple2natura3tese4oma2stema2tio1oa2briña2fa2gra2ldo3o
+3ta3ucion2mbra2n3a3o2pa2ro3riso3te2speita2to2ño1uba2ceso2icidio2ma tabaco3erna3oa2lla2rde3efa3xeta2xa3ista2za1e2a3tro
+2bra2cido3nica2ima2le4fono2mpada4lo4o2nda3ente3to2oria2rmo3ra2soira4uro3ta2ta2xto1ia2gre2na3ta2ra3o2tulo1oalla2la3emia
+2mada4te2nelada2rmenta3neo3pe3re3ta4ura2uciño3ro1raballo3izon3ma3po3seira4lado3tado4o3xe5dia2eboada3n2ibo3ste6za5ura
+2oco3nco4o3pa1ubo2rba3ista unidade3forme3on3verso2lla1rxencia5te1so1tero vaca2ga3on2lado3ente3o2ntaxe2ra3on2so1ea
+2hiculo2la3eno2nda3ta4o4re2o2ran3ba4o3dade4e4ura3gonza5ña3me3sion2spera1ia3xe2ctoria2da3e4o3ro2la2nganza2ra3tude3xe
+2sado3ible4on3ta2tamina3ima3oria2uva2venda2xia2ña3o1oda2itre2lcan3ta3ume2ntade2o2stede2tacion4nte3o xa2mon2neiro4la
+2rdin1eada2ito2nero3io3te2o3nllo2racion3sei2sto1igante2mnasio2ra3o1oga3o3uete2ia2ve1ugo2izo2lgado3lo2nta5nza2ra3o
+2stiza2ño zapato1ona2rra1ume
+=a1ba3des3mos3n3s1ches1da3s2e3s2o3s1mos1n2do1r2a3des3mos3n3s2des2edes3i3mos3n3s2ia4des4mos4n4s2mos2on1s2e3des3mos3n3s2tes e1des1i1mos1n1s o1u
+abaix3ndon2ond1cab3d2ept2ompañ3rd2redit2tiv2ubill1destr2iant3viñ2mir2oit3pt3r1fast2eit2irm2orr2ront1gard4r3sall2och
+1legr3nt2fombr2iment3vi2le1m2ant3ñ2ol3s1nd2ox2unci1parell4t2elid3rt2oi3st1quel1r2bitr3or2ranx3efri1s2asin2egur3nt2in
+2oci2ubi1t2op2ur1ument2xili1vant2entur2is1xeit2ud bago2il3x2leir2ndex2tall2ñ1eix2rr1obin2t2xe1rind cach2dr2l2mbi3iñ2ns
+3t2p3t4ur2rret2s2us2v1e2lebr2nsur2pill1ham2eir2oi3r1obr2ciñ2id2labor3leit2merci3ich3par4ost4r2ncret3den3fes4irm3sol3t
+4inu3vers4id2oper2pi2ro3t1re3b1ulp2r3v2st debux2cat3im3lar3or4t2it3x2mand3ostr2nt3unci2riv3rub2sex4ñ3pex2tall1ispar2t
+2vorci1o2br2min2ur1ubid2r elimin1mpurr1ncade4ix4nt3ontr2fad3erm2gan2sin2terr3orn3r4ab2vex3i1scap3oit3ud4s2got2per5t3i
+2tal3e3im4r3oup5r3r4el3ud1tiquet1vit1xplor fad2i2l3s3t2n2rt1ech2rr1i2ll3m2n2rm2t2x1um2r gaf2l2rd2st2ñ1obern2lpe1rit1ui
+3nd2st habit ide1gnor1ll1maxin2it2port1ncendi2sult2teres3imid2vent4rn lat2v1e2mbr2ri2v3ant1iber3r2m3it3p2x1oit mago2lv
+2m2nch3d3ex2rch3e2sacr1edr2llor2stur1ilit2r1odel2lest2nt2str1ud2r nad1ecesit2goci2v1ome2t1umer obr2serv1di1ll1r2bit pap
+2r2s3e2trull2xin1ech2dich2l3ex2ns2s3cud2t1ill2nt2s2t1lane1od2rt2us2x1recis3gunt3par3sent4t2iv2ob3test3xect1ul2x qued
+3im4x3nt3rel2it rabi2ch2i1ebent2cord3uper2d2flex2gal3res3ul2in2mat2par2scat3erv3pect4ir3taur3ult2vist2xeit3istr1if1od
+3e2ld2ub2x1u salt3v2ngr2ud1el2mell4nt2nt2par2rr1ilenci2nal1o2b2l3d3t2speit2terr2ñ1u tall2p2rd1eim3t2lefon3l2nt2rm2st
+1imbr2r1ole2m2rn3r3tur1raball3slad3t2iunf us val2r3i1el2nt2s2x1iax2r2sit2xi1o2lt2t xant1e1ir1unt2r zo
+=a1s o1s
+abert2ond2solut3urd2urrid1cabad2id2tiv1diviñ2oit2ult1ere1fastad2eit2rican1gochad1liad2le2t2umn1m2arel4g2ig1nan2gost
+2onim2sios2tig1post1ri2meni1sad3sin2iatic1tad2omic1utonom1vogad1ñ babec2i3x2leir2rat3bar4eir3reir2sic3t1ebed3id2l2nvid
+1onec3it2t1ranc4d3v2ut3x1urr cadel3rad2lad3d3m2ns3t2r3teir2sad3eir3tañ2tiv3olic1eg2los2rt1hair2e2ul1lar3sic2inic
+1olorad2mod3plet6x2ncret3tent4inu3xunt2rd3t3v2t2x2ñecid1ruzad1uart2ban3ert2rt3v2x2ñad d1ad1efunt2ixad2lgad3icad2reit
+2sfeit1iari2stint2t2vers3in1oad2loros2n2urad3tr1ur efectiv1lect1nferm2teir3reg1rrad1scas3rav3ur2pid3os2querd2te3rad5ñ
+1tern2ic1urope1xact2pert2trem fals3t2ment2natic2rt2t1e2ch2it2minin2rmos3r4eir1in2sic2t2x1lorid1ond1ranc2esc2i1urad3ios
+2tur2xitiv gaf2leg2ns2t1ord1rax2eg2ol1uap herdeir1uman incomod2di2imig2mens2segur2tens4rn3im2xenu3ust1ronic1talian
+labreg2rg1ed2nt2xitim1imp2nd2quid2s2xeir1ob2ir2ng2uc2xic maimiñ2l2neir2riñ2siv2xic4m1ecanic2di4c2niñ2sm2xican1inim4str
+2ud1odest2it2lest2n2ren3t2z1ud2nd2sic n1ad2morad1egativ3r2n2rvios2t1octurn2mead2s2utr2v3en2xent obreir3igad2vi1c2upad
+1itav1utr pacific2g2lid2nd2ralel3v2sad2t2xar1ech2g3ad2quen2rdid3fect3igos3petu2sad1int4ad1lan1obriñ2deros2l3ac3itic2rc
+3teir2uc1r2ecios5s3s3t2im4eir3vad2ofund3nt3pi3xim2usian1ublic2r qued2iet3mic3nt ranch2parig3id3os2r2s1en1ic2dicul2quiñ
+1oman2x1ubi2s sabi4d2grad2id2lv2nt1ec3ret2gur2nsat2tim2ver2xt1incer3xel1obriñ2gr2ldad3id3t4eir2nor1uci2iz2xeit tamañ
+2rd1ecnic2it2llad2nr2oric2rceir3re3z2st1i2mid2nt2p3ic1oc2d2l3leit2rt2xic1raseir3xic2emend2ig1urc ultim1nic1rban vaqueir
+1eciñ2ll2ncid2rdug3mell2stid2teran1indeir2olent2uv2v1os xead2melg2neros1ord1unt2st zorr
+=-
+abaixo2ofe2ril2ur1ca2eiro2o3tio1demais2iante1gas2ora1h1i2nda1la2go3uen4res2i2o1modo1ncho2das2tes1pos1qui1restora2re4o
+1semade2i1ta2ras1vante1xiña basta1eisbol2nvidos1oas2h cada2lma3quera3zons2nda2os2rbono3tos2s3e2torce3ro1ecais2do2n2ro
+1humbo1inco3e1obre2idado2migo3o2nnosco3sigo3tigo3vosco2razons3enta2xegas1uartos dabondo2quela2tos1ebaixo2cote2ica2nde
+3tro2s3de3pois2tras2z3aoito4sete1iante2sque1urante ei2s1n2sino2ton3re1rga1s1tica fe1isica1ora1utbol gando1olf1raciñas
+3tis3zas2is hoxe inda2ternet1so lapis1entes2ña1ouza2xica1uns mais2lia2rtes1edicina3o2nos3tres2rcores4urio nada4l1in
+3gures2so1on2s2vas3e4nta1unca oh1itenta3o1nce2de2te1ra2iente1sixeno1u2ro pais2rabens4ugas3ias1erante3o1oida3s2r3en3que
+1ra3ta quen3r2imica3nce3tas3za5bes5is ren1iba santos2ude1e2guido2ica3s2mpre2non3so2quera2senta2te4nta1intoo1o2amente
+2bre tamen3pouco2n1ebras2nis2soiras1ras2ece3s2inta1u vaites1elai4qui2nres3tas1inte1os xamais1o2ves
+=-es
+adeus1ltar2uguer1mor1nterior1r2redor1scensor bar1enestar cadaver2l3or2racter1ircular1olar3or2medor2r2s1rater1uller
+debil1olar2r escolar2tandar familiar1lor1ogar1raxil gas horror inmobil2terior1ogur lar1ecer1imiar1ugar maior2l2r1el
+2nor2s1il1obil2r1uller nuclear pais1olgar2pular1rol rancor1edor2volver sabor2l1ol3por1uor2r tal3ler1emor2rror val3or
+2por1ilar1ulgar
+=is l
+actua1lcoho1ne2ima2ua catedra1entra2rea1olonia1rimina3sta2ue1ultura dixita esencia2pacia2tata fie1orma1unera globa
+habitua1ospita2te idea1gua1lega1mperia1nicia2morta lea2ga1oca materia1enta2ta1inera1ora3ta1usica naciona2tura1ive
+orienta3xina pape2rcia2ste1ena2rsoa1orta1untua2ña racia2dica1ea1ura sexua1ina3dica1ocia teatra2mpora1ota1une vertica
+1ita xera1orna1udicia
+=ca2ba4des4mos4n4s2ches2da4s3e4s3o4s2mos2n3do2r3a4des4mos4n4s3des3edes4i4mos4n4s3ia5des5mos5n5s3mos3on2s3e4des4mos4n4s3tes1o2u que3des3i3mos3n3s
+an1par2li1rrin4s1ta bi1rin1us cas1er1his2o1olo2mpli1riti1u edu1xpli fi impli1ndi lis man2r2s1edi2r1os pes1i1ubli ris sa
+1e to1rabu2o2u verifi
+=a1ba3des3mos3n3s1ches1da3s2e3s2o3s1mos1n2do1r2a3des3mos3n3s2des2edes3i3mos3n3s2ia4des4mos4n4s2mos2on1s2e3des3mos3n3s2tes o1u ue2des2i2mos2n2s
+abrig1cheg2oug1fog1lberg2ug1pag1vog cabalg2rg2stig1eg1heg1olg drog empreg1ncarg2treg2xerg1smag2trag folg2rmig larg1ig
+madrug1ig neg obrig peg1ing seg trag2ig vag1ing xog1ulg
+=a1des1mos1n1s e1de3s1mos1n2do1r2a3des3mos3n3s2des2edes3i3mos3n3s2ia4des4mos4n4s2mos2on1s2e3des3mos3n3s2tes1u ia2des2mos2n2s1ches1da3s2o3s1n o
+ard1tend2rev bat1eb com3bat2nced2rr2s deb2fend ench2tend1scond2tend fed2nd2rv met1ov ocorr1fend pend2rd1rem3tend2oced
+3tex rend2spond suced tem1rem vend2rt
+=a1des1mos1n1s e1n1s ia2des2mos2n2s1ches1da3s2e3s2o3s1mos1n2do1r2a3des3mos3n3s2des2edes3i3mos3n3s2ia4des4mos4n4s2mos2on1se3des3mos3n3s2tes1u o
+aburr1dquir1fund1sist2um1tinx brand compart2nsist4tru decid2fin2stru1irix2vid engad1scud2ix1xist gan2rant inclu2sist
+2vad lat part1ermit1rohib1u recib2quir2sum1ub viv
+=-a1s es
+aquel1utor chines1ondutor2rredor1reador del2us1irector1outor editor1scoces3ritor frances gales holandes ingles1rlandes
+loitador nel orador pescador1intor1rodutor3fesor salvador1enador2ñor traidor vendedor xapones1ogador
+=ce2des2i2mos2n2s za2ba4des4mos4n4s2ches2da4s3e4s3o4s2mos2n3do2r3a4des4mos4n4s3des3edes4i4mos4n4s3ia5des5mos5n5s3mos3on2s3e4des4mos4n4s3tes1o2u
+abra1lcan2mor1mea1utori1van ca1ome dan1espre empe1ndere1sfor for go ma1obili organi re utili ve
+=ce2de4s2mos2n3do2r3a4des4mos4n4s3des3edes4i4mos4n4s3ia5des5mos5n5s3mos3on2s3e4des4mos4n4s3tes2u1ia3des3mos3n3s2ches2da4s3o4s2n za2des2mos2n2s1o
+agrade1men1pare2ete coñe1re empe1sco2que mere obede1fre pa2re1erten recoñe te ven xa
+=-n1s s
+alema1ncia barba capita1ha1idada2rurxia1otia1ristia1urma gardia louza musulma sa1oa va
+=ces z
+actri1rro4a capa1icatri1ru feli2ro lu nari1ene pa rai ve1o xui
+=-a1s s
+avo co don mandarin1edran pailan2span1illaban so testan
+=ede3s1mos1n2de4s3o1r2a3n3s2des2edes3i3mos3n3s2ia4des4mos4n4s2mos1s1ña3des3mos3n3s2en2o ida3s2o3s1veches3mos3n3r4a5des5mos5n5s4des4en5s4mos4on3se5des5mos5n5s4tes2o1ña3des3mos3n3s
 at cont det mant obt ret sost t
-= a 1s e 1s
-elefant 1s 2t mestr 1onx servent xastr 1ef
-= - ha 2s s
-algun cun dalgun nalgun 1ingun 1un un
-= omos 1n 2de 4s 3o 1r 2a 3n 3s 2des 2edes 3i 3mos 3n 3s 2ia 4des 4mos 4n 4s 2mos 1s 2ta 4s 3o 4s 1ña 3des 3mos 3n 3s 2o uxeches 3mos 3n 3r 4a 5des 5mos 5n 5s 4des 4en 5s 4mos 4on 3se 5des 5mos 5n 5s 4tes 2o 1ña 3des 3mos 3n 3s
-ap comp disp imp p 1rop sup
-= on 1s 2ta 4s 3o 4s 1ña 3des 3mos 3n 3s 2ede 5s 3mos 3n 4do 3r 4a 5n 5s 4des 4edes 5i 5mos 5n 5s 4ia 6des 6mos 6n 6s 4mos 2ia 4des 4mos 4n 4s 2o uxeches 3mos 3n 3r 4a 5des 5mos 5n 5s 4des 4en 5s 4mos 4on 3se 5des 5mos 5n 5s 4tes 2o
-ap comp disp imp p 1rop sup
-= e 1de 3s 1mos 1n 2do 1r 2a 3des 3mos 3n 3s 2des 2edes 3i 3mos 3n 3s 2ia 4des 4mos 4n 4s 2mos 2on 1s 2e 3des 3mos 3n 3s 2tes 1u ia 2des 2mos 2n 2s 1ches 1da 3s 2o 3s 1n 1o
-ca 1ho do ra so
-= en 1s 1u 1ña 3des 3mos 3n 3s 2en 2o ida 3s 2e 3s 2o 3s 1mos 1n 2da 4s 3e 4s 3o 4s 1r 2a 3n 3s 2des 2edes 3i 3mos 3n 3s 2ia 4des 4mos 4n 4s 2mos 1ña 3des 3mos 3n 3s 2eches 3mos 3r 4a 5des 5mos 5n 5s 4des 4en 5s 4mos 4on 3se 5des 5mos 5n 5s 4tes
+=a1s e1s
+elefant1s2t mestr1onx servent xastr1ef
+=-ha2s s
+algun cun dalgun nalgun1ingun1un un
+=omos1n2de4s3o1r2a3n3s2des2edes3i3mos3n3s2ia4des4mos4n4s2mos1s2ta4s3o4s1ña3des3mos3n3s2o uxeches3mos3n3r4a5des5mos5n5s4des4en5s4mos4on3se5des5mos5n5s4tes2o1ña3des3mos3n3s
+ap comp disp imp p1rop sup
+=on1s2ta4s3o4s1ña3des3mos3n3s2ede5s3mos3n4do3r4a5n5s4des4edes5i5mos5n5s4ia6des6mos6n6s4mos2ia4des4mos4n4s2o uxeches3mos3n3r4a5des5mos5n5s4des4en5s4mos4on3se5des5mos5n5s4tes2o
+ap comp disp imp p1rop sup
+=e1de3s1mos1n2do1r2a3des3mos3n3s2des2edes3i3mos3n3s2ia4des4mos4n4s2mos2on1s2e3des3mos3n3s2tes1u ia2des2mos2n2s1ches1da3s2o3s1n1o
+ca1ho do ra so
+=en1s1u1ña3des3mos3n3s2en2o ida3s2e3s2o3s1mos1n2da4s3e4s3o4s1r2a3n3s2des2edes3i3mos3n3s2ia4des4mos4n4s2mos1ña3des3mos3n3s2eches3mos3r4a5des5mos5n5s4des4en5s4mos4on3se5des5mos5n5s4tes
 av conv interv prov v
-= edia 4des 4mos 4n 4s 3ches 3da 5s 4e 5s 4o 5s 3mos 3n 4do 3r 4a 5des 5mos 5n 5s 4des 4edes 5i 5mos 5n 5s 4ia 6des 6mos 6n 6s 4mos 4on 3se 5des 5mos 5n 5s 4tes 3u ida 3des 3mos 3n 3s 2e 3n 3s 2o
+=edia4des4mos4n4s3ches3da5s4e5s4o5s3mos3n4do3r4a5des5mos5n5s4des4edes5i5mos5n5s4ia6des6mos6n6s4mos4on3se5des5mos5n5s4tes3u ida3des3mos3n3s2e3n3s2o
 com desp imp m p
-= l s
+=l s
 barri civi hosti suti
-= acede 5s 3mos 3ndo 3r 4des 4en 5s 4mos 2ia 4des 4mos 4n 4s 1ga 3des 3mos 3n 3s 2o 1i 1n 1ra 3n 3s 2edes 3i 3mos 2ia 4des 4mos 4n 4s 1s eita 4s 3o 4s ixeches 3mos 3n 3r 4a 5des 5mos 5n 5s 4des 4en 5s 4mos 4on 3se 5des 5mos 5n 5s 4tes 2o
+=acede5s3mos3ndo3r4des4en5s4mos2ia4des4mos4n4s1ga3des3mos3n3s2o1i1n1ra3n3s2edes3i3mos2ia4des4mos4n4s1s eita4s3o4s ixeches3mos3n3r4a5des5mos5n5s4des4en5s4mos4on3se5des5mos5n5s4tes2o
 af desf f satisf
-= eis il 2es
+=eis il2es
 dific fac portat ut
-= ce 2n 2s 1ia 3des 3mos 3n 3s 2ches 2da 4s 3e 4s 3o 4s 2mos 2n 3do 2r 3a 4des 4mos 4n 4s 3des 3edes 4i 4mos 4n 4s 3ia 5des 5mos 5n 5s 3mos 3on 2se 4des 4mos 4n 4s 3tes 2u za 2des 2mos 2n 2s 1o
+=ce2n2s1ia3des3mos3n3s2ches2da4s3e4s3o4s2mos2n3do2r3a4des4mos4n4s3des3edes4i4mos4n4s3ia5des5mos5n5s3mos3on2se4des4mos4n4s3tes2u za2des2mos2n2s1o
 condu produ redu tradu
-= a 1des 1mos 1n 1s e 1de 3s 1ita 4s 3o 4s 1mos 1n 2do 1r 2a 3des 3mos 3n 3s 2des 2edes 3i 3mos 3n 3s 2ia 4des 4mos 4n 4s 2mos 2on 1s 2e 3des 3mos 3n 3s 2tes 1u ia 2des 2mos 2n 2s 1ches 1da 3s 2o 3s 1n o
+=a1des1mos1n1s e1de3s1ita4s3o4s1mos1n2do1r2a3des3mos3n3s2des2edes3i3mos3n3s2ia4des4mos4n4s2mos2on1s2e3des3mos3n3s2tes1u ia2des2mos2n2s1ches1da3s2o3s1n o
 coll escoll recoll toll
-= e 1de 3s 1mos 1n 2do 1r 2a 3n 3s 2des 2edes 3i 3mos 3n 3s 2ia 4des 4mos 4n 4s 2mos 1s 1xa 3des 3mos 3n 3s 2o ia 2des 2mos 2n 2s 1ches 1mos 1n 1r 2a 3des 3mos 3n 3s 2des 2en 3s 2mos 2on 1se 3des 3mos 3n 3s 2ta 4s 3es 3o 4s 1u
+=e1de3s1mos1n2do1r2a3n3s2des2edes3i3mos3n3s2ia4des4mos4n4s2mos1s1xa3des3mos3n3s2o ia2des2mos2n2s1ches1mos1n1r2a3des3mos3n3s2des2en3s2mos2on1se3des3mos3n3s2ta4s3es3o4s1u
 entrev prev v
-= nda 3des 3mos 3n 3s 2e 3de 5s 3mos 3n 4do 3r 4a 5des 5mos 5n 5s 4des 4edes 5i 5mos 5n 5s 4ia 6des 6mos 6n 6s 4mos 4on 3s 4e 5des 5mos 5n 5s 4tes 3u 2ia 4des 4mos 4n 4s 3ches 3da 5s 4o 5s 3n 2o sa 2s 1o 2s
-ace 1pre pre
-= egue 4n 4s 3ia 5des 5mos 5n 5s 4ches 4da 6s 5e 6s 5o 6s 4mos 4n 5do 4r 5a 6des 6mos 6n 6s 5des 5edes 6i 6mos 6n 6s 5ia 7des 7mos 7n 7s 5mos 5on 4se 6des 6mos 6n 6s 5tes 4u iga 3des 3mos 3n 3s 2o 2ue
+=nda3des3mos3n3s2e3de5s3mos3n4do3r4a5des5mos5n5s4des4edes5i5mos5n5s4ia6des6mos6n6s4mos4on3s4e5des5mos5n5s4tes3u2ia4des4mos4n4s3ches3da5s4o5s3n2o sa2s1o2s
+ace1pre pre
+=egue4n4s3ia5des5mos5n5s4ches4da6s5e6s5o6s4mos4n5do4r5a6des6mos6n6s5des5edes6i6mos6n6s5ia7des7mos7n7s5mos5on4se6des6mos6n6s5tes4u iga3des3mos3n3s2o2ue
 cons pers s
-= - s 1a 2s
+=-s1a2s
 alcalde conde duque
-= ole 3n 3s ula 3des 3mos 3n 3s 2e 2ia 4des 4mos 4n 4s 3ches 3da 5s 4e 5s 4o 5s 3mos 3n 4do 3r 4a 5des 5mos 5n 5s 4des 4edes 5i 5mos 5n 5s 4ia 6des 6mos 6n 6s 4mos 4on 3se 5des 5mos 5n 5s 4tes 3u 2o
+=ole3n3s ula3des3mos3n3s2e2ia4des4mos4n4s3ches3da5s4e5s4o5s3mos3n4do3r4a5des5mos5n5s4des4edes5i5mos5n5s4ia6des6mos6n6s4mos4on3se5des5mos5n5s4tes3u2o
 b m p
-= eria 4des 4mos 4n 4s 3ches 3da 5s 4e 5s 4o 5s 3mos 3n 4do 3r 4a 5des 5mos 5n 5s 4des 4edes 5i 5mos 5n 5s 4ia 6des 6mos 6n 6s 4mos 4on 3se 5des 5mos 5n 5s 4tes 3u ira 3des 3mos 3n 3s 2e 3n 3s 2o
+=eria4des4mos4n4s3ches3da5s4e5s4o5s3mos3n4do3r4a5des5mos5n5s4des4edes5i5mos5n5s4ia6des6mos6n6s4mos4on3se5des5mos5n5s4tes3u ira3des3mos3n3s2e3n3s2o
 pref ref sux
-= as os
-- amb
-= is l 1a 2s
+=as os
+-amb
+=is l1a2s
 corone españo
-= a 1s isa 3s
-poet 1rofet
-= e 1a 2des 2mos 2n 2s 1de 3s 1mos 1n 2do 1o 1r 2a 3des 3mos 3n 3s 2des 2edes 3i 3mos 3n 3s 2ia 4des 4mos 4n 4s 2mos 2on 1s 2e 3des 3mos 3n 3s 2tes 1u ia 2des 2mos 2n 2s 1ches 1da 3s 2o 3s 1n
+=a1s isa3s
+poet1rofet
+=e1a2des2mos2n2s1de3s1mos1n2do1o1r2a3des3mos3n3s2des2edes3i3mos3n3s2ia4des4mos4n4s2mos2on1s2e3des3mos3n3s2tes1u ia2des2mos2n2s1ches1da3s2o3s1n
 cr l
-= ente 4n 4s 3ia 5des 5mos 5n 5s 4ches 4da 6s 5e 6s 5o 6s 4mos 4n 5do 4r 5a 6des 6mos 6n 6s 5des 5edes 6i 6mos 6n 6s 5ia 7des 7mos 7n 7s 5mos 5on 4se 6des 6mos 6n 6s 5tes 4u inta 4des 4mos 4n 4s 3e 3o
+=ente4n4s3ia5des5mos5n5s4ches4da6s5e6s5o6s4mos4n5do4r5a6des6mos6n6s5des5edes6i6mos6n6s5ia7des7mos7n7s5mos5on4se6des6mos6n6s5tes4u inta4des4mos4n4s3e3o
 m pres
-= - a 1des 1mos 1n 1s ches da 2s 1e 2s 1o 2s mos n 1do o r 1a 2des 2mos 2n 2s 1des 1edes 2i 2mos 2n 2s 1ia 3des 3mos 3n 3s 1mos 1on s 1e 2des 2mos 2n 2s 1tes u
+=-a1des1mos1n1s ches da2s1e2s1o2s mos n1do o r1a2des2mos2n2s1des1edes2i2mos2n2s1ia3des3mos3n3s1mos1on s1e2des2mos2n2s1tes u
 ri sorri
-= oberta 6s 5o 6s 2re 4n 4s ubra 4des 4mos 4n 4s 3e 3ia 5des 5mos 5n 5s 4ches 4de 6s 4mos 4n 5do 4r 5a 6des 6mos 6n 6s 5des 5edes 6i 6mos 6n 6s 5ia 7des 7mos 7n 7s 5mos 5on 4se 6des 6mos 6n 6s 5tes 4u 3o
+=oberta6s5o6s2re4n4s ubra4des4mos4n4s3e3ia5des5mos5n5s4ches4de6s4mos4n5do4r5a6des6mos6n6s5des5edes6i6mos6n6s5ia7des7mos7n7s5mos5on4se6des6mos6n6s5tes4u3o
 c desc
-= ba 2des 2mos 2n 2s 1e 2n 2s 1ia 3des 3mos 3n 3s 2ches 2de 4s 2mos 2n 3do 2r 3a 4des 4mos 4n 4s 3des 3edes 4i 4mos 4n 4s 3ia 5des 5mos 5n 5s 3mos 3on 2se 4des 4mos 4n 4s 3tes 2u 1o ta 2s 1o 2s
+=ba2des2mos2n2s1e2n2s1ia3des3mos3n3s2ches2de4s2mos2n3do2r3a4des4mos4n4s3des3edes4i4mos4n4s3ia5des5mos5n5s3mos3on2se4des4mos4n4s3tes2u1o ta2s1o2s
 descri escri
-= eu 2s ua 2s
+=eu2s ua2s
 s t
-= a 1ba 3des 6vos 3me 4onos 5s 3n 4se 3s 4e 4te 1ches 5te 1da 3s 2e 3s 4vos 3vos 2o 3s 1monos 3s 1n 2do 4se 2se 1r 2a 3des 6vos 3me 4onos 5s 3n 4se 3s 4e 4te 2des 5vos 2edes 6vos 3i 4me 3monos 5s 3n 4se 3s 4te 2ia 4des 4me 5onos 6s 4n 5se 4s 5e 5te 2me 3onos 4s 2on 4se 2se 1s 2e 3des 3mos 3n 3s 2te 4s 5vos 1te e 1des 1i 2me 1monos 3s 1n 2se 1s 2e o 1me 1u 2se
+=a1ba3des6vos3me4onos5s3n4se3s4e4te1ches5te1da3s2e3s4vos3vos2o3s1monos3s1n2do4se2se1r2a3des6vos3me4onos5s3n4se3s4e4te2des5vos2edes6vos3i4me3monos5s3n4se3s4te2ia4des4me5onos6s4n5se4s5e5te2me3onos4s2on4se2se1s2e3des3mos3n3s2te4s5vos1te e1des1i2me1monos3s1n2se1s2e o1me1u2se
 expres lament
-= estia 5des 5mos 5n 5s 4ches 4da 6s 5e 6s 5o 6s 4mos 4n 5do 4r 5a 6des 6mos 6n 6s 5des 5edes 6i 6mos 6n 6s 5ia 7des 7mos 7n 7s 5mos 5on 4se 6des 6mos 6n 6s 5tes 4u ista 4des 4mos 4n 4s 3e 4n 4s 3o
+=estia5des5mos5n5s4ches4da6s5e6s5o6s4mos4n5do4r5a6des6mos6n6s5des5edes6i6mos6n6s5ia7des7mos7n7s5mos5on4se6des6mos6n6s5tes4u ista4des4mos4n4s3e4n4s3o
 rev v
-= ome 3n 3s uma 3des 3mos 3n 3s 2e 2ia 4des 4mos 4n 4s 3ches 3da 5s 4e 5s 4o 5s 3mos 3n 4do 3r 4a 5des 5mos 5n 5s 4des 4edes 5i 5mos 5n 5s 4ia 6des 6mos 6n 6s 4mos 4on 3se 5des 5mos 5n 5s 4tes 3u 2o
+=ome3n3s uma3des3mos3n3s2e2ia4des4mos4n4s3ches3da5s4e5s4o5s3mos3n4do3r4a5des5mos5n5s4des4edes5i5mos5n5s4ia6des6mos6n6s4mos4on3se5des5mos5n5s4tes3u2o
 cons s
-= a 1s n 1s
+=a1s n1s
 leo patro
-= - o 1s s
+=-o1s s
 cha ma
-= etia 4des 4mos 4n 4s 3ches 3da 5s 4e 5s 4o 5s 3mos 3n 4do 3r 4a 5des 5mos 5n 5s 4des 4edes 5i 5mos 5n 5s 4ia 6des 6mos 6n 6s 4mos 4on 3se 5des 5mos 5n 5s 4tes 3u ita 3des 3mos 3n 3s 2e 3n 3s 2o
+=etia4des4mos4n4s3ches3da5s4e5s4o5s3mos3n4do3r4a5des5mos5n5s4des4edes5i5mos5n5s4ia6des6mos6n6s4mos4on3se5des5mos5n5s4tes3u ita3des3mos3n3s2e3n3s2o
 comp rep
-= orde 4n 4s urda 4des 4mos 4n 4s 3e 3ia 5des 5mos 5n 5s 4ches 4da 6s 5e 6s 5o 6s 4mos 4n 5do 4r 5a 6des 6mos 6n 6s 5des 5edes 6i 6mos 6n 6s 5ia 7des 7mos 7n 7s 5mos 5on 4se 6des 6mos 6n 6s 5tes 4u 3o
-- x
-= - outros
+=orde4n4s urda4des4mos4n4s3e3ia5des5mos5n5s4ches4da6s5e6s5o6s4mos4n5do4r5a6des6mos6n6s5des5edes6i6mos6n6s5ia7des7mos7n7s5mos5on4se6des6mos6n6s5tes4u3o
+-x
+=-outros
 nos vos
-= - outras
+=-outras
 nos vos
-= a 1ba 3des 3mos 3n 3s 1de 3s 2o 1mos 1n 2do 1r 2a 3n 3s 2des 2edes 3i 3mos 3n 3s 2ia 4des 4mos 4n 4s 2mos 1s ea 2des 2mos 2n 2s iveches 3mos 3n 3r 4a 5des 5mos 5n 5s 4des 4en 5s 4mos 4on 3se 5des 5mos 5n 5s 4tes 2o ou
-est
-= a 1ba 3des 3mos 3n 3s 1da 3s 2e 3s 2o 3s 1mos 1n 2do 1r 2a 3n 3s 2des 2edes 3i 3mos 3n 3s 2ia 4des 4mos 4n 4s 2mos 1s ea 2des 2mos 2n 2s 1ches 1i 1mos 1r 2a 3des 3mos 3n 3s 2des 2en 3s 2mos 2on 1se 3des 3mos 3n 3s 2tes 1u ou
-d
-= el lle
--
-= or 2es rices 2z
-act
-= foi 2mos 2r 3a 4des 4mos 4n 4s 3des 3en 4s 3mos 3on 2se 4des 4mos 4n 4s 3tes 1uches 2n ia 2des 2mos 2n 2s 1da 3s 2e 3s 2o 3s 1mos 1ndo 1r 2a 3n 3s 2des 2edes 3i 3mos 3n 3s 2ia 4des 4mos 4n 4s 2mos vai 3a 4des 4mos 4n 4s 2mos 2n 2s 1ou
--
-= a o
-tant
-= a 1s s
-bo
-= esa 3s 2e 3s iso
--
-= e i 1s
-s
-= che te 1i
--
-= eu me
--
-= era 3des 3mos 3n 3s 1s foi 2mos 2r 3a 4des 4mos 4n 4s 3des 3en 4s 3mos 3on 2se 4des 4mos 4n 4s 3tes 1uches 2n se 2de 2ndo 2r 3a 4n 4s 3des 3edes 4i 4mos 4n 4s 3ia 5des 5mos 5n 5s 3mos 2xa 4des 4mos 4n 4s 1ida 4s 3o 4s 1odes 2mos 2n
--
-= abe 3de 5s 3mos 3n 4do 3r 4a 5n 5s 4des 4edes 5i 5mos 5n 5s 4ia 6des 6mos 6n 6s 4mos 3s 2ia 4des 4mos 4n 4s 3da 5s 4o 5s 1iba 4des 4mos 4n 4s ei oubeches 4mos 4n 4r 5a 6des 6mos 6n 6s 5des 5en 6s 5mos 5on 4se 6des 6mos 6n 6s 5tes 3o
-s
-= ela lle
--
-= eles lles os
--
-= as elas lles
--
-= ve 2n 2s 1ia 3des 3mos 3n 3s 2ches 2da 4s 3e 4s 3o 4s 2mos 2n 3do 2r 3a 4des 4mos 4n 4s 3des 3edes 4i 4mos 4n 4s 3ia 5des 5mos 5n 5s 3mos 3on 2se 4des 4mos 4n 4s 3tes 2u za 2des 2mos 2n 2s 1o
-ou
-= eira 4des 4mos 4n 4s 1re 3de 5s 3mos 3n 4do 3r 4a 5n 5s 4des 4edes 5i 5mos 5n 5s 4ia 6des 6mos 6n 6s 4mos 3s 2ia 4des 4mos 4n 4s 3da 5s 4o 5s 2o ixeches 3mos 3n 3r 4a 5des 5mos 5n 5s 4des 4en 5s 4mos 4on 3se 5des 5mos 5n 5s 4tes 2o
-qu
-= a o 1s
-segund
-= ecta 4s 3o 4s ixa 3des 3mos 3n 3s 2e 3n 3s 2ia 4des 4mos 4n 4s 3ches 3da 5s 4e 5s 4o 5s 3mos 3n 4do 3r 4a 5des 5mos 5n 5s 4des 4edes 5i 5mos 5n 5s 4ia 6des 6mos 6n 6s 4mos 4on 3se 5des 5mos 5n 5s 4tes 3u 2o
-el
-= ente 4n 5se 4s 5e 5te 3ia 5des 8vos 5me 6onos 7s 5n 6se 5s 6e 6te 4ches 8te 4da 6s 5e 6s 7vos 6vos 5o 6s 4monos 6s 4n 5do 7se 5me 4r 5a 6des 9vos 6me 7onos 8s 6n 7se 6s 7e 7te 5des 8vos 5edes 9vos 6i 7me 6monos 8s 6n 7se 6s 7te 5ia 7des 9svos 7me 8onos 9s 7n 8se 7s 8e 8te 5me 6onos 7s 5on 7se 5se 4se 6des 6mos 6n 6s 5tes 8vos 4u 5se inta 4des 4monos 6s 4n 5se 4s 5e 3e 4te 3o 4me
-s
-= ata 3ba 5des 5mos 5n 5s 3ches 3da 5s 4e 5s 4o 5s 3mos 3n 4do 3r 4a 5des 5mos 5n 5s 4des 4edes 5i 5mos 5n 5s 4ia 6des 6mos 6n 6s 4mos 4on 3s 4e 5des 5mos 5n 5s 4tes 2e 3des 3i 3mos 3n 3s 2o 3u orta 4s 3o 4s
-m
-= is l 1es
-azu
-= i u
-le
-= esta 4s 3e 4s isto
--
-= eu 2s iña 3s
-m
-= a 1bedes 3mos 3ndo 3r 4a 5n 5s 4des 4edes 5i 5mos 5n 5s 4ia 6des 6mos 6n 6s 4mos 2ia 4des 4mos 4n 4s 3da 5s 4o 5s 1i 1n 1s 1xa 3des 3mos 3n 3s ei oubeches 4mos 4n 4r 5a 6des 6mos 6n 6s 5des 5en 6s 5mos 5on 4se 6des 6mos 6n 6s 5tes 3o
-h
-= ca 2ba 4des 4mos 4n 4s 2ches 2de 4s 3o 2mos 2n 3do 2r 3a 4des 4mos 4n 4s 3des 3edes 4i 4mos 4n 4s 3ia 5des 5mos 5n 5s 3mos 3on 2s 3e 4des 4mos 4n 4s 3tes 1o 2u que 3des 3i 3mos 3n 3s
-pe
-= erta 4s 3o 4s ra 2des 2mos 2n 2s 1e 2n 2s 1ia 3des 3mos 3n 3s 2ches 2de 4s 2mos 2n 3do 2r 3a 4des 4mos 4n 4s 3des 3edes 4i 4mos 4n 4s 3ia 5des 5mos 5n 5s 3mos 3on 2se 4des 4mos 4n 4s 3tes 2u 1o
-ab
-= en 1s ia 2des 2mos 2n 2s 1ches 1da 3s 2e 3s 2o 3s 1mos 1n 2do 1o 1r 2a 3des 3mos 3n 3s 2des 2edes 3i 3mos 3n 3s 2ia 4des 4mos 4n 4s 2mos 2on 1se 3des 3mos 3n 3s 2tes 1u
-o
-= ae 2de 4s 2mos 2n 3do 2r 3a 4n 4s 3des 3edes 4i 4mos 4n 4s 3ia 5des 5mos 5n 5s 3mos 2s 1ia 3des 3mos 3n 3s 2da 4s 3o 4s 2o ouxeches 4mos 4n 4r 5a 6des 6mos 6n 6s 5des 5en 6s 5mos 5on 4se 6des 6mos 6n 6s 5tes 3o
-tr
-= erve 4n 4s 3ia 5des 5mos 5n 5s 4ches 4da 6s 5e 6s 5o 6s 4mos 4n 5do 4r 5a 6des 6mos 6n 6s 5des 5edes 6i 6mos 6n 6s 5ia 7des 7mos 7n 7s 5mos 5on 4se 6des 6mos 6n 6s 5tes 4u irva 4des 4mos 4n 4s 3e 3o
-s
-= ce 2de 4s 2mos 2n 3do 2r 3a 4des 4mos 4n 4s 3des 3edes 4i 4mos 4n 4s 3ia 5des 5mos 5n 5s 3mos 3on 2s 3e 4des 4mos 4n 4s 3tes 2u 1ia 3des 3mos 3n 3s 2ches 2da 4s 3o 4s 2n da 2s 1o 2s za 2des 2mos 2n 2s 1o
-na
-= ode 3de 5s 3mos 3n 4do 3r 4a 5n 5s 4des 4edes 5i 5mos 5n 5s 4ia 6des 6mos 6n 6s 4mos 3s 2ia 4des 4mos 4n 4s 3da 5s 4o 5s 2o 1ida 4des 4mos 4n 4s uideches 4mos 4n 4r 5a 6des 6mos 6n 6s 5des 5en 6s 5mos 5on 4se 6des 6mos 6n 6s 5tes 3o
-p
-= ces z 1a 2s
-rapa
-= o 1s s
-a
-= a 1ba 3des 3mos 3n 3s 1ches 1da 3s 2e 3s 2o 3s 1mos 1n 2do 1r 2a 3des 3mos 3n 3s 2edes 3i 3mos 3n 3s 2ia 4des 4mos 4n 4s 2mos 2on 1s 2e 3des 3mos 3n 3s 2tes e 1des 1i 1mos 1n 1s o 1u
-bast
-= ofre 4n 4s ufra 4des 4mos 4n 4s 3e 3ia 5des 5mos 5n 5s 4ches 4da 6s 5e 6s 5o 6s 4mos 4n 5do 4r 5a 6des 6mos 6n 6s 5des 5edes 6i 6mos 6n 6s 5ia 7des 7mos 7n 7s 5mos 5on 4se 6des 6mos 6n 6s 5tes 4u 3o
-s
-= mpa 3des 3mos 3n 3s 2e 3de 5s 3mos 3n 4do 3r 4a 5des 5mos 5n 5s 4des 4edes 5i 5mos 5n 5s 4ia 6des 6mos 6n 6s 4mos 4on 3s 4e 5des 5mos 5n 5s 4tes 3u 2ia 4des 4mos 4n 4s 3ches 3da 5s 4o 5s 3n 2o ta 2s 1o 2s
-ro
-= obe 3n 3s uba 3des 3mos 3n 3s 2e 2ia 4des 4mos 4n 4s 3ches 3da 5s 4e 5s 4o 5s 3mos 3n 4do 3r 4a 5des 5mos 5n 5s 4des 4edes 5i 5mos 5n 5s 4ia 6des 6mos 6n 6s 4mos 4on 3se 5des 5mos 5n 5s 4tes 3u 2o
-s
-= ta 2s 1o 2s va 2des 2mos 2n 2s 1e 2de 4s 2mos 2n 3do 2r 3a 4des 4mos 4n 4s 3des 3edes 4i 4mos 4n 4s 3ia 5des 5mos 5n 5s 3mos 3on 2s 3e 4des 4mos 4n 4s 3tes 2u 1ia 3des 3mos 3n 3s 2ches 2da 4s 3o 4s 2n 1o
-vol
-= el 2a 3s 2es ilo
-aqu
-= e 1de 3s 1mos 1n 2do 1r 2a 3des 3mos 3n 3s 2des 2edes 3i 3mos 3n 3s 2ia 4des 4mos 4n 4s 2mos 2on 1s 2e 3des 3mos 3n 3s 2tes 1u ia 2des 2mos 2n 2s 1ches 1da 3s 2o 3s 1n la 2des 2mos 2n 2s 1o
-val
-= ra 2des 2mos 2n 2s 1e 2de 4s 2mos 2n 3do 2r 3a 4des 4mos 4n 4s 3des 3edes 4i 4mos 4n 4s 3ia 5des 5mos 5n 5s 3mos 3on 2s 3e 4des 4mos 4n 4s 3tes 2u 1ia 3des 3mos 3n 3s 2ches 2n 1o ta 2s 1o 2s
-mor
-= a 1ba 3des 3mos 3n 3s 1ches 1da 3s 2e 3s 2o 3s 1mos 1n 2do 1r 2a 3des 3mos 3n 3s 2des 2edes 3i 3mos 3n 3s 2ia 4des 4mos 4n 4s 2mos 2on 1s 2e 3des 3mos 3n 3s 2tes o 1s 1u ue 2des 2i 2mos 2n 2s
-pag
-= aiña 4s ei 2s 3es
-r
-= ira 3des 3mos 3n 3s 2o re 2n 2s 1ia 3des 3mos 3n 3s 2ches 2da 4s 3e 4s 3o 4s 2mos 2n 3do 2r 3a 4des 4mos 4n 4s 3des 3edes 4i 4mos 4n 4s 3ia 5des 5mos 5n 5s 3mos 3on 2se 4des 4mos 4n 4s 3tes 2u
-pa
-= nora 4s xenro 5s
--
-= a 1s oa 2s 1n 2s
-ladr
-= a 1des 1mos 1n 1s o ue 2n 2s 1ia 3des 3mos 3n 3s 2ches 2da 4s 3e 4s 3o 4s 2mos 2n 3do 2r 3a 4des 4mos 4n 4s 3des 3edes 4i 4mos 4n 4s 3ia 5des 5mos 5n 5s 3mos 3on 2se 4des 4mos 4n 4s 3tes 2u
-disting
-= onde 4n 4s unda 4des 4mos 4n 4s 3e 4n 4s 3ia 5des 5mos 5n 5s 4ches 4da 6s 5e 6s 5o 6s 4mos 4n 5do 4r 5a 6des 6mos 6n 6s 5des 5edes 6i 6mos 6n 6s 5ia 7des 7mos 7n 7s 5mos 5on 4se 6des 6mos 6n 6s 5tes 4u 3o
-f
-= ertia 5des 5mos 5n 5s 4ches 4da 6s 5e 6s 5o 6s 4mos 4n 5do 4r 5a 6des 6mos 6n 6s 5des 5edes 6i 6mos 6n 6s 5ia 7des 7mos 7n 7s 5mos 5on 4se 6des 6mos 6n 6s 5tes 4u irta 4des 4mos 4n 4s 3e 4n 4s 3o
-div
-= e 1s ina 3s
-hero
-= ospe 4n 4s uspa 4des 4mos 4n 4s 3e 3ia 5des 5mos 5n 5s 4ches 4da 6s 5e 6s 5o 6s 4mos 4n 5do 4r 5a 6des 6mos 6n 6s 5des 5edes 6i 6mos 6n 6s 5ia 7des 7mos 7n 7s 5mos 5on 4se 6des 6mos 6n 6s 5tes 4u 3o
-c
-= oe 2de 4s 2mos 2n 3do 2r 3a 4des 4mos 4n 4s 3des 3edes 4i 4mos 4n 4s 3ia 5des 5mos 5n 5s 3mos 3on 2s 3e 4des 4mos 4n 4s 3tes 2u 1ia 3des 3mos 3n 3s 2ches 2da 4s 3o 4s 2n 2o uda 3s 2o 3s
-m
-= ce 2n 3do 2r 3a 4n 3en 3ia 5n 3on 2se 4n 2u 1ia 3n 2da 4s 3o 4s za 2n
-aconte
-= ous uas
-d
-= cabalo 6s egua 4s
--
-= algun dalgunha 8s 6s
--
-= alguns dalgunha 8s 6s
--
-= - cia 3des 3mos 3n 3s 2de 4s 2mos 2ndo 2r 3des 3en 4s 3mos ga 2des 2mos 2n 2s 1o n ra 2n 2s 1edes 2i 2mos 1ia 3des 3mos 3n 3s s ta 2s 1o 2s xeches 2mos 2n 2r 3a 4des 4mos 4n 4s 3des 3en 4s 3mos 3on 2se 4des 4mos 4n 4s 3tes 1o
-di
-= ace 3de 5s 3mos 3n 4do 3r 4a 5n 5s 4des 4edes 5i 5mos 5n 5s 4ia 6des 6mos 6n 6s 4mos 3s 2ia 4des 4mos 4n 4s 3da 5s 4o 5s 1za 3des 3mos 3n 3s 2o ougo 3ueches 5mos 5n 5r 6a 7des 7mos 7n 7s 6des 6en 7s 6mos 6on 5se 7des 7mos 7n 7s 6tes
-pr
-= a e 1ndo 1r 2a 2ia 1se 1u ia 1do
-chov
-= orme 4n 4s urma 4des 4mos 4n 4s 3e 3ia 5des 5mos 5n 5s 4ches 4da 6s 5e 6s 5o 6s 4mos 4n 5do 4r 5a 6des 6mos 6n 6s 5des 5edes 6i 6mos 6n 6s 5ia 7des 7mos 7n 7s 5mos 5on 4se 6des 6mos 6n 6s 5tes 4u 3o
-d
-= e 1n 1s ia 2des 2mos 2n 2s 1ches 1da 3s 2e 3s 2o 3s 1mos 1n 2do 1o 1r 2a 3des 3mos 3n 3s 2des 2edes 3i 3mos 3n 3s 2ia 4des 4mos 4n 4s 2mos 2on 1se 3des 3mos 3n 3s 2tes 1u
-sa
-= oxe 3n 3s uxa 3des 3mos 3n 3s 2e 2ia 4des 4mos 4n 4s 3ches 3da 5s 4e 5s 4o 5s 3mos 3n 4do 3r 4a 5des 5mos 5n 5s 4des 4edes 5i 5mos 5n 5s 4ia 6des 6mos 6n 6s 4mos 4on 3se 5des 5mos 5n 5s 4tes 3u 2o
-f
-= - n 1s o 1s s
-irma
-= a 1ba 3des 3mos 3n 3s 1ches 1da 3s 2e 3s 2o 3s 1mos 1n 2do 1r 2a 3des 3mos 3n 3s 2des 2edes 3i 3mos 3n 3s 2ia 4des 4mos 4n 4s 2mos 2on 1s 2e 3des 3mos 3n 3s 2tes e 1des 1i 1mos 1n 1s ou
-co
-= a 1des 1mos 1n 1s o ue 2de 4s 2ita 5s 4o 5s 2mos 2n 3do 2r 3a 4des 4mos 4n 4s 3des 3edes 4i 4mos 4n 4s 3ia 5des 5mos 5n 5s 3mos 3on 2s 3e 4des 4mos 4n 4s 3tes 2u 1ia 3des 3mos 3n 3s 2ches 2da 4s 3o 4s 2n
-erg
-= - na 2s s
-heroi
-= a 1des 1mos 1n 1s e 1de 3s 1mos 1n 2do 1r 2a 3des 3mos 3n 3s 2des 2edes 3i 3mos 3n 3s 2ia 4des 4mos 4n 4s 2mos 2on 1s 2e 3des 3mos 3n 3s 2tes 1u 1xa 3des 3mos 3n 3s 2o ia 2des 2mos 2n 2s 1ches 1da 3s 2o 3s 1mos 1n 1r 2a 3des 3mos 3n 3s 2des 2en 3s 2mos 2on 1se 3des 3mos 3n 3s 2ta 4s 3es 3o 4s 1u o
-rev
-= ere 3n 3s 2ia 4des 4mos 4n 4s 3ches 3da 5s 4e 5s 4o 5s 3mos 3n 4do 3r 4a 5des 5mos 5n 5s 4des 4edes 5i 5mos 5n 5s 4ia 6des 6mos 6n 6s 4mos 4on 3se 5des 5mos 5n 5s 4tes 3u ira 3des 3mos 3n 3s 2e 2o
-f
-= ompre 5n umpra 5des 5mos 5n 5s 4e 5n 5s 4ia 6des 6mos 6n 6s 5ches 5da 7s 6e 7s 6o 7s 5mos 5n 6do 5r 6a 7des 7mos 7n 7s 6des 6edes 7i 7mos 7n 7s 6ia 8des 8mos 8n 8s 6mos 6on 5se 7des 7mos 7n 7s 6tes 5u 4o
-c
-= - ce 2n 2s 1ia 3des 3mos 3n 3s 2ches 2da 4s 3e 4s 3o 4s 2mos 2n 3do 2r 3a 4des 4mos 4n 4s 3des 3edes 4i 4mos 4n 4s 3ia 5des 5mos 5n 5s 3mos 3on 2se 4des 4mos 4n 4s 3tes 2u ga 2des 2mos 2n 2s 1o n ra 2n 2s 1edes 2i 2mos 1ia 3des 3mos 3n 3s s ta 2s 1o 2s xeches 2mos 2n 2r 3a 4des 4mos 4n 4s 3des 3en 4s 3mos 3on 2se 4des 4mos 4n 4s 3tes 1o za 2des 2mos 2n 2s 1o
-bendi
-= espia 5des 5mos 5n 5s 4ches 4da 6s 5e 6s 5o 6s 4mos 4n 5do 4r 5a 6des 6mos 6n 6s 5des 5edes 6i 6mos 6n 6s 5ia 7des 7mos 7n 7s 5mos 5on 4se 6des 6mos 6n 6s 5tes 4u ispa 4des 4mos 4n 4s 3e 4n 4s 3o
--
-= a 1n e 1n ia 2n 1da 3s 2o 3s 1ndo 1r 2a 3n 2en 2ia 4n 2on 1se 3n 1u
-chor
-= eu 2s ia 2s
-xud
-= madrinha 8s padriño 7s
--
-= mha 3s n 1s
-u
-= esa 3s 2o 3s ua 2des 2mos 2n 2s 1e 2n 2s 1ia 3des 3mos 3n 3s 2ches 2da 4s 3e 4s 3o 4s 2mos 2n 3do 2r 3a 4des 4mos 4n 4s 3des 3edes 4i 4mos 4n 4s 3ia 5des 5mos 5n 5s 3mos 3on 2se 4des 4mos 4n 4s 3tes 2u 1o
-pos
+==
+-=el lle
+-=foi2mos2r3a4des4mos4n4s3des3en4s3mos3on2se4des4mos4n4s3tes1uches2n ia2des2mos2n2s1da3s2e3s2o3s1mos1ndo1r2a3n3s2des2edes3i3mos3n3s2ia4des4mos4n4s2mos vai3a4des4mos4n4s2mos2n2s1ou
+-=esa3s2e3s iso
+-=che te1i
+-=eu me
+-=era3des3mos3n3s1s foi2mos2r3a4des4mos4n4s3des3en4s3mos3on2se4des4mos4n4s3tes1uches2n se2de2ndo2r3a4n4s3des3edes4i4mos4n4s3ia5des5mos5n5s3mos2xa4des4mos4n4s1ida4s3o4s1odes2mos2n
+-=ela lle
+-=eles lles os
+-=as elas lles
+-=esta4s3e4s isto
+-=nora4s xenro5s
+-=cabalo6s egua4s
+-=algun dalgunha8s6s
+-=alguns dalgunha8s6s
+-=espia5des5mos5n5s4ches4da6s5e6s5o6s4mos4n5do4r5a6des6mos6n6s5des5edes6i6mos6n6s5ia7des7mos7n7s5mos5on4se6des6mos6n6s5tes4u ispa4des4mos4n4s3e4n4s3o
+-=madrinha8s padriño7s
+a=o1s s
+1b=erta4s3o4s ra2des2mos2n2s1e2n2s1ia3des3mos3n3s2ches2de4s2mos2n3do2r3a4des4mos4n4s3des3edes4i4mos4n4s3ia5des5mos5n5s3mos3on2se4des4mos4n4s3tes2u1o
+1conte=ce2n3do2r3a4n3en3ia5n3on2se4n2u1ia3n2da4s3o4s za2n
+2t=or2es rices2z
+1qu=el2a3s2es ilo
+1zu=is l1es
+bast=a1ba3des3mos3n3s1ches1da3s2e3s2o3s1mos1n2do1r2a3des3mos3n3s2edes3i3mos3n3s2ia4des4mos4n4s2mos2on1s2e3des3mos3n3s2tes e1des1i1mos1n1s o1u
+1endi=-ce2n2s1ia3des3mos3n3s2ches2da4s3e4s3o4s2mos2n3do2r3a4des4mos4n4s3des3edes4i4mos4n4s3ia5des5mos5n5s3mos3on2se4des4mos4n4s3tes2u ga2des2mos2n2s1o n ra2n2s1edes2i2mos1ia3des3mos3n3s s ta2s1o2s xeches2mos2n2r3a4des4mos4n4s3des3en4s3mos3on2se4des4mos4n4s3tes1o za2des2mos2n2s1o
+1o=a1s s
+c=ospe4n4s uspa4des4mos4n4s3e3ia5des5mos5n5s4ches4da6s5e6s5o6s4mos4n5do4r5a6des6mos6n6s5des5edes6i6mos6n6s5ia7des7mos7n7s5mos5on4se6des6mos6n6s5tes4u3o
+1=ompre5n umpra5des5mos5n5s4e5n5s4ia6des6mos6n6s5ches5da7s6e7s6o7s5mos5n6do5r6a7des7mos7n7s6des6edes7i7mos7n7s6ia8des8mos8n8s6mos6on5se7des7mos7n7s6tes5u4o
+1hor=a1n e1n ia2n1da3s2o3s1ndo1r2a3n2en2ia4n2on1se3n1u
+3v=a e1ndo1r2a2ia1se1u ia1do
+1o=a1ba3des3mos3n3s1ches1da3s2e3s2o3s1mos1n2do1r2a3des3mos3n3s2des2edes3i3mos3n3s2ia4des4mos4n4s2mos2on1s2e3des3mos3n3s2tes e1des1i1mos1n1s ou
+d=a1ba3des3mos3n3s1da3s2e3s2o3s1mos1n2do1r2a3n3s2des2edes3i3mos3n3s2ia4des4mos4n4s2mos1s ea2des2mos2n2s1ches1i1mos1r2a3des3mos3n3s2des2en3s2mos2on1se3des3mos3n3s2tes1u ou
+1=ous uas
+1=orme4n4s urma4des4mos4n4s3e3ia5des5mos5n5s4ches4da6s5e6s5o6s4mos4n5do4r5a6des6mos6n6s5des5edes6i6mos6n6s5ia7des7mos7n7s5mos5on4se6des6mos6n6s5tes4u3o
+1i=-cia3des3mos3n3s2de4s2mos2ndo2r3des3en4s3mos ga2des2mos2n2s1o n ra2n2s1edes2i2mos1ia3des3mos3n3s s ta2s1o2s xeches2mos2n2r3a4des4mos4n4s3des3en4s3mos3on2se4des4mos4n4s3tes1o
+2sting=a1des1mos1n1s o ue2n2s1ia3des3mos3n3s2ches2da4s3e4s3o4s2mos2n3do2r3a4des4mos4n4s3des3edes4i4mos4n4s3ia5des5mos5n5s3mos3on2se4des4mos4n4s3tes2u
+2v=ertia5des5mos5n5s4ches4da6s5e6s5o6s4mos4n5do4r5a6des6mos6n6s5des5edes6i6mos6n6s5ia7des7mos7n7s5mos5on4se6des6mos6n6s5tes4u irta4des4mos4n4s3e4n4s3o
+el=ecta4s3o4s ixa3des3mos3n3s2e3n3s2ia4des4mos4n4s3ches3da5s4e5s4o5s3mos3n4do3r4a5des5mos5n5s4des4edes5i5mos5n5s4ia6des6mos6n6s4mos4on3se5des5mos5n5s4tes3u2o
+1rg=a1des1mos1n1s o ue2de4s2ita5s4o5s2mos2n3do2r3a4des4mos4n4s3des3edes4i4mos4n4s3ia5des5mos5n5s3mos3on2s3e4des4mos4n4s3tes2u1ia3des3mos3n3s2ches2da4s3o4s2n
+1st=a1ba3des3mos3n3s1de3s2o1mos1n2do1r2a3n3s2des2edes3i3mos3n3s2ia4des4mos4n4s2mos1s ea2des2mos2n2s iveches3mos3n3r4a5des5mos5n5s4des4en5s4mos4on3se5des5mos5n5s4tes2o ou
+f=onde4n4s unda4des4mos4n4s3e4n4s3ia5des5mos5n5s4ches4da6s5e6s5o6s4mos4n5do4r5a6des6mos6n6s5des5edes6i6mos6n6s5ia7des7mos7n7s5mos5on4se6des6mos6n6s5tes4u3o
+1=oxe3n3s uxa3des3mos3n3s2e2ia4des4mos4n4s3ches3da5s4e5s4o5s3mos3n4do3r4a5des5mos5n5s4des4edes5i5mos5n5s4ia6des6mos6n6s4mos4on3se5des5mos5n5s4tes3u2o
+1=ere3n3s2ia4des4mos4n4s3ches3da5s4e5s4o5s3mos3n4do3r4a5des5mos5n5s4des4edes5i5mos5n5s4ia6des6mos6n6s4mos4on3se5des5mos5n5s4tes3u ira3des3mos3n3s2e2o
+h=a1bedes3mos3ndo3r4a5n5s4des4edes5i5mos5n5s4ia6des6mos6n6s4mos2ia4des4mos4n4s3da5s4o5s1i1n1s1xa3des3mos3n3s ei oubeches4mos4n4r5a6des6mos6n6s5des5en6s5mos5on4se6des6mos6n6s5tes3o
+1ero=e1s ina3s
+4i=-na2s s
+irma=-n1s o1s s
+ladr=a1s oa2s1n2s
+1e=i u
+m=ata3ba5des5mos5n5s3ches3da5s4e5s4o5s3mos3n4do3r4a5des5mos5n5s4des4edes5i5mos5n5s4ia6des6mos6n6s4mos4on3s4e5des5mos5n5s4tes2e3des3i3mos3n3s2o3u orta4s3o4s
+1=eu2s iña3s
+1=oe2de4s2mos2n3do2r3a4des4mos4n4s3des3edes4i4mos4n4s3ia5des5mos5n5s3mos3on2s3e4des4mos4n4s3tes2u1ia3des3mos3n3s2ches2da4s3o4s2n2o uda3s2o3s
+1or=ra2des2mos2n2s1e2de4s2mos2n3do2r3a4des4mos4n4s3des3edes4i4mos4n4s3ia5des5mos5n5s3mos3on2s3e4des4mos4n4s3tes2u1ia3des3mos3n3s2ches2n1o ta2s1o2s
+na=ce2de4s2mos2n3do2r3a4des4mos4n4s3des3edes4i4mos4n4s3ia5des5mos5n5s3mos3on2s3e4des4mos4n4s3tes2u1ia3des3mos3n3s2ches2da4s3o4s2n da2s1o2s za2des2mos2n2s1o
+o=en1s ia2des2mos2n2s1ches1da3s2e3s2o3s1mos1n2do1o1r2a3des3mos3n3s2des2edes3i3mos3n3s2ia4des4mos4n4s2mos2on1se3des3mos3n3s2tes1u
+1u=ve2n2s1ia3des3mos3n3s2ches2da4s3e4s3o4s2mos2n3do2r3a4des4mos4n4s3des3edes4i4mos4n4s3ia5des5mos5n5s3mos3on2se4des4mos4n4s3tes2u za2des2mos2n2s1o
+p=ode3de5s3mos3n4do3r4a5n5s4des4edes5i5mos5n5s4ia6des6mos6n6s4mos3s2ia4des4mos4n4s3da5s4o5s2o1ida4des4mos4n4s uideches4mos4n4r5a6des6mos6n6s5des5en6s5mos5on4se6des6mos6n6s5tes3o
+1a=ira3des3mos3n3s2o re2n2s1ia3des3mos3n3s2ches2da4s3e4s3o4s2mos2n3do2r3a4des4mos4n4s3des3edes4i4mos4n4s3ia5des5mos5n5s3mos3on2se4des4mos4n4s3tes2u
+2g=a1ba3des3mos3n3s1ches1da3s2e3s2o3s1mos1n2do1r2a3des3mos3n3s2des2edes3i3mos3n3s2ia4des4mos4n4s2mos2on1s2e3des3mos3n3s2tes o1s1u ue2des2i2mos2n2s
+1e=ca2ba4des4mos4n4s2ches2de4s3o2mos2n3do2r3a4des4mos4n4s3des3edes4i4mos4n4s3ia5des5mos5n5s3mos3on2s3e4des4mos4n4s3tes1o2u que3des3i3mos3n3s
+1os=esa3s2o3s ua2des2mos2n2s1e2n2s1ia3des3mos3n3s2ches2da4s3e4s3o4s2mos2n3do2r3a4des4mos4n4s3des3edes4i4mos4n4s3ia5des5mos5n5s3mos3on2se4des4mos4n4s3tes2u1o
+1r=ace3de5s3mos3n4do3r4a5n5s4des4edes5i5mos5n5s4ia6des6mos6n6s4mos3s2ia4des4mos4n4s3da5s4o5s1za3des3mos3n3s2o ougo3ueches5mos5n5r6a7des7mos7n7s6des6en7s6mos6on5se7des7mos7n7s6tes
+qu=eira4des4mos4n4s1re3de5s3mos3n4do3r4a5n5s4des4edes5i5mos5n5s4ia6des6mos6n6s4mos3s2ia4des4mos4n4s3da5s4o5s2o ixeches3mos3n3r4a5des5mos5n5s4des4en5s4mos4on3se5des5mos5n5s4tes2o
+r=aiña4s ei2s3es
+1apa=ces z1a2s
+1ev=a1des1mos1n1s e1de3s1mos1n2do1r2a3des3mos3n3s2des2edes3i3mos3n3s2ia4des4mos4n4s2mos2on1s2e3des3mos3n3s2tes1u1xa3des3mos3n3s2o ia2des2mos2n2s1ches1da3s2o3s1mos1n1r2a3des3mos3n3s2des2en3s2mos2on1se3des3mos3n3s2ta4s3es3o4s1u o
+1o=mpa3des3mos3n3s2e3de5s3mos3n4do3r4a5des5mos5n5s4des4edes5i5mos5n5s4ia6des6mos6n6s4mos4on3s4e5des5mos5n5s4tes3u2ia4des4mos4n4s3ches3da5s4o5s3n2o ta2s1o2s
+s=e i1s
+1=abe3de5s3mos3n4do3r4a5n5s4des4edes5i5mos5n5s4ia6des6mos6n6s4mos3s2ia4des4mos4n4s3da5s4o5s1iba4des4mos4n4s ei oubeches4mos4n4r5a6des6mos6n6s5des5en6s5mos5on4se6des6mos6n6s5tes3o
+1=ente4n5se4s5e5te3ia5des8vos5me6onos7s5n6se5s6e6te4ches8te4da6s5e6s7vos6vos5o6s4monos6s4n5do7se5me4r5a6des9vos6me7onos8s6n7se6s7e7te5des8vos5edes9vos6i7me6monos8s6n7se6s7te5ia7des9svos7me8onos9s7n8se7s8e8te5me6onos7s5on7se5se4se6des6mos6n6s5tes8vos4u5se inta4des4monos6s4n5se4s5e3e4te3o4me
+1=erve4n4s3ia5des5mos5n5s4ches4da6s5e6s5o6s4mos4n5do4r5a6des6mos6n6s5des5edes6i6mos6n6s5ia7des7mos7n7s5mos5on4se6des6mos6n6s5tes4u irva4des4mos4n4s3e3o
+1=ofre4n4s ufra4des4mos4n4s3e3ia5des5mos5n5s4ches4da6s5e6s5o6s4mos4n5do4r5a6des6mos6n6s5des5edes6i6mos6n6s5ia7des7mos7n7s5mos5on4se6des6mos6n6s5tes4u3o
+1=obe3n3s uba3des3mos3n3s2e2ia4des4mos4n4s3ches3da5s4e5s4o5s3mos3n4do3r4a5des5mos5n5s4des4edes5i5mos5n5s4ia6des6mos6n6s4mos4on3se5des5mos5n5s4tes3u2o
+1a=e1n1s ia2des2mos2n2s1ches1da3s2e3s2o3s1mos1n2do1o1r2a3des3mos3n3s2des2edes3i3mos3n3s2ia4des4mos4n4s2mos2on1se3des3mos3n3s2tes1u
+1egund=a o1s
+tant=a o
+1r=ae2de4s2mos2n3do2r3a4n4s3des3edes4i4mos4n4s3ia5des5mos5n5s3mos2s1ia3des3mos3n3s2da4s3o4s2o ouxeches4mos4n4r5a6des6mos6n6s5des5en6s5mos5on4se6des6mos6n6s5tes3o
+u=mha3s n1s
+val=e1de3s1mos1n2do1r2a3des3mos3n3s2des2edes3i3mos3n3s2ia4des4mos4n4s2mos2on1s2e3des3mos3n3s2tes1u ia2des2mos2n2s1ches1da3s2o3s1n la2des2mos2n2s1o
+1ol=ta2s1o2s va2des2mos2n2s1e2de4s2mos2n3do2r3a4des4mos4n4s3des3edes4i4mos4n4s3ia5des5mos5n5s3mos3on2s3e4des4mos4n4s3tes2u1ia3des3mos3n3s2ches2da4s3o4s2n1o
+xud=eu2s ia2s
 `;

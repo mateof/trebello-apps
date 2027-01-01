@@ -79,17 +79,25 @@ var Cruzadas = (() => {
 
   function unfold(packed) {
     let previous = '';
-    return packed.split(/\s+/).filter(Boolean).map((piece) => {
+    return packed.match(/-|\d[a-zñ]*|[a-zñ]+/g).map((piece) => {
       const shared = piece.charCodeAt(0) < 58 && piece !== '-' ? Number(piece[0]) : 0;
       previous = piece === '-' ? '' : previous.slice(0, shared) + (shared ? piece.slice(1) : piece);
       return previous;
     });
   }
 
-  const families = (source) => source.split('\n= ').slice(1).map((block) => {
-    const cut = block.indexOf('\n');
-    return { endings: unfold(block.slice(0, cut)), stems: unfold(block.slice(cut + 1)) };
-  });
+  function families(source) {
+    const [shared, single] = source.split('\n==\n');
+    const lines = single.trim().split('\n').map((line) => line.split('='));
+    const stems = unfold(lines.map(([stem]) => stem).join(' '));
+    return [
+      ...shared.split('\n=').slice(1).map((block) => {
+        const cut = block.indexOf('\n');
+        return { endings: unfold(block.slice(0, cut)), stems: unfold(block.slice(cut + 1)) };
+      }),
+      ...lines.map(([, endings], at) => ({ endings: unfold(endings), stems: [stems[at]] })),
+    ];
+  }
 
   let index = null;
   function known(word) {

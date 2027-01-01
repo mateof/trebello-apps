@@ -1,2774 +1,1926 @@
 var LexicoAviso = "Derived from SCOWL 2020.12.07 (http://wordlist.aspell.net), copyright 2000-2018 Kevin Atkinson and others; the full notice follows the rare words. Changes: filtered and grouped by endings.";
 var LexicoFichas = {"a":[7,1],"b":[2,3],"c":[3,2],"d":[4,2],"e":[10,1],"f":[2,4],"g":[3,3],"h":[2,3],"i":[7,1],"j":[1,8],"k":[1,5],"l":[5,1],"m":[3,3],"n":[6,1],"o":[5,1],"p":[3,3],"q":[1,10],"r":[7,1],"s":[9,1],"t":[6,1],"u":[3,2],"v":[1,5],"w":[1,5],"x":[1,8],"y":[2,4],"z":[1,8]};
 var LexicoComun = `
-= - s
-aardvark 1bbey 3ot 2domen 2ode 3rtion 2sence 5tee 1cademic 2cident 3olade 2orn 3ustic 2reage 3obat 4nym 3ylic 2tivist
-3or 1dage 3ptor 2dition 2herent 2junct 2miral 2obe 3ption 2ult 2vent 4rb 3ice 1eon 2rosol 1genda 4t 2nostic 1irfield
-3ing 3plane 4ort 3strip 2sle 1larmist 2bino 3um 2cohol 4ve 2gebra 2ley 3iance 3usion 2manac 3ond 2pha 5bet 2tar 3itude
-3o 1mateur 2biance 4ence 4tion 2ethyst 2oeba 2pere 2ulet 1nagram 3logue 4yst 5tic 3thema 2cestor 2droid 2ecdote 2gel
-2imal 2kle 2nal 2orak 2teater 4lope 4nna 3hem 4ill 3ic 4dote 2vil 2ything 3way 4here 1orta 1perture 2horism 2ostle
-2petite 3roval 2ricot 2titude 1quarium 4tic 3educt 1rbiter 3or 4ur 2chway 2dor 4ur 2ea 3na 2ia 2k 2mament 3chair 3pit
-2oma 5tic 2rear 3ival 2tefact 3ifact 4san 3work 1scent 4tic 2hcan 3tray 2ide 2pect 4n 3irant 5in 2sassin 3essor 4t
-2teroid 2ylum 1theist 3lete 6ic 2omic 2tic 4tude 3orney 1udience 4o 2nt 2to 4crat 3umn 1venue 3rsion 2iator 2ocado 3wal
-1xiom 2le 1ye 1zalea 2ure baboon 2chelor 3kbone 4side 2gel 2llet 4room 2mboo 2nana 3danna 4it 3ister 3jo 3knote 2ptism
-2ritone 3n 4yard 2seball 4line 3ic 3soon 2throom 4tub 3on 2you 2zaar 1eacon 3gle 2dbug 3der 3lam 3rock 5om 3side 3time
-2ehive 3t 2havior 3ind 2lief 3lboy 4hop 3oved 2nder 3t 2quest 2ret 2side 2ta 3rayal 3tor 2verage 1ible 2focal 2kini
-2llfold 4iard 5on 2nding 2ped 3lane 2rdcage 3thday 2scuit 3hop 2tmap 1lackout 3dder 2essing 2imp 3p 3zzard 2oc 4kage
-3wout 2uebell 5ird 3rb 1obbin 3cat 2dice 2nfire 3net 2okcase 4end 4let 4shop 4worm 3n 3ster 3tee 4h 2rough 2ugh 3quet
-3rbon 3t 4ique 2wel 2xcar 2y 3hood 1racelet 3ggart 3vo 2eadth 3eder 2idal 4e 3nk 2ochure 3nco 3om 3w 4nie 1uffoon 2lb
-3lfrog 2ngalow 3ion 2reau 3ial 3ro 2ttock 2zzard 1ye 2gone 2te 2way cabaret 3in 5et 3oose 2cao 2d 3et 2liber 5re 3orie
-2m 3el 4o 4ra 2nal 3cer 3ine 4ster 3nibal 3on 3teen 2price 3tive 4or 2ramel 4t 4van 3bon 3digan 3ibou 3nival 3riage
-3tel 4on 2shew 3ino 3k 4et 3sette 3taway 4off 2taract 3erer 5ing 3walk 2useway 4tic 2veat 4rn 1edar 2libate 3list 4o
-4ular 2ramic 3eal 1halet 4ice 3pel 4lain 4ter 3rcoal 4iot 3sm 2eckout 5up 3etah 3f 3mist 3rub 3stnut 2i 3ck 3mney 4p
-3pmunk 2oir 3rd 4e 3wder 2ute 1ider 2gar 2nema 2stern 2tation 2vic 4lian 1lan 3ret 4inet 3ssic 3use 2eat 4vage 3f 4t
-3ric 2ient 3mate 4e 3nic 2osure 1obra 2ckpit 4tail 3oa 4nut 2ercion 2ffee 2g 3nac 2inage 2lander 3lage 4ege 3onel 2ma
-3eback 4dian 4t 3ic 3ma 5ndo 2ncept 5rto 3ifer 3quest 3sul 3vent 2okbook 4ie 2ral 3duroy 3nea 5t 3oner 3ridor 3sage
-2smetic 2ugar 3ncil 3pon 2verage 5ing 2wboy 3girl 3hide 2yote 1rackpot 3nium 2eation 5or 3ditor 3ek 3scent 3tin 3vasse
-4ice 2ime 3tic 2ossbow 3wbar 2ypt 3stal 1ubicle 2ckoo 3umber 2isine 2lprit 3t 2pboard 2rator 3few 3io 3rant 2stard
-2tback 3icle 3let 1yclist 4one 2linder 2mbal 2nic 2st 1zar daemon 2ffodil 2gger 2msel 2rling 2tabase 2y 3light 1eacon
-3dline 3n 3rth 3thbed 2bt 4or 2cade 3ibel 4sion 3orum 2ficit 2gree 2letion 3i 4rium 3ta 3usion 2merit 3ocrat 4n 4tion
-2nial 4m 3tist 2pot 3th 2relict 3rick 2scent 3k 4top 3pot 3sert 2tector 2viant 4ce 3otion 1iabetic 3lect 4ogue 3meter
-4ond 3tribe 2ctator 2git 2lemma 3ution 2nosaur 2ocese 3xide 2ploma 7t 2saster 3c 4iple 3k 3posal 3trict 2vidend 4sion
-5or 1octrine 2do 2ghouse 3ma 5tic 3wood 2llar 3phin 2main 3inion 2nation 3key 3or 2or 4way 2ughnut 2ve 2wnfall 4hill
-4pour 2zen 1ragon 3ma 5tic 3wback 2iveway 2opout 2unkard 1uckling 2et 2gout 2ke 2mbbell 3pling 4ster 2nce 3geon 2o
-2ration 2stbin 4pan 2vet 1ynamic 5o eagle 2rache 3drum 2sel 2ve 1clectic 2onomic 2static 1dict 3fice 3tion 4or 1el
-1ggplant 2otist 1ighteen 5h 1jection 1lastic 2ection 6ve 5or 5ric 6on 3ment 3phant 3vator 4en 6th 2ite 4ist 2k 2lipse
-2m 1mber 3lem 3ryo 2erald 2igrant 3nence 3r 3ssion 2peror 3ire 3loyee 3orium 2ulator 4sion 1ndemic 3ing 4ve 2ema 2igma
-2semble 3ign 2trant 2voy 2zyme 1on 1pic 3demic 3logue 3sode 3taph 4het 4ome 2och 2silon 1quation 5or 3ine 1ra 3sure
-2rand 2uption 1scapade 2sence 2tate 1thic 3nic 1vasion 2iction 1xam 2ertion 2otic 2panse 3ense 3onent 4sure 2tent 3ra
-1yebrow 3lid 3sore fabric 2cade 3t 4ion 2ilure 2lsetto 2mine 2natic 3fare 2rewell 3mland 2scist 3ting 2ucet 3na 2vorite
-1eeder 4ing 2line 3low 2minist 2nder 2stival 1iche 3tion 2end 3sta 2fteen 4ieth 2nalist 3ding 2rearm 4side 4work
-2xation 3ture 1lagpole 4ship 3ir 3mingo 3pjack 3sk 3utist 2ea 3w 2ier 2ora 3tilla 2utist 2yer 3over 1odder 2gey 3horn
-2ible 2lk 2nt 2od 3thill 5old 4path 4step 2rehead 4leg 4nsic 4skin 4word 3mula 3tieth 4une 3um 2ssil 2unt 5ain 3rteen
-2yer 1ractal 5ion 3nc 3ud 2eedom 4way 2ieze 3gate 2ock 3lic 3nd 4tage 3sting 1ugitive 2lcrum 2neral 2rlong 3nace
-2selage 3ion 2ture gadget 2la 3ley 4on 2mbit 3ma 3ut 2nder 3gster 4way 2rdenia 3net 3ret 3ter 2sket 2teway 2untlet 2vel
-2zelle 1elding 2neric 4tic 3ie 3ocide 3re 3tile 3u 2ranium 3bil 2taway 2yser 1hetto 2oul 1iant 2lt 2mme 2raffe 3lhood
-3th 2ven 2zzard 1lacier 2en 2obule 1nat 2ome 1oalie 3t 4ee 2blet 4in 2dsend 2ld 2ndola 2odbye 3n 2pher 2rilla 2sling
-3pel 2urmet 2vernor 1radient 3m 4mar 3ndson 4ite 4ule 3pe 2emlin 2iddle 4iron 3ef 2oin 3ve 3wth 3yne 1uardian 2inea 3se
-3tar 2lf 3let 2mdrop 2nshot 2ru 1ym 3nast 2ration habitat 2cksaw 2ddock 2g 2irdo 4line 2libut 3l 4way 3on 2mlet 3mock
-3ster 2ndbag 5ook 4out 4rail 3gar 4out 5ver 2rdback 4ship 4wood 3em 3lot 3monic 3pist 3t 2tchet 3red 2ven 2ystack 2zel
-1eadland 4rest 3rse 4th 3then 2dgehog 2ifer 3ght 3r 4loom 2liport 3lo 3m 2mlock 2n 2re 4tic 3itage 3mit 3nia 3oic 4n
-3ring 2xagon 2yday 1ick 2deaway 2ghway 2llside 3t 2m 2ppie 1oarder 5ing 2bo 2ldup 2meland 4ward 3icide 2odlum 2rizon
-3mone 3net 3ror 2spital 3tage 2tbed 2vel 2w 1ubbub 2manist 3orist 2ndred 1yacinth 2brid 2drant 2ena 2gienic 2mnal
-2pnotic 2steric iceberg 2icle 2on 1dea 4list 2iom 4t 2ol 1gloo 2nition 2uana 1lk 2lusion 1mbecile 2itator 2postor
-1ncident 4sion 5or 2door 2fant 3erior 5no 3idel 3usion 2let 2mate 2nuendo 2quest 2sect 3tep 4inct 2take 3eger 4rcom
-5ior 5val 2vasion 3estor 1on 2ta 1rritant 1sle 1t 2alic 2em jackal 4daw 4pot 2guar 2mb 4oree 2nitor 2velin 1ean 2rsey
-2ster 1ournal 2ystick 1ubilee 2gular 2mbo 2nction 5ure 3ior 4per 3kie 3ta 2ror 2stice kangaroo 2rat 1eepsake 2g 2rchief
-3nel 2yhole 3stone 3word 1haki 1ickback 4off 2dney 2lo 4byte 4gram 4watt 2mono 2nfolk 3gdom 2osk 2tten 2wi 1napsack
-2icker 2ockout 3ll 1oala 1udo lab 2dybug 2goon 2mbda 3p 2ndlord 4mark 3e 3guage 5or 3tern 2titude 3rine 2ureate 5l 2va
-3ender 2wmaker 3n 3suit 2xative 2yout 1eakage 2ctern 2ek 2gend 3ion 3ume 2monade 2ntil 2opard 2per 2sbian 3ion 3son
-2tdown 3tuce 3up 2vee 2xicon 1iaison 2bretto 2cence 3orice 2feboat 4line 4span 4time 2gament 2lac 2mbo 3erick 2nchpin
-3eage 4n 3guist 3iment 3kage 2on 2queur 2sting 2tre 2zard 1lama 1obbyist 3ster 2cation 3ket 3ust 2gician 3o 2in 2llipop
-2okout 3phole 2t 3ion 1unatic 3cheon 1yre 3ic macaroni 3hete 3kerel 2dam 3cap 3der 3house 2gazine 3ic 5ian 3nate 4et
-6ic 4olia 4um 3pie 2id 3nland 4stay 3ze 2keup 2ll 4ard 4et 2ma 3mal 4oth 2ndible 4olin 3grove 3hole 3ia 5c 4c 3or 3sion
-3tel 2ple 2rgin 3igold 4na 3row 3t 4in 2scot 3on 2tador 2verick 2xim 5um 2ybe 1echanic 2dal 3ia 4cine 4um 3ley 2gabyte
-4ton 2lodic 4n 2mber 4rane 3ento 3o 4ir 2nu 2ridian 4ngue 3maid 2taphor 3eor 3hod 3re 4ic 4o 1icrobe 2dget 3night 3riff
-3way 2en 2graine 5nt 2leage 3itia 3lion 2mic 2neral 3imum 4on 3k 3now 3strel 3uet 2racle 4ge 2sdeed 3hap 3nomer 3sile
-5ve 2tt 4en 2xture 1nemonic 1obile 2ccasin 2dicum 3ule 2lecule 3lusc 6k 2nastic 3goose 4rel 3k 3orail 3soon 4ter 3ument
-2onbeam 3ring 2ralist 3e 3gue 3on 3sel 2saic 3que 2tel 3if 3ley 3orist 5way 2vie 1uffin 2mp 2ral 2seum 3ket 3sel 3tang
-2tant 4tion 1yriad 2stic 2th namesake 2pkin 2rcotic 3rator 2tion 4ve 2vel 1eckline 4tie 2gation 3ligee 2ophyte 2phew
-2uron 5tic 3tron 2wbie 4orn 3comer 3t 4on 1iche 3kel 2ece 2ne 4teen 3th 2twit 1ominee 2nsense 2on 3se 2stril 2tation
-3ebook 3ion 2ugat 4ht 3n 2va 3elist 3ice 2zzle 1ugget 2isance 2ll 2meral 2n 2ptial 2tmeg 3rient 3shell 1ylon 2mph oaf
-2k 2th 1belisk 2jector 2long 2oe 2stacle 1ccupant 2ean 2tagon 4ve 2ular 1de 2ometer 1ffbeat 3ering 3shoot 4tage 1gre 1h
-2m 1intment 1kra 1live 1mega 3n 2ission 1nion 2looker 2set 2ward 1pal 2era 5nd 5tor 2inion 2ossum 2ponent 2tic 5ian
-4mist 5um 1racle 3tion 2bital 2chard 4id 2deal 2e 2gan 5ic 6sm 7t 2ifice 3gin 1tter 1unce 2r 2tbreak 4urst 3come 3door
-3house 3let 4ook 3post 3set 4kirt 1val 3tion 2en 3rall 4coat 4head 4lie 4sea 4time 5one 5ure 4view 1wl 1xide packet 3t
-2gan 3eant 3oda 2jama 2lace 3ette 3omino 2mphlet 2nacea 3da 3g 3ic 3orama 3ther 4ie 2pa 4ya 2radigm 6se 4gon 4keet
-4noid 4site 5ol 3ka 4way 3lor 5ur 3sec 4nip 4on 3ticle 5san 2ssage 4book 4er 4port 4word 3ta 4el 4iche 5me 4or 2thway
-3io 3riot 4on 2uper 2vilion 2yload 3ment 3off 3roll 1eacock 3nut 3sant 2can 2dant 3estal 3lar 2lican 2nance 3chant
-3dant 4ulum 3guin 3nant 3tagon 2rcent 3iod 3sona 3usal 2tunia 2w 1hantom 2easant 2obia 3netic 4ic 3sphor 3ton 2ysic
-1ianist 4o 2ccolo 3kup 3nic 2geon 3pen 2lgrim 2nt 2ranha 2stol 5n 2tfall 3tance 2xie 2zza 1lacenta 3ice 3net 4tain 3que
-3sma 4tic 3tter 3yback 4mate 4pen 3za 2ier 2oy 2ural 1odium 2em 3t 4ic 2lemic 3io 3len 4ster 3ygon 4p 2ncho 3toon 2odle
-2plar 3ulace 2rtent 4hole 4rait 2ssum 3tcard 5ode 4er 4ing 2tion 1rairie 3m 3nk 2ecinct 3fect 3lude 3mium 3sence 4to
-3tence 6se 5xt 4zel 2imate 4rose 3ntout 3sm 2oblem 3duct 3logue 3m 3noun 3phet 4osal 3tein 4ocol 5n 3verb 4ince 5so 3w
-2ude 1salm 2eudo 2ychic 1ub 2eblo 2lley 4over 3pit 2ma 3ice 3pkin 2ndit 2pil 3pet 2rsuit 3veyor 2shover 1yjama 2re
-2thon quadrant 3gmire 3lm 3rk 4tet 2iche 3ll 3ntet 2orum 3ta 4ient rabbi 2ccoon 3ist 2dar 3iator 2ilway 3nbow 4coat
-4drop 4fall 3sin 2pport 3ture 2ster 2tio 1eaction 5or 3list 4m 2birth 3uttal 2cipe 4tal 3luse 3tum 2fusal 2gatta 3ent
-3ime 6n 4on 2lation 3ic 4ef 4gion 2mnant 3oval 2newal 3tal 2plica 3risal 3tile 3ublic 2quiem 2sident 5ue 4stor 3pite
-2tina 2union 2verie 5sal 3ision 4val 3ue 1hino 2ubarb 2ythmic 1ibbon 2ckshaw 2gor 4ur 2nd 3glet 3k 2te 1oad 4side 2bin
-3ot 2d 3ent 4o 2e 2gue 2le 2mantic 2okie 3mmate 3ster 2strum 2tation 3or 3unda 2wboat 1ubric 2cksack 2naway 3down 3g
-3way 2se 3tic saber 3oteur 3re 2c 2dist 2ffron 2ga 2ilboat 4or 2ki 2lad 4mi 3mon 3on 4on 2ng 2pling 3phire 2rcasm 3dine
-3i 2tchel 3ire 5ist 2ucepan 3sage 2vior 5ur 1calar 4pel 3ndal 2enario 4e 3ptic 2hooner 2ience 2orpion 2ulptor 1eaport
-3shell 5ore 4ide 3weed 2ct 2dan 4tive 2edling 2izure 2lector 2mantic 3ester 2nate 5or 3ior 2quel 2rgeant 3mon 3pent 3um
-3vant 2ssion 2tback 2ven 5th 1hamrock 3wl 2edding 3ikh 3rbet 2oelace 3rtage 3t 3wdown 2rine 2utdown 1ibling 2deshow
-4walk 6y 2ege 3rra 3sta 2gma 2lo 2mile 2ren 3loin 2xpence 3teen 4ieth 1kein 3leton 3ptic 2illet 2ull 2yline 1logan
-1midgen 1napshot 2ippet 2out 3wfall 1ocket 2da 2ftball 2litude 3oist 3ution 3vent 2meone 4time 4what 2nata 3ic 3net
-2prano 2rcerer 2uthpaw 3venir 1paniel 3rrow 3sm 3tula 2ecie 5fic 5men 4ter 5re 2igot 3nster 2lendor 2oke 3rran 3use 2ud
-1quad 5ron 3id 1tadium 3ir 5way 3llion 3nce 4dard 5by 5off 3tic 4ure 2eak 3eple 3reo 2igma 3rrup 2ole 3ol 3pgap 4over
-4page 3rk 3waway 2reet 4ngth 2udent 4io 3por 1ubgroup 3set 3urb 6an 3way 2ffrage 2itcase 4or 2ltan 2mmit 2ndae 4ial
-3rise 3set 2rgeon 3name 3veyor 4ival 6or 1wine 2ord 1yllable 2mbol 6ic 2napse 3drome 2stem tablet 4oid 2co 3tic 2dpole
-2ilspin 2keoff 5ver 2lisman 2ndem 3gent 3kard 3trum 2riff 3tan 5r 2xicab 3payer 1eak 3mmate 4ster 3pot 3rdrop 3t
-2legram 4type 3ltale 2mplate 5e 4o 2ndon 4ril 3ement 4t 3or 3sor 2pee 2rmite 3rain 4or 2sting 2xtbook 4ile 1heater 5re
-3ft 3ir 4st 3orem 3se 3ta 2icket 3gh 3rteen 2ong 3u 4sand 2reat 4e 2ug 2yroid 1iara 2dbit 2ger 3htwad 2lde 2mezone
-2rade 2ssue 2tbit 1obacco 2enail 2ffee 2ken 2mboy 3cat 3orrow 2nic 3nage 3sil 2pic 2rrent 3so 3tilla 4oise 2tem 2ucan
-3pee 2wn 2xic 4n 1ractor 3ffic 3inee 4t 5or 3nce 3pdoor 4eze 3shcan 3uma 3y 2eatise 3mor 3stle 2iangle 3be 4unal 5te
-3cycle 3llion 3nket 3o 3plet 2olley 3mbone 3ugh 4ser 4t 2uce 3ffle 3ism 2yout 1sar 1uba 2lip 2mor 4ur 3ult 2na 3dra 3ic
-2rbine 3een 3key 3moil 3nip 4out 5ver 4pike 3tle 2torial 2xedo 1welfth 4ve 2o 1ycoon 2peface 3hoon 3ist 2rant 3e udder
-1lcer 2tra 1mbrella 1ncle 2derdog 5lie 5tow 2icorn 4ycle 3on 3verse 2known 1pbeat 2heaval 3ill 2roar 2shot 3ide 2take
-1rchin 2n 1sage 1tensil vaccine 2lise 3ley 2mpire 2ndal 3guard 3illa 2riance 6t 1ehicle 2lour 2ndor 3ue 2randa 3b 3dict
-2ssel 3tige 4ment 2teran 2xation 1iaduct 3l 2car 2gil 2lla 2ne 4yard 3yl 2ola 4et 4in 2per 2rgin 2sitor 3ta 2tamin
-1ocalist 4tion 2dka 2gue 2latile 3t 4age 2wel 1ulture wafer 2if 2lkout 3let 3nut 2rden 4robe 3head 3path 3rior 2shout
-4room 3p 2tchdog 3ering 5way 2veform 2yside 1eakling 2dding 2ekday 2irdo 1harve 3t 2en 3re 2im 3skey 1icket 2dth 2gwam
-2ldfire 2ndfall 4ing 4pipe 3ger 2shbone 1ok 2mb 4at 2odland 4wind 3len 4len 2rkbook 4load 4out 4shop 3mhole 1ren 2ight
-yard 3n 1earling 2n 2ti 2w 1ogurt 2kel zebra 2nith 2ta 1illion 2nc 1odiac 2mbie 2o 1ucchini
-= -
-aback 2laze 3er 4st 3y 2oard 3ut 3ve 2reast 3oad 1cidity 2rimony 3oss 2umen 1ddendum 2hesion 2o 2rift 2s 1far 2ield
-2lame 3oat 2oot 2raid 3esh 1gility 2low 2o 3nies 2round 1h 2ead 2oy 1irborne 3craft 3ed 3tight 1jar 1kin 1lbeit 2ga 4e
-2imony 2kaline 2lergic 3ied 5s 3ying 2most 3s 2oft 3ng 3ud 2ready 2so 2though 3ruism 2uminum 2ways 1m 2ber 3ient 2ended
-5ing 5s 2iably 3cably 3ss 2monia 2nesia 2oebae 3k 1naemia 6c 3lysis 3rchic 2emia 5c 3w 2gelic 3st 2other 2tennae 3hrax
-2yhow 3one 3place 1pathy 2iece 2lomb 2pall 3lause 4ied 6s 4ying 1rchaic 4ery 2guably 2isen 2mies 3ories 2ose 3und 2son
-2terial 3istic 6ry 1shen 3ore 2kance 3ew 2leep 2sureds 2thma 3ray 4ide 1te 2heism 2tested 6s 1uburn 2dacity 2tomate
-3umnal 1varice 2iation 1way 2fuller 6y 2hile 2oke 5n 2ry 1xe 2is babied 5s 3ying 5sh 2con 3teria 2de 3gered 2ggage
-2loney 2nded 4ing 4s 3i 3tered 2rbaric 4ered 3ley 3man 3rette 4iers 2sil 4s 3ses 3te 2the 3sman 3tered 2ud 1earded 5ing
-5s 3ten 3uties 2came 4use 2dded 4ing 3s 2e 3n 3swax 3ves 2fallen 3ell 3ore 2gan 3un 2half 5ves 3eld 2ige 2ll 4ied 6s
-4ying 3ow 3ying 2nding 4s 3eath 2reft 2sought 3ted 4ing 4s 2tcha 3tered 3ween 2yond 1iblical 2dden 4ing 2gamous 2nds
-3go 2son 2te 3ten 5rer 6ly 1led 3sses 3w 2onde 3odied 7s 3wn 2urred 5ing 1oasted 5ing 5s 2de 3ies 4ly 3ywork 2logna
-2ndage 2osted 5ing 5s 3ties 2redom 3ingly 3n 4e 2thered 2ught 1randed 5ing 5s 3vado 4ery 3yed 4ing 4s 3ziers 2eathe 3d
-3eding 5s 3thren 3vity 2ibery 3tches 2occoli 3kered 3ught 2unette 4t 3te 1uddies 2ffered 2ggies 2ilt 2lbous 3lied 6s
-5on 4ying 2nnies 2oyancy 2ried 5s 3lap 3nt 3sting 5s 3ying 2sied 5s 4ly 3ying 2tt 4e 5red cable 5d 5s 4ing 2cti 4us
-2ddying 2ffeine 2lcium 4uli 6us 3f 2me 2ndidly 4or 5ur 3e 3not 3tered 2pably 3e 4red 5ing 2rded 4iac 5ng 4s 3eered
-4free 3nage 3ried 6rs 6s 5on 4ying 2shiers 4mere 3te 2tered 3nip 3tle 2ught 2viar 1elery 3ibacy 2ntered 2rvical
-1hairman 6en 3os 4tic 3risma 4red 5ing 3ssis 4tity 2erubim 3ss 2ildren 3na 3valry 2lorine 2olera 3se 5n 2romium 4nic
-1innamon 2rca 2ties 3ric 1laptrap 3rity 2emency 2othe 3ven 2ung 1oastal 2balt 2caine 2de 2gency 2lic 3onies 4reds
-2melier 3merce 3posts 2ncord 3e 3fetti 3sular 3tempt 5sts 2pe 3ied 5rs 5s 3ying 2rnered 4meal 3pse 4us 3tex 2smic
-3tlier 2unties 3rage 2vered 2wered 5ing 2zies 4ly 4ness 1raftily 3tered 3zies 5ly 2edence 3eds 3pt 3sted 5ing 5s 2ises
-4is 3teria 2ockery 3nies 3wding 5s 2usted 5ing 5s 2yptic 1ube 3ic 2pfuls 2stody 1yanide 2clic 2nicism daddies 2isies
-2llied 6s 4ying 2me 2pperer 2ta 3um 2ybreak 3time 1eadlier 3lt 3ves 2bris 2coyed 5ing 5s 2eded 4ing 4s 2fiance 3unct
-2luxe 2meanor 4ntia 2nied 5s 3ying 2puties 2rision 2sirous 3potic 2void 4tee 1iabetes 3log 3rrhea 2ction 2gested 6s
-2lation 2me 2ne 3nered 2rtied 6s 4ying 2still 2tties 2vested 6s 1oe 2ggedly 5rel 2ldrums 3lies 2micile 2orman 5en
-2rmant 2te 2wncast 4town 1rainage 3nk 3stic 3wn 2eamt 3w 2iven 2udgery 1ualism 2de 2g 2ne 3no 2ress 3ing 2sted 4ing
-4men 4s 1welt 1yslexia each 2rnests 3shot 2sily 2ten 1bonies 1czema 1dgewise 1goism 3tism 1h 1ighties 2ther 1lation
-2derly 2f 2itism 2lipsis 5tic 2se 2ves 1mergent 2pathy 3hases 5tic 1nabled 6s 5ing 2ded 3s 3ways 2ough 2roll 2thrall
-3irety 3rails 4opy 2velope 1pilepsy 1rgo 2osion 3tic 2ratic 3ed 3ing 1scapism 2ophagi 3teric 1ther 3os 1ureka 1vermore
-4y 5day 5one 1xistent 2tant 1yesight fables 2eces 2iries 2llen 4out 2raway 2scism 3ted 5r 5st 4s 2tties 1eces 2ds
-2edback 4s 3t 2lonies 2minism 2nded 4ing 4s 2rocity 3vor 5ur 2ted 3ing 2uded 4ing 4s 1idelity 2let 3lies 2nale 5ity 3ds
-2reman 5en 4wood 3mware 3stly 5s 2sts 1lame 3ttery 2ed 2ied 4s 5t 2oppies 3rists 3wered 4n 2ue 4ncy 3ng 4kies 2ying
-1ogies 2liage 3klore 2mented 2otage 4wear 5ork 2rbade 4ore 6ne 3ceps 3egone 4man 5en 5ost 4play 4saw 5een 5ted 6ry 6s
-4told 4ver 4went 3gave 4iven 4one 5t 3merly 4ulae 3saken 4ook 4wore 7n 3te 4h 4ies 3went 2ught 1raught 3yed 4ing 4s
-2ench 3shman 6en 2om 3sted 5s 3ze 5n 2uition 1ulfill 2nded 4ing 4s 3gi 4us 3nies 5ly 2ries 3ore 3thest 2ssed 5s 4ing
-2tility gables 2iety 3ly 2lactic 3e 3l 4ows 3ore 2ngling 2pe 2rbage 3lic 2seous 3oline 3tric 2te 2ve 1eese 2latin 3ded
-4s 2nera 4ses 5is 3ii 1ibbered 3e 2gantic 2ngham 1lade 2obe 3ssies 3wered 2ucose 2ycerin 1nus 1oaded 4ing 4s 2dchild
-3like 3s 2nna 2odness 4s 4will 3ey 2sh 2t 3ten 1raffito 3ndeur 5ly 5s 4nies 4ola 4ular 3phite 3ven 4ies 2eenery 3w 3yed
-5r 5st 4ing 4s 2ille 3me 3nds 3pe 3stle 2own 1uidance 3ltily 2llies 2mption 2nfire 3man 4en 2ttered half 4way 3tered
-2mmered 2ndfuls 4made 3kered 2ppily 2rdware 2stily 2voc 2yed 3ing 3s 3wire 1eadlong 4room 4way 3rsay 4ties 6ly 3tedly
-3vies 5ly 2ctic 2eded 4ing 4s 2ld 3ium 2mp 2nce 4hman 6en 2reby 4dity 4in 4with 3oine 5sm 3pes 3self 1idden 2larity
-2mself 2nds 2storic 2ther 6to 1oarded 5s 2bbies 5t 2ckey 2liness 3lies 2melier 4made 4spun 4ys 2nester 6ly 6y 4yed 5ing
-5s 2oded 4ing 4s 3ray 3ves 2pefuls 2rrific 3seman 2siery 3ted 4ing 4s 2vered 5ing 2wever 1uh 2manism 3drum 3idity 4lity
-2ngered 2skies 5ly 1ydrogen 2giene 2pnosis 2steria idiotic 2yllic 1magery 2mobile 3une 2plies 4ying 3unity 1naction
-3smuch 2born 3red 3uilt 2deed 3ices 4go 2ertial 2fancy 3o 3rared 2juries 2laid 4nd 2n 3ards 2signia 3ofar 4mnia 3tead
-4ill 3ulin 2terim 5net 3o 1odine 1ronic 5es 1s 1tself jabbered 2ggeder 2rgon 3red 2untily 2ys 1ellied 6s 4ying 2opardy
-2st 4ed 4s 2tties 1ibe 2ffies 1oyed 3ing 3s 1udo 2te karate 1elp 2pt 2rosene 2tchup 1idded 3s 2nda 4er 5st 4red 4s
-3ship 2te 3ties 1nelt 3w 2ives 2own lace 3rosse 2den 3ies 3ylike 2id 3n 2mented 2rva 5e 3ynges 5x 2sses 3ted 4ly 4s
-2tex 3he 5red 2ughter 2xity 2ying 3man 4en 3s 2zied 5s 4ness 3ying 1eaded 4ing 4s 3pt 3rnt 2ered 3way 2ftmost 2nt
-2thargy 3tered 2ukemia 2vered 5ing 3ied 5s 4ty 3ying 1ice 2eu 2felike 5ong 2kelier 4wise 2lies 2mbered 2nefeed 3gerie
-3oleum 2sted 4s 2teracy 3hium 3tered 2velier 1oathe 3ves 2bbied 6s 4ying 3e 2cale 2gic 2nelier 3ghand 4ish 2pe 2sses
-2velier 7s 3ingly 2wdown 3ered 3lier 6st 1uckily 2ggage 2nar 3ge 2pine 2re 1ymph macabre 3e 3ho 2dame 3dest 3man 4en
-2genta 2ilman 5en 2jestic 2laria 3ice 2mma 2ne 3hood 3kind 3lier 6st 3power 2ria 4time 3kedly 4sman 6en 3quee 3red 4ing
-2sonry 3ts 2th 3rices 5x 3t 4e 5red 2udlin 3ve 2xima 2yhem 1eant 5ime 3sles 2nded 4ing 4s 3thol 2rcury 2sdames 2tallic
-3e 4oric 4red 5ing 3tle 1ice 2dday 3st 3wives 2lder 5st 4ly 3e 3kman 5en 3l 2me 3icked 2schief 3laid 4ed 3sed 5s 4ing
-3ted 4ing 4ook 4s 1ode 4stly 6y 3ular 2hair 2ister 6st 5ure 2lasses 3ten 2mentum 2nies 2ods 3red 3se 2rale 3eover 3onic
-3phine 2thered 3lier 6st 2vables 1ucous 3us 2lti 2mmies 2sic 3sed 5s 4ing 3tered 4s 2tt 4ered 1yopic 2s 3elf naivety
-2pe 3pies 2usea 2val 3ies 2ys 1earby 2bulae 2ctar 2ed 4ed 4ing 4s 2ither 2on 2potism 2st 4ed 4ing 4s 2ther 2uroses 6is
-2ver 2xt 1icotine 2l 2trogen 1obility 3leman 6en 2dded 4ing 2isily 2madic 5s 2ne 3stop 2tables 6y 3e 2w 3adays 3here
-1uclear 5i 5us 2dity 2mbered 3eric oases 3is 2tmeal 1besity 2livion 1ceanic 2tal 1ff 3ered 1kayed 4ing 4s 1lden
-1melette 1nce 3oming 2eself 2going 2to 1odles 1peratic 2ium 2tima 5ism 1r 1smosis 1uch 2ght 2tbound 3did 4one 3grew
-5own 3laid 4ying 3moded 3ran 4ight 3shone 1va 2erate 4bore 4came 4did 5one 5rew 5ue 4grew 4hung 4kill 4laid 7n 6nd 5ong
-4ran 5ode 4saw 5een 5hot 4took 2um 1we 1x 2en 2ygen 1zone pacific 6sm 2dded 4ing 3s 2id 2ll 4or 3pably 2ne 3icked 6y
-2pered 5ing 3rika 3yri 5us 2rables 4ffin 4noia 3ental 3red 4ing 3sley 3taken 4ied 6s 4ook 4ying 2ssed 5s 3ties 2te
-3hetic 4os 3ience 3tered 4ies 2ucity 2yable 3ed 3ing 3s 1edagogy 4ntic 6ry 2ered 4ing 2lvic 2nce 3ded 4ing 4s 3knife
-2onies 2ppered 2rhaps 3iodic 2sts 2tered 5ing 3ite 3rol 1honeys 4ied 6s 4ying 1iracy 2tied 5s 1lanar 4e 4kton 3tinum
-2eaded 5s 3thora 2ied 4s 2ume 2ying 3wood 1oetry 2lar 3e 3icies 3l 3o 2mp 2ndered 3ies 2orer 5st 4ly 2pcorn 3e 3pies
-2rridge 3tlier 2sies 3tage 4ed 4man 5en 4s 2ttered 2ultry 2verty 2wered 5ing 1remiere 3paid 3ssed 6s 2iests 3vacy
-2obably 3dded 5ing 4s 3geny 3perer 6ly 3vably 4en 3wess 2udence 1syche 1uckered 2ll 2ppies 2rred 4ing 2tt 4ered 4ied 6s
-4ying quantum 3rtz 3ys 2inine 3te rabies 2cism 2dii 4um 5s 2ge 3geder 3time 2llied 6s 4ying 2ncor 5ur 3ge 2pidity 2vine
-2yon 1eactive 3died 6s 5ly 4ying 3lism 4ty 2born 3uilt 2course 2did 3one 2eds 2ferred 3ugee 2galia 2indeer 2laid 3iance
-4ed 5s 3ying 2made 2ndered 2paid 3lied 6s 4ying 2sted 4ing 4s 2wrote 1hetoric 1iddance 4en 3e 2nged 4worm 2sen 1obe 2de
-2man 2osted 5ing 5s 2semary 2te 2ughage 3lette 1ubble 3ies 2gby 3geder 2ne 2sted 4ing 4s 1ye sadism 5tic 2id 2lesman
-6en 3iva 2nctity 3dman 5en 3ity 3k 3serif 2tanic 2vories 2wdust 1canties 3re 4let 4ves 2enery 4ic 2ope 2rape 1eafood
-3man 4en 3red 2crecy 5te 2eded 4ing 4s 3n 3page 2lves 2nility 3t 2renity 3ies 2verity 2wage 3n 1haken 3ll 3ven 2eaf
-4the 3ds 3ep 4red 6r 6st 5ing 3lf 3riff 2ied 4s 3ne 3vered 2one 3ok 3wered 4man 5en 4n 2rank 4pnel 3ewder 3unk 6en 2yer
-4st 3ing 3ness 1idelong 2licon 3ken 3lies 2mmered 2nce 3e 2te 1kate 2ewered 2idded 5ing 4s 1lain 3te 3very 2ept 2ime
-3pshod 2ope 2ung 4k 3rred 5ing 1mallish 5pox 2itten 2ote 1nipe 2obbery 1obered 6r 6st 5ing 3riety 2ccer 2dded 4ing 3ium
-3s 2ftware 2lidity 2me 4day 4how 2othe 2rcery 3ta 2ught 3red 5r 5st 4ing 2wn 1pacial 3rred 5ing 3te 3yed 4ing 4s 2ectra
-6um 3d 3nt 2ice 3lt 3nach 3ttle 2oilt 3ken 3radic 2rang 3ung 2un 3rred 5ing 1qualor 1tamina 3nk 3rdom 4e 3tuses 2eadied
-7s 6ly 3llar 3rling 2ickies 3gmata 3muli 6us 3rred 2olen 3od 3rage 4eys 4ies 2rata 5um 3ewn 3icken 4dden 4fe 4ven 3ode
-4ve 3uck 4ng 2ubble 3ck 3dies 4ying 3ng 4k 1uch 3kered 2ede 2itably 4e 2lkies 2mmered 2nbathe 3g 3k 4en 3light 5t 3up
-2pplied 7s 2rlier 6st 1wam 3the 2ept 2ollen 3re 4n 2um 3ng 1ynopses 6is 3tax 2philis tabbies 3led 5s 4ing 2ken 2lc
-3lied 6s 4ying 2mpered 2pe 4red 2rred 4ing 2ught 2xation 1eamwork 3red 4ing 2dium 2ethe 2mpered 5sts 2nacity 3ded 4ing
-4s 3nis 2rmini 6us 3rific 2stable 4ed 4s 2tanus 3hered 1hat 2ee 3me 3n 4ce 3re 5by 5in 5of 6n 3sauri 4is 2ief 3s 2ose
-3ugh 2rew 3ice 3ough 4wn 3usts 2yme 1idied 5s 3ying 2e 2le 3l 2melier 3idity 2nder 2reder 6st 2ttered 1oday 2ld 2me
-2night 3ne 2o 3k 3lkit 2rn 2te 3tered 2wered 2yed 3ing 3s 1raction 3de 3gic 2eaties 3ndies 2ickery 3pe 3via 2od 4den
-2uancy 3sted 5s 1ubular 2ition 2mmies 1wice 3light 3ne 1ying 2phoid 4us ugh 1lterior 1mpteen 1nable 2born 3roken 2cut
-2der 3id 3one 3ying 2easily 2filled 3unny 2heard 2ison 3te 4ies 2less 2marked 3oved 2named 2paid 3roven 2real 2said
-3een 4t 3igned 3olved 3tuck 3uited 4ng 2to 4ld 3ying 2used 2wanted 4shed 3ell 1pheld 2keep 2on 2stairs 4ream 2tight
-3own 1ranium 2gency 2ine 1s 2efully 1teri 4us 2most 2tered 5ing 5ly validity 3or 4ur 2ne 2se 1eal 2nison 3om 2racity
-3batim 4iage 3min 3sus 3tebra 4ices 5go 3ve 2sted 4ing 4s 1ia 2olence 2rile 5ity 3tuoso 2tality 2vacity 1olcanic 3ition
-1ying wade 2ge 4red 5ing 2nds 3e 3na 2rded 4ing 4s 3fare 3like 3mth 3time 2s 3tage 2tchman 6en 3ered 3t 2vered 2ylaid
-1eaponry 3ried 6s 5ly 2dded 5r 3lock 3s 2eded 4ing 4s 3klies 2irder 6st 2lfare 3tered 2nt 2pt 2re 4wolf 1harf 3tever
-2eat 3nce 4ever 3reas 5by 5in 5ver 3ther 3w 2ich 3ne 4nied 7s 3skies 5ys 3zz 2o 3a 3ever 3m 3se 1ickeder 6ly 2ldlife
-3fully 2nded 4s 3e 3ged 4ing 2sdom 2thdrew 4ered 4held 4in 4out 2z 1oes 2ke 4n 2lves 2men 2n 2oded 4ing 4sman 6en
-3llies 2rkmen 3n 3sted 5ing 5s 3thies 2t 2ve 4n 1reathe 3ckage 2ists 3tten 2ote 3ught 2ung yeasts 2ses 3sed 4ing 2t
-1oga 2nder 2urself zeal 2sts 1incked 5ing 2ppered
-= - ed ing s
-abduct 2ort 3und 1ccent 3ord 4st 3redit 3ustom 2quaint 1ddict 2join 2vert 1fflict 3ront 1irmail 1larm 2ibi 3ght 2lay
-3oy 1mount 1nchor 2ger 2noy 1ppear 4nd 1rc 2ray 1sphalt 2sist 2terisk 3ound 1uction 2dit 5ion 2thor 1vow 1wait 3rd
-ballast 4oon 2nkrupt 2sk 2ulk 2y 3onet 1ean 3ver 2ckon 2friend 2head 2labor 6ur 3low 2moan 2nefit 2rth 2stow 1isect
-1lanket 2eat 2udgeon 3rt 1olster 2nd 2ycott 1racket 2ead 4st 2ook 1udget 2lletin 2ng 2oy 2rden 3p 2tton calendar 3k
-2nker 3non 2ptain 4ion 2rpet 2tapult 3call 2ution 2vort 2w 1ensor 1hagrin 3in 5saw 4r 3mpion 2eapen 2icken 2ow 2uck
-1ipher 1lamor 5ur 3nk 3sp 3tter 3w 2oak 3ister 3set 3ut 2uck 3ster 3tter 1oarsen 2coon 2exist 2ffin 2il 2mbat 2ncert
-3duct 3flict 4ront 3gest 3sent 4ist 4ort 4ult 3tort 5ur 3vict 4oy 2o 2rdon 3set 2urier 2vet 1ramp 3yon 2ew 2imson 2ook
-3wn 1uff 2rb 3tain deadlock 2bit 3ut 2cay 3k 2duct 2em 3pen 2fect 2ign 2ject 2mean 2nt 2posit 2sist 3pair 2tail 3our
-3ract 1iaper 2esel 2ffer 2sallow 4rm 5ray 4vow 3card 4o 5lor 5rd 3favor 3joint 3may 3obey 4wn 3quiet 3sect 3tend 4ract
-2tto 1octor 2ll 2om 1rawl 2ool 1ung 3k 1warf earmark 1bb 1ffect 1lbow 2icit 1mail 1ncrypt 3umber 2deavor 2gender 2ter
-3rust 1rupt 1scort 2teem 1vict 1xalt 2ceed 4pt 4rpt 3laim 2empt 3rt 2hibit 2ist 3t 2pect 2tinct 2ult 1yeball facet
-1eint 2lt 2rret 2ster 4oon 2tter 1lail 2eck 2ounder 2uster 1oal 2il 3st 2ol 2rearm 4warn 2ster 2wl 1url 4ough 3row
-3ther garb 3land 3rison 1ear 1ift 1ladden 3mour 2int 3sten 1ong 2wn 1raph 1uest 2ffaw 2y hackney 2llmark 3o 2ndcuff 2rk
-3row 2sten 2zard 1eap 3rten 2ighten 2rald 1iccup 1ock 2liday 3ler 3ster 1urrah 1ymn 2phen impact 4rt 3end 1ndent 3uct
-2fect 2gest 3rain 2hibit 2ject 2sert 3ist 3pect 3truct 2teract 2vent 1rk jack 1ettison 1igsaw 2lt 1ockey keel 2rb 2y
-1iln 1osher lacquer 2dder 2mb 2yer 1eaflet 2ngthen 2ssen 1iken 2lt 2pstick 2quor 2ven 1oom 3sen 1ull madden 2roon
-2scara 1entor 2ow 2w 1iaow 2nister 3or 2rror 2sprint 1onkey 2ot 2rtar 2thball 2ult 3nd 1ushroom napalm 1eck 2igh 2twork
-2uter oar 1ccasion 1ffload 1ption 1rient 2nament 2phan 1utlast 5w 3smart 3weigh 1verflow 4haul 5eat 4load 4turn 4work
-paddock 3lock 2mper 2nt 2rallel 3ent 3rot 3tner 2w 3n 1eal 2ek 2llet 2rsist 3tain 1hoto 1ill 2nion 3point 2oneer 2vot
-1lacard 3nk 3teau 4form 4oon 2eat 2ummet 1ockmark 2lka 2ol 2rtend 4ion 2stmark 2wwow 1rawn 2eempt 4n 3y 2imp 2ohibit
-3ject 3long 3of 3spect 6r 3tect 4ract 1urport 1yramid quack 3il 2icken rabbit 2ck 2dio 2mp 2nsack 2tion 2ven 1eact
-3ppear 2bound 3uff 2call 3eipt 3ount 2dden 3esign 3irect 3raft 2elect 2flect 2gain 3iment 4ster 2ign 3n 2join 2lay 3oad
-2main 2open 2play 2sign 3ort 4und 3trict 3ult 2tort 3reat 2vamp 3isit 2ward 1icochet 2ft 2pen 1ocket 2ughen 1umor 4ur
-sadden 2fari 2una 1cald 3rf 2hool 2issor 2ript 3oll 2uff 1eat 2ction 2ep 3saw 2gment 1hack 3ft 3rk 3tter 2eet 3lter
-3pherd 2oal 3o 2roud 2udder 3nt 1ignpost 2phon 1kirt 2unk 1lant 2eigh 3w 2iver 2ump 1mock 3lder 3ther 3ulder 1nack 3il
-2owball 4plow 1oar 2ck 2il 2licit 3o 1peck 2onsor 3of 2rain 4wl 3out 2urt 1quirt 1tall 2ew 4ard 2omp 3op 3w 2rand 4w 4y
-3ew 2unt 1ubsist 3tract 2ccumb 3tion 2lfur 3phur 2nburn 2rvey 2spect 1warm 3y 2ill 2oon 4p taboo 2ilor 2ngo 2rget 2sk
-2xi 1eam 2em 3ter 2xt 1haw 2reaten 3ong 2umb 4p 2wart 1icket 2ff 2mber 1oilet 2ll 2mahawk 3b 2ng 2ol 1ransact 5it 2ill
-3umph 2uant 3mp 1utor 1weak unarm 2block 3urden 2cover 2fasten 3old 3url 2hook 2lock 2mask 2pick 2screw 3eat 1pend
-2load 2root 2start 2turn 1sher vacuum 2gabond 2let 1ector 2nd 2rsion 1ideo 2sa 3ion 1oodoo waft 2ll 2nt 1eigh 1hiff
-3mper 3rr 1ilt 2ndmill 3ter 1olf 2rsen 2w yacht 2nk 1ell 3p 1owl zero 1oom
-= e 1d 1s ing
-abdicat 1c 2ced 3ru 2tivat 1dvocat 1gitat 2onis 5z 1lienat 2lud 1mputat 1nimat 2notat 1p 1rcad 3hiv 2ous 2riv 1ttir
-backfir 2ndag 2rbecu 3g 3rag 1eetl 2grudg 2hav 2war 1lad 3r 2ous 1oggl 1rais 2idl 2ocad 1udg 2ndl 2rbl 3gl cach 2lv
-2psiz 4ul 3tur 2scad 3tl 1hrom 2uckl 1lon 1oalesc 2incid 2k 2llaps 5t 2mmun 3pet 2nclud 3not 3spir 3verg 4inc 4uls
-2pulat 1radl 3n 2emat 2ing 3tiqu 2umpl 1ultur 2rdl 3s daz 1eceas 3imat 3orat 3reas 2dicat 3uc 2fecat 3lat 2legat 4t 3ug
-2mis 3ot 2not 2plet 3os 3rav 4iv 2serv 2tonat 2valu 3iat 1ictat 2k 2sguis 3lik 3tanc 3us 2verg 3ulg 1om 3inat 2nat 1ron
-2udg 1windl eclips 1ducat 1k 1laps 2evat 2ongat 1manat 2erg 2igrat 2ulat 1nclos 3or 2rag 2su 2twin 2visag 1rod 1scalat
-2timat 1vacuat 3luat 2idenc 1xampl 2cavat 3lud 3ret 2hal 3um 2il 2ud fatigu 2z 1inalis 6z 3ess 2zzl 1lar 1ondl 2otnot
-1ractur 1udg 2migat gangren 2rag 3gl 1enerat 1lanc 2imps 1org 1raduat 2imac 1urgl 1yb 2rat hassl 1esitat 1ing 2v 1ord
-1urtl imitat 2mers 3unis 6z 2plor 3uls 1ncens 3lud 3reas 3ubat 2dicat 2flam 2itiat 2sulat 2undat 2voic 1rrigat 4tat
-1solat 1terat jad 2undic 2wbon 1iggl 1umbl knif 2uckl lacerat 1egalis 6z 2verag 1iberat 2gatur 1ocalis 6z manacl 3dat
-3icur 3tl 3ur 2rinat 2ssacr 5g 1edicat 4tat 2ssag 1idwif 2grat 2k 2litat 2sguid 3quot 3typ 2tigat 1odulat 2tivat 3oris
-6z 2uss 1utat 3ilat 2zzl narrat 2useat 2vigat 1egat 2ttl 1icknam 2trat 1ominat 2odl 1udg 2merat obligat 1perat 1utlin
-5v 3rag 1verdos 4rat 5ul 4us pancak 2ralys 6z 2stur 2us 1eev 2nalis 6z 2opl 2rmeat 3oxid 3spir 3vad 1has 1ickl 3tur 2ec
-2qu 2rat 1lagu 1ois 2pulat 2rpois 1rais 2eambl 3ced 4lud 3fac 3mis 3sid 4sur 2is 3z 2ofil 3trud 1uddl 2k 2ls 4at 2nctur
-queu radiat 2ffl 2nkl 2z 1eassur 2buk 2ced 3reat 2defin 2fus 2gulat 2legat 2nam 3egad 3ovat 2phras 3riev 3uls 2rout
-2sembl 2typ 2unit 2ver 1idicul 2l 2post 3pl 1oug 1uminat 3pl 2ptur sabotag 2livat 3ut 2tiris 6z 3urat 1cath 2rupl 2uttl
-2yth 1eced 3lud 2eth 2ntenc 1hackl 2eav 3lv 2owcas 2uttl 1idelin 3l 2ev 2mulat 2r 2tuat 1lak 2uic 1neez 2iffl 2uggl
-1plurg 2or 1quir 1tagnat 3k 3mped 3rtl 3v 2ockad 2rok 2yl 1ubmerg 2ffic 2ppos 2rfac 3mis 1werv 2ip 1yring tabulat 2ngl
-1elevis 2nur 2rrac 2xtur 1hiev 1itl 1oggl 2lerat 2ppl 2usl 1rickl 3pl 2uncat 1ussl 1wing 1yp umpir 1nnerv 2settl 2tangl
-1rinat vacat 2lidat 1enerat 3tur 2rs 1ibrat 2c 2olat 2s wedg 2lcom 1inc 2v 1rith yok zon
-= - ed 1r 2s ing s
-abscond 3tain 1sk 1ttack 1ugment backhand 4pack 2rb 3gain 3k 3ter 1eep 2tray 1icker 2rd 3th 1last 2ight 3nk 1oat
-2okmark 3m 2rder 1rawl 2ighten 2oil 1uff 2nk 2rrow campaign 2talog 2ulk 1ement 1hant 3rt 2eat 2urn 1lamber 3ng 2ink
-1oast 2in 2mplain 2ntend 3vert 2ok 3p 2w 1rochet 3on dampen 2ng 2rken 3t 2ub 2ydream 1ecant 2fault 3eat 3raud 4ost 2lay
-3imit 2scend 3ert 2vour 1iet 2sclaim 3sent 3turb 1ock 1rain 1uff egg 1ssay 1xpound fawn 1lank 2ick 2out 3w 1reight
-3shen gang 2rden 1ild 2rd 1low 1naw 1rant 2oan 3om 3wl 1uard 2lp halt 2rpoon 3vest 2unt 1eat 2rd 2w 1int 1onk 2of 3t
-2stel 2wl 1ull 2nt 2rl inform 2vert jail 2ywalk 1oin 2urney keyboard 1nead labor 4ur 2mpoon 2under 1eap 1isp 1oaf 2iter
-2ok 3t 1umber 2rk mask 2ul 1oan 2ck 2isten 2lt 2w 1urder nick offend 1rbit 1ust 1wn pander 1eck 2ep 2ster 2tition
-1icket 2lfer 1laster 2under 1osition 1ray 2etend 3view 2otest 3wl 1ump 2nt quilt raft 2id 3lroad 2nsom 1eam 2ef 2spond
-1iot 2vet 1oam 3r 2mp 2w saunter 1calp 2off 3ot 3ut 2ream 1ew 1hampoo 3rpen 2irk 2oplift 3ut 2riek 4mp 1kulk 1lander
-2umber 1melt 1nick 2ort 1often 2journ 2lder 2w 1pew 2lint 2oil 2ray 3int 1quander 4wk 3eal 1taff 3mmer 3rt 3tion 3y
-2iffen 2omach 2rain 3oll 2utter 1ubvert 2ggest 2mmon 2pplant 2rf 2spend 1weeten tamp 2ttoo 2unt 1empt 2nt 1hrill
-1ighten 2nker 1oboggan 2ot 2ughen 3r 2w 1rail 3mp 3wl 2oll 3op 2uck 3mpet 1uck 1weet usurp vacation 1ent wait 1eaken
-2ekend 2lt 1hoop 1iden 3ow 2nk 1oof yawn
-= - ly ness
-abject 2struse 2usive 1ccurate 1daptive 2equate 2roit 1gile 1loof 1morous 1nxious 1pposite 1rcane 2duous 2id 1vid
-1wesome bare 1elated 1izarre 1lessed 1oastful 2gus 2orish 2yish 1roken 2utish cautious 1hildish 1lose 1omical 2ncave
-3trite 2pious 2vetous 1ritical 1urious debonair 2cent 3isive 3orous 2finite 2licate 2mure 2vious 1iscrete 3tant 2verse
-3isive 1runken 1ubious effusive 1lusive 1motive 1ndless 2ormous 2vious 1ternal 2hereal 1vasive 1xplicit fabulous 2cile
-2tuous 1earsome 2rtile 2stive 2tid 2verish 1iendish 2nite 1oolish 2rlorn 1ragile 2igid 2ugal 1urtive game 2rish
-1enerous 3ial 3uine 1irlish 1lobular 3rious 1odless 2rgeous 1racious 3dual 2ievous habitual 2ggard 1eedless 2inous
-2llish 1ideous 1orrid 1uge 2mane 3orous illicit 1mmense 2pish 3licit 3olite 3roper 1nactive 2cisive 2direct 2ept 3rt
-3xact 2famous 3irm 2human 2nate 2sipid 2trepid 1rate 2onical joyous lame 2nguid 2sting 1eaden 1istless 2vid 1ogical
-2nesome 2psided 1ucid 2kewarm 2minous 2rid 2scious 3trous mannish 2ssive 1eager 4re 1orbid 3ose 1undane 2te 1ystical
-naked 2useous 1ebulous 2edless 2rvous 1oxious 1umerous obese 2vious 1dious 1minous 1nerous 1rnate 1vert pale 3lid
-1eevish 2nsive 2rverse 1iggish 2ous 2teous 3iful 4less 1lacid 1ompous 2rous 2werful 1recious 3vious 2ofuse 2udish
-1ublic 2nitive rabid 2ndom 2pt 2ucous 2venous 1esolute 3tive 4less 1igid 3orous 2otous 2pe 1oguish 2tund sacred 2ge
-1elfish 2nsual 5ous 2rious 3vile 2vere 1heepish 1inister 1kilful 3ttish 1lavish 2uggish 1nobbish 1odden 2mber 4re
-2norous 2rdid 1pacious 2ecious 2urious 1tudious 2ylish 1udden 2preme tacit 1earful 2dious 2nuous 2pid 1icklish 2resome
-1orrid 3tuous 1rustful 1urgid 1ypical uncouth 2even 2just 2kempt 2lawful 2sure 1sual vacuous 2lid 1enomous 2rbose
-1icious 2gorous 2rtuous wayward 1ondrous zealous
-= - ly
-abnormal 2ortive 2undant 2ysmal 1ctual 1damant 2jacent 1ffluent 1moral 1ngular 1pparent 1rdent 2rogant 1sexual 2hamed
-1ural 1verse banal 2roque 1enign 2stial 1latant 1rutal 1uoyant carnal 2tholic 2usal 1erebral 3tain 1ivil 1linical
-1ogent 2herent 2lossal 2mmunal 2nical 3jugal 3vex 1rucial 1ultural 1ynical decrepit 2fiant 2mented 2ntal 1igital
-2ligent 2sloyal 3mal 1ocile 2rsal elegant 2oquent 1minent 1ntire 1rrant 2udite 1special 1thical 1ventual 2ident
-1xultant factual 2mous 2tal 1ervent 2udal 1lagrant 2ippant 2oral 2uent 1ocal 1ragrant 3ntic 2ontal 1urious 2tile
-glacial 2obal 1rade hesitant 1umid ignorant 1mmature 3inent 3oral 2plied 3otent 3udent 1ndecent 3olent 2formal 2herent
-3umane 2secure 3olent jarring 1esting 1ocular 2vial 1ubilant 2dicial kidding latent 1eering 2nient 2thal 2xical
-1ibelous 2near 1yrical magical 2niacal 2rital 3tial 2ternal 2ximal 1edieval 4ocre 2ntal 1inimal 2staken 1ost 1uscular
-2tinous 3ual 1ythical nautical 1eural 1ominal 2tional obedient 1i 1ptical 4mal 4onal 2ulent palatial 2pal 2ssing
-2ternal 1eculiar 2erless 2nal 2rilous 2tulant 1itying 2votal 1liant 1oetical 2ignant 2pular 2stal 2tent 1regnant 3natal
-2imal 4eval 2udent 1unctual 3gent 2tative racial 2diant 2mpant 1ectal 2gional 2levant 3iant 2medial 2sonant 2ticent
-2verent 1uinous 2ral searing 3sonal 2cular 2nile 3tient 2veral 1imilar 1ole 1patial 1tagnant 2erile 2oical 2udied
-1urgical 3real taciturn 3tical 2pering 1emporal 2xtual 1hus 1idal 1olerant 2nal 2pical 2wering 1ragical 2ibal 3vial
-2opical 2usting ultimate 1nbiased 2erring 2tiring 2usual 1rbane 2gent vacant 2liant 2rious 1ehement 1ibrant 2olent 2ral
-3tual 3ulent wavering 1earying 1oman 2rkman
-= ies y
-abilit 1ccurac 2tivit 1dulter 1ffinit 1genc 1menit 1ncestr 3hov 2nuit 2omal 2tibod 2xiet 2ybod 1rter 1trocit baker
-2lcon 2tter 1elfr 1igotr 2nar 1oundar 1rewer 1usybod 2tcher canar 3ner 2pacit 2sualt 2tegor 2valr 3it 1emeter 2ntur
-2remon 1harit 2err 1ivilit 1lerg 1omed 3pan 2ronar 2untr 3rtes 1rudit 3elt 2ybab 1urrenc debilit 2cenc 2it 2licac 2nsit
-1ietar 2gnit 2ngh 2vinit 1oil 2wr 1raper 1umm easterl 1cstas 1ffig 1mbass 2issar 1nem 2mit 2ormit 2tit 3r 1qualit 3it
-1ternit facilit 3ult 2llac 3sit 2mil 2talit 1ift 2refl 2sher 1oll 2rger 2undr 1railt galax 1entr 1lossar 1ood 1ratuit
-3vit 1upp heres 1ickor 1umanit identit 2ioc 1mmunit 2purit 1ndustr 2fam 4ntr 2sanit 2timac 1vor jalop 1ewelr landlad
-2undr 2vator 1egac 4lit 1ibert 3rar 2tan 1obotom 2calit 2rr 2tter 2yalt 1ullab 2minar 2nac 2xur mahogan 2jest 3orit
-2lad 2turit 1imicr 2nistr 3orit 2ser 1obilit 2cker 2ralit 3tuar 1yster nativit 1icet 2net 3n 1obod 2velt 1urser obituar
-1ddit 1utcr 1var padd 2ns 3tr 2pac 2rit 2str 1enalt 1olarit 2tter 1riorit 2odig 3phec 3x 1urit qualit 3ndar 4tit rarit
-1ealit 2finer 2gistr 2velr 1igidit 2valr 1obber 2sar 2tar 2yalt safet 2vager 1carcit 2rutin 1ecurit 2ntr 2vent 1hant
-2err 1ixt 1ociet 2mebod 2rorit 1ubtlet 2ndr 2rger 1ymmetr 3path tapestr 1enanc 3denc 1heolog 2irt 1otalit 1raged 2ilog
-3nit 2oph 1went 1yrann utilit vacanc 2gar 2nit 2riet 3sit 1elocit 1icinit yearl
-= e 1d 1r 2s 1s ing
-abus 1ccus 1dher 1mbl 1ngl 1veng balanc 2ptis 5z 1esieg 1icycl 2k 1laz 2ockad 1or 1rac 2ows 2uis 1uckl 2gl 2lldoz 2ngl
-cackl 2ndl 2rous 1ed 1has 2equ 2im 2ok 3rtl 1leans 1obbl 2erc 2llid 3onis 6z 2mbin 3pil 4os 2nfid 3jur 3triv 2r 1rat
-2uis 3sad dabbl 2ngl 2r 2wdl 2zzl 1eceiv 3od 2fam 2lv 1igitis 6z 2spers 1oodl 1rap 2edg 2ibbl 1ynamit encod 2sur
-1qualis 6z 1ulogis 6z 1xpedit 3lor fak 1enc 1igur 1orag 1umbl gambl 2z 1lid 1obbl 2ug 1riev 2op 3us 1uzzl haggl 2ndl
-1eadlin 2ckl 2dg 1ik 2r 1obbl 1umanis 6z 2rdl 2stl infus 2hal 2scrib 2trigu 4ud 2vad 3ok keynot lanc 1eas 2ctur 1oung
-meddl 2moris 6z 2rg 1inc 1uffl nibbl 1urs 3tur 2zzl ogl 1ptimis packag 2ddl 2rad 1eddl 2rfum 1ik 2llag 1lung 1ollut
-2thol 1ranc 3ttl 2epar 2oduc 3pos 3vok 2un 1ursu quibbl ravag 1ecit 3lin 2duc 2liev 2neg 2scu 2vok 1hym 1ic 2fl 2v
-1omanc saddl 2lv 1caveng 2hedul 4m 2rabbl 4mbl 3ib 1educ 2quenc 1huffl 1ilenc 2zzl 1muggl 1nor 1parkl 2lic 1quabbl
-1tapl 2ickl 2ok 2raddl 4ngl 2umbl 1windl tackl 2ilgat 2ttl 1hrottl 1ickl 1oddl 2rtur 1rampl 2ifl 2ounc 4p 1umbl vaporis
-6z 1erg 1oyag waffl 2iv 2rbl 1eav 1hal 2eedl 2istl 3ttl 1ip 1restl
-= - ly s
-additive 1erial 1mp 1nnual biennial 2nomial 2sexual 1ovine capital 2rdinal 2valier 1entral 1hemical 1ircular 2tizen
-1lerical 1olonial 2mrade 2nstant 2rdial 3poral 2usin 2ward 1reature 2iminal dastard 2ughter 1ecadent 3imal 1iagonal
-1ominant 2wnward 1ual eastward 1xterior 5nal facial 2miliar 1eat 2deral 1ifth 2scal 1ormal 2urth gallant 1eneral
-1rinding heaven 1ostile 2ur ideal 1llegal 1mmortal 2p 1nnocent 2tegral 4rnal 2verse lawyer 1egal 1iterate 1owering
-maiden 3n 2nual 2rginal 2terial 3ron 1edian 4cal 2morial 2nial 1ilitant 1odal 2ment 2nth 2ral 3tal 1usician nasal
-2tional 1eutral 1ight 1ormal 2vel official 1ral 2iental 3ginal 1utward 1ver penitent 2rsonal 1hysical 1leading 1olitic
-1ressing 2ince 2odigal radial 2scal 1egular 2sidual 1inging 2tual 1outine 2yal 1uffian 2mp salient 1cholar 1erial
-1ister 2xth 1loven 1ocial 1pinal 1tirring 1uperior tenth 2rminal 1hermal 2ird 1oward upward vagrant 1erbal 3tical
-1isual 2tal 1ocal week 2stward 1izard 1orld
-= - es
-abacus 2yss 1ctress 1lkali 1pex 2pendix 1sbestos 1tlas backlash 1eech 1onus 1rooch 1usiness calico 2mpus 2rcass 3go
-2tfish 1hili 1itrus 1ongress 2rps 2smos 2untess 1rayfish 2ocus 3tch 2ucifix 3tch 3x 1ypress domino 2ne 1uchess 2plex
-empress 1quinox 1xcess 2odus 1yelash fetish 3us 1iasco 2nch 1lu 1ortress 1racas genius 1oddess 2ldfish 2ulash 1rotto
-1ulch hero 1iatus 1utch impetus 1nflux 1ris 1sthmus jackass kindness lingo 2oness 1otus mailbox 2ngo 2ttress 1inibus
-3us 2stress 1orass 2squito 2tto non octopus 1mnibus 1nus 1pus 1strich 1verpass pancreas 2radox 3ish 3ole 1elvis 2tit
-1hoenix 1lus 1orch 3tico 2stbox 2tato 1rincess radish 2vin 1oach 1uckus sash 1implex 2nus 2x 1phinx 1tarfish 2ench
-2ylus 1unglass 1yllabus than 1omato 2paz 2rnado 1ripos vas 1irus 1olcano 2rtex walrus
-= - ed 1r ing s
-acclaim 1scend 2sault 3ent 4rt bait 2llot 2ng 2wl 1lacken 1olt 1raid 2oaden 1uck chasten 2eep 1lack 3mp 2ock 1oncoct
-3found 2venant debunk 2pict 1isrupt 3tort 2vert exhort 2tort fatten 1eign 1illet 1latten 2oor 1oray 1rown gallop 2sp
-1loat 1runt hail 2mper 2rbor 5ur 1inder 1oist 2odwink 3p 2und 1usband infest 3lict 2sult jeer kayak 1owtow lack 2rk
-maim 1ull nail obey 2struct 1verlook pervert 1light 1ortray 1revail quell 3st recant 2ject 2pent 3rint 2quest 2vert
-3olt saw 1callop 2owl 1hield 2uck 1icken 2gh 1pawn 2ear 2ool 3ut 2urn 3tter 1tack 2int 1ucceed 1wallow tilt 2nt 1out
-unload volley 2w waken 2llow 2rp 1ean 1ound 1reak 3st
-= - ed 1s ing
-abscess 1ccess 1ffix 1lias 1nguish 2nex 1x batch 1each 2lch 1irch 1lanch 2emish 2itz 1reach 2unch 1uffalo 2ttress
-1ypass callus 2ucus 1ensus 1horus 1inch 1lash 2ench 2imax 2utch 1ompass 4ress 2nfess 2uch 2x 1rouch depress 1ismiss
-2tch 1omicil 1rench embargo 2phasis flex 2ux 1ocus gash 1nash hash 1ostess 1unch 2sh inch 2fix jinx latch 1eash 2ech
-1unch 2r mesh 1ismatch 1ulch notch obsess 1ppress 1utclass 1w parol 1erch 3plex 1ickax 1ossess 2uch 1refix 2ofess
-3gress quash recess 2gress 2hash 2tch sandwich 2t 1cop 1nitch 1uffix 2ppress teeth 1orpedo 2ss 1rellis undress 2leash
-varnish 1ex winch 1rench
-= e 1d 1r 1s ing
-approv 1spir 2sur bustl castrat 1haf 2id 1ircl 2vilis 6z 1onced delud 2spis 1ilut 2sclos 3suad 1ous elud 1vok 1xpos far
-garbl 1estur 1irdl 1lov 1rudg harangu 1uddl idealis 6z 2olis 5z 1mped 1ndulg 2spir 1temis 5z jostl ladl 2ps 1eagu
-mainlin 2ngl 2ximis 6z 1enac 1ingl 3imis 6z 2sus 1uddl oblig perus 1lacat 2edg 1or 2unc 1ractis rak 2mpag 1ehears 2laps
-2sid 1iddl 2ns 1ous 1uffl 2mmag scourg 2uffl 1erenad 1hov 1nooz 1olac 1truggl 1ubdu theoris 6z 2riv 1rudg unionis 6z
-1pdat waddl
-= - er 1st ly ness
-abrupt 2surd 1crid 1pt 1ugust 1wkward bland 2eak 1old callow 1heap 2ic 1lever 1oy 1rass 1urt daft 2nk 2rk 1ead 3f 2ft
-2vout 1iscreet 3tinct 1our 1umb eager fond 1rail gaunt 1ruff harsh just lax 1ewd 1oud meek neat pert 1leasant 1rofound
-3ud quaint 2ick recent 1obust 2tten sallow 1lender 1olemn 1qualid 1taid 2olid 2rict 2ubborn 1uccinct 2llen taut 1hick
-2orough 1imid uncommon 2fair 2kind 2sound vivid weak 1ooden
-= - s y
-advisor 1nalog 2tonym 1tom 1uditor baron 1eaut 1inder 1urglar 2tler carrot 1lique 1repe 1urd 3sor 2tler dill 2rector
-1rought 1ynast educator 1ight 1xecutor felon 1riar gimmick 2rl 1lutton 1rinder 2ocer herb 1ierarch 1omonym inventor
-jiff leather 2mon maggot 1eadow 2diator 1onarch 2untain 1ule nook oka 1rator peon 1redator 2ior satin 1eminar 2nsor
-1mith 1pider 1ynonym 2rup toad 2urist 1ripod velvet 1ictor 2llain 2negar willow
-= able e 1d 1r 2s 1s ing
-absolv 1dmir 2or 1nalys 5z believ 1rib censur 1leav 1ommut 3put 2nceiv 3dens 3sum 3ven debat 2cid 3lar 4in 2fin 2scrib
-1ispens 4os 4ut 3solv 2vid 1up eras 1vad 1xercis 2plod guid ignit 1mpos 1nflat 2sur 1ssu mobilis 6z observ 1ptimiz
-1rganis 6z 1xidis 5z persuad 1reserv 2omot 3v 4id 1urchas receiv 3ycl 2fut 2lat 2mov 2solv 3tor 2triev 2vis 3olv solv
-1queez
-= - ed 1r 2s ing 3s s
-attend blunder 1oard 2il 2mb 2rrow 2w 1rew carp 1omb darn 1rill fasten 1east 1ield 2ll 1ollow 2und gather 1olf 1raft
-2eet 2oup hang 2rden 2wk 1ijack imprint kill 1nock lighten 2nger mark 1urmur peel 1oison 2und rant 1eckon 2tail 1oast
-2ll scold 3ur 1hear 1ift 2gn 1lay 1mack 1oak 1pank 1tamp 1uck thicken 1urn wander 1hack 2iten
-= - able ed 1r 2s ing s
-absorb 1dapt 2d 2opt 1nswer 1pplaud bank claim 2ick 3mb 1ondemn 3form defend 2mand 2sign 3troy 2test 1iscount expend
-3loit 3ort 2tend farm 2shion 1ilter 1old hack 1onor 4ur import laud 3gh 1earn 1ift 2nk 2sten 1oan 2ck maintain 2rket
-pack 2rdon 1ension 1low 2umb redeem 2form 2pair 3eat 2strain 2turn 2view seal 1hock 1ort walk
-= - ed ier 2st 1ng s y
-bead 3m 2ef 1ulk chalk 2eek 2irp 2unk 1lump 1raft 3nk 2eak droop film 1luff 1oam 1reak 2ill 2oth gnarl 1oof 1ust heft
-1uff ink jaunt 1erk kink loft malt pearl 2rk 1ulp quirk racket 1isk screw 1ilt 1kimp 1mear 3ll 1now 1oap 2up 1pook 3rt
-1teel 2orm 1ulk thirst 1rend 1wang worm
-= - ed s
-antler 1pron bigot 1oulder 1ullet cell 1hamber 1olumn 2nceit 1rock fang 1ever gill helmet 1ighbrow 1othead jacket
-leotard 1ichen moat norm overhand pigtail 2llar 1laid 1ortal 1rong redhead scepter 1ector 2diment 1kylight 1tanza 2ilt
-talon 1ension 1oga 1urban 3ret visor waist yolk
-= - able ed ing s
-account 2t 1fford 1llow 2ter 1ttempt 3ract 1vail 2ert confirm 3nect 3sider 3tract 3vey 1redit deflect 3orm 2pend
-1ishonor 3mount 3play edit 1lect 1xtract ford implant 1nherit mention perturb 1redict refill 3und 2mark 3ember 2scind
-3tart 2tract 1uin sanction unreason visit
-= - ed ing s y
-arrow billow 1lister 2ubber 1rick 1ull cartoon 1inder 2rcuit 1otton 1ushion factor 1idget 1lirt 2ock 3ur 2unk 3tter
-glitter 1ull hook 1ump jell martyr 1ildew 1onitor park 1eak 1illow 1owder quaver 2iver rook scrawl 1leet 2ither 1quall
-1wirl turf veer 2in
-= ier 2st 1ly 1ness y
-air 1ngr clums 1rust dust fier 1lims 2ower 1rost 1uss greed haught 1ungr leer mist 1ood 1ust nast 2tt pesk queas rust
-seed 1habb 1ogg 2rr 1turd 1ultr tard 2wdr 1ips uncann 2happ 2luck 2tid 2war 3ield 3orth wind
-= - ed 1r 2s ier 2st 1ng s y
-bloom 1rood 1ump 2st camp 2nt 1haff 1ork 3n 1ream 2oak down 1raft jolt 1ump kick lard 1oop 1ump milk 2nt palm 1uff rock
-sand 1neak 2iff 2oop 1queak 1team 2reak 3ing 2ump tack 2lk 1hread 1oast 1wist wield
-= - ed 1r 2s 1s ing
-ambush bleach 1urnish 2zz clinch 1oax 1rash 2ush dash 1ispatch fetch 1inish hitch 1oax launch 1urch march 2sh 1et 1im
-1unch pinch ranch 1elax 2search scorch 1kat 2irmish 1mash 1ooth 1titch thatch 1rench 3spass vanquish 1ouch waltz
-= - ed ing 3s s
-awaken 2n belong 3t christen 1lown 1oat 2ugh dawn 1eaden 2brief 1rown fail happen junket meander 1isspell 1otor pair
-1elt 1roceed rework slacken 1matter 1neer 1urround unveil 1plift veil 2neer 1omit warn yearn 1ield
-= - ly ness r st
-adverse 1stute brittle 2usque chaste 1oarse 2ncise 1rude dense false 1ierce gruesome handsome 1oarse impure 1nane
-2tense lithe naive 1ice obtuse rife 1ude scarce 1erene 1incere 1parse 1uave terse 1rite unique 2safe vile winsome
-= - ly ness s
-abrasive 1cid 2tive 1dept 2hesive backward casual 1overt 1reative 1urrent expert feminine 1luid imperial 1ntent 2ward
-juvenile laggard 1iberal 2teral modern natural opposite partial 2ssive 1ositive radical 1elative singular 1pecial
-1talwart 2rait upright
-= e 1d 1s ier 2st 1ng y
-ach bristl 2onz 1ulg chanc 2ees 1raz 2inkl 1urv ding 1rows fring 1um glar 1oos 2r 1rizzl 2oov hast kindl laz 1ous mir
-nos ooz smudg 1nak 1pik 3ndl tinkl wrinkl
-= - ed 1r 1st ing ly ness s
-black 3nk 2unt 1risk calm 1ompact 2rrupt direct faint 1irm 1leet 1oul 1rank hollow keen limp mellow narrow 1ear perfect
-1lump quiet rough sick 1leek 2ight 2ow 1teep 2iff tender 1ough
-= - ier 2st s y
-balm 2wd cliff dew 1ough 1raught fern 1lint gaud 1erm 1rump hill jitter length 1oam 2on meal 1ight 1urk naught runt
-scruff 1ilk 3l 1punk tang 1een 1horn wart 1isp
-= - ing s
-befall 1rowbeat canyon fagot 1orswear inlay kneel mislay 4ead outgrow 3lay 1verbear 4draw 4grow 4hang 4lay 1yster razor
-1ebind 3uild 2draw 2read 2think 1oster scaffold trunk unsay 2wind withdraw 4hold
-= able e 1d 1s ing
-allocat 1scrib 2sum compris 2nfus 3serv 4tru 1reat deplor 2riv 1iagnos 2lat 2sprov endur 1quat 1xcis locat machin
-perceiv 1resum realis 5z 2liv 3ocat 2put 2serv 3um 2us 1otat surviv
-= - d s
-acre 1rticle barnacle 1elie disease fibre 2ssure gargoyle hue lair 2ttice 1iar mustache nature 1uance pedigree 1hysique
-1innacle 1lea 1ro sceptre 1hrew 1ud tentacle 1hrone untie volume weir
-= ied 2s y 1ing
-amnest berr 1rand canop 1larif 1rucif 1urts deif 1ignif edd ferr 1lurr glor horrif 1urr marr 1iscarr 1ortif 1ummif 2tin
-1ystif petrif retr scurr 1olidif 1tratif terrif 1ravest
-= e 1d 1r 2s 1s ing 3s
-bak carv 1oupl 3rs engrav forg 1ram grappl hid juggl leav pars 1ierc 1urg rais 2mbl 2ttl 2v 1ul 2stl sampl 1cribbl 1erv
-1hav 1prinkl teas wrangl
-= - er 2s s
-broth 1urg cent 1olt falcon guild hamburg 1ell 1ighland infield 1sland knack mission newscast outfield pond 1rison 1uck
-quart scamp 1hiv 1nook 1undown teth wagon 2rren 1estern
-= - able ed 1r ing s
-accept 1ffirm 1ppeal 1ssail 1void commend 3pound 2nquer detect 1ocument expand 3lain favor 4ur 1orfeit grasp inhabit
-melt prevent reclaim 2el 2new 2peal spill 1teer 1urmount void
-= - ness
-alike 3ve 2l 2one 1ware brackish 1uxom crowded homesick indebted 2tact much one 1range populous 1rime 2olific 3ne
-1utrid rancid seasick 2ldom together
-= - r 1s s
-airline 1rtifice clove 1ondo ewe five inside ledge marine 1illine 2te 1ola office 1utside pea recto 2venue sea 1ou
-1tove tea village you
-= - ed ing less s
-affect 1im bottom daunt 1uct exhaust function humor 4ur jaw merit 1otion object pattern recoil 2lent scent 1pirit
-1ubject 2ccour taint window
-= - er 2s ing s
-behold 1leed 1ring 1uy cricket 2oft fall 1ight 1ootball 2recast keep marathon rend seek 2ll 2nd 1ling 1wear throw
-uphold waylay 1ring
-= e y
-academ 1ffabl calamit 1redibl 1ulpabl eleganc 2igibl forcibl 1ra gullibl inedibl lenienc 2pros 1or na passabl 1otenc
-radianc sunshin treacl unusabl visibl
-= e 1d 1s ing y
-cak 1orrod deput 2stin 1impl 1rizzl expir fledg 2ounc 1reckl instanc jingl marbl 1uscl pebbl 1iddl 1olic quak ridg
-subsid 2rg trebl
-= ies 1st y
-allegor 4rg 1natom 1polog diar econom 1leg 1ulog geolog harmon ideolog jur larcen 1iturg melod pharmac rhapsod strateg
-1ymphon theor 3rap 1opolog
-= - ed ing led 1ing s
-apparel barrel channel flannel 1unnel kennel marvel parcel 1edal 2ril 1ummel refuel 1ival shrivel 1quirrel 1tencil
-1wivel tassel 1insel 1rial 2owel unravel
-= ier 2st 1ness y
-crumm finick 1olks ghastl 1odl 1risl need paltr 1udg ricket scrawn 1lipper tawn ugl 1ngainl 3odl 2rul 2seeml water 1eed
-1intr
-= - ed 1s ier 2st 1ng y
-ash blotch 1oss 1rush 1unch fizz 1loss 1ox 1uzz grass 2ouch jazz mess sass 1creech 1quash 1tarch trash 1witch wax
-= - ier 2st y
-blear 1rawn chintz 1oz dirt 1rear 1usk filth gout musk peat 1hlegm sheen 1lush 1oot 1tealth 1warth wealth 1oods yuck
-= able e 1d 1r 1s ing
-compar 2ndon 3tinu degrad 2sir excus 2ecut ignor oppos polaris 6z 1ractic quot releas 2prov 2viv su travers utilis 5z
-= - able ed 1r 2s ing 3s s
-burn call glean heal load mail 1ount perform 1lant 2ough 1rint record 2port season 1pell 1uffer 2pport train weld 1ork
-= - er 1st ly ness s
-ancient bright 2oad cold deep great human new plain rapid 1eal shallow 1olid 1tern 2out 2raight 2upid 1wift tight
-= - less s
-context ego 1motion 1rror friction goal leader motive offence 5se passion 2th ray 1hythm symptom victim way 1eapon
-= - y
-accessor 1gon 1narch dandruff 1ross ebon flake gossamer mate 1igrator 1ope 1ustard 2tton piet 2ne store 2ripe tallow
-= - ed ing ly s
-absent clerk disorder ghost invalid knight lateral 1ord major 2nifest neighbor pimp queen ruff seem unearth 2friend
+=-s
+aardvark1bbey3ot2domen2ode3rtion2sence5tee1cademic2cident3olade2orn3ustic2reage3obat4nym3ylic2tivist3or1dage3ptor
+2dition2herent2junct2miral2obe3ption2ult2vent4rb3ice1eon2rosol1genda4t2nostic1irfield3ing3plane4ort3strip2sle1larmist
+2bino3um2cohol4ve2gebra2ley3iance3usion2manac3ond2pha5bet2tar3itude3o1mateur2biance4ence4tion2ethyst2oeba2pere2ulet
+1nagram3logue4yst5tic3thema2cestor2droid2ecdote2gel2imal2kle2nal2orak2teater4lope4nna3hem4ill3ic4dote2vil2ything3way
+4here1orta1perture2horism2ostle2petite3roval2ricot2titude1quarium4tic3educt1rbiter3or4ur2chway2dor4ur2ea3na2ia2k
+2mament3chair3pit2oma5tic2rear3ival2tefact3ifact4san3work1scent4tic2hcan3tray2ide2pect4n3irant5in2sassin3essor4t
+2teroid2ylum1theist3lete6ic2omic2tic4tude3orney1udience4o2nt2to4crat3umn1venue3rsion2iator2ocado3wal1xiom2le1ye1zalea
+2ure baboon2chelor3kbone4side2gel2llet4room2mboo2nana3danna4it3ister3jo3knote2ptism2ritone3n4yard2seball4line3ic3soon
+2throom4tub3on2you2zaar1eacon3gle2dbug3der3lam3rock5om3side3time2ehive3t2havior3ind2lief3lboy4hop3oved2nder3t2quest
+2ret2side2ta3rayal3tor2verage1ible2focal2kini2llfold4iard5on2nding2ped3lane2rdcage3thday2scuit3hop2tmap1lackout3dder
+2essing2imp3p3zzard2oc4kage3wout2uebell5ird3rb1obbin3cat2dice2nfire3net2okcase4end4let4shop4worm3n3ster3tee4h2rough
+2ugh3quet3rbon3t4ique2wel2xcar2y3hood1racelet3ggart3vo2eadth3eder2idal4e3nk2ochure3nco3om3w4nie1uffoon2lb3lfrog2ngalow
+3ion2reau3ial3ro2ttock2zzard1ye2gone2te2way cabaret3in5et3oose2cao2d3et2liber5re3orie2m3el4o4ra2nal3cer3ine4ster3nibal
+3on3teen2price3tive4or2ramel4t4van3bon3digan3ibou3nival3riage3tel4on2shew3ino3k4et3sette3taway4off2taract3erer5ing
+3walk2useway4tic2veat4rn1edar2libate3list4o4ular2ramic3eal1halet4ice3pel4lain4ter3rcoal4iot3sm2eckout5up3etah3f3mist
+3rub3stnut2i3ck3mney4p3pmunk2oir3rd4e3wder2ute1ider2gar2nema2stern2tation2vic4lian1lan3ret4inet3ssic3use2eat4vage3f4t
+3ric2ient3mate4e3nic2osure1obra2ckpit4tail3oa4nut2ercion2ffee2g3nac2inage2lander3lage4ege3onel2ma3eback4dian4t3ic3ma
+5ndo2ncept5rto3ifer3quest3sul3vent2okbook4ie2ral3duroy3nea5t3oner3ridor3sage2smetic2ugar3ncil3pon2verage5ing2wboy3girl
+3hide2yote1rackpot3nium2eation5or3ditor3ek3scent3tin3vasse4ice2ime3tic2ossbow3wbar2ypt3stal1ubicle2ckoo3umber2isine
+2lprit3t2pboard2rator3few3io3rant2stard2tback3icle3let1yclist4one2linder2mbal2nic2st1zar daemon2ffodil2gger2msel2rling
+2tabase2y3light1eacon3dline3n3rth3thbed2bt4or2cade3ibel4sion3orum2ficit2gree2letion3i4rium3ta3usion2merit3ocrat4n4tion
+2nial4m3tist2pot3th2relict3rick2scent3k4top3pot3sert2tector2viant4ce3otion1iabetic3lect4ogue3meter4ond3tribe2ctator
+2git2lemma3ution2nosaur2ocese3xide2ploma7t2saster3c4iple3k3posal3trict2vidend4sion5or1octrine2do2ghouse3ma5tic3wood
+2llar3phin2main3inion2nation3key3or2or4way2ughnut2ve2wnfall4hill4pour2zen1ragon3ma5tic3wback2iveway2opout2unkard
+1uckling2et2gout2ke2mbbell3pling4ster2nce3geon2o2ration2stbin4pan2vet1ynamic5o eagle2rache3drum2sel2ve1clectic2onomic
+2static1dict3fice3tion4or1el1ggplant2otist1ighteen5h1jection1lastic2ection6ve5or5ric6on3ment3phant3vator4en6th2ite4ist
+2k2lipse2m1mber3lem3ryo2erald2igrant3nence3r3ssion2peror3ire3loyee3orium2ulator4sion1ndemic3ing4ve2ema2igma2semble3ign
+2trant2voy2zyme1on1pic3demic3logue3sode3taph4het4ome2och2silon1quation5or3ine1ra3sure2rand2uption1scapade2sence2tate
+1thic3nic1vasion2iction1xam2ertion2otic2panse3ense3onent4sure2tent3ra1yebrow3lid3sore fabric2cade3t4ion2ilure2lsetto
+2mine2natic3fare2rewell3mland2scist3ting2ucet3na2vorite1eeder4ing2line3low2minist2nder2stival1iche3tion2end3sta2fteen
+4ieth2nalist3ding2rearm4side4work2xation3ture1lagpole4ship3ir3mingo3pjack3sk3utist2ea3w2ier2ora3tilla2utist2yer3over
+1odder2gey3horn2ible2lk2nt2od3thill5old4path4step2rehead4leg4nsic4skin4word3mula3tieth4une3um2ssil2unt5ain3rteen2yer
+1ractal5ion3nc3ud2eedom4way2ieze3gate2ock3lic3nd4tage3sting1ugitive2lcrum2neral2rlong3nace2selage3ion2ture gadget2la
+3ley4on2mbit3ma3ut2nder3gster4way2rdenia3net3ret3ter2sket2teway2untlet2vel2zelle1elding2neric4tic3ie3ocide3re3tile3u
+2ranium3bil2taway2yser1hetto2oul1iant2lt2mme2raffe3lhood3th2ven2zzard1lacier2en2obule1nat2ome1oalie3t4ee2blet4in2dsend
+2ld2ndola2odbye3n2pher2rilla2sling3pel2urmet2vernor1radient3m4mar3ndson4ite4ule3pe2emlin2iddle4iron3ef2oin3ve3wth3yne
+1uardian2inea3se3tar2lf3let2mdrop2nshot2ru1ym3nast2ration habitat2cksaw2ddock2g2irdo4line2libut3l4way3on2mlet3mock
+3ster2ndbag5ook4out4rail3gar4out5ver2rdback4ship4wood3em3lot3monic3pist3t2tchet3red2ven2ystack2zel1eadland4rest3rse4th
+3then2dgehog2ifer3ght3r4loom2liport3lo3m2mlock2n2re4tic3itage3mit3nia3oic4n3ring2xagon2yday1ick2deaway2ghway2llside3t
+2m2ppie1oarder5ing2bo2ldup2meland4ward3icide2odlum2rizon3mone3net3ror2spital3tage2tbed2vel2w1ubbub2manist3orist2ndred
+1yacinth2brid2drant2ena2gienic2mnal2pnotic2steric iceberg2icle2on1dea4list2iom4t2ol1gloo2nition2uana1lk2lusion1mbecile
+2itator2postor1ncident4sion5or2door2fant3erior5no3idel3usion2let2mate2nuendo2quest2sect3tep4inct2take3eger4rcom5ior
+5val2vasion3estor1on2ta1rritant1sle1t2alic2em jackal4daw4pot2guar2mb4oree2nitor2velin1ean2rsey2ster1ournal2ystick
+1ubilee2gular2mbo2nction5ure3ior4per3kie3ta2ror2stice kangaroo2rat1eepsake2g2rchief3nel2yhole3stone3word1haki1ickback
+4off2dney2lo4byte4gram4watt2mono2nfolk3gdom2osk2tten2wi1napsack2icker2ockout3ll1oala1udo lab2dybug2goon2mbda3p2ndlord
+4mark3e3guage5or3tern2titude3rine2ureate5l2va3ender2wmaker3n3suit2xative2yout1eakage2ctern2ek2gend3ion3ume2monade2ntil
+2opard2per2sbian3ion3son2tdown3tuce3up2vee2xicon1iaison2bretto2cence3orice2feboat4line4span4time2gament2lac2mbo3erick
+2nchpin3eage4n3guist3iment3kage2on2queur2sting2tre2zard1lama1obbyist3ster2cation3ket3ust2gician3o2in2llipop2okout
+3phole2t3ion1unatic3cheon1yre3ic macaroni3hete3kerel2dam3cap3der3house2gazine3ic5ian3nate4et6ic4olia4um3pie2id3nland
+4stay3ze2keup2ll4ard4et2ma3mal4oth2ndible4olin3grove3hole3ia5c4c3or3sion3tel2ple2rgin3igold4na3row3t4in2scot3on2tador
+2verick2xim5um2ybe1echanic2dal3ia4cine4um3ley2gabyte4ton2lodic4n2mber4rane3ento3o4ir2nu2ridian4ngue3maid2taphor3eor
+3hod3re4ic4o1icrobe2dget3night3riff3way2en2graine5nt2leage3itia3lion2mic2neral3imum4on3k3now3strel3uet2racle4ge2sdeed
+3hap3nomer3sile5ve2tt4en2xture1nemonic1obile2ccasin2dicum3ule2lecule3lusc6k2nastic3goose4rel3k3orail3soon4ter3ument
+2onbeam3ring2ralist3e3gue3on3sel2saic3que2tel3if3ley3orist5way2vie1uffin2mp2ral2seum3ket3sel3tang2tant4tion1yriad2stic
+2th namesake2pkin2rcotic3rator2tion4ve2vel1eckline4tie2gation3ligee2ophyte2phew2uron5tic3tron2wbie4orn3comer3t4on1iche
+3kel2ece2ne4teen3th2twit1ominee2nsense2on3se2stril2tation3ebook3ion2ugat4ht3n2va3elist3ice2zzle1ugget2isance2ll2meral
+2n2ptial2tmeg3rient3shell1ylon2mph oaf2k2th1belisk2jector2long2oe2stacle1ccupant2ean2tagon4ve2ular1de2ometer1ffbeat
+3ering3shoot4tage1gre1h2m1intment1kra1live1mega3n2ission1nion2looker2set2ward1pal2era5nd5tor2inion2ossum2ponent2tic
+5ian4mist5um1racle3tion2bital2chard4id2deal2e2gan5ic6sm7t2ifice3gin1tter1unce2r2tbreak4urst3come3door3house3let4ook
+3post3set4kirt1val3tion2en3rall4coat4head4lie4sea4time5one5ure4view1wl1xide packet3t2gan3eant3oda2jama2lace3ette3omino
+2mphlet2nacea3da3g3ic3orama3ther4ie2pa4ya2radigm6se4gon4keet4noid4site5ol3ka4way3lor5ur3sec4nip4on3ticle5san2ssage
+4book4er4port4word3ta4el4iche5me4or2thway3io3riot4on2uper2vilion2yload3ment3off3roll1eacock3nut3sant2can2dant3estal
+3lar2lican2nance3chant3dant4ulum3guin3nant3tagon2rcent3iod3sona3usal2tunia2w1hantom2easant2obia3netic4ic3sphor3ton
+2ysic1ianist4o2ccolo3kup3nic2geon3pen2lgrim2nt2ranha2stol5n2tfall3tance2xie2zza1lacenta3ice3net4tain3que3sma4tic3tter
+3yback4mate4pen3za2ier2oy2ural1odium2em3t4ic2lemic3io3len4ster3ygon4p2ncho3toon2odle2plar3ulace2rtent4hole4rait2ssum
+3tcard5ode4er4ing2tion1rairie3m3nk2ecinct3fect3lude3mium3sence4to3tence6se5xt4zel2imate4rose3ntout3sm2oblem3duct3logue
+3m3noun3phet4osal3tein4ocol5n3verb4ince5so3w2ude1salm2eudo2ychic1ub2eblo2lley4over3pit2ma3ice3pkin2ndit2pil3pet2rsuit
+3veyor2shover1yjama2re2thon quadrant3gmire3lm3rk4tet2iche3ll3ntet2orum3ta4ient rabbi2ccoon3ist2dar3iator2ilway3nbow
+4coat4drop4fall3sin2pport3ture2ster2tio1eaction5or3list4m2birth3uttal2cipe4tal3luse3tum2fusal2gatta3ent3ime6n4on
+2lation3ic4ef4gion2mnant3oval2newal3tal2plica3risal3tile3ublic2quiem2sident5ue4stor3pite2tina2union2verie5sal3ision
+4val3ue1hino2ubarb2ythmic1ibbon2ckshaw2gor4ur2nd3glet3k2te1oad4side2bin3ot2d3ent4o2e2gue2le2mantic2okie3mmate3ster
+2strum2tation3or3unda2wboat1ubric2cksack2naway3down3g3way2se3tic saber3oteur3re2c2dist2ffron2ga2ilboat4or2ki2lad4mi
+3mon3on4on2ng2pling3phire2rcasm3dine3i2tchel3ire5ist2ucepan3sage2vior5ur1calar4pel3ndal2enario4e3ptic2hooner2ience
+2orpion2ulptor1eaport3shell5ore4ide3weed2ct2dan4tive2edling2izure2lector2mantic3ester2nate5or3ior2quel2rgeant3mon3pent
+3um3vant2ssion2tback2ven5th1hamrock3wl2edding3ikh3rbet2oelace3rtage3t3wdown2rine2utdown1ibling2deshow4walk6y2ege3rra
+3sta2gma2lo2mile2ren3loin2xpence3teen4ieth1kein3leton3ptic2illet2ull2yline1logan1midgen1napshot2ippet2out3wfall1ocket
+2da2ftball2litude3oist3ution3vent2meone4time4what2nata3ic3net2prano2rcerer2uthpaw3venir1paniel3rrow3sm3tula2ecie5fic
+5men4ter5re2igot3nster2lendor2oke3rran3use2ud1quad5ron3id1tadium3ir5way3llion3nce4dard5by5off3tic4ure2eak3eple3reo
+2igma3rrup2ole3ol3pgap4over4page3rk3waway2reet4ngth2udent4io3por1ubgroup3set3urb6an3way2ffrage2itcase4or2ltan2mmit
+2ndae4ial3rise3set2rgeon3name3veyor4ival6or1wine2ord1yllable2mbol6ic2napse3drome2stem tablet4oid2co3tic2dpole2ilspin
+2keoff5ver2lisman2ndem3gent3kard3trum2riff3tan5r2xicab3payer1eak3mmate4ster3pot3rdrop3t2legram4type3ltale2mplate5e4o
+2ndon4ril3ement4t3or3sor2pee2rmite3rain4or2sting2xtbook4ile1heater5re3ft3ir4st3orem3se3ta2icket3gh3rteen2ong3u4sand
+2reat4e2ug2yroid1iara2dbit2ger3htwad2lde2mezone2rade2ssue2tbit1obacco2enail2ffee2ken2mboy3cat3orrow2nic3nage3sil2pic
+2rrent3so3tilla4oise2tem2ucan3pee2wn2xic4n1ractor3ffic3inee4t5or3nce3pdoor4eze3shcan3uma3y2eatise3mor3stle2iangle3be
+4unal5te3cycle3llion3nket3o3plet2olley3mbone3ugh4ser4t2uce3ffle3ism2yout1sar1uba2lip2mor4ur3ult2na3dra3ic2rbine3een
+3key3moil3nip4out5ver4pike3tle2torial2xedo1welfth4ve2o1ycoon2peface3hoon3ist2rant3e udder1lcer2tra1mbrella1ncle2derdog
+5lie5tow2icorn4ycle3on3verse2known1pbeat2heaval3ill2roar2shot3ide2take1rchin2n1sage1tensil vaccine2lise3ley2mpire2ndal
+3guard3illa2riance6t1ehicle2lour2ndor3ue2randa3b3dict2ssel3tige4ment2teran2xation1iaduct3l2car2gil2lla2ne4yard3yl2ola
+4et4in2per2rgin2sitor3ta2tamin1ocalist4tion2dka2gue2latile3t4age2wel1ulture wafer2if2lkout3let3nut2rden4robe3head3path
+3rior2shout4room3p2tchdog3ering5way2veform2yside1eakling2dding2ekday2irdo1harve3t2en3re2im3skey1icket2dth2gwam2ldfire
+2ndfall4ing4pipe3ger2shbone1ok2mb4at2odland4wind3len4len2rkbook4load4out4shop3mhole1ren2ight yard3n1earling2n2ti2w
+1ogurt2kel zebra2nith2ta1illion2nc1odiac2mbie2o1ucchini
+=-
+aback2laze3er4st3y2oard3ut3ve2reast3oad1cidity2rimony3oss2umen1ddendum2hesion2o2rift2s1far2ield2lame3oat2oot2raid3esh
+1gility2low2o3nies2round1h2ead2oy1irborne3craft3ed3tight1jar1kin1lbeit2ga4e2imony2kaline2lergic3ied5s3ying2most3s2oft
+3ng3ud2ready2so2though3ruism2uminum2ways1m2ber3ient2ended5ing5s2iably3cably3ss2monia2nesia2oebae3k1naemia6c3lysis
+3rchic2emia5c3w2gelic3st2other2tennae3hrax2yhow3one3place1pathy2iece2lomb2pall3lause4ied6s4ying1rchaic4ery2guably2isen
+2mies3ories2ose3und2son2terial3istic6ry1shen3ore2kance3ew2leep2sureds2thma3ray4ide1te2heism2tested6s1uburn2dacity
+2tomate3umnal1varice2iation1way2fuller6y2hile2oke5n2ry1xe2is babied5s3ying5sh2con3teria2de3gered2ggage2loney2nded4ing
+4s3i3tered2rbaric4ered3ley3man3rette4iers2sil4s3ses3te2the3sman3tered2ud1earded5ing5s3ten3uties2came4use2dded4ing3s2e
+3n3swax3ves2fallen3ell3ore2gan3un2half5ves3eld2ige2ll4ied6s4ying3ow3ying2nding4s3eath2reft2sought3ted4ing4s2tcha3tered
+3ween2yond1iblical2dden4ing2gamous2nds3go2son2te3ten5rer6ly1led3sses3w2onde3odied7s3wn2urred5ing1oasted5ing5s2de3ies
+4ly3ywork2logna2ndage2osted5ing5s3ties2redom3ingly3n4e2thered2ught1randed5ing5s3vado4ery3yed4ing4s3ziers2eathe3d3eding
+5s3thren3vity2ibery3tches2occoli3kered3ught2unette4t3te1uddies2ffered2ggies2ilt2lbous3lied6s5on4ying2nnies2oyancy2ried
+5s3lap3nt3sting5s3ying2sied5s4ly3ying2tt4e5red cable5d5s4ing2cti4us2ddying2ffeine2lcium4uli6us3f2me2ndidly4or5ur3e3not
+3tered2pably3e4red5ing2rded4iac5ng4s3eered4free3nage3ried6rs6s5on4ying2shiers4mere3te2tered3nip3tle2ught2viar1elery
+3ibacy2ntered2rvical1hairman6en3os4tic3risma4red5ing3ssis4tity2erubim3ss2ildren3na3valry2lorine2olera3se5n2romium4nic
+1innamon2rca2ties3ric1laptrap3rity2emency2othe3ven2ung1oastal2balt2caine2de2gency2lic3onies4reds2melier3merce3posts
+2ncord3e3fetti3sular3tempt5sts2pe3ied5rs5s3ying2rnered4meal3pse4us3tex2smic3tlier2unties3rage2vered2wered5ing2zies4ly
+4ness1raftily3tered3zies5ly2edence3eds3pt3sted5ing5s2ises4is3teria2ockery3nies3wding5s2usted5ing5s2yptic1ube3ic2pfuls
+2stody1yanide2clic2nicism daddies2isies2llied6s4ying2me2pperer2ta3um2ybreak3time1eadlier3lt3ves2bris2coyed5ing5s2eded
+4ing4s2fiance3unct2luxe2meanor4ntia2nied5s3ying2puties2rision2sirous3potic2void4tee1iabetes3log3rrhea2ction2gested6s
+2lation2me2ne3nered2rtied6s4ying2still2tties2vested6s1oe2ggedly5rel2ldrums3lies2micile2orman5en2rmant2te2wncast4town
+1rainage3nk3stic3wn2eamt3w2iven2udgery1ualism2de2g2ne3no2ress3ing2sted4ing4men4s1welt1yslexia each2rnests3shot2sily
+2ten1bonies1czema1dgewise1goism3tism1h1ighties2ther1lation2derly2f2itism2lipsis5tic2se2ves1mergent2pathy3hases5tic
+1nabled6s5ing2ded3s3ways2ough2roll2thrall3irety3rails4opy2velope1pilepsy1rgo2osion3tic2ratic3ed3ing1scapism2ophagi
+3teric1ther3os1ureka1vermore4y5day5one1xistent2tant1yesight fables2eces2iries2llen4out2raway2scism3ted5r5st4s2tties
+1eces2ds2edback4s3t2lonies2minism2nded4ing4s2rocity3vor5ur2ted3ing2uded4ing4s1idelity2let3lies2nale5ity3ds2reman5en
+4wood3mware3stly5s2sts1lame3ttery2ed2ied4s5t2oppies3rists3wered4n2ue4ncy3ng4kies2ying1ogies2liage3klore2mented2otage
+4wear5ork2rbade4ore6ne3ceps3egone4man5en5ost4play4saw5een5ted6ry6s4told4ver4went3gave4iven4one5t3merly4ulae3saken4ook
+4wore7n3te4h4ies3went2ught1raught3yed4ing4s2ench3shman6en2om3sted5s3ze5n2uition1ulfill2nded4ing4s3gi4us3nies5ly2ries
+3ore3thest2ssed5s4ing2tility gables2iety3ly2lactic3e3l4ows3ore2ngling2pe2rbage3lic2seous3oline3tric2te2ve1eese2latin
+3ded4s2nera4ses5is3ii1ibbered3e2gantic2ngham1lade2obe3ssies3wered2ucose2ycerin1nus1oaded4ing4s2dchild3like3s2nna
+2odness4s4will3ey2sh2t3ten1raffito3ndeur5ly5s4nies4ola4ular3phite3ven4ies2eenery3w3yed5r5st4ing4s2ille3me3nds3pe3stle
+2own1uidance3ltily2llies2mption2nfire3man4en2ttered half4way3tered2mmered2ndfuls4made3kered2ppily2rdware2stily2voc2yed
+3ing3s3wire1eadlong4room4way3rsay4ties6ly3tedly3vies5ly2ctic2eded4ing4s2ld3ium2mp2nce4hman6en2reby4dity4in4with3oine
+5sm3pes3self1idden2larity2mself2nds2storic2ther6to1oarded5s2bbies5t2ckey2liness3lies2melier4made4spun4ys2nester6ly6y
+4yed5ing5s2oded4ing4s3ray3ves2pefuls2rrific3seman2siery3ted4ing4s2vered5ing2wever1uh2manism3drum3idity4lity2ngered
+2skies5ly1ydrogen2giene2pnosis2steria idiotic2yllic1magery2mobile3une2plies4ying3unity1naction3smuch2born3red3uilt
+2deed3ices4go2ertial2fancy3o3rared2juries2laid4nd2n3ards2signia3ofar4mnia3tead4ill3ulin2terim5net3o1odine1ronic5es1s
+1tself jabbered2ggeder2rgon3red2untily2ys1ellied6s4ying2opardy2st4ed4s2tties1ibe2ffies1oyed3ing3s1udo2te karate1elp2pt
+2rosene2tchup1idded3s2nda4er5st4red4s3ship2te3ties1nelt3w2ives2own lace3rosse2den3ies3ylike2id3n2mented2rva5e3ynges5x
+2sses3ted4ly4s2tex3he5red2ughter2xity2ying3man4en3s2zied5s4ness3ying1eaded4ing4s3pt3rnt2ered3way2ftmost2nt2thargy
+3tered2ukemia2vered5ing3ied5s4ty3ying1ice2eu2felike5ong2kelier4wise2lies2mbered2nefeed3gerie3oleum2sted4s2teracy3hium
+3tered2velier1oathe3ves2bbied6s4ying3e2cale2gic2nelier3ghand4ish2pe2sses2velier7s3ingly2wdown3ered3lier6st1uckily
+2ggage2nar3ge2pine2re1ymph macabre3e3ho2dame3dest3man4en2genta2ilman5en2jestic2laria3ice2mma2ne3hood3kind3lier6st
+3power2ria4time3kedly4sman6en3quee3red4ing2sonry3ts2th3rices5x3t4e5red2udlin3ve2xima2yhem1eant5ime3sles2nded4ing4s
+3thol2rcury2sdames2tallic3e4oric4red5ing3tle1ice2dday3st3wives2lder5st4ly3e3kman5en3l2me3icked2schief3laid4ed3sed5s
+4ing3ted4ing4ook4s1ode4stly6y3ular2hair2ister6st5ure2lasses3ten2mentum2nies2ods3red3se2rale3eover3onic3phine2thered
+3lier6st2vables1ucous3us2lti2mmies2sic3sed5s4ing3tered4s2tt4ered1yopic2s3elf naivety2pe3pies2usea2val3ies2ys1earby
+2bulae2ctar2ed4ed4ing4s2ither2on2potism2st4ed4ing4s2ther2uroses6is2ver2xt1icotine2l2trogen1obility3leman6en2dded4ing
+2isily2madic5s2ne3stop2tables6y3e2w3adays3here1uclear5i5us2dity2mbered3eric oases3is2tmeal1besity2livion1ceanic2tal1ff
+3ered1kayed4ing4s1lden1melette1nce3oming2eself2going2to1odles1peratic2ium2tima5ism1r1smosis1uch2ght2tbound3did4one
+3grew5own3laid4ying3moded3ran4ight3shone1va2erate4bore4came4did5one5rew5ue4grew4hung4kill4laid7n6nd5ong4ran5ode4saw
+5een5hot4took2um1we1x2en2ygen1zone pacific6sm2dded4ing3s2id2ll4or3pably2ne3icked6y2pered5ing3rika3yri5us2rables4ffin
+4noia3ental3red4ing3sley3taken4ied6s4ook4ying2ssed5s3ties2te3hetic4os3ience3tered4ies2ucity2yable3ed3ing3s1edagogy
+4ntic6ry2ered4ing2lvic2nce3ded4ing4s3knife2onies2ppered2rhaps3iodic2sts2tered5ing3ite3rol1honeys4ied6s4ying1iracy2tied
+5s1lanar4e4kton3tinum2eaded5s3thora2ied4s2ume2ying3wood1oetry2lar3e3icies3l3o2mp2ndered3ies2orer5st4ly2pcorn3e3pies
+2rridge3tlier2sies3tage4ed4man5en4s2ttered2ultry2verty2wered5ing1remiere3paid3ssed6s2iests3vacy2obably3dded5ing4s3geny
+3perer6ly3vably4en3wess2udence1syche1uckered2ll2ppies2rred4ing2tt4ered4ied6s4ying quantum3rtz3ys2inine3te rabies2cism
+2dii4um5s2ge3geder3time2llied6s4ying2ncor5ur3ge2pidity2vine2yon1eactive3died6s5ly4ying3lism4ty2born3uilt2course2did
+3one2eds2ferred3ugee2galia2indeer2laid3iance4ed5s3ying2made2ndered2paid3lied6s4ying2sted4ing4s2wrote1hetoric1iddance
+4en3e2nged4worm2sen1obe2de2man2osted5ing5s2semary2te2ughage3lette1ubble3ies2gby3geder2ne2sted4ing4s1ye sadism5tic2id
+2lesman6en3iva2nctity3dman5en3ity3k3serif2tanic2vories2wdust1canties3re4let4ves2enery4ic2ope2rape1eafood3man4en3red
+2crecy5te2eded4ing4s3n3page2lves2nility3t2renity3ies2verity2wage3n1haken3ll3ven2eaf4the3ds3ep4red6r6st5ing3lf3riff2ied
+4s3ne3vered2one3ok3wered4man5en4n2rank4pnel3ewder3unk6en2yer4st3ing3ness1idelong2licon3ken3lies2mmered2nce3e2te1kate
+2ewered2idded5ing4s1lain3te3very2ept2ime3pshod2ope2ung4k3rred5ing1mallish5pox2itten2ote1nipe2obbery1obered6r6st5ing
+3riety2ccer2dded4ing3ium3s2ftware2lidity2me4day4how2othe2rcery3ta2ught3red5r5st4ing2wn1pacial3rred5ing3te3yed4ing4s
+2ectra6um3d3nt2ice3lt3nach3ttle2oilt3ken3radic2rang3ung2un3rred5ing1qualor1tamina3nk3rdom4e3tuses2eadied7s6ly3llar
+3rling2ickies3gmata3muli6us3rred2olen3od3rage4eys4ies2rata5um3ewn3icken4dden4fe4ven3ode4ve3uck4ng2ubble3ck3dies4ying
+3ng4k1uch3kered2ede2itably4e2lkies2mmered2nbathe3g3k4en3light5t3up2pplied7s2rlier6st1wam3the2ept2ollen3re4n2um3ng
+1ynopses6is3tax2philis tabbies3led5s4ing2ken2lc3lied6s4ying2mpered2pe4red2rred4ing2ught2xation1eamwork3red4ing2dium
+2ethe2mpered5sts2nacity3ded4ing4s3nis2rmini6us3rific2stable4ed4s2tanus3hered1hat2ee3me3n4ce3re5by5in5of6n3sauri4is2ief
+3s2ose3ugh2rew3ice3ough4wn3usts2yme1idied5s3ying2e2le3l2melier3idity2nder2reder6st2ttered1oday2ld2me2night3ne2o3k3lkit
+2rn2te3tered2wered2yed3ing3s1raction3de3gic2eaties3ndies2ickery3pe3via2od4den2uancy3sted5s1ubular2ition2mmies1wice
+3light3ne1ying2phoid4us ugh1lterior1mpteen1nable2born3roken2cut2der3id3one3ying2easily2filled3unny2heard2ison3te4ies
+2less2marked3oved2named2paid3roven2real2said3een4t3igned3olved3tuck3uited4ng2to4ld3ying2used2wanted4shed3ell1pheld
+2keep2on2stairs4ream2tight3own1ranium2gency2ine1s2efully1teri4us2most2tered5ing5ly validity3or4ur2ne2se1eal2nison3om
+2racity3batim4iage3min3sus3tebra4ices5go3ve2sted4ing4s1ia2olence2rile5ity3tuoso2tality2vacity1olcanic3ition1ying wade
+2ge4red5ing2nds3e3na2rded4ing4s3fare3like3mth3time2s3tage2tchman6en3ered3t2vered2ylaid1eaponry3ried6s5ly2dded5r3lock3s
+2eded4ing4s3klies2irder6st2lfare3tered2nt2pt2re4wolf1harf3tever2eat3nce4ever3reas5by5in5ver3ther3w2ich3ne4nied7s3skies
+5ys3zz2o3a3ever3m3se1ickeder6ly2ldlife3fully2nded4s3e3ged4ing2sdom2thdrew4ered4held4in4out2z1oes2ke4n2lves2men2n2oded
+4ing4sman6en3llies2rkmen3n3sted5ing5s3thies2t2ve4n1reathe3ckage2ists3tten2ote3ught2ung yeasts2ses3sed4ing2t1oga2nder
+2urself zeal2sts1incked5ing2ppered
+=-ed ing s
+abduct2ort3und1ccent3ord4st3redit3ustom2quaint1ddict2join2vert1fflict3ront1irmail1larm2ibi3ght2lay3oy1mount1nchor2ger
+2noy1ppear4nd1rc2ray1sphalt2sist2terisk3ound1uction2dit5ion2thor1vow1wait3rd ballast4oon2nkrupt2sk2ulk2y3onet1ean3ver
+2ckon2friend2head2labor6ur3low2moan2nefit2rth2stow1isect1lanket2eat2udgeon3rt1olster2nd2ycott1racket2ead4st2ook1udget
+2lletin2ng2oy2rden3p2tton calendar3k2nker3non2ptain4ion2rpet2tapult3call2ution2vort2w1ensor1hagrin3in5saw4r3mpion
+2eapen2icken2ow2uck1ipher1lamor5ur3nk3sp3tter3w2oak3ister3set3ut2uck3ster3tter1oarsen2coon2exist2ffin2il2mbat2ncert
+3duct3flict4ront3gest3sent4ist4ort4ult3tort5ur3vict4oy2o2rdon3set2urier2vet1ramp3yon2ew2imson2ook3wn1uff2rb3tain
+deadlock2bit3ut2cay3k2duct2em3pen2fect2ign2ject2mean2nt2posit2sist3pair2tail3our3ract1iaper2esel2ffer2sallow4rm5ray
+4vow3card4o5lor5rd3favor3joint3may3obey4wn3quiet3sect3tend4ract2tto1octor2ll2om1rawl2ool1ung3k1warf earmark1bb1ffect
+1lbow2icit1mail1ncrypt3umber2deavor2gender2ter3rust1rupt1scort2teem1vict1xalt2ceed4pt4rpt3laim2empt3rt2hibit2ist3t
+2pect2tinct2ult1yeball facet1eint2lt2rret2ster4oon2tter1lail2eck2ounder2uster1oal2il3st2ol2rearm4warn2ster2wl1url4ough
+3row3ther garb3land3rison1ear1ift1ladden3mour2int3sten1ong2wn1raph1uest2ffaw2y hackney2llmark3o2ndcuff2rk3row2sten
+2zard1eap3rten2ighten2rald1iccup1ock2liday3ler3ster1urrah1ymn2phen impact4rt3end1ndent3uct2fect2gest3rain2hibit2ject
+2sert3ist3pect3truct2teract2vent1rk jack1ettison1igsaw2lt1ockey keel2rb2y1iln1osher lacquer2dder2mb2yer1eaflet2ngthen
+2ssen1iken2lt2pstick2quor2ven1oom3sen1ull madden2roon2scara1entor2ow2w1iaow2nister3or2rror2sprint1onkey2ot2rtar2thball
+2ult3nd1ushroom napalm1eck2igh2twork2uter oar1ccasion1ffload1ption1rient2nament2phan1utlast5w3smart3weigh1verflow4haul
+5eat4load4turn4work paddock3lock2mper2nt2rallel3ent3rot3tner2w3n1eal2ek2llet2rsist3tain1hoto1ill2nion3point2oneer2vot
+1lacard3nk3teau4form4oon2eat2ummet1ockmark2lka2ol2rtend4ion2stmark2wwow1rawn2eempt4n3y2imp2ohibit3ject3long3of3spect6r
+3tect4ract1urport1yramid quack3il2icken rabbit2ck2dio2mp2nsack2tion2ven1eact3ppear2bound3uff2call3eipt3ount2dden3esign
+3irect3raft2elect2flect2gain3iment4ster2ign3n2join2lay3oad2main2open2play2sign3ort4und3trict3ult2tort3reat2vamp3isit
+2ward1icochet2ft2pen1ocket2ughen1umor4ur sadden2fari2una1cald3rf2hool2issor2ript3oll2uff1eat2ction2ep3saw2gment1hack
+3ft3rk3tter2eet3lter3pherd2oal3o2roud2udder3nt1ignpost2phon1kirt2unk1lant2eigh3w2iver2ump1mock3lder3ther3ulder1nack3il
+2owball4plow1oar2ck2il2licit3o1peck2onsor3of2rain4wl3out2urt1quirt1tall2ew4ard2omp3op3w2rand4w4y3ew2unt1ubsist3tract
+2ccumb3tion2lfur3phur2nburn2rvey2spect1warm3y2ill2oon4p taboo2ilor2ngo2rget2sk2xi1eam2em3ter2xt1haw2reaten3ong2umb4p
+2wart1icket2ff2mber1oilet2ll2mahawk3b2ng2ol1ransact5it2ill3umph2uant3mp1utor1weak unarm2block3urden2cover2fasten3old
+3url2hook2lock2mask2pick2screw3eat1pend2load2root2start2turn1sher vacuum2gabond2let1ector2nd2rsion1ideo2sa3ion1oodoo
+waft2ll2nt1eigh1hiff3mper3rr1ilt2ndmill3ter1olf2rsen2w yacht2nk1ell3p1owl zero1oom
+=e1d1s ing
+abdicat1c2ced3ru2tivat1dvocat1gitat2onis5z1lienat2lud1mputat1nimat2notat1p1rcad3hiv2ous2riv1ttir backfir2ndag2rbecu3g
+3rag1eetl2grudg2hav2war1lad3r2ous1oggl1rais2idl2ocad1udg2ndl2rbl3gl cach2lv2psiz4ul3tur2scad3tl1hrom2uckl1lon1oalesc
+2incid2k2llaps5t2mmun3pet2nclud3not3spir3verg4inc4uls2pulat1radl3n2emat2ing3tiqu2umpl1ultur2rdl3s daz1eceas3imat3orat
+3reas2dicat3uc2fecat3lat2legat4t3ug2mis3ot2not2plet3os3rav4iv2serv2tonat2valu3iat1ictat2k2sguis3lik3tanc3us2verg3ulg
+1om3inat2nat1ron2udg1windl eclips1ducat1k1laps2evat2ongat1manat2erg2igrat2ulat1nclos3or2rag2su2twin2visag1rod1scalat
+2timat1vacuat3luat2idenc1xampl2cavat3lud3ret2hal3um2il2ud fatigu2z1inalis6z3ess2zzl1lar1ondl2otnot1ractur1udg2migat
+gangren2rag3gl1enerat1lanc2imps1org1raduat2imac1urgl1yb2rat hassl1esitat1ing2v1ord1urtl imitat2mers3unis6z2plor3uls
+1ncens3lud3reas3ubat2dicat2flam2itiat2sulat2undat2voic1rrigat4tat1solat1terat jad2undic2wbon1iggl1umbl knif2uckl
+lacerat1egalis6z2verag1iberat2gatur1ocalis6z manacl3dat3icur3tl3ur2rinat2ssacr5g1edicat4tat2ssag1idwif2grat2k2litat
+2sguid3quot3typ2tigat1odulat2tivat3oris6z2uss1utat3ilat2zzl narrat2useat2vigat1egat2ttl1icknam2trat1ominat2odl1udg
+2merat obligat1perat1utlin5v3rag1verdos4rat5ul4us pancak2ralys6z2stur2us1eev2nalis6z2opl2rmeat3oxid3spir3vad1has1ickl
+3tur2ec2qu2rat1lagu1ois2pulat2rpois1rais2eambl3ced4lud3fac3mis3sid4sur2is3z2ofil3trud1uddl2k2ls4at2nctur queu radiat
+2ffl2nkl2z1eassur2buk2ced3reat2defin2fus2gulat2legat2nam3egad3ovat2phras3riev3uls2rout2sembl2typ2unit2ver1idicul2l
+2post3pl1oug1uminat3pl2ptur sabotag2livat3ut2tiris6z3urat1cath2rupl2uttl2yth1eced3lud2eth2ntenc1hackl2eav3lv2owcas
+2uttl1idelin3l2ev2mulat2r2tuat1lak2uic1neez2iffl2uggl1plurg2or1quir1tagnat3k3mped3rtl3v2ockad2rok2yl1ubmerg2ffic2ppos
+2rfac3mis1werv2ip1yring tabulat2ngl1elevis2nur2rrac2xtur1hiev1itl1oggl2lerat2ppl2usl1rickl3pl2uncat1ussl1wing1yp umpir
+1nnerv2settl2tangl1rinat vacat2lidat1enerat3tur2rs1ibrat2c2olat2s wedg2lcom1inc2v1rith yok zon
+=-ed1r2s ing s
+abscond3tain1sk1ttack1ugment backhand4pack2rb3gain3k3ter1eep2tray1icker2rd3th1last2ight3nk1oat2okmark3m2rder1rawl
+2ighten2oil1uff2nk2rrow campaign2talog2ulk1ement1hant3rt2eat2urn1lamber3ng2ink1oast2in2mplain2ntend3vert2ok3p2w1rochet
+3on dampen2ng2rken3t2ub2ydream1ecant2fault3eat3raud4ost2lay3imit2scend3ert2vour1iet2sclaim3sent3turb1ock1rain1uff egg
+1ssay1xpound fawn1lank2ick2out3w1reight3shen gang2rden1ild2rd1low1naw1rant2oan3om3wl1uard2lp halt2rpoon3vest2unt1eat
+2rd2w1int1onk2of3t2stel2wl1ull2nt2rl inform2vert jail2ywalk1oin2urney keyboard1nead labor4ur2mpoon2under1eap1isp1oaf
+2iter2ok3t1umber2rk mask2ul1oan2ck2isten2lt2w1urder nick offend1rbit1ust1wn pander1eck2ep2ster2tition1icket2lfer
+1laster2under1osition1ray2etend3view2otest3wl1ump2nt quilt raft2id3lroad2nsom1eam2ef2spond1iot2vet1oam3r2mp2w saunter
+1calp2off3ot3ut2ream1ew1hampoo3rpen2irk2oplift3ut2riek4mp1kulk1lander2umber1melt1nick2ort1often2journ2lder2w1pew2lint
+2oil2ray3int1quander4wk3eal1taff3mmer3rt3tion3y2iffen2omach2rain3oll2utter1ubvert2ggest2mmon2pplant2rf2spend1weeten
+tamp2ttoo2unt1empt2nt1hrill1ighten2nker1oboggan2ot2ughen3r2w1rail3mp3wl2oll3op2uck3mpet1uck1weet usurp vacation1ent
+wait1eaken2ekend2lt1hoop1iden3ow2nk1oof yawn
+=-ly ness
+abject2struse2usive1ccurate1daptive2equate2roit1gile1loof1morous1nxious1pposite1rcane2duous2id1vid1wesome bare1elated
+1izarre1lessed1oastful2gus2orish2yish1roken2utish cautious1hildish1lose1omical2ncave3trite2pious2vetous1ritical1urious
+debonair2cent3isive3orous2finite2licate2mure2vious1iscrete3tant2verse3isive1runken1ubious effusive1lusive1motive
+1ndless2ormous2vious1ternal2hereal1vasive1xplicit fabulous2cile2tuous1earsome2rtile2stive2tid2verish1iendish2nite
+1oolish2rlorn1ragile2igid2ugal1urtive game2rish1enerous3ial3uine1irlish1lobular3rious1odless2rgeous1racious3dual
+2ievous habitual2ggard1eedless2inous2llish1ideous1orrid1uge2mane3orous illicit1mmense2pish3licit3olite3roper1nactive
+2cisive2direct2ept3rt3xact2famous3irm2human2nate2sipid2trepid1rate2onical joyous lame2nguid2sting1eaden1istless2vid
+1ogical2nesome2psided1ucid2kewarm2minous2rid2scious3trous mannish2ssive1eager4re1orbid3ose1undane2te1ystical naked
+2useous1ebulous2edless2rvous1oxious1umerous obese2vious1dious1minous1nerous1rnate1vert pale3lid1eevish2nsive2rverse
+1iggish2ous2teous3iful4less1lacid1ompous2rous2werful1recious3vious2ofuse2udish1ublic2nitive rabid2ndom2pt2ucous2venous
+1esolute3tive4less1igid3orous2otous2pe1oguish2tund sacred2ge1elfish2nsual5ous2rious3vile2vere1heepish1inister1kilful
+3ttish1lavish2uggish1nobbish1odden2mber4re2norous2rdid1pacious2ecious2urious1tudious2ylish1udden2preme tacit1earful
+2dious2nuous2pid1icklish2resome1orrid3tuous1rustful1urgid1ypical uncouth2even2just2kempt2lawful2sure1sual vacuous2lid
+1enomous2rbose1icious2gorous2rtuous wayward1ondrous zealous
+=-ly
+abnormal2ortive2undant2ysmal1ctual1damant2jacent1ffluent1moral1ngular1pparent1rdent2rogant1sexual2hamed1ural1verse
+banal2roque1enign2stial1latant1rutal1uoyant carnal2tholic2usal1erebral3tain1ivil1linical1ogent2herent2lossal2mmunal
+2nical3jugal3vex1rucial1ultural1ynical decrepit2fiant2mented2ntal1igital2ligent2sloyal3mal1ocile2rsal elegant2oquent
+1minent1ntire1rrant2udite1special1thical1ventual2ident1xultant factual2mous2tal1ervent2udal1lagrant2ippant2oral2uent
+1ocal1ragrant3ntic2ontal1urious2tile glacial2obal1rade hesitant1umid ignorant1mmature3inent3oral2plied3otent3udent
+1ndecent3olent2formal2herent3umane2secure3olent jarring1esting1ocular2vial1ubilant2dicial kidding latent1eering2nient
+2thal2xical1ibelous2near1yrical magical2niacal2rital3tial2ternal2ximal1edieval4ocre2ntal1inimal2staken1ost1uscular
+2tinous3ual1ythical nautical1eural1ominal2tional obedient1i1ptical4mal4onal2ulent palatial2pal2ssing2ternal1eculiar
+2erless2nal2rilous2tulant1itying2votal1liant1oetical2ignant2pular2stal2tent1regnant3natal2imal4eval2udent1unctual3gent
+2tative racial2diant2mpant1ectal2gional2levant3iant2medial2sonant2ticent2verent1uinous2ral searing3sonal2cular2nile
+3tient2veral1imilar1ole1patial1tagnant2erile2oical2udied1urgical3real taciturn3tical2pering1emporal2xtual1hus1idal
+1olerant2nal2pical2wering1ragical2ibal3vial2opical2usting ultimate1nbiased2erring2tiring2usual1rbane2gent vacant2liant
+2rious1ehement1ibrant2olent2ral3tual3ulent wavering1earying1oman2rkman
+=ies y
+abilit1ccurac2tivit1dulter1ffinit1genc1menit1ncestr3hov2nuit2omal2tibod2xiet2ybod1rter1trocit baker2lcon2tter1elfr
+1igotr2nar1oundar1rewer1usybod2tcher canar3ner2pacit2sualt2tegor2valr3it1emeter2ntur2remon1harit2err1ivilit1lerg1omed
+3pan2ronar2untr3rtes1rudit3elt2ybab1urrenc debilit2cenc2it2licac2nsit1ietar2gnit2ngh2vinit1oil2wr1raper1umm easterl
+1cstas1ffig1mbass2issar1nem2mit2ormit2tit3r1qualit3it1ternit facilit3ult2llac3sit2mil2talit1ift2refl2sher1oll2rger
+2undr1railt galax1entr1lossar1ood1ratuit3vit1upp heres1ickor1umanit identit2ioc1mmunit2purit1ndustr2fam4ntr2sanit
+2timac1vor jalop1ewelr landlad2undr2vator1egac4lit1ibert3rar2tan1obotom2calit2rr2tter2yalt1ullab2minar2nac2xur mahogan
+2jest3orit2lad2turit1imicr2nistr3orit2ser1obilit2cker2ralit3tuar1yster nativit1icet2net3n1obod2velt1urser obituar1ddit
+1utcr1var padd2ns3tr2pac2rit2str1enalt1olarit2tter1riorit2odig3phec3x1urit qualit3ndar4tit rarit1ealit2finer2gistr
+2velr1igidit2valr1obber2sar2tar2yalt safet2vager1carcit2rutin1ecurit2ntr2vent1hant2err1ixt1ociet2mebod2rorit1ubtlet
+2ndr2rger1ymmetr3path tapestr1enanc3denc1heolog2irt1otalit1raged2ilog3nit2oph1went1yrann utilit vacanc2gar2nit2riet
+3sit1elocit1icinit yearl
+=e1d1r2s1s ing
+abus1ccus1dher1mbl1ngl1veng balanc2ptis5z1esieg1icycl2k1laz2ockad1or1rac2ows2uis1uckl2gl2lldoz2ngl cackl2ndl2rous1ed
+1has2equ2im2ok3rtl1leans1obbl2erc2llid3onis6z2mbin3pil4os2nfid3jur3triv2r1rat2uis3sad dabbl2ngl2r2wdl2zzl1eceiv3od2fam
+2lv1igitis6z2spers1oodl1rap2edg2ibbl1ynamit encod2sur1qualis6z1ulogis6z1xpedit3lor fak1enc1igur1orag1umbl gambl2z1lid
+1obbl2ug1riev2op3us1uzzl haggl2ndl1eadlin2ckl2dg1ik2r1obbl1umanis6z2rdl2stl infus2hal2scrib2trigu4ud2vad3ok keynot lanc
+1eas2ctur1oung meddl2moris6z2rg1inc1uffl nibbl1urs3tur2zzl ogl1ptimis packag2ddl2rad1eddl2rfum1ik2llag1lung1ollut2thol
+1ranc3ttl2epar2oduc3pos3vok2un1ursu quibbl ravag1ecit3lin2duc2liev2neg2scu2vok1hym1ic2fl2v1omanc saddl2lv1caveng2hedul
+4m2rabbl4mbl3ib1educ2quenc1huffl1ilenc2zzl1muggl1nor1parkl2lic1quabbl1tapl2ickl2ok2raddl4ngl2umbl1windl tackl2ilgat
+2ttl1hrottl1ickl1oddl2rtur1rampl2ifl2ounc4p1umbl vaporis6z1erg1oyag waffl2iv2rbl1eav1hal2eedl2istl3ttl1ip1restl
+=-ly s
+additive1erial1mp1nnual biennial2nomial2sexual1ovine capital2rdinal2valier1entral1hemical1ircular2tizen1lerical
+1olonial2mrade2nstant2rdial3poral2usin2ward1reature2iminal dastard2ughter1ecadent3imal1iagonal1ominant2wnward1ual
+eastward1xterior5nal facial2miliar1eat2deral1ifth2scal1ormal2urth gallant1eneral1rinding heaven1ostile2ur ideal1llegal
+1mmortal2p1nnocent2tegral4rnal2verse lawyer1egal1iterate1owering maiden3n2nual2rginal2terial3ron1edian4cal2morial2nial
+1ilitant1odal2ment2nth2ral3tal1usician nasal2tional1eutral1ight1ormal2vel official1ral2iental3ginal1utward1ver penitent
+2rsonal1hysical1leading1olitic1ressing2ince2odigal radial2scal1egular2sidual1inging2tual1outine2yal1uffian2mp salient
+1cholar1erial1ister2xth1loven1ocial1pinal1tirring1uperior tenth2rminal1hermal2ird1oward upward vagrant1erbal3tical
+1isual2tal1ocal week2stward1izard1orld
+=-es
+abacus2yss1ctress1lkali1pex2pendix1sbestos1tlas backlash1eech1onus1rooch1usiness calico2mpus2rcass3go2tfish1hili1itrus
+1ongress2rps2smos2untess1rayfish2ocus3tch2ucifix3tch3x1ypress domino2ne1uchess2plex empress1quinox1xcess2odus1yelash
+fetish3us1iasco2nch1lu1ortress1racas genius1oddess2ldfish2ulash1rotto1ulch hero1iatus1utch impetus1nflux1ris1sthmus
+jackass kindness lingo2oness1otus mailbox2ngo2ttress1inibus3us2stress1orass2squito2tto non octopus1mnibus1nus1pus
+1strich1verpass pancreas2radox3ish3ole1elvis2tit1hoenix1lus1orch3tico2stbox2tato1rincess radish2vin1oach1uckus sash
+1implex2nus2x1phinx1tarfish2ench2ylus1unglass1yllabus than1omato2paz2rnado1ripos vas1irus1olcano2rtex walrus
+=-ed1r ing s
+acclaim1scend2sault3ent4rt bait2llot2ng2wl1lacken1olt1raid2oaden1uck chasten2eep1lack3mp2ock1oncoct3found2venant debunk
+2pict1isrupt3tort2vert exhort2tort fatten1eign1illet1latten2oor1oray1rown gallop2sp1loat1runt hail2mper2rbor5ur1inder
+1oist2odwink3p2und1usband infest3lict2sult jeer kayak1owtow lack2rk maim1ull nail obey2struct1verlook pervert1light
+1ortray1revail quell3st recant2ject2pent3rint2quest2vert3olt saw1callop2owl1hield2uck1icken2gh1pawn2ear2ool3ut2urn
+3tter1tack2int1ucceed1wallow tilt2nt1out unload volley2w waken2llow2rp1ean1ound1reak3st
+=-ed1s ing
+abscess1ccess1ffix1lias1nguish2nex1x batch1each2lch1irch1lanch2emish2itz1reach2unch1uffalo2ttress1ypass callus2ucus
+1ensus1horus1inch1lash2ench2imax2utch1ompass4ress2nfess2uch2x1rouch depress1ismiss2tch1omicil1rench embargo2phasis flex
+2ux1ocus gash1nash hash1ostess1unch2sh inch2fix jinx latch1eash2ech1unch2r mesh1ismatch1ulch notch obsess1ppress
+1utclass1w parol1erch3plex1ickax1ossess2uch1refix2ofess3gress quash recess2gress2hash2tch sandwich2t1cop1nitch1uffix
+2ppress teeth1orpedo2ss1rellis undress2leash varnish1ex winch1rench
+=e1d1r1s ing
+approv1spir2sur bustl castrat1haf2id1ircl2vilis6z1onced delud2spis1ilut2sclos3suad1ous elud1vok1xpos far garbl1estur
+1irdl1lov1rudg harangu1uddl idealis6z2olis5z1mped1ndulg2spir1temis5z jostl ladl2ps1eagu mainlin2ngl2ximis6z1enac1ingl
+3imis6z2sus1uddl oblig perus1lacat2edg1or2unc1ractis rak2mpag1ehears2laps2sid1iddl2ns1ous1uffl2mmag scourg2uffl1erenad
+1hov1nooz1olac1truggl1ubdu theoris6z2riv1rudg unionis6z1pdat waddl
+=-er1st ly ness
+abrupt2surd1crid1pt1ugust1wkward bland2eak1old callow1heap2ic1lever1oy1rass1urt daft2nk2rk1ead3f2ft2vout1iscreet3tinct
+1our1umb eager fond1rail gaunt1ruff harsh just lax1ewd1oud meek neat pert1leasant1rofound3ud quaint2ick recent1obust
+2tten sallow1lender1olemn1qualid1taid2olid2rict2ubborn1uccinct2llen taut1hick2orough1imid uncommon2fair2kind2sound
+vivid weak1ooden
+=-s y
+advisor1nalog2tonym1tom1uditor baron1eaut1inder1urglar2tler carrot1lique1repe1urd3sor2tler dill2rector1rought1ynast
+educator1ight1xecutor felon1riar gimmick2rl1lutton1rinder2ocer herb1ierarch1omonym inventor jiff leather2mon maggot
+1eadow2diator1onarch2untain1ule nook oka1rator peon1redator2ior satin1eminar2nsor1mith1pider1ynonym2rup toad2urist
+1ripod velvet1ictor2llain2negar willow
+=able e1d1r2s1s ing
+absolv1dmir2or1nalys5z believ1rib censur1leav1ommut3put2nceiv3dens3sum3ven debat2cid3lar4in2fin2scrib1ispens4os4ut
+3solv2vid1up eras1vad1xercis2plod guid ignit1mpos1nflat2sur1ssu mobilis6z observ1ptimiz1rganis6z1xidis5z persuad
+1reserv2omot3v4id1urchas receiv3ycl2fut2lat2mov2solv3tor2triev2vis3olv solv1queez
+=-ed1r2s ing3s s
+attend blunder1oard2il2mb2rrow2w1rew carp1omb darn1rill fasten1east1ield2ll1ollow2und gather1olf1raft2eet2oup hang
+2rden2wk1ijack imprint kill1nock lighten2nger mark1urmur peel1oison2und rant1eckon2tail1oast2ll scold3ur1hear1ift2gn
+1lay1mack1oak1pank1tamp1uck thicken1urn wander1hack2iten
+=-able ed1r2s ing s
+absorb1dapt2d2opt1nswer1pplaud bank claim2ick3mb1ondemn3form defend2mand2sign3troy2test1iscount expend3loit3ort2tend
+farm2shion1ilter1old hack1onor4ur import laud3gh1earn1ift2nk2sten1oan2ck maintain2rket pack2rdon1ension1low2umb redeem
+2form2pair3eat2strain2turn2view seal1hock1ort walk
+=-ed ier2st1ng s y
+bead3m2ef1ulk chalk2eek2irp2unk1lump1raft3nk2eak droop film1luff1oam1reak2ill2oth gnarl1oof1ust heft1uff ink jaunt1erk
+kink loft malt pearl2rk1ulp quirk racket1isk screw1ilt1kimp1mear3ll1now1oap2up1pook3rt1teel2orm1ulk thirst1rend1wang
+worm
+=-ed s
+antler1pron bigot1oulder1ullet cell1hamber1olumn2nceit1rock fang1ever gill helmet1ighbrow1othead jacket leotard1ichen
+moat norm overhand pigtail2llar1laid1ortal1rong redhead scepter1ector2diment1kylight1tanza2ilt talon1ension1oga1urban
+3ret visor waist yolk
+=-able ed ing s
+account2t1fford1llow2ter1ttempt3ract1vail2ert confirm3nect3sider3tract3vey1redit deflect3orm2pend1ishonor3mount3play
+edit1lect1xtract ford implant1nherit mention perturb1redict refill3und2mark3ember2scind3tart2tract1uin sanction
+unreason visit
+=-ed ing s y
+arrow billow1lister2ubber1rick1ull cartoon1inder2rcuit1otton1ushion factor1idget1lirt2ock3ur2unk3tter glitter1ull hook
+1ump jell martyr1ildew1onitor park1eak1illow1owder quaver2iver rook scrawl1leet2ither1quall1wirl turf veer2in
+=ier2st1ly1ness y
+air1ngr clums1rust dust fier1lims2ower1rost1uss greed haught1ungr leer mist1ood1ust nast2tt pesk queas rust seed1habb
+1ogg2rr1turd1ultr tard2wdr1ips uncann2happ2luck2tid2war3ield3orth wind
+=-ed1r2s ier2st1ng s y
+bloom1rood1ump2st camp2nt1haff1ork3n1ream2oak down1raft jolt1ump kick lard1oop1ump milk2nt palm1uff rock sand1neak2iff
+2oop1queak1team2reak3ing2ump tack2lk1hread1oast1wist wield
+=-ed1r2s1s ing
+ambush bleach1urnish2zz clinch1oax1rash2ush dash1ispatch fetch1inish hitch1oax launch1urch march2sh1et1im1unch pinch
+ranch1elax2search scorch1kat2irmish1mash1ooth1titch thatch1rench3spass vanquish1ouch waltz
+=-ed ing3s s
+awaken2n belong3t christen1lown1oat2ugh dawn1eaden2brief1rown fail happen junket meander1isspell1otor pair1elt1roceed
+rework slacken1matter1neer1urround unveil1plift veil2neer1omit warn yearn1ield
+=-ly ness r st
+adverse1stute brittle2usque chaste1oarse2ncise1rude dense false1ierce gruesome handsome1oarse impure1nane2tense lithe
+naive1ice obtuse rife1ude scarce1erene1incere1parse1uave terse1rite unique2safe vile winsome
+=-ly ness s
+abrasive1cid2tive1dept2hesive backward casual1overt1reative1urrent expert feminine1luid imperial1ntent2ward juvenile
+laggard1iberal2teral modern natural opposite partial2ssive1ositive radical1elative singular1pecial1talwart2rait upright
+=e1d1s ier2st1ng y
+ach bristl2onz1ulg chanc2ees1raz2inkl1urv ding1rows fring1um glar1oos2r1rizzl2oov hast kindl laz1ous mir nos ooz smudg
+1nak1pik3ndl tinkl wrinkl
+=-ed1r1st ing ly ness s
+black3nk2unt1risk calm1ompact2rrupt direct faint1irm1leet1oul1rank hollow keen limp mellow narrow1ear perfect1lump
+quiet rough sick1leek2ight2ow1teep2iff tender1ough
+=-ier2st s y
+balm2wd cliff dew1ough1raught fern1lint gaud1erm1rump hill jitter length1oam2on meal1ight1urk naught runt scruff1ilk3l
+1punk tang1een1horn wart1isp
+=-ing s
+befall1rowbeat canyon fagot1orswear inlay kneel mislay4ead outgrow3lay1verbear4draw4grow4hang4lay1yster razor1ebind
+3uild2draw2read2think1oster scaffold trunk unsay2wind withdraw4hold
+=able e1d1s ing
+allocat1scrib2sum compris2nfus3serv4tru1reat deplor2riv1iagnos2lat2sprov endur1quat1xcis locat machin perceiv1resum
+realis5z2liv3ocat2put2serv3um2us1otat surviv
+=-d s
+acre1rticle barnacle1elie disease fibre2ssure gargoyle hue lair2ttice1iar mustache nature1uance pedigree1hysique
+1innacle1lea1ro sceptre1hrew1ud tentacle1hrone untie volume weir
+=ied2s y1ing
+amnest berr1rand canop1larif1rucif1urts deif1ignif edd ferr1lurr glor horrif1urr marr1iscarr1ortif1ummif2tin1ystif
+petrif retr scurr1olidif1tratif terrif1ravest
+=e1d1r2s1s ing3s
+bak carv1oupl3rs engrav forg1ram grappl hid juggl leav pars1ierc1urg rais2mbl2ttl2v1ul2stl sampl1cribbl1erv1hav1prinkl
+teas wrangl
+=-er2s s
+broth1urg cent1olt falcon guild hamburg1ell1ighland infield1sland knack mission newscast outfield pond1rison1uck quart
+scamp1hiv1nook1undown teth wagon2rren1estern
+=-able ed1r ing s
+accept1ffirm1ppeal1ssail1void commend3pound2nquer detect1ocument expand3lain favor4ur1orfeit grasp inhabit melt prevent
+reclaim2el2new2peal spill1teer1urmount void
+=-ness
+alike3ve2l2one1ware brackish1uxom crowded homesick indebted2tact much one1range populous1rime2olific3ne1utrid rancid
+seasick2ldom together
+=-r1s s
+airline1rtifice clove1ondo ewe five inside ledge marine1illine2te1ola office1utside pea recto2venue sea1ou1tove tea
+village you
+=-ed ing less s
+affect1im bottom daunt1uct exhaust function humor4ur jaw merit1otion object pattern recoil2lent scent1pirit1ubject
+2ccour taint window
+=-er2s ing s
+behold1leed1ring1uy cricket2oft fall1ight1ootball2recast keep marathon rend seek2ll2nd1ling1wear throw uphold waylay
+1ring
+=e y
+academ1ffabl calamit1redibl1ulpabl eleganc2igibl forcibl1ra gullibl inedibl lenienc2pros1or na passabl1otenc radianc
+sunshin treacl unusabl visibl
+=e1d1s ing y
+cak1orrod deput2stin1impl1rizzl expir fledg2ounc1reckl instanc jingl marbl1uscl pebbl1iddl1olic quak ridg subsid2rg
+trebl
+=ies1st y
+allegor4rg1natom1polog diar econom1leg1ulog geolog harmon ideolog jur larcen1iturg melod pharmac rhapsod strateg
+1ymphon theor3rap1opolog
+=-ed ing led1ing s
+apparel barrel channel flannel1unnel kennel marvel parcel1edal2ril1ummel refuel1ival shrivel1quirrel1tencil1wivel
+tassel1insel1rial2owel unravel
+=ier2st1ness y
+crumm finick1olks ghastl1odl1risl need paltr1udg ricket scrawn1lipper tawn ugl1ngainl3odl2rul2seeml water1eed1intr
+=-ed1s ier2st1ng y
+ash blotch1oss1rush1unch fizz1loss1ox1uzz grass2ouch jazz mess sass1creech1quash1tarch trash1witch wax
+=-ier2st y
+blear1rawn chintz1oz dirt1rear1usk filth gout musk peat1hlegm sheen1lush1oot1tealth1warth wealth1oods yuck
+=able e1d1r1s ing
+compar2ndon3tinu degrad2sir excus2ecut ignor oppos polaris6z1ractic quot releas2prov2viv su travers utilis5z
+=-able ed1r2s ing3s s
+burn call glean heal load mail1ount perform1lant2ough1rint record2port season1pell1uffer2pport train weld1ork
+=-er1st ly ness s
+ancient bright2oad cold deep great human new plain rapid1eal shallow1olid1tern2out2raight2upid1wift tight
+=-less s
+context ego1motion1rror friction goal leader motive offence5se passion2th ray1hythm symptom victim way1eapon
+=-y
+accessor1gon1narch dandruff1ross ebon flake gossamer mate1igrator1ope1ustard2tton piet2ne store2ripe tallow
+=-ed ing ly s
+absent clerk disorder ghost invalid knight lateral1ord major2nifest neighbor pimp queen ruff seem unearth2friend
 weather
-= - ed ing ment 4s s
-adjourn 1il 1ppoint 1rraign curtail depart 2rail embank 4rk 1nact 2dear 2list 2viron impair 1ntern 2vest readjust
-= - ful
-bliss despite fate hate ire pipe 1restige spite 1uspense unrest venge waste 1ist 1oe 1rath
-= e 1d 1r 2s 1s ier 2st 1ng y
-booz 2unc dodg 2z fleec heav juic mous purs rac sauc 1croung 1pong 1traggl wav
-= - ed 1r 1s ing
-bench 1randish 2oach caress 1oach demolish 1igress echo filch 1linch 2ourish leach repress veto
-= e 1s y
-audibl cabbag 1ron farc headach lozeng monopol 4ton nav possibl solubl 1pher 2ir thistl
-= - ful s
-basin 3ket deceit 1irge 2staste insight kettle pail sloth 1ong teacup 3spoon 1himble youth
-= e 1d 1ly 1ness 1r 1s 2t ing
-brav loos matur 1inut opaqu rar savag 1edat 1par 2ruc 1quar 1tal 1ublim tens
-= - ed ing ment s
-abandon bewilder concern disband eject 1mbitter 2power 1ndanger 2gulf 2liven 2tail intend maltreat refrain
-= - ed 1r 2s 1st ing ly ness s
-blind 2uff cool damp frequent low numb round sharp 1lack 2ick 1mooth warm
-= e 1d 1less 1s ing
-brak ceas 1lu 1reas defenc 5s featur sens 1hor 1ourc tir 1ongu valv
-= ied 2r 2s y 1ing
-curr decr 2f glorif 1ratif mollif nullif sanctif 1ignif 2mplif 1tupef typif vilif
-= - ed 1r 2s ing s y
-armor 4ur bluster dither 1rift gossip harp pout thunder 1uft 1wirl vault whisk
-= e 1d 1s ing 3s
-crackl 3v forebod imag necklac phras 1leas shambl 1id 1tarv 2ifl 1uckl 2rpris
-= - ped 2r 3s 1ing s
-clap 1rop flap handicap kip sip 1kip 1lap 1wap tip up whop
-= - d
-acne bree cockeye fame 1eu goa hoo men noma outdate plumage ran
-= - s ted 2r 3s 1ing
-blot emit flit knit outfit plot rot splat 1wat trot 1wit wildcat
-= - es s
-affair 1rtist ballad coup furor gourd lupin marque outcast refuge tom virtu
-= - s ted 1ing
-acquit 1dmit befit clot glut input misfit omit 1utput 3wit resubmit vat
-= - ed ful ing s
-bucket delight 1isdain 3gust 3trust 1read fork 1right mistrust pocket skill 1orrow
-= iable 1ed 2r 3s 2s y 1ing
-classif falsif identif justif magnif 1odif notif quantif ratif 1ectif specif verif
-= - ged 1ing s
-backlog 1eg 1ulldog chug leapfrog peg 1lug shrug 1log 1wig tug
-= - ged 2r 3s 1ing s
-blog 1ootleg 1rag debug jog nag rig 1ug sandbag 1lug tag
-= - ed ier 2st 1ng less s y
-blood 1rain cloud fault leaf 1uck moon rain seam 1hirt 1ugar
-= - ped 1ing s
-blacktop catnap doorstep kneecap outstrip 1verlap 4step plop recap sidestep unwrap
-= e 1s ing
-aris 1wak becom forsak outshin 1vercom 4rid 4tak pipelin remak 2writ
-= - ed 1s ing s
-ant 1utomat chaperon dud mac premier 1sych scotch 1wath wreath
-= - st
-again 2ha 1mong compo 2nte 2uld fro graffiti moi thru
-= - ing
-east hoe outstand pie 1uree route singe 1ky toe wee
-= - ed 1r ing 3s s
-buffet falter 1lood lick out rail sail 1creen 1horten wallop
-= - ed 1r 2s 1s ing 3s
-bast etch index lash 1ynch polish slash thrash 3esh wast
-= - ed 1r 2s 1s ier 2st 1ng y
-botch crunch fish gush mush punch 2sh rang sketch 1louch
-= - less
-child inertia reck shade 1pine tone 1ube vigor 4ur 2rtue
-= e 1d 1ment 1s ing
-abat 1maz bemus derang 2thron 1isabl encas 2shrin 2tranc misplac
-= ied 2r 3s 2s y 1ing
-amplif beautif fortif harr 1umidif occup prophes 1urif qualif testif
-= e 1d 1ment 5s 1s ing
-allur bereav commenc devolv 1ivorc encircl 2titl 1strang involv requir
-= e 1ness y
-fallibl 1easibl 1lexibl horribl legibl pliabl reliabl sensibl terribl unstabl
-= - ed
-bareback 4foot freehand me offhand renown unwound wizen 1ont
-= - r s
-ala 1ura eve homage latte response sake 1ofa vintage
-= - ness s
+=-ed ing ment4s s
+adjourn1il1ppoint1rraign curtail depart2rail embank4rk1nact2dear2list2viron impair1ntern2vest readjust
+=-ful
+bliss despite fate hate ire pipe1restige spite1uspense unrest venge waste1ist1oe1rath
+=e1d1r2s1s ier2st1ng y
+booz2unc dodg2z fleec heav juic mous purs rac sauc1croung1pong1traggl wav
+=-ed1r1s ing
+bench1randish2oach caress1oach demolish1igress echo filch1linch2ourish leach repress veto
+=e1s y
+audibl cabbag1ron farc headach lozeng monopol4ton nav possibl solubl1pher2ir thistl
+=-ful s
+basin3ket deceit1irge2staste insight kettle pail sloth1ong teacup3spoon1himble youth
+=e1d1ly1ness1r1s2t ing
+brav loos matur1inut opaqu rar savag1edat1par2ruc1quar1tal1ublim tens
+=-ed ing ment s
+abandon bewilder concern disband eject1mbitter2power1ndanger2gulf2liven2tail intend maltreat refrain
+=-ed1r2s1st ing ly ness s
+blind2uff cool damp frequent low numb round sharp1lack2ick1mooth warm
+=e1d1less1s ing
+brak ceas1lu1reas defenc5s featur sens1hor1ourc tir1ongu valv
+=ied2r2s y1ing
+curr decr2f glorif1ratif mollif nullif sanctif1ignif2mplif1tupef typif vilif
+=-ed1r2s ing s y
+armor4ur bluster dither1rift gossip harp pout thunder1uft1wirl vault whisk
+=e1d1s ing3s
+crackl3v forebod imag necklac phras1leas shambl1id1tarv2ifl1uckl2rpris
+=-ped2r3s1ing s
+clap1rop flap handicap kip sip1kip1lap1wap tip up whop
+=-d
+acne bree cockeye fame1eu goa hoo men noma outdate plumage ran
+=-s ted2r3s1ing
+blot emit flit knit outfit plot rot splat1wat trot1wit wildcat
+=-es s
+affair1rtist ballad coup furor gourd lupin marque outcast refuge tom virtu
+=-s ted1ing
+acquit1dmit befit clot glut input misfit omit1utput3wit resubmit vat
+=-ed ful ing s
+bucket delight1isdain3gust3trust1read fork1right mistrust pocket skill1orrow
+=iable1ed2r3s2s y1ing
+classif falsif identif justif magnif1odif notif quantif ratif1ectif specif verif
+=-ged1ing s
+backlog1eg1ulldog chug leapfrog peg1lug shrug1log1wig tug
+=-ged2r3s1ing s
+blog1ootleg1rag debug jog nag rig1ug sandbag1lug tag
+=-ed ier2st1ng less s y
+blood1rain cloud fault leaf1uck moon rain seam1hirt1ugar
+=-ped1ing s
+blacktop catnap doorstep kneecap outstrip1verlap4step plop recap sidestep unwrap
+=e1s ing
+aris1wak becom forsak outshin1vercom4rid4tak pipelin remak2writ
+=-ed1s ing s
+ant1utomat chaperon dud mac premier1sych scotch1wath wreath
+=-st
+again2ha1mong compo2nte2uld fro graffiti moi thru
+=-ing
+east hoe outstand pie1uree route singe1ky toe wee
+=-ed1r ing3s s
+buffet falter1lood lick out rail sail1creen1horten wallop
+=-ed1r2s1s ing3s
+bast etch index lash1ynch polish slash thrash3esh wast
+=-ed1r2s1s ier2st1ng y
+botch crunch fish gush mush punch2sh rang sketch1louch
+=-less
+child inertia reck shade1pine tone1ube vigor4ur2rtue
+=e1d1ment1s ing
+abat1maz bemus derang2thron1isabl encas2shrin2tranc misplac
+=ied2r3s2s y1ing
+amplif beautif fortif harr1umidif occup prophes1urif qualif testif
+=e1d1ment5s1s ing
+allur bereav commenc devolv1ivorc encircl2titl1strang involv requir
+=e1ness y
+fallibl1easibl1lexibl horribl legibl pliabl reliabl sensibl terribl unstabl
+=-ed
+bareback4foot freehand me offhand renown unwound wizen1ont
+=-r s
+ala1ura eve homage latte response sake1ofa vintage
+=-ness s
 edible female graphic ill liquid male nothing other unaware
-= - ed 1r ier 2st 1ng s y
-balk flaunt 1risk gawk leak muck squirm 1wamp trick
-= - es ing
-frostbit landslid 1ens onrush 1utdo 1verdo redo undergo waitress
-= e 1d 1ment 5s 1r 1s ing
-advanc debas 2nounc 1isplac elop 1ngag 2tangl 3ic infring
-= ist y
-autonom bigam 2olog 1otan ecolog monogam plagiar 1olygam zoolog
-= - er 2s
+=-ed1r ier2st1ng s y
+balk flaunt1risk gawk leak muck squirm1wamp trick
+=-es ing
+frostbit landslid1ens onrush1utdo1verdo redo undergo waitress
+=e1d1ment5s1r1s ing
+advanc debas2nounc1isplac elop1ngag2tangl3ic infring
+=ist y
+autonom bigam2olog1otan ecolog monogam plagiar1olygam zoolog
+=-er2s
 aft coff eastern hung kingfish northern pow she
-= - able er 2s ing 3s s
-beat 1reak draw 2ink eat hold sink 1peak
-= - r 1s
-agitato bursa cella fou hove mayo 1oderato teenage
-= - able ed 1r 2s 1s ing
-guess kiss mix perish 1ublish search 1witch tax
-= - bed 1ing s
-blob hobnob mob nab prefab snub 1ub throb
-= - ed 1r 2s ful ing s
-bowl mourn remind scorn tank 1oil wail 1reck
-= e 1d 1r 2s 1s ing y
-assembl cav enquir injur 2quir jangl perjur wriggl
-= - ed 1r ing s y
-coal 1ull iron loll reek silver 1mirk whirl
-= - er 2s ing 3s s
-build deal 1well feel lend shoot 1tand 1weep
-= - ly ness r s 1t
-acute extreme large precise remote safe 1ore wide
-= e 1d 1r 1s ing 3s
-cycl nestl postur rejoic tingl 1roubl 1winkl urg
-= - er 1st ly
-cunning loyal splendid 1trong 1uperb tranquil vain 1ulgar
-= - ed 1r 2s ing led 2r 3s 1ing s
-carol 1hisel drivel grovel jewel libel quarrel yodel
-= e 1d 1ment 1r 2s 1s ing
-baffl 1eguil cajol defac 3il embezzl puzzl revil
-= - ped 2r 3s 1ier 3st 2ng 1y s
-chop dip nip pep slip 1nap zip
-= ied 2s y
+=-able er2s ing3s s
+beat1reak draw2ink eat hold sink1peak
+=-r1s
+agitato bursa cella fou hove mayo1oderato teenage
+=-able ed1r2s1s ing
+guess kiss mix perish1ublish search1witch tax
+=-bed1ing s
+blob hobnob mob nab prefab snub1ub throb
+=-ed1r2s ful ing s
+bowl mourn remind scorn tank1oil wail1reck
+=e1d1r2s1s ing y
+assembl cav enquir injur2quir jangl perjur wriggl
+=-ed1r ing s y
+coal1ull iron loll reek silver1mirk whirl
+=-er2s ing3s s
+build deal1well feel lend shoot1tand1weep
+=-ly ness r s1t
+acute extreme large precise remote safe1ore wide
+=e1d1r1s ing3s
+cycl nestl postur rejoic tingl1roubl1winkl urg
+=-er1st ly
+cunning loyal splendid1trong1uperb tranquil vain1ulgar
+=-ed1r2s ing led2r3s1ing s
+carol1hisel drivel grovel jewel libel quarrel yodel
+=e1d1ment1r2s1s ing
+baffl1eguil cajol defac3il embezzl puzzl revil
+=-ped2r3s1ier3st2ng1y s
+chop dip nip pep slip1nap zip
+=ied2s y
 frenz galler histor iv memor propert salar
-= - able ed 1s ing
-address 1pproach not process relish surpass tarnish
-= - er 2s ier 2st 1ng s y
-blow cling 1reep speed 2ring 1tick 3nk
-= - ed 1r 2s ier 2st 1ng 3s s y
-block dump husk mould pick show 1weat
-= - ed 1r 2s ing less s
-bound charm form resist 1oof 3t wheel
-= able e 1d 1ment 5s 1r 2s 1s ing
-achiev 1ppeas endors 1xcit mov postpon 1rocur
-= - er 1st
+=-able ed1s ing
+address1pproach not process relish surpass tarnish
+=-er2s ier2st1ng s y
+blow cling1reep speed2ring1tick3nk
+=-ed1r2s ier2st1ng3s s y
+block dump husk mould pick show1weat
+=-ed1r2s ing less s
+bound charm form resist1oof3t wheel
+=able e1d1ment5s1r2s1s ing
+achiev1ppeas endors1xcit mov postpon1rocur
+=-er1st
 golden nigh often redd soon urban young
-= e 1d 1ment 5s 1r 2s 1s ing
-announc battl chastis disburs enhanc incit 2duc
-= able e 1s
+=e1d1ment5s1r2s1s ing
+announc battl chastis disburs enhanc incit2duc
+=able e1s
 ar impass malle palat resal statut
-= - bed 2r 3s 1ing s
-blab crib dab jab slab 2ob
-= - med 2r 3s 1ing s
-cram drum hem ram skim 1lam
-= - d ing s
-knee overhear referee spree tee 1iptoe
-= e 1s ier 2st y
-bab fluk jungl ros sleaz 1todg
-= - ed 1r 2s 1s ing s
-bath 1lend cart rout sunbath 1wing
-= ier 2s 3t 1ly 1ness y
-cos daint 1owd rowd trust zan
-= - ed 1r 2s ing 3s led 2r 3s 1ing 4s s
-duel enamel model revel travel 1unnel
-= - es ly s
+=-bed2r3s1ing s
+blab crib dab jab slab2ob
+=-med2r3s1ing s
+cram drum hem ram skim1lam
+=-d ing s
+knee overhear referee spree tee1iptoe
+=e1s ier2st y
+bab fluk jungl ros sleaz1todg
+=-ed1r2s1s ing s
+bath1lend cart rout sunbath1wing
+=ier2s3t1ly1ness y
+cos daint1owd rowd trust zan
+=-ed1r2s ing3s led2r3s1ing4s s
+duel enamel model revel travel1unnel
+=-es ly s
 choral final gent local musical pastoral
-= - ful less
+=-ful less
 guile hope mirth remorse shame tact
-= - able
-palp rate sale 1tage treason write
-= - ed ing ly ness s
+=-able
+palp rate sale1tage treason write
+=-ed ing ly ness s
 alert brazen erect manifold uniform wanton
-= e 1able 1d 1r 2s 1s ing
-charg danc exchang salvag 1har 1lic
-= - ed ing led 1ing 1y s
+=e1able1d1r2s1s ing
+charg danc exchang salvag1har1lic
+=-ed ing led1ing1y s
 equal gravel initial spiral total weasel
-= - led 1ing s
-compel 2rral excel patrol rebel 2pel
-= - er ing s
-fling 1orbear 3etell inbreed overeat tread
-= - able s
-domestic fission marriage 1erchant person tract
-= - ed 1s ing ment
-astonish banish 1ewitch engross 2rich nourish
-= e 1d 1ly 1ness 1s ing
+=-led1ing s
+compel2rral excel patrol rebel2pel
+=-er ing s
+fling1orbear3etell inbreed overeat tread
+=-able s
+domestic fission marriage1erchant person tract
+=-ed1s ing ment
+astonish banish1ewitch engross2rich nourish
+=e1d1ly1ness1s ing
 concret desolat moderat negativ obsolet separat
-= - ned 1ing s
-don shotgun 2un 1untan 1wan
-= - ment 4s s
-fig gar hut tempera 2sta
-= - ful less s
+=-ned1ing s
+don shotgun2un1untan1wan
+=-ment4s s
+fig gar hut tempera2sta
+=-ful less s
 effort faith law ruth thought
-= - ped 2r 3s 1ing 4s s
-clip drop kidnap whip 1rap
-= - ed 1s ing y
-dish rubbish slosh 1tor witch
-= e 1r 2s 1s ing 3s
+=-ped2r3s1ing4s s
+clip drop kidnap whip1rap
+=-ed1s ing y
+dish rubbish slosh1tor witch
+=e1r2s1s ing3s
 giv mak ris strik tak
-= - ed less s
-gender horn odor 3ur talent
-= e 1s ing 3s
-inkl lut middl 2sgiv striv
-= - es ier 2st y
-brass marsh 1oss paunch 1each
-= - s ted 2r 1ing
-format permit slot 1trut whet
-= - ed 1r 2s ing ment 4s s
-align command develop embalm 1nchant
-= - s ting
-beset offset sublet undercut 1pset
-= ied 2r 2s 3t 1ly 1ness y 1ing
+=-ed less s
+gender horn odor3ur talent
+=e1s ing3s
+inkl lut middl2sgiv striv
+=-es ier2st y
+brass marsh1oss paunch1each
+=-s ted2r1ing
+format permit slot1trut whet
+=-ed1r2s ing ment4s s
+align command develop embalm1nchant
+=-s ting
+beset offset sublet undercut1pset
+=ied2r2s3t1ly1ness y1ing
 dizz empt joll mudd prett
-= e 1r 2s 1s ing
+=e1r2s1s ing
 cottag drov incom partak slid
-= - able ed 1r 2s ing ment 4s s
-adjust 1ssign employ 1njoy install
-= - ed 1r ing ment s
-anoint bequeath detain 1iscern ordain
-= - able ed ing ment 4s s
+=-able ed1r2s ing ment4s s
+adjust1ssign employ1njoy install
+=-ed1r ing ment s
+anoint bequeath detain1iscern ordain
+=-able ed ing ment4s s
 attain consign decipher govern imprison
-= e 1able 1d 1s ing
+=e1able1d1s ing
 bridg damag notic retrac servic
-= e 1s ly
+=e1s ly
 al dal mar ral
-= - s ter 3s 1ing
+=-s ter3s1ing
 bet quit shut typeset
-= - d ny s
+=-d ny s
 bun fen gran hin
-= - ged 2r 1ing s
-gag hog 1umbug zigzag
-= - ed 1r 2s ier 2st 1ng s
-crawl 1url junk oil
-= - able ed 1r ing ment 4s s
-bail impound 1ndict sustain
-= - able ed ing 3s s
-bill 1ook collect maneuver
-= - bed 2r 3s 1ier 3st 2ng 1y s
-crab grab 2ub scrub
-= iable 1ed 2r 2s y 1ing
+=-ged2r1ing s
+gag hog1umbug zigzag
+=-ed1r2s ier2st1ng s
+crawl1url junk oil
+=-able ed1r ing ment4s s
+bail impound1ndict sustain
+=-able ed ing3s s
+bill1ook collect maneuver
+=-bed2r3s1ier3st2ng1y s
+crab grab2ub scrub
+=iable1ed2r2s y1ing
 certif env liquef unif
-= - ed 1r 1st ing 3s ly ness s
+=-ed1r1st ing3s ly ness s
 clear even lean rank
-= e 1r 1s ing
-abid hav smit 1trid
-= e s
-bard pas 1res remis
-= - r
+=e1r1s ing
+abid hav smit1trid
+=e s
+bard pas1res remis
+=-r
 insula nebula sola worse
-= e ier 2st y
+=e ier2st y
 brin gauz sludg uneas
-= - ed 1rs ing s
+=-ed1rs ing s
 champ frighten proclaim unpack
-= - ed led s
+=-ed led s
 lapel metal petal sandal
-= - er 2s ing
+=-er2s ing
 homework north south woodwork
-= - ed 1r 2s ing 3s s y
-paint stalk 2ream whisper
-= - ed 1r ier 2st 1ng less s y
-pluck savor 4ur 1hadow
-= e 1d 1ful 1s ing
-disgrac prid repos 2sourc
-= ied 2s 1st y 1ing
+=-ed1r2s ing3s s y
+paint stalk2ream whisper
+=-ed1r ier2st1ng less s y
+pluck savor4ur1hadow
+=e1d1ful1s ing
+disgrac prid repos2sourc
+=ied2s1st y1ing
 autops fantas parod quer
-= - able ed 1r 2s ing ment s
-arrest conceal 3tain retain
-= e 1d 1r 2s 1s ier 2st 1ng
+=-able ed1r2s ing ment s
+arrest conceal3tain retain
+=e1d1r2s1s ier2st1ng
 bubbl fiddl giggl wiggl
-= e 1d 1s ier 2st 1ng
-crumbl 1uddl prickl spangl
-= - ed 1r 2s 1s ing ment 4s
-admonish emboss 1ncroach refresh
-= - able ed ing less s
+=e1d1s ier2st1ng
+crumbl1uddl prickl spangl
+=-ed1r2s1s ing ment4s
+admonish emboss1ncroach refresh
+=-able ed ing less s
 contact fathom profit tenant
-= e 1ness 1r 1st y
-feebl 1ickl nimbl subtl
-= e 1d 1ment 1r 1s ing
-belittl enslav impal 3ing
-= - ly r st
+=e1ness1r1st y
+feebl1ickl nimbl subtl
+=e1d1ment1r1s ing
+belittl enslav impal3ing
+=-ly r st
 austere insane obscene unwise
-= e 1able 1d 1ment 5s 1r 2s 1s ing
-arrang enforc 2larg manag
-= - er s
+=e1able1d1ment5s1r2s1s ing
+arrang enforc2larg manag
+=-er s
 kitchen pewter tavern underlay
-= ies 1ly 1ness y
-contrar ordinar solitar 1ummar
-= ily 1ness y
+=ies1ly1ness y
+contrar ordinar solitar1ummar
+=ily1ness y
 almight illusor literar unsavor
-= - d y
+=-d y
 an qua so
-= - mer 3s s
+=-mer3s s
 em sim yam
-= - es ly
+=-es ly
 on reflex vigilant
-= - ed ful ing 3s less s y
-arm flavor 5ur
-= - ged 1ier 3st 2ng 1y s
+=-ed ful ing3s less s y
+arm flavor5ur
+=-ged1ier3st2ng1y s
 bog clog twig
-= e 1d 1s ing r 1s
-cu slu 1pu
-= e 1d 1s s
+=e1d1s ing r1s
+cu slu1pu
+=e1d1s s
 caddi di statu
-= - ned 1ing 1y s
+=-ned1ing1y s
 fan gin pen
-= - er 1st ness
+=-er1st ness
 few old raw
-= - er 1st ness s
+=-er1st ness s
 barren gay small
-= - my s
+=-my s
 gem mom tum
-= - med 1ier 3st 2ng 1y s
+=-med1ier3st2ng1y s
 chum gum scum
-= - med 2r 1ier 3st 2ng 1y s
+=-med2r1ier3st2ng1y s
 clam jam slum
-= - s ted 1ing 1y
-jet 1ut net
-= - s ted 2r 3s 1ier 3st 2ng 1y
+=-s ted1ing1y
+jet1ut net
+=-s ted2r3s1ier3st2ng1y
 chat grit nut
-= - ed 1r 1st ing ly ness s y
-bald short 1mart
-= - ed 1r 2s s
+=-ed1r1st ing ly ness s y
+bald short1mart
+=-ed1r2s s
 beak gait wick
-= e 1d 1less 1r 2s 1s ier 2st 1ng y
+=e1d1less1r2s1s ier2st1ng y
 bon greas ston
-= - ed ing less s y
+=-ed ing less s y
 boot flaw succor
-= - s tier 3st 1y
-brat smut 1not
-= e 1d 1r 2s 1s 1y ier 2st 1ng
+=-s tier3st1y
+brat smut1not
+=e1d1r2s1s1y ier2st1ng
 cag dop jok
-= - bier 3st 1y s
-chub shrub 1nob
-= - ed 1r ing less s
+=-bier3st1y s
+chub shrub1nob
+=-ed1r ing less s
 cord heel stain
-= - ly ness y
+=-ly ness y
 cute jealous white
-= - ed 1r 1st ing ness s y
+=-ed1r1st ing ness s y
 dull shrill yellow
-= - ed 1r 1s ier 2st 1ng y
+=-ed1r1s ier2st1ng y
 flak gloss splash
-= - s 1t
+=-s1t
 contra fore would
-= - es s y
+=-es s y
 colon fort orang
-= - ed 1r ing led 2r 1ing s
+=-ed1r ing led2r1ing s
 fuel label marshal
-= - ed ier 2st less s y
-flight hair 1eart
-= - er 2s s y
-hank 1eath moth
-= - ier 2st 1ng s y
-hulk slink 1tead
-= e 1d 1r 2s 1s ing 3s y
+=-ed ier2st less s y
+flight hair1eart
+=-er2s s y
+hank1eath moth
+=-ier2st1ng s y
+hulk slink1tead
+=e1d1r2s1s ing3s y
 grumbl lin mumbl
-= - ier 2st less s y
+=-ier2st less s y
 meat pith thrift
-= - ing 3s s
-misread 1orn overcast
-= - ed 1r 2s 1st ing 3s ly ness s
+=-ing3s s
+misread1orn overcast
+=-ed1r2s1st ing3s ly ness s
 forward open prompt
-= - ed ful ing less s
+=-ed ful ing less s
 pain regard thank
-= - er
+=-er
 berserk rath spelt
-= - ed ing 3s less s
+=-ed ing3s less s
 finger pilot tail
-= - ed ing less 1y s
-father 1riend term
-= - ed 1r 2s 1s ing y
+=-ed ing less1y s
+father1riend term
+=-ed1r2s1s ing y
 poach snatch with
-= - ed ier 2st 1ng 3s less s y
-feather weight 1ord
-= - ed 1r ing ment 4s s
-adorn 1ssort endow
-= - ed 1r 1s ing ment
+=-ed ier2st1ng3s less s y
+feather weight1ord
+=-ed1r ing ment4s s
+adorn1ssort endow
+=-ed1r1s ing ment
 amass hatch languish
-= - ness r st
+=-ness r st
 ample little simple
-= ied 2r 2s 3t y 1ing
+=ied2r2s3t y1ing
 band savv tarr
-= - ed s y
+=-ed s y
 bosom resin sinew
-= e 1d 1r 2s 1s ier 1ng
+=e1d1r2s1s ier1ng
 braz costum glaz
-= - able ed 1r 2s ing s y
-check deliver 1iscover
-= - er 1st ly s
+=-able ed1r2s ing s y
+check deliver1iscover
+=-er1st ly s
 chief patient silent
-= ier 2s 3t y
+=ier2s3t y
 butter dand siss
-= e 1d 1r 1s ing y
+=e1d1r1s ing y
 flut goggl twiddl
-= e 1able 1d 1r 1s ing
+=e1able1d1r1s ing
 alleg gaug recharg
-= - ed 1r 1s 2t ing ly ness
+=-ed1r1s2t ing ly ness
 gross lavish staunch
-= e 1d 1rs 1s ing
+=e1d1rs1s ing
 derid halv tweez
-= e 1d 1ment 5s 1s ing ment 4s
+=e1d1ment5s1s ing ment4s
 dislodg judg misjudg
-= - able ed 1r 2s ing 3s less s
+=-able ed1r2s ing3s less s
 limit question track
-= e 1d 1less 1s ier 2st 1ng y
-breez nerv 1ois
-= - ness r s 1t
+=e1d1less1s ier2st1ng y
+breez nerv1ois
+=-ness r s1t
 choice noble purple
-= - red 1ing s
+=-red1ing s
 concur occur recur
-= - ed ing 3s led 1ing 4s s
-panel 1encil towel
-= - ed 1s ing ment 4s
+=-ed ing3s led1ing4s s
+panel1encil towel
+=-ed1s ing ment4s
 entrench garnish parch
-= e 1s r 1s
+=e1s r1s
 paye shir teste
-= - able ed 1r 1s ing
-cherish reach 2dress
-= - s table 1ed 2r 3s 1ing
+=-able ed1r1s ing
+cherish reach2dress
+=-s table1ed2r3s1ing
 rebut submit transmit
-= - med 1ing s
-monogram scram 1trum
-= e 1d 1ful 1r 1s ing
+=-med1ing s
+monogram scram1trum
+=e1d1ful1r1s ing
 needl reveng spad
-= - able er 2s ing s
-spend 2read think
-= - able ed 1s ing ment 4s
+=-able er2s ing s
+spend2read think
+=-able ed1s ing ment4s
 assess detach punish
-= - s tes
+=-s tes
 brunet epaulet omelet
-= - able ed ing ment s
+=-able ed ing ment s
 congeal deport recoup
-= e 1d 1r 1s ier 2st 1ng y
-shingl wheez 1obbl
-= e 1d 1ly 1s ing
+=e1d1r1s ier2st1ng y
+shingl wheez1obbl
+=e1d1ly1s ing
 averag intimat mediat
-= e 1ness 1s y
+=e1ness1s y
 durabl sociabl tangibl
-= ily y
+=ily y
 culinar honorar sanitar
-= ed 1st ing 3s
+=ed1st ing3s
 w z
-= d r 1s s
+=d r1s s
 ai pee
-= - ed y
+=-ed y
 gre he
-= - d st
+=-d st
 mu roo
-= - d r 1s
+=-d r1s
 cha ta
-= - r s 1t
+=-r s1t
 nude ye
-= - able d
-amen 2i
-= - ful ged 2r 3s 1ier 3st 2ng 4s 1y s
+=-able d
+amen2i
+=-ful ged2r3s1ier3st2ng4s1y s
 bag mug
-= - r 1s s 1t
+=-r1s s1t
 boa yea
-= - ped 2r 1ing s
+=-ped2r1ing s
 bop quip
-= - d s 1t
+=-d s1t
 cru lea
-= ied 2r 3s 2s y 1ing 4s
+=ied2r3s2s y1ing4s
 cr quarr
-= - ful ped 1ing 4s s
+=-ful ped1ing4s s
 cup lap
-= - dy s
+=-dy s
 clod dad
-= - bed 2r 3s 1ing 4s s
+=-bed2r3s1ing4s s
 dub rib
-= e r 1s st
+=e r1s st
 er fi
-= - able ed 1r 2s 1s ing 3s
+=-able ed1r2s1s ing3s
 fix trad
-= - dier 3st 1y
+=-dier3st1y
 gid shod
-= e st
+=e st
 gi wor
-= - less s ted 2r 3s 1ier 3st 2ng 1y
+=-less s ted2r3s1ier3st2ng1y
 gut spot
-= - by s
-hob 1ub
-= - ed 1r 1s ier 2st 1ng 3s y
+=-by s
+hob1ub
+=-ed1r1s ier2st1ng3s y
 lac scratch
-= - s ter 3s 1ing 4s
+=-s ter3s1ing4s
 let split
-= - ed 1s ged 2r 3s 1ing ing s
+=-ed1s ged2r3s1ing ing s
 lug swag
-= e ing
+=e ing
 ly offshor
-= - pable 1ed 2r 3s 1ing 4s s
+=-pable1ed2r3s1ing4s s
 map stop
-= - ding 4s s
+=-ding4s s
 forbid pud
-= - ped 1ing 1y s
+=-ped1ing1y s
 chap pup
-= - s ted 1ier 3st 2ng 1y
+=-s ted1ier3st2ng1y
 knot rut
-= - er ing 3s s
-say 1teal
-= - r 1s s y
+=-er ing3s s
+say1teal
+=-r1s s y
 cove spa
-= - ed 1r 2s ing 3s less s
+=-ed1r2s ing3s less s
 back ground
-= e ly
+=e ly
 bil undu
-= - ed 1s ier 2st 1ng 3s y
+=-ed1s ier2st1ng3s y
 bush itch
-= e 1d 1ment 5s 1s ing 3s
+=e1d1ment5s1s ing3s
 cas pav
-= - able ed 1r 2s ier 2st 1ng s y
+=-able ed1r2s ier2st1ng s y
 chew float
-= - ier 2st s
+=-ier2st s
 clay earl
-= - ed ing 3s less 1y s
+=-ed ing3s less1y s
 cost sight
-= - gier 3st 1y s
+=-gier3st1y s
 crag smog
-= - es y
+=-es y
 circus dais
-= - er 1st ly ness s y
+=-er1st ly ness s y
 dear vast
-= - gy s
+=-gy s
 dreg frog
-= - ged 1ing 1y s
+=-ged1ing1y s
 drug snag
-= - ed ier 2st 1ng 3s s y
+=-ed ier2st1ng3s s y
 duck stock
-= - er 1st ing 3s ly ness s y
+=-er1st ing3s ly ness s y
 fair mean
-= - ed 1r ful ing less s
+=-ed1r ful ing less s
 fear harm
-= - ment 4s
+=-ment4s
 frag sacra
-= e 1s s
+=e1s s
 gen nod
-= - ed 1r 1st ing ness s
+=-ed1r1st ing ness s
 gray pink
-= - ed 1r 2s ier 2st 1ng 3s less s y
+=-ed1r2s ier2st1ng3s less s y
 head shift
-= e 1d 1s ier 1ng
+=e1d1s ier1ng
 financ hos
-= - er 2s ier 2st s y
+=-er2s ier2st s y
 hunk rudd
-= - ed 1r s
+=-ed1r s
 kilt tusk
-= - er 1st ier 2st ly ness y
+=-er1st ier2st ly ness y
 lank plush
-= - ed 1r 1st ing 3s s
+=-ed1r1st ing3s s
 long swell
-= e ly ness s
+=e ly ness s
 mad red
-= e 1d 1r 2s 1s 1y ier 2st 1ng y
-pac 1ok
-= e 1d 1ful 1r 2s 1s ing
+=e1d1r2s1s1y ier2st1ng y
+pac1ok
+=e1d1ful1r2s1s ing
 bottl pag
-= - ed ing 3s ly s y
+=-ed ing3s ly s y
 part soldier
-= - ded 2r 3s 1ing 4s s
+=-ded2r3s1ing4s s
 bobsled plod
-= able e 1d 1r 2s 1s ing y
+=able e1d1r2s1s ing y
 pos treasur
-= - er 1st s
+=-er1st s
 drunk punk
-= - ed 1r ier 2st 1ng 3s s y
+=-ed1r ier2st1ng3s s y
 rasp stuff
-= - able er 2s ier 2st 1ng 3s s y
+=-able er2s ier2st1ng3s s y
 read wear
-= - ed 1r 1st ier 2st 1ng s y
-salt 1quint
-= e 1ly 1ness 1r 1st s
+=-ed1r1st ier2st1ng s y
+salt1quint
+=e1ly1ness1r1st s
 san vagu
-= able e 1d 1r 2s 1s ing 3s
-sav 1eiz
-= - ped 2r 3s 2s 1ing s
-shop 1tep
-= - s ter 1ing
+=able e1d1r2s1s ing3s
+sav1eiz
+=-ped2r3s2s1ing s
+shop1tep
+=-s ter1ing
 haircut slit
-= - er 1st ly ness y
+=-er1st ly ness y
 brash soft
-= - ned 2r 3s 1ing s
-span 1tun
-= - ed 1s
+=-ned2r3s1ing s
+span1tun
+=-ed1s
 them wretch
-= - ded 1ing s
+=-ded1ing s
 ramrod thud
-= - ed 1r 2s ing ly s
+=-ed1r2s ing ly s
 malign tick
-= - es ing 3s
+=-es ing3s
 outgo undo
-= iable 1ed 2s y 1ing
+=iable1ed2s y1ing
 satisf var
-= e 1d 1less 1r 2s 1s ing
+=e1d1less1r2s1s ing
 scor vot
-= e 1d 1ful 1less 1s ing 3s
+=e1d1ful1less1s ing3s
 hous wak
-= - er 2s ier 2st 1ng 3s s y
+=-er2s ier2st1ng3s s y
 sting weep
-= - er 1st ing ly ness s
+=-er1st ing ly ness s
 sweet wild
-= - ed 1r 2s 1s ful ing
+=-ed1r2s1s ful ing
 blush wish
-= - able d ing ment 4s s
+=-able d ing ment4s s
 agree disagree
-= - able ed ing ness s
+=-able ed ing ness s
 alien select
-= e 1s st
+=e1s st
 amid druggi
-= e 1s ier y
+=e1s ier y
 appl multipl
-= - d r 1s s
+=-d r1s s
 badge collie
-= - able ed 1r ful ing 3s less s
-color 4ur
-= - ed 1r 1st ier 2st 1ng ly ness s y
+=-able ed1r ful ing3s less s
+color4ur
+=-ed1r1st ier2st1ng ly ness s y
 crisp scant
-= - ed ier 2st 1ng ly s y
+=-ed ier2st1ng ly s y
 crumb earth
-= - ed ing led 1ing ment s
+=-ed ing led1ing ment s
 devil imperil
-= - ed 1r 2s ier 2st 1ng less s y
+=-ed1r2s ier2st1ng less s y
 dream point
-= - ed 1r 2s 1s ier 2st 1ng 3s y
+=-ed1r2s1s ier2st1ng3s y
 dress pitch
-= - able ed 1r 1st ing ly ness s
+=-able ed1r1st ing ly ness s
 correct exact
-= - er 2s 1s ing
+=-er2s1s ing
 beseech forgo
-= - er 2s 1st ly ness
+=-er2s1st ly ness
 fresh stark
-= - ed ing 3s s y
+=-ed ing3s s y
 blossom gleam
-= - ier 2st 1ng y
+=-ier2st1ng y
 gloom slang
-= e 1d 1ful 1less 1s ing
+=e1d1ful1less1s ing
 grac voic
-= - ed ier 2st s y
+=-ed ier2st s y
 grain throat
-= - ed 1s ing 3s s
+=-ed1s ing3s s
 grill sheath
-= - ier 2st less y
+=-ier2st less y
 guilt worth
-= e 1d 1less 1s 1y ier 2st 1ng
+=e1d1less1s1y ier2st1ng
 hors pric
-= - led 2r 3s 1ing s
+=-led2r3s1ing s
 impel propel
-= e ing 3s
+=e ing3s
 lemm upris
-= ier 2st y
+=ier2st y
 measl news
-= able e 1d 1s ing 3s
+=able e1d1s ing3s
 imagin prob
-= - ed 1s ing ly
+=-ed1s ing ly
 express regal
-= - ed 1r 1st ful ing ly ness s
+=-ed1r1st ful ing ly ness s
 right wrong
-= - ed 1r ful ing s
+=-ed1r ful ing s
 neglect scoop
-= - ful ier 2st s y
+=-ful ier2st s y
 health snoot
-= - ged s
+=-ged s
 bowleg sprig
-= - ing 3s s y
-vapor 4ur
-= able e 1d 1es 1ment 1r 2s 1s ing
-advis 1pprais
-= - ed ing ly s y
+=-ing3s s y
+vapor4ur
+=able e1d1es1ment1r2s1s ing
+advis1pprais
+=-ed ing ly s y
 beggar ginger
-= ied 2s 1ment 5s y 1ing
+=ied2s1ment5s y1ing
 compl embod
-= able e 1d 1es 1r 2s 1s ing
+=able e1d1es1r2s1s ing
 devis examin
-= e 1d 1es 1s ing
+=e1d1es1s ing
 devot invit
-= id 1es y
+=id1es y
 energ geometr
-= - ed 1r 2s 1s ing ment
+=-ed1r2s1s ing ment
 harass ravish
-= - ler 2st 1y ness
+=-ler2st1y ness
 joyful restful
-= - ning s
-outrun 1verrun
-= - able ed 1r 2s ing less s
+=-ning s
+outrun1verrun
+=-able ed1r2s ing less s
 comfort reason
-= e 1d 1ment 5s 1r 2s 1s ing 3s
+=e1d1ment5s1r2s1s ing3s
 refin settl
-= e 1d 1r 1s ing 3s y
+=e1d1r1s ing3s y
 rumbl trembl
-= e 1d 1ness 1s ing
+=e1d1ness1s ing
 replet singl
-= - ed 1s ful ing
+=-ed1s ful ing
 distress stress
-= - ed 1r 1s ing 3s
+=-ed1r1s ing3s
 furnish vanish
-= - ed 1r 1s ing ment 4s
+=-ed1r1s ing ment4s
 abolish impress
-= ies 1ly y
+=ies1ly y
 actuar primar
-= e 1d 1ly 1ness 1r 1s ing
+=e1d1ly1ness1r1s ing
 antiqu profan
-= e 1s ier
+=e1s ier
 brigad grenad
-= iness y
-miserl 1otherl
-= ily 1st y
-militar 1onetar
-= d ment 4s s
-a
-= ed 1st ier less y
-b
-= able er less ness
--
-= able ed 1r 1st ly
-f
-= able est
-g
-= r 1s s 1t
-he
-= ed ier 1ng 3s
-k
-= ed 1st ings
-l
-= es y
-m
-= er 1s 2t ier 1ng 3s ly
-p
-= able ed 1st ier 1ng 3s
-t
-= est ier
-v
-= - test
-at
-= - er 2s 1s ing 3s y
-be
-= d ers s
-bi
-= ed 1r ment y
-de
-= - able er 2s 1s ing 3s r s 1t
-do
-= - able d s
-en
-= d r st y
-fa
-= - d er 2s 1s ing 3s y
-go
-= - d s 1t y
-ha
-= - d ed 1s s
-hi
-= d ed 1r 2s 1s ly s 1t y
-ho
-= - fier 3st 1y s
-if
-= - ly ner 1ing 4s 1s s
-in
-= r 1s y
-ja
-= r y
-jo
-= d st
-ki
-= - d ment 4s r st y
-la
-= - ment 4s st
-lo
-= - d r 1s s 1t y
-ma
-= - d r st
-mi
-= - d es r
-no
-= - fed 2r 3s 1ing 4s 1s
-of
-= - d ly r 1s s 1t y
-pa
-= - ed 1rs 1s ing ly s
-pi
-= e 1d 1ed 2st 1ly 1st ing 3s
-r
-= - ed 1r 1s ier 2st y
-sh
-= r 1s s
-si
-= - ed 1rs 1s
-ti
-= - d ed 1s r 1s y
-to
-= s ter 3s
-ut
-= - ed 1r 1s 2t
-we
-= e 1d 1ing 4s 1less 1s ing 3s
-ag
-= - ful ier 2st less s y
-art
-= e 1d 1less 1s ful ing
-aw
-= - der 2st ly ness
-bad
-= - d es ned 2r 3s 1ing 1s s
-ban
-= - d ed 1r 1s 2t ing red 2s 1ier 2ng 4s s
-bar
-= - ed 1s ing s ted 2r 3s 1ier 3st 2ng 1y
-bat
-= - led 2s 1ing 1s 1y s
-bel
-= - d nes 1y s
-ben
-= - ber s
-bib
-= - ger 2st ness
-big
-= - d es ned 1ing s
-bin
-= - er 2s 1s ing s ted 2r 3s 1ier 3st 2ng 1s 1y
-bit
-= - bed 1ing 1y s
-bob
-= - ed 1s ing 3s s y
-bod
-= - ed ing r 1s s 1t
-boo
-= - ed 1r 2s 1s ful ier 2st 1ng y
-box
-= - d es less s y
-bra
-= - bly s
-bub
-= - ded 2r 1ing 4s 1y s
-bud
-= - gier 3st 2ng 1y s
-bug
-= - med 2r 3s 2st 1ing s
-bum
-= - ier ly r 1ed 1ier 3st 2ng 1s 1y s 1t y
-bur
-= - ed 1s ier 2st 1ng s 1ed 2s 1ing y
-bus
-= - s ted 2r 3s 2s 1ing 1s 1y
-but
-= - bed 1ing 1y er 2s s
-cab
-= - ed 1r 2s 1s ing 3s ned 2r 1ier 3st 2ng 1y s 1t
-can
-= - able ed 1r 2s 1s ful ped 2r 1ing s
-cap
-= - d ed 1r 2s 1s ing rier 1y s
-car
-= - er 2s s tier 3st 1y
-cat
-= - ber 3s s
-cob
-= - ded 1ing ed 1r 2s 1s ing s
-cod
-= - ed 1s ing ned 1ing 1s s y
-con
-= - ed 1r 1s ier 1ng 3s ped 2r 3s 1ing s y
-cop
-= - es s ter 3s 1ier
-cot
-= - by ed 1r 2s 1s ing s
-cub
-= - dly 1y s
-cud
-= - er 1st s ter 3s 1ing 4s 1y
-cut
-= - es med 1ing s
-dam
-= - per
-dap
-= - ier s y
-den
-= - dly st
-did
-= - est ged 2r 3s 1ing 4s s
-dig
-= - er 2s 1s ly med 2r 3s 2st 1ing ness s
-dim
-= - ed 1r 2s 1s ing ned 2r 3s 1ing s
-din
-= - s ty
-dit
-= - es ged 2r 1ier 3st 2ng 1y s
-dog
-= - ed 1r 2s 1s ing s ted 2r 1ier 3st 2ng 1y
-dot
-= ied 2r 3s 2s 3t 1ly y 1er 3s 1ing 1ly 1ness 1s
-dr
-= e 1s ly st
-du
-= - es ned 2r 2st 1ing s
-dun
-= e 1d 1ing 4s 1r 2s 1s ing
-dy
-= - ed ful ing less 1y ring 4s s
-ear
-= - er 2s 1st
-eld
-= - d ful ing less r s
-eye
-= - ed 1s ing less 1y ness s ted 2r 2st 1ier 3st 1y
-fat
-= e 1d 1r 1s y
-fe
-= - zes
-fez
-= - bed 2r 3s 1ing er 2s s
-fib
-= - dly
-fid
-= - able d ed 1r 1s 2t ing 3s ned 1y s
-fin
-= - ful ly ment 4s ness s ted 2r 3s 2st 1ing 4s
-fit
-= e 1s ment 4s r
-fo
-= - ged 1ier 3st 2ng 1y s y
-fog
-= iable 1ed 2s y 1able 1er 3s 1ing
-fr
-= - d est ner 2st 1ier 3st 1y
-fun
-= - red 1ier 3st 2ng 1y s y
-fur
-= - bed 2r 1ier 3st 2ng 1y s y
-gab
-= - es led 1ing 1s s
-gal
-= - ed 1r 2s 1s 2t ier 2st 1ng mer 1ier 3st 1y y
-gam
-= - ed 1s ing py s
-gap
-= - es sed 2r 1ier 3st 2ng 4s 1y
-gas
-= - ed 1r 1s ing s
-gat
-= e 1d 1ing 1s 2t y
-ge
-= - d led 1ing s
-gel
-= - s table 1er 1ing
-get
-= - ber 3s ed 1r 1s ing
-gib
-= - ged 1ing 1ly s
-gig
-= - bed 1ing s y
-gob
-= - d ier 2st
-goo
-= - ned 2r 3s 1ing 1y s
-gun
-= - es med 2r 3s 1ier 3st 2ng 1y s
-ham
-= - less 1y pier 3st 1y
-hap
-= - ed 1r 2s 1s ing s ted 2r 3s 1ing
-hat
-= - ness ped 2r 2st 1ing 1y s
-hip
-= - s table 1er 3s 1ing
-hit
-= - ed 1s ing ped 2r 3s 1ing s
-hop
-= - ly ness s ted 2r 2st 1ing
-hot
-= - er 1st ged 2r 1ing s
-hug
-= - mable 1ed 2r 3s 1ing 4s s
-hum
-= e 1d 1s ier 2st 1ng 3s y
-ic
-= - ged 1ier 3st 1y s
-jag
-= - bed 2r 1ing ed 1s ing s
-jib
-= - ged 2r 3s 1ing 1ly s
-jig
-= - bed 2r 3s 1ing less s
-job
-= - s ted 2r 3s 1ing 4s
-jot
-= - ful ged 1ing s
-jug
-= - ned 1ing 4s s
-ken
-= - d es
-kin
-= - ed 1s ing s ted 1ing 1y
-kit
-= - er 2s ged 2r 1ing s
-lag
-= - ed 1r 1s 2t ing med 1ing s
-lam
-= e 1r 2s 1s y
-le
-= - es ged 1ier 3st 2ng 4s 1y less s
-leg
-= - er 2s ier y
-lev
-= - ded less s
-lid
-= able e 1d 1s ly s 1t
-li
-= - ped 1y s
-lip
-= - er 2s ter 3s
-lit
-= - bed 2r 3s 1ing 1y ed 1s s
-lob
-= - es ged 2r 3s 1ing 1y ier 2st s y
-log
-= - ed 1r 1s ing ped 2r 3s 1ing 1y s
-lop
-= - ed 1s ful ly ned 2r 3s 1ing s y
-man
-= - ed 1r 2s 1s ier 2st 1ng 3s s ted 2r 3s 2s 1ing 1s
-mat
-= - d er 2s 1s led 2r 3s 1ing 4s 1s s
-mil
-= - es 2t s
-mod
-= - d ed ing r 1s s
-moo
-= - ed 1r 2s 1s ier 2st 1ng ped 2r 1ing s
-mop
-= - mer 3s 1y s
-mum
-= - able ed 1r 1s 2t ing s ter 3s 1s
-mut
-= - es less ped 2r 3s 1ier 3st 2ng 1y s
-nap
-= - er s ty
-nit
-= - by ly s
-nob
-= - er 1st ly ment 4s ness s
-odd
-= ed ing s
-opt
-= - ed 1r 1s 2t ing 3s led 1ing 1s 1y s
-pal
-= - ed 1s ful ned 1ier 2ng s
-pan
-= - er 2s py s
-pap
-= - es ly ness s ted 2r 3s 1ing 1y
-pat
-= - er 2s s ted 2r 1ier 3st 2ng 1y
-pet
-= - ged 1ier 3st 2ng 1y ment 4s s
-pig
-= - ed 1s ier 2st 1ng ned 1ing 1y s
-pin
-= - ed 1r 2s 1s ing ped 1ing s
-pip
-= - s ted 1ing y
-pit
-= - ded 1ing 1y s
-pod
-= e ly st
-po
-= - ed 1r 2s 1s ing led 2r 1ing 1s s
-pol
-= - d ed ing r s
-poo
-= - es ped 2r 3s 1ing 1y s
-pop
-= - able ful s ted 2r 3s 1ier 3st 2ng 1y
-pot
-= ied 2r 3s 2s 3t y 1ing 4s
-pr
-= - ed 1r 1s ing led 2r 3s 1ing 1s s
-pul
-= - ier 2st ned 2r 1ing 4s s y
-pun
-= - s 1es 1ier 3st
-pus
-= - s ted 2r 3s 1ier 2ng 1s 1y
-put
-= - ed 1s ged 1ing ing s
-rag
-= - ier ped 2r 3s 1ing s
-rap
-= - able ed 1r 2s 1s ing 3s s ted 2r 3s 1ier 3st 2ng 1ly 1y
-rat
-= - er 2s fed 1ing s
-ref
-= - ly ps s
-rep
-= - ers 1st s ved 1ing
-rev
-= - ding er 2s 1s ing s
-rid
-= - ed 1s ier 2st 1ng less med 1ing s y
-rim
-= - er 1st ped 2r 3s 1ing 1ly s
-rip
-= - bed 2r 3s 1ing ed 1s ing s
-rob
-= - bed 2r 3s 1ing 4s 1ly es ier 2st s y
-rub
-= e 1d 1ful 1s ing st
-ru
-= - mer 3s 2st 1y s
-rum
-= - es less nable 1er 3s 1ier 3st 2ng 1y s
-run
-= - der 2st es ly ness
-sad
-= - er 1s 2t ged 1ier 3st 2ng 1y s
-sag
-= - able es ly
-sal
-= - less ped 2r 3s 1ier 3st 2ng 1y s
-sap
-= - d ing 3s r 1s s
-see
-= - s table 1er 3s 1ing 4s 1s
-set
-= - ced 1ing s
-sic
-= - es ful less ned 2r 3s 1ing s
-sin
-= - ed 1s ing s ter 3s 1ing 4s
-sit
-= - able d ed 1r 2s 1s ing s
-ski
-= id 1er 2st y 1er 2st 1ly 1ness
-sl
-= - bed 1ing 4s er 2s s
-sob
-= - d ed 1s ing s
-sol
-= - es ly ny s
-son
-= - ped 1ier 3st 2ng 1y s
-sop
-= ied 2r 2s y 1ing 4s
-sp
-= ies 1r 2s y
-st
-= - mable 1ed 2r 3s 1ing s
-sum
-= - less ned 1ier 3st 2ng 1y s
-sun
-= - er 2s ped 2r 3s 1ing 1ly s
-sup
-= - bed 1ing 1y es s
-tab
-= - able ed 1r 2s 1s 2t ing my s
-tam
-= - ned 2r 3s 2st 1ing s
-tan
-= - ed 1r 2s 1s ing ped 2r 3s 1ing 4s s
-tap
-= - er 2s s ted 2r 3s 1ier 3st 2ng 1y
-tat
-= - able d ner 3s s
-ten
-= e 1es 1y ing 3s y
-th
-= - ed 1r 2s 1s ing 3s lable 1ed 2r 3s 1ing 1s
-til
-= - ed 1s ier 2st ned 2r 1ier 3st 2ng 1y s y
-tin
-= - ed 1r 2s 1s ier 2st 1ng nes s y
-ton
-= - ed 1r 2s 1s ing less ped 2r 3s 1ing 4s s
-top
-= - ed 1r 1s ing s ted 2r 3s 1ing
-tot
-= iable 1ed 2r 3s 2s y 1ing 1st
-tr
-= - bier 3st 1y ed 1r 2s 1s ful ing s
-tub
-= - able ed 1r 2s 1s ing 3s ny s
-tun
-= able e 1d 1ful 1less 1r 2s 1s ing
-us
-= - es ned 1ing s
-van
-= - er s ted 1ing
-vet
-= able e 1d 1s
-vi
-= - able ded 1ing ed 1r 2s 1s ing s
-wad
-= - ed 1r 2s 1s ged 1ing 1ly ing s
-wag
-= - d ed 1s ing ly ner 2ss 3t
-wan
-= - d es ier 2st 1ng less red 1ing s y
-war
-= - er 2s ts
-wat
-= - bed 1ier 3st 2ng 1y er 2s s
-web
-= - ly ness s table 1er 3s 2st 1ing
-wet
-= ir 2s 1st y 1s
-wh
-= - ged 1ing 4s 1ly s
-wig
-= - d ed 1s ier 2st 1ng nable 1er 3s 1ing 4s s y
-win
-= - less ness s ted 2r 3s 1ier 3st 2ng 1y
-wit
-= - d ed 1r 2s ing 3s s
-woo
-= ist y 1er 2st 1ly 1ness
-wr
-= - ked 1ing s
-yak
-= - ped 2r 1ing 1y s
-yap
-= - ment 4s s ted 2r 3s 1ing
-abet
-= e 1d 1r 2s 1s ing s
-aid
-= - ed 1r 2s 1s 2t ing ly ness
-arch
-= e 1d 1ful 1r 2s 1s ing ly
-bal
-= - ed ier 2st 1ng s
-ball
-= - er 2s ing 3s
-bant
-= e 1d 1less 2y 1ment 5s 1ness 1r 1s 2t ing s
-bas
-= - ed 1r 1s ful ing
-bash
-= - able d er 2s ing 3s s
-bear
-= - ed 1s ing ses
-bias
-= e 1s ing s
-bid
-= e 1d 1ness 1r 1s 2t 1y ing r 1s
-blu
-= - er 2s y
-both
-= - d ny
-bran
-= - ful less med 2r 1ing s
-brim
-= - er 1s
-brut
-= - ed ier 2st s
-burl
-= - er 2s ful less
-care
-= - ed 1s ier 1ng less
-cash
-= - er 2s 1s ing 3s s
-cast
-= - ing 3s
-ceil
-= - es less ned 1ing s
-chin
-= - ped 2r 3s 1ing 4s 1y s
-chip
-= able e 1d 1s ing y
-cit
-= - ding
-clad
-= - able ed 1r 2s 1s 2t ing 3s
-clos
-= - bable 1ed 2r 3s 1ier 3st 2ng 1y s
-club
-= e 1ly 1r 2s 1s ing 3s ment 4s
-com
-= e 1d 1s st
-cre
-= - d ed ing s
-crow
-= able e 1d 1less 1r 2s 1s ing ly
-cur
-= able e 1able 1d 1less 1r 2s 1s ing
-dat
-= - r 1s y
-deco
-= - ed 1r ing 3s led 2r 1ing 4s s
-dial
-= e 1d 1r 1s 1y ier 2st 1ng
-dic
-= - ful ly ness r st
-dire
-= e 1d 1r 2s 1s 2t ing
-div
-= e 1d 1ful 1s ing ly s
-dol
-= e 1d 1s ing s
-dos
-= - ber 2st ly ness s
-drab
-= - ged 2r 1ier 3st 2ng 1y s
-drag
-= - ped 2r 1ier 3st 2ng 4s 1y s
-drip
-= iable 1es 1ful y
-dut
-= - ed 1r 2s 1st ing 3s s
-earn
-= e 1d 1ful 1ment 5s 1s ier 2st 1ng y
-eas
-= e 1d 1less 1r 2s 1s ier 2st 1ng 3s y
-edg
-= - er 1st ler 2st 1y ness s
-evil
-= e 1d 1less 1r 2s 1s ing 3s
-fac
-= e 1d 1less 1r 1s ing 3s s
-fad
-= - able ed 1r 2s 1st ing s y
-fell
-= e ment 4s
-fer
-= - ment 4s r
-fila
-= e 1able 1d 1r 2s 1s ing 3s ly s
-fil
-= - able ly ness
-fine
-= e 1d 1less 1r 2s 1s ing 3s st
-fir
-= - bier 3st 1y
-flab
-= - ged 2r 1ing 1y s
-flag
-= - ed 1r 1s ing 3s mable
-flam
-= - ly ness s ted 2r 3s 2st 1ing
-flat
-= e 1ing 1r 1s y
-fle
-= - ped 2r 3s 2st 1ing s
-flip
-= - ged 2r 3s 1ing 4s s
-flog
-= - ped 2r 1ier 3st 2ng 1y s
-flop
-= - ed 1r 2s ing 3s less s y
-foot
-= - d ing ly ness r s 1t
-free
-= - ful s ted 2r 1ing
-fret
-= - ter 3s
-frit
-= - ed 1r 2s 1st ing ness s y
-full
-= e 1d 1es 1s ing s
-fus
-= - ed 1r 2s ful ing less 1y s
-gain
-= - der 2st es ly ness s
-glad
-= e 1ful y
-gle
-= - ber 2st ly ness
-glib
-= - mer 3s
-glim
-= - ed 1s s
-glob
-= e 1d 1s 1y ier 2st 1ng
-glu
-= - es ly mer 2st ness
-glum
-= - ness r 1s
-gone
-= - able ed 1r 2s 1s ing s
-grad
-= - ded s
-grid
-= - ed 1s ier 2st 1ng ly mer 2st ness y
-grim
-= - d ned 2r 1ing s
-grin
-= - ed 1r 2s 1s ing ped 2r 3s 1ing 1y s
-grip
-= - gier 3st 1y
-grog
-= - er 2s ing 3s ly s
-grow
-= e 1d 1ness 1r 2s 1s 2t ing
-hal
-= - ed ful ier 2st 1ng less s y
-hand
-= - er 1st ier 2st ly ness s y
-hard
-= e 1d 1s ing ness
-har
-= - ed 1r 2s ier 1ng s
-haul
-= e 1d 1r 2s 1s ier 2st 1ng 3s y
-haz
-= - d er 2s ing 3s s
-hear
-= - ed 1r 2s ful ing 3s less s
-help
-= - er 2s 1st ly ness s
-high
-= - ed 1s ing 3s
-hiss
-= - d ier 2st s y
-hoar
-= e 1d 1s 1y ier 2st 1ng ly s
-hol
-= e 1d 1less 2y 1r 2s 1s 1y ier 2st 1ng
-hom
-= e 1d 1r 2s 1s 2t 1y ing s
-hon
-= - er ful ing less s
-hurt
-= e 1d 1ness 1r 2s 1s 2t ing y
-idl
-= - able er ing 3s s
-know
-= e 1d 1s ing 3s s y
-lad
-= e 1r 1s y
-lak
-= - ed 1r ing 3s less s
-land
-= e 1r 2s ing s
-las
-= e 1d 1ly 1ness 1r 1st s
-lat
-= - ed 1r 2s 1s ing s y
-lath
-= - er 1st s y
-left
-= - less r 1s
-life
-= able e 1able 1d 1ly 1ness 1r 1s 2t ing 3s
-lik
-= - er 2s less s
-limb
-= e 1d 1s 1y ier 2st 1ng y
-lim
-= - er ier 2st y
-lint
-= able e 1able 1d 1ly 1r 2s 1s 2t ing 3s
-liv
-= - ly r 1s
-lone
-= able e 1r 2s 1s ing 3s s
-los
-= able e 1d 1less 2y 1r 2s 1s 1y ing
-lov
-= - ed 1r 2s 1s ful ing s
-lung
-= - er 1s 2t ly ness y
-lush
-= - ed 1r ful ier 2st 1ng s y
-lust
-= - ed 1s ing less y
-mass
-= e 1r 2s 1s ier 2st y
-maz
-= - ing 3s ly s
-meet
-= - ly s 1t
-mere
-= - ed 1r 2s ful ing less s
-mind
-= able e 1able 1d 1r 2s 1s ing
-min
-= e 1r 2s s
-mis
-= - able ed 1r 2s ier 2st 1ng 3s s y
-mold
-= e 1s ly s y
-mol
-= e 1d 1r 1s ing 3s s
-mus
-= able e 1able 1d 1less 2y 1r 1s ing 3s
-nam
-= able e 1d 1r 2s 1s ing 3s r 1s
-par
-= e 1d 1less 1s ing 3s
-pil
-= - ed 1r 2s 1s ing ned 2r 3s 1ing 4s s
-plan
-= - able ed 1r 2s ful ing 3s s
-play
-= - ed 1s ier 2st 1ng mier 3st 1y s y
-plum
-= e 1s s y
-pon
-= - er 2s ier 2st y
-pork
-= - able ed 1r 2s ing ly s
-port
-= - able ed 1r ing 3s s
-pour
-= - ed 1r 2s 1s ing ly mer 2st ness
-prim
-= - fer 3s s
-prof
-= - er ped 1ing s
-prop
-= e 1ed 2s 1ly 1ness 1r 1st r 1s
-pur
-= - zed 2r 3s 2s 1ing
-quiz
-= - er 2s 1s 2t ly ness
-rash
-= - ed 1r 2s ing ply s
-reap
-= - ed ing rest s
-rear
-= - able ed 1r 2s ier 1ng s
-rent
-= - er 1s 2t ly ness
-rich
-= - ed 1r 2s ful ier 2st 1ng s y
-room
-= able e 1d 1r 2s 1s ier 2st 1ng 3s y
-rop
-= - ed 1r 2s 1s ing 3s y
-rush
-= - ed 1r 2s ful ing 3s s
-sack
-= - ness s y
-same
-= - bed 1ier 3st 2ng 1y s
-scab
-= - nable 1ed 2r 3s 1ing 4s s
-scan
-= - ed 1s ier 2st 1ng red 1ing s y
-scar
-= - s ted 2r 3s 1ing 1y
-scat
-= - less ness
-self
-= - ed 1s ier 2st 1ng 3s s y
-shad
-= - ed 1s ing med 2r 1ing s
-sham
-= - med 2r 3s 1ing 1y s
-shim
-= - ed 1r 2s 1s ier 2st 1ng ned 1ing 1y s y
-shin
-= - ment 4s pable 1ed 2r 3s 1ing s
-ship
-= - ing less r s
-shoe
-= - er 2s ly
-simp
-= - able ed 1r 2s 1s ing ly s
-sing
-= able e 1able 1d 1r 1s ing
-siz
-= - ed 1r 2s ing ness s
-skew
-= - ful less ned 2r 3s 1ier 3st 2ng 1y s
-skin
-= - s ter 3s
-skit
-= - ed 1r 2s 1s ier 2st 1ng 3s s ted y
-slat
-= - ded 2r 3s 1ing s
-sled
-= - es ier 2st ly med 2r 3s 2st 1ing ness s y
-slim
-= - ed 1s ing ped 1ier 3st 2ng 1y s
-slop
-= - ger 2st ly ness
-smug
-= - ed 1r 2s 1s ing ped 1ier 3st 2ng 1y s
-snip
-= - ged 2r 2st 1ing ly ness s
-snug
-= - ed ful less s
-soul
-= - es s ted 2r 3s 1ing
-spat
-= - es ier 2st less ner 3s 1ing s y
-spin
-= - ed 1s ing s ted 2r 1ing
-spit
-= ier 2st y 1ly 1ness
-spr
-= - bed 2r 3s 1ing 4s ly s
-stab
-= - ed 1s ger 3s ier 2st 1ng 3s s y
-stag
-= - ed 1r 2s 1s ing less red 1ier 3st 2ng 1y s
-star
-= - less med 1ing s
-stem
-= - bed 1ier 3st 2ng 1ly 1y s
-stub
-= - ded 1ing ier s y
-stud
-= - able ed 1s ing s
-suit
-= e 1ly 1ness 1r 1st ly
-sur
-= - bed 2r 1ing s
-swab
-= - mer 3s 1ing s
-swim
-= e 1r 1s ly
-tal
-= - er 1st ier ness
-tall
-= - less 1y ness
-tame
-= - ed 1r 1st iest 1ng ly ness s y
-tart
-= - er 2s ing s y
-tell
-= - ed 1r 2s 1st ing s
-temp
-= - ly ned 2r 3s 2ss 3t 1ing s
-thin
-= e 1d 1less 1s ier 2st 1ng 3s y
-tid
-= e 1d 1less 2y 1r 2s 1s ing 3s
-tim
-= e ment 4s r 1s
-tor
-= - es pable 1ed 2r 3s 1ing 4s s
-trap
-= e 1d 1ing 1less 1s y
-tre
-= - ked 2r 3s 1ing s
-trek
-= - ger 3s
-trig
-= - er 2s ly med 2r 3s 2st 1ing 4s ness s
-trim
-= - ly ped 2r 3s 1ing s
-trip
-= e 1d 1ness 1r 1s 2t ing ly st
-tru
-= - able ful less
-tune
-= - d ness
-twee
-= - ed 1r 2s 1s ing ned 1ing s
-twin
-= - ed 1s ing s y
-unit
-= ier 2st 1ly 1st y
-ver
-= - able ed 1r 2s ing 3s less s y
-view
-= - able ed 1r 2s 1s ier 2st 1ng 3s y
-wash
-= - ed ing ness s y
-well
-= - ed 1r 2s 1s ier 2st 1ng ny s y
-whin
-= - ed 1r 1s 2t ing 3s s y
-whit
-= - zed 2s 1ing
-whiz
-= - less 1y
-wife
-= e 1d 1s ful ier 2st 1ng ly y
-wil
-= - able ed ful ing s
-will
-= e 1d 1less 1r 1s ier 2st 1ng y
-wir
-= e 1d 1ly 1r 1s 2t ing
-wis
-= - ed lier 3st 1y s
-wool
-= - able er 2s 1s ing 3s s
-writ
-= - red 2r 3s 1ing s
-abhor
-= - ment 4s s ted 2r 1ing
-allot
-= able e
-amic
-= able e 1d 1ment 5s 1s ing
-amus
-= - led 1ing ment 4s s
-annul
-= - ment 4s ness
-apart
-= - led 1ing 1s s
-appal
-= able e 1d 1r 2s 1s ing ment 4s
-argu
-= e 1d 1ment 1r 1s ing y
-aton
-= - ings ly s
-beast
-= - ner 3s 1ing 4s s
-begin
-= able e 1able 1d 1ful 1less 1r 1s ing
-blam
-= - er 1s 2t ness s
-blond
-= - ed 1r 1st ing 3s less 1y ness s
-brief
-= e 1r 2s ing
-brok
-= - ed 1r 1st ing 3s ness s
-brown
-= - er 2s 1s
-butch
-= id 1ed 2s y 1ing
-cand
-= e 1d 1ing 1s ness
-cano
-= - er 2s 1s ier 2st 1ng 3s ment 4s y
-catch
-= e 1d 1less 1r 2s 1s 1y ing
-caus
-= - ed 1r 2s ful ier 2st 1ng less 1y s y
-cheer
-= - ed ful ier 2st s y
-chest
-= - ed 1r 2s 1st ier 2st 1ng 3s ness s y
-chill
-= - ed 1s ier 2st 1ng less y
-class
-= - able ed 1r 2s 1st ing 3s ly ness s
-clean
-= - ed 1s ier 1ng s
-cloth
-= - able ed 1r 2s ing less s y
-count
-= - ed 1r ier 1ng ly s
-court
-= - ed 1r 2s ing 3s ly s
-crack
-= - ed 1r 1s 2t ing 3s ly ness
-cross
-= - er 1st ler 2st 1y ness
-cruel
-= ies 1ness y
-dail
-= ies y 1ing
-dair
-= - ful less 1y s
-death
-= - ment 4s rable 1ed 2r 1ing s
-defer
-= - er 1st red 2r 3s 1ing s
-demur
-= - ment red 1ing s
-deter
-= - able ed 1r 2s ful ing less s
-doubt
-= able e 1r 2s 1s ing 3s
-driv
-= - er 1st ness y
-droll
-= e 1r 1st ly ness
-eeri
-= - ded 1ing 4s ment s
-embed
-= - led 1ing 1ment 5s 1s ment 4s s
-enrol
-= - ment 4s ped 1ing s
-equip
-= - ful ing s
-event
-= - lable 1ed 2r 1ing s
-expel
-= - led 2r 3s 1ing ment s
-extol
-= iable 1ed 2r 3s 2s 3t 1ful 1ly 1ness y 1ing
-fanc
-= - ed 1r 2s 1s 2t ier 2st 1ng y
-flash
-= - ed 1r 1s ier 2st 1ng 3s less 1y y
-flesh
-= id 1st y
-flor
-= - ed 1r 1s 2t ing ness
-flush
-= e 1d 1ful 1less 1r 1s ing
-forc
-= - ed 1s ier 2st 1ng ly y
-frizz
-= - ed ier 1ng s
-front
-= - ed 1r ful ier 2st 1ng less s y
-fruit
-= - ers 1s s
-gland
-= - ed 1s ful ier 2st 1ng less y
-glass
-= e 1d 1ful 1r 2s 1s ing 3s
-grat
-= e 1d 1ly 1ness 1r 1s 2t ing y
-grav
-= e 1d 1r 2s 1s ier 1ng 3s
-graz
-= - ed 1r 1st ing 3s ly ness s y
-green
-= - ing 3s ling 4s
-gruel
-= - able ed s
-habit
-= - ier s
-hotel
-= - able red 1ing s
-incur
-= - able rable 1ed 1ing s
-infer
-= - est ment 4s red 1ing s
-inter
-= - ed 1r 2s ing less 1y s
-joint
-= - ed 1r 2s ing led 2r 3s 1ing 1y ness s
-level
-= - ed 1r 2s 1st ing less 1y ness s
-light
-= - ed 1r 2s 1s ing 3s ly
-loath
-= e 1d 1ment 5s 1r 2s 1s ing 3s ment 4s
-lodg
-= e 1r 2s ier 2st y
-mang
-= - able ed 1r 1s ing less
-match
-= ies 1ful 1less y
-merc
-= ier 2st 1ly 1ment 1ness y
-merr
-= - ed 1r less s
-money
-= - ed ful ier 2st 1ng s y
-mouth
-= ier 2st 1ly y
-nift
-= - ed 1r ing 3s less 1y s
-order
-= e 1d 1s ier 2st 1ng s y
-past
-= - able ed 1s ier 2st 1ng y
-patch
-= - able ful s
-peace
-= - es less s
-penni
-= e 1d 1s 1y ier 2st 1ng s y
-phon
-= able e 1d 1ment 5s 1r 2s 1s ing 3s
-plac
-= e 1d 1ful 1r 1s ing s y
-plat
-= ier 2s 3t 1ly y
-priv
-= e 1r ier 2st y
-pros
-= - ed 1r ing 3s led 2r 1ing 4s ment s
-ravel
-= - s table 1ed 2r 1ing
-remit
-= - able ing ment 4s s
-repay
-= - s table 1ing
-reset
-= - ed ly s
-saint
-= able e 1d 1less 1r 1s ier 2st 1ng y
-scal
-= - ed 1r 2s 1s ing 3s ped 2r 3s 1ier 3st 2ng 1y s
-scrap
-= - able ed 1r 1st ing s
-sever
-= able e 1able 1r 2s 1s ier 2st 1ng 3s y
-shak
-= e 1d 1less 2y 1r 2s 1s ing
-shap
-= - ed 1r ing 3s s y
-shell
-= - dable 1ed 2r 3s 1ing s
-shred
-= e 1d 1r 2s 1s 1y ing
-slav
-= - er 2s ier 2st 1ng 3s less s y
-sleep
-= e 1d 1r 1s 1y ing
-smil
-= e 1d 1less 1r 2s 1s 1y ier 2st 1ng y
-smok
-= e 1d 1s ing ly
-snar
-= - ed 1r ier 2st 1ng s
-snarl
-= - ly ness r st y
-snide
-= - ed 1r 2s ing ly s y
-snuff
-= - able ed 1r 2s 1st ing 3s less 1y ness s
-sound
-= e 1d 1less 1r 2s 1s 1y ier 2st 1ng 3s
-spac
-= - ed 1r ier 2st 1ng ly s y
-spark
-= - ed ful ing s y
-spoon
-= - ness s ted 2r 3s 2st 1ing
-squat
-= e 1d 1less 2y 1ment 5s 1r 1s ing s
-stat
-= - ed 1r 1st ier 2st 1ng ness s
-still
-= - less ped 2r 3s 1ing s
-strap
-= - ed 1r 2s 1s ing ped 2r 3s 1ing s y
-strip
-= - ed 1r 1s 2t ing y
-swish
-= able e 1d 1ful 1less 1r 2s 1s ier 2st 1ng 3s y
-tast
-= - able er 2s 1s ing 3s
-teach
-= ier 3s y
-terr
-= e 1d 1ing 1s ing ly
-ting
-= - ed ier 2st less y
-tooth
-= - ed 1s ier 1ng
-torch
-= - able ed 1s ier 2st 1ng 3s y
-touch
-= e 1able 1d 1less 1r 2s 1s ing 3s
-trac
-= - able ed 1r ing ment 4s s y
-treat
-= - er 2s ful s
-truth
-= - ly ness s ted 1ing
-unfit
-= - ly ned 1ing s
-unman
-= - led
-until
-= able e 1d 1less 1r 2s 1s ing
-valu
-= - able ed 1r 2s 1s ful ing
-watch
-= e 1d 1s ing st
-whil
-= e 1ness 1s ly
-whol
-= ier 2s 3t 1ness y
-wood
-= ied 2r 3s 2s 1ment y 1ing 4s
-worr
-= - able less s
-action
-= - able ed ing ment 4s
-attach
-= e 1d 1ment 1r 2s 1s ing 3s
-babbl
-= - ter 3s 2s
-barret
-= - ful ly ness r 1s st
-blithe
-= ies 1ful y
-bount
-= - ed 1s ing 3s less
-branch
-= - able ed 1r 2s 1s ier 2st 1ng 3s less s y
-breath
-= - ed ing led 1ing 4s s
-bushel
-= - able ed 1r 2s ing lable 1ed 2r 3s 1ing s
-cancel
-= - ed 1s ing s 1ed 2r 3s 2s 1ing
-canvas
-= e 1d 1ing 1s ing 3s
-centr
-= e 1able 1d 1ful 1less 1r 2s 1s ing
-chang
-= - es ness
-chilli
-= e 1r 2s 1s ier 2st 1ng y
-choos
-= - es less 1y y
-church
-= - bed 1ier 3st 1y s
-cobweb
-= - d ed ing less s
-collar
-= - ment 4s s table 1ed 2r 3s 1ing
-commit
-= - able er 2s 1st ly ness s
-common
-= - er ment 4s rable 1ed 2r 3s 1ing s
-confer
-= - able er 2s s
-custom
-= e 1d 1ing 1s ment 4s
-decre
-= - es s 1able 1ed 2s 1ing
-discus
-= - led 2r 1ing s
-dispel
-= - led 2r 3s 1ing 1s s
-distil
-= e 1d 1ly 1ness 1r 2s 1s 2t ing
-divin
-= e 1d 1ness 1r 1s ing 3s y
-doubl
-= - d er 2s s
-engine
-= - ment ped 2r 1ing s
-entrap
-= e 1d 1es 1ment 5s 1r 1s ing
-escap
-= able e 1d 1ment 1s ing
-evolv
-= - er 1s ing
-forego
-= - ful s table 1ing
-forget
-= able e 1r 2s 1s ing
-freez
-= - led 2r 1ing 1ment 1s ment s
-fulfil
-= e 1d 1ness 1r 1s 2t ing
-gentl
-= e 1d 1ness 1r 2s 1s 2t ing 3s y
-humbl
-= - led 2r 1ing 1ment 5s 1s s
-instil
-= e 1s r s
-lesse
-= e 1s ness
-looni
-= e 1less ing
-lustr
-= - ed ful ing ly s y
-master
-= e r 1s
-muste
-= - able ed 1r ing ment s
-obtain
-= ied 2r 3s 2s 1st y 1ing
-pacif
-= - able ed ing ly s
-patent
-= e 1d 1s ier 2st
-pimpl
-= iful y
-plent
-= e 1ly 1ness 1r 1st y
-polit
-= - ed 1r 2s 1s ier 2st 1ng 3s ment y
-preach
-= - able ment red 1ing s
-prefer
-= - ing ment 4s s
-prepay
-= - able ed 1r 2s 1s ing less
-quench
-= - ment s
-rabble
-= able e 1d 1ment 1r 1s ing
-rebat
-= - ment
-regale
-= - ful s table 1ed 2r 1ing
-regret
-= iable 1ed 2s 1less y 1ing
-remed
-= - ed ful ing ment 4s s
-resent
-= e 1d 1es 1ment 5s 1s ing
-retir
-= - able ed ing 3s ment s
-reveal
-= - able ing s
-rewind
-= - ed 1r 2s ing ly ment 4s s
-second
-= - ed 1s ing ly s
-secret
-= e 1d 1ly 1ment 1r 1s 2t ing
-secur
-= - ed ned s
-sequin
-= - fs
-sherif
-= - er 2s st
-should
-= - ed 1r 2s ful ing led 2r 3s 1ing s
-shovel
-= - able er ing s
-shrink
-= e 1s ier 2st
-sickl
-= - ed 1r 2s ing led 2r 3s 1ing 1y ment s
-signal
-= - d less s
-sleeve
-= - es less
-speech
-= - ful s y
-spleen
-= e 1d 1r 1s 2t ing
-stabl
-= - ed 1r 1s 2t ing
-stanch
-= e 1ly 1ment 5s 1ness 1r 1st ier
-suppl
-= e 1d 1s 1y ing
-torqu
-= able e 1able 1ly 1ness
-unlik
-= - able y
-unread
-= e 1r 1st ly
-untru
-= able e y
-verit
-= - ing ly s
-wester
-= - ed ful ing ment s
-wonder
-= e 1d 1ment 5s 1r 2s 1s ing ment 4s
-abridg
-= able e 1d 1ment 1r 2s 1s ing
-acquir
-= - ed 1r 2s ing s tes
-banquet
-= - ed ier 1ng ment 4s s
-bombard
-= e 1d 1s y
-cadenc
-= - ed 1s ing ly ness
-callous
-= - es ly ness
-complex
-= able e 1able 1d 1ment 5s 1r 1s ing
-confin
-= able e 1d 1r 1s ing s
-consol
-= - ed ing ly ment s
-content
-= - lable 1ed 2r 3s 1ing s
-control
-= - ed ing 3s led 1ing s
-counsel
-= - ed ing tes
-croquet
-= - able ed ing
-demount
-= - mable 1ed 1ing s
-diagram
-= e 1d 1ly 1ness 1r 2s 1s ing
-diffus
-= e 1able 1d 1ment 1s ing
-embrac
-= - led 1ing 1ment 1s ment s
-enthral
-= - ed ing ment s y
-entreat
-= - ed 1r 2s 1s ing ment s
-envelop
-= - er 2s ness
-foreign
-= - ner 3s
-forerun
-= - able ing r 1s s
-foresee
-= able e 1ness 1r 2s 1s ing
-forgiv
-= e 1d 1er 3s 1s ing
-gazett
-= e 1s r st
-grande
-= - able ed 1r 2s 1s ing ment 4s
-impeach
-= able e 1d 1ment 5s 1r 1s ing
-improv
-= able e 1d 1r 1s ing 3s
-inclin
-= - er ly s
-instant
-= - d ly
-leisure
-= able e 1d 1es 1r 1s ing
-licens
-= able e 1d 1less 1ment 5s 1r 1s ing
-measur
-= able e 1r 1s ing
-mistak
-= - d ly ness s
-oblique
-= e 1d 1ly 1ment 1ness 1r 1s 2t ing
-obscur
-= - ing r 1s s
-oversee
-= - able ed 1r 2s ing ly ment 4s ness s
-present
-= - er 2s ly ness r s 1t
-private
-= - mable 1ed 2r 3s 2s 1ing s
-program
-= e 1d 1es 1r 2s 1s ing
-promis
-= e 1d 1ful 1less 2y 1s ing
-purpos
-= - able ed ing s y
-recover
-= - ed 1r 2s ing ment s
-recruit
-= - ed 1r ing led 1ing s
-remodel
-= e 1able 1d 1ment 5s 1r 1s ing
-replac
-= - able ed 1r 2s ful ing s
-respect
-= e 1d 1ly 1r 1s ing
-revers
-= - ed 1r 2s ing led 1ing s
-snorkel
-= - ed 1r 1s ing y
-squelch
-= - ly ness r 1s st
-strange
-= - able ed 1r 2s 1s ier 2st 1ng y
-stretch
-= - es ful
-success
-= - es sed 1ing
-surplus
-= e 1s r
-truste
-= - ed 1r 1st ly ness
-unclean
-= - ed 1r 1st
-unclear
-= - ed led 1y
-unequal
-= able e 1able 1d 1s ing
-upgrad
-= - able ed 1r ing s y
-warrant
-= - ed 1r 2s ful ing ped 2r 3s 1ing s
-worship
-= - ly ness s 1t
-absolute
-= - ed 1r 2s ing ly ness s
-abstract
-= able e 1d 1ly 1ness 1r 2s 1s 2t ing
-complet
-= able e 1d 1ly 1s ing
-convers
-= - able ed 1s ing ment
-diminish
-= e 1ly 1ness y
-infinit
-= e 1able 1d 1es 1s ing
-mortgag
-= - ly y
-orthodox
-= able e 1d 1ful 1s ing
-pleasur
-= - es ly ness s
-rational
-= - ted 1ing
-reformat
-= e 1able 1d 1ment 1r 1s ing
-renounc
-= - able ed 1r 1s ful ing less
-reproach
-= - er 2s ly s
-southern
-= - er 2s ler 3s
-teetotal
-= - able rable 1ed 2r 1ing s
-transfer
-= - ged
-waterlog
+=iness y
+miserl1otherl
+=ily1st y
+militar1onetar
+==
+-=able er less ness
+a=d ment4s s
+1bet=-ment4s s ted2r3s1ing
+2hor=-red2r3s1ing s
+2ridg=e1d1ment5s1r2s1s ing ment4s
+2solute=-ly ness s1t
+3tract=-ed1r2s ing ly ness s
+1cquir=able e1d1ment1r2s1s ing
+2tion=-able less s
+1g=e1d1ing4s1less1s ing3s
+1id=e1d1r2s1s ing s
+1llot=-ment4s s ted2r1ing
+1mic=able e
+2us=able e1d1ment5s1s ing
+1nnul=-led1ing ment4s s
+1part=-ment4s ness
+2pal=-led1ing1s s
+1rch=-ed1r2s1s2t ing ly ness
+2gu=able e1d1r2s1s ing ment4s
+2t=-ful ier2st less s y
+1t=-test
+2on=e1d1ment1r1s ing y
+2tach=-able ed ing ment4s
+1w=e1d1less1s ful ing
+b=ed1st ier less y
+1abbl=e1d1ment1r2s1s ing3s
+2d=-der2st ly ness
+2l=e1d1ful1r2s1s ing ly
+3l=-ed ier2st1ng s
+2n=-d es ned2r3s1ing1s s
+3quet=-ed1r2s ing s tes
+3t=-er2s ing3s
+2r=-d ed1r1s2t ing red2s1ier2ng4s s
+3ret=-ter3s2s
+2s=e1d1less2y1ment5s1ness1r1s2t ing s
+3h=-ed1r1s ful ing
+2t=-ed1s ing s ted2r3s1ier3st2ng1y
+1e=-er2s1s ing3s y
+2ar=-able d er2s ing3s s
+3st=-ings ly s
+2gin=-ner3s1ing4s s
+2l=-led2s1ing1s1y s
+2n=-d nes1y s
+1i=d ers s
+2as=-ed1s ing ses
+2b=-ber s
+2d=e1s ing s
+2g=-ger2st ness
+2n=-d es ned1ing s
+2t=-er2s1s ing s ted2r3s1ier3st2ng1s1y
+1lam=able e1able1d1ful1less1r1s ing
+2ithe=-ful ly ness r1s st
+2ond=-er1s2t ness s
+2u=e1d1ness1r1s2t1y ing r1s
+1ob=-bed1ing1y s
+2d=-ed1s ing3s s y
+2mbard=-ed ier1ng ment4s s
+2o=-ed ing r1s s1t
+2th=-er2s y
+2unt=ies1ful y
+2x=-ed1r2s1s ful ier2st1ng y
+1ra=-d es less s y
+3n=-d ny
+4ch=-ed1s ing3s less
+2eath=-able ed1r2s1s ier2st1ng3s less s y
+2ief=-ed1r1st ing3s less1y ness s
+3m=-ful less med2r1ing s
+2ok=e1r2s ing
+3wn=-ed1r1st ing3s ness s
+2ut=-er1s
+1ub=-bly s
+2d=-ded2r1ing4s1y s
+2g=-gier3st2ng1y s
+2m=-med2r3s2st1ing s
+2r=-ier ly r1ed1ier3st2ng1s1y s1t y
+3l=-ed ier2st s
+2s=-ed1s ier2st1ng s1ed2s1ing y
+3hel=-ed ing led1ing4s s
+2t=-s ted2r3s2s1ing1s1y
+3ch=-er2s1s
+cab=-bed1ing1y er2s s
+2denc=e1d1s y
+2llous=-ed1s ing ly ness
+2n=-ed1r2s1s ing3s ned2r1ier3st2ng1y s1t
+3cel=-able ed1r2s ing lable1ed2r3s1ing s
+3d=id1ed2s y1ing
+3o=e1d1ing1s ness
+3vas=-ed1s ing s1ed2r3s2s1ing
+2p=-able ed1r2s1s ful ped2r1ing s
+2r=-d ed1r2s1s ing rier1y s
+3e=-er2s ful less
+2sh=-ed1s ier1ng less
+3t=-er2s1s ing3s s
+2t=-er2s s tier3st1y
+3ch=-er2s1s ier2st1ng3s ment4s y
+2us=e1d1less1r2s1s1y ing
+1eil=-ing3s
+2ntr=e1d1ing1s ing3s
+1hang=e1able1d1ful1less1r2s1s ing
+2eer=-ed1r2s ful ier2st1ng less1y s y
+3st=-ed ful ier2st s y
+2ill=-ed1r2s1st ier2st1ng3s ness s y
+5i=-es ness
+3n=-es less ned1ing s
+3p=-ped2r3s1ing4s1y s
+2oos=e1r2s1s ier2st1ng y
+2urch=-es less1y y
+1it=able e1d1s ing y
+1lad=-ding
+3ss=-ed1s ier2st1ng less y
+2ean=-able ed1r2s1st ing3s ly ness s
+2os=-able ed1r2s1s2t ing3s
+3th=-ed1s ier1ng s
+2ub=-bable1ed2r3s1ier3st2ng1y s
+1ob=-ber3s s
+3web=-bed1ier3st1y s
+2d=-ded1ing ed1r2s1s ing s
+2llar=-d ed ing less s
+2m=e1ly1r2s1s ing3s ment4s
+3mit=-ment4s s table1ed2r3s1ing
+4on=-able er2s1st ly ness s
+3plet=able e1d1ly1ness1r2s1s2t ing
+6x=-es ly ness
+2n=-ed1s ing ned1ing1s s y
+3fer=-er ment4s rable1ed2r3s1ing s
+4in=able e1able1d1ment5s1r1s ing
+3sol=able e1d1r1s ing s
+3tent=-ed ing ly ment s
+4rol=-lable1ed2r3s1ing s
+3vers=able e1d1ly1s ing
+2p=-ed1r1s ier1ng3s ped2r3s1ing s y
+2t=-es s ter3s1ier
+2unsel=-ed ing3s led1ing s
+4t=-able ed1r2s ing less s y
+3rt=-ed1r ier1ng ly s
+1rack=-ed1r2s ing3s ly s
+2e=e1d1s st
+2oquet=-ed ing tes
+3ss=-ed1r1s2t ing3s ly ness
+3w=-d ed ing s
+2uel=-er1st ler2st1y ness
+1ub=-by ed1r2s1s ing s
+2d=-dly1y s
+2r=able e1d1less1r2s1s ing ly
+2stom=-able er2s s
+2t=-er1st s ter3s1ing4s1y
+dail=ies1ness y
+3r=ies y1ing
+2m=-es med1ing s
+2p=-per
+2t=able e1able1d1less1r2s1s ing
+1e=ed1r ment y
+2ath=-ful less1y s
+2co=-r1s y
+3re=e1d1ing1s ment4s
+2fer=-ment4s rable1ed2r1ing s
+2mount=-able ed ing
+3ur=-er1st red2r3s1ing s
+2n=-ier s y
+2ter=-ment red1ing s
+1iagram=-mable1ed1ing s
+3l=-ed1r ing3s led2r1ing4s s
+2c=e1d1r1s1y ier2st1ng
+2d=-dly st
+2ffus=e1d1ly1ness1r2s1s ing
+2g=-est ged2r3s1ing4s s
+2m=-er2s1s ly med2r3s2st1ing ness s
+3inish=-able ed1s ing ment
+2n=-ed1r2s1s ing ned2r3s1ing s
+2re=-ful ly ness r st
+2scus=-es s1able1ed2s1ing
+3pel=-led2r1ing s
+3til=-led2r3s1ing1s s
+2t=-s ty
+2v=e1d1r2s1s2t ing
+3in=e1d1ly1ness1r2s1s2t ing
+1o=-able er2s1s ing3s r s1t
+2g=-es ged2r1ier3st2ng1y s
+2l=e1d1ful1s ing ly s
+2s=e1d1s ing s
+2t=-ed1r2s1s ing s ted2r1ier3st2ng1y
+2ubl=e1d1ness1r1s ing3s y
+4t=-able ed1r2s ful ing less s
+1r=ied2r3s2s3t1ly y1er3s1ing1ly1ness1s
+2ab=-ber2st ly ness s
+3g=-ged2r1ier3st2ng1y s
+2ip=-ped2r1ier3st2ng4s1y s
+3v=able e1r2s1s ing3s
+2oll=-er1st ness y
+1u=e1s ly st
+2n=-es ned2r2st1ing s
+2t=iable1es1ful y
+1y=e1d1ing4s1r2s1s ing
+ear=-ed ful ing less1y ring4s s
+3n=-ed1r2s1st ing3s s
+2s=e1d1ful1ment5s1s ier2st1ng y
+1dg=e1d1less1r2s1s ier2st1ng3s y
+1eri=e1r1st ly ness
+1ld=-er2s1st
+1mbed=-ded1ing4s ment s
+3rac=e1able1d1ment1s ing
+1n=-able d s
+2gine=-d er2s s
+2rol=-led1ing1ment5s1s ment4s s
+2thral=-led1ing1ment1s ment s
+3rap=-ment ped2r1ing s
+4eat=-ed ing ment s y
+2velop=-ed1r2s1s ing ment s
+1quip=-ment4s ped1ing s
+1scap=e1d1es1ment5s1r1s ing
+1vent=-ful ing s
+2il=-er1st ler2st1y ness s
+2olv=able e1d1ment1s ing
+1xpel=-lable1ed2r1ing s
+2tol=-led2r3s1ing ment s
+1ye=-d ful ing less r s
+f=able ed1r1st ly
+1a=d r st y
+2c=e1d1less1r2s1s ing3s
+2d=e1d1less1r1s ing3s s
+2nc=iable1ed2r3s2s3t1ful1ly1ness y1ing
+2t=-ed1s ing less1y ness s ted2r2st1ier3st1y
+1e=e1d1r1s y
+2ll=-able ed1r2s1st ing s y
+2r=e ment4s
+2z=-zes
+1ib=-bed2r3s1ing er2s s
+2d=-dly
+2l=e1able1d1r2s1s ing3s ly s
+3a=-ment4s r
+2n=-able d ed1r1s2t ing3s ned1y s
+3e=-able ly ness
+2r=e1d1less1r2s1s ing3s st
+2t=-ful ly ment4s ness s ted2r3s2st1ing4s
+1lab=-bier3st1y
+3g=-ged2r1ing1y s
+3m=-ed1r1s ing3s mable
+3sh=-ed1r2s1s2t ier2st1ng y
+3t=-ly ness s ted2r3s2st1ing
+2e=e1ing1r1s y
+3sh=-ed1r1s ier2st1ng3s less1y y
+2ip=-ped2r3s2st1ing s
+2og=-ged2r3s1ing4s s
+3p=-ped2r1ier3st2ng1y s
+3r=id1st y
+2ush=-ed1r1s2t ing ness
+1o=e1s ment4s r
+2g=-ged1ier3st2ng1y s y
+2ot=-ed1r2s ing3s less s y
+2rc=e1d1ful1less1r1s ing
+3ego=-er1s ing
+4ign=-er2s ness
+4run=-ner3s
+4see=-able ing r1s s
+3get=-ful s table1ing
+4iv=able e1ness1r2s1s ing
+1r=iable1ed2s y1able1er3s1ing
+2ee=-d ing ly ness r s1t
+4z=able e1r2s1s ing
+3t=-ful s ted2r1ing
+2it=-ter3s
+3zz=-ed1s ier2st1ng ly y
+2ont=-ed ier1ng s
+2uit=-ed1r ful ier2st1ng less s y
+1ulfil=-led2r1ing1ment1s ment s
+3l=-ed1r2s1st ing ness s y
+2n=-d est ner2st1ier3st1y
+2r=-red1ier3st2ng1y s y
+2s=e1d1es1s ing s
+g=able est
+1ab=-bed2r1ier3st2ng1y s y
+2in=-ed1r2s ful ing less1y s
+2l=-es led1ing1s s
+2m=-ed1r2s1s2t ier2st1ng mer1ier3st1y y
+2p=-ed1s ing py s
+2s=-es sed2r1ier3st2ng4s1y
+2t=-ed1r1s ing s
+2zett=e1d1er3s1s ing
+1e=e1d1ing1s2t y
+2l=-d led1ing s
+2ntl=e1d1ness1r1s2t ing
+2t=-s table1er1ing
+1ib=-ber3s ed1r1s ing
+2g=-ged1ing1ly s
+1lad=-der2st es ly ness s
+3nd=-ers1s s
+3ss=-ed1s ful ier2st1ng less y
+2e=e1ful y
+2ib=-ber2st ly ness
+3m=-mer3s
+2ob=-ed1s s
+2u=e1d1s1y ier2st1ng
+3m=-es ly mer2st ness
+1o=-d er2s1s ing3s y
+2b=-bed1ing s y
+2ne=-ness r1s
+2o=-d ier2st
+1rad=-able ed1r2s1s ing s
+3nde=e1s r st
+3t=e1d1ful1r2s1s ing3s
+3v=e1d1ly1ness1r1s2t ing y
+3z=e1d1r2s1s ier1ng3s
+2een=-ed1r1st ing3s ly ness s y
+2id=-ded s
+3m=-ed1s ier2st1ng ly mer2st ness y
+3n=-d ned2r1ing s
+3p=-ed1r2s1s ing ped2r3s1ing1y s
+2og=-gier3st1y
+3w=-er2s ing3s ly s
+2uel=-ing3s ling4s
+1un=-ned2r3s1ing1y s
+ha=-d s1t y
+2bit=-able ed s
+2l=e1d1ness1r2s1s2t ing
+2m=-es med2r3s1ier3st2ng1y s
+2nd=-ed ful ier2st1ng less s y
+2p=-less1y pier3st1y
+2r=e1d1s ing ness
+3d=-er1st ier2st ly ness s y
+2t=-ed1r2s1s ing s ted2r3s1ing
+2ul=-ed1r2s ier1ng s
+2z=e1d1r2s1s ier2st1ng3s y
+1e=r1s s1t
+2ar=-d er2s ing3s s
+2lp=-ed1r2s ful ing3s less s
+1i=-d ed1s s
+2gh=-er2s1st ly ness s
+2p=-ness ped2r2st1ing1y s
+2ss=-ed1s ing3s
+2t=-s table1er3s1ing
+1o=d ed1r2s1s ly s1t y
+2ar=-d ier2st s y
+2l=e1d1s1y ier2st1ng ly s
+2m=e1d1less2y1r2s1s1y ier2st1ng
+2n=e1d1r2s1s2t1y ing s
+2p=-ed1s ing ped2r3s1ing s
+2t=-ly ness s ted2r2st1ing
+3el=-ier s
+1ug=-er1st ged2r1ing s
+2m=-mable1ed2r3s1ing4s s
+3bl=e1d1ness1r2s1s2t ing3s y
+2rt=-er ful ing less s
+ic=e1d1s ier2st1ng3s y
+1dl=e1d1ness1r2s1s2t ing y
+1f=-fier3st1y s
+1mpeach=-able ed1r2s1s ing ment4s
+3rov=able e1d1ment5s1r1s ing
+1n=-ly ner1ing4s1s s
+2clin=able e1d1r1s ing3s
+3ur=-able red1ing s
+2fer=-able rable1ed1ing s
+3init=e1ly1ness y
+2stant=-er ly s
+4il=-led2r1ing1ment5s1s s
+2ter=-est ment4s red1ing s
+ja=r1s y
+2g=-ged1ier3st1y s
+1ib=-bed2r1ing ed1s ing s
+2g=-ged2r3s1ing1ly s
+1o=r y
+2b=-bed2r3s1ing less s
+2int=-ed1r2s ing less1y s
+2t=-s ted2r3s1ing4s
+1ug=-ful ged1ing s
+k=ed ier1ng3s
+1en=-ned1ing4s s
+1i=d st
+2n=-d es
+2t=-ed1s ing s ted1ing1y
+1now=-able er ing3s s
+l=ed1st ings
+1a=-d ment4s r st y
+2d=e1d1s ing3s s y
+2g=-er2s ged2r1ing s
+2k=e1r1s y
+2m=-ed1r1s2t ing med1ing s
+2nd=-ed1r ing3s less s
+2s=e1r2s ing s
+2t=e1d1ly1ness1r1st s
+3h=-ed1r2s1s ing s y
+1e=e1r2s1s y
+2ft=-er1st s y
+2g=-es ged1ier3st2ng4s1y less s
+2isure=-d ly
+2sse=e1s r s
+2v=-er2s ier y
+3el=-ed1r2s ing led2r3s1ing1y ness s
+1i=able e1d1s ly s1t
+2cens=able e1d1es1r1s ing
+2d=-ded less s
+2fe=-less r1s
+2ght=-ed1r2s1st ing less1y ness s
+2k=able e1able1d1ly1ness1r1s2t ing3s
+2m=e1d1s1y ier2st1ng y
+3b=-er2s less s
+2nt=-er ier2st y
+2p=-ped1y s
+2t=-er2s ter3s
+2v=able e1able1d1ly1r2s1s2t ing3s
+1o=-ment4s st
+2ath=-ed1r2s1s ing3s ly
+2b=-bed2r3s1ing1y ed1s s
+2dg=e1d1ment5s1r2s1s ing3s ment4s
+2g=-es ged2r3s1ing1y ier2st s y
+2ne=-ly r1s
+2oni=e1s ness
+2p=-ed1r1s ing ped2r3s1ing1y s
+2s=able e1r2s1s ing3s s
+2v=able e1d1less2y1r2s1s1y ing
+1ung=-ed1r2s1s ful ing s
+2sh=-er1s2t ly ness y
+3t=-ed1r ful ier2st1ng s y
+4r=e1less ing
+m=es y
+1a=-d r1s s1t y
+2n=-ed1s ful ly ned2r3s1ing s y
+3g=e1r2s ier2st y
+2ss=-ed1s ing less y
+3ter=-ed ful ing ly s y
+2t=-ed1r2s1s ier2st1ng3s s ted2r3s2s1ing1s
+3ch=-able ed1r1s ing less
+2z=e1r2s1s ier2st y
+1easur=able e1d1less1ment5s1r1s ing
+2et=-ing3s ly s
+2rc=ies1ful1less y
+3e=-ly s1t
+3r=ier2st1ly1ment1ness y
+1i=-d r st
+2l=-d er2s1s led2r3s1ing4s1s s
+2n=able e1able1d1r2s1s ing
+3d=-ed1r2s ful ing less s
+2s=e1r2s s
+3tak=able e1r1s ing
+1od=-es2t s
+2l=e1s ly s y
+3d=-able ed1r2s ier2st1ng3s s y
+2ney=-ed1r less s
+2o=-d ed ing r1s s
+2p=-ed1r2s1s ier2st1ng ped2r1ing s
+2rtgag=e1able1d1es1s ing
+2uth=-ed ful ier2st1ng s y
+1um=-mer3s1y s
+2s=e1d1r1s ing3s s
+3te=e r1s
+2t=-able ed1r1s2t ing s ter3s1s
+nam=able e1able1d1less2y1r1s ing3s
+2p=-es less ped2r3s1ier3st2ng1y s
+1ift=ier2st1ly y
+2t=-er s ty
+1o=-d es r
+2b=-by ly s
+oblique=-d ly ness s
+2scur=e1d1ly1ment1ness1r1s2t ing
+2tain=-able ed1r ing ment s
+1dd=-er1st ly ment4s ness s
+1f=-fed2r3s1ing4s1s
+1pt=ed ing s
+1rder=-ed1r ing3s less1y s
+2thodox=-ly y
+1versee=-ing r1s s
+p=er1s2t ier1ng3s ly
+1a=-d ly r1s s1t y
+2cif=ied2r3s2s1st y1ing
+2l=-ed1r1s2t ing3s led1ing1s1y s
+2n=-ed1s ful ned1ier2ng s
+2p=-er2s py s
+2r=able e1d1r2s1s ing3s r1s
+2st=e1d1s ier2st1ng s y
+2t=-es ly ness s ted2r3s1ing1y
+3ch=-able ed1s ier2st1ng y
+3ent=-able ed ing ly s
+1eace=-able ful s
+2nni=-es less s
+2t=-er2s s ted2r1ier3st2ng1y
+1hon=e1d1s1y ier2st1ng s y
+1i=-ed1rs1s ing ly s
+2g=-ged1ier3st2ng1y ment4s s
+2l=e1d1less1s ing3s
+2mpl=e1d1s ier2st
+2n=-ed1s ier2st1ng ned1ing1y s
+2p=-ed1r2s1s ing ped1ing s
+2t=-s ted1ing y
+1lac=able e1d1ment5s1r2s1s ing3s
+3n=-ed1r2s1s ing ned2r3s1ing4s s
+3t=e1d1ful1r1s ing s y
+3y=-able ed1r2s ful ing3s s
+2easur=able e1d1ful1s ing
+3nt=iful y
+2um=-ed1s ier2st1ng mier3st1y s y
+1o=e ly st
+2d=-ded1ing1y s
+2l=-ed1r2s1s ing led2r1ing1s s
+3it=e1ly1ness1r1st y
+2n=e1s s y
+2o=-d ed ing r s
+2p=-es ped2r3s1ing1y s
+2rk=-er2s ier2st y
+3t=-able ed1r2s ing ly s
+2t=-able ful s ted2r3s1ier3st2ng1y
+2ur=-able ed1r ing3s s
+1r=ied2r3s2s3t y1ing4s
+2each=-ed1r2s1s ier2st1ng3s ment y
+3fer=-able ment red1ing s
+3pay=-ing ment4s s
+3sent=-able ed1r2s ing ly ment4s ness s
+2im=-ed1r2s1s ing ly mer2st ness
+3v=ier2s3t1ly y
+4ate=-er2s ly ness r s1t
+2of=-fer3s s
+3gram=-mable1ed2r3s2s1ing s
+3mis=e1d1es1r2s1s ing
+3p=-er ped1ing s
+3s=e1r ier2st y
+1ul=-ed1r1s ing led2r3s1ing1s s
+2n=-ier2st ned2r1ing4s s y
+2r=e1ed2s1ly1ness1r1st r1s
+3pos=e1d1ful1less2y1s ing
+2s=-s1es1ier3st
+2t=-s ted2r3s1ier2ng1s1y
+quench=-able ed1r2s1s ing less
+2iz=-zed2r3s2s1ing
+r=e1d1ed2st1ly1st ing3s
+1abble=-ment s
+2g=-ed1s ged1ing ing s
+2p=-ier ped2r3s1ing s
+2sh=-er2s1s2t ly ness
+2t=-able ed1r2s1s ing3s s ted2r3s1ier3st2ng1ly1y
+3ional=-es ly ness s
+2vel=-ed1r ing3s led2r1ing4s ment s
+1eap=-ed1r2s ing ply s
+3r=-ed ing rest s
+2bat=able e1d1ment1r1s ing
+2cover=-able ed ing s y
+3ruit=-ed1r2s ing ment s
+2f=-er2s fed1ing s
+3ormat=-ted1ing
+2gale=-ment
+3ret=-ful s table1ed2r1ing
+2med=iable1ed2s1less y1ing
+3it=-s table1ed2r1ing
+3odel=-ed1r ing led1ing s
+2nounc=e1able1d1ment1r1s ing
+3t=-able ed1r2s ier1ng s
+2p=-ly ps s
+3ay=-able ing ment4s s
+3lac=e1able1d1ment5s1r1s ing
+3roach=-able ed1r1s ful ing less
+2sent=-ed ful ing ment4s s
+4t=-s table1ing
+3pect=-able ed1r2s ful ing s
+2tir=e1d1es1ment5s1s ing
+2v=-ers1st s ved1ing
+3eal=-able ed ing3s ment s
+4rs=e1d1ly1r1s ing
+2wind=-able ing s
+1ich=-er1s2t ly ness
+2d=-ding er2s1s ing s
+2m=-ed1s ier2st1ng less med1ing s y
+2p=-er1st ped2r3s1ing1ly s
+1ob=-bed2r3s1ing ed1s ing s
+2om=-ed1r2s ful ier2st1ng s y
+2p=able e1d1r2s1s ier2st1ng3s y
+1u=e1d1ful1s ing st
+2b=-bed2r3s1ing4s1ly es ier2st s y
+2m=-mer3s2st1y s
+2n=-es less nable1er3s1ier3st2ng1y s
+2sh=-ed1r2s1s ing3s y
+sack=-ed1r2s ful ing3s s
+2d=-der2st es ly ness
+2g=-er1s2t ged1ier3st2ng1y s
+2int=-ed ly s
+2l=-able es ly
+2me=-ness s y
+2p=-less ped2r3s1ier3st2ng1y s
+1cab=-bed1ier3st2ng1y s
+3l=able e1d1less1r1s ier2st1ng y
+3n=-nable1ed2r3s1ing4s s
+3r=-ed1s ier2st1ng red1ing s y
+3t=-s ted2r3s1ing1y
+2rap=-ed1r2s1s ing3s ped2r3s1ier3st2ng1y s
+1econd=-ed1r2s ing ly ment4s s
+3ret=-ed1s ing ly s
+3ur=e1d1ly1ment1r1s2t ing
+2e=-d ing3s r1s s
+2lf=-less ness
+2quin=-ed ned s
+2t=-s table1er3s1ing4s1s
+2ver=-able ed1r1st ing s
+1h=-ed1r1s ier2st y
+2ad=-ed1s ier2st1ng3s s y
+3k=able e1able1r2s1s ier2st1ng3s y
+3m=-ed1s ing med2r1ing s
+3p=e1d1less2y1r2s1s ing
+2ell=-ed1r ing3s s y
+3rif=-fs
+2im=-med2r3s1ing1y s
+3n=-ed1r2s1s ier2st1ng ned1ing1y s y
+3p=-ment4s pable1ed2r3s1ing s
+2oe=-ing less r s
+3uld=-er2s st
+3vel=-ed1r2s ful ing led2r3s1ing s
+2red=-dable1ed2r3s1ing s
+3ink=-able er ing s
+1i=r1s s
+2c=-ced1ing s
+3kl=e1s ier2st
+2gnal=-ed1r2s ing led2r3s1ing1y ment s
+2mp=-er2s ly
+2n=-es ful less ned2r3s1ing s
+3g=-able ed1r2s1s ing ly s
+2t=-ed1s ing s ter3s1ing4s
+2z=able e1able1d1r1s ing
+1kew=-ed1r2s ing ness s
+2i=-able d ed1r2s1s ing s
+3n=-ful less ned2r3s1ier3st2ng1y s
+3t=-s ter3s
+1l=id1er2st y1er2st1ly1ness
+2at=-ed1r2s1s ier2st1ng3s s ted y
+3v=e1d1r2s1s1y ing
+2ed=-ded2r3s1ing s
+3ep=-er2s ier2st1ng3s less s y
+4ve=-d less s
+2im=-es ier2st ly med2r3s2st1ing ness s y
+2op=-ed1s ing ped1ier3st2ng1y s
+1mil=e1d1r1s1y ing
+2ok=e1d1less1r2s1s1y ier2st1ng y
+2ug=-ger2st ly ness
+1nar=e1d1s ing ly
+4l=-ed1r ier2st1ng s
+2ide=-ly ness r st y
+3p=-ed1r2s1s ing ped1ier3st2ng1y s
+2orkel=-ed1r2s ing led1ing s
+2uff=-ed1r2s ing ly s y
+3g=-ged2r2st1ing ly ness s
+1ob=-bed1ing4s er2s s
+2l=-d ed1s ing s
+2n=-es ly ny s
+2p=-ped1ier3st2ng1y s
+2ul=-ed ful less s
+3nd=-able ed1r2s1st ing3s less1y ness s
+3thern=-er2s ly s
+1p=ied2r2s y1ing4s
+2ac=e1d1less1r2s1s1y ier2st1ng3s
+3rk=-ed1r ier2st1ng ly s y
+3t=-es s ted2r3s1ing
+2eech=-es less
+2in=-es ier2st less ner3s1ing s y
+3t=-ed1s ing s ted2r1ing
+2leen=-ful s y
+2oon=-ed ful ing s y
+2r=ier2st y1ly1ness
+1quat=-ness s ted2r3s2st1ing
+3elch=-ed1r1s ing y
+1t=ies1r2s y
+2ab=-bed2r3s1ing4s ly s
+4l=e1d1r1s2t ing
+3g=-ed1s ger3s ier2st1ng3s s y
+3nch=-ed1r1s2t ing
+3r=-ed1r2s1s ing less red1ier3st2ng1y s
+3t=e1d1less2y1ment5s1r1s ing s
+2em=-less med1ing s
+2ill=-ed1r1st ier2st1ng ness s
+2range=-ly ness r1s st
+4p=-less ped2r3s1ing s
+3etch=-able ed1r2s1s ier2st1ng y
+3ip=-ed1r2s1s ing ped2r3s1ing s y
+2ub=-bed1ier3st2ng1ly1y s
+3d=-ded1ing ier s y
+1uccess=-es ful
+2it=-able ed1s ing s
+2m=-mable1ed2r3s1ing s
+2n=-less ned1ier3st2ng1y s
+2p=-er2s ped2r3s1ing1ly s
+3pl=e1ly1ment5s1ness1r1st ier
+2r=e1ly1ness1r1st ly
+3plus=-es sed1ing
+1wab=-bed2r1ing s
+2im=-mer3s1ing s
+3sh=-ed1r1s2t ing y
+t=able ed1st ier1ng3s
+1ab=-bed1ing1y es s
+2l=e1r1s ly
+3l=-er1st ier ness
+2m=-able ed1r2s1s2t ing my s
+3e=-less1y ness
+2n=-ned2r3s2st1ing s
+2p=-ed1r2s1s ing ped2r3s1ing4s s
+2rt=-ed1r1st iest1ng ly ness s y
+2st=able e1d1ful1less1r2s1s ier2st1ng3s y
+2t=-er2s s ted2r3s1ier3st2ng1y
+1each=-able er2s1s ing3s
+2etotal=-er2s ler3s
+2ll=-er2s ing s y
+2mp=-ed1r2s1st ing s
+2n=-able d ner3s s
+2rr=ier3s y
+1h=e1es1y ing3s y
+2in=-ly ned2r3s2ss3t1ing s
+1i=-ed1rs1s
+2d=e1d1less1s ier2st1ng3s y
+2l=-ed1r2s1s ing3s lable1ed2r3s1ing1s
+2m=e1d1less2y1r2s1s ing3s
+2n=-ed1s ier2st ned2r1ier3st2ng1y s y
+3g=e1d1ing1s ing ly
+1o=-d ed1s r1s y
+2n=-ed1r2s1s ier2st1ng nes s y
+2oth=-ed ier2st less y
+2p=-ed1r2s1s ing less ped2r3s1ing4s s
+2r=e ment4s r1s
+3ch=-ed1s ier1ng
+3qu=e1d1s1y ing
+2t=-ed1r1s ing s ted2r3s1ing
+2uch=-able ed1s ier2st1ng3s y
+1r=iable1ed2r3s2s y1ing1st
+2ac=e1able1d1less1r2s1s ing3s
+3nsfer=-able rable1ed2r1ing s
+3p=-es pable1ed2r3s1ing4s s
+2e=e1d1ing1less1s y
+3at=-able ed1r ing ment4s s y
+3k=-ked2r3s1ing s
+2ig=-ger3s
+3m=-er2s ly med2r3s2st1ing4s ness s
+3p=-ly ped2r3s1ing s
+2u=e1d1ness1r1s2t ing ly st
+3ste=e1s r
+3th=-er2s ful s
+1ub=-bier3st1y ed1r2s1s ful ing s
+2n=-able ed1r2s1s ing3s ny s
+3e=-able ful less
+1wee=-d ness
+2in=-ed1r2s1s ing ned1ing s
+unclean=-ed1r1st ly ness
+6r=-ed1r1st
+2equal=-ed led1y
+2fit=-ly ness s ted1ing
+2it=-ed1s ing s y
+2lik=able e1able1ly1ness
+2man=-ly ned1ing s
+2read=-able y
+2til=-led
+3ru=e1r1st ly
+1pgrad=able e1able1d1s ing
+1s=able e1d1ful1less1r2s1s ing
+1t=s ter3s
+v=est ier
+1alu=able e1d1less1r2s1s ing
+2n=-es ned1ing s
+1er=ier2st1ly1st y
+3it=able e y
+2t=-er s ted1ing
+1i=able e1d1s
+2ew=-able ed1r2s ing3s less s y
+wad=-able ded1ing ed1r2s1s ing s
+2g=-ed1r2s1s ged1ing1ly ing s
+2n=-d ed1s ing ly ner2ss3t
+2r=-d es ier2st1ng less red1ing s y
+3rant=-able ed1r ing s y
+2sh=-able ed1r2s1s ier2st1ng3s y
+2t=-er2s ts
+3ch=-able ed1r2s1s ful ing
+3erlog=-ged
+1e=-ed1r1s2t
+2b=-bed1ier3st2ng1y er2s s
+2ll=-ed ing ness s y
+2ster=-ing ly s
+2t=-ly ness s table1er3s2st1ing
+1h=ir2s1st y1s
+2il=e1d1s ing st
+3n=-ed1r2s1s ier2st1ng ny s y
+3t=-ed1r1s2t ing3s s y
+3z=-zed2s1ing
+2ol=e1ness1s ly
+1ife=-less1y
+2g=-ged1ing4s1ly s
+2l=e1d1s ful ier2st1ng ly y
+3l=-able ed ful ing s
+2n=-d ed1s ier2st1ng nable1er3s1ing4s s y
+2r=e1d1less1r1s ier2st1ng y
+2s=e1d1ly1r1s2t ing
+2t=-less ness s ted2r3s1ier3st2ng1y
+1onder=-ed ful ing ment s
+2o=-d ed1r2s ing3s s
+3d=ier2s3t1ness y
+3l=-ed lier3st1y s
+2rr=ied2r3s2s1ment y1ing4s
+3ship=-ed1r2s ful ing ped2r3s1ing s
+1r=ist y1er2st1ly1ness
+2it=-able er2s1s ing3s s
+yak=-ked1ing s
+2p=-ped2r1ing1y s
 `;
