@@ -1,4 +1,4 @@
-var PreguntasClasicoAviso = "As preguntas deste bloque, de historia, entretemento e deportes, son propias da aplicación.";
+var PreguntasClasicoAviso = "As preguntas deste bloque, de historia, arte, entretemento e deportes, son propias da aplicación.";
 var PreguntasClasico = `
 his0|Con que se protexía o corpo un cabaleiro medieval na batalla?|Cunha armadura|Cun mandil|Cun impermeable|Cunha bata
 his0|Como se chamaban os reis do antigo Exipto?|Faraóns|Emperadores|Sultáns|Tsares
@@ -15,50 +15,50 @@ his0|Que debuxo levaba a bandeira pirata máis famosa?|Unha caveira|Unha balea|U
 his0|Quen busca e estuda restos antigos enterrados?|Un arqueólogo|Un astrónomo|Un veterinario|Un carpinteiro
 his0|Por onde camiñou o astronauta Neil Armstrong en 1969?|Pola Lúa|Por Marte|Por Saturno|Polo Sol
 his0|En que país se construíu a Gran Muralla?|Na China|En Exipto|En España|En Australia
-his0|Que levaban os reis na cabeza como sinal de poder?|Unha coroa|Un casco|Unha gorra|Unha perruca
+his0|Que levaban os reis na cabeza como sinal de poder?|Unha coroa|Un casco|Unha gorra|Unha boina
 his0|En que cruzou Cristovo Colón o océano Atlántico?|En barco|En avión|En globo|En submarino
 his0|Que vehículo arrastraba os seus vagóns cunha máquina de vapor?|O tren|O coche|O avión|O autobús
 his0|Onde enterraban algúns faraóns de Exipto?|En pirámides|En castelos|En faros|En iglús
 his0|Segundo a lenda, onde se agocharon os gregos para entrar en Troia?|Nun cabalo de madeira|Nun barril de viño|Nun barco afundido|Nun elefante de pedra
 his0|Contra que chocou o Titanic?|Contra un iceberg|Contra unha balea|Contra un faro|Contra unha ponte
-his0|Que animal da casa momificaban os antigos exipcios?|O gato|O hámster|O canario|A tartaruga
+his0|Que animal da casa momificaban os antigos exipcios?|O gato|O hámster|O canario|A cobaia
 his1|Que pobo navegaba en barcos chamados drakkar?|Os viquingos|Os exipcios|Os fenicios|Os romanos
 his1|Que lingua falaban os romanos na Antigüidade?|Latín|Italiano|Árabe|Castelán
 his1|De que país foi raíña Cleopatra?|De Exipto|De Grecia|De Persia|De Cartago
 his1|Que peza de roupa era propia dos cidadáns da antiga Roma?|A toga|O quimono|O poncho|O sari
 his1|Que fixeron voar os irmáns Wright en 1903?|Un avión con motor|Un globo de aire|Un helicóptero|Un foguete espacial
 his1|Con que animais cruzou Aníbal os Alpes para atacar Roma?|Con elefantes|Con camelos|Con leóns|Con renos
-his1|Quen defendeu a non violencia para lograr a independencia da India?|Mahatma Gandhi|Nelson Mandela|O Dalai Lama|Rabindranath Tagore
+his1|Quen defendeu a non violencia para lograr a independencia da India?|Mahatma Gandhi|Nelson Mandela|O Dalai Lama|Desmond Tutu
 his1|Quen deu en 1963 o discurso «Teño un soño»?|Martin Luther King|John F. Kennedy|Malcolm X|Nelson Mandela
 his1|En que país vivían os samurais?|No Xapón|Na China|En Vietnam|Na India
 his1|Quen foi o primeiro presidente dos Estados Unidos?|George Washington|Abraham Lincoln|Thomas Jefferson|Benjamin Franklin
-his1|Que rapaza xudía escribiu un diario mentres se agochaba en Ámsterdam?|Anne Frank|Sophie Scholl|Hannah Arendt|Edith Stein
+his1|Que rapaza xudía escribiu un diario mentres se agochaba en Ámsterdam?|Anne Frank|Sophie Scholl|Hannah Arendt|Simone Weil
 his1|Quen foi derrotado na batalla de Waterloo?|Napoleón|Carlomagno|Xulio César|Lois XIV
 his1|Que ruta comercial unía a China co Mediterráneo?|A Ruta da Seda|A Ruta da Prata|A Vía Apia|O Camiño Real
 his1|Que mercador veneciano contou a súa viaxe á China no século XIII?|Marco Polo|Xoán Caboto|Américo Vespucio|Galileo Galilei
 his1|De que navegante vén o nome de América?|De Américo Vespucio|De Cristovo Colón|De Hernán Cortés|De Fernando de Magallanes
-his1|Que cidade grega era famosa polos seus guerreiros?|Esparta|Atenas|Delfos|Corinto
+his1|Que cidade grega educaba os nenos desde os 7 anos para ser soldados?|Esparta|Atenas|Delfos|Corinto
 his1|En que cidade antiga naceu a democracia?|En Atenas|En Esparta|En Roma|En Alexandría
 his1|Que moza guiou as tropas francesas contra os ingleses en Orleáns?|Xoana de Arco|María Antonieta|Leonor de Aquitania|Catarina de Medici
 his1|En que ano se aprobou a Declaración de Independencia dos Estados Unidos?|1776|1789|1812|1865
-his1|Que fortaleza de París asaltou a xente o 14 de xullo de 1789?|A Bastilla|O Louvre|A Conciergerie|Os Inválidos
+his1|Que fortaleza de París asaltou a xente o 14 de xullo de 1789?|A Bastilla|O Louvre|A Conciergerie|Vincennes
 his1|A que político romano mataron nos idus de marzo?|A Xulio César|A Marco Antonio|A Octavio Augusto|A Pompeio
 his1|En que país gobernaban os tsares?|En Rusia|En Turquía|En Austria|En Persia
 his1|Sobre que cidade caeu a primeira bomba atómica usada nunha guerra?|Hiroshima|Nagasaki|Tokio|Osaka
 his1|De que planta facían os exipcios as follas para escribir?|Do papiro|Do bambú|Do algodón|Do trigo
-his1|De que faraón se atopou a tumba case intacta en 1922?|De Tutankamon|De Ramsés II|De Keops|De Akhenaton
+his1|De que faraón descubriu a tumba Howard Carter en 1922?|De Tutankamon|De Ramsés II|De Keops|De Akhenaton
 his1|Que construían os romanos para levar auga ás cidades?|Acuedutos|Anfiteatros|Catacumbas|Arcos de triunfo
 his1|Que número representa o L nos números romanos?|50|100|500|5
 his1|Con que invento se di que remata a prehistoria?|Coa escrita|Coa roda|Coa imprenta|Coa moeda
 his1|Que raíña británica comezou o seu reinado en 1952?|Isabel II|Isabel I|Vitoria|Ana
 his1|A que se dedicaba Barbanegra?|Á piratería|Á medicina|Á pintura|Á astronomía
-his1|Que moeda usaba España antes do euro?|A peseta|A lira|O escudo|O franco
+his1|Que moeda usaba España antes do euro?|A peseta|A lira|O marco|O franco
 his1|Que alimento non coñecían en Europa antes de chegar a América?|O tomate|A leituga|A cebola|O trigo
 his2|Que raíña de Francia morreu na guillotina en 1793?|María Antonieta|Ana de Austria|Catarina de Medici|Xosefina de Beauharnais
 his2|Quen era presidente dos Estados Unidos durante a súa guerra civil?|Abraham Lincoln|Ulysses S. Grant|Thomas Jefferson|Theodore Roosevelt
 his2|Que pobo fundou a cidade de Tenochtitlan?|Os mexicas|Os maias|Os incas|Os olmecas
 his2|Que epidemia matou a gran parte da poboación europea no século XIV?|A peste negra|A varíola|O cólera|A febre amarela
-his2|Cal era a capital do Imperio inca?|Cuzco|Lima|Quito|A Paz
+his2|Cal era a capital do Imperio inca?|Cuzco|Lima|Bogotá|A Paz
 his2|En que porto botaron té ao mar uns colonos en protesta en 1773?|En Boston|En Nova York|En Filadelfia|En Baltimore
 his2|En que barco chegaron os Pais Peregrinos a América en 1620?|No Mayflower|No Endeavour|No Victory|No Beagle
 his2|Que emperador romano mandou erguer un muro no norte de Britania?|Adriano|Nerón|Calígula|Tiberio
@@ -136,7 +136,7 @@ cin0|Quen é o oso de «O libro da selva»?|Baloo|Bagheera|Kaa|Shere Khan
 cin0|Con que froita envelenan a Brancaneves?|Cunha mazá|Cunha pera|Cunha cereixa|Cunha laranxa
 cin1|Que animal é Timón, o amigo de Pumba en «O rei león»?|Unha suricata|Unha donicela|Un esquío|Un mono
 dia1e|A que peza hai que darlle xaque mate en xadrez?|Ao rei|Á dama|Á torre|Ao alfil
-dia1e|No parchís, cantas casas se contan ao comer unha ficha?|20|10|5|50
+dia1e|Cantas fichas ten cada xogador no parchís?|4|2|3|6
 dia1e|Como se chama o irmán de Mario nos videoxogos?|Luigi|Wario|Toad|Yoshi
 dia1e|Que animal é Sonic, o personaxe azul de Sega?|Un ourizo|Un raposo|Unha toupa|Un gato
 dia1e|Quen persegue a Pac-Man polo labirinto?|Unhas pantasmas|Uns robots|Uns dragóns|Uns piratas
@@ -176,7 +176,7 @@ cin2|Quen foi Vito Corleone na primeira película de «O padriño»?|Marlon Bran
 cin2|Que actriz protagonizou «Breakfast at Tiffany's»?|Audrey Hepburn|Marilyn Monroe|Grace Kelly|Elizabeth Taylor
 cin2|Quen compuxo a música de «A guerra das galaxias»?|John Williams|Hans Zimmer|Danny Elfman|Alan Silvestri
 dia2e|Con que heroe se xoga no «The Legend of Zelda» orixinal?|Link|Ganon|Kirby|Cloud
-art2e|Que músico xamaicano cantaba «No Woman, No Cry»?|Bob Marley|Jimmy Cliff|Peter Tosh|Desmond Dekker
+art2e|Que músico xamaicano fixo famosa «No Woman, No Cry»?|Bob Marley|Jimmy Cliff|Shaggy|Desmond Dekker
 art2e|Que cantante cubana era famosa por berrar «¡Azúcar!»?|Celia Cruz|Gloria Estefan|Omara Portuondo|La Lupe
 art2e|De quen é o disco «19 días y 500 noches»?|De Joaquín Sabina|De Luis Eduardo Aute|De Víctor Manuel|De Andrés Calamaro
 art2e|Que cantautor escribiu «Mediterráneo»?|Joan Manuel Serrat|Lluís Llach|José Luis Perales|Paco Ibáñez
@@ -257,7 +257,7 @@ dep3|Que selección gañou a primeira Eurocopa masculina de fútbol, en 1960?|A 
 dep3|De quen levaba o nome a antiga copa do Mundial de fútbol?|De Jules Rimet|De Henri Delaunay|De Stanley Rous|De João Havelange
 dep3|En que proba de atletismo cambiou a técnica Dick Fosbury?|En salto de altura|En salto de lonxitude|En triplo salto|En salto con pértega
 dep3|En que localidade foron os primeiros Xogos Olímpicos de Inverno, en 1924?|En Chamonix|En Sankt Moritz|En Innsbruck|En Lake Placid
-dep3|Cantos puntos vale un ensaio en rugby union?|5|3|4|7
+dep3|Desde 1992, cantos puntos vale un ensaio en rugby union?|5|3|4|7
 dep3|Quen gañou descalzo a maratón olímpica de Roma en 1960?|Abebe Bikila|Mamo Wolde|Emil Zátopek|Alain Mimoun
 dep3|Quen gañou os 5000, os 10 000 e a maratón nos Xogos de 1952?|Emil Zátopek|Paavo Nurmi|Lasse Virén|Hannes Kolehmainen
 dep3|En que deporte gañou Miriam Blasco o ouro en Barcelona 92?|En xudo|En vela|En tenis|En tiro con arco
@@ -269,4 +269,20 @@ dep3|Cantos metros hai que sumar a 42 quilómetros para completar unha maratón?
 dep3|Que campión de xadrez perdeu contra o ordenador Deep Blue en 1997?|Garri Kasparov|Anatoli Karpov|Viswanathan Anand|Vladimir Kramnik
 dep3|Que porteiro gañou o Balón de Ouro en 1963?|Lev Iashin|Gordon Banks|Dino Zoff|Sepp Maier
 dep3|Que futbolista galego gañou o Balón de Ouro en 1960?|Luis Suárez|Amancio Amaro|Marcelino Martínez|José Luis Veloso
+art0|No conto, quen esperta a Bela Dormente cun bico?|Un príncipe|Un leñador|Un dragón|Un anano
+art0|Que lle pide ao seu amo o gato máis listo dos contos?|Unhas botas|Unhas lentes|Unhas luvas|Uns patíns
+art0|En que se converte o parrulo feo cando medra?|Nun cisne|Nun pavo real|Nunha aguia|Nun moucho
+art0|Que planta medra ata o ceo no conto de Xan e o xigante?|Unha planta de fabas|Unha roseira con espiñas|Unha árbore de Nadal|Un campo de xirasoles
+art0|Na fábula, que animal perde unha carreira contra a tartaruga?|A lebre|O cabalo|O can|O raposo
+art0|Que non deixa durmir a princesa do conto, debaixo dos colchóns?|Un chícharo|Unha moeda|Unha chave|Un anel
+art0|De que é a casa que atopan Hansel e Gretel no bosque?|De doces|De xeo|De palla|De pedra
+art0|Que animais levou da cidade o frautista de Hamelín coa súa música?|As ratas|Os gatos|As pombas|Os cabalos
+art0|Que nena segue un coello branco ata un mundo moi raro?|Alicia|Heidi|Matilda|Pippi
+art0|Onde vive Heidi co seu avó?|Nas montañas|Nunha illa|Nun barco|Nun castelo
+art0|Con que se estende a pintura sobre un cadro?|Cun pincel|Cun martelo|Cun garfo|Cun lapis
+art0|Que artista fai estatuas?|O escultor|O pintor|O poeta|O pianista
+art0|Como se chama o retrato que un artista fai de si mesmo?|Autorretrato|Paisaxe|Natureza morta|Mosaico
+art0|Cal destes instrumentos se toca cun arco?|O violín|A frauta|O tambor|A trompeta
+art0|Cal destes instrumentos se toca soprando?|A frauta|O violín|A guitarra|O tambor
+art0|Que move coa man quen dirixe unha orquestra?|Unha batuta|Un abano|Unha bandeira|Unha variña máxica
 `;

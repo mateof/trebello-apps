@@ -21,9 +21,9 @@ const AVISOS = {
     en: 'Another part of the questions adapts Open Trivia DB (https://opentdb.com), by PIXELTAIL GAMES LLC and its contributors, under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Changes: selection, translation, corrections and new answers. These questions are shared under the same licence.',
   },
   PreguntasClasico: {
-    es: 'Las preguntas de este bloque, de historia, entretenimiento y deportes, son propias de la aplicación.',
-    gl: 'As preguntas deste bloque, de historia, entretemento e deportes, son propias da aplicación.',
-    en: 'The questions in this group, about history, entertainment and sport, were written for this app.',
+    es: 'Las preguntas de este bloque, de historia, arte, entretenimiento y deportes, son propias de la aplicación.',
+    gl: 'As preguntas deste bloque, de historia, arte, entretemento e deportes, son propias da aplicación.',
+    en: 'The questions in this group, about history, art, entertainment and sport, were written for this app.',
   },
 };
 

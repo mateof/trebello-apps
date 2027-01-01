@@ -74,9 +74,9 @@ En que país se construíu a Gran Muralla?|Na China|En Exipto|En España|En Aust
 In which country was the Great Wall built?|China|Egypt|Spain|Australia
 
 his 0
-¿Qué llevaban los reyes en la cabeza como señal de poder?|Una corona|Un casco|Una gorra|Una peluca
-Que levaban os reis na cabeza como sinal de poder?|Unha coroa|Un casco|Unha gorra|Unha perruca
-What did kings wear on their heads to show their power?|A crown|A helmet|A cap|A bowler hat
+¿Qué llevaban los reyes en la cabeza como señal de poder?|Una corona|Un casco|Una gorra|Una boina
+Que levaban os reis na cabeza como sinal de poder?|Unha coroa|Un casco|Unha gorra|Unha boina
+What did kings wear on their heads to show their power?|A crown|A helmet|A cap|A beret
 
 his 0
 ¿En qué cruzó Cristóbal Colón el océano Atlántico?|En barco|En avión|En globo|En submarino
@@ -104,9 +104,9 @@ Contra que chocou o Titanic?|Contra un iceberg|Contra unha balea|Contra un faro|
 What did the Titanic hit?|An iceberg|A whale|A lighthouse|A bridge
 
 his 0
-¿Qué animal de casa momificaban los antiguos egipcios?|El gato|El hámster|El canario|La tortuga
-Que animal da casa momificaban os antigos exipcios?|O gato|O hámster|O canario|A tartaruga
-Which household animal did the ancient Egyptians mummify?|Cats|Hamsters|Canaries|Goldfish
+¿Qué animal de casa momificaban los antiguos egipcios?|El gato|El hámster|El canario|La cobaya
+Que animal da casa momificaban os antigos exipcios?|O gato|O hámster|O canario|A cobaia
+Which household animal did the ancient Egyptians mummify?|Cats|Hamsters|Canaries|Guinea pigs
 
 his 1
 ¿Qué pueblo navegaba en barcos llamados drakkar?|Los vikingos|Los egipcios|Los fenicios|Los romanos
@@ -139,9 +139,9 @@ Con que animais cruzou Aníbal os Alpes para atacar Roma?|Con elefantes|Con came
 Which animals did Hannibal take across the Alps to attack Rome?|Elephants|Camels|Lions|Reindeer
 
 his 1
-¿Quién defendió la no violencia para lograr la independencia de la India?|Mahatma Gandhi|Nelson Mandela|El Dalái Lama|Rabindranath Tagore
-Quen defendeu a non violencia para lograr a independencia da India?|Mahatma Gandhi|Nelson Mandela|O Dalai Lama|Rabindranath Tagore
-Who used non-violence in the struggle for India's independence?|Mahatma Gandhi|Nelson Mandela|The Dalai Lama|Rabindranath Tagore
+¿Quién defendió la no violencia para lograr la independencia de la India?|Mahatma Gandhi|Nelson Mandela|El Dalái Lama|Desmond Tutu
+Quen defendeu a non violencia para lograr a independencia da India?|Mahatma Gandhi|Nelson Mandela|O Dalai Lama|Desmond Tutu
+Who used non-violence in the struggle for India's independence?|Mahatma Gandhi|Nelson Mandela|The Dalai Lama|Desmond Tutu
 
 his 1
 ¿Quién dio en 1963 el discurso «Tengo un sueño»?|Martin Luther King|John F. Kennedy|Malcolm X|Nelson Mandela
@@ -159,9 +159,9 @@ Quen foi o primeiro presidente dos Estados Unidos?|George Washington|Abraham Lin
 Who was the first president of the United States?|George Washington|Abraham Lincoln|Thomas Jefferson|Benjamin Franklin
 
 his 1
-¿Qué chica judía escribió un diario mientras se escondía en Ámsterdam?|Ana Frank|Sophie Scholl|Hannah Arendt|Edith Stein
-Que rapaza xudía escribiu un diario mentres se agochaba en Ámsterdam?|Anne Frank|Sophie Scholl|Hannah Arendt|Edith Stein
-Which Jewish girl kept a diary while hiding in Amsterdam?|Anne Frank|Sophie Scholl|Hannah Arendt|Edith Stein
+¿Qué chica judía escribió un diario mientras se escondía en Ámsterdam?|Ana Frank|Sophie Scholl|Hannah Arendt|Simone Weil
+Que rapaza xudía escribiu un diario mentres se agochaba en Ámsterdam?|Anne Frank|Sophie Scholl|Hannah Arendt|Simone Weil
+Which Jewish girl kept a diary while hiding in Amsterdam?|Anne Frank|Sophie Scholl|Hannah Arendt|Simone Weil
 
 his 1
 ¿Quién fue derrotado en la batalla de Waterloo?|Napoleón|Carlomagno|Julio César|Luis XIV
@@ -184,9 +184,9 @@ De que navegante vén o nome de América?|De Américo Vespucio|De Cristovo Coló
 Which navigator was America named after?|Amerigo Vespucci|Christopher Columbus|Hernán Cortés|Ferdinand Magellan
 
 his 1
-¿Qué ciudad griega era famosa por sus guerreros?|Esparta|Atenas|Delfos|Corinto
-Que cidade grega era famosa polos seus guerreiros?|Esparta|Atenas|Delfos|Corinto
-Which Greek city was famous for its warriors?|Sparta|Athens|Delphi|Corinth
+¿Qué ciudad griega educaba a los niños desde los 7 años para ser soldados?|Esparta|Atenas|Delfos|Corinto
+Que cidade grega educaba os nenos desde os 7 anos para ser soldados?|Esparta|Atenas|Delfos|Corinto
+Which Greek city trained boys from the age of 7 to be soldiers?|Sparta|Athens|Delphi|Corinth
 
 his 1
 ¿En qué ciudad antigua nació la democracia?|En Atenas|En Esparta|En Roma|En Alejandría
@@ -204,9 +204,9 @@ En que ano se aprobou a Declaración de Independencia dos Estados Unidos?
 In which year was the United States Declaration of Independence adopted?
 
 his 1
-¿Qué fortaleza de París asaltó la gente el 14 de julio de 1789?|La Bastilla|El Louvre|La Conciergerie|Los Inválidos
-Que fortaleza de París asaltou a xente o 14 de xullo de 1789?|A Bastilla|O Louvre|A Conciergerie|Os Inválidos
-Which fortress in Paris was stormed on 14 July 1789?|The Bastille|The Louvre|The Conciergerie|Les Invalides
+¿Qué fortaleza de París asaltó la gente el 14 de julio de 1789?|La Bastilla|El Louvre|La Conciergerie|Vincennes
+Que fortaleza de París asaltou a xente o 14 de xullo de 1789?|A Bastilla|O Louvre|A Conciergerie|Vincennes
+Which fortress in Paris was stormed on 14 July 1789?|The Bastille|The Louvre|The Conciergerie|Vincennes
 
 his 1
 ¿A qué político romano mataron en los idus de marzo?|A Julio César|A Marco Antonio|A Octavio Augusto|A Pompeyo
@@ -229,9 +229,9 @@ De que planta facían os exipcios as follas para escribir?|Do papiro|Do bambú|D
 Which plant did the Egyptians use to make sheets for writing?|Papyrus|Bamboo|Cotton|Wheat
 
 his 1
-¿De qué faraón se encontró la tumba casi intacta en 1922?|De Tutankamón|De Ramsés II|De Keops|De Akenatón
-De que faraón se atopou a tumba case intacta en 1922?|De Tutankamon|De Ramsés II|De Keops|De Akhenaton
-Which pharaoh's tomb was found almost intact in 1922?|Tutankhamun's|Ramesses II's|Khufu's|Akhenaten's
+¿De qué faraón descubrió la tumba Howard Carter en 1922?|De Tutankamón|De Ramsés II|De Keops|De Akenatón
+De que faraón descubriu a tumba Howard Carter en 1922?|De Tutankamon|De Ramsés II|De Keops|De Akhenaton
+Which pharaoh's tomb did Howard Carter discover in 1922?|Tutankhamun's|Ramesses II's|Khufu's|Akhenaten's
 
 his 1
 ¿Qué construían los romanos para llevar agua a las ciudades?|Acueductos|Anfiteatros|Catacumbas|Arcos de triunfo
@@ -259,9 +259,9 @@ A que se dedicaba Barbanegra?|Á piratería|Á medicina|Á pintura|Á astronomí
 What was Blackbeard?|A pirate|A doctor|A painter|An astronomer
 
 his 1
-¿Qué moneda usaba España antes del euro?|La peseta|La lira|El escudo|El franco
-Que moeda usaba España antes do euro?|A peseta|A lira|O escudo|O franco
-Which currency did Spain use before the euro?|The peseta|The lira|The escudo|The franc
+¿Qué moneda usaba España antes del euro?|La peseta|La lira|El marco|El franco
+Que moeda usaba España antes do euro?|A peseta|A lira|O marco|O franco
+Which currency did Spain use before the euro?|The peseta|The lira|The mark|The franc
 
 his 1
 ¿Qué alimento no conocían en Europa antes de llegar a América?|El tomate|La lechuga|La cebolla|El trigo
@@ -289,9 +289,9 @@ Que epidemia matou a gran parte da poboación europea no século XIV?|A peste ne
 Which epidemic killed much of Europe's population in the 14th century?|The Black Death|Smallpox|Cholera|Yellow fever
 
 his 2
-¿Cuál era la capital del Imperio inca?|Cuzco|Lima|Quito|La Paz
-Cal era a capital do Imperio inca?|Cuzco|Lima|Quito|A Paz
-What was the capital of the Inca Empire?|Cusco|Lima|Quito|La Paz
+¿Cuál era la capital del Imperio inca?|Cuzco|Lima|Bogotá|La Paz
+Cal era a capital do Imperio inca?|Cuzco|Lima|Bogotá|A Paz
+What was the capital of the Inca Empire?|Cusco|Lima|Bogotá|La Paz
 
 his 2
 ¿En qué puerto tiraron té al mar unos colonos en protesta en 1773?|En Boston|En Nueva York|En Filadelfia|En Baltimore
@@ -679,9 +679,9 @@ A que peza hai que darlle xaque mate en xadrez?|Ao rei|Á dama|Á torre|Ao alfil
 Which piece do you have to checkmate in chess?|The king|The queen|The rook|The bishop
 
 dia 1 e
-En el parchís, ¿cuántas casillas se cuentan al comer una ficha?|20|10|5|50
-No parchís, cantas casas se contan ao comer unha ficha?
-In Spanish parchís, how many squares do you move on for a capture?
+¿Cuántas fichas tiene cada jugador en el parchís?|4|2|3|6
+Cantas fichas ten cada xogador no parchís?
+How many pieces does each player have in Spanish parchís?
 
 dia 1 e
 ¿Cómo se llama el hermano de Mario en los videojuegos?|Luigi|Wario|Toad|Yoshi
@@ -879,9 +879,9 @@ Con que heroe se xoga no «The Legend of Zelda» orixinal?|Link|Ganon|Kirby|Clou
 Which hero do you play as in the original “The Legend of Zelda”?|Link|Ganon|Kirby|Cloud
 
 art 2 e
-¿Qué músico jamaicano cantaba «No Woman, No Cry»?|Bob Marley|Jimmy Cliff|Peter Tosh|Desmond Dekker
-Que músico xamaicano cantaba «No Woman, No Cry»?|Bob Marley|Jimmy Cliff|Peter Tosh|Desmond Dekker
-Which Jamaican musician sang “No Woman, No Cry”?|Bob Marley|Jimmy Cliff|Peter Tosh|Desmond Dekker
+¿Qué músico jamaicano hizo famosa «No Woman, No Cry»?|Bob Marley|Jimmy Cliff|Shaggy|Desmond Dekker
+Que músico xamaicano fixo famosa «No Woman, No Cry»?|Bob Marley|Jimmy Cliff|Shaggy|Desmond Dekker
+Which Jamaican musician made “No Woman, No Cry” famous?|Bob Marley|Jimmy Cliff|Shaggy|Desmond Dekker
 
 art 2 e
 ¿Qué cantante cubana era famosa por gritar «¡Azúcar!»?|Celia Cruz|Gloria Estefan|Omara Portuondo|La Lupe
@@ -1036,7 +1036,7 @@ Who enforces the rules in a football match?|The referee|The goalkeeper|The coach
 dep 0
 ¿Qué medalla se lleva quien queda en tercer lugar?|La de bronce|La de plata|La de oro|La de madera
 Que medalla leva quen queda en terceiro lugar?|A de bronce|A de prata|A de ouro|A de madeira
-Which medal goes to the person in third place?|Bronze|Silver|Gold|Copper
+Which medal goes to the person in third place?|Bronze|Silver|Gold|Iron
 
 dep 0
 ¿En qué deporte se mete una bola pequeña en un hoyo con un palo?|En golf|En tenis|En baloncesto|En rugby
@@ -1284,9 +1284,9 @@ En que localidade foron os primeiros Xogos Olímpicos de Inverno, en 1924?|En Ch
 Where were the first Winter Olympics held, in 1924?|Chamonix|St. Moritz|Innsbruck|Lake Placid
 
 dep 3
-¿Cuántos puntos vale un ensayo en rugby union?|5|3|4|7
-Cantos puntos vale un ensaio en rugby union?
-How many points is a try worth in rugby union?
+Desde 1992, ¿cuántos puntos vale un ensayo en rugby union?|5|3|4|7
+Desde 1992, cantos puntos vale un ensaio en rugby union?
+How many points has a try been worth in rugby union since 1992?
 
 dep 3
 ¿Quién ganó descalzo la maratón olímpica de Roma en 1960?|Abebe Bikila|Mamo Wolde|Emil Zátopek|Alain Mimoun
@@ -1342,3 +1342,83 @@ dep 3
 ¿Qué futbolista gallego ganó el Balón de Oro en 1960?|Luis Suárez|Amancio Amaro|Marcelino Martínez|José Luis Veloso
 Que futbolista galego gañou o Balón de Ouro en 1960?|Luis Suárez|Amancio Amaro|Marcelino Martínez|José Luis Veloso
 Which Galician footballer won the Ballon d'Or in 1960?|Luis Suárez|Amancio Amaro|Marcelino Martínez|José Luis Veloso
+
+art 0
+En el cuento, ¿quién despierta a la Bella Durmiente con un beso?|Un príncipe|Un leñador|Un dragón|Un enano
+No conto, quen esperta a Bela Dormente cun bico?|Un príncipe|Un leñador|Un dragón|Un anano
+In the fairy tale, who wakes Sleeping Beauty with a kiss?|A prince|A woodcutter|A dragon|A dwarf
+
+art 0
+¿Qué le pide a su amo el gato más listo de los cuentos?|Unas botas|Unas gafas|Unos guantes|Unos patines
+Que lle pide ao seu amo o gato máis listo dos contos?|Unhas botas|Unhas lentes|Unhas luvas|Uns patíns
+What does the cleverest cat in fairy tales ask his master for?|A pair of boots|A pair of glasses|A pair of gloves|A pair of skates
+
+art 0
+¿En qué se convierte el patito feo cuando crece?|En un cisne|En un pavo real|En un águila|En un búho
+En que se converte o parrulo feo cando medra?|Nun cisne|Nun pavo real|Nunha aguia|Nun moucho
+What does the Ugly Duckling grow up to be?|A swan|A peacock|An eagle|An owl
+
+art 0
+¿Qué planta crece hasta el cielo en el cuento de Juan y el gigante?|Una mata de habichuelas|Un rosal con espinas|Un árbol de Navidad|Un campo de girasoles
+Que planta medra ata o ceo no conto de Xan e o xigante?|Unha planta de fabas|Unha roseira con espiñas|Unha árbore de Nadal|Un campo de xirasoles
+What does Jack climb to reach the giant's castle in the fairy tale?|A beanstalk|A rose bush|A Christmas tree|A sunflower
+
+art 0
+En la fábula, ¿qué animal pierde una carrera contra la tortuga?|La liebre|El caballo|El perro|El zorro
+Na fábula, que animal perde unha carreira contra a tartaruga?|A lebre|O cabalo|O can|O raposo
+In the fable, which animal loses a race against the tortoise?|The hare|The horse|The dog|The fox
+
+art 0
+¿Qué no deja dormir a la princesa del cuento, debajo de los colchones?|Un guisante|Una moneda|Una llave|Un anillo
+Que non deixa durmir a princesa do conto, debaixo dos colchóns?|Un chícharo|Unha moeda|Unha chave|Un anel
+In the fairy tale, what keeps the princess awake under all her mattresses?|A pea|A coin|A key|A ring
+
+art 0
+¿De qué es la casa que encuentran Hansel y Gretel en el bosque?|De dulces|De hielo|De paja|De piedra
+De que é a casa que atopan Hansel e Gretel no bosque?|De doces|De xeo|De palla|De pedra
+What is the house that Hansel and Gretel find in the forest made of?|Sweets and cake|Ice and snow|Straw and mud|Stone and wood
+
+art 0
+¿Qué animales se llevó de la ciudad el flautista de Hamelín con su música?|Las ratas|Los gatos|Las palomas|Los caballos
+Que animais levou da cidade o frautista de Hamelín coa súa música?|As ratas|Os gatos|As pombas|Os cabalos
+Which animals did the Pied Piper of Hamelin lead away with his music?|The rats|The cats|The pigeons|The horses
+
+art 0
+¿Qué niña sigue a un conejo blanco hasta un mundo muy raro?|Alicia|Heidi|Matilda|Pippi
+Que nena segue un coello branco ata un mundo moi raro?|Alicia|Heidi|Matilda|Pippi
+Which girl follows a white rabbit into a very strange world?|Alice|Heidi|Matilda|Pippi
+
+art 0
+¿Dónde vive Heidi con su abuelo?|En las montañas|En una isla|En un barco|En un castillo
+Onde vive Heidi co seu avó?|Nas montañas|Nunha illa|Nun barco|Nun castelo
+Where does Heidi live with her grandfather?|In the mountains|On an island|On a boat|In a castle
+
+art 0
+¿Con qué se extiende la pintura sobre un cuadro?|Con un pincel|Con un martillo|Con un tenedor|Con un lápiz
+Con que se estende a pintura sobre un cadro?|Cun pincel|Cun martelo|Cun garfo|Cun lapis
+What do painters use to spread paint on a picture?|A brush|A hammer|A fork|A pencil
+
+art 0
+¿Qué artista hace estatuas?|El escultor|El pintor|El poeta|El pianista
+Que artista fai estatuas?|O escultor|O pintor|O poeta|O pianista
+Which artist makes statues?|A sculptor|A painter|A poet|A pianist
+
+art 0
+¿Cómo se llama el retrato que un artista hace de sí mismo?|Autorretrato|Paisaje|Bodegón|Mosaico
+Como se chama o retrato que un artista fai de si mesmo?|Autorretrato|Paisaxe|Natureza morta|Mosaico
+What is a picture that artists make of themselves called?|A self-portrait|A landscape|A still life|A mosaic
+
+art 0
+¿Cuál de estos instrumentos se toca con un arco?|El violín|La flauta|El tambor|La trompeta
+Cal destes instrumentos se toca cun arco?|O violín|A frauta|O tambor|A trompeta
+Which of these instruments is played with a bow?|The violin|The flute|The drum|The trumpet
+
+art 0
+¿Cuál de estos instrumentos se toca soplando?|La flauta|El violín|La guitarra|El tambor
+Cal destes instrumentos se toca soprando?|A frauta|O violín|A guitarra|O tambor
+Which of these instruments do you play by blowing?|The flute|The violin|The guitar|The drum
+
+art 0
+¿Qué mueve con la mano quien dirige una orquesta?|Una batuta|Un abanico|Una bandera|Una varita mágica
+Que move coa man quen dirixe unha orquestra?|Unha batuta|Un abano|Unha bandeira|Unha variña máxica
+What does the conductor of an orchestra wave?|A baton|A fan|A flag|A magic wand

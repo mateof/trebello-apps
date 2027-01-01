@@ -1,4 +1,4 @@
-var PreguntasClasicoAviso = "The questions in this group, about history, entertainment and sport, were written for this app.";
+var PreguntasClasicoAviso = "The questions in this group, about history, art, entertainment and sport, were written for this app.";
 var PreguntasClasico = `
 his0|What did a medieval knight wear to protect his body in battle?|Armour|An apron|A raincoat|A dressing gown
 his0|What were the kings of ancient Egypt called?|Pharaohs|Emperors|Sultans|Tsars
@@ -15,50 +15,50 @@ his0|What picture was on the most famous pirate flag?|A skull|A whale|A parrot|A
 his0|Who digs up and studies ancient remains?|An archaeologist|An astronomer|A vet|A carpenter
 his0|Where did the astronaut Neil Armstrong walk in 1969?|On the Moon|On Mars|On Saturn|On the Sun
 his0|In which country was the Great Wall built?|China|Egypt|Spain|Australia
-his0|What did kings wear on their heads to show their power?|A crown|A helmet|A cap|A bowler hat
+his0|What did kings wear on their heads to show their power?|A crown|A helmet|A cap|A beret
 his0|How did Christopher Columbus cross the Atlantic Ocean?|By ship|By plane|By balloon|By submarine
 his0|Which vehicle had carriages pulled by a steam engine?|A train|A car|A plane|A bus
 his0|Where were some of the pharaohs of Egypt buried?|In pyramids|In castles|In lighthouses|In igloos
 his0|In the legend, where did the Greeks hide to get into Troy?|In a wooden horse|In a wine barrel|In a sunken ship|In a stone elephant
 his0|What did the Titanic hit?|An iceberg|A whale|A lighthouse|A bridge
-his0|Which household animal did the ancient Egyptians mummify?|Cats|Hamsters|Canaries|Goldfish
+his0|Which household animal did the ancient Egyptians mummify?|Cats|Hamsters|Canaries|Guinea pigs
 his1|Which people sailed in longships?|The Vikings|The Egyptians|The Phoenicians|The Romans
 his1|Which language did the ancient Romans speak?|Latin|Italian|Arabic|Spanish
 his1|Which country was Cleopatra queen of?|Egypt|Greece|Persia|Carthage
 his1|Which garment was worn by the citizens of ancient Rome?|The toga|The kimono|The poncho|The sari
 his1|What did the Wright brothers fly in 1903?|A powered plane|A hot-air balloon|A helicopter|A space rocket
 his1|Which animals did Hannibal take across the Alps to attack Rome?|Elephants|Camels|Lions|Reindeer
-his1|Who used non-violence in the struggle for India's independence?|Mahatma Gandhi|Nelson Mandela|The Dalai Lama|Rabindranath Tagore
+his1|Who used non-violence in the struggle for India's independence?|Mahatma Gandhi|Nelson Mandela|The Dalai Lama|Desmond Tutu
 his1|Who gave the “I Have a Dream” speech in 1963?|Martin Luther King|John F. Kennedy|Malcolm X|Nelson Mandela
 his1|In which country did the samurai live?|Japan|China|Vietnam|India
 his1|Who was the first president of the United States?|George Washington|Abraham Lincoln|Thomas Jefferson|Benjamin Franklin
-his1|Which Jewish girl kept a diary while hiding in Amsterdam?|Anne Frank|Sophie Scholl|Hannah Arendt|Edith Stein
+his1|Which Jewish girl kept a diary while hiding in Amsterdam?|Anne Frank|Sophie Scholl|Hannah Arendt|Simone Weil
 his1|Who was defeated at the Battle of Waterloo?|Napoleon|Charlemagne|Julius Caesar|Louis XIV
 his1|Which trade route linked China with the Mediterranean?|The Silk Road|The Silver Way|The Appian Way|The Amber Road
 his1|Which Venetian merchant described his 13th-century journey to China?|Marco Polo|John Cabot|Amerigo Vespucci|Galileo Galilei
 his1|Which navigator was America named after?|Amerigo Vespucci|Christopher Columbus|Hernán Cortés|Ferdinand Magellan
-his1|Which Greek city was famous for its warriors?|Sparta|Athens|Delphi|Corinth
+his1|Which Greek city trained boys from the age of 7 to be soldiers?|Sparta|Athens|Delphi|Corinth
 his1|In which ancient city was democracy born?|Athens|Sparta|Rome|Alexandria
 his1|Which young woman led French troops against the English at Orléans?|Joan of Arc|Marie Antoinette|Eleanor of Aquitaine|Catherine de' Medici
 his1|In which year was the United States Declaration of Independence adopted?|1776|1789|1812|1865
-his1|Which fortress in Paris was stormed on 14 July 1789?|The Bastille|The Louvre|The Conciergerie|Les Invalides
+his1|Which fortress in Paris was stormed on 14 July 1789?|The Bastille|The Louvre|The Conciergerie|Vincennes
 his1|Which Roman statesman was killed on the Ides of March?|Julius Caesar|Mark Antony|Augustus|Pompey
 his1|In which country did the tsars rule?|Russia|Turkey|Austria|Persia
 his1|On which city was the first atomic bomb used in war dropped?|Hiroshima|Nagasaki|Tokyo|Osaka
 his1|Which plant did the Egyptians use to make sheets for writing?|Papyrus|Bamboo|Cotton|Wheat
-his1|Which pharaoh's tomb was found almost intact in 1922?|Tutankhamun's|Ramesses II's|Khufu's|Akhenaten's
+his1|Which pharaoh's tomb did Howard Carter discover in 1922?|Tutankhamun's|Ramesses II's|Khufu's|Akhenaten's
 his1|What did the Romans build to bring water to their cities?|Aqueducts|Amphitheatres|Catacombs|Triumphal arches
 his1|Which number does L stand for in Roman numerals?|50|100|500|5
 his1|Which invention is said to mark the end of prehistory?|Writing|The wheel|Printing|Money
 his1|Which British queen began her reign in 1952?|Elizabeth II|Elizabeth I|Victoria|Anne
 his1|What was Blackbeard?|A pirate|A doctor|A painter|An astronomer
-his1|Which currency did Spain use before the euro?|The peseta|The lira|The escudo|The franc
+his1|Which currency did Spain use before the euro?|The peseta|The lira|The mark|The franc
 his1|Which food was unknown in Europe before the voyages to the Americas?|Tomatoes|Lettuce|Onions|Wheat
 his2|Which queen of France died at the guillotine in 1793?|Marie Antoinette|Anne of Austria|Catherine de' Medici|Joséphine de Beauharnais
 his2|Who was president of the United States for most of its Civil War?|Abraham Lincoln|Ulysses S. Grant|Thomas Jefferson|Theodore Roosevelt
 his2|Which people founded the city of Tenochtitlan?|The Aztecs|The Maya|The Incas|The Olmecs
 his2|Which epidemic killed much of Europe's population in the 14th century?|The Black Death|Smallpox|Cholera|Yellow fever
-his2|What was the capital of the Inca Empire?|Cusco|Lima|Quito|La Paz
+his2|What was the capital of the Inca Empire?|Cusco|Lima|Bogotá|La Paz
 his2|In which port did colonists throw tea into the sea in protest in 1773?|Boston|New York|Philadelphia|Baltimore
 his2|On which ship did the Pilgrims reach America in 1620?|The Mayflower|The Endeavour|The Victory|The Beagle
 his2|Which Roman emperor ordered a wall across northern Britain in AD 122?|Hadrian|Nero|Caligula|Tiberius
@@ -136,7 +136,7 @@ cin0|Who is the bear in “The Jungle Book”?|Baloo|Bagheera|Kaa|Shere Khan
 cin0|Which fruit is used to poison Snow White?|An apple|A pear|A cherry|An orange
 cin1|What animal is Timon, Pumbaa's friend in “The Lion King”?|A meerkat|A weasel|A squirrel|A monkey
 dia1e|Which piece do you have to checkmate in chess?|The king|The queen|The rook|The bishop
-dia1e|In Spanish parchís, how many squares do you move on for a capture?|20|10|5|50
+dia1e|How many pieces does each player have in Spanish parchís?|4|2|3|6
 dia1e|What is the name of Mario's brother in the video games?|Luigi|Wario|Toad|Yoshi
 dia1e|What animal is Sonic, Sega's blue character?|A hedgehog|A fox|A mole|A cat
 dia1e|Who chases Pac-Man around the maze?|Ghosts|Robots|Dragons|Pirates
@@ -176,7 +176,7 @@ cin2|Who was Vito Corleone in the first “Godfather” film?|Marlon Brando|Al P
 cin2|Which actress starred in “Breakfast at Tiffany's”?|Audrey Hepburn|Marilyn Monroe|Grace Kelly|Elizabeth Taylor
 cin2|Who composed the music for the original “Star Wars” film?|John Williams|Hans Zimmer|Danny Elfman|Alan Silvestri
 dia2e|Which hero do you play as in the original “The Legend of Zelda”?|Link|Ganon|Kirby|Cloud
-art2e|Which Jamaican musician sang “No Woman, No Cry”?|Bob Marley|Jimmy Cliff|Peter Tosh|Desmond Dekker
+art2e|Which Jamaican musician made “No Woman, No Cry” famous?|Bob Marley|Jimmy Cliff|Shaggy|Desmond Dekker
 art2e|Which Cuban singer was famous for shouting “¡Azúcar!”?|Celia Cruz|Gloria Estefan|Omara Portuondo|La Lupe
 art2e|Who recorded the album “19 días y 500 noches”?|Joaquín Sabina|Luis Eduardo Aute|Víctor Manuel|Andrés Calamaro
 art2e|Which singer-songwriter wrote the Spanish song “Mediterráneo”?|Joan Manuel Serrat|Lluís Llach|José Luis Perales|Paco Ibáñez
@@ -207,7 +207,7 @@ dep0|What colour are the balls at tennis tournaments?|Yellow|Black|Blue|Purple
 dep0|What do swimmers wear to see well under water?|Goggles|A cap|Flippers|Earplugs
 dep0|In which sport do people wear a white suit with a coloured belt?|Judo|Football|Cycling|Swimming
 dep0|Who enforces the rules in a football match?|The referee|The goalkeeper|The coach|The captain
-dep0|Which medal goes to the person in third place?|Bronze|Silver|Gold|Copper
+dep0|Which medal goes to the person in third place?|Bronze|Silver|Gold|Iron
 dep0|In which sport do you hit a small ball into a hole with a club?|Golf|Tennis|Basketball|Rugby
 dep0|How many teams play in a football match?|2|1|3|4
 dep0|In which sport do people fight with gloves in a ring?|Boxing|Judo|Fencing|Sumo
@@ -257,7 +257,7 @@ dep3|Which team won the first men's football Euro, in 1960?|The Soviet Union|Yug
 dep3|Who was the old football World Cup trophy named after?|Jules Rimet|Henri Delaunay|Stanley Rous|João Havelange
 dep3|In which athletics event did Dick Fosbury change the technique?|High jump|Long jump|Triple jump|Pole vault
 dep3|Where were the first Winter Olympics held, in 1924?|Chamonix|St. Moritz|Innsbruck|Lake Placid
-dep3|How many points is a try worth in rugby union?|5|3|4|7
+dep3|How many points has a try been worth in rugby union since 1992?|5|3|4|7
 dep3|Who won the 1960 Olympic marathon in Rome barefoot?|Abebe Bikila|Mamo Wolde|Emil Zátopek|Alain Mimoun
 dep3|Who won the 5,000 m, the 10,000 m and the marathon at the 1952 Olympics?|Emil Zátopek|Paavo Nurmi|Lasse Virén|Hannes Kolehmainen
 dep3|In which sport did Spain's Miriam Blasco win gold at Barcelona 1992?|Judo|Sailing|Tennis|Archery
@@ -269,4 +269,20 @@ dep3|How many metres must be added to 42 kilometres to complete a marathon?|195|
 dep3|Which chess champion lost to the computer Deep Blue in 1997?|Garry Kasparov|Anatoly Karpov|Viswanathan Anand|Vladimir Kramnik
 dep3|Which goalkeeper won the Ballon d'Or in 1963?|Lev Yashin|Gordon Banks|Dino Zoff|Sepp Maier
 dep3|Which Galician footballer won the Ballon d'Or in 1960?|Luis Suárez|Amancio Amaro|Marcelino Martínez|José Luis Veloso
+art0|In the fairy tale, who wakes Sleeping Beauty with a kiss?|A prince|A woodcutter|A dragon|A dwarf
+art0|What does the cleverest cat in fairy tales ask his master for?|A pair of boots|A pair of glasses|A pair of gloves|A pair of skates
+art0|What does the Ugly Duckling grow up to be?|A swan|A peacock|An eagle|An owl
+art0|What does Jack climb to reach the giant's castle in the fairy tale?|A beanstalk|A rose bush|A Christmas tree|A sunflower
+art0|In the fable, which animal loses a race against the tortoise?|The hare|The horse|The dog|The fox
+art0|In the fairy tale, what keeps the princess awake under all her mattresses?|A pea|A coin|A key|A ring
+art0|What is the house that Hansel and Gretel find in the forest made of?|Sweets and cake|Ice and snow|Straw and mud|Stone and wood
+art0|Which animals did the Pied Piper of Hamelin lead away with his music?|The rats|The cats|The pigeons|The horses
+art0|Which girl follows a white rabbit into a very strange world?|Alice|Heidi|Matilda|Pippi
+art0|Where does Heidi live with her grandfather?|In the mountains|On an island|On a boat|In a castle
+art0|What do painters use to spread paint on a picture?|A brush|A hammer|A fork|A pencil
+art0|Which artist makes statues?|A sculptor|A painter|A poet|A pianist
+art0|What is a picture that artists make of themselves called?|A self-portrait|A landscape|A still life|A mosaic
+art0|Which of these instruments is played with a bow?|The violin|The flute|The drum|The trumpet
+art0|Which of these instruments do you play by blowing?|The flute|The violin|The guitar|The drum
+art0|What does the conductor of an orchestra wave?|A baton|A fan|A flag|A magic wand
 `;

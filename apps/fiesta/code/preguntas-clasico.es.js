@@ -1,4 +1,4 @@
-var PreguntasClasicoAviso = "Las preguntas de este bloque, de historia, entretenimiento y deportes, son propias de la aplicación.";
+var PreguntasClasicoAviso = "Las preguntas de este bloque, de historia, arte, entretenimiento y deportes, son propias de la aplicación.";
 var PreguntasClasico = `
 his0|¿Con qué se protegía el cuerpo un caballero medieval en la batalla?|Con una armadura|Con un delantal|Con un impermeable|Con una bata
 his0|¿Cómo se llamaban los reyes del antiguo Egipto?|Faraones|Emperadores|Sultanes|Zares
@@ -15,50 +15,50 @@ his0|¿Qué dibujo llevaba la bandera pirata más famosa?|Una calavera|Una balle
 his0|¿Quién busca y estudia restos antiguos enterrados?|Un arqueólogo|Un astrónomo|Un veterinario|Un carpintero
 his0|¿Por dónde caminó el astronauta Neil Armstrong en 1969?|Por la Luna|Por Marte|Por Saturno|Por el Sol
 his0|¿En qué país se construyó la Gran Muralla?|En China|En Egipto|En España|En Australia
-his0|¿Qué llevaban los reyes en la cabeza como señal de poder?|Una corona|Un casco|Una gorra|Una peluca
+his0|¿Qué llevaban los reyes en la cabeza como señal de poder?|Una corona|Un casco|Una gorra|Una boina
 his0|¿En qué cruzó Cristóbal Colón el océano Atlántico?|En barco|En avión|En globo|En submarino
 his0|¿Qué vehículo arrastraba sus vagones con una máquina de vapor?|El tren|El coche|El avión|El autobús
 his0|¿Dónde enterraban a algunos faraones de Egipto?|En pirámides|En castillos|En faros|En iglús
 his0|Según la leyenda, ¿dónde se escondieron los griegos para entrar en Troya?|En un caballo de madera|En un barril de vino|En un barco hundido|En un elefante de piedra
 his0|¿Contra qué chocó el Titanic?|Contra un iceberg|Contra una ballena|Contra un faro|Contra un puente
-his0|¿Qué animal de casa momificaban los antiguos egipcios?|El gato|El hámster|El canario|La tortuga
+his0|¿Qué animal de casa momificaban los antiguos egipcios?|El gato|El hámster|El canario|La cobaya
 his1|¿Qué pueblo navegaba en barcos llamados drakkar?|Los vikingos|Los egipcios|Los fenicios|Los romanos
 his1|¿Qué lengua hablaban los romanos en la Antigüedad?|Latín|Italiano|Árabe|Castellano
 his1|¿De qué país fue reina Cleopatra?|De Egipto|De Grecia|De Persia|De Cartago
 his1|¿Qué prenda era propia de los ciudadanos de la antigua Roma?|La toga|El kimono|El poncho|El sari
 his1|¿Qué hicieron volar los hermanos Wright en 1903?|Un avión con motor|Un globo de aire|Un helicóptero|Un cohete espacial
 his1|¿Con qué animales cruzó Aníbal los Alpes para atacar Roma?|Con elefantes|Con camellos|Con leones|Con renos
-his1|¿Quién defendió la no violencia para lograr la independencia de la India?|Mahatma Gandhi|Nelson Mandela|El Dalái Lama|Rabindranath Tagore
+his1|¿Quién defendió la no violencia para lograr la independencia de la India?|Mahatma Gandhi|Nelson Mandela|El Dalái Lama|Desmond Tutu
 his1|¿Quién dio en 1963 el discurso «Tengo un sueño»?|Martin Luther King|John F. Kennedy|Malcolm X|Nelson Mandela
 his1|¿En qué país vivían los samuráis?|En Japón|En China|En Vietnam|En la India
 his1|¿Quién fue el primer presidente de los Estados Unidos?|George Washington|Abraham Lincoln|Thomas Jefferson|Benjamin Franklin
-his1|¿Qué chica judía escribió un diario mientras se escondía en Ámsterdam?|Ana Frank|Sophie Scholl|Hannah Arendt|Edith Stein
+his1|¿Qué chica judía escribió un diario mientras se escondía en Ámsterdam?|Ana Frank|Sophie Scholl|Hannah Arendt|Simone Weil
 his1|¿Quién fue derrotado en la batalla de Waterloo?|Napoleón|Carlomagno|Julio César|Luis XIV
 his1|¿Qué ruta comercial unía China con el Mediterráneo?|La Ruta de la Seda|La Ruta de la Plata|La Vía Apia|El Camino Real
 his1|¿Qué mercader veneciano contó su viaje a China en el siglo XIII?|Marco Polo|Juan Caboto|Américo Vespucio|Galileo Galilei
 his1|¿De qué navegante viene el nombre de América?|De Américo Vespucio|De Cristóbal Colón|De Hernán Cortés|De Fernando de Magallanes
-his1|¿Qué ciudad griega era famosa por sus guerreros?|Esparta|Atenas|Delfos|Corinto
+his1|¿Qué ciudad griega educaba a los niños desde los 7 años para ser soldados?|Esparta|Atenas|Delfos|Corinto
 his1|¿En qué ciudad antigua nació la democracia?|En Atenas|En Esparta|En Roma|En Alejandría
 his1|¿Qué joven guio a las tropas francesas contra los ingleses en Orleans?|Juana de Arco|María Antonieta|Leonor de Aquitania|Catalina de Médici
 his1|¿En qué año se aprobó la Declaración de Independencia de los Estados Unidos?|1776|1789|1812|1865
-his1|¿Qué fortaleza de París asaltó la gente el 14 de julio de 1789?|La Bastilla|El Louvre|La Conciergerie|Los Inválidos
+his1|¿Qué fortaleza de París asaltó la gente el 14 de julio de 1789?|La Bastilla|El Louvre|La Conciergerie|Vincennes
 his1|¿A qué político romano mataron en los idus de marzo?|A Julio César|A Marco Antonio|A Octavio Augusto|A Pompeyo
 his1|¿En qué país gobernaban los zares?|En Rusia|En Turquía|En Austria|En Persia
 his1|¿Sobre qué ciudad cayó la primera bomba atómica usada en una guerra?|Hiroshima|Nagasaki|Tokio|Osaka
 his1|¿De qué planta hacían los egipcios las hojas para escribir?|Del papiro|Del bambú|Del algodón|Del trigo
-his1|¿De qué faraón se encontró la tumba casi intacta en 1922?|De Tutankamón|De Ramsés II|De Keops|De Akenatón
+his1|¿De qué faraón descubrió la tumba Howard Carter en 1922?|De Tutankamón|De Ramsés II|De Keops|De Akenatón
 his1|¿Qué construían los romanos para llevar agua a las ciudades?|Acueductos|Anfiteatros|Catacumbas|Arcos de triunfo
 his1|¿Qué número representa la L en los números romanos?|50|100|500|5
 his1|¿Con qué invento se dice que termina la prehistoria?|Con la escritura|Con la rueda|Con la imprenta|Con la moneda
 his1|¿Qué reina británica empezó su reinado en 1952?|Isabel II|Isabel I|Victoria|Ana
 his1|¿A qué se dedicaba Barbanegra?|A la piratería|A la medicina|A la pintura|A la astronomía
-his1|¿Qué moneda usaba España antes del euro?|La peseta|La lira|El escudo|El franco
+his1|¿Qué moneda usaba España antes del euro?|La peseta|La lira|El marco|El franco
 his1|¿Qué alimento no conocían en Europa antes de llegar a América?|El tomate|La lechuga|La cebolla|El trigo
 his2|¿Qué reina de Francia murió en la guillotina en 1793?|María Antonieta|Ana de Austria|Catalina de Médici|Josefina de Beauharnais
 his2|¿Quién era presidente de los Estados Unidos durante su guerra civil?|Abraham Lincoln|Ulysses S. Grant|Thomas Jefferson|Theodore Roosevelt
 his2|¿Qué pueblo fundó la ciudad de Tenochtitlan?|Los mexicas|Los mayas|Los incas|Los olmecas
 his2|¿Qué epidemia mató a gran parte de la población europea en el siglo XIV?|La peste negra|La viruela|El cólera|La fiebre amarilla
-his2|¿Cuál era la capital del Imperio inca?|Cuzco|Lima|Quito|La Paz
+his2|¿Cuál era la capital del Imperio inca?|Cuzco|Lima|Bogotá|La Paz
 his2|¿En qué puerto tiraron té al mar unos colonos en protesta en 1773?|En Boston|En Nueva York|En Filadelfia|En Baltimore
 his2|¿En qué barco llegaron los Padres Peregrinos a América en 1620?|En el Mayflower|En el Endeavour|En el Victory|En el Beagle
 his2|¿Qué emperador romano mandó levantar un muro en el norte de Britania?|Adriano|Nerón|Calígula|Tiberio
@@ -136,7 +136,7 @@ cin0|¿Quién es el oso de «El libro de la selva»?|Baloo|Bagheera|Kaa|Shere Kh
 cin0|¿Con qué fruta envenenan a Blancanieves?|Con una manzana|Con una pera|Con una cereza|Con una naranja
 cin1|¿Qué animal es Timón, el amigo de Pumba en «El rey león»?|Una suricata|Una comadreja|Una ardilla|Un mono
 dia1e|¿A qué pieza hay que dar jaque mate en ajedrez?|Al rey|A la dama|A la torre|Al alfil
-dia1e|En el parchís, ¿cuántas casillas se cuentan al comer una ficha?|20|10|5|50
+dia1e|¿Cuántas fichas tiene cada jugador en el parchís?|4|2|3|6
 dia1e|¿Cómo se llama el hermano de Mario en los videojuegos?|Luigi|Wario|Toad|Yoshi
 dia1e|¿Qué animal es Sonic, el personaje azul de Sega?|Un erizo|Un zorro|Un topo|Un gato
 dia1e|¿Quiénes persiguen a Pac-Man por el laberinto?|Unos fantasmas|Unos robots|Unos dragones|Unos piratas
@@ -176,7 +176,7 @@ cin2|¿Quién fue Vito Corleone en la primera película de «El padrino»?|Marlo
 cin2|¿Qué actriz protagonizó «Desayuno con diamantes»?|Audrey Hepburn|Marilyn Monroe|Grace Kelly|Elizabeth Taylor
 cin2|¿Quién compuso la música de «La guerra de las galaxias»?|John Williams|Hans Zimmer|Danny Elfman|Alan Silvestri
 dia2e|¿Con qué héroe se juega en «The Legend of Zelda» original?|Link|Ganon|Kirby|Cloud
-art2e|¿Qué músico jamaicano cantaba «No Woman, No Cry»?|Bob Marley|Jimmy Cliff|Peter Tosh|Desmond Dekker
+art2e|¿Qué músico jamaicano hizo famosa «No Woman, No Cry»?|Bob Marley|Jimmy Cliff|Shaggy|Desmond Dekker
 art2e|¿Qué cantante cubana era famosa por gritar «¡Azúcar!»?|Celia Cruz|Gloria Estefan|Omara Portuondo|La Lupe
 art2e|¿De quién es el disco «19 días y 500 noches»?|De Joaquín Sabina|De Luis Eduardo Aute|De Víctor Manuel|De Andrés Calamaro
 art2e|¿Qué cantautor escribió «Mediterráneo»?|Joan Manuel Serrat|Lluís Llach|José Luis Perales|Paco Ibáñez
@@ -257,7 +257,7 @@ dep3|¿Qué selección ganó la primera Eurocopa masculina de fútbol, en 1960?|
 dep3|¿De quién llevaba el nombre la antigua copa del Mundial de fútbol?|De Jules Rimet|De Henri Delaunay|De Stanley Rous|De João Havelange
 dep3|¿En qué prueba de atletismo cambió la técnica Dick Fosbury?|En salto de altura|En salto de longitud|En triple salto|En salto con pértiga
 dep3|¿En qué localidad fueron los primeros Juegos Olímpicos de Invierno, en 1924?|En Chamonix|En Sankt Moritz|En Innsbruck|En Lake Placid
-dep3|¿Cuántos puntos vale un ensayo en rugby union?|5|3|4|7
+dep3|Desde 1992, ¿cuántos puntos vale un ensayo en rugby union?|5|3|4|7
 dep3|¿Quién ganó descalzo la maratón olímpica de Roma en 1960?|Abebe Bikila|Mamo Wolde|Emil Zátopek|Alain Mimoun
 dep3|¿Quién ganó los 5000, los 10 000 y la maratón en los Juegos de 1952?|Emil Zátopek|Paavo Nurmi|Lasse Virén|Hannes Kolehmainen
 dep3|¿En qué deporte ganó Miriam Blasco el oro en Barcelona 92?|En judo|En vela|En tenis|En tiro con arco
@@ -269,4 +269,20 @@ dep3|¿Cuántos metros hay que sumar a 42 kilómetros para completar una marató
 dep3|¿Qué campeón de ajedrez perdió contra el ordenador Deep Blue en 1997?|Garri Kaspárov|Anatoli Kárpov|Viswanathan Anand|Vladímir Krámnik
 dep3|¿Qué portero ganó el Balón de Oro en 1963?|Lev Yashin|Gordon Banks|Dino Zoff|Sepp Maier
 dep3|¿Qué futbolista gallego ganó el Balón de Oro en 1960?|Luis Suárez|Amancio Amaro|Marcelino Martínez|José Luis Veloso
+art0|En el cuento, ¿quién despierta a la Bella Durmiente con un beso?|Un príncipe|Un leñador|Un dragón|Un enano
+art0|¿Qué le pide a su amo el gato más listo de los cuentos?|Unas botas|Unas gafas|Unos guantes|Unos patines
+art0|¿En qué se convierte el patito feo cuando crece?|En un cisne|En un pavo real|En un águila|En un búho
+art0|¿Qué planta crece hasta el cielo en el cuento de Juan y el gigante?|Una mata de habichuelas|Un rosal con espinas|Un árbol de Navidad|Un campo de girasoles
+art0|En la fábula, ¿qué animal pierde una carrera contra la tortuga?|La liebre|El caballo|El perro|El zorro
+art0|¿Qué no deja dormir a la princesa del cuento, debajo de los colchones?|Un guisante|Una moneda|Una llave|Un anillo
+art0|¿De qué es la casa que encuentran Hansel y Gretel en el bosque?|De dulces|De hielo|De paja|De piedra
+art0|¿Qué animales se llevó de la ciudad el flautista de Hamelín con su música?|Las ratas|Los gatos|Las palomas|Los caballos
+art0|¿Qué niña sigue a un conejo blanco hasta un mundo muy raro?|Alicia|Heidi|Matilda|Pippi
+art0|¿Dónde vive Heidi con su abuelo?|En las montañas|En una isla|En un barco|En un castillo
+art0|¿Con qué se extiende la pintura sobre un cuadro?|Con un pincel|Con un martillo|Con un tenedor|Con un lápiz
+art0|¿Qué artista hace estatuas?|El escultor|El pintor|El poeta|El pianista
+art0|¿Cómo se llama el retrato que un artista hace de sí mismo?|Autorretrato|Paisaje|Bodegón|Mosaico
+art0|¿Cuál de estos instrumentos se toca con un arco?|El violín|La flauta|El tambor|La trompeta
+art0|¿Cuál de estos instrumentos se toca soplando?|La flauta|El violín|La guitarra|El tambor
+art0|¿Qué mueve con la mano quien dirige una orquesta?|Una batuta|Un abanico|Una bandera|Una varita mágica
 `;

@@ -39,11 +39,11 @@ test('every question of the three modules is different and has four different an
   }
 });
 
-test('the classic questions add at least 250 and leave every classic category with some for each level', () => {
-  expect(readModule('preguntas-clasico', 'es').length).toBeGreaterThanOrEqual(250);
+test('the classic questions add at least 285 and leave every classic category with 25 or more for each level', () => {
+  expect(readModule('preguntas-clasico', 'es').length).toBeGreaterThanOrEqual(285);
   const questions = allOf('es');
   for (const classic of 'ghcaed') for (const level of [0, 1, 2, 3]) {
-    expect(questions.filter((question) => question.classic === classic && question.level === level).length, `${classic}${level}`).toBeGreaterThanOrEqual(10);
+    expect(questions.filter((question) => question.classic === classic && question.level === level).length, `${classic}${level}`).toBeGreaterThanOrEqual(25);
   }
 });
 
