@@ -32,15 +32,15 @@ var Una = (() => {
     return [...colored, ...wilds];
   }
 
-  function follow(players, seat, direction, steps = 1) {
-    let at = seat;
-    for (let step = 0; step < steps; step += 1) {
-      const from = at;
-      do at = (at + direction + players.length) % players.length;
-      while (!players[at] && at !== from);
-    }
-    return at;
+  function order(players, first, direction) {
+    const total = players.length;
+    return players.map((_plays, step) => (((first + direction * step) % total) + total) % total).filter((seat) => players[seat]);
   }
 
-  return { COLORS, SKIP, REVERSE, DRAW_TWO, WILD, DRAW_FOUR, colorOf, faceOf, isWild, isNumber, without, countColor, pointsOf, handPoints, byColor, deck, follow };
+  function follow(players, seat, direction, steps = 1) {
+    const others = order(players, seat + direction, direction);
+    return others.length ? others[(steps - 1) % others.length] : seat;
+  }
+
+  return { COLORS, SKIP, REVERSE, DRAW_TWO, WILD, DRAW_FOUR, colorOf, faceOf, isWild, isNumber, without, countColor, pointsOf, handPoints, byColor, deck, order, follow };
 })();

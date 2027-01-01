@@ -31,14 +31,6 @@
     return el('span', { class: `un-chapa ${clase}`, style: { '--a': api.color(i) }, 'aria-hidden': 'true' }, api.foto.seats[i]?.initials || Nucleo.iniciales(api.nombre(i)));
   }
 
-  function orden(vista) {
-    const dentro = enJuego(vista);
-    const primero = vista.turn[0];
-    const lista = [primero];
-    for (let i = Una.follow(dentro, primero, vista.direction); i !== primero; i = Una.follow(dentro, i, vista.direction)) lista.push(i);
-    return lista;
-  }
-
   function norma(vista) {
     const datos = { color: C.nombreColor(vista.color), valor: C.nombreCara(vista.top) };
     return { comodin: Una.isWild(vista.top), datos };
@@ -617,10 +609,10 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
       }
 
       function pintarOrden(vista) {
-        const jugando = vista.phase !== 'summary';
+        const jugando = vista.phase !== 'summary' && vista.turn.length > 0;
         tabla.style.visibility = jugando ? '' : 'hidden';
         if (!jugando) return;
-        const lista = orden(vista);
+        const lista = Una.order(enJuego(vista), vista.turn[0], vista.direction);
         const faltan = lista.indexOf(yo);
         const visibles = lista.slice(0, 4);
         const frase = faltan === 0 ? texto('una.ahora') : faltan > 0 ? texto('una.faltan', { n: faltan }) : texto('una.sale', { nombre: corto(api.nombre(lista[0])) });

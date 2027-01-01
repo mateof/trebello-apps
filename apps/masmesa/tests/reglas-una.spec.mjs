@@ -1,6 +1,10 @@
 import { expect, test } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { runInNewContext } from 'node:vm';
 import { act, code, counts, expectNothingHidden, expectSomebodyPlaying, expectWholeDeck, firsts, outOfTurnPlay, play, randomFrom, randomPlay, RULES, set, tableOf, typed } from './mesa-una.mjs';
 
+const COMMON = readFileSync(fileURLToPath(new URL('../code/una-comun.js', import.meta.url)), 'utf8');
 const CLASSIC = { stack: false, draw: 'one', wild: true, call: 'auto', jump: false, hands: false, same: false, end: true, cards: 7, final: 'one' };
 const HOUSE = { ...CLASSIC, stack: true, draw: 'until', wild: false, hands: true };
 const ALL = { mode: 'custom', stack: true, draw: 'until', wild: true, call: 'auto', hands: true, same: true, end: false };
@@ -473,6 +477,20 @@ test.describe('the endings of una', () => {
 });
 
 test.describe('una always ends', () => {
+  test('no table, seat or direction keeps the search of who comes next going for ever', () => {
+    const answer = (call) => JSON.parse(runInNewContext(`${COMMON};JSON.stringify(${call})`, {}, { timeout: 1000 }) ?? 'null');
+    for (const seat of ['undefined', 'null', 'NaN', '-1', '9', '1']) for (const direction of ['1', '-1', '0', 'undefined']) for (const players of ['[]', '[false, false, false]', '[true, false, true]']) {
+      const going = JSON.parse(players).flatMap((plays, index) => (plays ? [index] : []));
+      const list = answer(`Una.order(${players}, ${seat}, ${direction})`);
+      expect(list.every((one) => going.includes(one)), `${seat} ${direction} ${players}`).toBe(true);
+      answer(`Una.follow(${players}, ${seat}, ${direction}, 4)`);
+    }
+    expect(answer('Una.order([true, false, true, true], 2, -1)')).toEqual([2, 0, 3]);
+    expect(answer('Una.order([true, false, true, true], 1, 1)')).toEqual([2, 3, 0]);
+    expect(answer('Una.follow([false, false, true], 2, 1, 3)')).toBe(2);
+    expect(answer('Una.follow([false, false, false], 1, 1, 3)')).toBe(1);
+  });
+
   test('the discards are shuffled back without the top card when the stock runs out', () => {
     const game = act(set([['g4a', 'g6a'], OTHER], { stock: [], discard: ['y8a', 'y9a', 'r5a'] }), 'draw');
     expect(typed(game, 'reshuffle')).toEqual([{ type: 'reshuffle', count: 2 }]);
@@ -539,6 +557,17 @@ test.describe('leaving una', () => {
     expectNothingHidden(game);
     game.leave(2);
     expect(game.result()).toMatchObject({ winners: [1], reason: 'abandon' });
+  });
+
+  test('when one person is left nobody comes next and nobody can be caught any more', () => {
+    for (const final of ['one', 'last']) {
+      const game = play(set([['r9a', 'g4a'], OTHER, THIRD], { options: { final, call: 'catch' } }), 'r9a');
+      game.leave(1);
+      expect(game.view(2).alone).toHaveLength(1);
+      game.leave(2);
+      expect(game.view(0)).toMatchObject({ turn: [], next: null, alone: [], over: { winners: [0], reason: 'abandon' } });
+      expect(game.outOfTurn()).toEqual([]);
+    }
   });
 
   test('someone else leaving does not touch the turn, and a card already drawn is forgotten with its owner', () => {

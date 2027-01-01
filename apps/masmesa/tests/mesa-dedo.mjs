@@ -52,6 +52,7 @@ export const test = base.extend({
         marco,
         sala,
         vista: (asiento = 0) => sala.mesa.view(asiento),
+        abandonar: (asiento) => banco.salas.salir(sala, sala.seats[asiento].persona),
         actuar: (asiento, accion) => banco.salas.actuar(sala, sala.seats[asiento].persona, accion),
         boton: (nombre) => marco.getByRole('button', { name: nombre }).last(),
         async poner(cambio, eventos = []) {

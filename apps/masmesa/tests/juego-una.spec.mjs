@@ -351,6 +351,30 @@ test('a spectator sees the table and no hand', async ({ abrir, context }) => {
   expect(await otra.locator('.naipe[data-carta]').evaluateAll((naipes) => naipes.map(({ dataset }) => dataset.carta))).toEqual(['r7b']);
 });
 
+for (const [gente, marchan] of [[2, [1]], [3, [2, 1]]]) {
+  for (const final of ['one', 'last']) {
+    test(`when everybody else leaves a table for ${gente} ending with ${final}, the last person sees the result, also after reloading`, async ({ abrir }) => {
+      test.setTimeout(30000);
+      const juego = await abrir('una', { asientos: gente, opciones: { ...CARRERAS, final } });
+      const { marco, page } = juego;
+      await juego.poner(reparte(['r2a', 'r3a', 'b8a'], { current: 1, alone: gente > 2 ? [sola(1)] : [] }));
+      for (const asiento of marchan) juego.abandonar(asiento);
+      const acabada = async () => {
+        await expect(marco.locator('.mz-final')).toContainText('Solo queda una persona en la mesa.');
+        await expect(marco.locator('.un-pilla,.un-sigue')).toHaveCount(0);
+        await expect(marco.locator('.un-tabla')).toBeHidden();
+      };
+      await acabada();
+      await page.frames()[1].evaluate(() => {
+        document.body.dataset.vieja = 'si';
+        location.reload();
+      });
+      await expect(marco.locator('body:not([data-vieja]) .mz-escena')).toBeVisible();
+      await acabada();
+    });
+  }
+}
+
 test('reloading in the middle of a debt paints the same table', async ({ abrir, page }) => {
   const juego = await abrir('una', { opciones: { mode: 'house' } });
   const { marco } = juego;

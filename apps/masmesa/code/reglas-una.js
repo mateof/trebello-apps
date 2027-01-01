@@ -415,6 +415,7 @@
       if (ctx.options.final === 'last') closePlaces(state, rest, 'abandon', emit);
       else {
         dropDebt(state);
+        state.alone = [];
         Mesa.finish(state, emit, rest, 'abandon', [...state.totals]);
       }
     } else if (state.current === seat) {
@@ -477,7 +478,7 @@
       debt: state.debt,
       debtKind: state.debtKind,
       claim: state.claim && { seat: state.claim.seat, color: state.claim.color, count: state.claim.count },
-      next: state.phase === 'summary' ? null : follow(state, state.current),
+      next: state.phase === 'summary' || state.over ? null : follow(state, state.current),
       stock: state.stock.length,
       turnsLeft: limitOf(state) - state.turns,
       players: state.hands.map((hand, item) => ({ count: hand.length, total: state.totals[item], place: state.place[item], active: !state.left[item] })),
