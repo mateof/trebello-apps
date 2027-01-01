@@ -70,15 +70,7 @@
     return texto('una.esperando', { nombres: new Intl.ListFormat([document.documentElement.lang || 'es', 'es']).format(visibles) });
   }
 
-  function selectorCartas() {
-    return el('fieldset', { class: 'un-estilos' }, el('legend', {}, texto('una.cartas.ayuda')), C.ESTILOS.map((estilo) => {
-      const boton = el('input', { type: 'radio', name: 'un-cartas', value: estilo, onchange: () => C.vestir(estilo) });
-      boton.checked = estilo === C.estilo();
-      return el('label', {}, boton, el('b', {}, icono('visto', { tam: 24, grosor: 3.4 }), texto(`una.cartas.${estilo}`)), el('span', { 'aria-hidden': 'true' }, C.muestra(estilo)));
-    }));
-  }
-
-  const abrirCartas = (api) => api.hoja({ titulo: texto('una.cartas'), contenido: selectorCartas() });
+  const abrirCartas = (api) => api.hoja({ titulo: texto('una.cartas'), contenido: C.selector() });
 
   function abrirReglas(api, vista) {
     const { options } = api.foto;
@@ -86,7 +78,7 @@
     api.hoja({
       titulo: texto('una.reglas.titulo'),
       contenido: el('div', { class: 'un-hoja' },
-        el('details', {}, el('summary', {}, icono('mazo', { tam: 20 }), texto('una.cartas'), icono('flecha', { tam: 18 })), selectorCartas()),
+        el('details', {}, el('summary', {}, icono('mazo', { tam: 20 }), texto('una.cartas'), icono('flecha', { tam: 18 })), C.selector()),
         el('p', {}, el('strong', {}, `${texto('una.mode')}: ${texto(`una.mode.${options.mode}`)}`)),
         aPuntos(options) ? el('div', {}, el('h3', {}, texto('una.marcador', { n: options.final })), el('ul', { class: 'un-lista' }, vista.players.map(({ total }, i) => el('li', {}, `${api.nombre(i)}: ${total}`)))) : null,
         el('ul', { class: 'un-lista' }, REGLAS.map(frase)),
@@ -192,6 +184,7 @@
 .un-estilos b svg{display:none;position:absolute;left:-5px;top:-5px;padding:4px;border-radius:50%;color:#fff;background:#15757a}.un-estilos label:has(input:checked) b svg{display:block}
 .un-estilos span{display:flex;gap:5px}
 .un-estilos img{width:42px;aspect-ratio:200/308;border-radius:4px;display:block}
+.gu-relato .un-estilos img{width:34px}
 @media (min-width:480px){.un-estilos img{width:56px}}
 .mz-grupo:has(input[value=classic]:checked) .un-r:not([data-m=classic]),.mz-grupo:has(input[value=house]:checked) .un-r:not([data-m=house]),.mz-grupo:has(input[value=custom]:checked) .un-r:not([data-m=custom]){display:none}
 .mz-marcas .un-sigue{background:#ffd668;color:#2b1a05}

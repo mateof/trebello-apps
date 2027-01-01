@@ -349,6 +349,29 @@ test('the card design changes at once, keeps the lifted card and the open panel,
   await expect.poll(fuentes).toEqual(antes);
 });
 
+test('the card design can be chosen in the waiting room, from the rules, and the table opens with it', async ({ abrir, page }) => {
+  const juego = await abrir('una');
+  const { marco } = juego;
+  const fuente = () => marco.locator('.un-mazo .naipe img').first().getAttribute('src');
+  const mezcla = await fuente();
+  await page.goto(page.url().replace('fase=partida', 'fase=espera'));
+  await marco.locator('.mz-espera').waitFor();
+  await marco.locator('.mz-barra button').first().click();
+  await juego.boton('Cómo se juega').click();
+  await marco.getByRole('tab').last().click();
+  const seccion = marco.locator('.gu-seccion', { hasText: 'Dibujo de las cartas' });
+  await seccion.locator('summary').click();
+  await expect(seccion.locator('input')).toHaveCount(5);
+  await expect(seccion.locator('input').first()).toBeChecked();
+  await seccion.locator('label', { hasText: 'Ornamental' }).click();
+  await page.keyboard.press('Escape');
+  await marco.getByRole('button', { name: 'Completar con máquinas' }).click();
+  await marco.getByRole('button', { name: 'Empezar', exact: true }).click();
+  await marco.locator('.un-mazo .naipe img').first().waitFor();
+  expect(await fuente()).not.toBe(mezcla);
+  await expect.poll(() => page.frames()[1].evaluate(() => trebello.prefs.get('una.cartas'))).toBe('ornamental');
+});
+
 test('whoever cannot save preferences still chooses a design for the visit', async ({ abrir }) => {
   const juego = await abrir('una', { prefs: 'no', invitado: 'todos' });
   const { marco } = juego;
@@ -667,6 +690,27 @@ test('a Trebello that lets nobody act out of turn offers neither and says it has
     await expect(marco.locator('.mz-fila', { hasText: 'Colarse' })).toHaveCount(0);
   }
 });
+
+for (const [idioma, aviso, ofertas] of [
+  ['es', 'Para poder pillar y colarse hay que actualizar Trebello.', /Si te pillan|Colarse con una idéntica/i],
+  ['gl', 'Para poder pillar e coarse hai que actualizar Trebello.', /Se te pillan|Coarse cunha idéntica/i],
+  ['en', 'Update Trebello to be able to catch and jump in.', /If (you are )?caught|Jumping in with an identical/i],
+]) {
+  for (const sinturno of ['no', 'si']) {
+    test(`the guide in ${idioma} offers to catch and to jump in only where Trebello can: ${sinturno}`, async ({ abrir, page }) => {
+      const { marco } = await abrir('una', { idioma, sinturno });
+      await page.goto(page.url().replace('fase=partida', 'fase=espera'));
+      await marco.locator('.mz-ayuda button').first().click();
+      const guia = marco.locator('.mz-guia');
+      await guia.getByRole('tab').last().click();
+      await guia.locator('.gu-seccion summary').nth(4).click();
+      const puede = sinturno === 'si';
+      await expect(guia.getByText(aviso)).toHaveCount(puede ? 0 : 1);
+      const dicho = await guia.evaluate((nodo) => nodo.textContent);
+      expect(ofertas.test(dicho)).toBe(puede);
+    });
+  }
+}
 
 test('only the identical card lights up, in silence, and two quick taps jump in once', async ({ abrir }) => {
   const juego = await abrir('una', { asientos: 4, opciones: CARRERAS });

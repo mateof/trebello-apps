@@ -86,6 +86,8 @@
   }
 
   const valores = () => Guia.cartas([['w1', 50], ['f1', 50], ['rsa', 20], ['gva', 20], ['yda', 20], ['b7a', 7]].map(([id, valor]) => ({ dibujo: CartasUna.carta(id, { clave: false }), valor })));
+  const sinActualizar = () => Boolean(globalThis.trebello) && !globalThis.trebello.sdk?.has?.('rooms.outOfTurn');
+  const aviso = () => (sinActualizar() ? Nucleo.el('p', { class: 'mz-aviso' }, Nucleo.icono('ojo', { tam: 16 }), Nucleo.texto('una.call.sin')) : null);
   const siNo = (id, inicial) => ({ id, inicial, valores: [true, false] });
 
   Guia.registrar('una', {
@@ -98,14 +100,14 @@
       { id: 'una', escena: una, si: ({ call }) => call !== 'off' },
       { id: 'manos', escena: manos, si: ({ hands }) => hands },
     ],
-    secciones: [{ id: 'objetivo' }, { id: 'preparacion' }, { id: 'turno' }, { id: 'especiales' }, { id: 'carreras' }, { id: 'puntuacion', piezas: { valores } }, { id: 'final' }, { id: 'consejos' }],
+    secciones: [{ id: 'objetivo' }, { id: 'preparacion' }, { id: 'turno' }, { id: 'especiales' }, { id: 'carreras', piezas: { aviso } }, { id: 'puntuacion', piezas: { valores } }, { id: 'final' }, { id: 'consejos' }, { id: 'cartas', icono: 'mazo', piezas: { selector: () => CartasUna.selector() } }],
     mesa: [
       { id: 'mode', inicial: 'classic', valores: ['classic', 'house', 'custom'] },
       { id: 'draw', inicial: 'one', valores: ['one', 'until'] },
       siNo('stack', false),
       siNo('wild', true),
-      { id: 'call', inicial: 'auto', valores: ['auto', 'catch', 'off'] },
-      siNo('jump', false),
+      { id: 'call', inicial: 'auto', valores: sinActualizar() ? ['auto', 'off'] : ['auto', 'catch', 'off'] },
+      { ...siNo('jump', false), si: () => !sinActualizar() },
       siNo('hands', false),
       siNo('same', false),
       siNo('end', true),

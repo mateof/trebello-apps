@@ -43,7 +43,17 @@ const CartasUna = (() => {
   }
 
   const muestra = (cual) => MUESTRA.map((carta) => Nucleo.el('img', { alt: '', draggable: 'false', src: `data:image/svg+xml,${encodeURIComponent(Naipes.limpiar(carta ? caraDe(cual, carta) : dorsoDe(cual)))}` }));
+
+  function selector() {
+    const { el, icono } = Nucleo;
+    return el('fieldset', { class: 'un-estilos' }, el('legend', {}, texto('una.cartas.ayuda')), ESTILOS.map((cual) => {
+      const boton = el('input', { type: 'radio', name: 'un-cartas', value: cual, onchange: () => vestir(cual) });
+      boton.checked = cual === estilo;
+      return el('label', {}, boton, el('b', {}, icono('visto', { tam: 24, grosor: 3.4 }), texto(`una.cartas.${cual}`)), el('span', { 'aria-hidden': 'true' }, muestra(cual)));
+    }));
+  }
+
   const simbolo = (color, tam) => Nucleo.dibujo(`<svg viewBox="-54 -54 108 108" width="${Number(tam)}" height="${Number(tam)}" aria-hidden="true">${figura(color, 0, 0, 1)}</svg>`);
 
-  return { ...naipes, ESTILOS, TONOS, estilo: () => estilo, vestir, recordar, muestra, simbolo, nombre, nombreColor, nombreCara, pieza: { figura, carta: (carta) => EstilosUna.mezcla.anverso(leer(carta)) } };
+  return { ...naipes, TONOS, recordar, selector, simbolo, nombre, nombreColor, nombreCara, pieza: { figura, carta: (carta) => EstilosUna.mezcla.anverso(leer(carta)) } };
 })();
