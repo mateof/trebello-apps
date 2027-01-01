@@ -1084,7 +1084,7 @@ Cantos minutos dura un partido de fútbol, sen desconto nin prórroga?
 How many minutes does a football match last, without any added time?
 
 dep 1
-¿En qué ciudad se celebraban los Juegos Olímpicos de la Antigüedad?|En Olimpia|En Atenas|En Esparta|En Delfos
+¿En qué lugar se celebraban los Juegos Olímpicos de la Antigüedad?|En Olimpia|En Atenas|En Esparta|En Delfos
 En que lugar se celebraban os Xogos Olímpicos da Antigüidade?|En Olimpia|En Atenas|En Esparta|En Delfos
 Where were the ancient Olympic Games held?|Olympia|Athens|Sparta|Delphi
 

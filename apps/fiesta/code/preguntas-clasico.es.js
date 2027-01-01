@@ -217,7 +217,7 @@ dep0|b~se pone en las manos un portero de fútbol|Guantes|Manguitos|Pulseras|Ani
 |b~hay que cruzar para terminar una carrera|La meta|La salida|La red|La grada
 |m~canastas hay en una pista durante un partido de baloncesto|2|1|4|6
 dep1|k~minutos dura un partido de fútbol, sin descuento ni prórroga|90|60|80|~v
-|d~ciudad se celebraban los Juegos Olímpicos de la Antigüedad|En Olimpia|~fs|~ft|En Delfos
+|d~lugar se celebraban los Juegos Olímpicos de la Antigüedad|En Olimpia|~fs|~ft|En Delfos
 |h~equipo es el estadio Bernabéu|Del Real Madrid|Del Atlético de Madrid|Del Getafe|Del Rayo Vallecano
 |k~bolos se colocan al final de la pista en el «bowling»|10|9|12|8
 |d~deporte se consigue un «home run»|En béisbol|~g6|En golf|~g5
