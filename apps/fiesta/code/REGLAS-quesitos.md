@@ -101,7 +101,7 @@ Si se va quien juega, pasa el turno. Si se va un rival durante la votación, su 
 ## Rival
 
 - **Camino:** calcula desde cada casilla los turnos que espera perder hasta un quesito que le falte o, con los seis, hasta el centro, y va por donde menos pierde. El fácil mueve al azar la mitad de las veces y el normal, el 15 %.
-- **Respuestas:** las del trivial rápido, con el mismo saber por nivel. Tarda como si tuviera 15 s como mucho.
+- **Respuestas:** las del trivial rápido, con el mismo saber por nivel. Contesta entre 2,5 y 4,5 s después de que arranque el reloj, sea cual sea el tiempo de la mesa: con los 2,5 s de antes da para leerla.
 - **Centro:** elige su categoría favorita, que cambia con la silla.
 - **Votación:** la categoría que más ha fallado quien juega. El fácil vota al azar.
 - `hard` es siempre 0.

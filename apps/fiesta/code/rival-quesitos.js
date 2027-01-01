@@ -6,7 +6,8 @@
   const HITS = 0.65;
   const PASSES = 30;
   const DIE = [1, 2, 3, 4, 5, 6];
-  const LONGEST_READ_MS = 15000;
+  const READ_MS = 2500;
+  const DOUBT_MS = 2000;
   const CATEGORIES = [...ORDEN];
   const squares = Array.from({ length: CASILLAS }, (_, square) => square);
   const least = (list, costOf) => Math.min(...list.map(costOf));
@@ -52,7 +53,10 @@
     move: (view, seat, ctx) => ({ type: 'move', to: move(view, seat, ctx) }),
     pick: (_view, seat) => ({ type: 'pick', category: favourite(seat) }),
     vote: (view, _seat, ctx) => ({ type: 'vote', category: hardest(view, ctx) }),
-    question: (view, seat, ctx) => ({ type: 'answer', n: view.n, ...answer(view.question, Math.min(LONGEST_READ_MS, view.until - view.from), seat, ctx) }),
+    question(view, seat, ctx) {
+      const { pick, ms } = answer(view.question, DOUBT_MS, seat, ctx);
+      return { type: 'answer', n: view.n, pick, ms: READ_MS + ms };
+    },
     reveal: () => ({ type: 'next' }),
   };
 

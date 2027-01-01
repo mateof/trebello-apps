@@ -86,16 +86,17 @@ test('in the centre each seat picks its own favourite category', () => {
   expect(new Set(picked).size).toBeGreaterThan(2);
 });
 
-test('takes the time of a person to answer, and not more because the table gives more', () => {
-  const timeOf = (seconds, seed) => {
+test('leaves at least five seconds to read its question and never makes the table wait more than seven', () => {
+  const LEAD_MS = 2500;
+  const timeOf = (level, seconds, seed) => {
     const { id, category, text, answers } = Trivial.questions()[seed * 7];
     const from = 1000;
-    return table({ seed, options: { seconds }, phase: 'question', from, until: from + seconds * 1000, question: { id, category, text, options: [...answers], correct: 0, stake: 'none', family: false } }).ask('easy').action.ms;
+    return LEAD_MS + table({ seed, options: { seconds }, phase: 'question', from, until: from + seconds * 1000, question: { id, category, text, options: [...answers], correct: 0, stake: 'none', family: false } }).ask(level).action.ms;
   };
-  for (const seconds of [10, 45]) {
-    const times = Array.from({ length: 60 }, (_, seed) => timeOf(seconds, seed));
-    expect(Math.min(...times)).toBeGreaterThan(2000);
-    expect(Math.max(...times)).toBeLessThan(Math.min(seconds, 15) * 1000);
+  for (const level of ['easy', 'normal', 'hard']) for (const seconds of [10, 45]) {
+    const times = Array.from({ length: 60 }, (_, seed) => timeOf(level, seconds, seed));
+    expect(Math.min(...times)).toBeGreaterThanOrEqual(5000);
+    expect(Math.max(...times)).toBeLessThanOrEqual(7000);
   }
 });
 
