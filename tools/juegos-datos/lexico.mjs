@@ -3,6 +3,7 @@ import { dirname, join } from 'node:path';
 import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
 import { empaquetar } from './lexico-formato.mjs';
+import { repartir } from './lexico-reparto.mjs';
 import { ABREVIATURAS, DE_DOS, OFENSIVAS, SIN_VOCAL } from './lexico-filtros.mjs';
 
 const AQUI = dirname(fileURLToPath(import.meta.url));
@@ -162,7 +163,7 @@ for (const idioma of pedidos.length ? pedidos : ['es', 'gl', 'en']) {
   const { grupos, palabras } = agrupar(await FUENTES[idioma](), idioma);
   const letras = repartirFichas(new Set([...palabras[0], ...palabras[1]]));
   grupos.forEach((grupo, i) => {
-    const texto = empaquetar(grupo);
+    const texto = empaquetar(repartir(grupo));
     const cabecera = i === 0 ? `var LexicoFichas = ${JSON.stringify(letras)};\n` : '';
     writeFileSync(join(SALIDA, `lexico-${['comun', 'resto'][i]}.${idioma}.js`), `var LexicoAviso${['', 'Resto'][i]} = ${JSON.stringify(i === 1 && idioma === 'en' ? readFileSync(join(SALIDA, '..', 'licencias', 'SCOWL.txt'), 'utf8') : AVISO[idioma])};\n${cabecera}var Lexico${['Comun', 'Resto'][i]} = \`${texto}\`;\n`);
     console.log(idioma, i, 'formas', palabras[i].size, 'familias', grupo.length, 'bytes', Buffer.byteLength(texto));

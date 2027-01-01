@@ -79,7 +79,7 @@ var Cruzadas = (() => {
 
   function unfold(packed) {
     let previous = '';
-    return packed.match(/-|\d[a-zñ]*|[a-zñ]+/g).map((piece) => {
+    return (packed.match(/-|\d[a-zñ]*|[a-zñ]+/g) ?? []).map((piece) => {
       const shared = piece.charCodeAt(0) < 58 && piece !== '-' ? Number(piece[0]) : 0;
       previous = piece === '-' ? '' : previous.slice(0, shared) + (shared ? piece.slice(1) : piece);
       return previous;
@@ -88,7 +88,7 @@ var Cruzadas = (() => {
 
   function families(source) {
     const [shared, single] = source.split('\n==\n');
-    const lines = single.trim().split('\n').map((line) => line.split('='));
+    const lines = single.split('\n').filter(Boolean).map((line) => line.split('='));
     const stems = unfold(lines.map(([stem]) => stem).join(' '));
     return [
       ...shared.split('\n=').slice(1).map((block) => {

@@ -24,6 +24,8 @@ function juntar(trozos, ancho = Infinity) {
   return lineas.join('\n');
 }
 
+export const medir = (trozos) => trozos.reduce((total, trozo) => total + trozo.length + (empiezaPorLetra(trozo) ? 1 : 0), 0);
+
 export function empaquetar(familias) {
   const grupos = new Map();
   for (const { raiz, finales } of familias) {
