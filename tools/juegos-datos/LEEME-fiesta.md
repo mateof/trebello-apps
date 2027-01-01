@@ -20,10 +20,26 @@ El largo de las palabras raras (`LARGO.rara`) está ajustado para que cada idiom
 
 ## Preguntas
 
-`node tools/juegos-datos/preguntas.mjs` escribe `apps/fiesta/code/preguntas.*.js` y `preguntas-otdb.*.js` a partir de tres ficheros revisados a mano. No necesita red ni descargas, y falla si una pregunta está repetida, incompleta o tiene respuestas iguales.
+`node tools/juegos-datos/preguntas.mjs` escribe `apps/fiesta/code/preguntas.*.js`, `preguntas-otdb.*.js` y `preguntas-clasico.*.js` a partir de cuatro ficheros revisados a mano. No necesita red ni descargas, y falla si una pregunta está repetida, incompleta tiene respuestas iguales o lleva una cabecera que no vale.
 
 - `fichas-wikidata.tsv`: datos de Wikidata, con su tema y su nivel.
 - `preguntas-opentdb.txt`: preguntas de Open Trivia DB traducidas, de PIXELTAIL GAMES LLC y sus colaboradores, con licencia CC BY-SA 4.0. El fichero lo dice en su cabecera; las líneas que empiezan por `#` no son preguntas.
 - `preguntas-propias.txt`: preguntas propias. En gallego y en inglés, si faltan las respuestas, son las del castellano.
+- `preguntas-clasico.txt`: preguntas propias de historia, entretenimiento y deportes, con el mismo formato. Van en su propio módulo, detrás de los otros dos.
+
+Cada pregunta empieza por una cabecera con la categoría, el nivel (de 0, peques, a 3, difícil) y, si hace falta, la categoría del trivial clásico: `cas 1 g`. En los módulos va junta: `cas1g`.
+
+| Letra | Categoría clásica | Sin letra, es la de |
+| --- | --- | --- |
+| `g` | Geografía | `geo` |
+| `h` | Historia | `his` |
+| `c` | Ciencia y naturaleza | `cie`, `nat` |
+| `a` | Arte y literatura | `art` |
+| `e` | Entretenimiento | `cin` |
+| `d` | Deportes | `dep` |
+
+`cas` y `dia` llevan siempre la letra, y `art` lleva `e` si trata de música popular o de un espectáculo. Las demás no la llevan. En las fichas de Wikidata, la letra va en el tema, en `preguntas.mjs`.
+
+El número de una pregunta es su posición contando los tres módulos seguidos, y cada dispositivo guarda con él las que ya ha visto. Por eso las nuevas van siempre al final de `preguntas-clasico.txt`, y las que ya están no se mueven ni se quitan.
 
 Para buscar datos nuevos, `wikidata.mjs descargas` consulta los temas de `temas.mjs` y `opentdb.mjs descargas` baja las preguntas de Open Trivia DB. Los dos dejan candidatas en la carpeta; hay que revisarlas y añadirlas a mano. Las consultas van con pausas para no cargar los servicios.
