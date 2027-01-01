@@ -89,6 +89,7 @@
       "include": [
         "nucleo",
         "efectos",
+        "naipes",
         "mesa-estilos",
         "guia",
         "maquinas",
@@ -107,6 +108,11 @@
         "juego-hex",
         "go-comun",
         "juego-go",
+        "una-comun",
+        "una-piezas",
+        "una-estilos",
+        "cartas-una",
+        "juego-una",
         "guia-numeros",
         "guia-generala",
         "guia-diezmil",
@@ -114,7 +120,8 @@
         "guia-chinas",
         "guia-gomoku",
         "guia-hex",
-        "guia-go"
+        "guia-go",
+        "guia-una"
       ]
     },
     {
@@ -489,6 +496,11 @@
       "file": "shared:juegos/efectos.js"
     },
     {
+      "id": "naipes",
+      "name": "naipes",
+      "file": "shared:juegos/naipes.js"
+    },
+    {
       "id": "mesa-estilos",
       "name": "mesa-estilos",
       "file": "shared:juegos/mesa-estilos.js"
@@ -713,6 +725,31 @@
       "id": "una-comun",
       "name": "una-comun",
       "file": "code/una-comun.js"
+    },
+    {
+      "id": "una-piezas",
+      "name": "una-piezas",
+      "file": "code/una-piezas.js"
+    },
+    {
+      "id": "una-estilos",
+      "name": "una-estilos",
+      "file": "code/una-estilos.js"
+    },
+    {
+      "id": "cartas-una",
+      "name": "cartas-una",
+      "file": "code/cartas-una.js"
+    },
+    {
+      "id": "juego-una",
+      "name": "juego-una",
+      "file": "code/juego-una.js"
+    },
+    {
+      "id": "guia-una",
+      "name": "guia-una",
+      "file": "code/guia-una.js"
     },
     {
       "id": "reglas-una",

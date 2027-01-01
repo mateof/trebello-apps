@@ -2,6 +2,16 @@
   "shots": [
     "jugar",
     {
+      "name": "una",
+      "room": {
+        "game": "una",
+        "seats": 8,
+        "seed": 5,
+        "rivals": "normal",
+        "moves": 24
+      }
+    },
+    {
       "name": "numeros",
       "room": {
         "game": "numeros",
@@ -51,8 +61,7 @@
       "name": "clasificacion",
       "view": "jugar",
       "tab": 3
-    },
-    "resultados"
+    }
   ],
   "records": [
     {
@@ -414,6 +423,70 @@
           "$hours": -122.5
         },
         "sala": "partida-1"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "una",
+        "persona": "participant:iago",
+        "nombre": "Iago Souto",
+        "ganada": true,
+        "empate": false,
+        "puntos": 0,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -30
+        },
+        "sala": "partida-una"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "una",
+        "persona": "participant:lucia",
+        "nombre": "Lucía Ferreiro",
+        "ganada": false,
+        "empate": false,
+        "puntos": 0,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -30
+        },
+        "sala": "partida-una"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "una",
+        "persona": "owner",
+        "nombre": "Sabela Rey",
+        "ganada": false,
+        "empate": false,
+        "puntos": 0,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -30
+        },
+        "sala": "partida-una"
+      }
+    },
+    {
+      "collection": "resultados",
+      "data": {
+        "juego": "una",
+        "persona": "participant:martin",
+        "nombre": "Martín Osorio",
+        "ganada": false,
+        "empate": false,
+        "puntos": 0,
+        "jugadores": 4,
+        "fecha": {
+          "$hours": -30
+        },
+        "sala": "partida-una"
       }
     }
   ]
