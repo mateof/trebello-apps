@@ -162,7 +162,7 @@ var QuesitosDibujos = (() => {
       { id: 'seconds', tipo: 'eleccion', etiqueta: T['trivial.o.tiempo'], valores: [10, 20, 30, 45].map((valor) => ({ valor, etiqueta: Nucleo.texto('trivial.segundos', { n: valor }) })), inicial: 30 },
       { id: 'family', tipo: 'interruptor', etiqueta: T['trivial.o.familia'], ayuda: T['trivial.o.familia.ayuda'], inicial: false },
     ],
-    motivos: { won: ({ view }) => T[view.over.winners.includes(view.me) ? 'quesitos.fin.final.tu' : 'quesitos.fin.final'], abandon: T['m.motivo.abandono'] },
+    motivos: { won: ({ view }) => T[view?.over.winners.includes(view.me) ? 'quesitos.fin.final.tu' : 'quesitos.fin.final'], abandon: T['m.motivo.abandono'] },
     errores: { bad_move: T['quesitos.error.destino'], too_late: T['trivial.error.too_late'] },
     reloj: () => true,
     estado(foto, api) {
@@ -248,20 +248,23 @@ var QuesitosDibujos = (() => {
       ordenes = lista;
       const bajo = window.innerHeight <= 480 && window.innerWidth >= 560;
       api.acciones(bajo ? [] : lista);
+      const firma = JSON.stringify([bajo, capa.hidden, lista]);
+      if (mando.dataset.firma === firma) return;
+      mando.dataset.firma = firma;
       (capa.hidden ? bandeja : tarjeta).append(mando);
-      mando.replaceChildren(...(bajo ? lista.map((orden) => el('button', { type: 'button', class: 'mz-boton mz-oro', disabled: orden.inactiva, data: { accion: orden.id }, onclick: orden.alPulsar }, orden.etiqueta)) : []));
+      mando.replaceChildren(...(bajo ? lista.map((orden, i) => el('button', { type: 'button', class: 'mz-boton mz-oro', disabled: orden.inactiva, data: { accion: orden.id }, onclick: () => ordenes[i].alPulsar() }, orden.etiqueta)) : []));
     }
 
     const enJuego = (nodo) => raiz.contains(nodo) || Boolean(nodo?.dataset.accion);
     const guardarFoco = () => (conFoco ||= enJuego(document.activeElement));
 
-    function enfocar() {
+    function enfocar(preferida) {
       const activo = document.activeElement;
       if (activo !== document.body && enJuego(activo) && !activo.disabled && activo.checkVisibility() && !activo.closest('[inert]')) {
         conFoco = false;
         return;
       }
-      const nodo = tablero_.querySelector('.qs-destino[tabindex="0"]') ?? [...opciones.children].find((boton) => !boton.disabled && !capa.hidden) ?? document.querySelector('[data-accion]:enabled');
+      const nodo = tablero_.querySelector('.qs-destino[tabindex="0"]') ?? [preferida, ...opciones.children].find((boton) => boton?.disabled === false && !capa.hidden) ?? document.querySelector('[data-accion]:enabled');
       if (!conFoco || !nodo || !vista.legal || (document.activeElement !== document.body && !enJuego(document.activeElement))) return;
       conFoco = false;
       nodo.focus({ preventScroll: true });
@@ -365,12 +368,12 @@ var QuesitosDibujos = (() => {
       for (const nodo of tablero_.querySelectorAll('[data-va]')) nodo.removeAttribute('data-va');
     }
 
-    const claveDestinos = () => (vista.phase === 'move' ? JSON.stringify([vista.current, vista.players[vista.current].at, vista.targets, vista.until, Boolean(vista.legal)]) : null);
-    const siguenDestinos = () => pintados !== null && pintados === claveDestinos();
+    const claveTurno = () => vista && JSON.stringify([vista.phase, vista.current, vista.players[vista.current]?.at, vista.targets, vista.until, Boolean(vista.legal)]);
+    const siguenDestinos = () => pintados !== null && pintados === claveTurno();
 
     function pintarDestinos() {
       if (siguenDestinos()) return;
-      pintados = claveDestinos();
+      pintados = claveTurno();
       tablero_.setAttribute('data-elige', '');
       tablero_.toggleAttribute('data-pegados', vista.targets.some((i) => QuesitosTablero.vecinos(vista.players[vista.current].at).includes(i)));
       tablero_.append(...vista.targets.map((i) => {
@@ -482,6 +485,7 @@ var QuesitosDibujos = (() => {
       if ((await enviar({ type: 'answer', pick: i, n: vista.n })) || pintada !== esta) return;
       esta.pick = null;
       pintarRespuestas();
+      enfocar(botones[i]);
     }
 
     function crearCategorias() {
@@ -646,6 +650,7 @@ var QuesitosDibujos = (() => {
       async pintar(foto, eventos, { salto }) {
         if (!foto.view) return;
         const primera = !vista;
+        const turno = claveTurno();
         vista = foto.view;
         ocupado = true;
         guardarFoco();
@@ -654,7 +659,7 @@ var QuesitosDibujos = (() => {
         dado.disabled = true;
         if (primera) montarPiezas();
         if (!primera && !salto) {
-          if (!vista.reveal && !siguen) mandar([]);
+          if (!vista.reveal && !siguen && turno !== claveTurno()) mandar([]);
           for (const evento of eventos) await animaciones[evento.type]?.(evento);
         }
         if (vista !== foto.view) return;

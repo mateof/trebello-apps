@@ -327,6 +327,14 @@ test('classic: the others read that the winner got the final question right', as
   await expect(frame.locator('.mz-final-motivo').first()).toHaveText('Acertó la pregunta final.');
 });
 
+test('classic: the end is told in the third person when the table brings no view', async ({ open }) => {
+  const { frame, put, banco } = await open('quesitos', { asientos: 3 });
+  const photo = banco.salas.foto.bind(banco.salas);
+  banco.salas.foto = (...args) => ({ ...photo(...args), view: null });
+  put(ended(0, 'won'));
+  await expect(frame.locator('.mz-final-motivo').first()).toHaveText('Acertó la pregunta final.');
+});
+
 test('classic: when the other of two leaves, the one who stays wins without having got any final question', async ({ open }) => {
   const { frame, put, room, banco } = await open('quesitos', { asientos: 2 });
   put(answered(0));
@@ -360,21 +368,24 @@ test('classic: another vote moves neither the focus nor the button that is being
   await expect.poll(() => room.mesa.state.votes[0]).toBe('c');
 });
 
+const comesToWatch = async (who, { frame, room, banco }) => {
+  await frame.locator('.qs').evaluate((board) => {
+    window.repainted = new Promise((resolve) => new MutationObserver(resolve).observe(board.querySelector('.qs-ficha'), { childList: true }));
+  });
+  banco.salas.unirse(who, { id: room.id }, { spectate: true });
+  return frame.locator('.qs').evaluate(() => window.repainted.then(() => true));
+};
+
 test('classic: someone who comes to watch takes away neither the focused target nor the one half chosen', async ({ open }) => {
-  const { page, frame, put, room, banco, button } = await open('quesitos', { asientos: 3 });
+  const table = await open('quesitos', { asientos: 3 });
+  const { page, frame, put, room, button } = table;
   put(moving(0, 6));
   const last = frame.locator('button.qs-destino').last();
   await expect(last).toBeVisible();
   await last.focus();
   const cell = await last.getAttribute('data-destino');
   const notices = [];
-  const arrives = async (who) => {
-    await frame.locator('.qs').evaluate((board) => {
-      window.repainted = new Promise((resolve) => new MutationObserver(resolve).observe(board.querySelector('.qs-ficha'), { childList: true }));
-    });
-    banco.salas.unirse(who, { id: room.id }, { spectate: true });
-    notices.push(await frame.locator('.qs').evaluate(() => window.repainted.then(() => true)));
-  };
+  const arrives = async (who) => notices.push(await comesToWatch(who, table));
   await arrives('p7');
   await expect(target(frame, cell)).toBeFocused();
   const [[ax, ay], [bx, by]] = [await centreOf(target(frame, 26)), await centreOf(target(frame, 60))];
@@ -386,6 +397,58 @@ test('classic: someone who comes to watch takes away neither the focused target 
   await button(/^Ir a /).tap();
   await expect.poll(() => room.mesa.state.phase).not.toBe('move');
   expect(notices).toEqual([true, true]);
+});
+
+test('classic: the same targets change with the turn and a new deadline forgets the one half chosen', async ({ open }) => {
+  const { page, frame, put, button } = await open('quesitos', { asientos: 3 });
+  const until = Date.now() + 60000;
+  const turn = (current, deadline = until) => (state) => {
+    moving(0, 6, { current, until: deadline })(state);
+  };
+  put(turn(0));
+  await expect(frame.locator('button.qs-destino')).toHaveCount(12);
+  const [[ax, ay], [bx, by]] = [await centreOf(target(frame, 26)), await centreOf(target(frame, 60))];
+  await page.touchscreen.tap((ax + bx) / 2 + 2, (ay + by) / 2);
+  await expect(button(/^Ir a /)).toBeVisible();
+  put(turn(0, until + 1000));
+  await expect(frame.locator('[data-elegido],[data-accion=ir]')).toHaveCount(0);
+  await expect(frame.locator('button.qs-destino')).toHaveCount(12);
+  put(turn(1, until + 1000));
+  await expect(frame.locator('i.qs-destino')).toHaveCount(12);
+  await expect(frame.locator('button.qs-destino')).toHaveCount(0);
+  put(turn(0, until + 1000));
+  await expect(frame.locator('button.qs-destino')).toHaveCount(12);
+  await expect(frame.locator('i.qs-destino')).toHaveCount(0);
+});
+
+for (const size of [[1280, 800], [844, 390]]) for (const [label, state] of [['Tirar', phase('roll')], ['Tirar otra vez', answered(1)], ['Seguir', answered(0)]]) test(`classic: someone who comes to watch does not spoil a press on «${label}» at ${size.join('x')}`, async ({ open }) => {
+  const table = await open('quesitos', { size, asientos: 3 });
+  const { page, frame, put, room } = table;
+  put(state);
+  const order = frame.locator('[data-accion]:visible').filter({ hasText: new RegExp(`^${label}$`) });
+  await expect(order).toBeEnabled();
+  await page.waitForTimeout(600);
+  await page.mouse.move(...(await centreOf(order)));
+  await page.mouse.down();
+  expect(await comesToWatch('p7', table)).toBe(true);
+  const before = room.mesa.state.phase;
+  await page.mouse.up();
+  await expect.poll(() => room.mesa.state.phase).not.toBe(before);
+});
+
+test('classic: a refused answer gives the focus back to its option and the next Enter gets there', async ({ open }) => {
+  const { page, frame, put, room, banco } = await open('quesitos', { size: [1280, 800], asientos: 3 });
+  put(asking());
+  await expect(option(frame, 2)).toBeEnabled();
+  await option(frame, 2).focus();
+  banco.averia = 'network_error';
+  await page.keyboard.press('Enter');
+  await expect.poll(() => banco.averia).toBeNull();
+  await expect(option(frame, 2)).toBeEnabled();
+  await expect(option(frame, 2)).toBeFocused();
+  expect(room.mesa.state.phase).toBe('question');
+  await page.keyboard.press('Enter');
+  await expect.poll(() => room.mesa.state.reveal?.pick).toBe(2);
 });
 
 test('classic: while a category is chosen or voted nobody is said to be answering, and a vote stands out', async ({ open }) => {
