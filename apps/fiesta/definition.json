@@ -163,6 +163,8 @@
         "grupo",
         "trazos",
         "juego-trivial",
+        "tablero-quesitos",
+        "juego-quesitos",
         "juego-dibujar",
         "lexico-comun",
         "lexico-resto",
@@ -171,6 +173,7 @@
         "juego-impostor",
         "juego-claves",
         "guia-trivial",
+        "guia-quesitos",
         "guia-dibujar",
         "guia-cruzadas",
         "guia-impostor",
@@ -497,9 +500,19 @@
       "file": "code/juego-trivial.js"
     },
     {
+      "id": "juego-quesitos",
+      "name": "juego-quesitos",
+      "file": "code/juego-quesitos.js"
+    },
+    {
       "id": "guia-trivial",
       "name": "guia-trivial",
       "file": "code/guia-trivial.js"
+    },
+    {
+      "id": "guia-quesitos",
+      "name": "guia-quesitos",
+      "file": "code/guia-quesitos.js"
     },
     {
       "id": "reglas-trivial",

@@ -27,7 +27,7 @@ var TrivialDibujos = (() => {
 .tv [hidden]{display:none!important}
 .tv-juego{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px}
 .tv-cinta{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;min-height:46px}
-.tv-tema{display:inline-flex;align-items:center;gap:7px;min-width:0;max-width:200px;padding:5px 13px 5px 7px;border-radius:99px;background:var(--tv-c);color:#fff;font:800 .86rem/1.1 var(--display);box-shadow:0 0 0 2px rgb(255 255 255/.85),0 4px 9px rgb(0 0 0/.25)}
+.tv-tema{display:inline-flex;align-items:center;gap:7px;min-width:0;max-width:200px;padding:5px 13px 5px 7px;border-radius:99px;background:var(--tv-c);color:var(--tv-t,#fff);font:800 .86rem/1.1 var(--display);box-shadow:0 0 0 2px rgb(255 255 255/.85),0 4px 9px rgb(0 0 0/.25)}
 .tv-tema svg{width:27px;height:27px;flex:none}
 .tv-cuenta{display:grid;grid-template-columns:repeat(var(--fila),var(--bola));place-content:center;gap:4px 3px;--bola:8px}
 .tv-cuenta[data-larga]{--bola:6px}
@@ -171,7 +171,7 @@ var TrivialDibujos = (() => {
   async function leerVistas(total) {
     try {
       const guardadas = await trebello.prefs.get(VISTAS);
-      if (guardadas?.total === total && typeof guardadas.bits === 'string') return guardadas.bits;
+      if (guardadas?.total <= total && typeof guardadas.bits === 'string') return guardadas.bits;
     } catch (error) {
       console.warn(error);
     }
@@ -202,18 +202,78 @@ var TrivialDibujos = (() => {
     }
   }
 
+  function crearMemoria() {
+    let vistas = null;
+    const leer = (total) => (vistas ??= leerVistas(total));
+    return {
+      leer,
+      recordar(id, total) {
+        vistas = leer(total).then((bits) => marcarVista(bits, id, total));
+        vistas.then((bits) => trebello.prefs.set(VISTAS, { total, bits })).catch((error) => console.warn(error));
+      },
+    };
+  }
+
+  function crearReloj(api) {
+    const aro = api.dibujo('<svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="19.5"/><circle cx="23" cy="23" r="19.5" pathLength="100"/></svg>');
+    const cifra = api.el('span');
+    const nodo = api.el('div', { class: 'tv-reloj', 'aria-hidden': 'true' }, aro, cifra);
+    let avisada = null;
+    return {
+      nodo,
+      olvidar: () => (avisada = null),
+      andar(queda, total, conAviso) {
+        const segundos = Math.ceil(queda / 1000);
+        const prisa = segundos > 0 && segundos <= AVISO_S;
+        cifra.textContent = segundos || '';
+        aro.lastChild.style.strokeDashoffset = 100 - (queda / total) * 100;
+        nodo.toggleAttribute('data-prisa', prisa);
+        if (!prisa || !conAviso || avisada === segundos) return;
+        avisada = segundos;
+        api.sonar('tic');
+      },
+    };
+  }
+
+  const letra = (valor) => [[34, 1.6], [58, 1.36], [82, 1.2], [Infinity, 0.98]].find(([hasta]) => valor.length <= hasta)[1];
+
+  function crearRespuestas(api, caja, respuestas, alElegir) {
+    const { el } = api;
+    const botones = respuestas.map((respuesta, i) => el('button', { type: 'button', class: 'tv-opcion', style: { '--o': TONOS[i] }, data: { opcion: i }, onclick: () => void alElegir(i) }, el('b', { 'aria-hidden': 'true' }), el('span', {}, respuesta), el('span', { class: 'tv-quienes' })));
+    caja.replaceChildren(...botones);
+    caja.toggleAttribute('data-largas', respuestas.some((respuesta) => respuesta.length > LARGA));
+    return botones;
+  }
+
+  function marcarRespuesta(api, boton, i, estado, activa) {
+    boton.dataset.es = estado;
+    boton.disabled = estado !== 'libre' || !activa;
+    boton.children[0].replaceChildren(estado === 'correcta' ? api.icono('visto', { tam: 22 }) : estado === 'fallada' ? api.icono('cerrar', { tam: 22 }) : LETRAS[i]);
+  }
+
+  function escucharTeclas(abierta, alElegir) {
+    function alPulsarTecla(evento) {
+      if (!abierta() || evento.ctrlKey || evento.metaKey || evento.altKey || document.querySelector('.mz-hoja') || evento.target.closest?.('input,textarea')) return;
+      const i = '1234'.includes(evento.key) ? Number(evento.key) - 1 : LETRAS.indexOf(evento.key.toUpperCase());
+      if (i < 0) return;
+      evento.preventDefault();
+      void alElegir(i);
+    }
+    document.addEventListener('keydown', alPulsarTecla);
+    return () => document.removeEventListener('keydown', alPulsarTecla);
+  }
+
   function montar(raiz, api) {
     const { el, fx, texto } = api;
     const tema = el('span', { class: 'tv-tema' });
     const cuenta = el('div', { class: 'tv-cuenta', role: 'img' });
-    const aro = api.dibujo('<svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="19.5"/><circle cx="23" cy="23" r="19.5" pathLength="100"/></svg>');
-    const cifra = el('span');
-    const reloj = el('div', { class: 'tv-reloj', 'aria-hidden': 'true' }, aro, cifra);
+    const reloj = crearReloj(api);
+    const memoria = crearMemoria();
     const pregunta = el('h3', { class: 'tv-pregunta' });
     const nota = el('p', { class: 'tv-nota' });
     const tarjeta = el('div', { class: 'tv-tarjeta' }, nota, pregunta);
     const opciones = el('div', { class: 'tv-opciones', role: 'group', 'aria-label': texto('trivial.a.respuestas') });
-    const juego = el('div', { class: 'tv-juego', hidden: true }, el('div', { class: 'tv-cinta' }, tema, cuenta, reloj), tarjeta, opciones);
+    const juego = el('div', { class: 'tv-juego', hidden: true }, el('div', { class: 'tv-cinta' }, tema, cuenta, reloj.nodo), tarjeta, opciones);
     const portadilla = el('div', { class: 'tv-portadilla', hidden: true });
     const mando = el('div', { class: 'tv-mando' });
     const solucion = el('div', { class: 'tv-solucion' });
@@ -229,8 +289,6 @@ var TrivialDibujos = (() => {
     let botones = [];
     let paso = '';
     let elegida = null;
-    let avisada = null;
-    let vistas = null;
     let enviada = false;
     let conFoco = false;
     let horaTabla = 0;
@@ -260,16 +318,12 @@ var TrivialDibujos = (() => {
     async function preparar() {
       if (enviada || !vista.legal) return;
       enviada = true;
-      vistas = leerVistas(vista.bank);
-      const [seen, family] = await Promise.all([vistas, api.foto.options.family ? leerFamilia() : []]);
+      const [seen, family] = await Promise.all([memoria.leer(vista.bank), api.foto.options.family ? leerFamilia() : []]);
       if (vista.phase === 'intro') await api.actuar({ type: 'ready', seen, ...(family.length && { family }) });
     }
 
     function recordar(id) {
-      if (id === null || vista.me === null) return;
-      const total = vista.bank;
-      vistas = (vistas ?? leerVistas(total)).then((bits) => marcarVista(bits, id, total));
-      vistas.then((bits) => trebello.prefs.set(VISTAS, { total, bits })).catch((error) => console.warn(error));
+      if (id !== null && vista.me !== null) memoria.recordar(id, vista.bank);
     }
 
     function pintarCuenta() {
@@ -288,8 +342,6 @@ var TrivialDibujos = (() => {
       portadilla.replaceChildren(...[dibujar(category), el('small', {}, texto('trivial.numero', { n: vista.round, total: vista.rounds })), el('strong', {}, nombreDe(category)), vista.double && el('p', { class: 'tv-nota' }, texto('trivial.doble'))].filter(Boolean));
     }
 
-    const letra = (valor) => [[34, 1.6], [58, 1.36], [82, 1.2], [Infinity, 0.98]].find(([hasta]) => valor.length <= hasta)[1];
-
     function pintarPregunta() {
       const { category, text, options, family } = vista.question;
       tema.replaceChildren(dibujar(category), nombreDe(category));
@@ -297,9 +349,7 @@ var TrivialDibujos = (() => {
       tarjeta.style.setProperty('--tv-letra', `${letra(text)}rem`);
       nota.hidden = !vista.double && !family;
       nota.textContent = texto(vista.double ? 'trivial.doble' : 'trivial.familia');
-      botones = options.map((opcion, i) => el('button', { type: 'button', class: 'tv-opcion', style: { '--o': TONOS[i] }, data: { opcion: i }, onclick: () => void responder(i) }, el('b', { 'aria-hidden': 'true' }), el('span', {}, opcion), el('span', { class: 'tv-quienes' })));
-      opciones.replaceChildren(...botones);
-      opciones.toggleAttribute('data-largas', options.some((opcion) => opcion.length > LARGA));
+      botones = crearRespuestas(api, opciones, options, responder);
       pintarOpciones();
     }
 
@@ -313,10 +363,7 @@ var TrivialDibujos = (() => {
     function pintarOpciones() {
       const { reveal } = vista;
       botones.forEach((boton, i) => {
-        const estado = estadoDe(i);
-        boton.dataset.es = estado;
-        boton.disabled = estado !== 'libre' || !vista.legal;
-        boton.children[0].replaceChildren(estado === 'correcta' ? api.icono('visto', { tam: 22 }) : estado === 'fallada' ? api.icono('cerrar', { tam: 22 }) : LETRAS[i]);
+        marcarRespuesta(api, boton, i, estadoDe(i), vista.legal);
         boton.children[2].replaceChildren(...(reveal ? reveal.picks.flatMap((pick, asiento) => (pick === i ? [ficha(asiento)] : [])) : []));
       });
     }
@@ -422,14 +469,7 @@ var TrivialDibujos = (() => {
     function andarReloj(ahora) {
       const abierta = vista.phase === 'question';
       const queda = abierta ? Math.max(0, vista.until - Math.max(ahora, vista.from)) : 0;
-      const segundos = Math.ceil(queda / 1000);
-      const prisa = segundos > 0 && segundos <= AVISO_S;
-      cifra.textContent = segundos || '';
-      aro.lastChild.style.strokeDashoffset = 100 - (queda / (vista.until - vista.from)) * 100;
-      reloj.toggleAttribute('data-prisa', prisa);
-      if (!prisa || !vista.legal || avisada === segundos) return;
-      avisada = segundos;
-      api.sonar('tic');
+      reloj.andar(queda, vista.until - vista.from, vista.legal);
     }
 
     function avanzar() {
@@ -444,15 +484,7 @@ var TrivialDibujos = (() => {
     }
 
     const compas = setInterval(avanzar, 100);
-
-    function alPulsarTecla(evento) {
-      if (paso !== 'juego' || evento.ctrlKey || evento.metaKey || evento.altKey || document.querySelector('.mz-hoja') || evento.target.closest?.('input,textarea')) return;
-      const i = '1234'.includes(evento.key) ? Number(evento.key) - 1 : LETRAS.indexOf(evento.key.toUpperCase());
-      if (i < 0) return;
-      evento.preventDefault();
-      void responder(i);
-    }
-    document.addEventListener('keydown', alPulsarTecla);
+    const callarTeclas = escucharTeclas(() => paso === 'juego', responder);
 
     function pintarTurno(deprisa) {
       mandar([]);
@@ -494,7 +526,7 @@ var TrivialDibujos = (() => {
         caja.style.setProperty('--tv-c', CATEGORIAS[vista.question.category].color);
         if (otra) {
           elegida = null;
-          avisada = null;
+          reloj.olvidar();
           horaTabla = 0;
           pintarPortadilla();
           pintarPregunta();
@@ -508,10 +540,10 @@ var TrivialDibujos = (() => {
       },
       destruir() {
         clearInterval(compas);
-        document.removeEventListener('keydown', alPulsarTecla);
+        callarTeclas();
       },
     };
   }
 
-  return { CATEGORIAS, TONOS, LETRAS, dibujar, nombreDe };
+  return { CATEGORIAS, TONOS, LETRAS, dibujar, nombreDe, letra, leerFamilia, crearMemoria, crearReloj, crearRespuestas, marcarRespuesta, escucharTeclas };
 })();
