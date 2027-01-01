@@ -546,7 +546,6 @@ test('the end of a hand is heard once, with its reason, and again by whoever com
 });
 
 test('at a table for twelve the moves of the others are summed up, and what touches whoever listens is told whole', async ({ abrir }) => {
-  test.setTimeout(60000);
   const juego = await abrir('una', { asientos: 12, opciones: { ...CARRERAS, call: 'auto' } });
   const oir = await escuchar(juego);
   const cae = async (mano, cambio, asiento, accion, espera = 900) => {
