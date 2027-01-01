@@ -25,7 +25,7 @@ El largo de las palabras raras (`LARGO.rara`) está ajustado para que cada idiom
 - `fichas-wikidata.tsv`: datos de Wikidata, con su tema y su nivel.
 - `preguntas-opentdb.txt`: preguntas de Open Trivia DB traducidas, de PIXELTAIL GAMES LLC y sus colaboradores, con licencia CC BY-SA 4.0. El fichero lo dice en su cabecera; las líneas que empiezan por `#` no son preguntas.
 - `preguntas-propias.txt`: preguntas propias. En gallego y en inglés, si faltan las respuestas, son las del castellano.
-- `preguntas-clasico.txt`: preguntas propias de historia, entretenimiento y deportes, con el mismo formato. Van en su propio módulo, detrás de los otros dos.
+- `preguntas-clasico.txt`: 285 preguntas propias de historia, entretenimiento, deportes y, para peques, arte y literatura, con el mismo formato. Van en su propio módulo, detrás de los otros dos.
 
 Cada pregunta empieza por una cabecera con la categoría, el nivel (de 0, peques, a 3, difícil) y, si hace falta, la categoría del trivial clásico: `cas 1 g`. En los módulos va junta: `cas1g`.
 
