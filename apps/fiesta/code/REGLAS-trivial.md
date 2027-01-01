@@ -1,6 +1,6 @@
-# Trivial
+# Trivial rápido
 
-De 2 a 8 personas, con máquinas de tres niveles. Módulos: `preguntas.{locale}.js`, `preguntas-otdb.{locale}.js`, `reglas-trivial.js`, `juego-trivial.js`, `rival-trivial.js` y `guia-trivial.js`.
+De 2 a 8 personas, con máquinas de tres niveles. Módulos: `preguntas.{locale}.js`, `preguntas-otdb.{locale}.js`, `trivial-comun.js`, `reglas-trivial.js`, `juego-trivial.js`, `saber-trivial.js`, `rival-trivial.js` y `guia-trivial.js`.
 
 ## Opciones
 

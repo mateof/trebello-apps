@@ -247,6 +247,9 @@
         "bots": {
           "engine": 1,
           "module": "rival-trivial",
+          "include": [
+            "saber-trivial"
+          ],
           "levels": [
             "easy",
             "normal",
@@ -256,7 +259,8 @@
         },
         "include": [
           "preguntas",
-          "preguntas-otdb"
+          "preguntas-otdb",
+          "trivial-comun"
         ]
       },
       {
@@ -441,6 +445,11 @@
       "file": "code/preguntas-otdb.{locale}.js"
     },
     {
+      "id": "trivial-comun",
+      "name": "trivial-comun",
+      "file": "code/trivial-comun.js"
+    },
+    {
       "id": "juego-trivial",
       "name": "juego-trivial",
       "file": "code/juego-trivial.js"
@@ -454,6 +463,11 @@
       "id": "reglas-trivial",
       "name": "reglas-trivial",
       "file": "code/reglas-trivial.js"
+    },
+    {
+      "id": "saber-trivial",
+      "name": "saber-trivial",
+      "file": "code/saber-trivial.js"
     },
     {
       "id": "rival-trivial",
