@@ -1,31 +1,6 @@
-var Trivial = (() => {
-  const THEMES = {
-    all: ['geo', 'his', 'cie', 'nat', 'art', 'cin', 'dep', 'cas', 'dia'],
-    world: ['geo', 'his'],
-    science: ['cie', 'nat'],
-    culture: ['art', 'cin'],
-    sport: ['dep'],
-    home: ['cas', 'dia'],
-  };
-  const PLANS = { kids: [0], easy: [1], mixed: [1, 1, 2, 2, 3], hard: [3, 2, 3] };
-  const FAMILY = { perPlayer: 12, total: 40, share: 0.5, question: 110, answer: 48 };
-  let bank = null;
-
-  function questions() {
-    bank ??= `${Preguntas.trim()}\n${PreguntasOtdb.trim()}`.split('\n').map((line, id) => {
-      const [head, text, ...answers] = line.split('|');
-      return { id, category: head.slice(0, 3), level: Number(head[3]), text, answers };
-    });
-    return bank;
-  }
-
-  return { THEMES, PLANS, FAMILY, questions };
-})();
-
 (() => {
-  const { THEMES, PLANS, FAMILY, questions } = Trivial;
+  const { THEMES, PLANS, FAMILY, SECONDS, isRecord, oneOf, questions, addFamily, isSeen, mergeSeen, wasSeen, countKind, pickByKind, nearLevel, deal } = Trivial;
   const COUNTS = [5, 10, 15, 20];
-  const SECONDS = [10, 20, 30, 45];
   const INTRO_MS = 9000;
   const LEAD_MS = 2200;
   const GRACE_MS = 1500;
@@ -34,34 +9,11 @@ var Trivial = (() => {
   const SPEED = 100;
   const STREAK = { step: 10, most: 50 };
   const own = (value, key) => Object.prototype.hasOwnProperty.call(value, key);
-  const isRecord = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
   const actives = (state) => state.active.flatMap((active, seat) => (active ? [seat] : []));
-  const oneOf = (value, list, usual) => (list.includes(value) ? value : usual);
 
   function need(condition, code = 'bad_action') {
     if (!condition) throw illegal(code);
   }
-
-  const tidy = (value, longest) => {
-    if (typeof value !== 'string') return null;
-    const text = value.replace(/\s+/g, ' ').trim();
-    return text.length >= 1 && text.length <= longest ? text : null;
-  };
-
-  function readFamily(entry) {
-    if (!isRecord(entry) || !Array.isArray(entry.wrong) || entry.wrong.length !== 3) return null;
-    const text = tidy(entry.text, FAMILY.question);
-    const answers = [entry.right, ...entry.wrong].map((answer) => tidy(answer, FAMILY.answer));
-    if (!text || answers.includes(null) || new Set(answers.map((answer) => answer.toLowerCase())).size !== 4) return null;
-    return { id: null, category: oneOf(entry.category, THEMES.all, 'dia'), text, answers };
-  }
-
-  function mergeSeen(a, b) {
-    return Array.from({ length: Math.max(a.length, b.length) }, (_, i) => (parseInt(a[i] ?? '0', 16) | parseInt(b[i] ?? '0', 16)).toString(16)).join('');
-  }
-
-  const wasSeen = (seen, id) => ((parseInt(seen[id >> 2] ?? '0', 16) >> (id & 3)) & 1) === 1;
-  const kindOf = ({ text }) => text.split(' ').slice(0, 4).join(' ');
 
   function choose(state, ctx) {
     const { count, theme, level } = ctx.options;
@@ -70,25 +22,16 @@ var Trivial = (() => {
     const inTheme = questions().filter(({ category }) => themes.includes(category));
     const taken = new Set();
     const kinds = {};
-    const pick = (list) => {
-      const fewest = Math.min(...list.map((question) => kinds[kindOf(question)] ?? 0));
-      const fresh = list.filter((question) => (kinds[kindOf(question)] ?? 0) === fewest);
-      return fresh[ctx.random.int(fresh.length)];
-    };
     const levels = level === 'mixed' ? Array.from({ length: count }, (_, i) => plan[Math.floor((i * plan.length) / count)]) : Array.from({ length: count }, (_, i) => plan[i % plan.length]);
     return levels.map((wanted, i) => {
       const category = themes[i % themes.length];
       const free = inTheme.filter(({ id }) => !taken.has(id));
       const unseen = free.filter(({ id }) => !wasSeen(state.seen, id));
-      const near = (list) => {
-        const closest = Math.min(...list.map((question) => Math.abs(question.level - wanted)));
-        return list.filter((question) => Math.abs(question.level - wanted) === closest);
-      };
       const sameLevel = unseen.filter((question) => question.level === wanted);
       const exact = sameLevel.filter((question) => question.category === category);
-      const question = pick(exact.length ? exact : sameLevel.length ? sameLevel : near(unseen.length ? unseen : free));
+      const question = pickByKind(exact.length ? exact : sameLevel.length ? sameLevel : nearLevel(unseen.length ? unseen : free, wanted), kinds, ctx);
       taken.add(question.id);
-      kinds[kindOf(question)] = (kinds[kindOf(question)] ?? 0) + 1;
+      countKind(kinds, question);
       return question;
     });
   }
@@ -98,11 +41,6 @@ var Trivial = (() => {
     const places = ctx.random.shuffle(deck.map((_, i) => i)).slice(0, family.length);
     places.forEach((place, i) => (deck[place] = family[i]));
     return deck;
-  }
-
-  function deal({ id, category, text, answers }, ctx) {
-    const order = ctx.random.shuffle([0, 1, 2, 3]);
-    return { id, category, text, options: order.map((at) => answers[at]), correct: order.indexOf(0) };
   }
 
   const question = (state) => state.deck[state.round];
@@ -184,12 +122,8 @@ var Trivial = (() => {
   const actions = {
     ready(state, action, ctx, emit) {
       need(state.phase === 'intro', 'wrong_phase');
-      const size = Math.ceil(questions().length / 4);
-      if (typeof action.seen === 'string' && action.seen.length <= size && /^[0-9a-f]*$/.test(action.seen)) state.seen = mergeSeen(state.seen, action.seen);
-      if (ctx.options.family && Array.isArray(action.family)) {
-        const sent = action.family.slice(0, FAMILY.perPlayer).map(readFamily).filter((entry) => entry && THEMES[ctx.options.theme].includes(entry.category));
-        for (const entry of sent) if (state.family.length < FAMILY.total && !state.family.some(({ text }) => text.toLowerCase() === entry.text.toLowerCase())) state.family.push(entry);
-      }
+      if (isSeen(action.seen)) state.seen = mergeSeen(state.seen, action.seen);
+      if (ctx.options.family && Array.isArray(action.family)) addFamily(state.family, action.family, ctx.options.theme);
       settle(state, ctx.seat, ctx, emit);
     },
     answer(state, action, ctx, emit) {

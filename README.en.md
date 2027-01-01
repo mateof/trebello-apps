@@ -26,7 +26,7 @@ Five of the apps are for several people playing at once, each on their phone or 
 | Board games | Chess, draughts, sea battle, four in a row, reversi, backgammon and nine men's morris (2), parchís and dominoes (2 to 4) and the game of the goose (2 to 6) |
 | Card games | Poker with play chips (2 to 8), hearts and spades (4), continental (2 to 6), gin rummy (2), crazy eights (2 to 7) and cheat (3 to 8) |
 | More board games | Number tiles (2 to 4), generala (2 to 6), ten thousand (2 to 8), Chinese checkers (2 to 6), mancala, gomoku, hex and go (2), and Una, a colour card game (2 to 12) |
-| Party games | Trivia (2 to 8), draw and guess (3 to 8), crosswords (2 to 4), the impostor (3 to 10) and key words (4 to 10) |
+| Party games | Trivia (2 to 6), quick trivia (2 to 8), draw and guess (3 to 8), crosswords (2 to 4), the impostor (3 to 10) and key words (4 to 10) |
 
 - **Tables**: a quick game with whoever is waiting, or your own table, public or private, with its rules and time per turn. People join with a code, a QR or a link. With four people, brisca, tute, subastado, mus, escoba, dominoes and parchís can be played in pairs.
 - **Guests**: a guest link lets someone play without an account, with just a name.
