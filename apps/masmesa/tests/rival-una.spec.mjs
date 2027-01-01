@@ -4,7 +4,7 @@ import { lab } from './rivales-mesa.mjs';
 const LEVELS = ['easy', 'normal', 'hard'];
 const SEEDS = Array.from({ length: 40 }, (_nothing, index) => index + 1);
 const ALL = { stack: true, draw: 'until', wild: true, hands: true, same: true, end: false };
-const TABLES = [[{}, 2], [{ mode: 'house' }, 4], [{ ...ALL, final: 'last' }, 5], [{ final: 200, same: true }, 3], [{ ...ALL, call: 'off' }, 8], [{ mode: 'house' }, 12]];
+const TABLES = [[{}, 2], [{ mode: 'house' }, 4], [{ ...ALL, final: 'last' }, 5], [{ final: 200, same: true }, 3], [{ ...ALL, call: 'off' }, 8], [{ mode: 'house' }, 12], [{ ...ALL, jump: true, call: 'catch' }, 5], [{ jump: true, call: 'catch', final: 200 }, 9]];
 const bench = lab('una');
 const copy = (value) => JSON.parse(JSON.stringify(value));
 
@@ -102,4 +102,31 @@ test('hard challenges a +4 thrown with many cards in hand and accepts it with fe
 
 test('hard does not keep only special cards when the last one has to be a number', () => {
   expect(shareOf(answers('hard', ['r9a', 'rsa', 'bva'], { options: { end: false } }), ({ cards }) => cards?.[0] !== 'r9a')).toBe(1);
+});
+
+const reactions = (level, hand, others, options, changes = {}) => SEEDS.map((seed) => {
+  bench.reseed(seed);
+  const game = bench.start({ mode: 'custom', ...options }, 1 + others.length);
+  Object.assign(game.state, { hands: [hand, ...others], discard: ['r9a'], color: 'r', current: 1, ...changes });
+  return game.react(level, 0);
+});
+const SPARE = ['g1a', 'g2a'];
+const silent = (seat) => ({ alone: [{ seat, until: 2 ** 50, called: false }] });
+
+test('the better the level, the fewer chances out of turn it lets go', () => {
+  const jumps = (level) => shareOf([...reactions(level, ['r9b', 'b1a'], [SPARE, SPARE], { jump: true }, { chance: { seat: 2 } }), ...reactions(level, ['b1a', 'b2a'], [SPARE, ['y1a']], { call: 'catch' }, silent(2))], Boolean);
+  const [easy, normal, hard] = LEVELS.map(jumps);
+  expect(easy).toBeGreaterThan(0.2);
+  expect(normal).toBeGreaterThan(easy);
+  expect(hard).toBeGreaterThan(normal);
+  expect(hard).toBeLessThan(1);
+});
+
+test('out of turn it jumps in with its identical card, catches who forgot and saves itself', () => {
+  const made = (...args) => reactions('hard', ...args).filter(Boolean);
+  always(made(['r9b', 'b1a'], [SPARE, SPARE], { jump: true }, { chance: { seat: 2 } }), { type: 'jump', card: 'r9b', call: true });
+  always(made(['b1a', 'b2a'], [SPARE, ['y1a']], { call: 'catch' }, silent(2)), { type: 'catch', seat: 2 });
+  always(made(['b1a'], [SPARE, SPARE], { call: 'catch' }, silent(0)), { type: 'call' });
+  expect(made(['b1a', 'b2a'], [SPARE, SPARE], { jump: true }, { chance: { seat: 2 } })).toEqual([]);
+  expect(made(['b1a', 'b2a'], [SPARE, ['y1a']], { call: 'catch' }, { alone: [{ seat: 2, until: 2 ** 50, called: true }] })).toEqual([]);
 });

@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
-import { act, code, counts, expectNothingHidden, expectWholeDeck, firsts, play, randomFrom, randomPlay, RULES, set, tableOf, typed } from './mesa-una.mjs';
+import { act, code, counts, expectNothingHidden, expectWholeDeck, firsts, outOfTurnPlay, play, randomFrom, randomPlay, RULES, set, tableOf, typed } from './mesa-una.mjs';
 
-const CLASSIC = { stack: false, draw: 'one', wild: true, call: 'auto', hands: false, same: false, end: true, cards: 7, final: 'one' };
+const CLASSIC = { stack: false, draw: 'one', wild: true, call: 'auto', jump: false, hands: false, same: false, end: true, cards: 7, final: 'one' };
 const HOUSE = { ...CLASSIC, stack: true, draw: 'until', wild: false, hands: true };
 const ALL = { mode: 'custom', stack: true, draw: 'until', wild: true, call: 'auto', hands: true, same: true, end: false };
 const optionsOf = (input) => JSON.parse(JSON.stringify(RULES.options(input, { seats: 4 })));
@@ -19,7 +19,7 @@ test.describe('options of una', () => {
 
   test('custom starts from the classic rules and keeps every valid choice', () => {
     expect(optionsOf({ mode: 'custom' })).toEqual({ mode: 'custom', ...CLASSIC });
-    const chosen = { stack: true, draw: 'until', wild: false, call: 'off', hands: true, same: true, end: false, cards: 10, final: 'last' };
+    const chosen = { stack: true, draw: 'until', wild: false, call: 'off', jump: true, hands: true, same: true, end: false, cards: 10, final: 'last' };
     expect(optionsOf({ mode: 'custom', ...chosen })).toEqual({ mode: 'custom', ...chosen });
     expect(optionsOf({ mode: 'custom', stack: 'yes', draw: 3, call: true, cards: 15, final: '200' })).toEqual({ mode: 'custom', ...CLASSIC });
   });
@@ -30,8 +30,19 @@ test.describe('options of una', () => {
     expect(optionsOf({ starts: 'seat0', cards: 99 })).toEqual({ mode: 'classic', ...CLASSIC });
   });
 
+  test('being caught is a choice of every mode, and jumping in or not calling only of custom', () => {
+    for (const mode of ['classic', 'house', 'custom']) expect(optionsOf({ mode, call: 'catch' })).toMatchObject({ mode, call: 'catch', jump: false });
+    for (const mode of ['classic', 'house']) {
+      expect(optionsOf({ mode, presetCall: 'catch', jump: true })).toMatchObject({ mode, call: 'catch', jump: false });
+      expect(optionsOf({ mode, presetCall: 'auto', call: 'catch' }).call).toBe('auto');
+      expect(optionsOf({ mode, presetCall: 'off' }).call).toBe('auto');
+    }
+    expect(optionsOf({ mode: 'custom', jump: true, call: 'off' })).toMatchObject({ jump: true, call: 'off' });
+    expect(optionsOf({ jump: true })).toMatchObject({ mode: 'custom', jump: true });
+  });
+
   test('reading the options again changes nothing', () => {
-    for (const input of [{}, { mode: 'house' }, { stack: true, cards: 5 }]) expect(optionsOf(optionsOf(input))).toEqual(optionsOf(input));
+    for (const input of [{}, { mode: 'house' }, { mode: 'house', presetCall: 'catch' }, { stack: true, cards: 5 }]) expect(optionsOf(optionsOf(input))).toEqual(optionsOf(input));
   });
 });
 
@@ -599,6 +610,29 @@ test.describe('whole games of una', () => {
       }
     });
   }
+
+  test('with everybody jumping in, catching and calling late, every table still ends and hides the cards', () => {
+    test.setTimeout(180000);
+    const tables = [{ mode: 'custom', jump: true, call: 'catch' }, { ...ALL, jump: true, call: 'catch', final: 'last' }, { ...ALL, jump: true }, { mode: 'custom', jump: true, call: 'catch', final: 200 }, { mode: 'house', call: 'catch' }];
+    const seen = {};
+    for (const [index, options] of tables.entries()) for (const seats of [2, 3, 5, 9, 12]) {
+      const random = randomFrom(seats * 50 + index);
+      const choose = randomPlay(random);
+      const game = tableOf(options, seats, seats * 7 + index);
+      const check = () => {
+        for (const { type, jumped } of game.events) if (['catch', 'call'].includes(type) || jumped) seen[jumped ? 'jump' : type] = (seen[jumped ? 'jump' : type] ?? 0) + 1;
+        expectNothingHidden(game);
+        expectWholeDeck(game);
+      };
+      game.playOut((table, seat) => {
+        if (random.int(3) && outOfTurnPlay(table, random)) check();
+        if (!table.result() && table.turn().includes(seat)) choose(table, seat);
+        check();
+      }, 60000);
+      expect(game.result().reason).not.toBe('abandon');
+    }
+    for (const type of ['jump', 'catch', 'call']) expect(seen[type], type).toBeGreaterThan(0);
+  });
 
   test('every mix of the seven switches plays whole games', () => {
     test.setTimeout(180000);

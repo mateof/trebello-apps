@@ -16,5 +16,6 @@
   { "juego": "una", "partidas": 800, "minimo": 0.55 },
   { "juego": "una", "opciones": { "mode": "house" }, "partidas": 800, "minimo": 0.55 },
   { "juego": "una", "asientos": 8, "opciones": { "mode": "house" }, "partidas": 800, "minimo": 0.55 },
-  { "juego": "una", "asientos": 4, "opciones": { "stack": true, "draw": "until", "hands": true, "same": true, "end": false }, "partidas": 800, "minimo": 0.55 }
+  { "juego": "una", "asientos": 4, "opciones": { "stack": true, "draw": "until", "hands": true, "same": true, "end": false }, "partidas": 800, "minimo": 0.55 },
+  { "juego": "una", "asientos": 4, "opciones": { "jump": true, "call": "catch" }, "partidas": 800, "minimo": 0.55 }
 ]

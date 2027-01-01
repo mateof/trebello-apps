@@ -4,18 +4,22 @@
     stack: { values: [true, false], classic: false, house: true },
     draw: { values: ['one', 'until'], classic: 'one', house: 'until' },
     wild: { values: [true, false], classic: true, house: false },
-    call: { values: ['auto', 'off'], classic: 'auto', house: 'auto' },
+    call: { values: ['auto', 'catch', 'off'], classic: 'auto', house: 'auto' },
+    jump: { values: [true, false], classic: false, house: false },
     hands: { values: [true, false], classic: false, house: true },
     same: { values: [true, false], classic: false, house: false },
     end: { values: [true, false], classic: true, house: true },
     cards: { values: [5, 7, 10], classic: 7, house: 7 },
     final: { values: ['one', 200, 500, 'last'], classic: 'one', house: 'one' },
   };
+  const PRESET_CALLS = ['auto', 'catch'];
   const TWO_DECKS_FROM = 8;
   const FORGOT = 2;
   const WRONG_CHALLENGE = 2;
   const CHALLENGE_MS = 20000;
   const SUMMARY_MS = 12000;
+  const CATCH_MS = 5000;
+  const CATCH_GRACE_MS = 1000;
   const SHORTEST_LIMIT = 600;
   const TURNS_EACH = 60;
   const LAST_ROUND = 60;
@@ -26,6 +30,9 @@
   const follow = (state, seat, steps = 1) => Una.follow(inPlay(state), seat, state.direction, steps);
   const topOf = (state) => state.discard[state.discard.length - 1];
   const limitOf = (state) => Math.max(SHORTEST_LIMIT, TURNS_EACH * seatsOf(inPlay(state)).length);
+  const stillAlone = (state, { seat }) => inPlay(state)[seat] && state.hands[seat].length === 1;
+  const catchable = (state, ctx) => state.alone.filter(({ until }) => ctx.now < until + CATCH_GRACE_MS);
+  const identical = (one, other) => !isWild(one) && colorOf(one) === colorOf(other) && faceOf(one) === faceOf(other);
   const byPoints = (options) => options.final === 200 || options.final === 500;
 
   function readOptions(input) {
@@ -33,7 +40,9 @@
     const mode = Mesa.choice(input, 'mode', ['classic', 'house', 'custom'], known ? 'custom' : 'classic');
     const preset = mode === 'house' ? 'house' : 'classic';
     const rules = Object.entries(RULES).map(([rule, { values, [preset]: value }]) => [rule, mode === 'custom' ? Mesa.choice(input, rule, values, value) : value]);
-    return { mode, ...Object.fromEntries(rules) };
+    const chosen = { mode, ...Object.fromEntries(rules) };
+    if (mode !== 'custom') chosen.call = Mesa.choice(input, 'presetCall', PRESET_CALLS, Mesa.choice(input, 'call', PRESET_CALLS, chosen.call));
+    return chosen;
   }
 
   function fits(state, card, options) {
@@ -45,6 +54,10 @@
   const endsOnSpecial = (hand, cards, options) => !options.end && cards.length === hand.length && !isNumber(cards[0]);
   const canPlay = (state, seat, card, options) => fits(state, card, options) && !endsOnSpecial(state.hands[seat], [card], options);
   const swapsHands = (hand, cards, options) => options.hands && faceOf(cards[0]) === '7' && cards.length < hand.length;
+
+  function keepAlone(state) {
+    state.alone = state.alone.filter((item) => stillAlone(state, item));
+  }
 
   function drawCards(state, seat, count, why, ctx, emit, enough = () => false) {
     const cards = [];
@@ -61,6 +74,7 @@
       if (enough(card)) break;
     }
     if (!cards.length) return cards;
+    keepAlone(state);
     emit('draw', { seat, count: cards.length, why });
     emit('hand', { seat, cards }, [seat]);
     return cards;
@@ -84,7 +98,7 @@
     state.hands = seats.map((seated) => (seated ? stock.splice(-ctx.options.cards) : []));
     const [open] = stock.splice(stock.findIndex(isNumber), 1);
     dropDebt(state);
-    Object.assign(state, { stock, discard: [open], color: colorOf(open), direction: 1, place: seats.map(() => null), drawn: null, passes: 0, turns: 0, last: null, summary: null, waiting: [] });
+    Object.assign(state, { stock, discard: [open], color: colorOf(open), direction: 1, place: seats.map(() => null), drawn: null, chance: null, alone: [], passes: 0, turns: 0, last: null, summary: null, waiting: [] });
     state.current = follow(state, state.dealer);
     emit('deal', { round: state.round, seat: state.dealer });
     state.hands.forEach((cards, seat) => cards.length && emit('hand', { seat, cards: [...cards] }, [seat]));
@@ -93,7 +107,7 @@
 
   function summarize(state, reason, winner, points, won, emit) {
     state.summary = { round: state.round, reason, winner, won, points, counts: state.hands.map((hand) => hand.length), place: [...state.place], totals: [...state.totals] };
-    state.drawn = null;
+    Object.assign(state, { drawn: null, chance: null, alone: [] });
     emit('score', state.summary);
   }
 
@@ -219,19 +233,27 @@
       for (const from of seatsOf(inPlay(state))) state.hands[follow(state, from)] = hands[from];
       emit('rotate', { direction: state.direction });
     }
+    keepAlone(state);
   }
 
-  function play(state, action, ctx, emit) {
+  function openWindows(state, seat, card, { alone, called }, ctx) {
+    const { options } = ctx;
+    const movesHands = options.hands && ['7', '0'].includes(faceOf(card));
+    if (options.jump && isNumber(card) && !movesHands && seatsOf(inPlay(state)).filter((other) => other !== seat).length > 1) state.chance = { seat };
+    if (options.call === 'catch' && alone && state.hands[seat].length === 1) state.alone.push({ seat, until: ctx.now + CATCH_MS, called });
+  }
+
+  function putDown(state, { cards, color, partner, calls, jumped }, ctx, emit) {
     const { seat, options } = ctx;
-    const { cards, color, partner } = readPlay(state, action, ctx);
     const face = faceOf(cards[0]);
     const before = state.color;
     state.hands[seat] = without(state.hands[seat], cards);
     state.discard.push(...cards);
+    state.alone = state.alone.filter((item) => item.seat !== seat);
     Object.assign(state, { color, claim: null, passes: 0, last: { seat, type: 'play', cards } });
     const left = state.hands[seat].length;
-    const called = options.call !== 'off' && left === 1 && action.call === true;
-    emit('play', { seat, cards, color, left, called });
+    const called = options.call !== 'off' && left === 1 && calls;
+    emit('play', { seat, cards, color, left, called, ...(jumped && { jumped }) });
     if (face === DRAW_TWO || face === DRAW_FOUR) addDebt(state, seat, face, cards, before, options);
     const steps = turnSteps(state, seat, face, cards.length, emit);
     if (!left) {
@@ -248,11 +270,60 @@
       }
     } else if (options.hands) moveHands(state, seat, face, partner, emit);
     if (options.call === 'auto' && left === 1 && !called) drawCards(state, seat, FORGOT, 'forgot', ctx, emit);
+    openWindows(state, seat, cards[cards.length - 1], { alone: left === 1, called }, ctx);
     if (steps > 1) emit('skip', { seats: Array.from({ length: steps - 1 }, (_nothing, index) => follow(state, seat, index + 1)) });
     advance(state, seat, steps);
     askForDebt(state, ctx, emit);
     if (!left) state.turns = 0;
     checkLimit(state, ctx, emit);
+  }
+
+  function play(state, action, ctx, emit) {
+    putDown(state, { ...readPlay(state, action, ctx), calls: action.call === true }, ctx, emit);
+  }
+
+  function jump(state, action, ctx, emit) {
+    if (!ctx.options.jump) Mesa.fail('unknown_action');
+    if (!state.chance) Mesa.fail('too_late');
+    if (state.chance.seat === ctx.seat) Mesa.fail('not_your_turn');
+    const card = Mesa.word(action, 'card', state.hands[ctx.seat], 'not_your_card');
+    if (!identical(card, topOf(state))) Mesa.fail('no_match');
+    state.chance = null;
+    putDown(state, { cards: [card], color: colorOf(card), partner: null, calls: action.call === true, jumped: true }, ctx, emit);
+  }
+
+  function catchForgetful(state, action, ctx, emit) {
+    const { seat: by, options } = ctx;
+    if (options.call !== 'catch') Mesa.fail('unknown_action');
+    const seat = Mesa.int(action, 'seat', 0, ctx.seats - 1, 'choose_player');
+    if (seat === by) Mesa.fail('choose_player');
+    const found = catchable(state, ctx).find((item) => item.seat === seat);
+    if (!found) Mesa.fail('too_late');
+    if (found.called) Mesa.fail('did_call');
+    state.alone = state.alone.filter((item) => item !== found);
+    emit('catch', { seat, by });
+    drawCards(state, seat, FORGOT, 'caught', ctx, emit);
+  }
+
+  function callLate(state, action, ctx, emit) {
+    const { seat, options } = ctx;
+    if (options.call !== 'catch') Mesa.fail('unknown_action');
+    const mine = catchable(state, ctx).find((item) => item.seat === seat);
+    if (!mine) Mesa.fail('too_late');
+    if (mine.called) Mesa.fail('already_called');
+    mine.called = true;
+    emit('call', { seat });
+  }
+
+  function seatsOutOfTurn(state, ctx) {
+    const open = catchable(state, ctx).length > 0;
+    return open || state.chance ? seatsOf(inPlay(state)).filter((seat) => open || seat !== state.chance.seat) : [];
+  }
+
+  function jumpsOf(state, seat) {
+    if (!state.chance || seat === null || seat === state.current || seat === state.chance.seat) return null;
+    const cards = state.hands[seat].filter((card) => identical(card, topOf(state)));
+    return cards.length ? cards : null;
   }
 
   function endDraw(state, seat, drawn, ctx, emit) {
@@ -307,10 +378,12 @@
 
   const whilePlaying = (work) => (state, action, ctx, emit) => {
     if (state.phase === 'summary') Mesa.fail('wrong_phase');
+    state.chance = null;
     work(state, action, ctx, emit);
   };
 
   function timeout(state, seat, ctx, emit) {
+    state.chance = null;
     if (state.phase === 'summary') proceed(state, seat, ctx, emit);
     else if (state.drawn) pass(state, null, ctx, emit);
     else if (state.debt) draw(state, null, ctx, emit);
@@ -335,7 +408,8 @@
     if (!wasPlaying) return;
     state.discard.unshift(...state.hands[seat]);
     state.hands[seat] = [];
-    Object.assign(state, { turns: 0, passes: 0 });
+    Object.assign(state, { turns: 0, passes: 0, chance: null });
+    keepAlone(state);
     const rest = seatsOf(inPlay(state));
     if (rest.length === 1) {
       if (ctx.options.final === 'last') closePlaces(state, rest, 'abandon', emit);
@@ -381,14 +455,18 @@
       draw: whilePlaying(draw),
       pass: whilePlaying(pass),
       challenge: whilePlaying(challenge),
+      jump,
+      catch: catchForgetful,
+      call: callLate,
       continue(state, action, ctx, emit) {
         if (state.phase !== 'summary') Mesa.fail('wrong_phase');
         proceed(state, ctx.seat, ctx, emit);
       },
     },
     turn: (state) => (state.phase === 'summary' ? state.waiting : [state.current]),
+    outOfTurn: { actions: ['jump', 'catch', 'call'], seats: seatsOutOfTurn },
     legal,
-    view: (state, seat) => ({
+    view: (state, seat, ctx) => ({
       phase: state.phase,
       round: state.round,
       decks: state.decks,
@@ -405,6 +483,8 @@
       players: state.hands.map((hand, item) => ({ count: hand.length, total: state.totals[item], place: state.place[item], active: !state.left[item] })),
       hand: seat === null ? null : [...state.hands[seat]].sort(Una.byColor),
       drawn: seat === state.current ? state.drawn : null,
+      jump: jumpsOf(state, seat),
+      alone: state.alone.filter(({ until }) => ctx.now < until),
       summary: state.summary,
       restUntil: state.phase === 'summary' && !state.over ? state.restUntil : null,
     }),

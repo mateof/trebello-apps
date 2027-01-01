@@ -1,9 +1,9 @@
 (() => {
   const { COLORS, WILD, colorOf, faceOf, isWild, isNumber, without, countColor, pointsOf } = Una;
   const LEVELS = {
-    easy: { careless: 100, forgets: 5 },
-    normal: { careless: 50, forgets: 12 },
-    hard: { careless: 0, forgets: 0 },
+    easy: { careless: 100, forgets: 5, misses: 60 },
+    normal: { careless: 50, forgets: 12, misses: 30 },
+    hard: { careless: 0, forgets: 0, misses: 10 },
   };
   const WINS = 1e6;
   const PER_CARD = 4;
@@ -92,5 +92,13 @@
     return { action: calls ? { ...action, call: true } : action, hard: 0, nodes: view.legal.length };
   }
 
-  defineBot('una', { options: (view) => view.legal, decide });
+  function react(view, seat, ctx) {
+    const silent = view.alone.filter(({ called }) => !called).map((item) => item.seat);
+    const others = silent.filter((other) => other !== seat);
+    if ((!view.jump && !silent.length) || ctx.random.int(100) < LEVELS[ctx.level].misses) return null;
+    if (view.jump) return { type: 'jump', card: view.jump[0], call: true };
+    return silent.includes(seat) ? { type: 'call' } : { type: 'catch', seat: ctx.random.pick(others) };
+  }
+
+  defineBot('una', { options: (view) => view.legal, decide, react });
 })();
