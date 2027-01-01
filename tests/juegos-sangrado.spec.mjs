@@ -50,7 +50,7 @@ for (const [nombre, linea] of [
   });
 }
 
-for (const id of ['baraja', 'tablero']) {
+for (const id of ['baraja', 'masmesa', 'tablero']) {
   test(`acorn reads the same tokens and templates in every module of ${id} with the short indent`, () => {
     const entrada = loadApp(id);
     const ficheros = [...new Set(entrada.definition.code.map(({ file }) => modulePath(entrada, file)))];
