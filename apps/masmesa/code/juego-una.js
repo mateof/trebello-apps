@@ -199,6 +199,15 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-rivales .mz-asiento`).join()}{--r:52p
 ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:2px}
 }
 @container (min-aspect-ratio:1/1) and (max-width:760px){.un-largo{display:none}}
+@container (max-width:479px) or (max-height:339px){
+.mz-espera [data-juego=una][data-llenisima] .mz-silla .mz-asiento{--r:32px;width:50px}
+.mz-espera [data-juego=una][data-llenisima] .mz-silla .mz-cara{font-size:.72rem}
+.mz-espera [data-juego=una][data-llenisima] .mz-silla .mz-chapa{margin-top:-7px;padding:.06rem .25rem;font-size:.6rem}
+.mz-espera [data-juego=una][data-llenisima] .mz-silla :is(.mz-insignia,.mz-quitar i,.mz-sello){width:15px;height:15px}
+.mz-espera [data-juego=una][data-llenisima] .mz-silla :is(.mz-insignia,.mz-quitar i,.mz-sello) svg{width:9px;height:9px}
+.mz-espera [data-juego=una][data-llenisima] .mz-silla .mz-sello{right:-10px;bottom:8px}
+.mz-espera [data-juego=una][data-llenisima] .mz-silla .mz-quitar{left:-17px;top:-17px}
+}
 @container (min-aspect-ratio:1/1){
 .un{grid-template:"izq centro tabla" auto "izq centro der" minmax(0,1fr) "mano mano mano" auto/minmax(76px,22%) minmax(0,1fr) minmax(104px,22%);padding:8px 12px 0;--naipe:clamp(54px,min(15.5cqw,24cqh),126px)}
 .un-orden small{display:none}
