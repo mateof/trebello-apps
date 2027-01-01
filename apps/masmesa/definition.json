@@ -16,7 +16,8 @@
             "chinas",
             "gomoku",
             "hex",
-            "go"
+            "go",
+            "una"
           ],
           "valueLabels": {
             "numeros": "%{g.numeros}",
@@ -26,7 +27,8 @@
             "chinas": "%{g.chinas}",
             "gomoku": "%{g.gomoku}",
             "hex": "%{g.hex}",
-            "go": "%{g.go}"
+            "go": "%{g.go}",
+            "una": "%{g.una}"
           },
           "valueIcons": {
             "numeros": "grid-3x3",
@@ -36,7 +38,8 @@
             "chinas": "star",
             "gomoku": "grid-3x3",
             "hex": "hexagon",
-            "go": "circle"
+            "go": "circle",
+            "una": "layers"
           }
         },
         "persona": {
@@ -86,6 +89,7 @@
       "include": [
         "nucleo",
         "efectos",
+        "naipes",
         "mesa-estilos",
         "guia",
         "maquinas",
@@ -104,6 +108,11 @@
         "juego-hex",
         "go-comun",
         "juego-go",
+        "una-comun",
+        "una-piezas",
+        "una-estilos",
+        "cartas-una",
+        "juego-una",
         "guia-numeros",
         "guia-generala",
         "guia-diezmil",
@@ -111,7 +120,8 @@
         "guia-chinas",
         "guia-gomoku",
         "guia-hex",
-        "guia-go"
+        "guia-go",
+        "guia-una"
       ]
     },
     {
@@ -399,6 +409,36 @@
           ],
           "seats": 2
         }
+      },
+      {
+        "id": "una",
+        "name": "%{g.una}",
+        "description": "%{g.una.d}",
+        "icon": "layers",
+        "module": "reglas-una",
+        "include": [
+          "reglas-comun",
+          "una-comun"
+        ],
+        "minPlayers": 2,
+        "maxPlayers": 12,
+        "turnSeconds": [
+          30,
+          20,
+          60,
+          0
+        ],
+        "spectators": true,
+        "bots": {
+          "engine": 1,
+          "module": "rival-una",
+          "levels": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "seats": 4
+        }
       }
     ],
     "results": {
@@ -418,7 +458,7 @@
   },
   "agent": {
     "description": "%{agent.description}",
-    "instructions": "Multiplayer games: numeros, generala, diezmil, mancala, chinas, gomoku, hex, go. People play in live rooms that this assistant cannot see, join or change.\nresultados holds one record per person and finished game: juego (game id), persona, nombre, ganada, empate, puntos, jugadores, fecha, sala. The server writes it: never create, change or delete it.\nA defeat has ganada and empate both false. Matches with guests are not recorded, so never treat the list as every game played.\npuntos means something different in each game: never add or compare points across games.\nWhen you explain rules, follow the most common Spanish rules and say that the options of the table can change them.\nfecha is epoch milliseconds. Speak to the person in their local time and language.",
+    "instructions": "Multiplayer games: numeros, generala, diezmil, mancala, chinas, gomoku, hex, go, una. People play in live rooms that this assistant cannot see, join or change.\nresultados holds one record per person and finished game: juego (game id), persona, nombre, ganada, empate, puntos, jugadores, fecha, sala. The server writes it: never create, change or delete it.\nA defeat has ganada and empate both false. Matches with guests are not recorded, so never treat the list as every game played.\npuntos means something different in each game: never add or compare points across games.\nWhen you explain rules, follow the most common Spanish rules and say that the options of the table can change them.\nfecha is epoch milliseconds. Speak to the person in their local time and language.",
     "skills": [
       {
         "id": "ranking",
@@ -454,6 +494,11 @@
       "id": "efectos",
       "name": "efectos",
       "file": "shared:juegos/efectos.js"
+    },
+    {
+      "id": "naipes",
+      "name": "naipes",
+      "file": "shared:juegos/naipes.js"
     },
     {
       "id": "mesa-estilos",
@@ -675,6 +720,46 @@
       "id": "rival-go",
       "name": "rival-go",
       "file": "code/rival-go.js"
+    },
+    {
+      "id": "una-comun",
+      "name": "una-comun",
+      "file": "code/una-comun.js"
+    },
+    {
+      "id": "una-piezas",
+      "name": "una-piezas",
+      "file": "code/una-piezas.js"
+    },
+    {
+      "id": "una-estilos",
+      "name": "una-estilos",
+      "file": "code/una-estilos.js"
+    },
+    {
+      "id": "cartas-una",
+      "name": "cartas-una",
+      "file": "code/cartas-una.js"
+    },
+    {
+      "id": "juego-una",
+      "name": "juego-una",
+      "file": "code/juego-una.js"
+    },
+    {
+      "id": "guia-una",
+      "name": "guia-una",
+      "file": "code/guia-una.js"
+    },
+    {
+      "id": "reglas-una",
+      "name": "reglas-una",
+      "file": "code/reglas-una.js"
+    },
+    {
+      "id": "rival-una",
+      "name": "rival-una",
+      "file": "code/rival-una.js"
     },
     {
       "id": "inicio",

@@ -20,12 +20,22 @@ export class Rival {
     for (const codigo of [...reglas, ...modulos]) runInContext(codigo, contexto);
   }
 
-  jugar(sala, asiento) {
+  preguntar(call, sala, asiento) {
     const { maquina } = sala.seats[asiento];
     this.dicho = {};
     const contexto = { ...sala.mesa.context(asiento), level: maquina.level, memory: copiar(maquina.memoria ?? null), events: copiar(maquina.oidos ?? []), missed: false };
-    this.pensar({ call: 'decide', game: this.juego, view: sala.mesa.view(asiento), seat: asiento, budget: PRESUPUESTO, ctx: contexto });
-    Object.assign(maquina, { oidos: [], memoria: this.dicho.memory ?? maquina.memoria });
+    this.pensar({ call, game: this.juego, view: sala.mesa.view(asiento), seat: asiento, budget: PRESUPUESTO, ctx: contexto });
     return this.dicho.decided ?? null;
+  }
+
+  reaccionar(sala, asiento) {
+    return this.preguntar('react', sala, asiento);
+  }
+
+  jugar(sala, asiento) {
+    const { maquina } = sala.seats[asiento];
+    const decidida = this.preguntar('decide', sala, asiento);
+    Object.assign(maquina, { oidos: [], memoria: this.dicho.memory ?? maquina.memoria });
+    return decidida;
   }
 }

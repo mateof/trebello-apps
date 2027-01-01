@@ -11,6 +11,7 @@ const PALABRAS_SUELTAS = ['mesa', 'luna', 'verde', 'tren', 'queso', 'lluvia', 'c
 const PIEZAS = ['q', 'r', 'b', 'n'];
 const NOMBRES_MAQUINA = ['Bip', 'Clac', 'Zum', 'Tac', 'Pling', 'Chas', 'Runrún', 'Tilín', 'Plof', 'Cric', 'Zas', 'Boing', 'Toc'];
 const RITMOS = { calm: 2, normal: 1, fast: 0.4 };
+const REACCION = { preguntadas: 2, desde: 1500, hasta: 4000, personas: 2000, ritmoReal: 900 };
 const CON_MAQUINAS = { app: 20, reserva: 5, persona: 3, enlace: 6 };
 const plano = (nombre) => nombre.normalize('NFKC').toLowerCase().replace(/\s/gu, '');
 const mismoNombre = (a, b) => plano(a) === plano(b);
@@ -62,9 +63,9 @@ export function jugadaLegal(vista, azar) {
 const claveMiron = (sala, quien) => createHash('sha256').update(`${sala.id}|${quien}`).digest('base64url').slice(0, 10);
 
 export class Salas {
-  constructor({ juegos, reglas, avisar = () => {}, alTerminar = () => {}, semilla, ritmoBots = 900, pensar = () => null }) {
+  constructor({ juegos, reglas, avisar = () => {}, alTerminar = () => {}, semilla, ritmoBots = REACCION.ritmoReal, pensar = () => null, reaccionar = () => null }) {
     this.codigos = 0;
-    Object.assign(this, { juegos, reglas, avisar, alTerminar, semilla, ritmoBots, pensar, salas: new Map(), personas: new Map(), cerradas: [], serie: 0 });
+    Object.assign(this, { juegos, reglas, avisar, alTerminar, semilla, ritmoBots, pensar, reaccionar, salas: new Map(), personas: new Map(), cerradas: [], serie: 0 });
   }
 
   persona(id, datos = {}) {
@@ -257,9 +258,13 @@ export class Salas {
     for (const [i, asiento] of sala.seats.entries()) if (esMaquina(asiento)) asiento.maquina.oidos = [...(asiento.maquina.oidos ?? []), ...paraAsiento(sala.mesa.events, i)];
   }
 
-  trasJugada(sala) {
-    clearTimeout(sala.reloj);
-    clearTimeout(sala.bot);
+  parar(sala) {
+    for (const espera of [sala.reloj, sala.bot, ...(sala.reacciones ?? [])]) clearTimeout(espera);
+    sala.reacciones = [];
+  }
+
+  trasJugada(sala, { turno = null } = {}) {
+    this.parar(sala);
     this.oir(sala);
     const fin = sala.mesa.result() ?? sala.forzado ?? null;
     if (fin) {
@@ -270,12 +275,38 @@ export class Salas {
       return;
     }
     const propio = this.reglas[sala.game].timer?.(sala.mesa.state, sala.mesa.context(null));
-    const plazo = propio === undefined ? sala.turnSeconds * 1000 || null : propio;
+    const seguido = turno !== null && turno.join() === sala.mesa.turn().join() && sala.deadline !== null;
+    const plazo = propio !== undefined ? propio : seguido ? Math.max(0, sala.deadline - Date.now()) : sala.turnSeconds * 1000 || null;
     sala.deadline = plazo === null ? null : Date.now() + plazo;
     this.difundir(sala, sala.mesa.events);
     if (plazo !== null) sala.reloj = setTimeout(() => this.vencer(sala), acotar(plazo + 150));
     const bots = sala.mesa.turn().filter((asiento) => esMaquina(sala.seats[asiento]) || this.personas.get(sala.seats[asiento].persona)?.bot);
-    if (bots.length) sala.bot = setTimeout(() => this.jugarBot(sala, bots[0]), acotar(this.ritmoBots * (esMaquina(sala.seats[bots[0]]) ? RITMOS[sala.pace] : 1)));
+    const libres = sala.mesa.outOfTurn().filter((asiento) => !sala.mesa.turn().includes(asiento));
+    const escala = this.ritmoBots / REACCION.ritmoReal;
+    const minimo = libres.some((asiento) => sala.seats[asiento].persona && !sala.seats[asiento].left) ? REACCION.personas * escala : 0;
+    if (bots.length) sala.bot = setTimeout(() => this.jugarBot(sala, bots[0]), acotar(Math.max(minimo, this.ritmoBots * (esMaquina(sala.seats[bots[0]]) ? RITMOS[sala.pace] : 1))));
+    this.dejarReaccionar(sala, libres.filter((asiento) => esMaquina(sala.seats[asiento])), escala);
+  }
+
+  dejarReaccionar(sala, maquinas, escala) {
+    if (!maquinas.length) return;
+    this.azar ??= randomFrom(this.semilla ?? this.serie + 1);
+    sala.reacciones = this.azar.shuffle(maquinas).slice(0, REACCION.preguntadas).map((asiento) => setTimeout(() => this.reaccionarBot(sala, asiento), acotar((REACCION.desde + this.azar.int(REACCION.hasta - REACCION.desde)) * escala)));
+  }
+
+  reaccionarBot(sala, asiento) {
+    if (sala.status !== 'playing') return;
+    sala.mesa.now = Date.now();
+    const accion = this.reaccionar(sala, asiento);
+    const turno = sala.mesa.turn();
+    if (!accion) return;
+    try {
+      sala.mesa.act(asiento, accion);
+    } catch (fallo) {
+      if (!fallo.illegal) throw fallo;
+      return;
+    }
+    this.trasJugada(sala, { turno });
   }
 
   jugarBot(sala, asiento) {
@@ -312,15 +343,17 @@ export class Salas {
     if (asiento === null) throw error('not_member');
     if (sala.status !== 'playing') throw error('not_playing');
     sala.mesa.now = Date.now();
+    const turno = sala.mesa.turn();
+    const enTurno = turno.includes(asiento);
+    if (!enTurno && !sala.mesa.outOfTurn().includes(asiento)) throw error('not_your_turn');
     try {
       sala.mesa.act(asiento, accion);
     } catch (fallo) {
-      if (fallo.illegal === 'not_your_turn') throw error('not_your_turn');
       if (fallo.illegal) throw error('illegal_move', fallo.illegal);
       console.error(fallo);
       throw error('rules_error');
     }
-    this.trasJugada(sala);
+    this.trasJugada(sala, { turno: enTurno ? null : turno });
   }
 
   listo(sala, quien, valor) {
@@ -443,8 +476,7 @@ export class Salas {
   }
 
   clausurar(sala, motivo = 'closed') {
-    clearTimeout(sala.reloj);
-    clearTimeout(sala.bot);
+    this.parar(sala);
     const gente = this.miembros(sala);
     this.salas.delete(sala.id);
     if (motivo === 'closed') this.cerradas.push({ id: sala.id, code: sala.code, gente });
@@ -510,10 +542,7 @@ export class Salas {
   }
 
   cerrar() {
-    for (const sala of this.salas.values()) {
-      clearTimeout(sala.reloj);
-      clearTimeout(sala.bot);
-    }
+    for (const sala of this.salas.values()) this.parar(sala);
     this.salas.clear();
   }
 }

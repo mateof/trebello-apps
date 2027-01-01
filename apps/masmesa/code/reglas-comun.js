@@ -121,6 +121,8 @@ var Mesa = (() => {
       return { state, events: events.slice(-MAX_EVENTS) };
     }
     const turn = (state) => (state.over ? [] : spec.turn ? spec.turn(state) : [state.current]);
+    const outOfTurn = (state, ctx) => (state.over || !spec.outOfTurn ? [] : spec.outOfTurn.seats(state, ctx));
+    const mayAct = (state, type, ctx) => turn(state).includes(ctx.seat) || (outOfTurn(state, ctx).includes(ctx.seat) && spec.outOfTurn.actions.includes(type));
     const game = {
       options: (input, info) => spec.options(isRecord(input) ? input : {}, info),
       setup(ctx) {
@@ -134,7 +136,7 @@ var Mesa = (() => {
         if (state.over) fail('game_over');
         if (!isRecord(action) || !own(action, 'type') || typeof action.type !== 'string') fail('bad_action');
         if (!own(spec.actions, action.type)) fail('unknown_action');
-        if (!turn(state).includes(ctx.seat)) fail('not_your_turn');
+        if (!mayAct(state, action.type, ctx)) fail('not_your_turn');
         return run(state, (emit) => spec.actions[action.type](state, action, ctx, emit));
       },
       view(state, seat, ctx) {
@@ -160,6 +162,7 @@ var Mesa = (() => {
         else finish(state, emit, [1 - seat], 'abandon');
       }),
     };
+    if (spec.outOfTurn) game.outOfTurn = outOfTurn;
     if (spec.timer) game.timer = (state, ctx) => (state.over ? null : spec.timer(state, ctx));
     defineGame(id, game);
   }

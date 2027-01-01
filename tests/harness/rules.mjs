@@ -74,7 +74,7 @@ export class Table {
   }
 
   act(seat, action) {
-    if (!this.turn().includes(seat)) throw Object.assign(new Error('not_your_turn'), { illegal: 'not_your_turn' });
+    if (!this.turn().includes(seat) && !this.outOfTurn().includes(seat)) throw Object.assign(new Error('not_your_turn'), { illegal: 'not_your_turn' });
     return this.apply(this.rules.act(clone(this.state), clone(action), this.context(seat, true)));
   }
 
@@ -93,6 +93,10 @@ export class Table {
 
   turn() {
     return clone(this.rules.turn(clone(this.state), this.context(null)));
+  }
+
+  outOfTurn() {
+    return this.result() || !this.rules.outOfTurn ? [] : clone(this.rules.outOfTurn(clone(this.state), this.context(null)));
   }
 
   result() {

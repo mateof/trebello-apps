@@ -39,7 +39,7 @@ const valor = (clave, base) => datos.get(clave) ?? base;
 const info = await (await fetch(`/info?${datos}`)).json();
 const formulario = document.querySelector('form');
 const campos = [
-  ['app', 'App', info.apps], ['vista', 'Vista', info.vistas], ['juego', 'Juego', ['', ...info.juegos]], ['asientos', 'Asientos', ['', '2', '3', '4', '5', '6', '7', '8', '9', '10']], ['paneles', 'Paneles', ['1', '2', '3', '4', '5', '6']],
+  ['app', 'App', info.apps], ['vista', 'Vista', info.vistas], ['juego', 'Juego', ['', ...info.juegos]], ['asientos', 'Asientos', ['', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12']], ['paneles', 'Paneles', ['1', '2', '3', '4', '5', '6']],
   ['fase', 'Empezar en', ['salon', 'espera', 'partida']], ['tema', 'Tema', ['claro', 'oscuro']], ['idioma', 'Idioma', ['es', 'gl', 'en']], ['tam', 'Pantalla', ['360x640', '390x844', '844x390', '1280x800']], ['ritmo', 'Bots (ms)', ['900', '300', '100', '2500']], ['semilla', 'Semilla', ['', '1', '2', '3', '7']], ['invitado', 'Invitados', ['', '1']],
 ];
 for (const [clave, rotulo, valores] of campos) {
