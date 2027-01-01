@@ -1,141 +1,141 @@
 var PreguntasAviso = "The questions about capitals, countries, works and authors come from Wikidata (https://www.wikidata.org), under CC0. The other questions in this group were written for this app.";
 var Preguntas = `
-cas0|What do people in Spain eat with each stroke of midnight on New Year's Eve?|Grapes|Cherries|Chestnuts|Olives
-cas0|How many grapes do people in Spain eat at New Year?|12|10|7|24
-cas0|Who brings presents in Spain on the night of 5 January?|The Three Wise Men|The Tooth Mouse|The Fairy Godmother|The Easter Bunny
-cas0|Who leaves a coin for a lost tooth in Spain?|Pérez the Mouse|Puss in Boots|The Big Bad Wolf|The Easter Bunny
-cas1|What is the main ingredient of Andalusian gazpacho?|Tomato|Pumpkin|Lentils|Carrot
-cas0|Which two ingredients are always in a Spanish omelette?|Eggs and potatoes|Bread and cheese|Rice and chicken|Flour and honey
-cas1|Which Spanish region is paella from?|Valencia|Galicia|Asturias|Extremadura
-cas1|In which city is the Fallas festival held?|Valencia|Seville|Bilbao|Zaragoza
-cas1|In which city do the San Fermín bull runs take place?|Pamplona|Burgos|Logroño|Toledo
-cas2|What do people throw at the festival in Buñol?|Tomatoes|Flour|Oranges|Eggs
-cas1|What is the highest mountain in Spain?|Teide|Mulhacén|Aneto|Naranjo de Bulnes
-cas2|What is the highest mountain on the Iberian Peninsula?|Mulhacén|Teide|Aneto|Veleta
-cas1|What is the longest river that flows only through Spain?|The Ebro|The Tagus|The Douro|The Minho
-cas2|Which river flows through Seville?|The Guadalquivir|The Guadiana|The Ebro|The Tagus
-cas2|Which river flows through Zaragoza?|The Ebro|The Douro|The Júcar|The Segura
-cas2|How many autonomous communities does Spain have?|17|15|19|50
-cas2|How many provinces does Spain have?|50|17|48|52
-cas3|In which year was Spain's current constitution approved?|1978|1931|1975|1986
-cas3|In which year did Spain join the European Economic Community?|1986|1975|1992|1999
-cas2|Which Spanish city hosted the 1992 Universal Exposition?|Seville|Barcelona|Madrid|Valencia
-cas1|Which architect designed the Sagrada Família?|Antoni Gaudí|Santiago Calatrava|Rafael Moneo|Le Corbusier
-cas2|In which Spanish city is the mosque with red and white arches?|Córdoba|Granada|Málaga|Toledo
-cas1|Which city has Spain's most famous Roman aqueduct?|Segovia|Cádiz|Oviedo|Murcia
-cas2|In which Spanish region is the Altamira cave?|Cantabria|Asturias|Navarre|Aragon
-cas2|Which Spanish city is known for its Hanging Houses?|Cuenca|Ronda|Ávila|Soria
-cas2|Which Spanish city still has its complete medieval wall?|Ávila|Madrid|Bilbao|Málaga
-cas1|Which group of islands does Tenerife belong to?|The Canaries|The Balearics|The Cíes|The Azores
-cas1|Which of these islands is in the Balearics?|Menorca|La Palma|Lanzarote|La Gomera
-cas2|What is Spain's largest island?|Majorca|Tenerife|Fuerteventura|Ibiza
-cas2|What is the “silbo gomero” of La Gomera?|A whistled language|A cheese|A dance|A wind
-cas2|Which Spanish region is the bean stew fabada from?|Asturias|Murcia|Andalusia|The Canary Islands
-cas2|Which island is the pastry called ensaimada from?|Majorca|Tenerife|Lanzarote|La Palma
-cas1|Which instrument usually accompanies flamenco?|The guitar|The violin|The bagpipes|The piano
-cas3|Which king had the monastery of El Escorial built?|Philip II|Charles III|Alfonso X|Ferdinand VII
-cas3|Which Castilian king was known as “the Wise”?|Alfonso X|Philip II|Charles I|Peter I
-cas1|Who were Spain's Catholic Monarchs?|Isabella and Ferdinand|Charles and Isabella|Philip and Mary|Joanna and Philip
-cas1|What was the name of Don Quixote's horse?|Rocinante|Babieca|Pegasus|Bucephalus
-cas1|Who was Don Quixote's squire?|Sancho Panza|Lazarillo|El Cid|Don Juan
-cas2|What was the name of El Cid's horse?|Babieca|Rocinante|Tornado|Platero
-cas1|What did Don Quixote think the windmills were?|Giants|Dragons|Castles|Trees
-cas0|What colours are the stripes on the Spanish flag?|Red and yellow|Blue and white|Green and red|Black and white
-cas0|What is the capital of Spain?|Madrid|Barcelona|Seville|Valencia
-cas2|On which date is Spain's national day?|12 October|6 December|2 May|25 July
-cas1|What is the capital of Galicia?|Santiago de Compostela|A Coruña|Vigo|Lugo
-cas0|How many provinces does Galicia have?|4|3|5|8
-cas1|On which date is the Day of Galicia?|25 July|17 May|12 October|1 November
-cas1|On which date is Galician Literature Day?|17 May|25 July|23 April|24 June
-cas2|Who was honoured on the first Galician Literature Day, in 1963?|Rosalía de Castro|Castelao|Curros Enríquez|Emilia Pardo Bazán
-cas1|What is the Roman lighthouse in A Coruña called?|Tower of Hercules|Torre del Oro|Tower of Breogán|Belém Tower
-cas1|Which Galician city is surrounded by a complete Roman wall?|Lugo|Vigo|Ferrol|Ourense
-cas2|Which Galician city is famous for its hot springs?|Ourense|A Coruña|Ferrol|Pontevedra
-cas1|What is roasted at the Galician magosto festivals?|Chestnuts|Walnuts|Acorns|Hazelnuts
-cas1|What is the longest river in Galicia?|The Minho|The Sil|The Ulla|The Tambre
-cas2|The last stretch of the River Minho is a border with which country?|Portugal|France|Andorra|Morocco
-cas1|Which shellfish is pulled off the rocks on the Costa da Morte?|Goose barnacles|Shrimps|Lobsters|Prawns
-cas0|Which animal is eaten “á feira”, with oil and paprika, in Galicia?|Octopus|Pig|Sardines|Chicken
-cas1|What is the main ingredient of a Santiago cake?|Almonds|Chocolate|Apples|Lemons
-cas1|Which Spanish peppers are said to be “some hot, some not”?|Padrón|Piquillo|Gernika|Espelette
-cas1|Which instrument is typical of Galician music?|The bagpipes|The saxophone|The harmonica|The banjo
-cas1|Where does the Camino de Santiago end?|Santiago Cathedral|The Sagrada Família|The Alhambra|Burgos Cathedral
-cas1|What symbol do pilgrims on the Camino de Santiago carry?|A scallop shell|A starfish|An eagle feather|An oak leaf
-cas2|What is the giant incense burner in Santiago Cathedral called?|Botafumeiro|Berenguela|Pórtico|Obradoiro
-cas3|Who carved the Pórtico da Gloria?|Master Mateo|Gregorio Fernández|Master Esteban|Alonso Berruguete
-cas2|The Cíes Islands lie off which city?|Vigo|Ferrol|A Coruña|Ribadeo
-cas2|In which province is As Catedrais beach?|Lugo|A Coruña|Pontevedra|Asturias
-cas2|Which Galician cape did the Romans think was the end of the world?|Fisterra|Ortegal|Estaca de Bares|Vilán
-cas2|Which Galician author wrote and drew “Cousas da vida”?|Castelao|Celso Emilio Ferreiro|Manuel Rivas|Eduardo Pondal
-cas3|Who wrote the words of the Galician anthem?|Eduardo Pondal|Rosalía de Castro|Curros Enríquez|Ramón Cabanillas
-cas3|Who wrote the novel “Los pazos de Ulloa”?|Emilia Pardo Bazán|Rosalía de Castro|Concepción Arenal|Carmen Laforet
-cas1|What are witches called in Galicia?|Meigas|Mouras|Lavandeiras|Xanas
-cas2|What is an hórreo?|A granary on pillars|A water mill|A bread oven|A stone bridge
-cas2|Which carnival characters from Verín wear cowbells?|Cigarróns|Peliqueiros|Pantallas|Boteiros
-cas2|What is carnival called in Galician?|Entroido|Magosto|Samaín|Romaría
-cas1|Which sea lies off the coast of Asturias?|The Cantabrian Sea|The Mediterranean|The Baltic|The Alboran Sea
-cas1|Which drink is poured from a height in Asturias?|Cider|Horchata|Red wine|Beer
-cas1|What is Valencian horchata made from?|Tiger nuts|Almonds|Rice|Oats
-cas2|Which city holds the Tamborrada on 20 January?|San Sebastián|Santander|Gijón|Huelva
-cas1|What is given along with a book on Saint George's Day in Catalonia?|A rose|A candle|A watch|An orange
-cas2|Which famous Madrid art museum opened in 1819?|The Prado|The Reina Sofía|The Thyssen|The Sorolla
-cas2|Which protected animal with tufted ears lives in Doñana?|The Iberian lynx|The brown bear|The Iberian wolf|The wildcat
-cas3|Which Galician scientist was a pioneer in the study of marine plankton?|Ángeles Alvariño|Margarita Salas|María Moliner|Clara Campoamor
-cas2|Who championed votes for women in Spain in 1931?|Clara Campoamor|María Moliner|Emilia Pardo Bazán|Isabella II
-cas3|Which Spaniard won the 1906 Nobel Prize in Medicine for work on neurons?|Santiago Ramón y Cajal|Severo Ochoa|Gregorio Marañón|Isaac Peral
-cas3|Who invented the autogyro, a forerunner of the helicopter?|Juan de la Cierva|Isaac Peral|Leonardo Torres Quevedo|Narcís Monturiol
-cas2|Who designed an electric submarine launched in Cádiz in 1888?|Isaac Peral|Juan de la Cierva|Severo Ochoa|Blas de Lezo
-cas1|About how many kilometres wide is the Iberian Peninsula?|About 1,000|About 100|About 5,000|About 20,000
-dia0|What colour do you get by mixing blue and yellow?|Green|Orange|Purple|Brown
-dia0|What colour do you get by mixing red and yellow?|Orange|Green|Purple|Grey
-dia0|What colour do you get by mixing red and white?|Pink|Green|Orange|Blue
-dia0|How many days are in a week?|7|5|10|12
-dia0|How many months are in a year?|12|10|7|24
-dia0|Which day comes after Thursday?|Friday|Wednesday|Saturday|Monday
-dia0|How many minutes are in an hour?|60|30|100|24
-dia0|How many hours are in a day?|24|12|60|10
-dia0|Which month comes after March?|April|February|May|January
-dia0|Which season is the hottest in Spain?|Summer|Winter|Autumn|Spring
-dia0|In which season do many trees lose their leaves?|Autumn|Spring|Summer|None
-dia0|What colour must the light be before you cross the road?|Green|Red|Amber|Blue
-dia0|What is cheese made from?|Milk|Eggs|Flour|Honey
-dia0|What is bread mainly made from?|Flour|Honey|Cheese|Chocolate
-dia0|Which fruit are raisins made from?|Grapes|Bananas|Watermelons|Lemons
-dia0|Which fruit is yellow and easy to peel by hand?|The banana|The strawberry|The watermelon|The grape
-dia0|What do we use to tell the time?|A clock|A ruler|A thermometer|A compass
-dia0|What does a thermometer measure?|Temperature|Weight|Length|Time
-dia0|How many wheels does a tricycle have?|3|2|4|6
-dia0|How many wheels does a bicycle have?|2|1|3|4
-dia0|How many colours is a rainbow said to have?|7|5|10|12
-dia0|Who puts out fires?|Firefighters|Postal workers|Bakers|Painters
-dia0|Who looks after sick animals?|A vet|A dentist|An architect|A pilot
-dia0|Where do you keep ice cream so it does not melt?|In the freezer|In the oven|In the wardrobe|In the washing machine
-dia0|What is 5 + 3?|8|7|9|6
-dia0|What is 10 − 4?|6|5|7|4
-dia0|What is 3 × 4?|12|7|9|14
-dia0|What is double 6?|12|8|10|16
-dia0|How many sides does a triangle have?|3|4|5|6
-dia0|How many things are in a dozen?|12|6|10|20
-dia0|What must you put on in a car before it sets off?|A seat belt|A helmet|A swimsuit|Goggles
-dia1|How many days are in a leap year?|366|365|364|360
-dia1|How many years are in a century?|100|10|50|1000
-dia1|How many grams are in a kilogram?|1000|100|10|500
-dia1|At how many degrees Celsius does water boil at sea level?|100|50|80|150
-dia1|How many cards are in a standard deck without jokers?|52|40|48|54
-dia1|What are the suits of a Spanish deck?|Coins, cups, swords and clubs|Spades, hearts, diamonds and clubs|Suns, moons, cups and spades|Coins, spades, cups and hearts
-dia1|How many squares are on a chessboard?|64|32|81|100
-dia1|In chess, which piece moves in an L shape?|The knight|The bishop|The rook|The queen
-dia1|What do opposite faces of a die add up to?|7|6|8|9
-dia1|Which country is sushi from?|Japan|Thailand|Mexico|Greece
-dia1|Which country is pizza from?|Italy|Greece|France|Turkey
-dia1|Which country are tacos from?|Mexico|Brazil|Portugal|Cuba
-dia2|What is hummus made from?|Chickpeas|Lentils|Aubergine|Beans
-dia2|What is guacamole made from?|Avocado|Cucumber|Peas|Kiwi
-dia2|Which plant does chocolate come from?|Cacao|Coffee|Vanilla|Sugar cane
-dia2|Which country is feta cheese from?|Greece|Switzerland|Italy|Denmark
-dia2|Which liquid metal was used in old thermometers?|Mercury|Lead|Iron|Silver
-dia2|When is International Women's Day?|8 March|1 May|14 February|25 April
-dia2|How many zeros are in a million?|6|5|7|9
+cas0h|What do people in Spain eat with each stroke of midnight on New Year's Eve?|Grapes|Cherries|Chestnuts|Olives
+cas0h|How many grapes do people in Spain eat at New Year?|12|10|7|24
+cas0h|Who brings presents in Spain on the night of 5 January?|The Three Wise Men|The Tooth Mouse|The Fairy Godmother|The Easter Bunny
+cas0a|Who leaves a coin for a lost tooth in Spain?|Pérez the Mouse|Puss in Boots|The Big Bad Wolf|The Easter Bunny
+cas1c|What is the main ingredient of Andalusian gazpacho?|Tomato|Pumpkin|Lentils|Carrot
+cas0c|Which two ingredients are always in a Spanish omelette?|Eggs and potatoes|Bread and cheese|Rice and chicken|Flour and honey
+cas1g|Which Spanish region is paella from?|Valencia|Galicia|Asturias|Extremadura
+cas1g|In which city is the Fallas festival held?|Valencia|Seville|Bilbao|Zaragoza
+cas1g|In which city do the San Fermín bull runs take place?|Pamplona|Burgos|Logroño|Toledo
+cas2g|What do people throw at the festival in Buñol?|Tomatoes|Flour|Oranges|Eggs
+cas1g|What is the highest mountain in Spain?|Teide|Mulhacén|Aneto|Naranjo de Bulnes
+cas2g|What is the highest mountain on the Iberian Peninsula?|Mulhacén|Teide|Aneto|Veleta
+cas1g|What is the longest river that flows only through Spain?|The Ebro|The Tagus|The Douro|The Minho
+cas2g|Which river flows through Seville?|The Guadalquivir|The Guadiana|The Ebro|The Tagus
+cas2g|Which river flows through Zaragoza?|The Ebro|The Douro|The Júcar|The Segura
+cas2g|How many autonomous communities does Spain have?|17|15|19|50
+cas2g|How many provinces does Spain have?|50|17|48|52
+cas3h|In which year was Spain's current constitution approved?|1978|1931|1975|1986
+cas3h|In which year did Spain join the European Economic Community?|1986|1975|1992|1999
+cas2g|Which Spanish city hosted the 1992 Universal Exposition?|Seville|Barcelona|Madrid|Valencia
+cas1a|Which architect designed the Sagrada Família?|Antoni Gaudí|Santiago Calatrava|Rafael Moneo|Le Corbusier
+cas2g|In which Spanish city is the mosque with red and white arches?|Córdoba|Granada|Málaga|Toledo
+cas1g|Which city has Spain's most famous Roman aqueduct?|Segovia|Cádiz|Oviedo|Murcia
+cas2g|In which Spanish region is the Altamira cave?|Cantabria|Asturias|Navarre|Aragon
+cas2g|Which Spanish city is known for its Hanging Houses?|Cuenca|Ronda|Ávila|Soria
+cas2g|Which Spanish city still has its complete medieval wall?|Ávila|Madrid|Bilbao|Málaga
+cas1g|Which group of islands does Tenerife belong to?|The Canaries|The Balearics|The Cíes|The Azores
+cas1g|Which of these islands is in the Balearics?|Menorca|La Palma|Lanzarote|La Gomera
+cas2g|What is Spain's largest island?|Majorca|Tenerife|Fuerteventura|Ibiza
+cas2g|What is the “silbo gomero” of La Gomera?|A whistled language|A cheese|A dance|A wind
+cas2g|Which Spanish region is the bean stew fabada from?|Asturias|Murcia|Andalusia|The Canary Islands
+cas2g|Which island is the pastry called ensaimada from?|Majorca|Tenerife|Lanzarote|La Palma
+cas1e|Which instrument usually accompanies flamenco?|The guitar|The violin|The bagpipes|The piano
+cas3h|Which king had the monastery of El Escorial built?|Philip II|Charles III|Alfonso X|Ferdinand VII
+cas3h|Which Castilian king was known as “the Wise”?|Alfonso X|Philip II|Charles I|Peter I
+cas1h|Who were Spain's Catholic Monarchs?|Isabella and Ferdinand|Charles and Isabella|Philip and Mary|Joanna and Philip
+cas1a|What was the name of Don Quixote's horse?|Rocinante|Babieca|Pegasus|Bucephalus
+cas1a|Who was Don Quixote's squire?|Sancho Panza|Lazarillo|El Cid|Don Juan
+cas2a|What was the name of El Cid's horse?|Babieca|Rocinante|Tornado|Platero
+cas1a|What did Don Quixote think the windmills were?|Giants|Dragons|Castles|Trees
+cas0g|What colours are the stripes on the Spanish flag?|Red and yellow|Blue and white|Green and red|Black and white
+cas0g|What is the capital of Spain?|Madrid|Barcelona|Seville|Valencia
+cas2h|On which date is Spain's national day?|12 October|6 December|2 May|25 July
+cas1g|What is the capital of Galicia?|Santiago de Compostela|A Coruña|Vigo|Lugo
+cas0g|How many provinces does Galicia have?|4|3|5|8
+cas1h|On which date is the Day of Galicia?|25 July|17 May|12 October|1 November
+cas1h|On which date is Galician Literature Day?|17 May|25 July|23 April|24 June
+cas2h|Who was honoured on the first Galician Literature Day, in 1963?|Rosalía de Castro|Castelao|Curros Enríquez|Emilia Pardo Bazán
+cas1g|What is the Roman lighthouse in A Coruña called?|Tower of Hercules|Torre del Oro|Tower of Breogán|Belém Tower
+cas1g|Which Galician city is surrounded by a complete Roman wall?|Lugo|Vigo|Ferrol|Ourense
+cas2g|Which Galician city is famous for its hot springs?|Ourense|A Coruña|Ferrol|Pontevedra
+cas1h|What is roasted at the Galician magosto festivals?|Chestnuts|Walnuts|Acorns|Hazelnuts
+cas1g|What is the longest river in Galicia?|The Minho|The Sil|The Ulla|The Tambre
+cas2g|The last stretch of the River Minho is a border with which country?|Portugal|France|Andorra|Morocco
+cas1c|Which shellfish is pulled off the rocks on the Costa da Morte?|Goose barnacles|Shrimps|Lobsters|Prawns
+cas0c|Which animal is eaten “á feira”, with oil and paprika, in Galicia?|Octopus|Pig|Sardines|Chicken
+cas1c|What is the main ingredient of a Santiago cake?|Almonds|Chocolate|Apples|Lemons
+cas1g|Which Spanish peppers are said to be “some hot, some not”?|Padrón|Piquillo|Gernika|Espelette
+cas1e|Which instrument is typical of Galician music?|The bagpipes|The saxophone|The harmonica|The banjo
+cas1g|Where does the Camino de Santiago end?|Santiago Cathedral|The Sagrada Família|The Alhambra|Burgos Cathedral
+cas1h|What symbol do pilgrims on the Camino de Santiago carry?|A scallop shell|A starfish|An eagle feather|An oak leaf
+cas2h|What is the giant incense burner in Santiago Cathedral called?|Botafumeiro|Berenguela|Pórtico|Obradoiro
+cas3a|Who carved the Pórtico da Gloria?|Master Mateo|Gregorio Fernández|Master Esteban|Alonso Berruguete
+cas2g|The Cíes Islands lie off which city?|Vigo|Ferrol|A Coruña|Ribadeo
+cas2g|In which province is As Catedrais beach?|Lugo|A Coruña|Pontevedra|Asturias
+cas2g|Which Galician cape did the Romans think was the end of the world?|Fisterra|Ortegal|Estaca de Bares|Vilán
+cas2a|Which Galician author wrote and drew “Cousas da vida”?|Castelao|Celso Emilio Ferreiro|Manuel Rivas|Eduardo Pondal
+cas3a|Who wrote the words of the Galician anthem?|Eduardo Pondal|Rosalía de Castro|Curros Enríquez|Ramón Cabanillas
+cas3a|Who wrote the novel “Los pazos de Ulloa”?|Emilia Pardo Bazán|Rosalía de Castro|Concepción Arenal|Carmen Laforet
+cas1h|What are witches called in Galicia?|Meigas|Mouras|Lavandeiras|Xanas
+cas2h|What is an hórreo?|A granary on pillars|A water mill|A bread oven|A stone bridge
+cas2h|Which carnival characters from Verín wear cowbells?|Cigarróns|Peliqueiros|Pantallas|Boteiros
+cas2g|What is carnival called in Galician?|Entroido|Magosto|Samaín|Romaría
+cas1g|Which sea lies off the coast of Asturias?|The Cantabrian Sea|The Mediterranean|The Baltic|The Alboran Sea
+cas1g|Which drink is poured from a height in Asturias?|Cider|Horchata|Red wine|Beer
+cas1g|What is Valencian horchata made from?|Tiger nuts|Almonds|Rice|Oats
+cas2g|Which city holds the Tamborrada on 20 January?|San Sebastián|Santander|Gijón|Huelva
+cas1h|What is given along with a book on Saint George's Day in Catalonia?|A rose|A candle|A watch|An orange
+cas2a|Which famous Madrid art museum opened in 1819?|The Prado|The Reina Sofía|The Thyssen|The Sorolla
+cas2c|Which protected animal with tufted ears lives in Doñana?|The Iberian lynx|The brown bear|The Iberian wolf|The wildcat
+cas3c|Which Galician scientist was a pioneer in the study of marine plankton?|Ángeles Alvariño|Margarita Salas|María Moliner|Clara Campoamor
+cas2h|Who championed votes for women in Spain in 1931?|Clara Campoamor|María Moliner|Emilia Pardo Bazán|Isabella II
+cas3c|Which Spaniard won the 1906 Nobel Prize in Medicine for work on neurons?|Santiago Ramón y Cajal|Severo Ochoa|Gregorio Marañón|Isaac Peral
+cas3c|Who invented the autogyro, a forerunner of the helicopter?|Juan de la Cierva|Isaac Peral|Leonardo Torres Quevedo|Narcís Monturiol
+cas2c|Who designed an electric submarine launched in Cádiz in 1888?|Isaac Peral|Juan de la Cierva|Severo Ochoa|Blas de Lezo
+cas1g|About how many kilometres wide is the Iberian Peninsula?|About 1,000|About 100|About 5,000|About 20,000
+dia0a|What colour do you get by mixing blue and yellow?|Green|Orange|Purple|Brown
+dia0a|What colour do you get by mixing red and yellow?|Orange|Green|Purple|Grey
+dia0a|What colour do you get by mixing red and white?|Pink|Green|Orange|Blue
+dia0c|How many days are in a week?|7|5|10|12
+dia0c|How many months are in a year?|12|10|7|24
+dia0c|Which day comes after Thursday?|Friday|Wednesday|Saturday|Monday
+dia0c|How many minutes are in an hour?|60|30|100|24
+dia0c|How many hours are in a day?|24|12|60|10
+dia0c|Which month comes after March?|April|February|May|January
+dia0c|Which season is the hottest in Spain?|Summer|Winter|Autumn|Spring
+dia0c|In which season do many trees lose their leaves?|Autumn|Spring|Summer|None
+dia0c|What colour must the light be before you cross the road?|Green|Red|Amber|Blue
+dia0c|What is cheese made from?|Milk|Eggs|Flour|Honey
+dia0c|What is bread mainly made from?|Flour|Honey|Cheese|Chocolate
+dia0c|Which fruit are raisins made from?|Grapes|Bananas|Watermelons|Lemons
+dia0c|Which fruit is yellow and easy to peel by hand?|The banana|The strawberry|The watermelon|The grape
+dia0c|What do we use to tell the time?|A clock|A ruler|A thermometer|A compass
+dia0c|What does a thermometer measure?|Temperature|Weight|Length|Time
+dia0c|How many wheels does a tricycle have?|3|2|4|6
+dia0d|How many wheels does a bicycle have?|2|1|3|4
+dia0c|How many colours is a rainbow said to have?|7|5|10|12
+dia0c|Who puts out fires?|Firefighters|Postal workers|Bakers|Painters
+dia0c|Who looks after sick animals?|A vet|A dentist|An architect|A pilot
+dia0c|Where do you keep ice cream so it does not melt?|In the freezer|In the oven|In the wardrobe|In the washing machine
+dia0c|What is 5 + 3?|8|7|9|6
+dia0c|What is 10 − 4?|6|5|7|4
+dia0c|What is 3 × 4?|12|7|9|14
+dia0c|What is double 6?|12|8|10|16
+dia0c|How many sides does a triangle have?|3|4|5|6
+dia0c|How many things are in a dozen?|12|6|10|20
+dia0c|What must you put on in a car before it sets off?|A seat belt|A helmet|A swimsuit|Goggles
+dia1c|How many days are in a leap year?|366|365|364|360
+dia1c|How many years are in a century?|100|10|50|1000
+dia1c|How many grams are in a kilogram?|1000|100|10|500
+dia1c|At how many degrees Celsius does water boil at sea level?|100|50|80|150
+dia1e|How many cards are in a standard deck without jokers?|52|40|48|54
+dia1e|What are the suits of a Spanish deck?|Coins, cups, swords and clubs|Spades, hearts, diamonds and clubs|Suns, moons, cups and spades|Coins, spades, cups and hearts
+dia1e|How many squares are on a chessboard?|64|32|81|100
+dia1e|In chess, which piece moves in an L shape?|The knight|The bishop|The rook|The queen
+dia1c|What do opposite faces of a die add up to?|7|6|8|9
+dia1g|Which country is sushi from?|Japan|Thailand|Mexico|Greece
+dia1g|Which country is pizza from?|Italy|Greece|France|Turkey
+dia1g|Which country are tacos from?|Mexico|Brazil|Portugal|Cuba
+dia2c|What is hummus made from?|Chickpeas|Lentils|Aubergine|Beans
+dia2c|What is guacamole made from?|Avocado|Cucumber|Peas|Kiwi
+dia2c|Which plant does chocolate come from?|Cacao|Coffee|Vanilla|Sugar cane
+dia2g|Which country is feta cheese from?|Greece|Switzerland|Italy|Denmark
+dia2c|Which liquid metal was used in old thermometers?|Mercury|Lead|Iron|Silver
+dia2h|When is International Women's Day?|8 March|1 May|14 February|25 April
+dia2c|How many zeros are in a million?|6|5|7|9
 nat0|Which animal makes honey?|The bee|The ant|The butterfly|The fly
 nat0|How many legs does a spider have?|8|6|4|10
 nat0|Which animal has the longest neck?|The giraffe|The camel|The horse|The elephant
@@ -251,14 +251,14 @@ art0|Which note comes after do, re, mi?|Fa|So|La|Ti
 art0|Which instrument is played with sticks?|The drum|The trumpet|The violin|The flute
 art1|Which painter cut off part of his ear?|Vincent van Gogh|Pablo Picasso|Salvador Dalí|Claude Monet
 art1|In which city was Pablo Picasso born?|Málaga|Barcelona|Seville|Madrid
-art1|Which English city were The Beatles from?|Liverpool|London|Manchester|Bristol
-art1|Who was the lead singer of Queen?|Freddie Mercury|David Bowie|Elton John|Mick Jagger
-art1|Which singer was called “the King of Pop”?|Michael Jackson|Elvis Presley|Prince|Stevie Wonder
-art1|Which country is the singer Shakira from?|Colombia|Mexico|Argentina|Cuba
-art2|Which Spanish singer wrote and first recorded “Un ramito de violetas”?|Cecilia|Mari Trini|Rocío Jurado|Massiel
-art2|Which Galician band sang “Miña terra galega”?|Siniestro Total|Os Resentidos|Golpes Bajos|Luar na Lubre
-art2|Which instrument is Carlos Núñez known for?|The bagpipes|The piano|The violin|The drums
-art2|Which Spanish singer won Eurovision in 1968 with “La, la, la”?|Massiel|Salomé|Karina|Rocío Jurado
+art1e|Which English city were The Beatles from?|Liverpool|London|Manchester|Bristol
+art1e|Who was the lead singer of Queen?|Freddie Mercury|David Bowie|Elton John|Mick Jagger
+art1e|Which singer was called “the King of Pop”?|Michael Jackson|Elvis Presley|Prince|Stevie Wonder
+art1e|Which country is the singer Shakira from?|Colombia|Mexico|Argentina|Cuba
+art2e|Which Spanish singer wrote and first recorded “Un ramito de violetas”?|Cecilia|Mari Trini|Rocío Jurado|Massiel
+art2e|Which Galician band sang “Miña terra galega”?|Siniestro Total|Os Resentidos|Golpes Bajos|Luar na Lubre
+art2e|Which instrument is Carlos Núñez known for?|The bagpipes|The piano|The violin|The drums
+art2e|Which Spanish singer won Eurovision in 1968 with “La, la, la”?|Massiel|Salomé|Karina|Rocío Jurado
 art2|Which composer kept writing music after going deaf?|Beethoven|Mozart|Vivaldi|Chopin
 art2|Which movement is Claude Monet associated with?|Impressionism|Cubism|Surrealism|Baroque
 art2|Who carved the marble “David” in Florence?|Michelangelo|Leonardo da Vinci|Rodin|Botticelli
@@ -732,76 +732,76 @@ cie3|Callisto is a moon of which planet?|Jupiter|Neptune|Saturn|Mars
 cie3|Enceladus is a moon of which planet?|Saturn|Uranus|Jupiter|Neptune
 cie3|Triton is a moon of which planet?|Neptune|Saturn|Mars|Jupiter
 cie3|Deimos is a moon of which planet?|Mars|Uranus|Jupiter|Neptune
-cas1|In which Spanish region is the province of Barcelona?|Catalonia|Asturias|Navarre|Galicia
-cas1|In which Spanish region is the province of Pontevedra?|Galicia|Catalonia|Navarre|Asturias
-cas1|In which Spanish region is the province of Zaragoza?|Aragon|Catalonia|Asturias|Galicia
-cas1|In which Spanish region is the province of Málaga?|Andalusia|Murcia|Catalonia|Galicia
-cas2|In which Spanish region is the province of Toledo?|Castilla–La Mancha|Madrid|Murcia|Basque Country
-cas2|In which Spanish region is the province of Cáceres?|Extremadura|Basque Country|Murcia|Navarre
-cas2|In which Spanish region is the province of Huesca?|Aragon|Navarre|Asturias|Extremadura
-cas2|In which Spanish region is the province of Cádiz?|Andalusia|Navarre|Murcia|Basque Country
-cas2|In which Spanish region is the province of León?|Castile and León|Murcia|Asturias|Madrid
-cas2|In which Spanish region is the province of Gipuzkoa?|Basque Country|Murcia|Extremadura|Navarre
-cas3|In which Spanish region is the province of Soria?|Castile and León|Murcia|Asturias|Aragon
-cas3|In which Spanish region is the province of Cuenca?|Castilla–La Mancha|Castile and León|Murcia|Andalusia
-cas3|In which Spanish region is the province of Teruel?|Aragon|Navarre|Murcia|Asturias
-cas3|In which Spanish region is the province of Zamora?|Castile and León|Murcia|Andalusia|Navarre
-cas3|In which Spanish region is the province of Palencia?|Castile and León|Madrid|Navarre|Murcia
-cas3|In which Spanish region is the province of Jaén?|Andalusia|Asturias|Navarre|Castile and León
-cas3|In which Spanish region is the province of Guadalajara?|Castilla–La Mancha|Murcia|Castile and León|Aragon
-cas3|In which Spanish region is the province of Albacete?|Castilla–La Mancha|Murcia|Castile and León|Madrid
-cas3|In which Spanish region is the province of Segovia?|Castile and León|Murcia|Andalusia|Madrid
-cas1|In which Galician province is Vigo?|Pontevedra|Ourense|A Coruña|Lugo
-cas1|In which Galician province is Ferrol?|A Coruña|Lugo|Ourense|Pontevedra
-cas2|In which Galician province is Cambados?|Pontevedra|A Coruña|Ourense|Lugo
-cas2|In which Galician province is Sanxenxo?|Pontevedra|Lugo|Ourense|A Coruña
-cas2|In which Galician province is Monforte de Lemos?|Lugo|A Coruña|Pontevedra|Ourense
-cas2|In which Galician province is Ribadeo?|Lugo|Pontevedra|Ourense|A Coruña
-cas2|In which Galician province is Viveiro?|Lugo|Pontevedra|A Coruña|Ourense
-cas2|In which Galician province is Betanzos?|A Coruña|Pontevedra|Lugo|Ourense
-cas2|In which Galician province is Verín?|Ourense|A Coruña|Lugo|Pontevedra
-cas2|In which Galician province is Tui?|Pontevedra|A Coruña|Lugo|Ourense
-cas2|In which Galician province is Fisterra?|A Coruña|Ourense|Lugo|Pontevedra
-cas2|In which Galician province is O Grove?|Pontevedra|A Coruña|Ourense|Lugo
-cas2|In which Galician province is Vilagarcía de Arousa?|Pontevedra|Ourense|Lugo|A Coruña
-cas3|In which Galician province is Allariz?|Ourense|A Coruña|Pontevedra|Lugo
-cas3|In which Galician province is Mondoñedo?|Lugo|Ourense|Pontevedra|A Coruña
-cas3|In which Galician province is Sarria?|Lugo|A Coruña|Ourense|Pontevedra
-cas3|In which Galician province is Noia?|A Coruña|Pontevedra|Ourense|Lugo
-cas3|In which Galician province is Ortigueira?|A Coruña|Ourense|Pontevedra|Lugo
-cas3|In which Galician province is Lalín?|Pontevedra|Lugo|A Coruña|Ourense
-cas3|In which Galician province is Baiona?|Pontevedra|Ourense|A Coruña|Lugo
-cas3|In which Galician province is Muxía?|A Coruña|Pontevedra|Ourense|Lugo
-cas3|In which Galician province is O Carballiño?|Ourense|Pontevedra|Lugo|A Coruña
-cas3|In which Galician province is Foz?|Lugo|Ourense|Pontevedra|A Coruña
-cas3|In which Galician province is Burela?|Lugo|Ourense|Pontevedra|A Coruña
-cas3|In which Galician province is Padrón?|A Coruña|Pontevedra|Ourense|Lugo
-cas3|In which Galician province is A Estrada?|Pontevedra|A Coruña|Lugo|Ourense
-art1|Which country is the band ABBA from?|Sweden|Italy|France|Mexico
-art1|Which country is the band U2 from?|Ireland|South Korea|Norway|Italy
-art1|Which country is the band AC/DC from?|Australia|South Korea|United Kingdom|Norway
-art1|Which country is the band BTS from?|South Korea|Norway|United States|Ireland
-art2|Which country is the band Rammstein from?|Germany|Ireland|United Kingdom|Norway
-art2|Which country is the band Metallica from?|United States|Mexico|France|Norway
-art2|Which country is the band Nirvana from?|United States|United Kingdom|France|Mexico
-art2|Which country is the band Daft Punk from?|France|Norway|Mexico|Sweden
-art2|Which country is the band Scorpions from?|Germany|France|Ireland|Norway
-art2|Which country is the band The Cranberries from?|Ireland|Norway|France|Italy
-art2|Which country is the band a-ha from?|Norway|Ireland|France|Italy
-art2|Which country is the band Måneskin from?|Italy|United States|France|Mexico
-art2|Which country is the band Queen from?|United Kingdom|United States|Ireland|Mexico
-art2|Which country is the band Kraftwerk from?|Germany|Norway|Ireland|United Kingdom
-art2|Which country is the band The Rolling Stones from?|United Kingdom|United States|Mexico|Norway
-art2|Which country is the band Soda Stereo from?|Argentina|Norway|United Kingdom|Italy
-art2|Which country is the band Maná from?|Mexico|Norway|Italy|France
-art3|Which country is the band Roxette from?|Sweden|Brazil|Australia|Canada
-art3|Which country is the band Nightwish from?|Finland|Germany|Sweden|Brazil
-art3|Which country is the band INXS from?|Australia|Brazil|Argentina|Finland
-art3|Which country is the band Sigur Rós from?|Iceland|Argentina|Canada|Sweden
-art3|Which country is the band Sepultura from?|Brazil|Sweden|Germany|Argentina
-art3|Which country is the band Die Toten Hosen from?|Germany|Sweden|Finland|Canada
-art3|Which country is the band Arcade Fire from?|Canada|Iceland|Germany|Brazil
-art3|Which country is the band Los Fabulosos Cadillacs from?|Argentina|Canada|Australia|Finland
+cas1g|In which Spanish region is the province of Barcelona?|Catalonia|Asturias|Navarre|Galicia
+cas1g|In which Spanish region is the province of Pontevedra?|Galicia|Catalonia|Navarre|Asturias
+cas1g|In which Spanish region is the province of Zaragoza?|Aragon|Catalonia|Asturias|Galicia
+cas1g|In which Spanish region is the province of Málaga?|Andalusia|Murcia|Catalonia|Galicia
+cas2g|In which Spanish region is the province of Toledo?|Castilla–La Mancha|Madrid|Murcia|Basque Country
+cas2g|In which Spanish region is the province of Cáceres?|Extremadura|Basque Country|Murcia|Navarre
+cas2g|In which Spanish region is the province of Huesca?|Aragon|Navarre|Asturias|Extremadura
+cas2g|In which Spanish region is the province of Cádiz?|Andalusia|Navarre|Murcia|Basque Country
+cas2g|In which Spanish region is the province of León?|Castile and León|Murcia|Asturias|Madrid
+cas2g|In which Spanish region is the province of Gipuzkoa?|Basque Country|Murcia|Extremadura|Navarre
+cas3g|In which Spanish region is the province of Soria?|Castile and León|Murcia|Asturias|Aragon
+cas3g|In which Spanish region is the province of Cuenca?|Castilla–La Mancha|Castile and León|Murcia|Andalusia
+cas3g|In which Spanish region is the province of Teruel?|Aragon|Navarre|Murcia|Asturias
+cas3g|In which Spanish region is the province of Zamora?|Castile and León|Murcia|Andalusia|Navarre
+cas3g|In which Spanish region is the province of Palencia?|Castile and León|Madrid|Navarre|Murcia
+cas3g|In which Spanish region is the province of Jaén?|Andalusia|Asturias|Navarre|Castile and León
+cas3g|In which Spanish region is the province of Guadalajara?|Castilla–La Mancha|Murcia|Castile and León|Aragon
+cas3g|In which Spanish region is the province of Albacete?|Castilla–La Mancha|Murcia|Castile and León|Madrid
+cas3g|In which Spanish region is the province of Segovia?|Castile and León|Murcia|Andalusia|Madrid
+cas1g|In which Galician province is Vigo?|Pontevedra|Ourense|A Coruña|Lugo
+cas1g|In which Galician province is Ferrol?|A Coruña|Lugo|Ourense|Pontevedra
+cas2g|In which Galician province is Cambados?|Pontevedra|A Coruña|Ourense|Lugo
+cas2g|In which Galician province is Sanxenxo?|Pontevedra|Lugo|Ourense|A Coruña
+cas2g|In which Galician province is Monforte de Lemos?|Lugo|A Coruña|Pontevedra|Ourense
+cas2g|In which Galician province is Ribadeo?|Lugo|Pontevedra|Ourense|A Coruña
+cas2g|In which Galician province is Viveiro?|Lugo|Pontevedra|A Coruña|Ourense
+cas2g|In which Galician province is Betanzos?|A Coruña|Pontevedra|Lugo|Ourense
+cas2g|In which Galician province is Verín?|Ourense|A Coruña|Lugo|Pontevedra
+cas2g|In which Galician province is Tui?|Pontevedra|A Coruña|Lugo|Ourense
+cas2g|In which Galician province is Fisterra?|A Coruña|Ourense|Lugo|Pontevedra
+cas2g|In which Galician province is O Grove?|Pontevedra|A Coruña|Ourense|Lugo
+cas2g|In which Galician province is Vilagarcía de Arousa?|Pontevedra|Ourense|Lugo|A Coruña
+cas3g|In which Galician province is Allariz?|Ourense|A Coruña|Pontevedra|Lugo
+cas3g|In which Galician province is Mondoñedo?|Lugo|Ourense|Pontevedra|A Coruña
+cas3g|In which Galician province is Sarria?|Lugo|A Coruña|Ourense|Pontevedra
+cas3g|In which Galician province is Noia?|A Coruña|Pontevedra|Ourense|Lugo
+cas3g|In which Galician province is Ortigueira?|A Coruña|Ourense|Pontevedra|Lugo
+cas3g|In which Galician province is Lalín?|Pontevedra|Lugo|A Coruña|Ourense
+cas3g|In which Galician province is Baiona?|Pontevedra|Ourense|A Coruña|Lugo
+cas3g|In which Galician province is Muxía?|A Coruña|Pontevedra|Ourense|Lugo
+cas3g|In which Galician province is O Carballiño?|Ourense|Pontevedra|Lugo|A Coruña
+cas3g|In which Galician province is Foz?|Lugo|Ourense|Pontevedra|A Coruña
+cas3g|In which Galician province is Burela?|Lugo|Ourense|Pontevedra|A Coruña
+cas3g|In which Galician province is Padrón?|A Coruña|Pontevedra|Ourense|Lugo
+cas3g|In which Galician province is A Estrada?|Pontevedra|A Coruña|Lugo|Ourense
+art1e|Which country is the band ABBA from?|Sweden|Italy|France|Mexico
+art1e|Which country is the band U2 from?|Ireland|South Korea|Norway|Italy
+art1e|Which country is the band AC/DC from?|Australia|South Korea|United Kingdom|Norway
+art1e|Which country is the band BTS from?|South Korea|Norway|United States|Ireland
+art2e|Which country is the band Rammstein from?|Germany|Ireland|United Kingdom|Norway
+art2e|Which country is the band Metallica from?|United States|Mexico|France|Norway
+art2e|Which country is the band Nirvana from?|United States|United Kingdom|France|Mexico
+art2e|Which country is the band Daft Punk from?|France|Norway|Mexico|Sweden
+art2e|Which country is the band Scorpions from?|Germany|France|Ireland|Norway
+art2e|Which country is the band The Cranberries from?|Ireland|Norway|France|Italy
+art2e|Which country is the band a-ha from?|Norway|Ireland|France|Italy
+art2e|Which country is the band Måneskin from?|Italy|United States|France|Mexico
+art2e|Which country is the band Queen from?|United Kingdom|United States|Ireland|Mexico
+art2e|Which country is the band Kraftwerk from?|Germany|Norway|Ireland|United Kingdom
+art2e|Which country is the band The Rolling Stones from?|United Kingdom|United States|Mexico|Norway
+art2e|Which country is the band Soda Stereo from?|Argentina|Norway|United Kingdom|Italy
+art2e|Which country is the band Maná from?|Mexico|Norway|Italy|France
+art3e|Which country is the band Roxette from?|Sweden|Brazil|Australia|Canada
+art3e|Which country is the band Nightwish from?|Finland|Germany|Sweden|Brazil
+art3e|Which country is the band INXS from?|Australia|Brazil|Argentina|Finland
+art3e|Which country is the band Sigur Rós from?|Iceland|Argentina|Canada|Sweden
+art3e|Which country is the band Sepultura from?|Brazil|Sweden|Germany|Argentina
+art3e|Which country is the band Die Toten Hosen from?|Germany|Sweden|Finland|Canada
+art3e|Which country is the band Arcade Fire from?|Canada|Iceland|Germany|Brazil
+art3e|Which country is the band Los Fabulosos Cadillacs from?|Argentina|Canada|Australia|Finland
 art1|Who created the character Sherlock Holmes?|Arthur Conan Doyle|Quino|Ian Fleming|Charles M. Schulz
 art1|Who created the character Hercule Poirot?|Agatha Christie|Edgar Rice Burroughs|J. M. Barrie|Arthur Conan Doyle
 art1|Who created the character James Bond?|Ian Fleming|Arthur Conan Doyle|Hergé|Jules Verne

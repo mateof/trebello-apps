@@ -20,7 +20,7 @@ Todos son de diciembre de 2026.
 - **Open Trivia DB:** 196 preguntas elegidas entre las del servicio, traducidas al castellano y al gallego, con correcciones y respuestas falsas nuevas. Esos tres ficheros se comparten con la misma licencia, CC BY-SA 4.0.
 - **Wikidata:** los datos se han revisado a mano y se han convertido en preguntas.
 
-El resto de las preguntas del trivial son propias y tienen la licencia del repositorio.
+El resto de las preguntas del trivial, incluidas las 285 de `preguntas-clasico.{es,gl,en}.js`, son propias y tienen la licencia del repositorio.
 
 ## Cómo se generan
 

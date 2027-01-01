@@ -70,34 +70,34 @@ nat2|¿De qué país son originarios los wombats?|De Australia|De Brasil|De la I
 nat0|¿Cuál es el animal terrestre más rápido?|El guepardo|El león|El caballo|El avestruz
 nat3|¿Cuál es la serpiente venenosa más larga del mundo?|La cobra real|La mamba negra|La víbora áspid|La serpiente de cascabel
 geo2|¿De qué país era Fernando de Magallanes, el navegante?|De Portugal|De España|De Italia|De Francia
-dia1|En código morse, ¿qué letra son tres puntos?|La S|La O|La E|La T
+dia1c|En código morse, ¿qué letra son tres puntos?|La S|La O|La E|La T
 cie2|¿Qué tecnología lleva el apodo de un rey danés del siglo X?|Bluetooth|Wifi|GPS|Internet
 geo0|¿Por dónde sale el sol?|Por el este|Por el oeste|Por el norte|Por el sur
 geo3|¿Cuál de estos idiomas no es indoeuropeo?|El húngaro|El ruso|El griego|El letón
 geo2|¿Qué lengua se habla más en Suiza?|El alemán|El francés|El italiano|El romanche
-dia3|¿Con qué se aromatiza el té Earl Grey?|Con bergamota|Con lavanda|Con vainilla|Con jazmín
+dia3c|¿Con qué se aromatiza el té Earl Grey?|Con bergamota|Con lavanda|Con vainilla|Con jazmín
 nat2|¿De qué continente es originaria la piña?|De América|De Oceanía|De África|De Asia
 his1|¿Cuál es la última letra del alfabeto griego?|Omega|Alfa|Sigma|Delta
 geo1|¿Cuál es la montaña más alta de África?|El Kilimanjaro|El monte Kenia|El Teide|El Toubkal
-dia2|¿Cómo se llama la jugada de póker con un trío y una pareja?|Full|Color|Escalera|Póker
+dia2e|¿Cómo se llama la jugada de póker con un trío y una pareja?|Full|Color|Escalera|Póker
 cie1|¿Contra qué sirven los antibióticos?|Contra las bacterias|Contra los virus|Contra la alergia|Contra la miopía
 geo2|¿En cuál de estos países se conduce por la izquierda?|En Japón|En Alemania|En Rusia|En China
 geo1|En un barco, ¿qué lado es babor mirando hacia la proa?|El izquierdo|El derecho|El de atrás|El de delante
-dia1|¿Con qué fruto seco se hace el mazapán?|Con almendras|Con cacahuetes|Con nueces|Con pistachos
+dia1c|¿Con qué fruto seco se hace el mazapán?|Con almendras|Con cacahuetes|Con nueces|Con pistachos
 his2|¿Quién es la persona más joven que ha ganado un Premio Nobel?|Malala Yousafzai|Marie Curie|Martin Luther King|Albert Einstein
 geo2|¿Cuál es la montaña más alta de Rusia?|El Elbrús|El Mont Blanc|El Cervino|El Everest
 cie2|¿A qué tiene miedo una persona con cinofobia?|A los perros|A los pájaros|A volar|A los payasos
-dia0|¿Cuál es el mes más corto del año?|Febrero|Abril|Junio|Diciembre
-dia1|¿Qué país produce más vainilla?|Madagascar|Italia|Canadá|Egipto
+dia0c|¿Cuál es el mes más corto del año?|Febrero|Abril|Junio|Diciembre
+dia1g|¿Qué país produce más vainilla?|Madagascar|Italia|Canadá|Egipto
 cie1|¿Cuál es el órgano más grande del cuerpo humano?|La piel|El hígado|El corazón|El pulmón
 his2|¿Qué significa la expresión latina «carpe diem»?|Aprovecha el momento|Recuerda que morirás|Pienso, luego existo|Vine, vi, vencí
 geo1|¿Cuántas estrellas tiene la bandera de la Unión Europea?|12|15|20|27
 his2|¿Qué astronauta del Apolo 11 no pisó la Luna?|Michael Collins|Neil Armstrong|Buzz Aldrin|Los tres la pisaron
-dia3|¿Qué signo del zodiaco va entre Virgo y Escorpio?|Libra|Géminis|Tauro|Capricornio
+dia3c|¿Qué signo del zodiaco va entre Virgo y Escorpio?|Libra|Géminis|Tauro|Capricornio
 geo1|¿Qué canal une el mar Mediterráneo con el mar Rojo?|El canal de Suez|El canal de Panamá|El canal de Corinto|El canal de la Mancha
-dia1|¿Qué forma tiene una señal de stop?|De octógono|De triángulo|De círculo|De cuadrado
+dia1c|¿Qué forma tiene una señal de stop?|De octógono|De triángulo|De círculo|De cuadrado
 his1|¿Cuál es el primer libro de la Biblia?|El Génesis|El Éxodo|El Apocalipsis|El Levítico
-dia2|¿Cuál es la especia más cara del mundo por su peso?|El azafrán|La canela|La vainilla|La pimienta
+dia2c|¿Cuál es la especia más cara del mundo por su peso?|El azafrán|La canela|La vainilla|La pimienta
 art2|¿Cuántas sílabas tiene un haiku tradicional?|17|10|14|21
 his2|¿Qué filósofo dijo «pienso, luego existo»?|René Descartes|Platón|Aristóteles|Immanuel Kant
 geo1|¿Qué idioma es el oficial en Brasil?|El portugués|El español|El inglés|El francés
@@ -108,13 +108,13 @@ art3|¿Cómo se llama el hermano de Sherlock Holmes?|Mycroft|Moriarty|Watson|Les
 art1|¿Cuántos libros tiene la saga principal de Harry Potter?|7|5|8|10
 art3|¿Quién escribió «El señor de las moscas»?|William Golding|Stephen King|George Orwell|H. G. Wells
 art2|¿Quién escribió «Historia de dos ciudades»?|Charles Dickens|Mark Twain|Roald Dahl|Victor Hugo
-art1|¿De qué grupo fue guitarrista Brian May?|De Queen|De Pink Floyd|De The Doors|De The Police
-art2|¿Qué tocaba Ringo Starr en The Beatles?|La batería|El bajo|El piano|La guitarra
+art1e|¿De qué grupo fue guitarrista Brian May?|De Queen|De Pink Floyd|De The Doors|De The Police
+art2e|¿Qué tocaba Ringo Starr en The Beatles?|La batería|El bajo|El piano|La guitarra
 art1|¿A qué familia de instrumentos pertenece la tuba?|Viento metal|Viento madera|Cuerda|Percusión
 art1|¿Cuántas cuerdas tiene un violín?|4|5|6|8
 art2|¿Cuál de estos instrumentos no es de viento madera?|El trombón|El oboe|El clarinete|El fagot
 art3|¿Qué obra de Shakespeare inspiró «West Side Story»?|Romeo y Julieta|Hamlet|Macbeth|Otelo
-art3|¿Quién compuso la canción «Hallelujah»?|Leonard Cohen|Bob Dylan|Elton John|Paul Simon
+art3e|¿Quién compuso la canción «Hallelujah»?|Leonard Cohen|Bob Dylan|Elton John|Paul Simon
 cie1|¿Cuántos bits tiene un byte?|8|2|10|100
 cie2|¿Qué lenguaje de programación se llama como una isla de Indonesia?|Java|Python|Ruby|Swift
 cie2|¿Qué hace una CPU en un ordenador?|Ejecuta las instrucciones|Guarda las fotos|Enfría las piezas|Da la corriente

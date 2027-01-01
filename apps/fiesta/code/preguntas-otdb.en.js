@@ -70,34 +70,34 @@ nat2|Which country are wombats native to?|Australia|Brazil|India|Canada
 nat0|What is the fastest land animal?|The cheetah|The lion|The horse|The ostrich
 nat3|What is the longest venomous snake in the world?|The king cobra|The black mamba|The asp viper|The rattlesnake
 geo2|Which country was the navigator Ferdinand Magellan from?|Portugal|Spain|Italy|France
-dia1|In Morse code, which letter is three dots?|S|O|E|T
+dia1c|In Morse code, which letter is three dots?|S|O|E|T
 cie2|Which technology is named after a tenth-century Danish king?|Bluetooth|Wi-Fi|GPS|The internet
 geo0|Where does the sun rise?|In the east|In the west|In the north|In the south
 geo3|Which of these languages is not Indo-European?|Hungarian|Russian|Greek|Latvian
 geo2|Which language is most spoken in Switzerland?|German|French|Italian|Romansh
-dia3|What gives Earl Grey tea its flavour?|Bergamot|Lavender|Vanilla|Jasmine
+dia3c|What gives Earl Grey tea its flavour?|Bergamot|Lavender|Vanilla|Jasmine
 nat2|Which part of the world does the pineapple come from?|The Americas|Oceania|Africa|Asia
 his1|What is the last letter of the Greek alphabet?|Omega|Alpha|Sigma|Delta
 geo1|What is the highest mountain in Africa?|Kilimanjaro|Mount Kenya|Mount Stanley|Toubkal
-dia2|Which poker hand has three of a kind and a pair?|Full house|Flush|Straight|Four of a kind
+dia2e|Which poker hand has three of a kind and a pair?|Full house|Flush|Straight|Four of a kind
 cie1|What do antibiotics fight?|Bacteria|Viruses|Allergies|Short sight
 geo2|In which of these countries do people drive on the left?|Japan|Germany|Russia|China
 geo1|On a boat, which side is port when you face the bow?|The left|The right|The back|The front
-dia1|Which nut is marzipan made from?|Almonds|Peanuts|Walnuts|Pistachios
+dia1c|Which nut is marzipan made from?|Almonds|Peanuts|Walnuts|Pistachios
 his2|Who is the youngest person to win a Nobel Prize?|Malala Yousafzai|Marie Curie|Martin Luther King|Albert Einstein
 geo2|What is the highest mountain in Russia?|Elbrus|Mont Blanc|The Matterhorn|Everest
 cie2|What is a person with cynophobia afraid of?|Dogs|Birds|Flying|Clowns
-dia0|What is the shortest month of the year?|February|April|June|December
-dia1|Which country produces the most vanilla?|Madagascar|Italy|Canada|Egypt
+dia0c|What is the shortest month of the year?|February|April|June|December
+dia1g|Which country produces the most vanilla?|Madagascar|Italy|Canada|Egypt
 cie1|What is the largest organ of the human body?|The skin|The liver|The heart|The lung
 his2|What does the Latin phrase “carpe diem” mean?|Seize the day|Remember you will die|I think, therefore I am|I came, I saw, I conquered
 geo1|How many stars are on the flag of the European Union?|12|15|20|27
 his2|Which Apollo 11 astronaut did not walk on the Moon?|Michael Collins|Neil Armstrong|Buzz Aldrin|All three did
-dia3|Which sign of the zodiac comes between Virgo and Scorpio?|Libra|Gemini|Taurus|Capricorn
+dia3c|Which sign of the zodiac comes between Virgo and Scorpio?|Libra|Gemini|Taurus|Capricorn
 geo1|Which canal joins the Mediterranean and the Red Sea?|The Suez Canal|The Panama Canal|The Corinth Canal|The Kiel Canal
-dia1|What shape is a stop sign?|An octagon|A triangle|A circle|A square
+dia1c|What shape is a stop sign?|An octagon|A triangle|A circle|A square
 his1|What is the first book of the Bible?|Genesis|Exodus|Revelation|Leviticus
-dia2|What is the most expensive spice in the world by weight?|Saffron|Cinnamon|Vanilla|Pepper
+dia2c|What is the most expensive spice in the world by weight?|Saffron|Cinnamon|Vanilla|Pepper
 art2|How many syllables does a traditional haiku have?|17|10|14|21
 his2|Which philosopher said “I think, therefore I am”?|René Descartes|Plato|Aristotle|Immanuel Kant
 geo1|What is the official language of Brazil?|Portuguese|Spanish|English|French
@@ -108,13 +108,13 @@ art3|What is the name of Sherlock Holmes's brother?|Mycroft|Moriarty|Watson|Lest
 art1|How many books are in the main Harry Potter series?|7|5|8|10
 art3|Who wrote “Lord of the Flies”?|William Golding|Stephen King|George Orwell|H. G. Wells
 art2|Who wrote “A Tale of Two Cities”?|Charles Dickens|Mark Twain|Roald Dahl|Victor Hugo
-art1|Brian May was the guitarist of which band?|Queen|Pink Floyd|The Doors|The Police
-art2|What did Ringo Starr play in The Beatles?|The drums|The bass|The piano|The guitar
+art1e|Brian May was the guitarist of which band?|Queen|Pink Floyd|The Doors|The Police
+art2e|What did Ringo Starr play in The Beatles?|The drums|The bass|The piano|The guitar
 art1|Which family of instruments does the tuba belong to?|Brass|Woodwind|Strings|Percussion
 art1|How many strings does a violin have?|4|5|6|8
 art2|Which of these is not a woodwind instrument?|The trombone|The oboe|The clarinet|The bassoon
 art3|Which Shakespeare play inspired “West Side Story”?|Romeo and Juliet|Hamlet|Macbeth|Othello
-art3|Who wrote the song “Hallelujah”?|Leonard Cohen|Bob Dylan|Elton John|Paul Simon
+art3e|Who wrote the song “Hallelujah”?|Leonard Cohen|Bob Dylan|Elton John|Paul Simon
 cie1|How many bits are in a byte?|8|2|10|100
 cie2|Which programming language shares its name with an Indonesian island?|Java|Python|Ruby|Swift
 cie2|What does a computer's CPU do?|It runs the instructions|It stores the photos|It cools the parts|It supplies the power

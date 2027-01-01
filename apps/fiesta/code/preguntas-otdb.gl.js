@@ -70,34 +70,34 @@ nat2|De que país son orixinarios os wombats?|De Australia|Do Brasil|Da India|Do
 nat0|Cal é o animal terrestre máis rápido?|O guepardo|O león|O cabalo|A avestruz
 nat3|Cal é a serpe velenosa máis longa do mundo?|A cobra real|A mamba negra|A víbora áspide|A serpe de cascabel
 geo2|De que país era Fernando de Magalláns, o navegante?|De Portugal|De España|De Italia|De Francia
-dia1|En código morse, que letra son tres puntos?|O S|O O|O E|O T
+dia1c|En código morse, que letra son tres puntos?|O S|O O|O E|O T
 cie2|Que tecnoloxía leva o alcume dun rei danés do século X?|Bluetooth|Wifi|GPS|Internet
 geo0|Por onde sae o sol?|Polo leste|Polo oeste|Polo norte|Polo sur
 geo3|Cal destes idiomas non é indoeuropeo?|O húngaro|O ruso|O grego|O letón
 geo2|Que lingua se fala máis en Suíza?|O alemán|O francés|O italiano|O romanche
-dia3|Con que se aromatiza o té Earl Grey?|Con bergamota|Con lavanda|Con vainilla|Con xasmín
+dia3c|Con que se aromatiza o té Earl Grey?|Con bergamota|Con lavanda|Con vainilla|Con xasmín
 nat2|De que continente é orixinaria a piña tropical?|De América|De Oceanía|De África|De Asia
 his1|Cal é a derradeira letra do alfabeto grego?|Omega|Alfa|Sigma|Delta
 geo1|Cal é a montaña máis alta de África?|O Kilimanjaro|O monte Kenya|O Teide|O Toubkal
-dia2|Como se chama a xogada de póker cun trío e unha parella?|Full|Cor|Escaleira|Póker
+dia2e|Como se chama a xogada de póker cun trío e unha parella?|Full|Cor|Escaleira|Póker
 cie1|Contra que serven os antibióticos?|Contra as bacterias|Contra os virus|Contra a alerxia|Contra a miopía
 geo2|En cal destes países se conduce pola esquerda?|No Xapón|En Alemaña|En Rusia|Na China
 geo1|Nun barco, que lado é babor mirando cara á proa?|O esquerdo|O dereito|O de atrás|O de diante
-dia1|Con que froito seco se fai o mazapán?|Con améndoas|Con cacahuetes|Con noces|Con pistachos
+dia1c|Con que froito seco se fai o mazapán?|Con améndoas|Con cacahuetes|Con noces|Con pistachos
 his2|Quen é a persoa máis nova que gañou un Premio Nobel?|Malala Yousafzai|Marie Curie|Martin Luther King|Albert Einstein
 geo2|Cal é a montaña máis alta de Rusia?|O Elbrus|O Mont Blanc|O Cervino|O Everest
 cie2|De que ten medo unha persoa con cinofobia?|Dos cans|Dos paxaros|De voar|Dos pallasos
-dia0|Cal é o mes máis curto do ano?|Febreiro|Abril|Xuño|Decembro
-dia1|Que país produce máis vainilla?|Madagascar|Italia|Canadá|Exipto
+dia0c|Cal é o mes máis curto do ano?|Febreiro|Abril|Xuño|Decembro
+dia1g|Que país produce máis vainilla?|Madagascar|Italia|Canadá|Exipto
 cie1|Cal é o órgano máis grande do corpo humano?|A pel|O fígado|O corazón|O pulmón
 his2|Que significa a expresión latina «carpe diem»?|Aproveita o momento|Lembra que morrerás|Penso, logo existo|Cheguei, vin, vencín
 geo1|Cantas estrelas ten a bandeira da Unión Europea?|12|15|20|27
 his2|Que astronauta do Apolo 11 non pisou a Lúa?|Michael Collins|Neil Armstrong|Buzz Aldrin|Pisárona os tres
-dia3|Que signo do zodíaco vai entre Virgo e Escorpión?|Libra|Xemelgos|Tauro|Capricornio
+dia3c|Que signo do zodíaco vai entre Virgo e Escorpión?|Libra|Xemelgos|Tauro|Capricornio
 geo1|Que canle une o mar Mediterráneo co mar Vermello?|A canle de Suez|A canle de Panamá|A canle de Corinto|A canle da Mancha
-dia1|Que forma ten un sinal de stop?|De octógono|De triángulo|De círculo|De cadrado
+dia1c|Que forma ten un sinal de stop?|De octógono|De triángulo|De círculo|De cadrado
 his1|Cal é o primeiro libro da Biblia?|A Xénese|O Éxodo|A Apocalipse|O Levítico
-dia2|Cal é a especia máis cara do mundo polo seu peso?|O azafrán|A canela|A vainilla|A pementa
+dia2c|Cal é a especia máis cara do mundo polo seu peso?|O azafrán|A canela|A vainilla|A pementa
 art2|Cantas sílabas ten un haiku tradicional?|17|10|14|21
 his2|Que filósofo dixo «penso, logo existo»?|René Descartes|Platón|Aristóteles|Immanuel Kant
 geo1|Que idioma é o oficial no Brasil?|O portugués|O español|O inglés|O francés
@@ -108,13 +108,13 @@ art3|Como se chama o irmán de Sherlock Holmes?|Mycroft|Moriarty|Watson|Lestrade
 art1|Cantos libros ten a saga principal de Harry Potter?|7|5|8|10
 art3|Quen escribiu «O señor das moscas»?|William Golding|Stephen King|George Orwell|H. G. Wells
 art2|Quen escribiu «Historia de dúas cidades»?|Charles Dickens|Mark Twain|Roald Dahl|Victor Hugo
-art1|De que grupo foi guitarrista Brian May?|De Queen|De Pink Floyd|De The Doors|De The Police
-art2|Que tocaba Ringo Starr en The Beatles?|A batería|O baixo|O piano|A guitarra
+art1e|De que grupo foi guitarrista Brian May?|De Queen|De Pink Floyd|De The Doors|De The Police
+art2e|Que tocaba Ringo Starr en The Beatles?|A batería|O baixo|O piano|A guitarra
 art1|A que familia de instrumentos pertence a tuba?|Vento metal|Vento madeira|Corda|Percusión
 art1|Cantas cordas ten un violín?|4|5|6|8
 art2|Cal destes instrumentos non é de vento madeira?|O trombón|O óboe|O clarinete|O fagot
 art3|Que obra de Shakespeare inspirou «West Side Story»?|Romeu e Xulieta|Hamlet|Macbeth|Otelo
-art3|Quen compuxo a canción «Hallelujah»?|Leonard Cohen|Bob Dylan|Elton John|Paul Simon
+art3e|Quen compuxo a canción «Hallelujah»?|Leonard Cohen|Bob Dylan|Elton John|Paul Simon
 cie1|Cantos bits ten un byte?|8|2|10|100
 cie2|Que linguaxe de programación se chama como unha illa de Indonesia?|Java|Python|Ruby|Swift
 cie2|Que fai unha CPU nun ordenador?|Executa as instrucións|Garda as fotos|Arrefría as pezas|Dá a corrente
