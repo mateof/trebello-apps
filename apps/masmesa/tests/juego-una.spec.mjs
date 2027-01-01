@@ -56,7 +56,7 @@ async function escuchar({ marco }) {
   await cuerpo.evaluate((nodo) => {
     window.dichos = [];
     new MutationObserver((cambios) => {
-      for (const { addedNodes } of cambios) for (const nuevo of addedNodes) for (const linea of nuevo.matches?.('.mz-voz[aria-live]') ? nuevo.children : nuevo.matches?.('.mz-voz[aria-live] > p') ? [nuevo] : []) window.dichos.push(linea.textContent);
+      for (const { addedNodes } of cambios) for (const nuevo of addedNodes) if (nuevo.matches?.('.mz-voz[aria-live] > p')) window.dichos.push(nuevo.textContent);
     }).observe(nodo, { childList: true, subtree: true });
   });
   return async () => {
@@ -277,6 +277,17 @@ test('a question that was open when the turn went round closes instead of playin
   expect(envios).toEqual([]);
 });
 
+test('the number of cards of each person is kept up to date while being asked who to swap with', async ({ abrir }) => {
+  const juego = await abrir('una', { asientos: 4, opciones: { ...A_MEDIDA, hands: true, call: 'catch' } });
+  const { marco } = juego;
+  const suyas = marco.locator('.un-quien[data-asiento="2"] small');
+  await juego.poner(reparte(['r7a', 'r2a', 'b8a'], { alone: [sola(2)] }));
+  await echar(juego, 'r7a');
+  await expect(suyas).toHaveText('1 carta');
+  juego.actuar(3, { type: 'catch', seat: 2 });
+  await expect(suyas).toHaveText('3 cartas');
+});
+
 test('when the person in focus leaves, the focus stays in the list', async ({ abrir, page }) => {
   const juego = await abrir('una', { asientos: 4, opciones: { mode: 'house' } });
   const { marco } = juego;
@@ -489,6 +500,49 @@ test('a screen reader hears each move of somebody else once, with its card, its 
   expect(await mueve(['r4a', 'g1b'], { current: 1 }, 1, { type: 'play', cards: ['r4a'] })).toEqual(['Lola Ferreiro echa 4 rojo. ¡No avisó! Lola Ferreiro roba 2 cartas.']);
   expect(await mueve(['r9b', 'g1b', 'g2b'], { current: 1, discard: ['r9a'], chance: { seat: 3 } }, 2, { type: 'jump', card: 'r9b' })).toEqual(['Xurxo se cuela con 9 rojo.']);
   expect((await mueve(['g1b', 'g2b'], { current: 1 }, 1, { type: 'draw' }))[0]).toMatch(/^Lola Ferreiro roba 1 carta\.$/);
+});
+
+test('whoever listens hears how many cards they draw for not calling, and only once when they are caught', async ({ abrir }) => {
+  const olvida = async (call) => {
+    const juego = await abrir('una', { asientos: 3, opciones: { ...A_MEDIDA, call } });
+    const oir = await escuchar(juego);
+    await juego.poner(reparte(['r2a', 'b8a'], { alone: [] }));
+    await oir();
+    return { juego, oir };
+  };
+  const { juego, oir } = await olvida('auto');
+  await echar(juego, 'r2a');
+  await expect(juego.marco.locator('.naipes-mano .naipe')).toHaveCount(3);
+  expect(await oir()).toEqual(['¡No avisó! No pulsaste «¡Una!»: robas 2.']);
+  const otra = await olvida('catch');
+  await echar(otra.juego, 'r2a');
+  await otra.juego.page.waitForTimeout(600);
+  await otra.oir();
+  otra.juego.actuar(2, { type: 'catch', seat: 0 });
+  await expect(otra.juego.marco.locator('.naipes-mano .naipe')).toHaveCount(3);
+  expect(await otra.oir()).toEqual(['¡Te pillan! Xurxo vio que no avisaste: robas 2.']);
+});
+
+test('the end of a hand is heard once, with its reason, and again by whoever comes in to read it', async ({ abrir, page }) => {
+  const juego = await abrir('una', { asientos: 3, opciones: { ...A_MEDIDA, final: 200 } });
+  const { marco } = juego;
+  const oir = await escuchar(juego);
+  for (const [cambio, motivo] of [[{ stock: [], discard: ['r7b'], passes: 2 }, 'Nadie podía jugar ni robar. Gana quien tiene menos puntos.'], [{ turns: 1e6 }, 'La partida se alargó demasiado. Se decide por puntos.']]) {
+    await juego.poner(reparte(['b1a'], cambio));
+    await oir();
+    await juego.boton('Robar').click();
+    await expect(marco.locator('.un-cuenta')).toBeVisible();
+    await page.waitForTimeout(600);
+    const dichos = (await oir()).join(' ');
+    expect(dichos.split('la mano')).toHaveLength(2);
+    expect(dichos).toContain(motivo);
+  }
+  await page.frames()[1].evaluate(() => {
+    document.body.dataset.vieja = 'si';
+    location.reload();
+  });
+  await expect(marco.locator('body:not([data-vieja]) .un-cuenta')).toBeVisible();
+  await expect(marco.locator('.mz-voz[aria-live] > p', { hasText: 'la mano' })).toHaveCount(1);
 });
 
 test('at a table for twelve the moves of the others are summed up, and what touches whoever listens is told whole', async ({ abrir }) => {
