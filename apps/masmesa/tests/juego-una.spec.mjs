@@ -544,6 +544,51 @@ test('a catch that the network loses can be tried again, and one that is turned 
   await expect(pastillas).toHaveCount(0);
 });
 
+test('the two answers to a +4 are closed as soon as one is sent, and open again if the network loses it', async ({ abrir, page }) => {
+  const juego = await abrir('una', { asientos: 3 });
+  const { marco } = juego;
+  const respuestas = marco.locator('[data-reto]');
+  const cerradas = marco.locator('[data-reto]:disabled');
+  let soltar = null;
+  await page.route('**/*', async (ruta) => {
+    const { op, args } = JSON.parse(ruta.request().postData() ?? '{}');
+    if (op !== 'act' || args.valor.type !== 'draw') return ruta.fallback();
+    const seguir = await new Promise((listo) => (soltar = listo));
+    return seguir ? ruta.fallback() : ruta.abort();
+  });
+  await juego.poner((estado) => {
+    reparte(['r2a', 'b8a'], { phase: 'challenge', discard: ['r7b', 'f2'], color: 'g', debt: 4, debtKind: 'f', claim: { seat: 1, color: 'b', count: 4, guilty: true } })(estado);
+    estado.answerUntil = juego.sala.mesa.context().now + 20000;
+  });
+  const envios = enviosDe(juego);
+  await marco.locator('[data-reto=no]').focus();
+  await page.keyboard.press('Enter');
+  await expect(cerradas).toHaveCount(2);
+  await expect(marco.locator('.un-panel')).toBeFocused();
+  await expect.poll(() => soltar).not.toBeNull();
+  soltar(false);
+  await expect(cerradas).toHaveCount(0);
+  await expect(respuestas).toHaveCount(2);
+  await expect(marco.locator('[data-reto=no]')).toBeFocused();
+  soltar = null;
+  await marco.locator('.mz-escena').evaluate((escena) => {
+    window.abiertas = 0;
+    const mirar = () => {
+      if (window.enviada && escena.querySelector('[data-reto]:enabled')) window.abiertas += 1;
+      requestAnimationFrame(mirar);
+    };
+    escena.querySelector('[data-reto=no]').addEventListener('click', () => (window.enviada = true));
+    mirar();
+  });
+  await page.keyboard.press('Enter');
+  await expect.poll(() => soltar).not.toBeNull();
+  soltar(true);
+  await expect(marco.locator('.naipes-mano .naipe')).toHaveCount(6);
+  await expect(marco.locator('.un-panel')).toBeHidden();
+  expect(await marco.locator('body').evaluate(() => window.abiertas)).toBe(0);
+  expect(envios.map(({ type }) => type)).toEqual(['draw', 'draw']);
+});
+
 test('with a game stuck after somebody went out, the reason names the first one out and not the points', async ({ abrir }) => {
   for (const [lugar, motivo] of [[1, 'Nadie podía jugar ni robar. Gana quien salió primero.'], [null, 'Nadie podía jugar ni robar. Gana quien tiene menos puntos.']]) {
     const juego = await abrir('una', { asientos: 3, opciones: { ...A_MEDIDA, final: 'last' } });

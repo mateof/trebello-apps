@@ -391,7 +391,23 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
         return mesa ? mandarA(mesa, accion, alRechazar) : api.actuar(accion);
       }
 
-      const jugar = (accion) => enTurno(() => enviar(accion));
+      const jugar = (accion) => enTurno(async () => {
+        const reabrirReto = cerrarReto();
+        const hecha = await enviar(accion);
+        if (!hecha) reabrirReto();
+        return hecha;
+      });
+
+      function cerrarReto() {
+        const respuestas = [...panel.querySelectorAll('[data-reto]')];
+        const enfocada = respuestas.find((boton) => boton === document.activeElement);
+        if (enfocada) panel.focus({ preventScroll: true });
+        for (const boton of respuestas) boton.disabled = true;
+        return () => {
+          for (const boton of respuestas) boton.disabled = false;
+          if (document.activeElement === panel) enfocada?.focus({ preventScroll: true });
+        };
+      }
 
       function intentarColarse(carta) {
         if (api.meToca) return false;
