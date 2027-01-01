@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { act, code, counts, expectNothingHidden, expectWholeDeck, firsts, outOfTurnPlay, play, randomFrom, randomPlay, RULES, set, tableOf, typed } from './mesa-una.mjs';
+import { act, code, counts, expectNothingHidden, expectSomebodyPlaying, expectWholeDeck, firsts, outOfTurnPlay, play, randomFrom, randomPlay, RULES, set, tableOf, typed } from './mesa-una.mjs';
 
 const CLASSIC = { stack: false, draw: 'one', wild: true, call: 'auto', jump: false, hands: false, same: false, end: true, cards: 7, final: 'one' };
 const HOUSE = { ...CLASSIC, stack: true, draw: 'until', wild: false, hands: true };
@@ -457,6 +457,19 @@ test.describe('the endings of una', () => {
     expect(play(set([['rsa'], OTHER, THIRD], final), 'rsa').turn()).toEqual([2]);
     expect(play(set([['rva'], OTHER, THIRD], final), 'rva').view(0)).toMatchObject({ direction: -1, turn: [2] });
   });
+
+  test('going out with several skips goes round whoever is left and never gives the turn back', () => {
+    const options = { final: 'last', same: true };
+    for (const [skips, direction, turn] of [[2, 1, 1], [3, 1, 2], [2, -1, 2], [3, -1, 1]]) {
+      const cards = ['rsa', 'bsa', 'gsa'].slice(0, skips);
+      const game = play(set([cards, OTHER, THIRD], { options, direction }), cards);
+      expect(game.turn(), `${skips} skips towards ${direction}`).toEqual([turn]);
+      expect(typed(game, 'skip')[0].seats).not.toContain(0);
+      expect(game.state.place).toEqual([1, null, null]);
+    }
+    const four = play(set([['rsa', 'bsa', 'gsa'], OTHER, THIRD, SPARE], { options }), ['rsa', 'bsa', 'gsa']);
+    expect(four.turn()).toEqual([1]);
+  });
 });
 
 test.describe('una always ends', () => {
@@ -601,6 +614,7 @@ test.describe('whole games of una', () => {
           choose(table, seat);
           if (seats > 2 && step % 97 === 96 && seed === 3) table.leave(random.int(seats));
           expectNothingHidden(table);
+          expectSomebodyPlaying(table);
           expectWholeDeck(table);
         }, 60000);
         const { winners, scores, reason } = game.result();
@@ -622,6 +636,7 @@ test.describe('whole games of una', () => {
       const check = () => {
         for (const { type, jumped } of game.events) if (['catch', 'call'].includes(type) || jumped) seen[jumped ? 'jump' : type] = (seen[jumped ? 'jump' : type] ?? 0) + 1;
         expectNothingHidden(game);
+        expectSomebodyPlaying(game);
         expectWholeDeck(game);
       };
       game.playOut((table, seat) => {
@@ -644,8 +659,34 @@ test.describe('whole games of una', () => {
       const game = tableOf(options, 2 + (mix % 4), mix + 1).playOut((table, seat) => {
         choose(table, seat);
         expectNothingHidden(table);
+        expectSomebodyPlaying(table);
+        expectWholeDeck(table);
       }, 20000);
       expect(game.result().winners, JSON.stringify(options)).toHaveLength(1);
     }
+  });
+
+  test('until one person is left and with several alike, every mix of rules keeps the turn among who still plays, also when people leave', () => {
+    test.setTimeout(180000);
+    const rules = { stack: [true, false], draw: ['one', 'until'], wild: [true, false], call: ['auto', 'catch', 'off'], jump: [true, false], hands: [true, false], end: [true, false] };
+    const mixes = Object.entries(rules).reduce((list, [name, values]) => list.flatMap((mix) => values.map((value) => ({ ...mix, [name]: value }))), [{ mode: 'custom', final: 'last', same: true, cards: 5 }]);
+    const reasons = new Set();
+    for (const [index, options] of mixes.entries()) for (const leaving of [false, true]) {
+      const random = randomFrom(index * 2 + Number(leaving) + 1);
+      const choose = randomPlay(random);
+      const game = tableOf(options, 3 + (index % 4), index + 1);
+      const check = () => {
+        expectSomebodyPlaying(game);
+        expectWholeDeck(game);
+      };
+      game.playOut((table, seat) => {
+        if (leaving && !random.int(40)) table.leave(random.int(table.seats));
+        else if (!random.int(3) && outOfTurnPlay(table, random)) check();
+        if (!table.result() && table.turn().includes(seat)) choose(table, seat);
+        check();
+      }, 20000);
+      reasons.add(game.result().reason);
+    }
+    expect([...reasons]).toEqual(expect.arrayContaining(['last', 'abandon']));
   });
 });

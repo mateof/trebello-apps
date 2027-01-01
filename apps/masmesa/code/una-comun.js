@@ -35,8 +35,9 @@ var Una = (() => {
   function follow(players, seat, direction, steps = 1) {
     let at = seat;
     for (let step = 0; step < steps; step += 1) {
+      const from = at;
       do at = (at + direction + players.length) % players.length;
-      while (!players[at] && at !== seat);
+      while (!players[at] && at !== from);
     }
     return at;
   }

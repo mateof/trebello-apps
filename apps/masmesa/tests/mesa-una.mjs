@@ -55,6 +55,16 @@ export function expectWholeDeck(game) {
   if (all.length !== 108 * decks || new Set(all).size !== all.length) expect(all.sort()).toEqual([]);
 }
 
+export function expectSomebodyPlaying(game) {
+  const { left, place, phase } = game.state;
+  const turn = game.turn();
+  const result = game.result();
+  const wrong = result ? [] : turn.filter((seat) => left[seat] || (phase !== 'summary' && place[seat] !== null));
+  if (wrong.length || Boolean(result) === turn.length > 0) expect({ turn, wrong, result }).toEqual({ turn: [expect.any(Number)], wrong: [], result: null });
+  const winners = result?.winners ?? [0];
+  if (!winners.length || new Set(winners).size !== winners.length || winners.some((seat) => !Number.isInteger(seat) || seat < 0 || seat >= game.seats)) expect(winners).toBe('seats of the table');
+}
+
 export function randomPlay(random) {
   return (game, seat) => {
     const { legal, hand } = game.view(seat);
