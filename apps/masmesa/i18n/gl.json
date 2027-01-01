@@ -49,7 +49,9 @@
     "g.hex": "Hex",
     "g.hex.d": "Une os teus dous lados. Nunca hai empate.",
     "g.go": "Go",
-    "g.go.d": "Rodea territorio nun taboleiro de 9 × 9."
+    "g.go.d": "Rodea territorio nun taboleiro de 9 × 9.",
+    "g.una": "Una",
+    "g.una.d": "Casa cor ou número e queda sen cartas. De 2 a 12."
   },
   "ui": {
     "app.titulo": "Máis xogos de mesa",

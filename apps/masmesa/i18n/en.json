@@ -49,7 +49,9 @@
     "g.hex": "Hex",
     "g.hex.d": "Join your two sides. There is never a draw.",
     "g.go": "Go",
-    "g.go.d": "Surround territory on a 9 × 9 board."
+    "g.go.d": "Surround territory on a 9 × 9 board.",
+    "g.una": "Una",
+    "g.una.d": "Match colour or number and run out of cards. 2 to 12."
   },
   "ui": {
     "app.titulo": "More board games",
