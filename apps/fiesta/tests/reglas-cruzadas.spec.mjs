@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { createContext, runInContext } from 'node:vm';
 import { expect, test } from '@playwright/test';
 import { loadRules, Table } from '../../../tests/harness/rules.mjs';
+import { empaquetar } from '../../../tools/juegos-datos/lexico-formato.mjs';
 
 const LOCALES = ['es', 'gl', 'en'];
 const pathOf = (name) => fileURLToPath(new URL(`../code/${name}.js`, import.meta.url));
@@ -76,6 +77,16 @@ test.describe('the word lists', () => {
     const { known } = engine(locale);
     expect(samples[locale].yes.filter((word) => !known(word))).toEqual([]);
     expect(samples[locale].no.filter(known)).toEqual([]);
+  });
+
+  for (const locale of LOCALES) test(`packing again the ${locale} lists that the game reads gives the same text`, () => {
+    const sandbox = createContext({});
+    runInContext(modulesOf(locale).slice(0, 3).map((path) => readFileSync(path, 'utf8')).join('\n;\n'), sandbox);
+    for (const source of [sandbox.LexicoComun, sandbox.LexicoResto]) {
+      const families = sandbox.Cruzadas.families(source).flatMap(({ endings, stems }) => [...stems].map((raiz) => ({ raiz, finales: [...endings] })));
+      expect(families.length).toBeGreaterThan(2000);
+      expect(empaquetar(families)).toBe(source);
+    }
   });
 });
 

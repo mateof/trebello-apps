@@ -38,7 +38,9 @@ function adelantar(banco, sala, { play = [], moves = 0, rivals }) {
   const mover = rivals ? conRivales(banco, sala, rivals) : (asiento) => salas.jugarBot(sala, asiento);
   for (let hechas = 0; hechas < moves || !sala.mesa.turn().includes(0); hechas += 1) {
     if (sala.status !== 'playing' || hechas > moves + 400) throw new Error(`${sala.game}: the game ends before the moment to photograph`);
-    mover(sala.mesa.turn()[0]);
+    const [asiento] = sala.mesa.turn();
+    if (asiento === undefined) salas.vencer(sala);
+    else mover(asiento);
   }
 }
 

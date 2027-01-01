@@ -9,6 +9,7 @@
           "type": "enum",
           "label": "%{f.game}",
           "values": [
+            "quesitos",
             "trivial",
             "dibujar",
             "cruzadas",
@@ -16,6 +17,7 @@
             "claves"
           ],
           "valueLabels": {
+            "quesitos": "%{g.quesitos}",
             "trivial": "%{g.trivial}",
             "dibujar": "%{g.dibujar}",
             "cruzadas": "%{g.cruzadas}",
@@ -23,6 +25,7 @@
             "claves": "%{g.claves}"
           },
           "valueIcons": {
+            "quesitos": "chart-pie",
             "trivial": "circle-question-mark",
             "dibujar": "pencil",
             "cruzadas": "a-large-small",
@@ -160,6 +163,8 @@
         "grupo",
         "trazos",
         "juego-trivial",
+        "tablero-quesitos",
+        "juego-quesitos",
         "juego-dibujar",
         "lexico-comun",
         "lexico-resto",
@@ -168,6 +173,7 @@
         "juego-impostor",
         "juego-claves",
         "guia-trivial",
+        "guia-quesitos",
         "guia-dibujar",
         "guia-cruzadas",
         "guia-impostor",
@@ -233,6 +239,39 @@
     "guests": true,
     "games": [
       {
+        "id": "quesitos",
+        "name": "%{g.quesitos}",
+        "description": "%{g.quesitos.d}",
+        "icon": "chart-pie",
+        "module": "reglas-quesitos",
+        "minPlayers": 2,
+        "maxPlayers": 6,
+        "turnSeconds": [
+          0
+        ],
+        "spectators": true,
+        "bots": {
+          "engine": 1,
+          "module": "rival-quesitos",
+          "include": [
+            "saber-trivial"
+          ],
+          "levels": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "seats": 3
+        },
+        "include": [
+          "preguntas",
+          "preguntas-otdb",
+          "preguntas-clasico",
+          "trivial-comun",
+          "tablero-quesitos"
+        ]
+      },
+      {
         "id": "trivial",
         "name": "%{g.trivial}",
         "description": "%{g.trivial.d}",
@@ -247,6 +286,9 @@
         "bots": {
           "engine": 1,
           "module": "rival-trivial",
+          "include": [
+            "saber-trivial"
+          ],
           "levels": [
             "easy",
             "normal",
@@ -256,7 +298,9 @@
         },
         "include": [
           "preguntas",
-          "preguntas-otdb"
+          "preguntas-otdb",
+          "preguntas-clasico",
+          "trivial-comun"
         ]
       },
       {
@@ -362,7 +406,7 @@
   },
   "agent": {
     "description": "%{agent.description}",
-    "instructions": "Multiplayer games: trivial, dibujar, cruzadas, impostor, claves. People play in live rooms that this assistant cannot see, join or change.\nresultados holds one record per person and finished game: juego (game id), persona, nombre, ganada, empate, puntos, jugadores, fecha, sala. The server writes it: never create, change or delete it.\nA defeat has ganada and empate both false. Matches with guests are not recorded, so never treat the list as every game played.\npuntos means something different in each game: never add or compare points across games.\nWhen you explain rules, follow the most common Spanish rules and say that the options of the table can change them.\nfecha is epoch milliseconds. Speak to the person in their local time and language.\npreguntas holds the family's own trivia questions: pregunta, correcta, falsa1, falsa2, falsa3, categoria (geo, his, cie, nat, art, cin, dep, cas, dia). They are only asked at tables with the family questions option on. Never reveal correcta unless the person asks for that question's answer. You cannot add or change them: people do it in the questions view. You can suggest new ones, with one right answer only and plausible wrong ones.",
+    "instructions": "Multiplayer games: quesitos (the classic trivia with a board and six wedges), trivial (quick trivia without a board), dibujar, cruzadas, impostor, claves. People play in live rooms that this assistant cannot see, join or change.\nresultados holds one record per person and finished game: juego (game id), persona, nombre, ganada, empate, puntos, jugadores, fecha, sala. The server writes it: never create, change or delete it.\nA defeat has ganada and empate both false. Matches with guests are not recorded, so never treat the list as every game played.\npuntos means something different in each game: never add or compare points across games.\nWhen you explain rules, follow the most common Spanish rules and say that the options of the table can change them.\nfecha is epoch milliseconds. Speak to the person in their local time and language.\npreguntas holds the family's own trivia questions: pregunta, correcta, falsa1, falsa2, falsa3, categoria (geo, his, cie, nat, art, cin, dep, cas, dia). They are only asked at tables with the family questions option on. Never reveal correcta unless the person asks for that question's answer. You cannot add or change them: people do it in the questions view. You can suggest new ones, with one right answer only and plausible wrong ones.",
     "skills": [
       {
         "id": "ranking",
@@ -441,9 +485,24 @@
       "file": "code/preguntas-otdb.{locale}.js"
     },
     {
+      "id": "preguntas-clasico",
+      "name": "preguntas-clasico",
+      "file": "code/preguntas-clasico.{locale}.js"
+    },
+    {
+      "id": "trivial-comun",
+      "name": "trivial-comun",
+      "file": "code/trivial-comun.js"
+    },
+    {
       "id": "juego-trivial",
       "name": "juego-trivial",
       "file": "code/juego-trivial.js"
+    },
+    {
+      "id": "juego-quesitos",
+      "name": "juego-quesitos",
+      "file": "code/juego-quesitos.js"
     },
     {
       "id": "guia-trivial",
@@ -451,14 +510,39 @@
       "file": "code/guia-trivial.js"
     },
     {
+      "id": "guia-quesitos",
+      "name": "guia-quesitos",
+      "file": "code/guia-quesitos.js"
+    },
+    {
       "id": "reglas-trivial",
       "name": "reglas-trivial",
       "file": "code/reglas-trivial.js"
     },
     {
+      "id": "saber-trivial",
+      "name": "saber-trivial",
+      "file": "code/saber-trivial.js"
+    },
+    {
       "id": "rival-trivial",
       "name": "rival-trivial",
       "file": "code/rival-trivial.js"
+    },
+    {
+      "id": "tablero-quesitos",
+      "name": "tablero-quesitos",
+      "file": "code/tablero-quesitos.js"
+    },
+    {
+      "id": "reglas-quesitos",
+      "name": "reglas-quesitos",
+      "file": "code/reglas-quesitos.js"
+    },
+    {
+      "id": "rival-quesitos",
+      "name": "rival-quesitos",
+      "file": "code/rival-quesitos.js"
     },
     {
       "id": "reglas-grupo",

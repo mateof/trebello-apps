@@ -15,7 +15,7 @@ De 2 a 4 personas, con máquinas de tres niveles. Módulos: `lexico-comun.{local
 - El reparto y el valor de las letras salen de contar cada letra en el diccionario de cada idioma (`tools/juegos-datos/lexico.mjs`). Dos comodines.
 - Una letra que casi no se usa no tiene ficha: K y W en castellano; J, K, W e Y en gallego. Se escriben con el comodín.
 - Dígrafos: ninguno es una ficha. CH, LL, RR y NH son dos letras. Las tildes y la diéresis se quitan. La Ñ es una letra propia en castellano y en gallego.
-- El diccionario va en dos listas: `LexicoComun`, palabras corrientes, y `LexicoResto`. Cada bloque empieza por una línea `=` con sus finales y sigue con las raíces que los admiten. Un número delante de un trozo dice cuántas letras comparte con el anterior y `-` es un trozo vacío.
+- El diccionario va en dos listas: `LexicoComun`, palabras corrientes, y `LexicoResto`. Cada bloque empieza por una línea `=` con sus finales y sigue con las raíces que los admiten. Detrás de la línea `==` va el resto, una familia por línea: `raíz=finales`. Una cifra dice cuántas letras se repiten de la palabra anterior y `-` es el final vacío. Entre palabras solo hay un espacio cuando la siguiente empieza por letra. Un número delante de un trozo dice cuántas letras comparte con el anterior y `-` es un trozo vacío.
 - Las palabras cambian con el idioma de la app instalada, así que toda la mesa usa el mismo diccionario.
 
 ## Acciones

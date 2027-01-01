@@ -17,10 +17,10 @@ El código de esta app es MIT, como el resto del repositorio. Estos ficheros con
 Todos son de diciembre de 2026.
 
 - **Diccionarios:** palabras sin tildes, sin nombres propios, siglas ni insultos, con un largo máximo, y agrupadas por finales. En castellano se generan los plurales, femeninos y formas verbales con las reglas del propio diccionario.
-- **Open Trivia DB:** 196 preguntas elegidas entre las del servicio, traducidas al castellano y al gallego, con correcciones y respuestas falsas nuevas. Esos tres ficheros se comparten con la misma licencia, CC BY-SA 4.0.
+- **Open Trivia DB:** 196 preguntas elegidas entre las del servicio, traducidas al castellano y al gallego, con correcciones y respuestas falsas nuevas. Esos tres ficheros se comparten con la misma licencia, CC BY-SA 4.0. Los comienzos y las respuestas que usan varias preguntas, también las de este bloque, están una sola vez en `preguntas.{es,gl,en}.js`.
 - **Wikidata:** los datos se han revisado a mano y se han convertido en preguntas.
 
-El resto de las preguntas del trivial son propias y tienen la licencia del repositorio.
+El resto de las preguntas de los dos triviales, incluidas las 285 de `preguntas-clasico.{es,gl,en}.js`, son propias y tienen la licencia del repositorio.
 
 ## Cómo se generan
 

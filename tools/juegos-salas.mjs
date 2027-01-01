@@ -297,8 +297,9 @@ export class Salas {
     if (sala.status !== 'playing') return;
     sala.mesa.now = Date.now();
     const eventos = [];
-    for (const uno of sala.mesa.turn()) {
-      if (sala.mesa.result() || !sala.mesa.turn().includes(uno)) continue;
+    const pendientes = sala.mesa.turn();
+    for (const uno of pendientes.length ? pendientes : [null]) {
+      if (sala.mesa.result() || (uno !== null && !sala.mesa.turn().includes(uno))) continue;
       sala.mesa.timeout(uno);
       eventos.push(...sala.mesa.events);
     }
