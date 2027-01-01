@@ -636,6 +636,74 @@ test('the two answers to a +4 are closed as soon as one is sent, and open again 
   expect(envios.map(({ type }) => type)).toEqual(['draw', 'draw']);
 });
 
+const RETO = { phase: 'challenge', discard: ['r7b', 'f2'], color: 'g', debt: 4, debtKind: 'f', claim: { seat: 1, color: 'b', count: 4, guilty: true } };
+
+async function rechazar(page, cuantas) {
+  let quedan = cuantas;
+  await page.route('**/*', (ruta) => {
+    const { op, args } = JSON.parse(ruta.request().postData() ?? '{}');
+    if (op !== 'act' || args.valor.type !== 'play' || !quedan) return ruta.fallback();
+    quedan -= 1;
+    return ruta.abort();
+  });
+}
+
+for (const [carreras, opciones] of [['without', { mode: 'house' }], ['with', { ...CARRERAS, stack: true }]]) {
+  test(`a wild that the network loses in a table ${carreras} moves out of turn gives the button to draw back, once`, async ({ abrir, page }) => {
+    const juego = await abrir('una', { asientos: 3, opciones });
+    const { marco } = juego;
+    await rechazar(page, 1);
+    await juego.poner(reparte(['w1', 'r2a', 'b8a']));
+    await echar(juego, 'w1');
+    await marco.locator('.un-op[data-color=g]').focus();
+    await page.keyboard.press('Enter');
+    await expect(marco.locator('.mz-acciones .mz-boton')).toHaveText(['Robar']);
+    await expect(marco.locator('.un-panel')).toBeHidden();
+    await expect(marco.locator('.naipes-mano .naipe:focus')).toHaveCount(1);
+    await juego.boton('Robar').click();
+    await expect(marco.locator('.naipes-mano .naipe')).toHaveCount(4);
+  });
+
+  test(`an answer to a +4 that the network loses in a table ${carreras} moves out of turn gives the challenge back, once`, async ({ abrir, page }) => {
+    const juego = await abrir('una', { asientos: 3, opciones: { ...CARRERAS, ...opciones, mode: 'custom', wild: true, stack: true, ...(carreras === 'without' && { jump: false, call: 'auto' }) } });
+    const { marco } = juego;
+    await rechazar(page, 1);
+    await juego.poner((estado) => {
+      reparte(['f1', 'r2a', 'b8a'], RETO)(estado);
+      estado.answerUntil = juego.sala.mesa.context().now + 20000;
+    });
+    await expect(marco.locator('[data-reto]')).toHaveCount(2);
+    await echar(juego, 'f1');
+    await marco.locator('.un-op[data-color=g]').focus();
+    await page.keyboard.press('Enter');
+    await expect(marco.locator('[data-reto]:enabled')).toHaveCount(2);
+    await expect(marco.locator('.un-panel')).toHaveCount(1);
+    await expect(marco.locator('.mz-acciones .mz-boton')).toHaveCount(0);
+    await expect(marco.locator('.naipes-mano .naipe:focus')).toHaveCount(1);
+    await marco.locator('[data-reto=no]').click();
+    await expect(marco.locator('.naipes-mano .naipe')).toHaveCount(7);
+  });
+}
+
+test('a wild that is turned down paints the buttons of the table there is now', async ({ abrir, page }) => {
+  const juego = await abrir('una', { asientos: 3, opciones: { mode: 'house' } });
+  const { marco } = juego;
+  let soltar = null;
+  await page.route('**/*', async (ruta) => {
+    const { op, args } = JSON.parse(ruta.request().postData() ?? '{}');
+    if (op !== 'act' || args.valor.type !== 'play') return ruta.fallback();
+    await new Promise((listo) => (soltar = listo));
+    return ruta.abort();
+  });
+  await juego.poner(reparte(['w1', 'r2a', 'b8a']));
+  await echar(juego, 'w1');
+  await marco.locator('.un-op[data-color=g]').click();
+  await expect.poll(() => soltar).not.toBeNull();
+  await juego.poner(reparte(['w1', 'r2a', 'b8a'], { discard: ['r7b', 'rda'], debt: 4, debtKind: 'd' }));
+  soltar();
+  await expect(marco.locator('.mz-acciones .mz-boton')).toHaveText(['Robar 4']);
+});
+
 test('with a game stuck after somebody went out, the reason names the first one out and not the points', async ({ abrir }) => {
   for (const [lugar, motivo] of [[1, 'Nadie podía jugar ni robar. Gana quien salió primero.'], [null, 'Nadie podía jugar ni robar. Gana quien tiene menos puntos.']]) {
     const juego = await abrir('una', { asientos: 3, opciones: { ...A_MEDIDA, final: 'last' } });

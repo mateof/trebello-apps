@@ -390,9 +390,20 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
       const jugar = (accion) => enTurno(async () => {
         const reabrirReto = cerrarReto();
         const hecha = await enviar(accion);
-        if (!hecha) reabrirReto();
+        if (!hecha) {
+          reabrirReto();
+          reponerBotones();
+        }
         return hecha;
       });
+
+      function reponerBotones() {
+        if (!actual || responder) return;
+        const tenia = document.activeElement;
+        pintarReto(actual);
+        pintarAcciones(actual);
+        if (tenia !== document.activeElement && tenia.isConnected) tenia.focus({ preventScroll: true });
+      }
 
       function cerrarReto() {
         const respuestas = [...panel.querySelectorAll('[data-reto]')];
