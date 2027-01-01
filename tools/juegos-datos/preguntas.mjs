@@ -6,6 +6,8 @@ const AQUI = dirname(fileURLToPath(import.meta.url));
 const SALIDA = join(AQUI, '..', '..', 'apps', 'fiesta', 'code');
 const IDIOMAS = ['es', 'gl', 'en'];
 const CATEGORIAS = ['geo', 'his', 'cie', 'nat', 'art', 'cin', 'dep', 'cas', 'dia'];
+const CLASICAS = { g: 'geografía', h: 'historia', c: 'ciencia y naturaleza', a: 'arte y literatura', e: 'entretenimiento', d: 'deportes' };
+const CLASICA_HABITUAL = { geo: 'g', his: 'h', cie: 'c', nat: 'c', art: 'a', cin: 'e', dep: 'd' };
 
 const AVISOS = {
   Preguntas: {
@@ -17,6 +19,11 @@ const AVISOS = {
     es: 'Otra parte de las preguntas adapta las de Open Trivia DB (https://opentdb.com), de PIXELTAIL GAMES LLC y sus colaboradores, con licencia CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.es). Cambios: selección, traducción, correcciones y respuestas nuevas. Estas preguntas se comparten con la misma licencia.',
     gl: 'Outra parte das preguntas adapta as de Open Trivia DB (https://opentdb.com), de PIXELTAIL GAMES LLC e os seus colaboradores, con licenza CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.gl). Cambios: selección, tradución, correccións e respostas novas. Estas preguntas compártense coa mesma licenza.',
     en: 'Another part of the questions adapts Open Trivia DB (https://opentdb.com), by PIXELTAIL GAMES LLC and its contributors, under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Changes: selection, translation, corrections and new answers. These questions are shared under the same licence.',
+  },
+  PreguntasClasico: {
+    es: 'Las preguntas de este bloque, de historia, entretenimiento y deportes, son propias de la aplicación.',
+    gl: 'As preguntas deste bloque, de historia, entretemento e deportes, son propias da aplicación.',
+    en: 'The questions in this group, about history, entertainment and sport, were written for this app.',
   },
 };
 
@@ -61,9 +68,9 @@ const TEMAS = {
   rio: { categoria: 'geo', frases: [(x) => `¿A qué mar u océano llega el río ${x}?`, (x) => `A que mar ou océano chega o río ${x}?`, (x) => `Which sea or ocean does the River ${x} reach?`] },
   club: { categoria: 'dep', frases: [(x) => `¿De qué país es el club de fútbol ${x}?`, (x) => `De que país é o club de fútbol ${x}?`, (x) => `Which country is the football club ${x} from?`] },
   luna: { categoria: 'cie', frases: [(x) => `¿De qué planeta es luna ${x}?`, (x) => `De que planeta é lúa ${x}?`, (x) => `${x} is a moon of which planet?`], mas: PLANETAS },
-  provincia: { categoria: 'cas', frases: [(x) => `¿En qué comunidad autónoma está la provincia de ${x}?`, (x) => `En que comunidade autónoma está a provincia de ${x}?`, (x) => `In which Spanish region is the province of ${x}?`], mas: REGIONES },
-  concello: { categoria: 'cas', frases: [(x) => `¿En qué provincia gallega está ${x}?`, (x) => `En que provincia galega está ${x}?`, (x) => `In which Galician province is ${x}?`], mas: PROVINCIAS },
-  grupo: { categoria: 'art', frases: [(x) => `¿De qué país es el grupo musical ${x}?`, (x) => `De que país é o grupo musical ${x}?`, (x) => `Which country is the band ${x} from?`] },
+  provincia: { categoria: 'cas', clasica: 'g', frases: [(x) => `¿En qué comunidad autónoma está la provincia de ${x}?`, (x) => `En que comunidade autónoma está a provincia de ${x}?`, (x) => `In which Spanish region is the province of ${x}?`], mas: REGIONES },
+  concello: { categoria: 'cas', clasica: 'g', frases: [(x) => `¿En qué provincia gallega está ${x}?`, (x) => `En que provincia galega está ${x}?`, (x) => `In which Galician province is ${x}?`], mas: PROVINCIAS },
+  grupo: { categoria: 'art', clasica: 'e', frases: [(x) => `¿De qué país es el grupo musical ${x}?`, (x) => `De que país é o grupo musical ${x}?`, (x) => `Which country is the band ${x} from?`] },
   personaje: { categoria: 'art', frases: [(x) => `¿Quién creó el personaje ${unir('de', x, 'es')}?`, (x) => `Quen creou o personaxe ${unir('de', x, 'gl')}?`, (x) => `Who created the character ${x}?`] },
   lugar: { categoria: 'geo', frases: [(x) => `¿En qué ciudad ${plural(x) ? 'están' : 'está'} ${x}?`, (x) => `En que cidade ${plural(x) ? 'están' : 'está'} ${x}?`, (x) => `In which city ${/Towers|Museums/.test(x) ? 'are' : 'is'} ${x}?`] },
 };
@@ -108,7 +115,7 @@ function deWikidata() {
   const filas = readFileSync(join(AQUI, 'fichas-wikidata.tsv'), 'utf8').trim().split('\n').slice(1).map((linea) => linea.split('\t'));
   const cuenta = {};
   return filas.map(([tema, nivel, ...textos]) => {
-    const { categoria, frases, mas = [], reves } = TEMAS[tema];
+    const { categoria, clasica, frases, mas = [], reves } = TEMAS[tema];
     const cosa = textos.slice(0, 3);
     const valor = textos.slice(3);
     cuenta[tema] = (cuenta[tema] ?? 0) + 1;
@@ -119,25 +126,32 @@ function deWikidata() {
     const trampas = tema === 'capital' && TRAMPAS[cosa[2]] ? [{ texto: TRAMPAS[cosa[2]], nivel: Number(nivel), trampa: true }] : [];
     const candidatas = [...filas.filter(([otro]) => otro === tema).map((fila) => ({ texto: lado(fila), nivel: Number(fila[1]), region: deCapital(fila[4]) })), ...mas.map((texto) => ({ texto, nivel: Number(nivel) })), ...trampas];
     const falsas = elegirFalsas(correcta, candidatas, `${tema}|${cosa[2]}`);
-    return { categoria, nivel, textos: IDIOMAS.map((_, i) => [(invertida ? reves : frases)[i]((invertida ? valor : cosa)[i]), mayuscula(correcta.texto[i]), ...falsas.map((falsa) => mayuscula(falsa[i]))]) };
+    return { categoria, nivel, clasica, textos: IDIOMAS.map((_, i) => [(invertida ? reves : frases)[i]((invertida ? valor : cosa)[i]), mayuscula(correcta.texto[i]), ...falsas.map((falsa) => mayuscula(falsa[i]))]) };
   });
 }
 
 function deTexto(fichero) {
   return readFileSync(join(AQUI, fichero), 'utf8').replace(/^#.*\n+/gm, '').trim().split(/\n\n+/).map((bloque) => {
     const [cabecera, ...lineas] = bloque.split('\n');
-    const [categoria, nivel] = cabecera.split(' ');
+    const [categoria, nivel, clasica, ...sobra] = cabecera.split(' ');
     const comunes = lineas[0].split('|').slice(1);
-    return { categoria, nivel, textos: lineas.map((linea) => { const [pregunta, ...respuestas] = linea.split('|'); return [pregunta, ...(respuestas.length ? respuestas : comunes)]; }) };
+    return { categoria, nivel, clasica, sobra, textos: lineas.map((linea) => { const [pregunta, ...respuestas] = linea.split('|'); return [pregunta, ...(respuestas.length ? respuestas : comunes)]; }) };
   });
+}
+
+const clasicaDe = ({ categoria, clasica }) => clasica ?? CLASICA_HABITUAL[categoria];
+
+function clasicaValida(categoria, clasica) {
+  if (categoria === 'cas' || categoria === 'dia') return Object.hasOwn(CLASICAS, clasica ?? '');
+  return clasica === undefined || (categoria === 'art' && clasica === 'e');
 }
 
 function revisar(preguntas) {
   const fallos = [];
   const vistas = new Set();
-  for (const { categoria, nivel, textos } of preguntas) {
+  for (const { categoria, nivel, clasica, sobra = [], textos } of preguntas) {
     const nombre = textos[0]?.[0];
-    if (!CATEGORIAS.includes(categoria) || !/^[0-3]$/.test(nivel)) fallos.push(`cabecera: ${nombre}`);
+    if (!CATEGORIAS.includes(categoria) || !/^[0-3]$/.test(nivel) || sobra.length || !clasicaValida(categoria, clasica)) fallos.push(`cabecera: ${nombre}`);
     if (textos.length !== IDIOMAS.length) fallos.push(`idiomas: ${nombre}`);
     textos.forEach(([pregunta, ...respuestas], i) => {
       if (respuestas.length !== 4 || new Set(respuestas.map((x) => x.toLowerCase())).size !== 4) fallos.push(`respuestas ${IDIOMAS[i]}: ${pregunta} ${respuestas.join('/')}`);
@@ -153,13 +167,15 @@ function revisar(preguntas) {
 const BLOQUES = {
   Preguntas: { fichero: 'preguntas', preguntas: [...deTexto('preguntas-propias.txt'), ...deWikidata()] },
   PreguntasOtdb: { fichero: 'preguntas-otdb', preguntas: deTexto('preguntas-opentdb.txt') },
+  PreguntasClasico: { fichero: 'preguntas-clasico', preguntas: deTexto('preguntas-clasico.txt') },
 };
 revisar(Object.values(BLOQUES).flatMap(({ preguntas }) => preguntas));
 
 for (const [nombre, { fichero, preguntas }] of Object.entries(BLOQUES)) IDIOMAS.forEach((idioma, i) => {
-  const lineas = preguntas.map(({ categoria, nivel, textos }) => `${categoria}${nivel}|${textos[i].join('|')}`).join('\n');
+  const lineas = preguntas.map(({ categoria, nivel, clasica = '', textos }) => `${categoria}${nivel}${clasica}|${textos[i].join('|')}`).join('\n');
   writeFileSync(join(SALIDA, `${fichero}.${idioma}.js`), `var ${nombre}Aviso = ${JSON.stringify(AVISOS[nombre][idioma])};\nvar ${nombre} = \`\n${lineas}\n\`;\n`);
   console.log(fichero, idioma, preguntas.length, Buffer.byteLength(lineas));
 });
 const todas = Object.values(BLOQUES).flatMap(({ preguntas }) => preguntas);
 for (const categoria of CATEGORIAS) console.log(categoria, [0, 1, 2, 3].map((nivel) => todas.filter((una) => una.categoria === categoria && una.nivel === String(nivel)).length).join(' '));
+for (const [letra, nombre] of Object.entries(CLASICAS)) console.log(nombre, [0, 1, 2, 3].map((nivel) => todas.filter((una) => clasicaDe(una) === letra && una.nivel === String(nivel)).length).join(' '));

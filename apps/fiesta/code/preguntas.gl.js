@@ -1,141 +1,141 @@
 var PreguntasAviso = "As preguntas de capitais, países, obras e autores saen de Wikidata (https://www.wikidata.org), con licenza CC0. O resto das preguntas deste bloque son propias da aplicación.";
 var Preguntas = `
-cas0|Que se come en España con cada badalada de fin de ano?|Uvas|Cereixas|Castañas|Olivas
-cas0|Cantas uvas se comen en Fin de Ano?|12|10|7|24
-cas0|Quen trae agasallos en España a noite do 5 de xaneiro?|Os Reis Magos|O Rato Pérez|A fada madriña|O coello de Pascua
-cas0|Quen deixa unha moeda cando che cae un dente?|O Rato Pérez|O gato con botas|O lobo feroz|O pato Donald
-cas1|Con que se fai o gazpacho andaluz?|Con tomate|Con cabaza|Con lentellas|Con cenoria
-cas0|Con que dous ingredientes se fai sempre a tortilla española?|Ovo e pataca|Pan e queixo|Arroz e polo|Fariña e mel
-cas1|De que comunidade é típica a paella?|Da Comunitat Valenciana|De Galicia|De Asturias|De Estremadura
-cas1|En que cidade se celebran as Fallas?|En Valencia|En Sevilla|En Bilbao|En Zaragoza
-cas1|En que cidade se corren os encerros de San Fermín?|En Pamplona|En Burgos|En Logroño|En Toledo
-cas2|Que se guinda na festa de Buñol?|Tomates|Fariña|Laranxas|Ovos
-cas1|Cal é a montaña máis alta de España?|O Teide|O Mulhacén|O Aneto|O Naranjo de Bulnes
-cas2|Cal é a montaña máis alta da península ibérica?|O Mulhacén|O Teide|O Aneto|O Veleta
-cas1|Cal é o río máis longo que discorre só por España?|O Ebro|O Texo|O Douro|O Miño
-cas2|Que río pasa por Sevilla?|O Guadalquivir|O Guadiana|O Ebro|O Texo
-cas2|Que río pasa por Zaragoza?|O Ebro|O Douro|O Júcar|O Segura
-cas2|Cantas comunidades autónomas ten España?|17|15|19|50
-cas2|Cantas provincias ten España?|50|17|48|52
-cas3|En que ano se aprobou a Constitución española actual?|1978|1931|1975|1986
-cas3|En que ano entrou España na Comunidade Económica Europea?|1986|1975|1992|1999
-cas2|En que cidade foi a Exposición Universal de 1992?|En Sevilla|En Barcelona|En Madrid|En Valencia
-cas1|Que arquitecto deseñou a Sagrada Familia?|Antoni Gaudí|Santiago Calatrava|Rafael Moneo|Le Corbusier
-cas2|En que cidade está a Mesquita con arcos vermellos e brancos?|En Córdoba|En Granada|En Málaga|En Toledo
-cas1|En que cidade está o acueduto romano máis famoso de España?|En Segovia|En Cádiz|En Oviedo|En Murcia
-cas2|En que comunidade está a cova de Altamira?|En Cantabria|En Asturias|En Navarra|En Aragón
-cas2|En que cidade están as Casas Colgadas?|En Cuenca|En Ronda|En Ávila|En Soria
-cas2|Que cidade española conserva enteira a súa muralla medieval?|Ávila|Madrid|Bilbao|Málaga
-cas1|A que arquipélago pertence Tenerife?|Ás Canarias|Ás Baleares|Ás Cíes|Ás Azores
-cas1|Cal destas illas está nas Baleares?|Menorca|La Palma|Lanzarote|La Gomera
-cas2|Cal é a illa máis grande de España?|Mallorca|Tenerife|Fuerteventura|Ibiza
-cas2|Que é o «silbo gomero»?|Unha linguaxe asubiada|Un queixo|Un baile|Un vento
-cas2|De onde é típica a fabada?|De Asturias|De Murcia|De Andalucía|De Canarias
-cas2|De que illa é típica a ensaimada?|De Mallorca|De Tenerife|De Lanzarote|De La Palma
-cas1|Que instrumento acompaña case sempre o flamenco?|A guitarra|O violín|A gaita|O piano
-cas3|Que rei mandou construír o mosteiro do Escorial?|Filipe II|Carlos III|Afonso X|Fernando VII
-cas3|Que rei tiña o alcume de «o Sabio»?|Afonso X|Filipe II|Carlos I|Pedro I
-cas1|Quen eran os Reis Católicos?|Isabel e Fernando|Carlos e Isabel|Filipe e María|Xoana e Filipe
-cas1|Como se chamaba o cabalo de don Quixote?|Rocinante|Babieca|Pegaso|Bucéfalo
-cas1|Quen era o escudeiro de don Quixote?|Sancho Panza|O Lazarillo|O Cid|Xoán Tenorio
-cas2|Como se chamaba o cabalo do Cid?|Babieca|Rocinante|Tornado|Platero
-cas1|Con que confundiu don Quixote os muíños de vento?|Con xigantes|Con dragóns|Con castelos|Con árbores
-cas0|De que cores é a bandeira de España?|Vermella e amarela|Azul e branca|Verde e vermella|Branca e negra
-cas0|Cal é a capital de España?|Madrid|Barcelona|Sevilla|Valencia
-cas2|Que día é a festa nacional de España?|O 12 de outubro|O 6 de decembro|O 2 de maio|O 25 de xullo
-cas1|Cal é a capital de Galicia?|Santiago de Compostela|A Coruña|Vigo|Lugo
-cas0|Cantas provincias ten Galicia?|4|3|5|8
-cas1|Que día se celebra o Día de Galicia?|O 25 de xullo|O 17 de maio|O 12 de outubro|O 1 de novembro
-cas1|Que día se celebran as Letras Galegas?|O 17 de maio|O 25 de xullo|O 23 de abril|O 24 de xuño
-cas2|A quen se lle dedicou o primeiro Día das Letras Galegas, en 1963?|A Rosalía de Castro|A Castelao|A Curros Enríquez|A Emilia Pardo Bazán
-cas1|Como se chama a torre romana da Coruña que é un faro?|Torre de Hércules|Torre do Ouro|Torre de Breogán|Torre de Belém
-cas1|Que cidade galega está arrodeada por unha muralla romana completa?|Lugo|Vigo|Ferrol|Ourense
-cas2|Que cidade galega é famosa polas súas augas termais?|Ourense|A Coruña|Ferrol|Pontevedra
-cas1|Que froito se asa nas festas do magosto?|A castaña|A noz|A landra|A abelá
-cas1|Cal é o río máis longo de Galicia?|O Miño|O Sil|O Ulla|O Tambre
-cas2|Con que país fai fronteira o Miño no seu último treito?|Con Portugal|Con Francia|Con Andorra|Con Marrocos
-cas1|Que crustáceo se arrinca das rochas na Costa da Morte?|O percebe|O camarón|O lumbrigante|A cigala
-cas0|Que animal se come «á feira», con aceite e pemento?|O polbo|O porco|A sardiña|O polo
-cas1|Con que se fai a torta de Santiago?|Con améndoa|Con chocolate|Con mazá|Con limón
-cas1|Que pementos «uns pican e outros non»?|Os de Padrón|Os do Piquillo|Os de Gernika|Os de Espelette
-cas1|Que instrumento é típico da música galega?|A gaita|O saxofón|A harmónica|O banjo
-cas1|A onde leva o Camiño de Santiago?|Á catedral de Santiago|Á Sagrada Familia|Á Alhambra|Á catedral de Burgos
-cas1|Que símbolo levan os peregrinos do Camiño de Santiago?|Unha cuncha de vieira|Unha estrela de mar|Unha pluma de aguia|Unha folla de carballo
-cas2|Como se chama o incensario xigante da catedral de Santiago?|Botafumeiro|Berenguela|Pórtico|Obradoiro
-cas3|Quen esculpiu o Pórtico da Gloria?|O mestre Mateo|Gregorio Fernández|O mestre Estevo|Alonso Berruguete
-cas2|Fronte a que cidade están as illas Cíes?|Fronte a Vigo|Fronte a Ferrol|Fronte á Coruña|Fronte a Ribadeo
-cas2|En que provincia está a praia das Catedrais?|En Lugo|Na Coruña|En Pontevedra|En Asturias
-cas2|Que cabo galego crían os romanos que era a fin do mundo?|Fisterra|Ortegal|Estaca de Bares|Vilán
-cas2|Que autor galego escribiu e debuxou «Cousas da vida»?|Castelao|Celso Emilio Ferreiro|Manuel Rivas|Eduardo Pondal
-cas3|Quen escribiu a letra do himno galego?|Eduardo Pondal|Rosalía de Castro|Curros Enríquez|Ramón Cabanillas
-cas3|Quen escribiu «Los pazos de Ulloa»?|Emilia Pardo Bazán|Rosalía de Castro|Concepción Arenal|Carmen Laforet
-cas1|Que nome lles dan en Galicia ás mulleres con poderes máxicos?|Meigas|Fadas|Sereas|Ninfas
-cas2|Que é un hórreo?|Un celeiro sobre pés|Un muíño de auga|Un forno de pan|Unha ponte de pedra
-cas2|Que personaxes do Entroido de Verín levan chocas?|Os cigarróns|Os peliqueiros|As pantallas|Os boteiros
-cas2|Como se chama tamén o carnaval en Galicia?|Entroido|Magosto|Samaín|Romaría
-cas1|Que mar baña a costa de Asturias?|O Cantábrico|O Mediterráneo|O Báltico|O de Alborán
-cas1|Que se bebe en Asturias botándoa desde o alto?|Sidra|Horchata|Cervexa|Leite
-cas1|Con que se fai a horchata valenciana?|Con chufas|Con améndoas|Con arroz|Con avea
-cas2|Que cidade celebra a Tamborrada o 20 de xaneiro?|San Sebastián|Santander|Xixón|Huelva
-cas1|Que se regala cun libro o día de Sant Jordi?|Unha rosa|Unha candea|Un reloxo|Unha laranxa
-cas2|Que famoso museo de arte de Madrid abriu en 1819?|O Prado|O Raíña Sofía|O Thyssen|O Sorolla
-cas2|Que animal protexido vive en Doñana e ten pinceis nas orellas?|O lince ibérico|O oso pardo|O lobo ibérico|O gato montés
-cas3|Que científica galega foi unha pioneira no estudo do plancto mariño?|Ángeles Alvariño|Margarita Salas|María Moliner|Clara Campoamor
-cas2|Quen defendeu en 1931 o voto das mulleres en España?|Clara Campoamor|María Moliner|Emilia Pardo Bazán|Sabela II
-cas3|Quen gañou o Nobel de Medicina en 1906 por estudar as neuronas?|Santiago Ramón y Cajal|Severo Ochoa|Gregorio Marañón|Isaac Peral
-cas3|Quen inventou o autoxiro, antecesor do helicóptero?|Juan de la Cierva|Isaac Peral|Leonardo Torres Quevedo|Narcís Monturiol
-cas2|Quen deseñou un submarino eléctrico botado en Cádiz en 1888?|Isaac Peral|Juan de la Cierva|Severo Ochoa|Blas de Lezo
-cas1|Cantos quilómetros mide aproximadamente a península de leste a oeste?|Uns 1000|Uns 100|Uns 5000|Uns 20 000
-dia0|Que cor sae ao mesturar azul e amarelo?|Verde|Laranxa|Morado|Marrón
-dia0|Que cor sae ao mesturar vermello e amarelo?|Laranxa|Verde|Morado|Gris
-dia0|Que cor sae ao mesturar vermello e branco?|Rosa|Verde|Laranxa|Azul
-dia0|Cantos días ten unha semana?|7|5|10|12
-dia0|Cantos meses ten un ano?|12|10|7|24
-dia0|Que día vai despois do xoves?|O venres|O mércores|O sábado|O luns
-dia0|Cantos minutos ten unha hora?|60|30|100|24
-dia0|Cantas horas ten un día?|24|12|60|10
-dia0|Que mes vai despois de marzo?|Abril|Febreiro|Maio|Xaneiro
-dia0|En España, en que estación do ano fai máis calor?|No verán|No inverno|No outono|Na primavera
-dia0|En que estación lles caen as follas a moitas árbores?|No outono|Na primavera|No verán|En ningunha
-dia0|De que cor ten que estar o semáforo para poder cruzar?|Verde|Vermello|Amarelo|Azul
-dia0|Con que se fai o queixo?|Con leite|Con ovos|Con fariña|Con mel
-dia0|Con que se fai o pan?|Con fariña|Con mel|Con queixo|Con chocolate
-dia0|De que froita saen as pasas?|Da uva|Do plátano|Da sandía|Do limón
-dia0|Que froita é amarela e se pela coa man?|O plátano|O amorodo|A sandía|A uva
-dia0|Que usamos para ver a hora?|Un reloxo|Unha regra|Un termómetro|Un compás
-dia0|Para que serve un termómetro?|Para medir a temperatura|Para medir o peso|Para ver as estrelas|Para cortar papel
-dia0|Cantas rodas ten un triciclo?|3|2|4|6
-dia0|Cantas rodas ten unha bicicleta?|2|1|3|4
-dia0|Cantas cores se di que ten o arco da vella?|7|5|10|12
-dia0|Quen apaga os incendios?|Os bombeiros|Os carteiros|Os panadeiros|Os pintores
-dia0|Quen cura os animais?|O veterinario|O dentista|O arquitecto|O piloto
-dia0|Onde se gardan os xeados para que non se derretan?|No conxelador|No forno|No armario|Na lavadora
-dia0|Canto é 5 + 3?|8|7|9|6
-dia0|Canto é 10 − 4?|6|5|7|4
-dia0|Canto é 3 × 4?|12|7|9|14
-dia0|Cal é o dobre de 6?|12|8|10|16
-dia0|Cantos lados ten un triángulo?|3|4|5|6
-dia0|Cantas cousas hai nunha ducia?|12|6|10|20
-dia0|Que hai que poñer no coche antes de arrancar?|O cinto|O casco|O bañador|O paraugas
-dia1|Cantos días ten un ano bisesto?|366|365|364|360
-dia1|Cantos anos son un século?|100|10|50|1000
-dia1|Cantos gramos son un quilo?|1000|100|10|500
-dia1|A cantos graos Celsius ferve a auga ao nivel do mar?|A 100|A 50|A 80|A 150
-dia1|Cantas cartas ten unha baralla francesa sen comodíns?|52|40|48|54
-dia1|Cales son os paus da baralla española?|Ouros, copas, espadas e bastos|Picas, corazóns, rombos e trevos|Soles, lúas, copas e picas|Ouros, picas, copas e rombos
-dia1|Cantas casas ten un taboleiro de xadrez?|64|32|81|100
-dia1|En xadrez, que peza se move en forma de L?|O cabalo|O alfil|A torre|A dama
-dia1|Canto suman as caras opostas dun dado?|7|6|8|9
-dia1|De que país é típico o sushi?|Do Xapón|De Tailandia|De México|De Grecia
-dia1|De que país é típica a pizza?|De Italia|De Grecia|De Francia|De Turquía
-dia1|De que país son típicos os tacos?|De México|Do Brasil|De Portugal|De Cuba
-dia2|Con que se fai o hummus?|Con garavanzos|Con lentellas|Con berenxena|Con fabas
-dia2|Con que se fai o guacamole?|Con aguacate|Con cogombro|Con chícharos|Con kiwi
-dia2|De que planta se saca o chocolate?|Do cacao|Do café|Da vainilla|Da cana
-dia2|En que país naceu o queixo feta?|En Grecia|En Suíza|En Italia|En Dinamarca
-dia2|Que metal líquido había nos termómetros antigos?|O mercurio|O chumbo|O ferro|A prata
-dia2|Que día se celebra o Día Internacional da Muller?|O 8 de marzo|O 1 de maio|O 14 de febreiro|O 25 de abril
-dia2|Cantos ceros ten un millón?|6|5|7|9
+cas0h|Que se come en España con cada badalada de fin de ano?|Uvas|Cereixas|Castañas|Olivas
+cas0h|Cantas uvas se comen en Fin de Ano?|12|10|7|24
+cas0h|Quen trae agasallos en España a noite do 5 de xaneiro?|Os Reis Magos|O Rato Pérez|A fada madriña|O coello de Pascua
+cas0a|Quen deixa unha moeda cando che cae un dente?|O Rato Pérez|O gato con botas|O lobo feroz|O pato Donald
+cas1c|Con que se fai o gazpacho andaluz?|Con tomate|Con cabaza|Con lentellas|Con cenoria
+cas0c|Con que dous ingredientes se fai sempre a tortilla española?|Ovo e pataca|Pan e queixo|Arroz e polo|Fariña e mel
+cas1g|De que comunidade é típica a paella?|Da Comunitat Valenciana|De Galicia|De Asturias|De Estremadura
+cas1g|En que cidade se celebran as Fallas?|En Valencia|En Sevilla|En Bilbao|En Zaragoza
+cas1g|En que cidade se corren os encerros de San Fermín?|En Pamplona|En Burgos|En Logroño|En Toledo
+cas2g|Que se guinda na festa de Buñol?|Tomates|Fariña|Laranxas|Ovos
+cas1g|Cal é a montaña máis alta de España?|O Teide|O Mulhacén|O Aneto|O Naranjo de Bulnes
+cas2g|Cal é a montaña máis alta da península ibérica?|O Mulhacén|O Teide|O Aneto|O Veleta
+cas1g|Cal é o río máis longo que discorre só por España?|O Ebro|O Texo|O Douro|O Miño
+cas2g|Que río pasa por Sevilla?|O Guadalquivir|O Guadiana|O Ebro|O Texo
+cas2g|Que río pasa por Zaragoza?|O Ebro|O Douro|O Júcar|O Segura
+cas2g|Cantas comunidades autónomas ten España?|17|15|19|50
+cas2g|Cantas provincias ten España?|50|17|48|52
+cas3h|En que ano se aprobou a Constitución española actual?|1978|1931|1975|1986
+cas3h|En que ano entrou España na Comunidade Económica Europea?|1986|1975|1992|1999
+cas2g|En que cidade foi a Exposición Universal de 1992?|En Sevilla|En Barcelona|En Madrid|En Valencia
+cas1a|Que arquitecto deseñou a Sagrada Familia?|Antoni Gaudí|Santiago Calatrava|Rafael Moneo|Le Corbusier
+cas2g|En que cidade está a Mesquita con arcos vermellos e brancos?|En Córdoba|En Granada|En Málaga|En Toledo
+cas1g|En que cidade está o acueduto romano máis famoso de España?|En Segovia|En Cádiz|En Oviedo|En Murcia
+cas2g|En que comunidade está a cova de Altamira?|En Cantabria|En Asturias|En Navarra|En Aragón
+cas2g|En que cidade están as Casas Colgadas?|En Cuenca|En Ronda|En Ávila|En Soria
+cas2g|Que cidade española conserva enteira a súa muralla medieval?|Ávila|Madrid|Bilbao|Málaga
+cas1g|A que arquipélago pertence Tenerife?|Ás Canarias|Ás Baleares|Ás Cíes|Ás Azores
+cas1g|Cal destas illas está nas Baleares?|Menorca|La Palma|Lanzarote|La Gomera
+cas2g|Cal é a illa máis grande de España?|Mallorca|Tenerife|Fuerteventura|Ibiza
+cas2g|Que é o «silbo gomero»?|Unha linguaxe asubiada|Un queixo|Un baile|Un vento
+cas2g|De onde é típica a fabada?|De Asturias|De Murcia|De Andalucía|De Canarias
+cas2g|De que illa é típica a ensaimada?|De Mallorca|De Tenerife|De Lanzarote|De La Palma
+cas1e|Que instrumento acompaña case sempre o flamenco?|A guitarra|O violín|A gaita|O piano
+cas3h|Que rei mandou construír o mosteiro do Escorial?|Filipe II|Carlos III|Afonso X|Fernando VII
+cas3h|Que rei tiña o alcume de «o Sabio»?|Afonso X|Filipe II|Carlos I|Pedro I
+cas1h|Quen eran os Reis Católicos?|Isabel e Fernando|Carlos e Isabel|Filipe e María|Xoana e Filipe
+cas1a|Como se chamaba o cabalo de don Quixote?|Rocinante|Babieca|Pegaso|Bucéfalo
+cas1a|Quen era o escudeiro de don Quixote?|Sancho Panza|O Lazarillo|O Cid|Xoán Tenorio
+cas2a|Como se chamaba o cabalo do Cid?|Babieca|Rocinante|Tornado|Platero
+cas1a|Con que confundiu don Quixote os muíños de vento?|Con xigantes|Con dragóns|Con castelos|Con árbores
+cas0g|De que cores é a bandeira de España?|Vermella e amarela|Azul e branca|Verde e vermella|Branca e negra
+cas0g|Cal é a capital de España?|Madrid|Barcelona|Sevilla|Valencia
+cas2h|Que día é a festa nacional de España?|O 12 de outubro|O 6 de decembro|O 2 de maio|O 25 de xullo
+cas1g|Cal é a capital de Galicia?|Santiago de Compostela|A Coruña|Vigo|Lugo
+cas0g|Cantas provincias ten Galicia?|4|3|5|8
+cas1h|Que día se celebra o Día de Galicia?|O 25 de xullo|O 17 de maio|O 12 de outubro|O 1 de novembro
+cas1h|Que día se celebran as Letras Galegas?|O 17 de maio|O 25 de xullo|O 23 de abril|O 24 de xuño
+cas2h|A quen se lle dedicou o primeiro Día das Letras Galegas, en 1963?|A Rosalía de Castro|A Castelao|A Curros Enríquez|A Emilia Pardo Bazán
+cas1g|Como se chama a torre romana da Coruña que é un faro?|Torre de Hércules|Torre do Ouro|Torre de Breogán|Torre de Belém
+cas1g|Que cidade galega está arrodeada por unha muralla romana completa?|Lugo|Vigo|Ferrol|Ourense
+cas2g|Que cidade galega é famosa polas súas augas termais?|Ourense|A Coruña|Ferrol|Pontevedra
+cas1h|Que froito se asa nas festas do magosto?|A castaña|A noz|A landra|A abelá
+cas1g|Cal é o río máis longo de Galicia?|O Miño|O Sil|O Ulla|O Tambre
+cas2g|Con que país fai fronteira o Miño no seu último treito?|Con Portugal|Con Francia|Con Andorra|Con Marrocos
+cas1c|Que crustáceo se arrinca das rochas na Costa da Morte?|O percebe|O camarón|O lumbrigante|A cigala
+cas0c|Que animal se come «á feira», con aceite e pemento?|O polbo|O porco|A sardiña|O polo
+cas1c|Con que se fai a torta de Santiago?|Con améndoa|Con chocolate|Con mazá|Con limón
+cas1g|Que pementos «uns pican e outros non»?|Os de Padrón|Os do Piquillo|Os de Gernika|Os de Espelette
+cas1e|Que instrumento é típico da música galega?|A gaita|O saxofón|A harmónica|O banjo
+cas1g|A onde leva o Camiño de Santiago?|Á catedral de Santiago|Á Sagrada Familia|Á Alhambra|Á catedral de Burgos
+cas1h|Que símbolo levan os peregrinos do Camiño de Santiago?|Unha cuncha de vieira|Unha estrela de mar|Unha pluma de aguia|Unha folla de carballo
+cas2h|Como se chama o incensario xigante da catedral de Santiago?|Botafumeiro|Berenguela|Pórtico|Obradoiro
+cas3a|Quen esculpiu o Pórtico da Gloria?|O mestre Mateo|Gregorio Fernández|O mestre Estevo|Alonso Berruguete
+cas2g|Fronte a que cidade están as illas Cíes?|Fronte a Vigo|Fronte a Ferrol|Fronte á Coruña|Fronte a Ribadeo
+cas2g|En que provincia está a praia das Catedrais?|En Lugo|Na Coruña|En Pontevedra|En Asturias
+cas2g|Que cabo galego crían os romanos que era a fin do mundo?|Fisterra|Ortegal|Estaca de Bares|Vilán
+cas2a|Que autor galego escribiu e debuxou «Cousas da vida»?|Castelao|Celso Emilio Ferreiro|Manuel Rivas|Eduardo Pondal
+cas3a|Quen escribiu a letra do himno galego?|Eduardo Pondal|Rosalía de Castro|Curros Enríquez|Ramón Cabanillas
+cas3a|Quen escribiu «Los pazos de Ulloa»?|Emilia Pardo Bazán|Rosalía de Castro|Concepción Arenal|Carmen Laforet
+cas1h|Que nome lles dan en Galicia ás mulleres con poderes máxicos?|Meigas|Fadas|Sereas|Ninfas
+cas2h|Que é un hórreo?|Un celeiro sobre pés|Un muíño de auga|Un forno de pan|Unha ponte de pedra
+cas2h|Que personaxes do Entroido de Verín levan chocas?|Os cigarróns|Os peliqueiros|As pantallas|Os boteiros
+cas2g|Como se chama tamén o carnaval en Galicia?|Entroido|Magosto|Samaín|Romaría
+cas1g|Que mar baña a costa de Asturias?|O Cantábrico|O Mediterráneo|O Báltico|O de Alborán
+cas1g|Que se bebe en Asturias botándoa desde o alto?|Sidra|Horchata|Cervexa|Leite
+cas1g|Con que se fai a horchata valenciana?|Con chufas|Con améndoas|Con arroz|Con avea
+cas2g|Que cidade celebra a Tamborrada o 20 de xaneiro?|San Sebastián|Santander|Xixón|Huelva
+cas1h|Que se regala cun libro o día de Sant Jordi?|Unha rosa|Unha candea|Un reloxo|Unha laranxa
+cas2a|Que famoso museo de arte de Madrid abriu en 1819?|O Prado|O Raíña Sofía|O Thyssen|O Sorolla
+cas2c|Que animal protexido vive en Doñana e ten pinceis nas orellas?|O lince ibérico|O oso pardo|O lobo ibérico|O gato montés
+cas3c|Que científica galega foi unha pioneira no estudo do plancto mariño?|Ángeles Alvariño|Margarita Salas|María Moliner|Clara Campoamor
+cas2h|Quen defendeu en 1931 o voto das mulleres en España?|Clara Campoamor|María Moliner|Emilia Pardo Bazán|Sabela II
+cas3c|Quen gañou o Nobel de Medicina en 1906 por estudar as neuronas?|Santiago Ramón y Cajal|Severo Ochoa|Gregorio Marañón|Isaac Peral
+cas3c|Quen inventou o autoxiro, antecesor do helicóptero?|Juan de la Cierva|Isaac Peral|Leonardo Torres Quevedo|Narcís Monturiol
+cas2c|Quen deseñou un submarino eléctrico botado en Cádiz en 1888?|Isaac Peral|Juan de la Cierva|Severo Ochoa|Blas de Lezo
+cas1g|Cantos quilómetros mide aproximadamente a península de leste a oeste?|Uns 1000|Uns 100|Uns 5000|Uns 20 000
+dia0a|Que cor sae ao mesturar azul e amarelo?|Verde|Laranxa|Morado|Marrón
+dia0a|Que cor sae ao mesturar vermello e amarelo?|Laranxa|Verde|Morado|Gris
+dia0a|Que cor sae ao mesturar vermello e branco?|Rosa|Verde|Laranxa|Azul
+dia0c|Cantos días ten unha semana?|7|5|10|12
+dia0c|Cantos meses ten un ano?|12|10|7|24
+dia0c|Que día vai despois do xoves?|O venres|O mércores|O sábado|O luns
+dia0c|Cantos minutos ten unha hora?|60|30|100|24
+dia0c|Cantas horas ten un día?|24|12|60|10
+dia0c|Que mes vai despois de marzo?|Abril|Febreiro|Maio|Xaneiro
+dia0c|En España, en que estación do ano fai máis calor?|No verán|No inverno|No outono|Na primavera
+dia0c|En que estación lles caen as follas a moitas árbores?|No outono|Na primavera|No verán|En ningunha
+dia0c|De que cor ten que estar o semáforo para poder cruzar?|Verde|Vermello|Amarelo|Azul
+dia0c|Con que se fai o queixo?|Con leite|Con ovos|Con fariña|Con mel
+dia0c|Con que se fai o pan?|Con fariña|Con mel|Con queixo|Con chocolate
+dia0c|De que froita saen as pasas?|Da uva|Do plátano|Da sandía|Do limón
+dia0c|Que froita é amarela e se pela coa man?|O plátano|O amorodo|A sandía|A uva
+dia0c|Que usamos para ver a hora?|Un reloxo|Unha regra|Un termómetro|Un compás
+dia0c|Para que serve un termómetro?|Para medir a temperatura|Para medir o peso|Para ver as estrelas|Para cortar papel
+dia0c|Cantas rodas ten un triciclo?|3|2|4|6
+dia0d|Cantas rodas ten unha bicicleta?|2|1|3|4
+dia0c|Cantas cores se di que ten o arco da vella?|7|5|10|12
+dia0c|Quen apaga os incendios?|Os bombeiros|Os carteiros|Os panadeiros|Os pintores
+dia0c|Quen cura os animais?|O veterinario|O dentista|O arquitecto|O piloto
+dia0c|Onde se gardan os xeados para que non se derretan?|No conxelador|No forno|No armario|Na lavadora
+dia0c|Canto é 5 + 3?|8|7|9|6
+dia0c|Canto é 10 − 4?|6|5|7|4
+dia0c|Canto é 3 × 4?|12|7|9|14
+dia0c|Cal é o dobre de 6?|12|8|10|16
+dia0c|Cantos lados ten un triángulo?|3|4|5|6
+dia0c|Cantas cousas hai nunha ducia?|12|6|10|20
+dia0c|Que hai que poñer no coche antes de arrancar?|O cinto|O casco|O bañador|O paraugas
+dia1c|Cantos días ten un ano bisesto?|366|365|364|360
+dia1c|Cantos anos son un século?|100|10|50|1000
+dia1c|Cantos gramos son un quilo?|1000|100|10|500
+dia1c|A cantos graos Celsius ferve a auga ao nivel do mar?|A 100|A 50|A 80|A 150
+dia1e|Cantas cartas ten unha baralla francesa sen comodíns?|52|40|48|54
+dia1e|Cales son os paus da baralla española?|Ouros, copas, espadas e bastos|Picas, corazóns, rombos e trevos|Soles, lúas, copas e picas|Ouros, picas, copas e rombos
+dia1e|Cantas casas ten un taboleiro de xadrez?|64|32|81|100
+dia1e|En xadrez, que peza se move en forma de L?|O cabalo|O alfil|A torre|A dama
+dia1c|Canto suman as caras opostas dun dado?|7|6|8|9
+dia1g|De que país é típico o sushi?|Do Xapón|De Tailandia|De México|De Grecia
+dia1g|De que país é típica a pizza?|De Italia|De Grecia|De Francia|De Turquía
+dia1g|De que país son típicos os tacos?|De México|Do Brasil|De Portugal|De Cuba
+dia2c|Con que se fai o hummus?|Con garavanzos|Con lentellas|Con berenxena|Con fabas
+dia2c|Con que se fai o guacamole?|Con aguacate|Con cogombro|Con chícharos|Con kiwi
+dia2c|De que planta se saca o chocolate?|Do cacao|Do café|Da vainilla|Da cana
+dia2g|En que país naceu o queixo feta?|En Grecia|En Suíza|En Italia|En Dinamarca
+dia2c|Que metal líquido había nos termómetros antigos?|O mercurio|O chumbo|O ferro|A prata
+dia2h|Que día se celebra o Día Internacional da Muller?|O 8 de marzo|O 1 de maio|O 14 de febreiro|O 25 de abril
+dia2c|Cantos ceros ten un millón?|6|5|7|9
 nat0|Que animal fai o mel?|A abella|A formiga|A bolboreta|A mosca
 nat0|Cantas patas ten unha araña?|8|6|4|10
 nat0|Que animal ten o pescozo máis longo?|A xirafa|O camelo|O cabalo|O elefante
@@ -251,14 +251,14 @@ art0|Que nota vai despois de do, re, mi?|Fa|Sol|La|Si
 art0|Que instrumento se toca con baquetas?|O tambor|A trompeta|O violín|A frauta
 art1|Que pintor cortou parte dunha orella?|Vincent van Gogh|Pablo Picasso|Salvador Dalí|Claude Monet
 art1|En que cidade naceu Pablo Picasso?|En Málaga|En Barcelona|En Sevilla|En Madrid
-art1|De que cidade inglesa eran The Beatles?|De Liverpool|De Londres|De Manchester|De Bristol
-art1|Quen foi o cantante de Queen?|Freddie Mercury|David Bowie|Elton John|Mick Jagger
-art1|A que cantante lle chamaban «o rei do pop»?|Michael Jackson|Elvis Presley|Prince|Stevie Wonder
-art1|De que país é a cantante Shakira?|De Colombia|De México|Da Arxentina|De Cuba
-art2|Que cantante compuxo e gravou primeiro «Un ramito de violetas»?|Cecilia|Mari Trini|Rocío Jurado|Massiel
-art2|Que grupo galego cantaba «Miña terra galega»?|Siniestro Total|Os Resentidos|Golpes Bajos|Luar na Lubre
-art2|Que instrumento toca Carlos Núñez?|A gaita|O piano|O violín|A batería
-art2|Que cantante gañou Eurovisión en 1968 con «La, la, la»?|Massiel|Salomé|Karina|Rocío Jurado
+art1e|De que cidade inglesa eran The Beatles?|De Liverpool|De Londres|De Manchester|De Bristol
+art1e|Quen foi o cantante de Queen?|Freddie Mercury|David Bowie|Elton John|Mick Jagger
+art1e|A que cantante lle chamaban «o rei do pop»?|Michael Jackson|Elvis Presley|Prince|Stevie Wonder
+art1e|De que país é a cantante Shakira?|De Colombia|De México|Da Arxentina|De Cuba
+art2e|Que cantante compuxo e gravou primeiro «Un ramito de violetas»?|Cecilia|Mari Trini|Rocío Jurado|Massiel
+art2e|Que grupo galego cantaba «Miña terra galega»?|Siniestro Total|Os Resentidos|Golpes Bajos|Luar na Lubre
+art2e|Que instrumento toca Carlos Núñez?|A gaita|O piano|O violín|A batería
+art2e|Que cantante gañou Eurovisión en 1968 con «La, la, la»?|Massiel|Salomé|Karina|Rocío Jurado
 art2|Que compositor seguiu creando música despois de quedar xordo?|Beethoven|Mozart|Vivaldi|Chopin
 art2|Con que movemento se relaciona a Claude Monet?|O impresionismo|O cubismo|O surrealismo|O barroco
 art2|Quen esculpiu o «David» de mármore que está en Florencia?|Miguel Anxo|Leonardo da Vinci|Rodin|Botticelli
@@ -732,76 +732,76 @@ cie3|De que planeta é lúa Calisto?|Xúpiter|Neptuno|Saturno|Marte
 cie3|De que planeta é lúa Encélado?|Saturno|Urano|Xúpiter|Neptuno
 cie3|De que planeta é lúa Tritón?|Neptuno|Saturno|Marte|Xúpiter
 cie3|De que planeta é lúa Deimos?|Marte|Urano|Xúpiter|Neptuno
-cas1|En que comunidade autónoma está a provincia de Barcelona?|Cataluña|Asturias|Navarra|Galicia
-cas1|En que comunidade autónoma está a provincia de Pontevedra?|Galicia|Cataluña|Navarra|Asturias
-cas1|En que comunidade autónoma está a provincia de Zaragoza?|Aragón|Cataluña|Asturias|Galicia
-cas1|En que comunidade autónoma está a provincia de Málaga?|Andalucía|Rexión de Murcia|Cataluña|Galicia
-cas2|En que comunidade autónoma está a provincia de Toledo?|Castela-A Mancha|Comunidade de Madrid|Rexión de Murcia|País Vasco
-cas2|En que comunidade autónoma está a provincia de Cáceres?|Estremadura|País Vasco|Rexión de Murcia|Navarra
-cas2|En que comunidade autónoma está a provincia de Huesca?|Aragón|Navarra|Asturias|Estremadura
-cas2|En que comunidade autónoma está a provincia de Cádiz?|Andalucía|Navarra|Rexión de Murcia|País Vasco
-cas2|En que comunidade autónoma está a provincia de León?|Castela e León|Rexión de Murcia|Asturias|Comunidade de Madrid
-cas2|En que comunidade autónoma está a provincia de Guipúscoa?|País Vasco|Rexión de Murcia|Estremadura|Navarra
-cas3|En que comunidade autónoma está a provincia de Soria?|Castela e León|Rexión de Murcia|Asturias|Aragón
-cas3|En que comunidade autónoma está a provincia de Cuenca?|Castela-A Mancha|Castela e León|Rexión de Murcia|Andalucía
-cas3|En que comunidade autónoma está a provincia de Teruel?|Aragón|Navarra|Rexión de Murcia|Asturias
-cas3|En que comunidade autónoma está a provincia de Zamora?|Castela e León|Rexión de Murcia|Andalucía|Navarra
-cas3|En que comunidade autónoma está a provincia de Palencia?|Castela e León|Comunidade de Madrid|Navarra|Rexión de Murcia
-cas3|En que comunidade autónoma está a provincia de Xaén?|Andalucía|Asturias|Navarra|Castela e León
-cas3|En que comunidade autónoma está a provincia de Guadalaxara?|Castela-A Mancha|Rexión de Murcia|Castela e León|Aragón
-cas3|En que comunidade autónoma está a provincia de Albacete?|Castela-A Mancha|Rexión de Murcia|Castela e León|Comunidade de Madrid
-cas3|En que comunidade autónoma está a provincia de Segovia?|Castela e León|Rexión de Murcia|Andalucía|Comunidade de Madrid
-cas1|En que provincia galega está Vigo?|Pontevedra|Ourense|A Coruña|Lugo
-cas1|En que provincia galega está Ferrol?|A Coruña|Lugo|Ourense|Pontevedra
-cas2|En que provincia galega está Cambados?|Pontevedra|A Coruña|Ourense|Lugo
-cas2|En que provincia galega está Sanxenxo?|Pontevedra|Lugo|Ourense|A Coruña
-cas2|En que provincia galega está Monforte de Lemos?|Lugo|A Coruña|Pontevedra|Ourense
-cas2|En que provincia galega está Ribadeo?|Lugo|Pontevedra|Ourense|A Coruña
-cas2|En que provincia galega está Viveiro?|Lugo|Pontevedra|A Coruña|Ourense
-cas2|En que provincia galega está Betanzos?|A Coruña|Pontevedra|Lugo|Ourense
-cas2|En que provincia galega está Verín?|Ourense|A Coruña|Lugo|Pontevedra
-cas2|En que provincia galega está Tui?|Pontevedra|A Coruña|Lugo|Ourense
-cas2|En que provincia galega está Fisterra?|A Coruña|Ourense|Lugo|Pontevedra
-cas2|En que provincia galega está O Grove?|Pontevedra|A Coruña|Ourense|Lugo
-cas2|En que provincia galega está Vilagarcía de Arousa?|Pontevedra|Ourense|Lugo|A Coruña
-cas3|En que provincia galega está Allariz?|Ourense|A Coruña|Pontevedra|Lugo
-cas3|En que provincia galega está Mondoñedo?|Lugo|Ourense|Pontevedra|A Coruña
-cas3|En que provincia galega está Sarria?|Lugo|A Coruña|Ourense|Pontevedra
-cas3|En que provincia galega está Noia?|A Coruña|Pontevedra|Ourense|Lugo
-cas3|En que provincia galega está Ortigueira?|A Coruña|Ourense|Pontevedra|Lugo
-cas3|En que provincia galega está Lalín?|Pontevedra|Lugo|A Coruña|Ourense
-cas3|En que provincia galega está Baiona?|Pontevedra|Ourense|A Coruña|Lugo
-cas3|En que provincia galega está Muxía?|A Coruña|Pontevedra|Ourense|Lugo
-cas3|En que provincia galega está O Carballiño?|Ourense|Pontevedra|Lugo|A Coruña
-cas3|En que provincia galega está Foz?|Lugo|Ourense|Pontevedra|A Coruña
-cas3|En que provincia galega está Burela?|Lugo|Ourense|Pontevedra|A Coruña
-cas3|En que provincia galega está Padrón?|A Coruña|Pontevedra|Ourense|Lugo
-cas3|En que provincia galega está A Estrada?|Pontevedra|A Coruña|Lugo|Ourense
-art1|De que país é o grupo musical ABBA?|Suecia|Italia|Francia|México
-art1|De que país é o grupo musical U2?|Irlanda|Corea do Sur|Noruega|Italia
-art1|De que país é o grupo musical AC/DC?|Australia|Corea do Sur|Reino Unido|Noruega
-art1|De que país é o grupo musical BTS?|Corea do Sur|Noruega|Estados Unidos|Irlanda
-art2|De que país é o grupo musical Rammstein?|Alemaña|Irlanda|Reino Unido|Noruega
-art2|De que país é o grupo musical Metallica?|Estados Unidos|México|Francia|Noruega
-art2|De que país é o grupo musical Nirvana?|Estados Unidos|Reino Unido|Francia|México
-art2|De que país é o grupo musical Daft Punk?|Francia|Noruega|México|Suecia
-art2|De que país é o grupo musical Scorpions?|Alemaña|Francia|Irlanda|Noruega
-art2|De que país é o grupo musical The Cranberries?|Irlanda|Noruega|Francia|Italia
-art2|De que país é o grupo musical a-ha?|Noruega|Irlanda|Francia|Italia
-art2|De que país é o grupo musical Måneskin?|Italia|Estados Unidos|Francia|México
-art2|De que país é o grupo musical Queen?|Reino Unido|Estados Unidos|Irlanda|México
-art2|De que país é o grupo musical Kraftwerk?|Alemaña|Noruega|Irlanda|Reino Unido
-art2|De que país é o grupo musical The Rolling Stones?|Reino Unido|Estados Unidos|México|Noruega
-art2|De que país é o grupo musical Soda Stereo?|Arxentina|Noruega|Reino Unido|Italia
-art2|De que país é o grupo musical Maná?|México|Noruega|Italia|Francia
-art3|De que país é o grupo musical Roxette?|Suecia|Brasil|Australia|Canadá
-art3|De que país é o grupo musical Nightwish?|Finlandia|Alemaña|Suecia|Brasil
-art3|De que país é o grupo musical INXS?|Australia|Brasil|Arxentina|Finlandia
-art3|De que país é o grupo musical Sigur Rós?|Islandia|Arxentina|Canadá|Suecia
-art3|De que país é o grupo musical Sepultura?|Brasil|Suecia|Alemaña|Arxentina
-art3|De que país é o grupo musical Die Toten Hosen?|Alemaña|Suecia|Finlandia|Canadá
-art3|De que país é o grupo musical Arcade Fire?|Canadá|Islandia|Alemaña|Brasil
-art3|De que país é o grupo musical Los Fabulosos Cadillacs?|Arxentina|Canadá|Australia|Finlandia
+cas1g|En que comunidade autónoma está a provincia de Barcelona?|Cataluña|Asturias|Navarra|Galicia
+cas1g|En que comunidade autónoma está a provincia de Pontevedra?|Galicia|Cataluña|Navarra|Asturias
+cas1g|En que comunidade autónoma está a provincia de Zaragoza?|Aragón|Cataluña|Asturias|Galicia
+cas1g|En que comunidade autónoma está a provincia de Málaga?|Andalucía|Rexión de Murcia|Cataluña|Galicia
+cas2g|En que comunidade autónoma está a provincia de Toledo?|Castela-A Mancha|Comunidade de Madrid|Rexión de Murcia|País Vasco
+cas2g|En que comunidade autónoma está a provincia de Cáceres?|Estremadura|País Vasco|Rexión de Murcia|Navarra
+cas2g|En que comunidade autónoma está a provincia de Huesca?|Aragón|Navarra|Asturias|Estremadura
+cas2g|En que comunidade autónoma está a provincia de Cádiz?|Andalucía|Navarra|Rexión de Murcia|País Vasco
+cas2g|En que comunidade autónoma está a provincia de León?|Castela e León|Rexión de Murcia|Asturias|Comunidade de Madrid
+cas2g|En que comunidade autónoma está a provincia de Guipúscoa?|País Vasco|Rexión de Murcia|Estremadura|Navarra
+cas3g|En que comunidade autónoma está a provincia de Soria?|Castela e León|Rexión de Murcia|Asturias|Aragón
+cas3g|En que comunidade autónoma está a provincia de Cuenca?|Castela-A Mancha|Castela e León|Rexión de Murcia|Andalucía
+cas3g|En que comunidade autónoma está a provincia de Teruel?|Aragón|Navarra|Rexión de Murcia|Asturias
+cas3g|En que comunidade autónoma está a provincia de Zamora?|Castela e León|Rexión de Murcia|Andalucía|Navarra
+cas3g|En que comunidade autónoma está a provincia de Palencia?|Castela e León|Comunidade de Madrid|Navarra|Rexión de Murcia
+cas3g|En que comunidade autónoma está a provincia de Xaén?|Andalucía|Asturias|Navarra|Castela e León
+cas3g|En que comunidade autónoma está a provincia de Guadalaxara?|Castela-A Mancha|Rexión de Murcia|Castela e León|Aragón
+cas3g|En que comunidade autónoma está a provincia de Albacete?|Castela-A Mancha|Rexión de Murcia|Castela e León|Comunidade de Madrid
+cas3g|En que comunidade autónoma está a provincia de Segovia?|Castela e León|Rexión de Murcia|Andalucía|Comunidade de Madrid
+cas1g|En que provincia galega está Vigo?|Pontevedra|Ourense|A Coruña|Lugo
+cas1g|En que provincia galega está Ferrol?|A Coruña|Lugo|Ourense|Pontevedra
+cas2g|En que provincia galega está Cambados?|Pontevedra|A Coruña|Ourense|Lugo
+cas2g|En que provincia galega está Sanxenxo?|Pontevedra|Lugo|Ourense|A Coruña
+cas2g|En que provincia galega está Monforte de Lemos?|Lugo|A Coruña|Pontevedra|Ourense
+cas2g|En que provincia galega está Ribadeo?|Lugo|Pontevedra|Ourense|A Coruña
+cas2g|En que provincia galega está Viveiro?|Lugo|Pontevedra|A Coruña|Ourense
+cas2g|En que provincia galega está Betanzos?|A Coruña|Pontevedra|Lugo|Ourense
+cas2g|En que provincia galega está Verín?|Ourense|A Coruña|Lugo|Pontevedra
+cas2g|En que provincia galega está Tui?|Pontevedra|A Coruña|Lugo|Ourense
+cas2g|En que provincia galega está Fisterra?|A Coruña|Ourense|Lugo|Pontevedra
+cas2g|En que provincia galega está O Grove?|Pontevedra|A Coruña|Ourense|Lugo
+cas2g|En que provincia galega está Vilagarcía de Arousa?|Pontevedra|Ourense|Lugo|A Coruña
+cas3g|En que provincia galega está Allariz?|Ourense|A Coruña|Pontevedra|Lugo
+cas3g|En que provincia galega está Mondoñedo?|Lugo|Ourense|Pontevedra|A Coruña
+cas3g|En que provincia galega está Sarria?|Lugo|A Coruña|Ourense|Pontevedra
+cas3g|En que provincia galega está Noia?|A Coruña|Pontevedra|Ourense|Lugo
+cas3g|En que provincia galega está Ortigueira?|A Coruña|Ourense|Pontevedra|Lugo
+cas3g|En que provincia galega está Lalín?|Pontevedra|Lugo|A Coruña|Ourense
+cas3g|En que provincia galega está Baiona?|Pontevedra|Ourense|A Coruña|Lugo
+cas3g|En que provincia galega está Muxía?|A Coruña|Pontevedra|Ourense|Lugo
+cas3g|En que provincia galega está O Carballiño?|Ourense|Pontevedra|Lugo|A Coruña
+cas3g|En que provincia galega está Foz?|Lugo|Ourense|Pontevedra|A Coruña
+cas3g|En que provincia galega está Burela?|Lugo|Ourense|Pontevedra|A Coruña
+cas3g|En que provincia galega está Padrón?|A Coruña|Pontevedra|Ourense|Lugo
+cas3g|En que provincia galega está A Estrada?|Pontevedra|A Coruña|Lugo|Ourense
+art1e|De que país é o grupo musical ABBA?|Suecia|Italia|Francia|México
+art1e|De que país é o grupo musical U2?|Irlanda|Corea do Sur|Noruega|Italia
+art1e|De que país é o grupo musical AC/DC?|Australia|Corea do Sur|Reino Unido|Noruega
+art1e|De que país é o grupo musical BTS?|Corea do Sur|Noruega|Estados Unidos|Irlanda
+art2e|De que país é o grupo musical Rammstein?|Alemaña|Irlanda|Reino Unido|Noruega
+art2e|De que país é o grupo musical Metallica?|Estados Unidos|México|Francia|Noruega
+art2e|De que país é o grupo musical Nirvana?|Estados Unidos|Reino Unido|Francia|México
+art2e|De que país é o grupo musical Daft Punk?|Francia|Noruega|México|Suecia
+art2e|De que país é o grupo musical Scorpions?|Alemaña|Francia|Irlanda|Noruega
+art2e|De que país é o grupo musical The Cranberries?|Irlanda|Noruega|Francia|Italia
+art2e|De que país é o grupo musical a-ha?|Noruega|Irlanda|Francia|Italia
+art2e|De que país é o grupo musical Måneskin?|Italia|Estados Unidos|Francia|México
+art2e|De que país é o grupo musical Queen?|Reino Unido|Estados Unidos|Irlanda|México
+art2e|De que país é o grupo musical Kraftwerk?|Alemaña|Noruega|Irlanda|Reino Unido
+art2e|De que país é o grupo musical The Rolling Stones?|Reino Unido|Estados Unidos|México|Noruega
+art2e|De que país é o grupo musical Soda Stereo?|Arxentina|Noruega|Reino Unido|Italia
+art2e|De que país é o grupo musical Maná?|México|Noruega|Italia|Francia
+art3e|De que país é o grupo musical Roxette?|Suecia|Brasil|Australia|Canadá
+art3e|De que país é o grupo musical Nightwish?|Finlandia|Alemaña|Suecia|Brasil
+art3e|De que país é o grupo musical INXS?|Australia|Brasil|Arxentina|Finlandia
+art3e|De que país é o grupo musical Sigur Rós?|Islandia|Arxentina|Canadá|Suecia
+art3e|De que país é o grupo musical Sepultura?|Brasil|Suecia|Alemaña|Arxentina
+art3e|De que país é o grupo musical Die Toten Hosen?|Alemaña|Suecia|Finlandia|Canadá
+art3e|De que país é o grupo musical Arcade Fire?|Canadá|Islandia|Alemaña|Brasil
+art3e|De que país é o grupo musical Los Fabulosos Cadillacs?|Arxentina|Canadá|Australia|Finlandia
 art1|Quen creou o personaxe de Sherlock Holmes?|Arthur Conan Doyle|Quino|Ian Fleming|Charles M. Schulz
 art1|Quen creou o personaxe de Hércules Poirot?|Agatha Christie|Edgar Rice Burroughs|J. M. Barrie|Arthur Conan Doyle
 art1|Quen creou o personaxe de James Bond?|Ian Fleming|Arthur Conan Doyle|Hergé|Jules Verne
