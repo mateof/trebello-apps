@@ -144,3 +144,20 @@ test('trivia: a right answer throws sparks from its button', async ({ open }) =>
   await option(frame, 1).tap();
   await expect(frame.locator('.fx-motas')).toHaveCount(1);
 });
+
+test('trivia: the answers come in one after another', async ({ open }) => {
+  const { frame, put } = await open('trivial', { asientos: 3 });
+  await frame.locator('.mz-escena').evaluate(() => {
+    const { animate } = Element.prototype;
+    window.delays = [];
+    Element.prototype.animate = function (frames, timing) {
+      if (this.matches('.tv-opcion')) window.delays.push(timing.delay);
+      return animate.call(this, frames, timing);
+    };
+  });
+  put(asking(CROWN));
+  await expect(option(frame, 3)).toBeEnabled();
+  const delays = await frame.locator('.mz-escena').evaluate(() => window.delays);
+  expect(delays).toHaveLength(4);
+  for (const [i, delay] of delays.entries()) expect(delay).toBeGreaterThan(i ? delays[i - 1] : 0);
+});
