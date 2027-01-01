@@ -494,23 +494,38 @@ test.describe('which questions come up', () => {
   };
   const ids = (category) => bank.filter(({ classic }) => classic === category).map(({ id }) => id);
 
-  test('none is repeated until its category runs out, and then the oldest comes back', () => {
-    const table = open({ options: { level: 'kids' } });
-    const asked = ids('d').map(() => askFor(table, 'd'));
-    expect([...asked].sort((a, b) => a - b)).toEqual(ids('d'));
-    expect([askFor(table, 'd'), askFor(table, 'd')]).toEqual(asked.slice(0, 2));
-  });
-
-  test('the ones that someone at the table has seen wait until the rest are gone', () => {
-    const fresh = ids('d').slice(-3);
-    const seen = Array.from({ length: Math.ceil(bank.length / 4) }, (_, at) => [0, 1, 2, 3].reduce((digit, bit) => (fresh.includes(at * 4 + bit) ? digit : digit | (1 << bit)), 0).toString(16)).join('');
-    const table = start();
-    table.act(0, { type: 'ready', seen: seen.slice(0, 40) });
-    table.act(1, { type: 'ready', seen });
+  const seenBut = (fresh) => Array.from({ length: Math.ceil(bank.length / 4) }, (_, at) => [0, 1, 2, 3].reduce((digit, bit) => (fresh.includes(at * 4 + bit) ? digit : digit | (1 << bit)), 0).toString(16)).join('');
+  const ofLevel = (category, level) => ids(category).filter((id) => bank[id].level === level);
+  const withSeen = (options, fresh) => {
+    const table = start({ options });
+    table.act(0, { type: 'ready', seen: seenBut(fresh).slice(0, 40) });
+    table.act(1, { type: 'ready', seen: seenBut(fresh) });
     table.act(2, { type: 'ready' });
     table.state.current = 0;
-    expect([1, 2, 3].map(() => askFor(table, 'd')).sort((a, b) => a - b)).toEqual(fresh);
+    return table;
+  };
+  const sorted = (list) => [...list].sort((a, b) => a - b);
+
+  test('none is repeated until the levels of the table run out in its category, and then the oldest comes back', () => {
+    for (const [level, levels] of [['kids', [0]], ['hard', [2, 3]]]) {
+      const table = open({ options: { level } });
+      const allowed = ids('d').filter((id) => levels.includes(bank[id].level));
+      const asked = allowed.map(() => askFor(table, 'd'));
+      expect(sorted(asked)).toEqual(allowed);
+      expect([askFor(table, 'd'), askFor(table, 'd')]).toEqual(asked.slice(0, 2));
+    }
+  });
+
+  test('the ones of its level that someone at the table has seen wait until the rest of that level are gone', () => {
+    const fresh = ofLevel('d', 1).slice(-3);
+    const table = withSeen({ level: 'easy' }, fresh);
+    expect(sorted([1, 2, 3].map(() => askFor(table, 'd')))).toEqual(fresh);
     expect(fresh).not.toContain(askFor(table, 'd'));
+  });
+
+  for (const [level, own] of [['kids', 0], ['easy', 1]]) test(`with the whole level seen, ${level} repeats it instead of asking harder questions that nobody has seen`, () => {
+    const table = withSeen({ level }, bank.filter((question) => question.level !== own).map(({ id }) => id));
+    for (const category of LETTERS) for (let turn = 0; turn < 5; turn += 1) expect(bank[askFor(table, category)].level).toBe(own);
   });
 
   test('a map saved before the bank grew still counts', () => {

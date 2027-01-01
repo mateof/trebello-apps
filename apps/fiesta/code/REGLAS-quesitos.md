@@ -83,7 +83,7 @@ Si se va quien juega, pasa el turno. Si se va un rival durante la votación, su 
 
 ## Preguntas
 
-- El nivel se elige al azar entre los de `level`. Se busca la pregunta de ese nivel o del más cercano entre las que no han salido ni ha visto nadie de la mesa; después, entre las que no han salido. Cuando una categoría se agota, vuelve la que salió hace más tiempo.
+- El nivel se elige al azar entre los de `level`. Entre las de ese nivel que no han salido van primero las que no ha visto nadie de la mesa y después las vistas: el nivel manda sobre las vistas. Si no queda ninguna, se pasa al nivel más cercano de los de `level`. Cuando se agotan todos, vuelve la que salió hace más tiempo.
 - Se evita repetir el mismo tipo de pregunta.
 - Las vistas son las mismas del trivial rápido. Un mapa más corto que el banco vale: lo que falta cuenta como no visto.
 - Con `family`, si queda alguna de la familia en esa categoría, sale el 30 % de las veces. Cada una sale una vez. Las reglas no pueden comprobar que esté en la colección, igual que en el trivial rápido.

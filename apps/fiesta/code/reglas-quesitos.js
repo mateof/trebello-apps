@@ -64,11 +64,11 @@
   function takeFromBank(state, category, ctx) {
     const plan = PLANS[ctx.options.level];
     const wanted = plan[ctx.random.int(plan.length)];
-    const inCategory = questions().filter(({ classic }) => classic === category);
-    const unused = inCategory.filter(({ id }) => !state.used.includes(id));
+    const allowed = questions().filter((question) => question.classic === category && plan.includes(question.level));
+    const unused = nearLevel(allowed.filter(({ id }) => !state.used.includes(id)), wanted);
     const unseen = unused.filter(({ id }) => !wasSeen(state.seen, id));
-    const oldest = () => questions()[state.used.find((id) => questions()[id].classic === category)];
-    const taken = unused.length ? pickByKind(nearLevel(unseen.length ? unseen : unused, wanted), state.kinds, ctx) : oldest();
+    const oldest = () => questions()[state.used.find((id) => allowed.some((question) => question.id === id))];
+    const taken = unused.length ? pickByKind(unseen.length ? unseen : unused, state.kinds, ctx) : oldest();
     state.used = [...state.used.filter((id) => id !== taken.id), taken.id];
     countKind(state.kinds, taken);
     return taken;
