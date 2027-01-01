@@ -94,7 +94,7 @@ export class Banco {
       this.catalogo = [...this.juegos.filter((juego) => juego.id === propio), ...ids.map((id) => ({ id, name: nombres[id] ?? id[0].toUpperCase() + id.slice(1), description: 'Solo portada: sus reglas llegan con la app.', minPlayers: 2, maxPlayers: laminas === 'baraja' ? 4 : 2, turnSeconds: [0, 30, 60], spectators: true }))];
     }
     this.resultados = vacio ? [] : historial(this.catalogo);
-    this.salas = new Salas({ juegos: this.juegos, reglas: this.app.reglas, semilla: semilla ? Number(semilla) : undefined, ritmoBots: Number(ritmo), pensar: (sala, asiento) => this.pensar(sala, asiento), avisar: (quien, aviso) => this.avisar(quien, aviso), alTerminar: (sala) => this.guardar(sala) });
+    this.salas = new Salas({ juegos: this.juegos, reglas: this.app.reglas, semilla: semilla ? Number(semilla) : undefined, ritmoBots: Number(ritmo), pensar: (sala, asiento) => this.pensar(sala, asiento), reaccionar: (sala, asiento) => this.reaccionar(sala, asiento), avisar: (quien, aviso) => this.avisar(quien, aviso), alTerminar: (sala) => this.guardar(sala) });
     NOMBRES.forEach((name, i) => this.salas.persona(`p${i + 1}`, { name, guest: Boolean(invitado) && (i > 0 || invitado === 'todos'), bot: false }));
     const mirar = this.opciones.mirar === '1' ? 'p1' : this.opciones.mirar;
     if (mirar) this.salas.persona(mirar, { play: false });
@@ -103,11 +103,19 @@ export class Banco {
     else if (!vacio) this.poblar();
   }
 
-  pensar(sala, asiento) {
+  rivalDe(sala) {
     const codigo = this.app.rivales[sala.game];
     if (!codigo || !this.biblioteca) return null;
     if (!this.rivales.has(sala.game)) this.rivales.set(sala.game, new Rival({ juego: sala.game, biblioteca: this.biblioteca, semilla: Number(this.opciones.semilla) || 1, ...codigo }));
-    return this.rivales.get(sala.game).jugar(sala, asiento);
+    return this.rivales.get(sala.game);
+  }
+
+  pensar(sala, asiento) {
+    return this.rivalDe(sala)?.jugar(sala, asiento) ?? null;
+  }
+
+  reaccionar(sala, asiento) {
+    return this.rivalDe(sala)?.reaccionar(sala, asiento) ?? null;
   }
 
   olvidar() {

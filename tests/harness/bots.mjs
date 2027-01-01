@@ -7,6 +7,8 @@ const NOW = 1_800_000_000_000;
 const HEARD_EVENTS = 100;
 const HEARD_BYTES = 16 * 1024;
 const ENDLESS = 20000;
+const ASKED_TO_REACT = 2;
+const PLAY_MS = 2000;
 const clone = (value) => (value === undefined ? undefined : JSON.parse(JSON.stringify(value)));
 
 export function gameModules(appId, gameId) {
@@ -74,11 +76,11 @@ export class BotLab {
     return { seat, seats, players: Array.from({ length: seats }, (_, index) => ({ seat: index, name: `J${index + 1}` })), options: this.rules.options({}, { seats }), now: NOW, startedAt: NOW, ...extra };
   }
 
-  ask(view, { level = 'expert', options, seats = 2, memory = null, events = [], missed = false, now = NOW, budget = 1e9 } = {}) {
+  ask(view, { call = 'decide', level = 'expert', options, seats = 2, memory = null, events = [], missed = false, now = NOW, budget = 1e9 } = {}) {
     this.kept = {};
     this.answer = null;
     const ctx = this.ctx(view.me, { seats, ...(options && { options }), now, level, memory: clone(memory), events: clone(events), missed });
-    this.think({ call: 'decide', game: this.gameId, view: clone(view), seat: view.me, budget, ctx });
+    this.think({ call, game: this.gameId, view: clone(view), seat: view.me, budget, ctx });
     return { ...this.answer, action: this.kept.decided, memory: this.kept.memory, options: this.kept.options };
   }
 
@@ -123,7 +125,30 @@ class BotGame {
   act(action, seat = this.turn()) {
     this.follow(this.lab.rules.act(this.state, clone(action), { ...this.ctx, seat, random: this.lab.luck }));
     this.steps += 1;
+    if (this.lab.rules.outOfTurn) this.now += PLAY_MS;
     return this;
+  }
+
+  outOfTurn() {
+    return this.result() || !this.lab.rules.outOfTurn ? [] : clone(this.lab.rules.outOfTurn(this.state, this.ctx)).filter((seat) => !this.lab.rules.turn(this.state, this.ctx).includes(seat));
+  }
+
+  react(level, seat) {
+    return this.lab.ask(this.view(seat), { call: 'react', level, seats: this.seats, options: this.options, memory: this.memory[seat], events: this.events[seat], now: this.now }).action ?? null;
+  }
+
+  letReact(levelOf, watch) {
+    const seats = this.outOfTurn();
+    if (!seats.length) return;
+    for (const seat of this.lab.random.shuffle(seats).slice(0, ASKED_TO_REACT)) {
+      const level = levelOf(seat);
+      const action = this.react(level, seat);
+      if (!action) continue;
+      watch({ seat, level, answer: { action, hard: 0 }, game: this });
+      this.act(action, seat);
+      this.letReact(levelOf, watch);
+      return;
+    }
   }
 
   rest() {
@@ -153,6 +178,7 @@ class BotGame {
       const answer = this.ask(level, seat);
       watch({ seat, level, answer, game: this });
       this.act(answer.action, seat);
+      this.letReact(levelOf, watch);
     }
     return this.result();
   }

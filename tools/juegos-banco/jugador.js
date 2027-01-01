@@ -104,7 +104,7 @@
 
   window.trebello = {
     version: 1,
-    sdk: { version: '1.13', features: [], has: (nombre) => ({ 'ui.overlay': datos.get('plena'), 'rooms.bots': datos.get('maquinas') })[nombre] !== 'no' },
+    sdk: { version: '1.13', features: [], has: (nombre) => ({ 'ui.overlay': datos.get('plena'), 'rooms.bots': datos.get('maquinas'), 'rooms.outOfTurn': datos.get('sinturno') })[nombre] !== 'no' },
     root: document.getElementById('app'),
     context: {
       app: { name: arranque.nombre, icon: 'spade', color: 'green' },

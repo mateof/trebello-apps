@@ -115,6 +115,42 @@ test.describe('simulated rooms with machines', { tag: '@node' }, () => {
     expect(sala.mesa.turn()).toEqual([1]);
   });
 
+  test('whoever the rules let in acts without the turn, and only a change of turn starts the clock again', () => {
+    const fallar = (code) => { throw Object.assign(new Error(code), { illegal: code }); };
+    const reglas = {
+      setup: () => ({ state: { current: 1, open: true } }),
+      act(state, { type }, { seat }) {
+        if (type === 'nudge') return { state };
+        if (type === 'take') return { state: { ...state, current: seat } };
+        if (state.current !== seat) fallar(type === 'late' ? 'too_late' : 'not_your_turn');
+        return { state: { ...state, open: false } };
+      },
+      view: () => ({}),
+      turn: ({ current }) => [current],
+      outOfTurn: ({ open }) => (open ? [0, 1, 2] : []),
+      result: () => null,
+    };
+    const preguntadas = [];
+    const sueltas = new Salas({ juegos: [{ id: 'libre', players: [6], turnSeconds: [60], bots: { levels: ['easy'] } }], reglas: { libre: reglas }, semilla: 5, ritmoBots: 1e6, reaccionar: (_sala, asiento) => void preguntadas.push(asiento) });
+    sueltas.persona('a');
+    const sala = sueltas.crear('a', { game: 'libre', bots: [1, 2, 3, 4, 5].map((seat) => ({ seat, level: 'easy' })), start: true });
+    sala.deadline -= 20000;
+    const plazo = sala.deadline;
+    expect(sala.reacciones).toHaveLength(1);
+    expect(() => sueltas.actuar(sala, 'a', { type: 'move' })).toThrow(expect.objectContaining({ code: 'illegal_move', detail: 'not_your_turn' }));
+    expect(() => sueltas.actuar(sala, 'a', { type: 'late' })).toThrow(expect.objectContaining({ code: 'illegal_move', detail: 'too_late' }));
+    expect(sala.deadline).toBe(plazo);
+    sueltas.actuar(sala, 'a', { type: 'nudge' });
+    expect(Math.abs(sala.deadline - plazo)).toBeLessThan(50);
+    sueltas.reaccionarBot(sala, 2);
+    expect(preguntadas).toEqual([2]);
+    sueltas.actuar(sala, 'a', { type: 'take' });
+    expect(sala.deadline - plazo).toBeGreaterThan(19000);
+    sala.mesa.state = { current: 1, open: false };
+    expect(() => sueltas.actuar(sala, 'a', { type: 'nudge' })).toThrow(expect.objectContaining({ code: 'not_your_turn' }));
+    sueltas.cerrar();
+  });
+
   test('a game with its own rival asks it, with its level, what it heard and what it remembers', () => {
     const biblioteca = `({ keep }) => { let rival; globalThis.defineBot = (id, uno) => (rival = uno); return ({ view, ctx }) => { const { action, memory } = rival.decide(view, ctx); keep('decided', JSON.stringify(action)); keep('memory', JSON.stringify(memory)); }; }`;
     const modulos = ["defineBot('cartaalta', { decide: (view, ctx) => ({ action: { level: ctx.level, heard: ctx.events.length }, memory: { times: (ctx.memory?.times ?? 0) + 1 } }) });"];

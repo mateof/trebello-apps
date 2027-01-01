@@ -386,6 +386,11 @@
     if (bot.remember) ctx.memory = bot.remember(ctx.memory, ctx.events, view, ctx);
     if (ctx.memory === undefined) ctx.memory = null;
     keep('memory', stringify(ctx.memory));
+    if (job.call === 'react') {
+      const action = bot.react ? bot.react(view, seat, ctx) : null;
+      if (action !== null && action !== undefined) keep('decided', stringify(action));
+      return {};
+    }
     let legal = [];
     let fault = null;
     if (bot.options || bot.moves) {
