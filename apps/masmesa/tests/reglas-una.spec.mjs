@@ -426,6 +426,16 @@ test.describe('the endings of una', () => {
     expect(game.result()).toEqual({ winners: [1], draw: false, scores: [11, 300], reason: 'limit' });
   });
 
+  test('a tie after sixty hands is won by everybody who shares the lead', () => {
+    const game = play(set([['r9a'], ['g5a'], ['b6a']], { options: { final: 500 }, round: 60, totals: [9, 20, 3] }), 'r9a');
+    expect(game.result()).toEqual({ winners: [0, 1], draw: false, scores: [20, 20, 3], reason: 'limit' });
+  });
+
+  test('whoever wins a hand cut short does not score the cards they still hold', () => {
+    const game = set([['g4a', 'g6a'], ['b1a', 'b2a'], ['y8a']], { options: { final: 500 }, turns: 599, stock: ['y6a'] }).timeout();
+    expect(game.view(null)).toMatchObject({ summary: { reason: 'limit', winner: 1, won: 24, points: [16, 3, 8], totals: [0, 24, 0] } });
+  });
+
   test('with the last person ending, whoever goes out takes a place and the first one wins', () => {
     const game = set([['r9a'], ['r8a'], THIRD, ['b9a']], { options: { final: 'last' } });
     play(game, 'r9a');
@@ -512,6 +522,15 @@ test.describe('una always ends', () => {
       for (const seat of [0, 1]) expect(act(game, 'draw', seat).result()).toBeNull();
       expect(act(game, 'draw').result()).toMatchObject({ winners: [1], reason: 'blocked' });
     }
+  });
+
+  test('whoever already went out counts neither for a stuck game nor for the turn limit', () => {
+    const stuck = set([[], ['g8a', 'g9a'], ['b1a', 'b2a']], { options: { final: 'last' }, place: [1, null, null], current: 1, stock: [] });
+    expect(act(stuck, 'draw').result()).toBeNull();
+    expect(act(stuck, 'draw').result()).toEqual({ winners: [0], draw: false, scores: [2, 0, 1], reason: 'blocked' });
+    const crowd = tableOf({ mode: 'custom', final: 'last' }, 12);
+    crowd.state.place[3] = 1;
+    expect(crowd.view(0).turnsLeft).toBe(660);
   });
 
   test('drawing the last card starts the count of idle turns again', () => {

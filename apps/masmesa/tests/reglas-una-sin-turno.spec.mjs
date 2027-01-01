@@ -264,4 +264,54 @@ test.describe('acting out of turn', () => {
     for (const game of [holds, lacks]) accuse(game, 0, 3);
     for (const seat of [0, 1, 3, null]) expect(publicOf(holds, seat)).toEqual(publicOf(lacks, seat));
   });
+
+  test('catching and calling late leave the chance to jump in as it was', () => {
+    const start = () => play(set([['r9a', 'g4a'], OTHER, ['r9b', ...THIRD], ['y8a', 'y9a']], { options: { ...JUMP, ...CATCH } }), 'r9a');
+    for (const meanwhile of [(game) => accuse(game, 0, 3), (game) => act(game, 'call', 0)]) {
+      const game = start();
+      meanwhile(game);
+      expect(game.view(2).jump).toEqual(['r9b']);
+      jump(game, 2);
+      expect(game.view(0)).toMatchObject({ top: 'r9b', turn: [3] });
+    }
+  });
+
+  test('whoever opened the chance cannot jump in on their own card, although they are let in to call late', () => {
+    const game = play(set([['r9a', 'r9b'], OTHER, THIRD], { options: { ...JUMP, ...CATCH } }), 'r9a');
+    expect(game.outOfTurn()).toContain(0);
+    expect(game.view(0).jump).toBeNull();
+    expect(code(() => jump(game, 0))).toBe('not_your_turn');
+    expect(counts(game)).toEqual([1, 3, 3]);
+  });
+
+  test('whoever has the turn is not told to jump in: that card is played as usual', () => {
+    const game = play(set([['r9a', ...SPARE], ['r9b', ...OTHER], ['r9c', ...THIRD]], { options: JUMP }), 'r9a');
+    expect([game.view(1).jump, game.view(2).jump]).toEqual([null, ['r9c']]);
+  });
+
+  test('a jump uses up its chance even when it opens no other', () => {
+    const game = set([['y1a'], [], ['r9b', ...THIRD]], { options: { ...JUMP, final: 'last' }, discard: ['r9a'], place: [null, 1, null], chance: { seat: 0 }, current: 0 });
+    jump(game, 2);
+    expect(game.state.chance).toBeNull();
+  });
+
+  test('playing again ends the window of the card before it, also when it was the last one', () => {
+    const game = forgetful({ ...CATCH, final: 'last' }, [['r1a', 'g1a', 'g2a'], ['r2a', 'b1a', 'b2a']]);
+    play(game, 'r1a');
+    play(game, 'r2a');
+    Object.assign(game.state, { color: 'g' });
+    play(game, 'g4a');
+    expect(game.view(1)).toMatchObject({ players: [{ place: 1 }, { place: null }, { place: null }], alone: [] });
+    expect(game.outOfTurn()).toEqual([]);
+  });
+
+  test('calling late has the same deadline although somebody else keeps the door open', () => {
+    const game = forgetful(CATCH, [['r1a', 'g1a'], THIRD]);
+    game.now += 4000;
+    play(game, 'r1a');
+    game.now += 2000;
+    expect(game.outOfTurn()).toEqual([0, 1, 2]);
+    expect(code(() => act(game, 'call', 0))).toBe('too_late');
+    expect(typed(act(game, 'call', 1), 'call')).toEqual([{ type: 'call', seat: 1 }]);
+  });
 });
