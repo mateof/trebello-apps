@@ -4,7 +4,7 @@
     stack: { values: [true, false], classic: false, house: true },
     draw: { values: ['one', 'until'], classic: 'one', house: 'until' },
     wild: { values: [true, false], classic: true, house: false },
-    call: { values: [true, false], classic: true, house: true },
+    call: { values: ['auto', 'off'], classic: 'auto', house: 'auto' },
     hands: { values: [true, false], classic: false, house: true },
     same: { values: [true, false], classic: false, house: false },
     end: { values: [true, false], classic: true, house: true },
@@ -230,7 +230,7 @@
     state.discard.push(...cards);
     Object.assign(state, { color, claim: null, passes: 0, last: { seat, type: 'play', cards } });
     const left = state.hands[seat].length;
-    const called = options.call && left === 1 && action.call === true;
+    const called = options.call !== 'off' && left === 1 && action.call === true;
     emit('play', { seat, cards, color, left, called });
     if (face === DRAW_TWO || face === DRAW_FOUR) addDebt(state, seat, face, cards, before, options);
     const steps = turnSteps(state, seat, face, cards.length, emit);
@@ -247,7 +247,7 @@
         return;
       }
     } else if (options.hands) moveHands(state, seat, face, partner, emit);
-    if (options.call && left === 1 && !called) drawCards(state, seat, FORGOT, 'forgot', ctx, emit);
+    if (options.call === 'auto' && left === 1 && !called) drawCards(state, seat, FORGOT, 'forgot', ctx, emit);
     if (steps > 1) emit('skip', { seats: Array.from({ length: steps - 1 }, (_nothing, index) => follow(state, seat, index + 1)) });
     advance(state, seat, steps);
     askForDebt(state, ctx, emit);

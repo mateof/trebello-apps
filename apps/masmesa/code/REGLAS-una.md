@@ -15,7 +15,7 @@ De 2 a 12 personas. Se echa una carta del mismo color, número o dibujo que la d
 | `stack` | los +2 y +4 se acumulan | `true`, `false` | `false` | `true` |
 | `draw` | robar una carta o hasta que sirva | `'one'`, `'until'` | `'one'` | `'until'` |
 | `wild` | el +4 se puede desafiar | `true`, `false` | `true` | `false` |
-| `call` | hay que avisar de la última carta | `true`, `false` | `true` | `true` |
+| `call` | qué pasa si no avisas de la última carta: robas 2 en el acto o nada, porque no hace falta avisar | `'auto'`, `'off'` | `'auto'` | `'auto'` |
 | `hands` | el 7 cambia dos manos y el 0 las pasa todas | `true`, `false` | `false` | `true` |
 | `same` | se pueden echar varias iguales | `true`, `false` | `false` | `false` |
 | `end` | se puede terminar con una carta especial | `true`, `false` | `true` | `true` |
@@ -42,7 +42,7 @@ De 2 a 12 personas. Se echa una carta del mismo color, número o dibujo que la d
 | 0 | Cada mano pasa a la siguiente persona en el sentido de juego |
 | 7 o 0 como última carta | Gana y no se mueve ninguna mano |
 | Cambio de manos y aviso | Se avisa por lo que queda al echar, antes del cambio. La multa va a la mano nueva. Quien recibe una sola carta no tiene que avisar |
-| Aviso | Va en la propia jugada, `call: true`. Quien se queda con una carta sin avisar roba 2 en el acto. Con más cartas, avisar no hace nada |
+| Aviso | Va en la propia jugada, `call: true`. Con `'auto'`, quien se queda con una carta sin avisar roba 2 en el acto. Con `'off'` no hay que avisar. Con más cartas, avisar no hace nada |
 | Varias iguales | Mismo número o dibujo, de cualquier color. La primera tiene que servir y la última fija el color |
 | Varias especiales | Se suman los saltos, los cambios de sentido, los +2 y los +4, con un solo color y un solo desafío. Los saltos cuentan a quien los echa si dan la vuelta. Varios 7 o varios 0 mueven las manos una vez |
 | No terminar con especial | Se rechaza la jugada especial que vacía la mano, también en grupo. El 7 y el 0 son números |

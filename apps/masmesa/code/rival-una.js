@@ -88,7 +88,7 @@
     if (view.legal.length === 1) return { action: view.legal[0], hard: 0 };
     const { careless, forgets } = LEVELS[ctx.level];
     const action = ctx.random.int(100) < careless ? carelessly(view, ctx) : carefully(view, seat, ctx);
-    const calls = ctx.options.call && isPlay(action) && view.hand.length - action.cards.length === 1 && !(forgets && ctx.random.int(forgets) === 0);
+    const calls = ctx.options.call !== 'off' && isPlay(action) && view.hand.length - action.cards.length === 1 && !(forgets && ctx.random.int(forgets) === 0);
     return { action: calls ? { ...action, call: true } : action, hard: 0, nodes: view.legal.length };
   }
 

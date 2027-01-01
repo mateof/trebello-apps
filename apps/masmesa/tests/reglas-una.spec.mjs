@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test';
 import { act, code, counts, expectNothingHidden, expectWholeDeck, firsts, play, randomFrom, randomPlay, RULES, set, tableOf, typed } from './mesa-una.mjs';
 
-const CLASSIC = { stack: false, draw: 'one', wild: true, call: true, hands: false, same: false, end: true, cards: 7, final: 'one' };
+const CLASSIC = { stack: false, draw: 'one', wild: true, call: 'auto', hands: false, same: false, end: true, cards: 7, final: 'one' };
 const HOUSE = { ...CLASSIC, stack: true, draw: 'until', wild: false, hands: true };
-const ALL = { mode: 'custom', stack: true, draw: 'until', wild: true, call: true, hands: true, same: true, end: false };
+const ALL = { mode: 'custom', stack: true, draw: 'until', wild: true, call: 'auto', hands: true, same: true, end: false };
 const optionsOf = (input) => JSON.parse(JSON.stringify(RULES.options(input, { seats: 4 })));
 const SPARE = ['y1a', 'y2a', 'y3a'];
 const OTHER = ['g1a', 'g2a', 'g3a'];
@@ -13,15 +13,15 @@ test.describe('options of una', () => {
   test('classic is the default, and classic and house impose their rules over anything else that arrives', () => {
     expect(optionsOf({})).toEqual({ mode: 'classic', ...CLASSIC });
     expect(optionsOf(null)).toEqual({ mode: 'classic', ...CLASSIC });
-    expect(optionsOf({ mode: 'classic', stack: true, final: 500, cards: 10 })).toEqual({ mode: 'classic', ...CLASSIC });
-    expect(optionsOf({ mode: 'house', stack: false, draw: 'one', final: 'last' })).toEqual({ mode: 'house', ...HOUSE });
+    expect(optionsOf({ mode: 'classic', stack: true, call: 'off', final: 500, cards: 10 })).toEqual({ mode: 'classic', ...CLASSIC });
+    expect(optionsOf({ mode: 'house', stack: false, draw: 'one', call: 'off', final: 'last' })).toEqual({ mode: 'house', ...HOUSE });
   });
 
   test('custom starts from the classic rules and keeps every valid choice', () => {
     expect(optionsOf({ mode: 'custom' })).toEqual({ mode: 'custom', ...CLASSIC });
-    const chosen = { stack: true, draw: 'until', wild: false, call: false, hands: true, same: true, end: false, cards: 10, final: 'last' };
+    const chosen = { stack: true, draw: 'until', wild: false, call: 'off', hands: true, same: true, end: false, cards: 10, final: 'last' };
     expect(optionsOf({ mode: 'custom', ...chosen })).toEqual({ mode: 'custom', ...chosen });
-    expect(optionsOf({ mode: 'custom', stack: 'yes', draw: 3, cards: 15, final: '200' })).toEqual({ mode: 'custom', ...CLASSIC });
+    expect(optionsOf({ mode: 'custom', stack: 'yes', draw: 3, call: true, cards: 15, final: '200' })).toEqual({ mode: 'custom', ...CLASSIC });
   });
 
   test('a valid rule without a mode means custom, and unknown data means nothing', () => {
@@ -247,7 +247,7 @@ test.describe('the last card of una', () => {
     const said = play(set([['r9a', 'g4a'], OTHER]), 'r9a', { call: true });
     expect(counts(said)).toEqual([1, 3]);
     expect(typed(said, 'play')[0]).toMatchObject({ called: true, left: 1 });
-    expect(counts(play(set([['r9a', 'g4a'], OTHER], { options: { call: false } }), 'r9a'))).toEqual([1, 3]);
+    expect(counts(play(set([['r9a', 'g4a'], OTHER], { options: { call: 'off' } }), 'r9a'))).toEqual([1, 3]);
   });
 
   test('calling with more cards left means nothing', () => {
@@ -576,7 +576,7 @@ test.describe('leaving una', () => {
 });
 
 test.describe('whole games of una', () => {
-  const TABLES = [{}, { mode: 'house' }, { ...ALL, cards: 5 }, { ...ALL, final: 'last', cards: 10 }, { mode: 'custom', final: 'last' }, { mode: 'custom', final: 200, same: true }, { mode: 'custom', stack: true, call: false, end: false, final: 'last' }];
+  const TABLES = [{}, { mode: 'house' }, { ...ALL, cards: 5 }, { ...ALL, final: 'last', cards: 10 }, { mode: 'custom', final: 'last' }, { mode: 'custom', final: 200, same: true }, { mode: 'custom', stack: true, call: 'off', end: false, final: 'last' }];
 
   for (const seats of [2, 4, 8, 12]) {
     test(`with ${seats} people every table ends, no card is lost and nobody sees a hidden one`, () => {
@@ -602,7 +602,7 @@ test.describe('whole games of una', () => {
 
   test('every mix of the seven switches plays whole games', () => {
     test.setTimeout(180000);
-    const rules = { stack: [true, false], draw: ['one', 'until'], wild: [true, false], call: [true, false], hands: [true, false], same: [true, false], end: [true, false] };
+    const rules = { stack: [true, false], draw: ['one', 'until'], wild: [true, false], call: ['auto', 'off'], hands: [true, false], same: [true, false], end: [true, false] };
     const names = Object.keys(rules);
     for (let mix = 0; mix < 2 ** names.length; mix += 1) {
       const options = { mode: 'custom', final: mix % 3 ? 'one' : 'last', ...Object.fromEntries(names.map((name, index) => [name, rules[name][(mix >> index) & 1]])) };

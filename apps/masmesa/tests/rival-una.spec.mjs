@@ -4,7 +4,7 @@ import { lab } from './rivales-mesa.mjs';
 const LEVELS = ['easy', 'normal', 'hard'];
 const SEEDS = Array.from({ length: 40 }, (_nothing, index) => index + 1);
 const ALL = { stack: true, draw: 'until', wild: true, hands: true, same: true, end: false };
-const TABLES = [[{}, 2], [{ mode: 'house' }, 4], [{ ...ALL, final: 'last' }, 5], [{ final: 200, same: true }, 3], [{ ...ALL, call: false }, 8], [{ mode: 'house' }, 12]];
+const TABLES = [[{}, 2], [{ mode: 'house' }, 4], [{ ...ALL, final: 'last' }, 5], [{ final: 200, same: true }, 3], [{ ...ALL, call: 'off' }, 8], [{ mode: 'house' }, 12]];
 const bench = lab('una');
 const copy = (value) => JSON.parse(JSON.stringify(value));
 
@@ -72,7 +72,7 @@ test('hard always calls its last card, and the others forget it now and then', (
   expect(calls('easy')).toBeGreaterThan(0.5);
   expect(calls('easy')).toBeLessThan(1);
   expect(answers('hard', ['r9a', 'r8a', 'r7a']).some(({ call }) => call)).toBe(false);
-  expect(answers('hard', ['r9a', 'r8a'], { options: { call: false } }).some(({ call }) => call)).toBe(false);
+  expect(answers('hard', ['r9a', 'r8a'], { options: { call: 'off' } }).some(({ call }) => call)).toBe(false);
 });
 
 test('hard names the colour it holds most of and keeps its wild while something else fits', () => {
