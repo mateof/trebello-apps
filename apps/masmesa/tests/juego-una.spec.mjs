@@ -234,6 +234,38 @@ test('a seven asks who to swap with and the new hand arrives', async ({ abrir })
   await expect.poll(() => marco.locator('.naipes-mano .naipe').evaluateAll((naipes) => naipes.map((naipe) => naipe.dataset.carta).sort())).toEqual([...OTRA].sort());
 });
 
+test('whoever leaves while being asked who to swap with goes from the list, and with one person left the seven is played with them', async ({ abrir }) => {
+  const juego = await abrir('una', { asientos: 4, opciones: { mode: 'house' } });
+  const { marco } = juego;
+  const envios = enviosDe(juego);
+  const quien = (asiento) => marco.locator(`.un-quien[data-asiento="${asiento}"]`);
+  await juego.poner(reparte(['r7a', 'r2a', 'b8a']));
+  await echar(juego, 'r7a');
+  await expect(marco.locator('.un-quien')).toHaveCount(3);
+  await quien(1).focus();
+  juego.abandonar(3);
+  await expect(quien(3)).toHaveCount(0);
+  await expect(quien(1)).toBeFocused();
+  expect(envios).toEqual([]);
+  juego.abandonar(1);
+  await expect.poll(() => envios).toEqual([{ type: 'play', cards: ['r7a'], with: 2 }]);
+  await expect(marco.locator('.un-panel')).toBeHidden();
+  await expect.poll(() => juego.vista().last.type).toBe('play');
+});
+
+test('when the person in focus leaves, the focus stays in the list', async ({ abrir, page }) => {
+  const juego = await abrir('una', { asientos: 4, opciones: { mode: 'house' } });
+  const { marco } = juego;
+  await juego.poner(reparte(['r7a', 'r2a', 'b8a']));
+  await echar(juego, 'r7a');
+  await marco.locator('.un-quien[data-asiento="2"]').focus();
+  juego.abandonar(2);
+  await expect(marco.locator('.un-quien')).toHaveCount(2);
+  await expect(marco.locator('.un-quien:focus')).toHaveCount(1);
+  await page.keyboard.press('Enter');
+  await expect.poll(() => juego.vista().last.type).toBe('play');
+});
+
 test('several alike are played in the order they are tapped and the last one sets the colour', async ({ abrir }) => {
   const juego = await abrir('una', { opciones: { ...A_MEDIDA, same: true } });
   const { marco } = juego;

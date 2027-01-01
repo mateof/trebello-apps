@@ -547,10 +547,30 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
         ]);
       }
 
+      const rivales = () => enJuego(actual).flatMap((dentro, i) => (dentro && i !== yo ? [i] : []));
+      const cuantasTiene = (i) => cuantos('una.cartas.n', actual.players[i].count);
+
+      function repasarPersonas() {
+        const botones = [...panel.querySelectorAll('.un-quien')];
+        if (!responder || !botones.length) return;
+        const otras = rivales();
+        if (otras.length === 1) {
+          responder(otras[0]);
+          return;
+        }
+        const enfocado = botones.find((boton) => boton === document.activeElement);
+        for (const boton of botones) {
+          const asiento = Number(boton.dataset.asiento);
+          if (otras.includes(asiento)) boton.querySelector('small').textContent = cuantasTiene(asiento);
+          else boton.remove();
+        }
+        if (enfocado && !enfocado.isConnected) panel.querySelector('.un-quien').focus({ preventScroll: true });
+      }
+
       function preguntarPersona(usadas) {
-        const otras = enJuego(actual).flatMap((dentro, i) => (dentro && i !== yo ? [i] : [])).toSorted((a, b) => actual.players[a].count - actual.players[b].count);
+        const otras = rivales().toSorted((a, b) => actual.players[a].count - actual.players[b].count);
         if (otras.length === 1) return otras[0];
-        return preguntar(`persona-${usadas}`, usadas[0], () => [cabeza(texto('una.trueque')), el('div', { class: 'un-gente' }, otras.map((i) => el('button', { type: 'button', class: 'un-quien', data: { asiento: i }, onclick: () => responder?.(i) }, persona(api, i), el('b', {}, api.nombre(i)), el('small', {}, cuantos('una.cartas.n', actual.players[i].count)))))]);
+        return preguntar(`persona-${usadas}`, usadas[0], () => [cabeza(texto('una.trueque')), el('div', { class: 'un-gente' }, otras.map((i) => el('button', { type: 'button', class: 'un-quien', data: { asiento: i }, onclick: () => responder?.(i) }, persona(api, i), el('b', {}, api.nombre(i)), el('small', {}, cuantasTiene(i)))))]);
       }
 
       function preguntarVarias(carta) {
@@ -992,6 +1012,7 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
         const antes = actual;
         actual = vista;
         if (responder && !api.meToca) responder(null);
+        repasarPersonas();
         if (!api.meToca) ofrecer([]);
         contar(eventos, vista, antes);
         const cola = [...eventos];
