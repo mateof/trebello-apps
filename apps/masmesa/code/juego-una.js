@@ -22,6 +22,8 @@
   const puede = (vista, tipo) => (vista.legal ?? []).some(({ type }) => type === tipo);
   const empiezanPor = (vista, carta) => jugadas(vista).filter(({ cards }) => cards[0] === carta);
   const enJuego = (vista) => vista.players.map(({ active, place }) => active && place === null);
+  const mismaMesa = (antes, vista) => ['round', 'top', 'color', 'debt', 'drawn', 'hand'].every((dato) => String(antes[dato]) === String(vista[dato]));
+  const mismoTurno = (antes, vista) => mismaMesa(antes, vista) && (antes.turnsLeft === vista.turnsLeft || String(enJuego(antes)) !== String(enJuego(vista)));
   const aPuntos = ({ final }) => PUNTOS.includes(final);
   const sinTurno = () => Boolean(trebello.sdk?.has?.('rooms.outOfTurn'));
   const conCarreras = ({ jump, call }) => jump || call === 'catch';
@@ -289,6 +291,7 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
       let cartas = [];
       let avisado = false;
       let responder = null;
+      let preguntada = null;
       let relojNota = null;
       let rondaContada = null;
       let rondaSeguida = null;
@@ -528,6 +531,7 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
       function preguntar(firma, carta, crear) {
         responder?.(null);
         api.acciones([]);
+        preguntada = actual;
         return new Promise((listo) => {
           responder = (valor) => {
             const enfocado = panel.contains(document.activeElement);
@@ -563,10 +567,6 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
         const botones = [...panel.querySelectorAll('.un-quien')];
         if (!responder || !botones.length) return;
         const otras = rivales();
-        if (otras.length === 1) {
-          responder(otras[0]);
-          return;
-        }
         const enfocado = botones.find((boton) => boton === document.activeElement);
         for (const boton of botones) {
           const asiento = Number(boton.dataset.asiento);
@@ -1020,7 +1020,8 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
         acabada = foto.status === 'finished';
         const antes = actual;
         actual = vista;
-        if (responder && !api.meToca) responder(null);
+        if (responder && !(api.meToca && mismoTurno(preguntada, vista))) responder(null);
+        preguntada = vista;
         repasarPersonas();
         if (!api.meToca) ofrecer([]);
         contar(eventos, vista, antes);

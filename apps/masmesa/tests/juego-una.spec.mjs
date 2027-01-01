@@ -234,7 +234,7 @@ test('a seven asks who to swap with and the new hand arrives', async ({ abrir })
   await expect.poll(() => marco.locator('.naipes-mano .naipe').evaluateAll((naipes) => naipes.map((naipe) => naipe.dataset.carta).sort())).toEqual([...OTRA].sort());
 });
 
-test('whoever leaves while being asked who to swap with goes from the list, and with one person left the seven is played with them', async ({ abrir }) => {
+test('whoever leaves while being asked who to swap with goes from the list, and with one person left the seven still waits for a tap', async ({ abrir }) => {
   const juego = await abrir('una', { asientos: 4, opciones: { mode: 'house' } });
   const { marco } = juego;
   const envios = enviosDe(juego);
@@ -248,9 +248,33 @@ test('whoever leaves while being asked who to swap with goes from the list, and 
   await expect(quien(1)).toBeFocused();
   expect(envios).toEqual([]);
   juego.abandonar(1);
+  await expect(marco.locator('.un-quien')).toHaveCount(1);
+  await expect(quien(2)).toBeFocused();
+  await juego.page.waitForTimeout(800);
+  expect(envios).toEqual([]);
+  await quien(2).click();
   await expect.poll(() => envios).toEqual([{ type: 'play', cards: ['r7a'], with: 2 }]);
   await expect(marco.locator('.un-panel')).toBeHidden();
   await expect.poll(() => juego.vista().last.type).toBe('play');
+});
+
+test('a question that was open when the turn went round closes instead of playing in the next turn', async ({ abrir }) => {
+  const juego = await abrir('una', { asientos: 4, opciones: { mode: 'house' } });
+  const { marco } = juego;
+  const envios = enviosDe(juego);
+  const panel = marco.locator('.un-panel');
+  for (const [id, opciones, despues] of [['r7a', '.un-quien', (estado) => (estado.discard = ['r7b', 'r4b'])], ['w1', '.un-op', (estado) => estado.hands[0].push('y1a')], ['r7a', '.un-quien', (estado) => (estado.turns += 4)]]) {
+    await juego.poner(reparte([id, 'r2a', 'b8a'], { turns: 0 }));
+    await echar(juego, id);
+    await expect(marco.locator(opciones).first()).toBeVisible();
+    await juego.poner(() => {});
+    await expect(panel).toBeVisible();
+    await juego.poner(despues);
+    await expect(panel).toBeHidden();
+    await expect(juego.boton('Robar')).toBeVisible();
+    await expect(marco.locator('.naipes-mano .naipe:focus')).toHaveCount(1);
+  }
+  expect(envios).toEqual([]);
 });
 
 test('when the person in focus leaves, the focus stays in the list', async ({ abrir, page }) => {
