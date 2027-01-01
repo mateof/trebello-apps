@@ -5,10 +5,20 @@ const CARAS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 's', 'v', 'd'];
 const MAZO = ['r', 'y', 'g', 'b'].flatMap((color) => CARAS.map((cara) => `${color}${cara}a`));
 const OTRA = ['g1b', 'g2b', 'y3b', 'b4b'];
 const A_MEDIDA = { mode: 'custom' };
+const CARRERAS = { ...A_MEDIDA, jump: true, call: 'catch' };
+const sola = (seat, called = false) => ({ seat, until: Date.now() + 5000, called });
 
-const reparte = (mano, cambio = {}) => (estado) => Object.assign(estado, { phase: 'play', current: 0, direction: 1, color: 'r', discard: ['g5b', 'r7b'], drawn: null, debt: 0, debtKind: null, claim: null, hands: estado.hands.map((_cartas, i) => (i ? [...OTRA] : [...mano])), ...cambio });
+const reparte = (mano, cambio = {}) => (estado) => Object.assign(estado, { phase: 'play', current: 0, direction: 1, color: 'r', discard: ['g5b', 'r7b'], drawn: null, debt: 0, debtKind: null, claim: null, chance: null, alone: [], hands: estado.hands.map((_cartas, i) => (i ? OTRA.slice(0, cambio.alone?.some(({ seat }) => seat === i) ? 1 : 4) : [...mano])), ...cambio });
 const carta = (marco, id) => marco.locator(`.naipes-mano [data-carta="${id}"]`);
 const alzada = (marco) => marco.locator('.naipes-mano .naipe-alzado');
+function enviosDe({ page }) {
+  const envios = [];
+  page.on('request', (peticion) => {
+    const { op, args } = JSON.parse(peticion.postData() ?? '{}');
+    if (op === 'act') envios.push(args.valor);
+  });
+  return envios;
+}
 const ultima = (marco) => marco.locator('.un-voz');
 const huecoDe = (marco, id) => carta(marco, id).evaluate((naipe) => {
   const caja = naipe.getBoundingClientRect();
@@ -360,14 +370,211 @@ test('the setup shows the call in every mode and the rest only in custom', async
   const grupo = (titulo) => marco.locator('.mz-grupo', { hasText: titulo });
   const aviso = grupo('Si no avisas de la última carta');
   const visibles = () => marco.locator('.un-r').evaluateAll((nodos) => nodos.filter((nodo) => nodo.offsetParent).map((nodo) => nodo.dataset.m));
-  for (const [modo, opciones] of [['house', 1], ['custom', 2], ['classic', 1]]) {
+  await marco.locator('[name=mz-asientos][value="4"]').check({ force: true });
+  for (const [modo, opciones] of [['house', 2], ['custom', 3], ['classic', 2]]) {
     await marco.locator(`[name=mz-o-mode][value=${modo}]`).check({ force: true });
     await expect(marco.locator(`[name=mz-o-mode][value=${modo}]`)).toBeFocused();
     await expect(aviso.locator('input')).toHaveCount(opciones);
     await expect(aviso.locator('input:checked')).toHaveValue('auto');
     await expect(grupo('Cartas al empezar')).toHaveCount(modo === 'custom' ? 1 : 0);
-    await expect(marco.locator('.mz-fila [role=switch]')).toHaveCount(modo === 'custom' ? 5 : 0);
+    await expect(marco.locator('.mz-fila [role=switch]')).toHaveCount(modo === 'custom' ? 6 : 0);
     expect(await visibles()).toEqual([modo]);
+  }
+});
+
+test('two people are not offered to jump in, and a fixed mode keeps being caught in the waiting room', async ({ abrir }) => {
+  const juego = await abrir('una');
+  const { marco, page } = juego;
+  await page.goto(page.url().replace('fase=partida', 'fase=salon'));
+  await marco.locator('[data-juego=una]').first().click();
+  await marco.getByRole('button', { name: 'Crear mesa' }).click();
+  await marco.locator('[name=mz-o-mode][value=custom]').check({ force: true });
+  const colarse = marco.locator('.mz-fila', { hasText: 'Colarse con una idéntica' });
+  await expect(colarse).toHaveCount(0);
+  await marco.locator('[name=mz-asientos][value="3"]').check({ force: true });
+  await expect(colarse).toHaveCount(1);
+  await marco.locator('[name=mz-o-mode][value=house]').check({ force: true });
+  await marco.locator('[name=mz-o-presetCall][value=catch]').check({ force: true });
+  await marco.getByRole('button', { name: 'Montar la mesa' }).click();
+  await expect(marco.locator('.mz-espera')).toContainText('Si no avisas de la última carta: Robas 2 si te pillan');
+});
+
+test('a Trebello that lets nobody act out of turn offers neither and says it has to be updated', async ({ abrir }) => {
+  const juego = await abrir('una', { sinturno: 'no', asientos: 4, opciones: CARRERAS });
+  const { marco, page } = juego;
+  await juego.poner(reparte(['r9b', 'b8a'], { current: 1, discard: ['r9a'], chance: { seat: 3 }, alone: [sola(2)] }));
+  await expect(marco.locator('.un-igual,.un-pilla')).toHaveCount(0);
+  await page.goto(page.url().replace('fase=partida', 'fase=salon'));
+  await marco.locator('[data-juego=una]').first().click();
+  await marco.getByRole('button', { name: 'Crear mesa' }).click();
+  await marco.locator('[name=mz-asientos][value="4"]').check({ force: true });
+  const aviso = marco.locator('.mz-grupo', { hasText: 'Si no avisas de la última carta' });
+  for (const [modo, opciones] of [['classic', 1], ['house', 1], ['custom', 2]]) {
+    await marco.locator(`[name=mz-o-mode][value=${modo}]`).check({ force: true });
+    await expect(aviso.locator('input')).toHaveCount(opciones);
+    await expect(aviso).toContainText('hay que actualizar Trebello');
+    await expect(marco.locator('.mz-fila', { hasText: 'Colarse' })).toHaveCount(0);
+  }
+});
+
+test('only the identical card lights up, in silence, and two quick taps jump in once', async ({ abrir }) => {
+  const juego = await abrir('una', { asientos: 4, opciones: CARRERAS });
+  const { marco } = juego;
+  const envios = enviosDe(juego);
+  await marco.locator('.mz-vista').evaluate(() => {
+    window.delata = [];
+    navigator.vibrate = (pulso) => window.delata.push(pulso);
+    for (const voz of document.querySelectorAll('[aria-live]')) new MutationObserver(() => window.delata.push(voz.textContent)).observe(voz, { childList: true });
+  });
+  await juego.poner(reparte(['r2a', 'r9b', 'b8a'], { current: 1, discard: ['r9a'], chance: { seat: 3 } }));
+  await expect(marco.locator('.un-igual')).toHaveCount(1);
+  await expect(carta(marco, 'r9b')).toHaveAttribute('aria-label', '9 rojo. Es idéntica: puedes colarte');
+  expect((await marco.locator('.mz-vista').evaluate(() => window.delata)).filter((aviso) => typeof aviso !== 'string' || /idéntica|colar/i.test(aviso))).toEqual([]);
+  const { x, y } = await puntaDe(marco, 'r9b');
+  await juego.page.mouse.click(x, y, { clickCount: 2 });
+  await expect.poll(() => juego.vista().last).toEqual({ seat: 0, type: 'play', cards: ['r9b'] });
+  await expect(marco.locator('.un-igual')).toHaveCount(0);
+  await expect(carta(marco, 'r2a')).toHaveAttribute('aria-label', '2 rojo');
+  expect(envios).toEqual([{ type: 'jump', card: 'r9b', call: true }]);
+});
+
+test('a tap that was already on its way when the card lights up does not jump in', async ({ abrir }) => {
+  const juego = await abrir('una', { asientos: 4, opciones: CARRERAS });
+  const envios = enviosDe(juego);
+  await juego.poner(reparte(['r2a', 'r9b', 'b8a'], { current: 1 }));
+  await juego.marco.locator('.naipes-mano').evaluate((mano) => new MutationObserver((_cambios, vigia) => {
+    const igual = mano.querySelector('.un-igual');
+    if (!igual) return;
+    vigia.disconnect();
+    igual.click();
+  }).observe(mano, { subtree: true, attributes: true }));
+  await juego.poner(reparte(['r2a', 'r9b', 'b8a'], { current: 1, discard: ['r9a'], chance: { seat: 3 } }));
+  await expect(juego.marco.locator('.un-igual')).toHaveCount(1);
+  expect(envios).toEqual([]);
+});
+
+test('when the turn arrives the card that was lit is only lifted, never played', async ({ abrir }) => {
+  const juego = await abrir('una', { asientos: 4, opciones: CARRERAS });
+  const envios = enviosDe(juego);
+  await juego.poner(reparte(['r2a', 'r9b', 'b8a'], { current: 1, discard: ['r9a'], chance: { seat: 3 } }));
+  await juego.poner(reparte(['r2a', 'r9b', 'b8a'], { discard: ['r9a', 'r5b'] }));
+  await tocar(juego, 'r9b');
+  await expect(carta(juego.marco, 'r9b')).toHaveClass(/naipe-alzado/);
+  expect(envios).toEqual([]);
+});
+
+test('being late gives a soft notice in every form the server has to say it', async ({ abrir }) => {
+  const juego = await abrir('una', { asientos: 4, opciones: CARRERAS });
+  const { marco, sala } = juego;
+  const aviso = marco.locator('.un-aviso');
+  const ocasion = { current: 1, discard: ['r9a'], chance: { seat: 3 } };
+  for (const llega of [{ chance: null }, { chance: null, alone: [sola(2)] }, { discard: ['r9a', 'g9a'] }]) {
+    await juego.poner(reparte(['r2a', 'r9b', 'b8a'], { ...ocasion, alone: [] }));
+    Object.assign(sala.mesa.state, llega);
+    await tocar(juego, 'r9b');
+    await expect(aviso).toHaveText('Llegaste tarde. No pasa nada.');
+    await expect(aviso).toBeHidden({ timeout: 4000 });
+  }
+  await juego.poner(reparte(['r2a', 'r9b', 'b8a'], ocasion));
+  const punto = await puntaDe(marco, 'r9b');
+  juego.actuar(1, { type: 'draw' });
+  await expect(marco.locator('.un-igual')).toHaveCount(0);
+  await juego.page.mouse.click(punto.x, punto.y);
+  await expect(aviso).toHaveText('Llegaste tarde. No pasa nada.');
+  await expect(marco.locator('.naipes-mano .naipe')).toHaveCount(3);
+});
+
+test('whoever keeps one card can be caught, and who did call is told apart only after the tap', async ({ abrir }) => {
+  const juego = await abrir('una', { asientos: 4, opciones: { mode: 'classic', call: 'catch' } });
+  const { marco } = juego;
+  const pastillas = marco.locator('.un-pilla');
+  await juego.poner(reparte(['r2a', 'r3a'], { current: 1, alone: [sola(2), sola(3, true)] }));
+  await expect(pastillas).toHaveText([/Pillar a Xurxo/, /Pillar a Ana/]);
+  for (const medida of await pastillas.evaluateAll((nodos) => nodos.map((nodo) => nodo.offsetHeight))) expect(medida).toBeGreaterThanOrEqual(44);
+  await expect(marco.locator('.mz-rivales .un-una')).toHaveText([/^1 carta/, /^1 carta/]);
+  await juego.page.waitForTimeout(400);
+  await pastillas.last().click();
+  await expect(marco.locator('.un-aviso')).toHaveText('Ana sí avisó.');
+  await expect(pastillas).toHaveCount(1);
+  await juego.page.waitForTimeout(400);
+  await pastillas.first().click();
+  await expect.poll(() => juego.vista().players.map(({ count }) => count)).toEqual([2, 4, 3, 1]);
+  await expect(pastillas).toHaveCount(0);
+});
+
+for (const tam of [[360, 640], [390, 844], [768, 1024], [844, 390], [1280, 800]]) {
+  test(`no catch button covers a lifted card, an identical one or a panel at ${tam.join('x')}`, async ({ abrir }) => {
+    const juego = await abrir('una', { asientos: 6, tam, opciones: CARRERAS });
+    const { marco } = juego;
+    const mano = ['r9b', 'y9b', 'y3a', 'g1a', 'g2a', 'b2a', 'f1'];
+    const alone = [sola(2), sola(3), sola(4)];
+    const tapadas = (cuales) => marco.locator('.un').evaluate(async (mesa, selector) => {
+      await Promise.allSettled([...mesa.querySelectorAll('.naipe')].flatMap((naipe) => naipe.getAnimations()).map(({ finished }) => finished));
+      const pastillas = [...mesa.querySelectorAll('.un-pilla')].map((nodo) => nodo.getBoundingClientRect());
+      const nodos = [...mesa.querySelectorAll(selector)].filter((nodo) => nodo.getClientRects().length);
+      return { pastillas: pastillas.length, nodos: nodos.length, tapados: nodos.filter((nodo) => { const caja = nodo.getBoundingClientRect(); return pastillas.some((otra) => otra.left < caja.right && otra.right > caja.left && otra.top < caja.bottom && otra.bottom > caja.top); }).map((nodo) => nodo.dataset.carta ?? nodo.className) };
+    }, cuales);
+    await juego.poner(reparte(mano, { current: 1, discard: ['r9a'], chance: { seat: 5 }, alone }));
+    await expect.poll(() => tapadas('.un-igual'), { timeout: 3000 }).toEqual({ pastillas: 3, nodos: 1, tapados: [] });
+    await juego.poner(reparte(mano, { alone: [sola(2), sola(3), sola(4)] }));
+    await tocar(juego, 'r9b');
+    await expect.poll(() => tapadas('.naipe-alzado'), { timeout: 3000 }).toEqual({ pastillas: 3, nodos: 1, tapados: [] });
+    await juego.poner(reparte(mano, { phase: 'challenge', debt: 4, debtKind: 'f', discard: ['b3b', 'f2'], claim: { seat: 1, color: 'b', count: 5, guilty: true }, answerUntil: Date.now() + 20000, alone: [sola(2), sola(3), sola(4)] }));
+    await expect.poll(() => tapadas('.un-panel button'), { timeout: 3000 }).toEqual({ pastillas: 3, nodos: 2, tapados: [] });
+  });
+}
+
+test('a tap on a catch button that has just moved under the finger accuses nobody', async ({ abrir }) => {
+  const juego = await abrir('una', { asientos: 4, opciones: { mode: 'classic', call: 'catch' } });
+  const { marco } = juego;
+  const envios = enviosDe(juego);
+  await juego.poner(reparte(['r2a', 'r3a'], { current: 1, alone: [sola(2)] }));
+  await expect(marco.locator('.un-pilla')).toHaveCount(1);
+  await marco.locator('.un-pillar').evaluate((zona) => new MutationObserver(() => zona.lastElementChild.click()).observe(zona, { childList: true }));
+  await juego.poner(reparte(['r2a', 'r3a'], { current: 1, alone: [juego.sala.mesa.state.alone[0], sola(3)] }));
+  await expect(marco.locator('.un-pilla')).toHaveCount(2);
+  await juego.page.waitForTimeout(400);
+  expect(envios).toEqual([]);
+  await marco.locator('.un-pilla').last().click();
+  await expect.poll(() => envios).toEqual([{ type: 'catch', seat: 3 }]);
+});
+
+test('the catch button lasts five seconds, and a tap where it was does not draw from the deck', async ({ abrir }) => {
+  const juego = await abrir('una', { asientos: 4, opciones: { mode: 'classic', call: 'catch' } });
+  const { marco } = juego;
+  const envios = enviosDe(juego);
+  await juego.poner(reparte(['r2a', 'r3a'], { alone: [{ ...sola(2), until: Date.now() + 2200 }] }));
+  await expect(marco.locator('.un-pilla')).toHaveCount(1);
+  await marco.locator('.un-pillar').evaluate((zona) => new MutationObserver(() => document.querySelector('.un-mazo').click()).observe(zona, { childList: true }));
+  await expect(marco.locator('.un-pilla')).toHaveCount(0);
+  await juego.page.waitForTimeout(300);
+  expect(envios).toEqual([]);
+});
+
+test('who forgot to call still can, and is safe', async ({ abrir }) => {
+  const juego = await abrir('una', { asientos: 4, opciones: { mode: 'classic', call: 'catch' } });
+  const { marco } = juego;
+  const envios = enviosDe(juego);
+  await juego.poner(reparte(['r2a', 'r3a']));
+  await echar(juego, 'r2a');
+  await expect(marco.locator('.naipes-mano .naipe')).toHaveCount(1);
+  await expect(ultima(marco)).toBeVisible();
+  await expect(marco.locator('.un-pilla')).toHaveCount(0);
+  await ultima(marco).click({ force: true, clickCount: 2 });
+  await expect.poll(() => juego.vista().alone).toMatchObject([{ seat: 0, called: true }]);
+  await expect(ultima(marco)).toBeHidden();
+  expect(envios).toEqual([{ type: 'play', cards: ['r2a'] }, { type: 'call' }]);
+});
+
+test('two quick taps on a button of the turn send a single move', async ({ abrir }) => {
+  for (const opciones of [{}, CARRERAS]) {
+    const juego = await abrir('una', { asientos: 4, opciones });
+    const envios = enviosDe(juego);
+    await juego.poner(reparte(['b2a', 'b3a']));
+    await juego.boton('Robar').click({ clickCount: 2 });
+    await juego.marco.locator('.un-mazo').click({ force: true });
+    await expect(juego.marco.locator('.naipes-mano .naipe')).toHaveCount(3);
+    expect(envios).toEqual([{ type: 'draw' }]);
   }
 });
 

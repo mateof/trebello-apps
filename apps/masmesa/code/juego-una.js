@@ -7,8 +7,14 @@
   const DE = (n) => `.mz-partida[data-asientos="${n}"] .mz-escenario[data-juego=una]`;
   const MANO_LARGA = 14;
   const EN_BLOQUE = 6;
-  const REGLAS = ['draw', 'stack', 'wild', 'call', 'hands', 'same', 'end', 'cards', 'final'];
+  const REGLAS = ['draw', 'stack', 'wild', 'call', 'jump', 'hands', 'same', 'end', 'cards', 'final'];
   const PUNTOS = [200, 500];
+  const ANTES_DE_COLARSE = 400;
+  const DESPUES_DE_COLARSE = 2000;
+  const PASTILLAS = 3;
+  const MAZO_QUIETO = 600;
+  const PASTILLAS_QUIETAS = 350;
+  const TARDE = ['too_late', 'no_match', 'not_your_card', 'not_your_turn', 'wrong_phase', 'already_called'];
 
   const corto = (nombre) => nombre.split(' ')[0];
   const voz = (mensaje) => el('span', { class: 'mz-voz', style: { padding: 0 } }, mensaje);
@@ -17,6 +23,8 @@
   const empiezanPor = (vista, carta) => jugadas(vista).filter(({ cards }) => cards[0] === carta);
   const enJuego = (vista) => vista.players.map(({ active, place }) => active && place === null);
   const aPuntos = ({ final }) => PUNTOS.includes(final);
+  const sinTurno = () => Boolean(trebello.sdk?.has?.('rooms.outOfTurn'));
+  const conCarreras = ({ jump, call }) => jump || call === 'catch';
   const iguales = (cartas, carta) => cartas.filter((otra) => Una.faceOf(otra) === Una.faceOf(carta));
 
   function persona(api, i, clase = '') {
@@ -115,6 +123,15 @@
 @keyframes un-late{50%{scale:1.06}}
 @media (prefers-reduced-motion:reduce){.un .un-voz{animation:none}}
 @container (max-aspect-ratio:1/1){.un:has(>.un-voz:not([hidden])){--aparte:80px}}
+.un-pillar{grid-area:centro;align-self:end;justify-self:start;z-index:7;display:flex;flex-direction:column;align-items:flex-start;gap:6px;max-width:100%;margin-bottom:calc(var(--naipe)*.26 + 10px);pointer-events:none}
+.un[data-pillar=si]>.un-panel{max-height:calc(100% - 56px)}
+.un:has(>.un-panel:not([hidden])) .un-pillar{align-self:start;flex-direction:row;margin-bottom:0}.un:has(>.un-panel:not([hidden])) .un-pilla{min-width:0}
+.un .un-pilla{position:relative;overflow:hidden;min-height:46px;max-width:100%;padding:5px 14px 8px 8px;border:0;border-radius:23px;display:flex;align-items:center;gap:7px;pointer-events:auto;color:#2b1a05;background:linear-gradient(180deg,#ffe28a,#f3b233);box-shadow:0 0 0 2px #fff,0 8px 14px -3px rgb(0 0 0/.65);font:750 .86rem/1.1 var(--t-font)}
+.un-pilla::after{content:"";position:absolute;inset:auto 0 0;height:5px;background:#a8330f;transform-origin:0 50%;animation:un-mengua var(--ms) linear forwards}
+.un-pilla .un-chapa{box-shadow:0 0 0 1.5px #fff}.un-pilla .un-recorte{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.un-pilla:disabled{opacity:.6}
+@keyframes un-mengua{to{scale:0 1}}
+.un-mano .un-igual{outline:4px solid var(--oro5);outline-offset:1px;box-shadow:0 0 22px 6px rgb(255 214 104/.75);translate:0 -12px;filter:none}
 .un-panel{grid-area:centro;align-self:end;justify-self:center;width:min(100%,460px);max-height:100%;overflow:auto;z-index:6;display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:20px;color:var(--letra5);background:linear-gradient(180deg,#fffdf8,#f1ebf6);box-shadow:0 18px 28px -8px rgb(0 0 0/.7)}
 .un-panel p{margin:0;text-align:center;font-size:.84rem;line-height:1.3;color:var(--suave5);text-wrap:balance}.un-panel .un-titulo{font-weight:750;font-size:.98rem;color:var(--letra5)}
 .un-cuatro{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
@@ -216,6 +233,7 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
 .un-mano{margin:0 auto;width:min(100%,900px)}.un-panel{grid-column:1/-1;grid-row:1/3}.un-gente{grid-template-columns:repeat(4,minmax(0,1fr))}
 .un[data-larga=si] .un-mano{--naipe:clamp(46px,min(9cqw,22cqh),96px)}
 .un .un-voz{grid-area:izq;align-self:end;justify-self:start;width:68px;height:68px;font-size:.92rem}
+.un-pillar{grid-area:izq;width:max-content;max-width:none}.un:has(>.un-voz:not([hidden])) .un-pillar{margin-bottom:76px}.un:has(>.un-panel:not([hidden])) .un-pillar{grid-column:1/-1;grid-row:1/3;max-width:100%;margin-bottom:0}
 }`);
 
   function portada() {
@@ -226,6 +244,8 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
   const aMedida = ({ mode }) => mode === 'custom';
   const fijas = ({ mode }) => mode !== 'custom';
   const interruptor = (id, inicial) => ({ id, tipo: 'interruptor', etiqueta: texto(`una.${id}`), ayuda: Nucleo.hay(`una.${id}.a`) ? texto(`una.${id}.a`) : undefined, inicial, si: aMedida });
+  const avisos = sinTurno() ? ['auto', 'catch'] : ['auto'];
+  const ayudaAviso = sinTurno() ? texto('una.call.a') : `${texto('una.call.a')} ${texto('una.call.sin')}`;
   const resumen = () => el('span', {}, ['classic', 'house', 'custom'].map((modo) => el('span', { class: 'un-r', data: { m: modo } }, texto(`una.resumen.${modo}`).split('\n').map((frase) => el('span', {}, frase)))));
 
   Mesa.registrar('una', {
@@ -236,8 +256,9 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
     menu: (api) => [{ icono: 'mazo', etiqueta: texto('una.cartas'), alPulsar: () => abrirCartas(api) }],
     opciones: [
       { ...eleccion('mode', ['classic', 'house', 'custom'], 'classic'), get ayuda() { return resumen(); } },
-      { ...eleccion('call', ['auto'], 'auto', fijas, texto('una.call.a')), id: 'presetCall' },
-      eleccion('call', ['auto', 'off'], 'auto', aMedida, texto('una.call.a')),
+      { ...eleccion('call', avisos, ({ call }) => (avisos.includes(call) ? call : 'auto'), fijas, ayudaAviso), id: 'presetCall' },
+      eleccion('call', [...avisos, 'off'], 'auto', aMedida, ayudaAviso),
+      ...(sinTurno() ? [{ ...interruptor('jump', false), si: (options, asientos) => aMedida(options) && asientos > 2 }] : []),
       eleccion('final', ['one', ...PUNTOS, 'last'], 'one', aMedida, texto('una.final.a')),
       eleccion('cards', [5, 7, 10], 7, aMedida),
       eleccion('draw', ['one', 'until'], 'one', aMedida),
@@ -257,18 +278,19 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
       const reglas = el('button', { type: 'button', class: 'un-reglas', onclick: () => actual && abrirReglas(api, actual) }, icono('reglas', { tam: 22 }), texto('una.reglas'));
       const montones = C.mazo(el('div', {}));
       const carga = el('span', { class: 'un-carga', hidden: true });
-      const mazo = el('button', { type: 'button', class: 'un-mazo', onclick: () => robar() }, montones.nodo, carga);
+      const mazo = el('button', { type: 'button', class: 'un-mazo', onclick: () => performance.now() - pastillaQuitadaEn > MAZO_QUIETO && robar() }, montones.nodo, carga);
       const pila = el('div', { class: 'un-pila' });
       const tapete = el('div', { class: 'un-mesa' }, dibujo(RUEDA), mazo, pila);
       const centro = el('div', { class: 'un-centro' }, tapete);
-      const aviso = el('button', { type: 'button', class: 'un-voz', 'aria-pressed': 'false', hidden: true, onclick: () => avisarUltima(!avisado) });
+      const aviso = el('button', { type: 'button', class: 'un-voz', 'aria-pressed': 'false', hidden: true, onclick: () => (olvidada() ? void salvarse() : avisarUltima(!avisado)) });
+      const pastillas = el('div', { class: 'un-pillar' });
       const panel = el('div', { class: 'un-panel', role: 'group', hidden: true });
       const abajo = el('div', {});
       const despedida = el('p', { class: 'un-fuera', hidden: true });
       const zona = el('div', { class: 'un-mano' }, yo === null ? null : [abajo, despedida]);
       const nota = el('div', { class: 'un-aviso', hidden: true, 'aria-hidden': 'true' });
       const cuenta = el('section', { class: 'un-cuenta', hidden: true, 'aria-label': texto('una.puntos') });
-      const nodo = el('div', { class: 'un', data: { mira: yo === null ? 'si' : 'no' } }, ficha, tabla, reglas, centro, aviso, panel, zona, nota, cuenta);
+      const nodo = el('div', { class: 'un', data: { mira: yo === null ? 'si' : 'no', pillar: api.foto.options.call === 'catch' ? 'si' : 'no' } }, ficha, tabla, reglas, centro, aviso, pastillas, panel, zona, nota, cuenta);
       raiz.append(nodo);
 
       let actual = null;
@@ -280,13 +302,24 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
       let rondaSeguida = null;
       let acabada = false;
       let esperaDicha = '';
+      let encendidas = [];
+      let encendidasEn = 0;
+      let apagadas = [];
+      let apagadasEn = 0;
+      let relojSolas = null;
+      let pastillaQuitadaEn = -MAZO_QUIETO;
+      let pastillasMovidasEn = 0;
+      const resueltas = new Set();
+      const sala = yo !== null && sinTurno() && conCarreras(api.foto.options) ? Promise.resolve(trebello.rooms.open(api.foto.id)).catch(() => null) : null;
+      const [enTurno, colado, salvado] = [deUnaEnUna(), deUnaEnUna(), deUnaEnUna()];
 
       const mano = yo === null ? null : C.mano(abajo, { destinos: () => pila, alJugar: (carta) => echar([carta]), alCambiar: () => actual && pintarAcciones(actual) });
 
       abajo.addEventListener('click', (evento) => {
         const naipe = evento.target.closest('.naipe');
         if (!naipe || !actual || actual.phase === 'summary') return;
-        if (!api.meToca) avisar(texto('una.espera'));
+        if (intentarColarse(naipe.dataset.carta)) evento.stopPropagation();
+        else if (!api.meToca) avisar(texto('una.espera'));
         else if (naipe.classList.contains('naipe-vetado')) avisar(explicar(actual, naipe.dataset.carta));
       }, true);
 
@@ -303,6 +336,107 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
         api.anunciar(mensaje, true);
         void fx.animar(nota, [{ opacity: 0, translate: '-50% 12px' }, { opacity: 1, translate: '-50% 0px' }], { muelle: 'vivo' });
         relojNota = setTimeout(() => (nota.hidden = true), 2800);
+      }
+
+      function deUnaEnUna() {
+        let enviando = false;
+        let pintadaDesde = 0;
+        return async (enviar) => {
+          if (enviando || api.foto.seq < pintadaDesde) return undefined;
+          enviando = true;
+          const siguiente = api.foto.seq + 1;
+          const hecha = await enviar();
+          enviando = false;
+          if (hecha) pintadaDesde = Math.max(siguiente, (await sala)?.snapshot.seq ?? 0);
+          return hecha;
+        };
+      }
+
+      async function mandarA(mesa, accion) {
+        try {
+          await mesa.act(accion);
+          return true;
+        } catch (error) {
+          const detalle = error?.detail ?? error?.details?.detail;
+          if (error?.code === 'rules_busy') return api.actuar(accion);
+          if (error?.code === 'not_your_turn' || (error?.code === 'illegal_move' && TARDE.includes(detalle))) avisar(texto('una.tarde'));
+          else if (detalle === 'did_call') avisar(texto('una.pillar.aviso', { nombre: sinDudas(accion.seat) }));
+          else {
+            api.sonar('error');
+            avisar(Nucleo.hay(`una.error.${detalle}`) ? texto(`una.error.${detalle}`) : texto(Nucleo.hay(`m.error.${error?.code}`) ? `m.error.${error.code}` : 'm.error.general'));
+          }
+          return false;
+        }
+      }
+
+      async function enviar(accion) {
+        const mesa = await sala;
+        return mesa ? mandarA(mesa, accion) : api.actuar(accion);
+      }
+
+      const jugar = (accion) => enTurno(() => enviar(accion));
+
+      function intentarColarse(carta) {
+        if (api.meToca) return false;
+        const ahora = performance.now();
+        if (encendidas.includes(carta)) {
+          if (ahora - encendidasEn >= ANTES_DE_COLARSE) void colado(() => enviar({ type: 'jump', card: carta, call: true }));
+          return true;
+        }
+        if (!apagadas.includes(carta) || ahora - apagadasEn > DESPUES_DE_COLARSE) return false;
+        avisar(texto('una.tarde'));
+        return true;
+      }
+
+      function sinDudas(asiento) {
+        const nombre = api.nombre(asiento);
+        const repetido = api.foto.seats.some((otra, i) => i !== asiento && otra && corto(otra.name) === corto(nombre));
+        return repetido ? nombre : corto(nombre);
+      }
+
+      const solas = () => (actual?.alone ?? []).filter(({ until }) => until > api.ahora());
+      const olvidada = () => solas().some(({ seat, called }) => seat === yo && !called);
+      const salvarse = () => salvado(() => enviar({ type: 'call' }));
+
+      async function pillar(boton, clave, asiento) {
+        if (performance.now() - pastillasMovidasEn < PASTILLAS_QUIETAS) return;
+        boton.disabled = true;
+        await enviar({ type: 'catch', seat: asiento });
+        resueltas.add(clave);
+        pintarSolas();
+      }
+
+      function pastilla(clave, { seat, until }) {
+        const nombre = sinDudas(seat);
+        const boton = el('button', { type: 'button', class: 'un-pilla', style: { '--ms': `${until - api.ahora()}ms` }, data: { clave }, onclick: () => void pillar(boton, clave, seat) }, persona(api, seat), el('span', { class: 'un-recorte' }, texto('una.pillar', { nombre })));
+        api.anunciar(`${nombre}: ${cuantos('una.cartas.n', 1)}`);
+        return boton;
+      }
+
+      function pintarSolas() {
+        clearTimeout(relojSolas);
+        const vivas = solas();
+        const puedo = yo !== null && actual && enJuego(actual)[yo] && actual.phase !== 'summary' && Boolean(sala);
+        const nuevas = new Map(puedo ? vivas.filter(({ seat }) => seat !== yo).map((una) => [`${una.seat}-${una.until}`, una]).filter(([clave]) => !resueltas.has(clave)).slice(-PASTILLAS) : []);
+        for (const boton of [...pastillas.children]) {
+          if (nuevas.has(boton.dataset.clave)) continue;
+          boton.remove();
+          pastillaQuitadaEn = pastillasMovidasEn = performance.now();
+        }
+        for (const [clave, una] of nuevas) {
+          if ([...pastillas.children].some((boton) => boton.dataset.clave === clave)) continue;
+          pastillas.append(pastilla(clave, una));
+          pastillasMovidasEn = performance.now();
+        }
+        if (actual) pintarAviso(actual);
+        if (vivas.length) relojSolas = setTimeout(pintarSolas, Math.min(...vivas.map(({ until }) => until)) - api.ahora() + 20);
+      }
+
+      function encender(cuales) {
+        if (cuales.join() === encendidas.join()) return;
+        if (encendidas.length) [apagadas, apagadasEn] = [encendidas, performance.now()];
+        if (cuales.length) mano.limpiar();
+        [encendidas, encendidasEn] = [cuales, performance.now()];
       }
 
       function flotar(mensaje, donde, tono = '') {
@@ -332,7 +466,7 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
 
       function robar() {
         if (!actual) return;
-        if (api.meToca && puede(actual, 'draw')) void api.actuar({ type: 'draw' });
+        if (api.meToca && puede(actual, 'draw')) void jugar({ type: 'draw' });
         else if (yo !== null) avisar(texto(api.meToca && actual.drawn ? 'una.error.already_drew' : 'una.espera'));
       }
 
@@ -345,6 +479,7 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
 
       function mandar(firma, crear) {
         if (firma === null) {
+          if (!panel.hidden) pastillasMovidasEn = performance.now();
           panel.hidden = true;
           panel.replaceChildren();
           delete panel.dataset.firma;
@@ -354,6 +489,7 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
         panel.dataset.firma = firma;
         panel.replaceChildren(...crear().filter(Boolean));
         panel.setAttribute('aria-label', panel.querySelector('.un-titulo').textContent);
+        if (panel.hidden) pastillasMovidasEn = performance.now();
         panel.hidden = false;
         void fx.animar(panel, [{ opacity: 0, translate: '0px 26px' }, { opacity: 1, translate: '0px 0px' }], { muelle: 'vivo' });
       }
@@ -439,7 +575,7 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
           if (jugada.with === null) return undefined;
         }
         if (avisado) jugada.call = true;
-        return api.actuar(jugada);
+        return jugar(jugada);
       }
 
       async function echarVarias(carta) {
@@ -450,7 +586,7 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
       async function seguir(ronda) {
         if (rondaSeguida === ronda) return;
         rondaSeguida = ronda;
-        if (!(await api.actuar({ type: 'continue' }))) rondaSeguida = null;
+        if (!(await jugar({ type: 'continue' }))) rondaSeguida = null;
       }
 
       function accionesDe(vista) {
@@ -459,7 +595,7 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
         const [alzada] = mano.elegidas();
         const varias = alzada && api.foto.options.same && !vista.drawn && empiezanPor(vista, alzada).length && iguales(vista.hand, alzada).length > 1;
         if (varias) return [{ id: 'echar', etiqueta: texto('una.echar'), primaria: true, alPulsar: () => void echar([alzada]) }, { id: 'varias', etiqueta: texto('una.echar.varias'), alPulsar: () => void echarVarias(alzada) }];
-        if (puede(vista, 'pass')) return [{ id: 'pasar', etiqueta: texto('una.pasar'), icono: 'flecha', alPulsar: () => api.actuar({ type: 'pass' }) }];
+        if (puede(vista, 'pass')) return [{ id: 'pasar', etiqueta: texto('una.pasar'), icono: 'flecha', alPulsar: () => jugar({ type: 'pass' }) }];
         return [{ id: 'robar', etiqueta: vista.debt ? texto('una.robar.n', { n: vista.debt }) : texto('una.robar'), icono: 'mazo', primaria: !jugadas(vista).length, alPulsar: robar }];
       }
 
@@ -500,14 +636,23 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
         if (vista.phase === 'summary') return aPuntos(api.foto.options) ? { puntos: vista.players[i].total } : { cartas: count };
         const siguiente = vista.next === i && vista.turn[0] !== i ? el('span', { class: 'un-sigue' }, voz(texto('una.siguiente'))) : null;
         if (count !== 1) return { cartas: count, nodo: siguiente };
-        return { nodo: el('span', { class: `un-una ${siguiente ? 'un-una-sigue' : ''}` }, texto('una.una'), voz(`${cuantos('una.cartas.n', 1)}${siguiente ? `, ${texto('una.siguiente')}` : ''}`)) };
+        const una = cuantos('una.cartas.n', 1);
+        const sinAviso = api.foto.options.call === 'catch';
+        return { nodo: el('span', { class: `un-una ${siguiente ? 'un-una-sigue' : ''}` }, sinAviso ? una : texto('una.una'), voz(`${sinAviso ? '' : una}${siguiente ? `, ${texto('una.siguiente')}` : ''}`)) };
       }
 
       function pintarMano(activa = false) {
         if (!mano) return;
         nodo.dataset.larga = cartas.length > MANO_LARGA ? 'si' : 'no';
         mano.pintar(cartas, { activa, legales: activa ? [...new Set(jugadas(actual).map(({ cards }) => cards[0]))] : null });
-        for (const naipe of abajo.children) naipe.classList.toggle('un-robada', activa && actual.drawn === naipe.dataset.carta);
+        for (const naipe of abajo.children) {
+          const { carta } = naipe.dataset;
+          const igual = !activa && encendidas.includes(carta);
+          naipe.classList.toggle('un-robada', activa && actual.drawn === carta);
+          naipe.classList.toggle('un-igual', igual);
+          naipe.setAttribute('aria-label', igual ? texto('una.igual', { carta: C.nombre(carta) }) : C.nombre(carta));
+          if (igual) naipe.setAttribute('aria-disabled', 'false');
+        }
       }
 
       function tener(nuevas) {
@@ -526,7 +671,7 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
         mandar(`reto-${vista.round}-${vista.turnsLeft}`, () => [
           el('p', { class: 'un-titulo' }, texto('una.reto', datos)),
           el('p', {}, texto('una.reto.ayuda', { ...datos, n: vista.debt, m: vista.debt + 2 })),
-          el('div', { class: 'un-dos' }, el('button', { type: 'button', class: 'mz-boton', data: { reto: 'si' }, onclick: () => api.actuar({ type: 'challenge' }) }, texto('una.reto.si')), el('button', { type: 'button', class: 'mz-boton mz-oro', data: { reto: 'no' }, onclick: robar }, texto('una.robar.n', { n: vista.debt }))),
+          el('div', { class: 'un-dos' }, el('button', { type: 'button', class: 'mz-boton', data: { reto: 'si' }, onclick: () => jugar({ type: 'challenge' }) }, texto('una.reto.si')), el('button', { type: 'button', class: 'mz-boton mz-oro', data: { reto: 'no' }, onclick: robar }, texto('una.robar.n', { n: vista.debt }))),
         ]);
       }
 
@@ -577,7 +722,8 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
       }
 
       function pintarAviso(vista) {
-        const cabe = api.meToca && api.foto.options.call !== 'off' && vista.hand?.length > 1 && jugadas(vista).some(({ cards }) => cards.length >= vista.hand.length - 1);
+        const tarde = Boolean(sala) && olvidada();
+        const cabe = tarde || (api.meToca && api.foto.options.call !== 'off' && vista.hand?.length > 1 && jugadas(vista).some(({ cards }) => cards.length >= vista.hand.length - 1));
         if (aviso.hidden === cabe) avisarUltima(false);
         aviso.hidden = !cabe;
       }
@@ -606,10 +752,11 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
         const roba = api.meToca && puede(vista, 'draw');
         mazo.dataset.llama = roba && !jugadas(vista).length ? 'si' : 'no';
         mazo.setAttribute('aria-label', roba ? texto(vista.debt ? 'una.robar.n' : 'una.robar', { n: vista.debt }) : cuantos('b.mazo', vista.stock));
+        encender((!api.meToca && sala && vista.jump) || []);
         pintarMano(api.meToca && vista.phase !== 'summary');
         vista.players.forEach((_jugador, i) => api.marcas(i, marcasDe(vista, i)));
         pintarOrden(vista);
-        pintarAviso(vista);
+        pintarSolas();
         pintarDespedida(vista);
         pintarReto(vista);
         pintarCuenta(vista);
@@ -640,8 +787,9 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
           api.sonar('voltear');
           pintarColor(Una.colorOf(card));
         },
-        async play({ seat, cards, color, called }) {
+        async play({ seat, cards, color, called, jumped }, vista) {
           const mia = seat === yo;
+          if (!vista.jump?.includes(encendidas[0])) encender([]);
           const vuelo = fx.flip([pila, abajo], () => {
             if (mia) tener(Una.without(cartas, cards));
             cards.forEach(poner);
@@ -657,14 +805,25 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
             void fx.latir(ficha, 0.2);
             await fx.pausa(360);
           }
+          if (jumped) {
+            flotar(texto('una.cuela'), centro, 'oro');
+            api.anunciar(texto('una.cuela.de', { nombre: api.nombre(seat) }));
+            void fx.latir(api.avatar(seat), 0.24);
+          }
           const suma = { [Una.DRAW_TWO]: 2, [Una.DRAW_FOUR]: 4 }[Una.faceOf(cards[0])];
           if (suma) cargar((carga.hidden ? 0 : Number(carga.textContent)) + suma * cards.length);
-          if (called) {
-            api.globo(seat, texto('una.una'), 1800);
-            api.anunciar(`${api.nombre(seat)}: ${texto('una.una')}`);
-            void fx.latir(api.avatar(seat), 0.24);
-            api.sonar('listo');
-          }
+          if (called) SUCESOS.call({ seat });
+        },
+        call({ seat }) {
+          api.globo(seat, texto('una.una'), 1800);
+          api.anunciar(`${api.nombre(seat)}: ${texto('una.una')}`);
+          void fx.latir(api.avatar(seat), 0.24);
+          api.sonar('listo');
+        },
+        async catch({ seat, by }) {
+          const mia = seat === yo;
+          pintarSolas();
+          await cartel({ titulo: mia ? texto('una.pillada.tu') : by === yo ? texto('una.pillada.mia', { nombre: corto(api.nombre(seat)) }) : texto('una.pillada', { a: corto(api.nombre(by)), b: corto(api.nombre(seat)) }), detalle: mia ? texto('una.pillada.detalle', { nombre: corto(api.nombre(by)) }) : '', asiento: by, tono: mia ? 'mal' : 'oro', sonido: mia ? 'error' : 'listo', ms: mia ? 700 : 420 });
         },
         async draw({ seat, count, why }, vista, cola) {
           const mia = seat === yo;
@@ -773,6 +932,7 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
         pintar,
         destruir() {
           clearTimeout(relojNota);
+          clearTimeout(relojSolas);
           responder?.(null);
           mano?.quitar();
         },

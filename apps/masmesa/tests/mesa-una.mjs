@@ -66,4 +66,14 @@ export function randomPlay(random) {
   };
 }
 
+export function outOfTurnPlay(game, random) {
+  const seats = game.outOfTurn();
+  const actions = seats.flatMap((seat) => {
+    const { jump, alone } = game.view(seat);
+    const silent = alone.filter(({ called }) => !called);
+    return [...(jump ?? []).map((card) => [seat, { type: 'jump', card, call: true }]), ...silent.map((item) => [seat, item.seat === seat ? { type: 'call' } : { type: 'catch', seat: item.seat }])];
+  });
+  return actions.length ? game.act(...random.pick(actions)) : null;
+}
+
 export { randomFrom };
