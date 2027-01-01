@@ -135,3 +135,12 @@ test('trivia: a short game reaches the final', async ({ open }) => {
   expect(room.mesa.state.hits[0]).toBe(5);
   await expect(frame.locator('.mz-final-motivo').first()).toHaveText('Se acabaron las preguntas.');
 });
+
+test('trivia: a right answer throws sparks from its button', async ({ open }) => {
+  const { frame, put } = await open('trivial', { asientos: 3 });
+  put(asking(CROWN));
+  await expect(option(frame, 1)).toBeEnabled();
+  await expect(frame.locator('.fx-motas')).toHaveCount(0);
+  await option(frame, 1).tap();
+  await expect(frame.locator('.fx-motas')).toHaveCount(1);
+});

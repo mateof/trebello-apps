@@ -438,7 +438,7 @@ var TrivialDibujos = (() => {
       if (acierto) {
         api.sonar('moneda');
         api.vibrar([14, 40, 14]);
-        void fx.particulas(buena, { cuantas: 26 });
+        fx.particulas('chispas', buena, { cuantas: 26 });
       } else if (me !== null) {
         api.sonar('error');
         if (reveal.picks[me] !== null) void fx.sacudir(botones[reveal.picks[me]]);
@@ -462,7 +462,7 @@ var TrivialDibujos = (() => {
       if (deprisa) return;
       api.sonar('voltear');
       void fx.aparecer(tarjeta);
-      botones.forEach((boton, i) => void fx.animar(boton, [{ opacity: 0, translate: '0px 26px' }, { opacity: 1, translate: '0px 0px' }], { muelle: 'vivo', delay: 90 + i * 70 }));
+      botones.forEach((boton, i) => void fx.animar(boton, [{ opacity: 0, translate: '0px 26px' }, { opacity: 1, translate: '0px 0px' }], { muelle: 'vivo', retraso: 90 + i * 70 }));
       if (vista.legal) api.anunciar(`${vista.question.text} ${vista.question.options.map((opcion, i) => `${LETRAS[i]}: ${opcion}`).join('. ')}`, true);
     }
 
