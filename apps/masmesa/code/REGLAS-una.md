@@ -115,3 +115,12 @@ Cada robo es un solo `draw`, aunque sean muchas cartas.
 - Si solo queda una persona jugando, gana, salvo que alguien hubiera salido antes.
 
 **Final**: `empty`, `target` (a puntos), `last`, `blocked`, `limit`, `abandon`.
+
+## La máquina
+
+Decide solo con su vista y sin imaginar partidas: con 300 partidas imaginadas no ganaba más. Ordena las jugadas legales por una suma de razones: soltar varias cartas, seguir con el color que más tiene, guardar los comodines, frenar a quien va detrás si le quedan menos de 3 cartas y, con `hands`, lo que gana o pierde al cambiar de mano. Sin especial final, evita quedarse solo con especiales.
+
+- Elige el color que más tiene y cambia el 7 con quien tenga menos cartas.
+- Desafía si a quien echó el +4 le quedaban 6 cartas o más. Si puede contestar con otro +4, lo echa.
+- **Fácil** juega al azar entre lo que sirve y olvida avisar 1 de cada 5 veces. **Normal** juega al azar la mitad de las veces y olvida 1 de cada 12. **Difícil** sigue siempre su criterio y nunca olvida.
+- `hard` es siempre 0: el tiempo no puede decir nada de la mano.

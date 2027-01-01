@@ -421,7 +421,17 @@
           60,
           0
         ],
-        "spectators": true
+        "spectators": true,
+        "bots": {
+          "engine": 1,
+          "module": "rival-una",
+          "levels": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "seats": 4
+        }
       }
     ],
     "results": {
@@ -708,6 +718,11 @@
       "id": "reglas-una",
       "name": "reglas-una",
       "file": "code/reglas-una.js"
+    },
+    {
+      "id": "rival-una",
+      "name": "rival-una",
+      "file": "code/rival-una.js"
     },
     {
       "id": "inicio",
