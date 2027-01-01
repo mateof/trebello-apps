@@ -51,7 +51,7 @@ Todas traen un asistente que conoce sus datos, con atajos para lo más habitual.
 | Juegos de mesa | Ajedrez, damas, hundir la flota, cuatro en raya, reversi, parchís, la oca, dominó, backgammon y molino en línea | Código con salas (SDK 1.13), Trebello 0.40.0 |
 | Cartas francesas | Póker con fichas de mentira, corazones, picas, continental, gin rummy, ocho loco y mentiroso en línea | Código con salas (SDK 1.13), Trebello 0.40.0 |
 | Más juegos de mesa | Fichas de números, generala, diez mil, mancala, damas chinas, gomoku, hex y go en línea | Código con salas (SDK 1.13), Trebello 0.40.0 |
-| Juegos de fiesta | Trivial, dibujar y adivinar, palabras cruzadas, el impostor y palabras clave en línea | Código con salas (SDK 1.13), Trebello 0.40.0 |
+| Juegos de fiesta | Trivial con tablero, trivial rápido, dibujar y adivinar, palabras cruzadas, el impostor y palabras clave en línea | Código con salas (SDK 1.13), Trebello 0.40.0 |
 | Pasatiempos | Sudoku, nonogramas, buscaminas, suma y dobla, parejas, klondike, spider, carta blanca, palabra escondida y sopa de letras, con reto diario y clasificación familiar | Código (SDK 1.8), Trebello 0.40.0 |
 
 ### Juegos en línea
@@ -64,7 +64,7 @@ Todas traen un asistente que conoce sus datos, con atajos para lo más habitual.
 | Juegos de mesa | Ajedrez, damas, hundir la flota, cuatro en raya, reversi, backgammon y molino (2), parchís y dominó (2 a 4) y la oca (2 a 6) |
 | Cartas francesas | Póker (2 a 8), corazones y picas (4), continental (2 a 6), gin rummy (2), ocho loco (2 a 7) y mentiroso (3 a 8) |
 | Más juegos de mesa | Fichas de números (2 a 4), generala (2 a 6), diez mil (2 a 8), damas chinas (2 a 6), mancala, gomoku, hex y go (2) |
-| Juegos de fiesta | Trivial (2 a 8), dibujar y adivinar (3 a 8), palabras cruzadas (2 a 4), el impostor (3 a 10) y palabras clave (4 a 10) |
+| Juegos de fiesta | Trivial (2 a 6), trivial rápido (2 a 8), dibujar y adivinar (3 a 8), palabras cruzadas (2 a 4), el impostor (3 a 10) y palabras clave (4 a 10) |
 
 - **Mesas**: partida rápida con quien esté esperando, o una mesa propia, pública o privada, con sus reglas y su tiempo por turno. Se entra con un código, un QR o un enlace. A cuatro, la brisca, el tute, el subastado, el mus, la escoba, el dominó y el parchís pueden ir por parejas.
 - **Contra la máquina**: se juega a solas o, al crear una mesa, se sientan máquinas en las sillas libres, con su nivel. Dibujar y adivinar, el impostor y palabras clave son solo entre personas.

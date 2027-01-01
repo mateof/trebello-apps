@@ -1,6 +1,6 @@
 # Trivial
 
-El juego clásico de tablero y quesitos, con id `quesitos`. De 2 a 6 personas, con máquinas de tres niveles. Módulos: `preguntas.{locale}.js`, `preguntas-otdb.{locale}.js`, `preguntas-clasico.{locale}.js`, `trivial-comun.js`, `tablero-quesitos.js`, `reglas-quesitos.js`, `saber-trivial.js` y `rival-quesitos.js`.
+El juego clásico de tablero y quesitos, con id `quesitos`. De 2 a 6 personas, con máquinas de tres niveles. Módulos: `preguntas.{locale}.js`, `preguntas-otdb.{locale}.js`, `preguntas-clasico.{locale}.js`, `trivial-comun.js`, `tablero-quesitos.js`, `reglas-quesitos.js`, `saber-trivial.js`, `rival-quesitos.js`, `juego-quesitos.js` y `guia-quesitos.js`. La pantalla usa también `juego-trivial.js`, de donde salen la tarjeta de la pregunta, el reloj y la memoria de las vistas.
 
 ## Opciones
 

@@ -2,12 +2,14 @@
   "shots": [
     "jugar",
     {
-      "name": "trivial",
+      "name": "quesitos",
       "room": {
-        "game": "trivial",
-        "seats": 5,
-        "seed": 4,
-        "moves": 12
+        "game": "quesitos",
+        "seats": 4,
+        "options": { "level": "easy" },
+        "seed": 7,
+        "rivals": "hard",
+        "moves": 324
       }
     },
     {
@@ -129,7 +131,7 @@
     {
       "name": "guia",
       "room": {
-        "game": "trivial",
+        "game": "quesitos",
         "guide": true
       }
     },
@@ -460,12 +462,12 @@
     {
       "collection": "resultados",
       "data": {
-        "juego": "trivial",
+        "juego": "quesitos",
         "persona": "participant:lucia",
         "nombre": "Lucía Ferreiro",
         "ganada": true,
         "empate": false,
-        "puntos": 1610,
+        "puntos": 6,
         "jugadores": 4,
         "fecha": {
           "$hours": -74
@@ -476,12 +478,12 @@
     {
       "collection": "resultados",
       "data": {
-        "juego": "trivial",
+        "juego": "quesitos",
         "persona": "owner",
         "nombre": "Sabela Rey",
         "ganada": false,
         "empate": false,
-        "puntos": 930,
+        "puntos": 4,
         "jugadores": 4,
         "fecha": {
           "$hours": -74
@@ -492,12 +494,12 @@
     {
       "collection": "resultados",
       "data": {
-        "juego": "trivial",
+        "juego": "quesitos",
         "persona": "participant:martin",
         "nombre": "Martín Osorio",
         "ganada": false,
         "empate": false,
-        "puntos": 931,
+        "puntos": 2,
         "jugadores": 4,
         "fecha": {
           "$hours": -74
@@ -508,12 +510,12 @@
     {
       "collection": "resultados",
       "data": {
-        "juego": "trivial",
+        "juego": "quesitos",
         "persona": "participant:iago",
         "nombre": "Iago Souto",
         "ganada": false,
         "empate": false,
-        "puntos": 932,
+        "puntos": 3,
         "jugadores": 4,
         "fecha": {
           "$hours": -74
