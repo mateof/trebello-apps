@@ -300,7 +300,7 @@ const Efectos = (() => {
 
   function asir(nodo) {
     const { rotate, scale, transform } = getComputedStyle(nodo);
-    const sumar = nodo.classList.contains('fx-alto');
+    const sumar = nodo.getAnimations().some((una) => una.effect.getKeyframes().some((cuadro) => cuadro.transform));
     const propio = transform === 'none' ? '' : transform;
     const marco = new DOMMatrix(`rotate(${parseFloat(rotate) || 0}deg) scale(${scale === 'none' ? 1 : scale.replace(' ', ',')}) ${sumar ? propio : ''}`).inverse();
     return (puntos, opciones) => animar(nodo, puntos.map(({ x = 0, y = 0, giro = 0, escala = 1, offset }) => {
