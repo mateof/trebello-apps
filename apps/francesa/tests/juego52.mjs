@@ -58,6 +58,8 @@ export class Match {
   async tap(target) {
     const point = await target.evaluate((node) => {
       const box = node.getBoundingClientRect();
+      const middle = { x: box.left + box.width / 2, y: box.top + box.height / 2 };
+      if (node.contains(document.elementFromPoint(middle.x, middle.y))) return middle;
       for (let y = 10; y < box.height; y += 8) {
         for (let x = 6; x < box.width; x += 5) {
           const under = document.elementFromPoint(box.left + x, box.top + y);

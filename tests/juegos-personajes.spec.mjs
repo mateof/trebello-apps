@@ -373,6 +373,12 @@ const retener = async (page) => {
   return esperas;
 };
 
+async function repintar(marco) {
+  await marco.locator('.mz-podio').evaluate((podio) => (podio.dataset.vieja = ''));
+  await marco.locator('.mz-filtro[aria-pressed=true]').click();
+  await expect(marco.locator('.mz-podio:not([data-vieja])')).toHaveCount(1);
+}
+
 test('the ranking is shown at once and nothing moves when the characters arrive', async ({ page }) => {
   const esperas = await retener(page);
   const marco = await abrir(page, {});
@@ -400,4 +406,26 @@ test('two rankings at the same time leave the newest character', async ({ page }
   esperas[0]();
   await page.waitForTimeout(600);
   await expect(nueva).toHaveCount(1);
+  await repintar(marco);
+  await expect.poll(() => esperas.length).toBe(3);
+  await expect(nueva, 'the late answer is forgotten').toHaveCount(1);
+  esperas[2]();
+});
+
+test('a ranking whose characters cannot be read keeps the faces that were already there', async ({ page }) => {
+  const marco = await abrir(page, {});
+  await ranking(marco);
+  const caras = marco.locator(':is(.mz-podio,.mz-tabla) .t-face');
+  await expect(marco.locator('.mz-podio .t-face')).toHaveCount(3);
+  const antes = await caras.evaluateAll((nodos) => nodos.map((nodo) => nodo.dataset.personaje));
+  let fallos = 0;
+  await page.route('**/*', (ruta) => {
+    if (JSON.parse(ruta.request().postData() ?? '{}').op !== 'avatars') return ruta.fallback();
+    fallos += 1;
+    return ruta.fulfill({ status: 503, contentType: 'application/json', body: '{"error":"unavailable"}' });
+  });
+  await repintar(marco);
+  await expect.poll(() => fallos).toBe(1);
+  await page.waitForTimeout(600);
+  expect(await caras.evaluateAll((nodos) => nodos.map((nodo) => nodo.dataset.personaje))).toEqual(antes);
 });

@@ -13,11 +13,13 @@ const MesaSolitario = (() => {
 .sl-mesa{position:absolute;inset:0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;border-radius:20px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0,color-mix(in oklab,var(--j) 82%,#fff) 0,var(--j) 46%,color-mix(in oklab,var(--j) 62%,#06121c) 100%);box-shadow:inset 0 0 0 1px rgb(255 255 255/.16),inset 0 0 40px rgb(0 0 0/.22)}
 .sl-mesa::before{content:'';position:absolute;inset:0;opacity:.1;background:radial-gradient(circle,#fff 1px,transparent 1.4px) 0 0/9px 9px;mask:linear-gradient(#000,transparent 80%);-webkit-mask:linear-gradient(#000,transparent 80%);pointer-events:none}
 .sl-mesa .sl-carta,.sl-mesa .sl-hueco{position:absolute;left:0;top:0;width:var(--an);height:var(--al);min-height:0;min-width:0;padding:0;margin:0;border:0;border-radius:calc(var(--an)*.1);-webkit-tap-highlight-color:transparent;transform:none}
-.sl-mesa .sl-carta{background:none;translate:var(--x) var(--y);transition:translate .26s cubic-bezier(.22,1.12,.36,1),scale .16s,box-shadow .2s;transition-delay:var(--espera,0s);box-shadow:0 1px 1px rgb(8 12 24/.34),0 3px 6px -2px rgb(8 12 24/.4);cursor:grab}
+.sl-mesa .sl-carta{background:none;translate:var(--x) var(--y);transition:translate .26s cubic-bezier(.22,1.12,.36,1),scale .16s;transition-delay:var(--espera,0s);box-shadow:0 1px 1px rgb(8 12 24/.34),0 3px 6px -2px rgb(8 12 24/.4);cursor:grab}
 .sl-mesa .sl-carta:hover,.sl-mesa .sl-hueco:hover{background-color:transparent}
 .sl-mesa .sl-carta img{display:block;width:100%;height:100%;pointer-events:none;border-radius:inherit}
 .sl-mesa .sl-tapada{cursor:default}
-.sl-mesa .sl-viva{transition:scale .16s,box-shadow .2s;scale:1.07;cursor:grabbing;box-shadow:0 3px 4px rgb(8 12 24/.25),0 20px 26px -8px rgb(8 12 24/.65)}
+.sl-mesa .sl-viva{transition:scale .16s;scale:1.07;cursor:grabbing;box-shadow:none}
+.sl-viva::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 3px 4px rgb(8 12 24/.25),0 20px 26px -8px rgb(8 12 24/.65);pointer-events:none;animation:sl-sombra .2s}
+@keyframes sl-sombra{from{opacity:0}}
 .sl-voltea img{animation:sl-voltea .26s ease-out}
 @keyframes sl-voltea{from{transform:rotateY(88deg) scale(1.06)}to{transform:none}}
 .sl-mesa .sl-hueco{translate:var(--x) var(--y);display:grid;place-items:center;background:rgb(0 0 0/.13);box-shadow:inset 0 0 0 2px rgb(255 255 255/.26);color:rgb(255 255 255/.45)}
@@ -35,7 +37,7 @@ const MesaSolitario = (() => {
 .sl-rotulo{position:absolute;left:0;top:0;translate:var(--x) var(--y);color:#fff;font:800 12px/20px var(--t-font);min-width:22px;padding:0 6px;border-radius:99px;background:#10162b;box-shadow:0 0 0 1.5px rgb(255 255 255/.5);text-align:center;font-variant-numeric:tabular-nums;pointer-events:none;z-index:950}
 .sl-puntos{position:absolute;left:10px;bottom:8px;color:#fff;font:700 13px/22px var(--t-font);padding:0 10px;border-radius:99px;background:rgb(8 14 28/.55);font-variant-numeric:tabular-nums;pointer-events:none;z-index:1}
 .sl-cascada{position:absolute;inset:0;width:100%;height:100%;z-index:2000;border-radius:20px}
-@media (prefers-reduced-motion:reduce){.sl-mesa .sl-carta{transition:none}.sl-voltea img,.sl-mesa .sl-sube,.sl-mesa .sl-pista::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.sl-mesa .sl-carta{transition:none}.sl-voltea img,.sl-mesa .sl-sube,.sl-mesa .sl-pista::after,.sl-viva::before{animation:none}}
 `;
 
   const caras = new Map();

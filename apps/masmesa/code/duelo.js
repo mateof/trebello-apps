@@ -2,11 +2,12 @@ const Duelo = (() => {
   Nucleo.estilo('du-estilo', `
 .du{--tiras:88px;--lado:min(100cqw,100cqh - var(--tiras));position:absolute;inset:0;display:grid;grid-template:"suya" auto "centro" auto "fila" auto/minmax(0,100cqw);gap:4px;justify-items:center;place-content:center;color:#fff8e8;font-family:var(--t-font)}
 .du-centro{grid-area:centro;position:relative;width:var(--ancho,var(--lado));z-index:2}
-.du-tira{display:flex;align-items:center;gap:7px;min-height:36px;min-width:0;padding:3px 4px 3px 7px;border-radius:13px;background:rgb(22 14 26/.5);box-shadow:inset 0 1px 0 rgb(255 255 255/.12),0 0 0 1px rgb(0 0 0/.2);transition:box-shadow .25s,background .25s}
+.du-tira{position:relative;isolation:isolate;display:flex;align-items:center;gap:7px;min-height:36px;min-width:0;padding:3px 4px 3px 7px;border-radius:13px;background:rgb(22 14 26/.5);box-shadow:inset 0 1px 0 rgb(255 255 255/.12),0 0 0 1px rgb(0 0 0/.2)}
+.du-tira::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:rgb(22 14 26/.48);box-shadow:inset 0 0 0 1.5px #ffd668,0 0 18px rgb(255 214 104/.28);opacity:0;transition:opacity .25s}
 .du-suya{grid-area:suya;width:100%}
 .du-fila{grid-area:fila;display:flex;gap:5px;width:100%;min-width:0}
 .du-mia{flex:1}
-.du-tira.du-activa{background:rgb(22 14 26/.74);box-shadow:inset 0 0 0 1.5px #ffd668,0 0 18px rgb(255 214 104/.28)}
+.du-activa{box-shadow:none}.du-activa::before{opacity:1}
 .du-libre{flex:1;min-width:0}
 .du-mando{display:flex;align-items:center;gap:5px;min-height:44px}
 .du-mando:empty{display:none}

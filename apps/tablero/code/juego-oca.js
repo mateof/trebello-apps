@@ -85,7 +85,7 @@
 @container (min-width:760px){.oc-cuento{font-size:1.05rem}}
 @media (prefers-reduced-motion:no-preference){
 .oc .oc-dados:enabled .fx-dado{animation:oc-mece 1.4s ease-in-out infinite}
-@keyframes oc-mece{50%{translate:0 -5px;rotate:7deg}}
+@keyframes oc-mece{50%{transform:translateY(-5px) rotate(7deg)}}
 .oc-escena .oc-agua{animation:oc-corre 1s linear infinite}@keyframes oc-corre{to{transform:translateX(-20px)}}
 .oc-escena .oc-zetas path{animation:oc-sube 1s ease-out infinite}.oc-escena .oc-zetas path+path{animation-delay:.3s}@keyframes oc-sube{from{transform:translate(-8px,14px);opacity:0}60%{opacity:1}to{transform:translate(4px,-10px);opacity:0}}
 .oc-escena .oc-luz{animation:oc-parpadea .5s steps(2) 3}@keyframes oc-parpadea{50%{fill:#8a6a2a}}

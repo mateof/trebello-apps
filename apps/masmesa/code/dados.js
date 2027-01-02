@@ -24,7 +24,7 @@ const Dados = (() => {
 @container (min-aspect-ratio:1/1){.dd-mando{grid-auto-flow:row;grid-auto-rows:46px;gap:5px;min-height:97px;align-content:end}.dd .dd-mando .mz-boton{min-height:44px;font-size:.9rem}}
 @media (prefers-reduced-motion:no-preference){
 .dd-mece .fx-dado{animation:dd-mece 1.3s ease-in-out infinite}
-@keyframes dd-mece{50%{translate:0 -4px;rotate:5deg}}
+@keyframes dd-mece{50%{transform:translateY(-4px) rotate(5deg)}}
 }
 `);
 

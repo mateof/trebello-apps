@@ -21,7 +21,7 @@
 .es-mesa{grid-area:mesa;position:relative;margin:12px 12px 0;min-height:0}
 .es-mesa::before{content:"";position:absolute;inset:-4px;border-radius:22px;border:2px dashed rgb(255 244 214/.2);pointer-events:none}
 .es-mesa.fx-encima::before{border-color:#ffe08a;background:rgb(255 224 138/.12)}
-.es .es-mesa .naipe{position:absolute;width:var(--ancho);left:var(--x);top:var(--y);rotate:var(--giro);cursor:pointer;transition:translate .2s cubic-bezier(.2,1.4,.4,1),filter .2s,box-shadow .2s}
+.es .es-mesa .naipe{position:absolute;width:var(--ancho);left:var(--x);top:var(--y);rotate:var(--giro);cursor:pointer;transition:translate .2s cubic-bezier(.2,1.4,.4,1),filter .2s}
 .es-mesa .naipe.es-puede{box-shadow:0 0 0 2px rgb(255 226 140/.85),0 5px 10px -4px rgb(20 10 0/.45)}
 .es-mesa .naipe.es-no{filter:brightness(.72) saturate(.75)}
 .es-mesa .naipe.es-dentro{translate:0 -5px;box-shadow:0 0 0 3.5px #ffd668,0 0 22px 4px rgb(255 206 90/.6),0 14px 18px -8px rgb(20 10 0/.6)}

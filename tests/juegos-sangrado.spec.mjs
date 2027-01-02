@@ -70,7 +70,7 @@ for (const [id, porNivel] of Object.entries(INDENT)) {
   });
 }
 
-for (const id of ['fiesta', 'tablero']) {
+for (const id of ['baraja', 'fiesta', 'tablero']) {
   test(`the package of ${id} carries its code without indent`, () => {
     const entrada = loadApp(id);
     for (const modulo of entrada.definition.code) {

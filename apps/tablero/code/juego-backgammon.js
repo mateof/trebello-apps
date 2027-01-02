@@ -59,7 +59,7 @@
 @keyframes bg-late{50%{opacity:.35}}
 .bg-ficha.bg-puede:not(.fx-elegida)::before{animation:bg-late 1.2s ease-in-out infinite}
 .bg-dados:enabled .fx-dado{animation:bg-mece 1.3s ease-in-out infinite}
-@keyframes bg-mece{50%{translate:0 -4px;rotate:8deg}}
+@keyframes bg-mece{50%{transform:translateY(-4px) rotate(8deg)}}
 }
 `);
 

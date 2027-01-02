@@ -40,7 +40,7 @@ export const test = base.extend({
         boton: (nombre) => marco.getByRole('button', { name: nombre }).last(),
         async cabe(...selectores) {
           const sobra = await marco.locator('.mz-escena').evaluate(async (escena, lista) => {
-            await Promise.allSettled(escena.getAnimations({ subtree: true }).filter((animacion) => Number.isFinite(animacion.effect.getComputedTiming().endTime)).map((animacion) => animacion.finished));
+            await Promise.allSettled(escena.getAnimations({ subtree: true }).filter((animacion) => animacion.effect.getComputedTiming().endTime < 10000).map((animacion) => animacion.finished));
             const fuera = escena.getBoundingClientRect();
             const raiz = document.scrollingElement;
             const partes = [...escena.querySelectorAll(lista.join(','))].filter((nodo) => nodo.checkVisibility()).flatMap((nodo) => {

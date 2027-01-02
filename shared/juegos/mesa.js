@@ -852,7 +852,7 @@ const Mesa = (() => {
     try {
       return await trebello.rooms.avatars(personas);
     } catch {
-      return {};
+      return personajesVistos;
     }
   }
 
@@ -1118,11 +1118,48 @@ const Mesa = (() => {
     atenderHoja(abierta, (foto) => (foto.watchers ? pintar(foto) : abierta.cerrar(null)));
   }
 
+  const MEDIO_ARO = 'M50 4a46 46 0 0 1 0 92';
+  const PUNTO_ARO = 'M50 4h0';
+
   function asiento(i, dato, { yo, bando, bandoMio, enGrupo, anfitrion, retratar }) {
-    const radio = 46;
-    const largo = 2 * Math.PI * radio;
-    const tiempo = svg('circle', { class: 'mz-aro-tiempo', cx: 50, cy: 50, r: radio, 'stroke-dasharray': largo.toFixed(1), 'stroke-dashoffset': 0 });
-    const aro = svg('svg', { class: 'mz-aro', viewBox: '0 0 100 100', 'aria-hidden': 'true' }, svg('circle', { class: 'mz-aro-fondo', cx: 50, cy: 50, r: radio }), tiempo);
+    const trazo = (d) => el('i', {}, svg('svg', { viewBox: '0 0 100 100' }, svg('path', { d })));
+    const [derecha, izquierda, inicio, punta] = [MEDIO_ARO, MEDIO_ARO, PUNTO_ARO, PUNTO_ARO].map(trazo);
+    const tiempo = el('span', { class: 'mz-aro-tiempo' }, el('span', {}, derecha), el('span', {}, izquierda), inicio, punta);
+    const aro = el('span', { class: 'mz-aro', 'aria-hidden': 'true' }, trazo(`${MEDIO_ARO}a46 46 0 0 1 0-92`), tiempo);
+    const piezas = [[derecha, (g) => Math.min(0, g - 180)], [izquierda, (g) => Math.max(0, g - 180)], [punta, (g) => g]];
+    let grados = 360;
+    let giros = [];
+    let camino = [];
+    let acaba = null;
+    const fijar = (hasta) => {
+      grados = hasta;
+      giros.forEach((giro) => giro.cancel());
+      giros = [];
+      tiempo.hidden = false;
+      for (const [pieza, giro] of piezas) pieza.style.transform = `rotate(${giro(hasta)}deg)`;
+    };
+    const gradosAhora = () => {
+      if (!giros.length) return grados;
+      const ahora = Math.min(giros[0].currentTime ?? 0, camino.at(-1)[0]);
+      const tramo = Math.max(1, camino.findIndex(([ms]) => ms >= ahora));
+      const [[antes, desde], [despues, hasta]] = camino.slice(tramo - 1);
+      return desde + ((hasta - desde) * (ahora - antes)) / (despues - antes);
+    };
+    const girar = (...paradas) => {
+      camino = [[0, gradosAhora()]];
+      for (const [ms, hasta] of paradas) {
+        const [antes, desde] = camino.at(-1);
+        if ((desde - 180) * (hasta - 180) < 0) camino.push([antes + ((ms - antes) * (180 - desde)) / (hasta - desde), 180]);
+        camino.push([ms, hasta]);
+      }
+      const [dura, final] = camino.at(-1);
+      fijar(final);
+      giros = piezas.map(([pieza, giro]) => pieza.animate(camino.map(([ms, hasta]) => ({ transform: `rotate(${giro(hasta)}deg)`, offset: ms / dura })), dura));
+      giros[0].onfinish = () => {
+        giros = [];
+        tiempo.hidden = !final;
+      };
+    };
     const letras = el('span', { 'aria-hidden': 'true' });
     const segundos = el('span', { class: 'mz-segundos', hidden: true, 'aria-hidden': 'true' });
     const cara = el('span', { class: 'mz-cara' }, letras, segundos, aro);
@@ -1153,6 +1190,8 @@ const Mesa = (() => {
       if (!turno) {
         segundos.hidden = true;
         nodo.classList.remove('mz-apura');
+        if (giros.length) fijar(gradosAhora());
+        acaba = null;
       }
     };
     if (conBando) cara.append(el('span', { class: 'mz-insignia mz-bando', data: { bando }, title: texto(nombreBando, { n: BANDOS[bando] }) }, el('span', {}, BANDOS[bando])));
@@ -1163,15 +1202,20 @@ const Mesa = (() => {
       cara,
       pintar,
       reloj(queda, total) {
-        const parte = total > 0 ? Math.max(0, Math.min(1, (queda - 1000) / total)) : 1;
-        tiempo.setAttribute('stroke-dashoffset', (largo * (1 - parte)).toFixed(1));
+        const fin = performance.now() + queda;
+        if ((queda > 0 || grados) && (acaba === null || Math.abs(acaba - fin) > 50)) {
+          acaba = fin;
+          if (total > 0) girar([1000, Math.max(0, Math.min(1, (queda - 1000) / total)) * 360], [Math.max(1001, queda), 0]);
+          else girar([1000, 360]);
+        }
         const apura = queda <= 10500;
         nodo.classList.toggle('mz-apura', apura);
         segundos.hidden = !apura;
         segundos.textContent = String(Math.max(0, Math.ceil(queda / 1000)));
       },
       sinReloj() {
-        tiempo.setAttribute('stroke-dashoffset', '0');
+        if (grados !== 360) girar([1000, 360]);
+        acaba = null;
         segundos.hidden = true;
         nodo.classList.remove('mz-apura');
       },

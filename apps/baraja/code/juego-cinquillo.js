@@ -35,9 +35,9 @@
 .ci-mano{grid-area:mano;padding:0 4px;margin-bottom:-4px}
 .mz .mz-marcas .ci-ojo{background:#c7301f;color:#fff;box-shadow:inset 0 0 0 1.5px #ffd9a8}
 .mz .mz-marcas .ci-ojo::before{display:block}
-@media (prefers-reduced-motion:no-preference){.ci-ojo{animation:ci-aviso 1.1s ease-in-out 5}.ci-celda.ci-diana{animation:ci-late 1s ease-in-out infinite}}
+@media (prefers-reduced-motion:no-preference){.ci-ojo{animation:ci-aviso 1.1s ease-in-out 5}.ci .ci-celda.ci-diana{box-shadow:0 0 0 3px #fff}.ci-diana::before,.ci-diana::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 20px 5px rgb(255 214 104/.8);animation:ci-late .5s ease-in-out infinite alternate-reverse}.ci-diana::after{box-shadow:0 0 30px 10px rgb(255 214 104/.9);animation-direction:alternate}}
 @keyframes ci-aviso{50%{scale:1.16}}
-@keyframes ci-late{50%{box-shadow:0 0 0 3px #fff,0 0 30px 10px rgb(255 214 104/.9)}}
+@keyframes ci-late{from{opacity:0}}
 .ci-fin{position:absolute;inset:0;z-index:20;display:grid;place-items:center;padding:9px;background:radial-gradient(closest-side,rgb(0 24 30/.82),transparent)}
 .ci-panel{width:min(100%,540px);max-height:100%;display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:20px;color:#eafcfb;background:radial-gradient(90% 60% at 30% 0,rgb(140 236 232/.2),transparent 70%),linear-gradient(165deg,#0f5560,#06303a);box-shadow:inset 0 0 0 2px #e4b551,inset 0 0 0 5px #06303a,inset 0 0 0 6px rgb(228 181 81/.5),0 24px 40px -10px rgb(0 0 0/.7)}
 .ci-panel h3{margin:2px 0;font:800 1.16rem/1.1 var(--display);letter-spacing:-.02em;text-align:center;overflow-wrap:anywhere}
@@ -327,20 +327,23 @@
           if (evento.type === 'play') {
             const { seat, card } = evento;
             api.sonar('carta');
-            await fx.flip(raiz, () => {
+            const vuelo = fx.flip(raiz, () => {
               enMano = enMano.filter((carta) => carta !== card);
               puestas = [...puestas, card];
               componer();
             }, { entra: api.avatar(seat), arco: 0.2, muelle: 'vivo' });
-            fx.particulas('polvo', celdas.get(card), { cuantas: 9 });
+            const completa = puestas.filter((carta) => carta[0] === card[0]).length === 10;
+            const acaba = eventos.some((otro) => otro.type === 'score');
+            void vuelo.then(() => fx.particulas('polvo', celdas.get(card), { cuantas: 9 }));
+            await (completa || acaba ? vuelo : Promise.race([vuelo, fx.pausa(320)]));
             if (seat !== api.yo) api.anunciar(texto('cinquillo.u.pone', { quien: api.nombre(seat), carta: Baraja.nombre(card) }));
-            if (puestas.filter((carta) => carta[0] === card[0]).length === 10) await completar(card[0], seat);
+            if (completa) await completar(card[0], seat);
             const quedan = vista.players[seat].cards;
             if (quedan === 1 && vista.phase === 'play') {
               api.globo(seat, T['cinquillo.una'], 2400);
               api.sonar('listo');
             }
-            if (eventos.some((otro) => otro.type === 'score')) await acabarse(seat);
+            if (acaba) await acabarse(seat);
           }
         }
       }

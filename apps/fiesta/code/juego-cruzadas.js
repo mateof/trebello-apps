@@ -62,7 +62,7 @@
 .cz-voto .cz-si,.cz-voto .cz-nones{min-height:48px;border:0;border-radius:14px;color:#fff;font-weight:750;font-size:1rem;padding:.4rem .6rem}
 .cz-voto .cz-si{background:#12805a}.cz-voto .cz-nones{background:#a3352c}
 .cz-voto i{display:block;width:100%;height:6px;border-radius:9px;background:#e8dcc4;overflow:hidden}
-.cz-voto i::before{content:"";display:block;height:100%;width:var(--p,100%);background:#12805a;border-radius:9px;transition:width .25s linear}
+.cz-voto i::before{content:"";display:block;height:100%;background:#12805a;border-radius:9px}
 .cz-cambio{display:grid;grid-template-columns:repeat(7,minmax(0,52px));gap:3px;justify-content:center;padding-top:6px}
 .cz-cambio .cz-ficha{width:100%;height:50px;min-height:0;padding:0;border:0;font-size:30px}
 .cz-cambio .cz-ficha:disabled{opacity:.45}
@@ -174,7 +174,6 @@
     let enviando = false;
     let ordenes = [];
     let voto = null;
-    let relojVoto = null;
     let paseo = null;
     let callar = false;
     let resaltadas = new Set();
@@ -495,7 +494,6 @@
     }
 
     function pintarVoto() {
-      clearInterval(relojVoto);
       voto?.remove();
       voto = null;
       const { vote } = vista;
@@ -507,9 +505,7 @@
       voto = el('section', { class: 'cz-voto', 'aria-label': texto('cruzadas.voto') }, el('p', {}, texto(mio ? 'cruzadas.voto.tuya' : 'cruzadas.voto.suya', { nombre: api.nombre(vote.seat), n: vote.points })), el('div', { class: `cz-voto-palabras ${largo ? 'cz-voto-largo' : ''}`, role: 'img', 'aria-label': vote.words.join(', ') }, vote.words.map((word) => el('span', { class: 'cz-voto-palabra' }, [...word].map((letra) => ficha(letra))))), botones, barra);
       caja.append(voto);
       const total = 30000;
-      const contarTiempo = () => barra.style.setProperty('--p', `${Math.max(0, Math.min(100, ((vote.until - api.ahora()) / total) * 100))}%`);
-      contarTiempo();
-      relojVoto = setInterval(contarTiempo, 250);
+      barra.animate([{ transform: 'none' }, { transform: 'translateX(-100%)' }], { duration: total, fill: 'both', pseudoElement: '::before' }).currentTime = total - Math.max(0, vote.until - api.ahora());
     }
 
     async function votar(choice) {
@@ -734,7 +730,6 @@
       },
       destruir() {
         mirar.disconnect();
-        clearInterval(relojVoto);
         quitarArrastre();
         document.removeEventListener('keydown', alTeclear);
       },

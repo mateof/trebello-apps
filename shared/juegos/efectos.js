@@ -180,6 +180,7 @@ const Efectos = (() => {
   };
   const muelles = new Map();
   const vivas = new Set();
+  const altos = new WeakMap();
   let ritmo = 1;
   let capa = null;
 
@@ -295,19 +296,42 @@ const Efectos = (() => {
     });
   }
 
-  const cuadrosDe = (puntos, extra = {}) => puntos.map((punto) => ({ translate: `${punto.x.toFixed(2)}px ${punto.y.toFixed(2)}px`, rotate: `${punto.giro.toFixed(2)}deg`, scale: punto.escala.toFixed(4), offset: punto.offset, ...extra }));
+  const cuadrosDe = (puntos) => puntos.map((punto) => ({ translate: `${punto.x.toFixed(2)}px ${punto.y.toFixed(2)}px`, rotate: `${punto.giro.toFixed(2)}deg`, scale: punto.escala.toFixed(4), offset: punto.offset }));
 
-  function llevar(nodo, desde, { arco = 0, muelle: tipo = 'suave', retraso = 0, vueltas = 0, alzar = 0.06, ms, plano = 60 } = {}) {
+  function asir(nodo) {
+    const { rotate, scale, transform } = getComputedStyle(nodo);
+    const sumar = nodo.getAnimations().some((una) => una.effect.getKeyframes().some((cuadro) => cuadro.transform));
+    const propio = transform === 'none' ? '' : transform;
+    const marco = new DOMMatrix(`rotate(${parseFloat(rotate) || 0}deg) scale(${scale === 'none' ? 1 : scale.replace(' ', ',')}) ${sumar ? propio : ''}`).inverse();
+    return (puntos, opciones) => animar(nodo, puntos.map(({ x = 0, y = 0, giro = 0, escala = 1, offset }) => {
+      const lugar = marco.transformPoint({ x, y, w: 0 });
+      return { transform: `translate(${lugar.x.toFixed(2)}px,${lugar.y.toFixed(2)}px) rotate(${giro.toFixed(2)}deg) scale(${escala.toFixed(4)}) ${sumar ? '' : propio}`, ...(offset !== undefined && { offset }) };
+    }), { ...opciones, sumar });
+  }
+
+  const mover = (nodo, puntos, opciones) => (!nodo || quieto() ? Promise.resolve() : asir(nodo)(puntos, opciones));
+
+  const parado = () => Promise.resolve();
+
+  function preparar(nodo, desde, { arco = 0, muelle: tipo = 'suave', retraso = 0, vueltas = 0, alzar = 0.06, ms } = {}) {
     const origen = centro(desde);
     const destino = centro(nodo);
-    if (!origen || !destino || quieto()) return Promise.resolve();
+    if (!origen || !destino) return parado;
     const escala = origen.ancho && destino.ancho ? origen.ancho / destino.ancho : 1;
-    if (Math.hypot(origen.x - destino.x, origen.y - destino.y) < 0.6 && Math.abs(escala - 1) < 0.01 && Math.abs(origen.giro - destino.giro) < 0.3) return Promise.resolve();
+    if (Math.hypot(origen.x - destino.x, origen.y - destino.y) < 0.6 && Math.abs(escala - 1) < 0.01 && Math.abs(origen.giro - destino.giro) < 0.3) return null;
+    if (quieto()) return parado;
     const fisica = muelle(tipo);
     const puntos = trayectoria(origen, destino, { arco, giro: origen.giro - destino.giro, vueltas, escala, alzar, progreso: fisica.progreso });
-    nodo.classList.add('fx-alto');
-    return animar(nodo, cuadrosDe(puntos, { zIndex: plano }), { ms: ms ?? fisica.ms, curva: 'linear', retraso, sumar: true }).then(() => nodo.classList.remove('fx-alto'));
+    const lanzar = asir(nodo);
+    return () => {
+      const vuelo = lanzar(puntos, { ms: ms ?? fisica.ms, curva: 'linear', retraso });
+      nodo.classList.add('fx-alto');
+      altos.set(nodo, vuelo);
+      return vuelo.then(() => altos.get(nodo) === vuelo && nodo.classList.remove('fx-alto'));
+    };
   }
+
+  const llevar = (nodo, desde, opciones) => (preparar(nodo, desde, opciones) ?? parado)();
 
   function flip(raices, cambiar, { clave = 'fx', arco = 0, muelle: tipo = 'suave', escalonado = 0, entra, sale, alLlegar } = {}) {
     const zonas = [raices].flat().filter(Boolean);
@@ -324,29 +348,21 @@ const Efectos = (() => {
       if (nodo.style.translate) nodo.style.translate = '';
       nodo.classList.remove('fx-cogida');
     }
-    const esperas = [];
-    let turno = 0;
+    const salidas = [];
     for (const [id, nodo] of despues) {
       const previo = antes.get(id);
-      if (previo) {
-        const actual = centro(nodo);
-        if (Math.hypot(previo.punto.x - actual.x, previo.punto.y - actual.y) < 0.6 && Math.abs(previo.punto.giro - actual.giro) < 0.3 && Math.abs(previo.punto.ancho - actual.ancho) < 0.6) continue;
-        esperas.push(llevar(nodo, previo.punto, { arco, muelle: tipo, retraso: turno * escalonado }).then(() => alLlegar?.(nodo, id)));
-        turno += 1;
-        continue;
-      }
-      const origen = typeof entra === 'function' ? entra(nodo, id) : entra;
-      if (origen) esperas.push(llevar(nodo, origen, { arco: arco || 0.12, muelle: tipo, retraso: turno * escalonado }).then(() => alLlegar?.(nodo, id)));
-      else esperas.push(aparecer(nodo, { retraso: turno * escalonado }));
-      turno += 1;
+      const retraso = salidas.length * escalonado;
+      const origen = previo ? previo.punto : typeof entra === 'function' ? entra(nodo, id) : entra;
+      const lanzar = origen ? preparar(nodo, origen, { arco: previo ? arco : arco || 0.12, muelle: tipo, retraso }) ?? (previo ? null : parado) : () => aparecer(nodo, { retraso });
+      if (lanzar) salidas.push(() => lanzar().then(() => origen && alLlegar?.(nodo, id)));
     }
     for (const [id, { nodo, punto }] of antes) {
       if (despues.has(id)) continue;
-      const destino = typeof sale === 'function' ? sale(nodo, id) : sale;
-      esperas.push(despedir(nodo, punto, destino, { arco: arco || 0.1, retraso: turno * escalonado }));
-      turno += 1;
+      const destino = centro(typeof sale === 'function' ? sale(nodo, id) : sale);
+      const retraso = salidas.length * escalonado;
+      salidas.push(() => despedir(nodo, punto, destino, { arco: arco || 0.1, retraso }));
     }
-    return Promise.all(esperas);
+    return Promise.all(salidas.map((salir) => salir()));
   }
 
   function colocarVuelo(nodo, punto) {
@@ -363,10 +379,11 @@ const Efectos = (() => {
 
   function despedir(nodo, punto, destino, { arco = 0.1, retraso = 0, muelle: tipo = 'suave' } = {}) {
     if (quieto()) return Promise.resolve();
+    const meta = centro(destino);
     const vuelo = colocarVuelo(nodo, punto);
     const quitar = () => vuelo.remove();
-    if (!destino) return animar(vuelo, [{ opacity: 1, scale: 1 }, { opacity: 0, scale: 0.7 }], { ms: 220, retraso, dejar: true }).then(quitar);
-    return vueloHasta(vuelo, punto, centro(destino), { arco, retraso, muelle: tipo, apagar: true }).then(quitar);
+    if (!meta) return animar(vuelo, [{ opacity: 1, scale: 1 }, { opacity: 0, scale: 0.7 }], { ms: 220, retraso, dejar: true }).then(quitar);
+    return vueloHasta(vuelo, punto, meta, { arco, retraso, muelle: tipo, apagar: true }).then(quitar);
   }
 
   function vueloHasta(vuelo, desde, hasta, { arco, retraso, muelle: tipo, apagar, vueltas = 0, giro = 0 }) {
@@ -407,13 +424,13 @@ const Efectos = (() => {
       cambiar?.();
       return;
     }
-    await animar(nodo, [{ transform: `perspective(700px) rotate${eje}(0deg) translateZ(0)` }, { transform: `perspective(700px) rotate${eje}(90deg) translateZ(26px)` }], { ms: ms / 2, curva: 'cubic-bezier(.5,0,.9,.6)', retraso });
+    await animar(nodo, [{ transform: `perspective(700px) rotate${eje}(0deg) translateZ(0)` }, { transform: `perspective(700px) rotate${eje}(90deg) translateZ(26px)` }], { ms: ms / 2, curva: 'cubic-bezier(.5,0,.9,.6)', retraso, sumar: nodo.classList.contains('fx-alto') });
     cambiar?.();
-    await animar(nodo, [{ transform: `perspective(700px) rotate${eje}(-90deg) translateZ(26px)` }, { transform: `perspective(700px) rotate${eje}(0deg) translateZ(0)` }], { ms: ms / 2, curva: 'cubic-bezier(.1,.5,.3,1)' });
+    await animar(nodo, [{ transform: `perspective(700px) rotate${eje}(-90deg) translateZ(26px)` }, { transform: `perspective(700px) rotate${eje}(0deg) translateZ(0)` }], { ms: ms / 2, curva: 'cubic-bezier(.1,.5,.3,1)', sumar: nodo.classList.contains('fx-alto') });
   }
 
   function sacudir(nodo, fuerza = 7) {
-    return animar(nodo, [0, -1, 0.9, -0.7, 0.5, -0.25, 0].map((parte) => ({ translate: `${parte * fuerza}px 0px` })), { ms: 380, curva: 'ease-out', sumar: true });
+    return mover(nodo, [0, -1, 0.9, -0.7, 0.5, -0.25, 0].map((parte) => ({ x: parte * fuerza })), { ms: 380, curva: 'ease-out' });
   }
 
   function latir(nodo, fuerza = 0.12) {
@@ -421,7 +438,7 @@ const Efectos = (() => {
   }
 
   function posar(nodo) {
-    return animar(nodo, [{ translate: '0px -16px', scale: 1.12 }, { translate: '0px 0px', scale: 1 }], { muelle: 'rebote', sumar: true });
+    return mover(nodo, [{ y: -16, escala: 1.12 }, {}], { muelle: 'rebote' });
   }
 
   function onda(donde, { color = 'currentColor', tam = 90, ms = 620 } = {}) {
@@ -720,6 +737,7 @@ const Efectos = (() => {
 .fx-brillo{position:absolute;inset:-35%;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,var(--luz),transparent);mix-blend-mode:screen;z-index:3}
 .fx-destello{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;z-index:3}
 .fx-destello i{position:absolute;inset:-20% auto -20% 0;width:45%;background:linear-gradient(100deg,transparent,rgb(255 255 255/.65),transparent);transform:skewX(-14deg)}
+.fx-alto{z-index:60!important}
 .fx-cogida{z-index:80!important;cursor:grabbing;scale:1.08;transition:scale .15s}
 .fx-dado{position:relative;display:inline-block;width:var(--d);height:var(--d);perspective:calc(var(--d)*7)}
 .fx-dado-sombra{position:absolute;left:-6%;right:-6%;bottom:-16%;height:34%;border-radius:50%;background:radial-gradient(closest-side,rgb(0 0 0/.45),transparent)}
@@ -735,5 +753,5 @@ const Efectos = (() => {
 .fx-cara[data-cara="6"]{transform:rotateY(180deg) translateZ(calc(var(--d)/2))}
 `;
 
-  return { muelle, animar, terminar, ponerRitmo, pausa, lienzo, centro, trayectoria, llevar, flip, volar, despedir, aparecer, voltear, sacudir, latir, posar, onda, brillar, destello, contar, particulas, fiesta, dado, Cola, reducido, css: CSS_FX };
+  return { muelle, animar, terminar, ponerRitmo, pausa, lienzo, centro, trayectoria, mover, llevar, flip, volar, despedir, aparecer, voltear, sacudir, latir, posar, onda, brillar, destello, contar, particulas, fiesta, dado, Cola, reducido, css: CSS_FX };
 })();
