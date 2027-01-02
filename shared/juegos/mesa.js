@@ -852,7 +852,7 @@ const Mesa = (() => {
     try {
       return await trebello.rooms.avatars(personas);
     } catch {
-      return {};
+      return personajesVistos;
     }
   }
 
