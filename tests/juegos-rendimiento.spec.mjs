@@ -201,6 +201,18 @@ for (const [nombre, { app, juego, tiempo = null, opciones, total, espera = 0, se
   });
 }
 
+test('the ring of the turn keeps showing the time that is really left after reloading', async ({ page }) => {
+  await abrir(page, 'masmesa', 'una', 4, { tiempo: 20 });
+  banco.salas.jugarBot(laSala(), turno().at(-1));
+  await page.waitForTimeout(8000);
+  await page.reload();
+  const piezas = page.locator(parteDelAro.selector);
+  await expect(piezas.first()).toBeVisible();
+  await page.waitForTimeout(1500);
+  const parte = await piezas.evaluateAll(gradosDe);
+  expect(Math.abs(parte - (laSala().deadline - Date.now()) / 20000), `shows ${parte}`).toBeLessThan(0.02);
+});
+
 test('a card of the cinquillo that is still landing already lets me play, once', async ({ page }) => {
   await abrir(page, 'baraja', 'cinquillo', 2);
   await hastaQueToque(false);

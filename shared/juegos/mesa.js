@@ -1898,7 +1898,8 @@ const Mesa = (() => {
       for (const [i, avatar] of avatares) avatar.pintar(foto.seats[i], { turno: jugando && foto.turn.includes(i) });
       if (foto.deadline !== plazo) {
         plazo = foto.deadline;
-        total = api.restante() ?? 0;
+        const queda = api.restante() ?? 0;
+        total = eventos.length ? queda : Math.max(queda, foto.turnSeconds * 1000);
         ultimoTic = null;
       }
       relojear();
