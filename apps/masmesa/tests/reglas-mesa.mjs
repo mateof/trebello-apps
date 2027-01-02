@@ -1,9 +1,10 @@
-import { fileURLToPath } from 'node:url';
 import { loadRules, randomFrom, Table } from '../../../tests/harness/rules.mjs';
+import { loadApp, modulePath } from '../../../tools/source.mjs';
 
-const pathOf = (id) => fileURLToPath(new URL(`../code/reglas-${id}.js`, import.meta.url));
+const ENTRY = loadApp('masmesa');
+const pathOf = (id) => modulePath(ENTRY, ENTRY.definition.code.find((module) => module.id === id).file);
 const loaded = {};
-const rulesOf = (id) => (loaded[id] ??= loadRules([pathOf('comun'), pathOf(id)])[id]);
+const rulesOf = (id) => (loaded[id] ??= loadRules(['reglas-comun', `reglas-${id}`].map(pathOf))[id]);
 
 export const table = (id, { seats = 2, options, seed = 1 } = {}) => new Table(rulesOf(id), { seats, options, seed });
 

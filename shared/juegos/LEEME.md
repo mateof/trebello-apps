@@ -1,6 +1,6 @@
 # Juegos: armazón compartido
 
-Lo que comparten las apps de juegos multijugador: salón, sala de espera, partida, final, clasificación, efectos, sonidos, baraja y portadas. Cada juego solo escribe su tablero o su mesa, como un **complemento**. Las reglas viven en el servidor y no se tocan desde aquí.
+Lo que comparten las apps de juegos multijugador: salón, sala de espera, partida, final, clasificación, efectos, sonidos, baraja y portadas. Cada juego solo escribe su tablero o su mesa, como un **complemento**. Las reglas corren en el servidor, sobre la base de `reglas-comun.js` en los juegos que la usan.
 
 | Módulo | Da | Para |
 | --- | --- | --- |
@@ -13,8 +13,12 @@ Lo que comparten las apps de juegos multijugador: salón, sala de espera, partid
 | `mesa-estilos.js`, `mesa.js` | `Mesa` | todas las pantallas y el contrato del complemento |
 | `maquinas.js` | `Maquinas` | jugar contra la máquina: robots, niveles, ajustes, hojas e historial propio |
 | `guia.js` | `Guia` | la guía ilustrada «Cómo se juega»: pasos con escena, reglas y opciones de la mesa |
+| `duelo.js` | `Duelo` | la mesa de los juegos de dos: tiras, rendirse, ofrecer tablas y mover en dos toques (`tablero` y `masmesa`) |
+| `reglas-comun.js` | `Mesa`, en el servidor | la base de las reglas de un juego: validar jugadas, turnos, tablas, descansos y `outOfTurn` si el juego deja jugar fuera de turno (`tablero` y `masmesa`) |
+| `rival-comun.js` | `Rival` | la búsqueda que comparten las máquinas de los juegos sin azar (`tablero` y `masmesa`) |
 | `i18n/` | textos `m.*`, `b.*` y `g.*` | los tres idiomas |
 | `i18n-francesa/` | palos y figuras de la francesa (`b.*`) | los tres idiomas |
+| `i18n-duelo/` | textos de `duelo.js` (`duelo.*`) | los tres idiomas |
 | `novedades/` | `changes`, la nota de versión común | las apps que la piden con `"changes": "shared:juegos/novedades"` en `app.json` |
 
 ## Montar una app

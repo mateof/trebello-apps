@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { Banco, cargar } from '../tools/juegos-banco.mjs';
 import { Rival } from '../tools/juegos-rivales.mjs';
 import { Salas } from '../tools/juegos-salas.mjs';
-import { loadApp, sharedTexts } from '../tools/source.mjs';
+import { sharedTexts } from '../tools/source.mjs';
 
 const TEXTOS = Object.fromEntries(['es', 'gl', 'en'].map((idioma) => [idioma, sharedTexts('shared:juegos/i18n', idioma)]));
 const ES = TEXTOS.es;
@@ -995,7 +995,7 @@ test.describe('playing the computer', () => {
   });
 
   test('duels say you and the computer instead of seat numbers', async ({ page }) => {
-    const propios = loadApp('tablero').i18n.es.ui;
+    const propios = sharedTexts('shared:juegos/i18n-duelo', 'es');
     const marco = await abrir(page, { app: 'tablero', vista: 'jugar' });
     await marco.locator('[data-juego=cuatro]').first().click();
     await boton(marco, ES['m.maq.ajustar']).click();

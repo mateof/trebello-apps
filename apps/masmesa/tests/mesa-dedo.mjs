@@ -1,11 +1,10 @@
 import { expect, test as base } from '@playwright/test';
-import { fileURLToPath } from 'node:url';
 import { loadRules, randomFrom, Table } from '../../../tests/harness/rules.mjs';
 import { Banco } from '../../../tools/juegos-banco.mjs';
-import { loadApp } from '../../../tools/source.mjs';
+import { loadApp, modulePath } from '../../../tools/source.mjs';
 
 const ENTRY = loadApp('masmesa');
-const pathOf = (id) => fileURLToPath(new URL(`../code/${id}.js`, import.meta.url));
+const pathOf = (id) => modulePath(ENTRY, ENTRY.definition.code.find((module) => module.id === id).file);
 
 export function rulesOf(id) {
   const { include = [], module } = ENTRY.definition.rooms.games.find((game) => game.id === id);

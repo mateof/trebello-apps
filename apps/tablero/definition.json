@@ -492,7 +492,8 @@
       "name": "nucleo",
       "file": "shared:juegos/nucleo.js",
       "strings": [
-        "shared:juegos/i18n"
+        "shared:juegos/i18n",
+        "shared:juegos/i18n-duelo"
       ]
     },
     {
@@ -529,7 +530,7 @@
     {
       "id": "duelo",
       "name": "duelo",
-      "file": "code/duelo.js"
+      "file": "shared:juegos/duelo.js"
     },
     {
       "id": "juego-ajedrez",
@@ -594,7 +595,7 @@
     {
       "id": "reglas-comun",
       "name": "reglas-comun",
-      "file": "code/reglas-comun.js"
+      "file": "shared:juegos/reglas-comun.js"
     },
     {
       "id": "reglas-ajedrez",
@@ -649,7 +650,7 @@
     {
       "id": "rival-comun",
       "name": "rival-comun",
-      "file": "code/rival-comun.js"
+      "file": "shared:juegos/rival-comun.js"
     },
     {
       "id": "rival-cuatro",
