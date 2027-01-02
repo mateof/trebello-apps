@@ -1328,8 +1328,6 @@ const Mesa = (() => {
     guardar('plena', veces);
   }
 
-  const GESTOS = ['pointerdown', 'keydown'];
-
   function barra(dame, { titulo }) {
     const estado = el('p', { class: 'mz-estado' });
     const sonido = botonSonido('mz-redondo mz-solo-ancho');
@@ -1337,7 +1335,6 @@ const Mesa = (() => {
     const recoger = () => {
       ampliar.classList.remove('mz-invita');
       ampliar.querySelector('span')?.remove();
-      for (const gesto of GESTOS) document.removeEventListener(gesto, alTocar, true);
     };
     const alTocar = ({ target }) => ampliar.contains(target) || recoger();
     const verAmpliar = () => {
@@ -1361,7 +1358,7 @@ const Mesa = (() => {
       recordarPlena(vecesPlena + 1);
       ampliar.classList.add('mz-invita');
       ampliar.append(el('span', {}, texto('m.pantalla')));
-      for (const gesto of GESTOS) document.addEventListener(gesto, alTocar, true);
+      for (const gesto of ['pointerdown', 'keydown']) document.addEventListener(gesto, alTocar, { once: true, capture: true });
       void Efectos.animar(ampliar, [{ scale: 0.7 }, { scale: 1 }], { muelle: 'vivo' });
       setTimeout(recoger, 9000);
     };

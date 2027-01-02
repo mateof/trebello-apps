@@ -115,7 +115,7 @@ Ningún complemento tiene que ocuparse de esto:
 - **Clasificación.** Suma por persona en dos consultas, porque Trebello agrupa por 2 campos y da 200 grupos como mucho. Si la respuesta viene cortada, sigue desde la última persona. Si falla, lo dice y deja reintentar.
 - **Invitados.** Si hay alguno sentado, la espera avisa de que esa partida no cuenta para la clasificación. Un resultado puede tardar hasta un minuto, y mientras tanto la clasificación lo dice.
 - **Cómo se juega.** Si el juego tiene guía, se abre desde su ficha en el salón, la espera y el menú de la partida. En la primera espera de cada juego sale una invitación que se puede cerrar y no vuelve. La partida sigue debajo: si te toca con la guía abierta, lo dice dentro.
-- **Pantalla completa.** Al empezar en un móvil se ofrece en la barra, una vez por visita y tres como mucho.
+- **Pantalla completa.** Al empezar en un móvil se ofrece en la barra, una vez por visita y tres como mucho. La oferta se va al primer toque o tecla, o a los 9 segundos.
 - **Servidor ocupado.** `api.actuar` repite una vez la jugada si el servidor contesta `rules_busy`, y luego enseña el error.
 
 ## Contra la máquina
