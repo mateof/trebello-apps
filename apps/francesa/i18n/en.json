@@ -2,7 +2,7 @@
   "name": "Card games",
   "summary": "Poker, hearts, spades, continental, gin rummy, crazy eights and cheat, online or against the computer.",
   "description": "## What you can play\n- **Poker**: Texas Hold’em with play chips, no money. For 2 to 8 people.\n- **Hearts**: Dodge the hearts and, above all, the queen of spades.\n- **Spades**: In pairs, say how many tricks you will win and deliver.\n- **Continental**: Seven hands of sets and runs, each harder than the last.\n- **Gin rummy**: Meld your ten cards and close before your rival.\n- **Crazy eights**: Discard by suit or number. Eights change the suit.\n- **Cheat**: Play cards face down, lie if you must and catch the others.\n\n## Invite anyone\nCreate a table and share the code, the QR or the link. With a guest link people play without an account. You can also join a quick game or watch others.\n\n## Against the computer\nPlay any game on your own or, when you create a table, add computer players to the free seats and choose their level.\n\n## Made for phones\nEveryone plays on their own screen. If you lose the connection, you come back to the game where it was.\n\n## Ranking\nIt counts games between people with an account. Games with guests or computer players do not count.",
-  "changes": "With Trebello 0.44, everyone plays as their own character: fox, octopus, dragon and many more. Change it with “Your character”, in the lounge or while you wait.",
+  "changes": "With Trebello 0.44, everyone plays as their own character: fox, octopus, dragon and many more. Change it with “Your character”, in the lounge or while you wait. Animations are also smoother, and games use less battery.",
   "shots": {
     "holdem": "Poker with play chips",
     "corazones": "Hearts: beware of the queen of spades",

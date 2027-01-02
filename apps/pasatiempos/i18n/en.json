@@ -2,7 +2,7 @@
   "name": "Puzzles",
   "summary": "Sudoku, nonograms, minesweeper, solitaires and more to play on your own, with a daily challenge shared by the whole family.",
   "description": "A puzzle notebook to play on your own and compete with your family.\n\n- **One challenge a day** in every game, with the same board for everybody.\n- **Several levels**, also for little ones.\n- **It saves itself**: close it whenever you like and carry on where you left off.\n- **Rankings** for today, the week and all time, plus your best results.\n\nEach person records their own results from their device: no referee checks them.",
-  "changes": "First version: ten puzzles, with sudoku, solitaires, word search and more, a daily challenge and a family ranking.",
+  "changes": "Solitaire cards move more smoothly and use less battery.",
   "shots": {
     "jugar": "All the puzzles and the challenge of the day",
     "sudoku": "Sudoku with notes and hints that explain why",
