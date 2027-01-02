@@ -443,8 +443,7 @@ const Nucleo = (() => {
       const desde = nodo.style.translate;
       nodo.style.translate = '';
       nodo.classList.remove('fx-cogida');
-      const [x, y] = desde.split(' ').map(parseFloat);
-      if (x || y) Efectos.mover(nodo, [{ x, y }, {}], { muelle: 'vivo' });
+      if (desde && desde !== 'none') Efectos.animar(nodo, [{ translate: desde }, {}], { muelle: 'vivo' });
     };
     const alBajar = (evento) => {
       if (evento.button || gesto) return;
