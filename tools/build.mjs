@@ -2,7 +2,7 @@ import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'no
 import { join } from 'node:path';
 import { canonicalJson, fingerprintOf, generatePair, keyIdOf, publicKeyFromPem, sha256Hex, signValue } from './lib.mjs';
 import { imageInfo } from './images.mjs';
-import { appIds, changesOf, lastChange, loadApp, moduleSource, readJson, screenshotsOf, sharedPaths, translate } from './source.mjs';
+import { appIds, changesOf, lastChange, loadApp, moduleSource, readJson, screenshotsOf, sharedPaths, translate, unreleasedPaths } from './source.mjs';
 
 const args = process.argv.slice(2);
 const out = args.includes('--out') ? args[args.indexOf('--out') + 1] : 'dist';
@@ -57,7 +57,7 @@ let generatedAt = 0;
 for (const id of appIds()) {
   const entry = loadApp(id);
   const { app } = entry;
-  const updatedAt = lastChange([entry.dir, ...sharedPaths(entry)], [join(entry.dir, 'tests')]) ?? Date.now();
+  const updatedAt = lastChange([entry.dir, ...sharedPaths(entry)], unreleasedPaths(entry)) ?? Date.now();
   generatedAt = Math.max(generatedAt, updatedAt);
   const packages = {};
   const screenshots = [];
@@ -106,14 +106,15 @@ for (const id of appIds()) {
     for (const shot of screenshotsOf(entry.dir, locale)) {
       const bytes = readFileSync(shot.path);
       const info = imageInfo(bytes);
-      const target = `screenshots/${id}/${app.release}/${locale}-${shot.name}`;
+      const sha256 = sha256Hex(bytes);
+      const target = `screenshots/${id}/${app.release}/${locale}-${shot.name.replace(/\.[a-z]+$/, `.${sha256.slice(0, 8)}$&`)}`;
       mkdirSync(join(out, 'screenshots', id, app.release), { recursive: true });
       copyFileSync(shot.path, join(out, target));
       const view = definition.views.find((item) => item.id === shot.view);
       const caption = texts.shots?.[shot.view] ?? view?.label;
       screenshots.push({
         path: target,
-        sha256: sha256Hex(bytes),
+        sha256,
         bytes: bytes.byteLength,
         type: info.type,
         ...(info.width ? { width: info.width, height: info.height } : {}),

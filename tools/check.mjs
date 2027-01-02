@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { botsProblems } from './bots.mjs';
 import { imageInfo } from './images.mjs';
-import { APP_ID, appIds, CATEGORIES, changesOf, COLORS, DEFINITION_BYTES, ICON, LOCALE_SLOT, LOCALES, loadApp, MODULE_BYTES, MODULE_COUNT, modulePath, moduleSource, placeholders, readJson, SCREENSHOT_BYTES, SCREENSHOT_NAME, SCREENSHOTS_PER_LOCALE, screenshotsOf, SEMVER, SHARED_PREFIX, sharedPaths, sharedTexts, TOTAL_CODE_BYTES, translate, uiTexts } from './source.mjs';
+import { APP_ID, appIds, CATEGORIES, changesOf, COLORS, DEFINITION_BYTES, ICON, LOCALE_SLOT, LOCALES, loadApp, MODULE_BYTES, MODULE_COUNT, modulePath, moduleSource, placeholders, readJson, SCREENSHOT_BYTES, SCREENSHOT_NAME, SCREENSHOTS_PER_LOCALE, screenshotsOf, SEMVER, SHARED_PREFIX, sharedPaths, sharedTexts, TOTAL_CODE_BYTES, translate, uiTexts, unreleasedPaths } from './source.mjs';
 
 const args = process.argv.slice(2);
 const base = args.includes('--base') ? args[args.indexOf('--base') + 1] : null;
@@ -189,7 +189,7 @@ for (const id of appIds()) {
     } catch {
       before = null;
     }
-    const changed = execFileSync('git', ['diff', '--name-only', base, '--', entry.dir, ...sharedPaths(entry), `:(exclude)${join(entry.dir, 'tests')}`], { encoding: 'utf8' }).trim();
+    const changed = execFileSync('git', ['diff', '--name-only', base, '--', entry.dir, ...sharedPaths(entry), ...unreleasedPaths(entry).map((path) => `:(exclude)${path}`)], { encoding: 'utf8' }).trim();
     if (before && changed && compare(app.release, before.release) <= 0) fail(where, `changed since ${base} but the release is still ${app.release}; raise it (fix, minor or major)`);
   }
 }

@@ -1,5 +1,5 @@
 import { execFileSync, spawnSync } from 'node:child_process';
-import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { expect, test } from '@playwright/test';
@@ -9,7 +9,16 @@ const TOOLS = resolve('tools');
 const NOTES = 'shared:juegos/novedades';
 const OWN = { es: 'Lo propio.', gl: 'O propio.', en: 'Its own.' };
 const COMMON = { es: 'Lo común.', gl: 'O común.', en: 'The common part.' };
+const SHOT = 'apps/uno/screenshots/es/01-lista.png';
 const each = (text) => Object.fromEntries(LOCALES.map((locale) => [locale, text]));
+
+function picture(shade) {
+  const bytes = Buffer.alloc(32, shade);
+  bytes.writeUInt32BE(0x89504e47, 0);
+  bytes.writeUInt32BE(10, 16);
+  bytes.writeUInt32BE(20, 20);
+  return bytes;
+}
 
 class Catalog {
   constructor() {
@@ -28,7 +37,7 @@ class Catalog {
   write(path, content) {
     const file = join(this.dir, path);
     mkdirSync(dirname(file), { recursive: true });
-    writeFileSync(file, typeof content === 'string' ? content : JSON.stringify(content));
+    writeFileSync(file, Buffer.isBuffer(content) || typeof content === 'string' ? content : JSON.stringify(content));
   }
 
   app(id, { changes, own = {}, release = '1.0.0' } = {}) {
@@ -64,6 +73,7 @@ class Catalog {
         const { signature, manifest: { source, ...manifest }, ...rest } = readJson(join(this.dir, 'dist', apps.find((app) => app.id === id).packages.es.path));
         return { ...rest, manifest };
       },
+      bytes: (path) => readFileSync(join(this.dir, 'dist', path)),
     };
   }
 }
@@ -127,5 +137,39 @@ test.describe('catalogue tools', () => {
     expect(ok).toBe(false);
     expect(stderr).toContain('apps/comun: changed since');
     expect(stderr).not.toContain('apps/propia');
+  });
+
+  test('new screenshots do not ask for a new release, but code does', () => {
+    catalog.app('uno');
+    catalog.write(SHOT, picture(1));
+    catalog.commit();
+    catalog.write(SHOT, picture(2));
+    catalog.write('apps/uno/screenshots/en/01-lista.png', picture(3));
+    catalog.commit();
+    expect(catalog.tool('check', '--base', 'HEAD~1')).toEqual({ ok: true, stderr: '' });
+    catalog.write('apps/uno/code/vista.js', 'const uno = 2;\n');
+    catalog.commit();
+    const { ok, stderr } = catalog.tool('check', '--base', 'HEAD~1');
+    expect(ok).toBe(false);
+    expect(stderr).toContain('apps/uno: changed since HEAD~1 but the release is still 1.0.0');
+  });
+
+  test('new screenshots leave the package as it was and are published with another name', () => {
+    catalog.app('uno');
+    catalog.write(SHOT, picture(1));
+    catalog.commit();
+    const before = catalog.build();
+    const [old] = before.listed('uno').screenshots;
+    const content = before.packaged('uno');
+    catalog.write(SHOT, picture(2));
+    catalog.commit();
+    const after = catalog.build();
+    const [fresh] = after.listed('uno').screenshots;
+    expect(after.packaged('uno')).toEqual(content);
+    expect(after.listed('uno').updatedAt).toBe(before.listed('uno').updatedAt);
+    expect(fresh.path).not.toBe(old.path);
+    expect(fresh.path).toBe(`screenshots/uno/1.0.0/es-01-lista.${fresh.sha256.slice(0, 8)}.png`);
+    expect(after.bytes(fresh.path)).toEqual(picture(2));
+    expect(fresh.caption).toEqual({ es: 'Lista' });
   });
 });

@@ -52,6 +52,7 @@ TREBELLO_DIR=../Trebello npm run test:app -- <id>
 
 ## Tests and versions
 
+- New screenshots come in their own PR, without other changes and without a new release.
 - `release` raised (patch, minor or major as the README says) and `changes` updated.
 - The app has its own spec with two to five behaviour tests named in English, or a reasoned entry in `tests/smoke-only.json`; known view issues go in `tests/known-issues.json`.
 - New code, actions or tasks are covered: `tests/harness/modules.mjs` for view functions, `tests/harness/task-runtime.mjs` for tasks with fake connections.

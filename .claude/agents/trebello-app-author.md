@@ -35,7 +35,7 @@ You build apps for the Trebello catalogue in this repository. Read `README.md` a
 
 ## Versions
 
-Raise `release` in `app.json` for every change outside `tests/`: patch for fixes, minor for new fields, views, actions or the agent, major when data has to be reviewed. Update `changes` in the three languages, or the shared note when the same change reaches several apps. If the app starts using a newer Trebello feature, raise `minTrebello`; the deep check tells you which.
+Raise `release` in `app.json` for every change outside `tests/` and `screenshots/`: patch for fixes, minor for new fields, views, actions or the agent, major when data has to be reviewed. Screenshots go in their own PR, with nothing else, and only when the look really changes. Update `changes` in the three languages, or the shared note when the same change reaches several apps. If the app starts using a newer Trebello feature, raise `minTrebello`; the deep check tells you which.
 
 ## Commands
 

@@ -84,6 +84,10 @@ export function moduleSource(entry, module, locale) {
   return `${typeof module.strings === 'string' ? `Object.assign(T, ${texts})` : `const T = ${texts}`};\n${body}`;
 }
 
+export function unreleasedPaths(entry) {
+  return ['tests', 'screenshots'].map((folder) => join(entry.dir, folder));
+}
+
 export function sharedPaths(entry) {
   const used = new Set(entry.app.changes ? [modulePath(entry, entry.app.changes)] : []);
   for (const module of entry.definition.code ?? []) {

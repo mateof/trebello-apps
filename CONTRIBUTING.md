@@ -5,7 +5,8 @@ Las propuestas de apps nuevas y las mejoras son bienvenidas. Abre una PR con la 
 ## Lo que se pide a una app
 
 - **Tres idiomas**: castellano, gallego e inglés, con los mismos textos en los tres. Si una app solo está en algunos, indícalo con `locales` en `app.json` y explica en la PR por qué.
-- **Versión** `X.Y.Z` en `app.json`, que se sube en cada cambio. La CI lo comprueba.
+- **Versión** `X.Y.Z` en `app.json`, que se sube en cada cambio, salvo en `tests/` y `screenshots/`. La CI lo comprueba.
+- **Capturas aparte**: van en su propia PR, sin nada más, y solo cuando el aspecto cambia de verdad. Esa PR no sube la versión. Si cambian las vistas de `sample.json` o el pie de una captura, eso sí la sube y va en la PR del cambio.
 - **Sin red desde las vistas**: el código de las vistas corre aislado y sin red. Si la app necesita datos de internet, usa una tarea de servidor con sus `hosts` declarados: Trebello lo enseña en la revisión y la persona tiene que aceptarlo al instalar. Explica en la PR a qué se conecta y por qué.
 - **Sin datos personales** en la definición, los textos ni el código.
 - **Avisos razonables**: las reglas solo pueden avisar al dueño, al autor, a roles de la app o a la persona de un campo.
@@ -50,7 +51,7 @@ test.describe('<id>', () => {
 - El nombre de cada prueba, en inglés, dice el comportamiento: es su documentación.
 - `trebello` da `install`, `seed`, `create`, `update`, `records`, `action`, `api`, `open`, `tap`, `visibleText`, `expectNoJunkText`, `errors` y `texts(id).t(clave)` / `.ui(clave)` para leer los textos del idioma en vez de escribirlos a mano.
 - `tests/harness/modules.mjs` carga el código de las vistas en Node para probar funciones sueltas y `tests/harness/task-runtime.mjs` ejecuta una tarea de servidor con conexiones falsas, sin red.
-- Cambiar solo `tests/` no obliga a subir la versión de la app.
+- Cambiar solo `tests/` o `screenshots/` no obliga a subir la versión de la app.
 - Una app sin pruebas propias tiene que aparecer en `tests/smoke-only.json` con el motivo; si no, falla `tests/layout.spec.mjs`. Un fallo conocido de una vista se apunta en `tests/known-issues.json`, y la prueba avisa cuando deja de pasar para que se quite.
 
 ## Revisión
