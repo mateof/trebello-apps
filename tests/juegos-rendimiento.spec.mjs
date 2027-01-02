@@ -37,6 +37,12 @@ async function hastaQueToque(mio) {
   expect(turno().includes(0)).toBe(mio);
 }
 
+function poner(cambio) {
+  cambio(laSala().mesa.state);
+  laSala().mesa.events = [];
+  banco.salas.trasJugada(laSala());
+}
+
 const quieta = (page) => expect.poll(() => page.evaluate(() => document.getAnimations().filter((una) => una.playState !== 'finished' && !['mz-aro', 'mz-aro-tiempo'].some((aro) => una.effect.target.closest?.(`.${aro}`)) && una.effect.getTiming().iterations !== Infinity).length), { timeout: 15000 }).toBe(0);
 
 async function trazar(page, hacer) {
@@ -153,6 +159,47 @@ test('the ring of the clock is full at the start, half way at the half, and empt
   expect(derecha[2]).toBeCloseTo(-180, 0);
   expect(Math.abs(izquierda[1])).toBe(0);
 });
+
+const gradosDe = (piezas) => piezas.reduce((suma, pieza) => {
+  const { a, b } = new DOMMatrix(getComputedStyle(pieza).transform);
+  return suma + (Math.atan2(b, a) * 180) / Math.PI;
+}, 180) / 360;
+const parteDelAro = { selector: '.mz-asiento.mz-turno .mz-aro-tiempo span > i', medir: gradosDe };
+const RELOJES = {
+  'the ring of the turn': { app: 'masmesa', juego: 'una', tiempo: 20, total: 20000, espera: 9000, ...parteDelAro, hasta: () => laSala().deadline },
+  'the clock of the trivia question': {
+    app: 'fiesta', juego: 'trivial', total: 20000, selector: '.tv-reloj b > i', medir: gradosDe, hasta: () => laSala().mesa.state.until,
+    preparar(ahora) {
+      banco.salas.vencer(laSala());
+      poner((estado) => Object.assign(estado, { from: ahora - 10000, until: ahora + 10000 }));
+    },
+  },
+  'the bar of the group games': {
+    app: 'fiesta', juego: 'claves', total: 60000, opciones: { clock: 60 }, selector: '.gr-tiempo i', hasta: () => laSala().mesa.state.until,
+    medir: ([barra]) => new DOMMatrix(getComputedStyle(barra).transform).a,
+    preparar: (ahora) => poner((estado) => (estado.until = ahora + 30000)),
+  },
+  'the bar of the crosswords vote': {
+    app: 'fiesta', juego: 'cruzadas', total: 30000, selector: '.cz-voto i', hasta: () => laSala().mesa.state.vote.until,
+    medir: ([barra]) => 1 + new DOMMatrix(getComputedStyle(barra, '::before').transform).e / barra.clientWidth,
+    preparar: (ahora) => poner((estado) => Object.assign(estado, { phase: 'vote', current: 1, vote: { seat: 1, tiles: [], words: ['spteo'], points: 9, votes: estado.active.map(() => null), until: ahora + 15000 } })),
+  },
+};
+
+for (const [nombre, { app, juego, tiempo = null, opciones, total, espera = 0, selector, medir, hasta, preparar }] of Object.entries(RELOJES)) {
+  test(`${nombre} shows the time that is really left`, async ({ page }) => {
+    await abrir(page, app, juego, 4, { tiempo, opciones });
+    preparar?.(Date.now());
+    await page.waitForTimeout(1500 + espera);
+    for (let i = 0; i < 3; i += 1) {
+      const piezas = page.locator(selector);
+      await expect(piezas.first()).toBeVisible();
+      const parte = await piezas.evaluateAll(medir);
+      expect(Math.abs(parte - (hasta() - Date.now()) / total), `shows ${parte} of ${total} ms`).toBeLessThan(0.02);
+      await page.waitForTimeout(1500);
+    }
+  });
+}
 
 test('a card of the cinquillo that is still landing already lets me play, once', async ({ page }) => {
   await abrir(page, 'baraja', 'cinquillo', 2);
