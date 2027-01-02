@@ -191,7 +191,7 @@
           const lista = orden(vista);
           const conMeta = vista.options.target > 0;
           return {
-            contenido: el('span', { class: 'f5-losa' }, el('span', { class: 'oc-orden' }, lista.flatMap((i, puesto) => [puesto ? el('i') : null, el('span', { class: puesto ? '' : 'oc-ahora' }, F.chapa(api, i), conMeta ? el('small', {}, String(vista.totals[i])) : null)]))),
+            contenido: el('span', { class: 'f5-losa' }, el('span', { class: 'oc-orden' }, lista.flatMap((i, puesto) => [puesto ? el('i') : null, el('span', { class: puesto ? '' : 'oc-ahora' }, F.chapa(api, i, 'orden'), conMeta ? el('small', {}, String(vista.totals[i])) : null)]))),
             rotulo: `${texto('ocholoco.orden')}: ${lista.map((i) => (conMeta ? `${api.nombre(i)}, ${cuantos('corazones.puntos', vista.totals[i])}` : api.nombre(i))).join('; ')}`,
           };
         },

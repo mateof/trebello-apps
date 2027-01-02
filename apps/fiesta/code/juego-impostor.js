@@ -203,7 +203,7 @@
           const dichas = dichasDe(i);
           if (!active && !dichas.length) return null;
           return el('li', { data: { ...(vista.speaker === i ? { habla: '' } : {}), ...(active ? {} : { fuera: '' }), silla: i } },
-            Corro.cara(api, i),
+            Corro.cara(api, i, { tam: 21, sitio: 'lista' }),
             el('span', {}, api.nombre(i)),
             el('span', { class: 'im-dichas' }, dichas.map(({ text }) => el('b', { data: text === null ? { nada: '' } : {} }, text ?? (api.foto.options.clues === 'spoken' ? '✓' : '…'))), vista.speaker === i ? Corro.espera() : null));
         }));
@@ -218,11 +218,11 @@
           api.sonar('ficha');
           for (const otro of centro.querySelectorAll('.im-voto')) otro.setAttribute('aria-checked', String(Number(otro.dataset.voto) === i));
           pintarAcciones();
-        } }, Corro.cara(api, i), el('span', {}, api.nombre(i)), el('small', {}, dichasDe(i).map(({ text }) => text).filter(Boolean).join(', '))))));
+        } }, Corro.cara(api, i, { tam: 30, sitio: 'voto' }), el('span', {}, api.nombre(i)), el('small', {}, dichasDe(i).map(({ text }) => text).filter(Boolean).join(', '))))));
       }
 
       function reos(asientos) {
-        return el('div', { class: 'im-reos' }, asientos.map((i) => el('div', { class: 'im-reo' }, el('div', {}, Corro.cara(api, i), mascara()), el('span', {}, api.nombre(i)))));
+        return el('div', { class: 'im-reos' }, asientos.map((i) => el('div', { class: 'im-reo' }, el('div', {}, Corro.cara(api, i, { tam: 62, sitio: 'reo' }), mascara()), el('span', {}, api.nombre(i)))));
       }
 
       function quienVoto() {
@@ -230,7 +230,7 @@
         for (const [de, a] of Object.entries(vista.votes ?? {})) porPersona.set(a, [...(porPersona.get(a) ?? []), Number(de)]);
         return el('div', { class: 'im-quien' }, [...porPersona].sort((a, b) => b[1].length - a[1].length).map(([a, votantes]) => el('div', {},
           el('span', { 'aria-hidden': 'true' }, texto('impostor.votos', { n: votantes.length, nombre: api.nombre(a) })),
-          el('span', { class: 'im-caras', role: 'img', 'aria-label': texto('impostor.voto', { de: votantes.map(api.nombre).join(', '), a: api.nombre(a) }) }, votantes.map((de) => Corro.cara(api, de))))));
+          el('span', { class: 'im-caras', role: 'img', 'aria-label': texto('impostor.voto', { de: votantes.map(api.nombre).join(', '), a: api.nombre(a) }) }, votantes.map((de) => Corro.cara(api, de, { tam: 21, sitio: 'de' }))))));
       }
 
       function pintarCentro() {

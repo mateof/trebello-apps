@@ -135,7 +135,7 @@
       function pintarCarta(carta, i) {
         const { word, open, kind } = vista.cards[i];
         const dedos = vista.marks.flatMap((marca, quien) => (marca === i ? [quien] : []));
-        const firma = JSON.stringify([word, open, kind, dedos, vista.guide, Boolean(vista.over)]);
+        const firma = JSON.stringify([word, open, kind, dedos, dedos.map((quien) => api.foto.seats[quien]?.avatar), vista.guide, Boolean(vista.over)]);
         carta.disabled = !busco() || open;
         carta.toggleAttribute('data-mia', mia() === i);
         if (busco()) carta.setAttribute('aria-pressed', String(mia() === i));

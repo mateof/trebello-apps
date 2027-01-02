@@ -271,7 +271,7 @@
           } });
           nodo.style.setProperty('--a', api.color(juego.seat));
           nodo.setAttribute('aria-label', vozDe(juego));
-          nodo.replaceChildren(...naipes, el('b', { 'aria-hidden': 'true' }, Nucleo.iniciales(api.nombre(juego.seat)).slice(0, 2)));
+          nodo.replaceChildren(...naipes, el('b', { 'aria-hidden': 'true' }, api.cara(juego.seat, { tam: 20, sitio: `juego${i}` })));
           return nodo;
         });
         mesa.replaceChildren(...(nodos.length ? nodos : [el('p', { class: 'co-vacia' }, T['continental.vacia'])]));

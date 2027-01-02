@@ -191,7 +191,7 @@
           return {
             contenido: el('span', { class: 'f5-losa' }, el('span', { class: 'cz-cuatro' }, orden.map((i) => {
               const ancho = (n) => `${Math.max(0, Math.min(100, (n / target) * 100))}%`;
-              return el('span', { class: 'cz-puesto', data: { lider: vista.totals[i] === menor && vista.round > 1 ? 'si' : 'no' } }, F.chapa(api, i), el('b', {}, String(vista.totals[i])), el('span', { class: 'cz-tubo' }, el('i', { style: { '--w': ancho(vista.totals[i]) } }), vista.phase === 'play' ? el('i', { style: { '--w': ancho(vista.players[i].points) } }) : null));
+              return el('span', { class: 'cz-puesto', data: { lider: vista.totals[i] === menor && vista.round > 1 ? 'si' : 'no' } }, F.chapa(api, i, 'marcador'), el('b', {}, String(vista.totals[i])), el('span', { class: 'cz-tubo' }, el('i', { style: { '--w': ancho(vista.totals[i]) } }), vista.phase === 'play' ? el('i', { style: { '--w': ancho(vista.players[i].points) } }) : null));
             })), el('span', { class: 'cz-meta' }, texto('corazones.hasta', { n: target }))),
             rotulo: orden.map((i) => `${api.nombre(i)}: ${cuantos('corazones.puntos', vista.totals[i])}`).join(', '),
           };

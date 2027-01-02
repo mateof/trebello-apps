@@ -31,9 +31,9 @@ const Tapete52 = (() => {
 
   const interruptor = (id, inicial) => ({ id: id.split('.')[1], tipo: 'interruptor', etiqueta: texto(id), ayuda: Nucleo.hay(`${id}.a`) ? texto(`${id}.a`) : undefined, inicial });
 
-  function chapa(api, i) {
+  function chapa(api, i, sitio) {
     const amigo = api.bando(i) === null || i === api.yo || api.esPareja(i);
-    return el('span', { class: 'f5-chapa', style: { '--a': api.color(i) }, data: { bando: amigo ? 'mio' : 'suyo' }, 'aria-hidden': 'true' }, api.foto.seats[i]?.initials || Nucleo.iniciales(api.nombre(i)));
+    return el('span', { class: 'f5-chapa', style: { '--a': api.color(i) }, data: { bando: amigo ? 'mio' : 'suyo' }, 'aria-hidden': 'true' }, api.cara(i, { tam: 24, sitio }));
   }
 
   function contador(n, formato = signo) {

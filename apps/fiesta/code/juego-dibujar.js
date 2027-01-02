@@ -566,7 +566,7 @@
           if (escribia && clase === 'escribir') partes.linea.campo.focus({ preventScroll: true });
         }
         const dichos = vista.feed.slice(-9);
-        partes.dichos.replaceChildren(...dichos.reverse().map(({ seat, kind, text }) => el('li', { data: { tipo: kind } }, Corro.cara(api, seat), el('span', {}, kind === 'solved' ? `${api.nombre(seat)} ✓` : kind === 'near' ? texto('dibujar.d.casi', { texto: text }) : text))));
+        partes.dichos.replaceChildren(...dichos.reverse().map(({ seat, kind, text }, k) => el('li', { data: { tipo: kind } }, Corro.cara(api, seat, { tam: 20, sitio: `dicho${(vista.feed.length - k) % 9}` }), el('span', {}, kind === 'solved' ? `${api.nombre(seat)} ✓` : kind === 'near' ? texto('dibujar.d.casi', { texto: text }) : text))));
       }
 
       function pintarLema() {
