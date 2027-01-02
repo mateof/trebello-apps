@@ -166,7 +166,7 @@ const gradosDe = (piezas) => piezas.reduce((suma, pieza) => {
 }, 180) / 360;
 const parteDelAro = { selector: '.mz-asiento.mz-turno .mz-aro-tiempo span > i', medir: gradosDe };
 const RELOJES = {
-  'the ring of the turn': { app: 'masmesa', juego: 'una', tiempo: 20, total: 20000, espera: 9000, ...parteDelAro, hasta: () => laSala().deadline },
+  'the ring of the turn': { app: 'masmesa', juego: 'una', tiempo: 20, total: 20000, espera: 9000, ...parteDelAro, hasta: () => laSala().deadline, preparar: () => banco.salas.jugarBot(laSala(), turno().at(-1)) },
   'the clock of the trivia question': {
     app: 'fiesta', juego: 'trivial', total: 20000, selector: '.tv-reloj b > i', medir: gradosDe, hasta: () => laSala().mesa.state.until,
     preparar(ahora) {
