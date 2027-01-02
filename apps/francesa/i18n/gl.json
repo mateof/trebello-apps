@@ -2,7 +2,7 @@
   "name": "Cartas francesas",
   "summary": "Póker, corazóns, picas, continental, gin rummy, oito tolo e mentireiro, en liña ou contra a máquina.",
   "description": "## A que podes xogar\n- **Póker**: Texas Hold’em con fichas de mentira, sen diñeiro. De 2 a 8 persoas.\n- **Corazóns**: Evita os corazóns e, sobre todo, a dama de picas.\n- **Picas**: Por parellas, dicide cantas bazas faredes e cumprídeo.\n- **Continental**: Sete mans de tríos e escaleiras, cada vez máis difíciles.\n- **Gin rummy**: Liga as túas dez cartas e pecha antes ca o teu rival.\n- **Oito tolo**: Descártate por pau ou número. O oito cambia o pau.\n- **Mentireiro**: Solta cartas tapadas, mente se fai falta e pilla os demais.\n\n## Convida a quen queiras\nCrea unha mesa e comparte o código, o QR ou a ligazón. Cunha ligazón de convidado xógase sen conta. Tamén podes entrar nunha partida rápida ou mirar como xogan outros.\n\n## Contra a máquina\nXoga a soas a calquera xogo ou, ao crear unha mesa, senta máquinas nas cadeiras libres e escolle o seu nivel.\n\n## Pensado para o móbil\nCada persoa xoga desde a súa pantalla. Se perdes a conexión, volves á partida onde estaba.\n\n## Clasificación\nConta as partidas entre persoas con conta. As partidas con convidados ou con máquinas non suman.",
-  "changes": "Primeira versión, con sete xogos de baralla francesa para xogar en liña ou contra a máquina.",
+  "changes": "Con Trebello 0.44, cada persoa xoga co seu personaxe: raposo, polbo, dragón e moitos máis. Cámbiao con «O teu personaxe», no inicio ou mentres esperas.",
   "shots": {
     "holdem": "Póker con fichas de mentira",
     "corazones": "Corazóns: coidado coa dama de picas",
