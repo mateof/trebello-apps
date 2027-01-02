@@ -1,8 +1,9 @@
 import { expect } from '@playwright/test';
-import { fileURLToPath } from 'node:url';
 import { loadRules, randomFrom, Table } from '../../../tests/harness/rules.mjs';
+import { loadApp, modulePath } from '../../../tools/source.mjs';
 
-const pathOf = (id) => fileURLToPath(new URL(`../code/${id}.js`, import.meta.url));
+const ENTRY = loadApp('masmesa');
+const pathOf = (id) => modulePath(ENTRY, ENTRY.definition.code.find((module) => module.id === id).file);
 export const RULES = loadRules(['reglas-comun', 'una-comun', 'reglas-una'].map(pathOf)).una;
 const CARD = /"((?:[rygb][0-9svd][a-d])|(?:[wf][1-8]))"/g;
 const DECK = ['r', 'y', 'g', 'b'].flatMap((color) => [...'0123456789svd'].flatMap((face) => (face === '0' ? ['a'] : ['a', 'b']).map((copy) => color + face + copy))).concat(['w', 'f'].flatMap((face) => [1, 2, 3, 4].map((copy) => face + copy)));

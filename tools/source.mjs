@@ -63,6 +63,11 @@ export function sharedTexts(folder, locale) {
   return readJson(join(modulePath({ dir: '' }, folder), `${locale}.json`));
 }
 
+export function changesOf(entry, locale) {
+  const common = entry.app.changes ? sharedTexts(entry.app.changes, locale).changes : '';
+  return [common, entry.i18n[locale].changes].filter((text) => text?.trim()).join('\n\n');
+}
+
 export function uiTexts(entry, module, locale) {
   const folders = Array.isArray(module.strings) ? module.strings : [];
   const texts = Object.assign({}, ...folders.map((folder) => sharedTexts(folder, locale)), entry.i18n[locale].ui ?? {});
@@ -79,8 +84,12 @@ export function moduleSource(entry, module, locale) {
   return `${typeof module.strings === 'string' ? `Object.assign(T, ${texts})` : `const T = ${texts}`};\n${body}`;
 }
 
+export function unreleasedPaths(entry) {
+  return ['tests', 'screenshots'].map((folder) => join(entry.dir, folder));
+}
+
 export function sharedPaths(entry) {
-  const used = new Set();
+  const used = new Set(entry.app.changes ? [modulePath(entry, entry.app.changes)] : []);
   for (const module of entry.definition.code ?? []) {
     if (module.file?.startsWith(SHARED_PREFIX)) for (const locale of module.file.includes(LOCALE_SLOT) ? entry.locales : [undefined]) used.add(modulePath(entry, module.file, locale));
     for (const folder of Array.isArray(module.strings) ? module.strings : []) used.add(modulePath(entry, folder));

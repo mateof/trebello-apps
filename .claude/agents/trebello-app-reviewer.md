@@ -40,7 +40,7 @@ TREBELLO_DIR=../Trebello npm run test:app -- <id>
 ## Texts
 
 - `es`, `gl` and `en` have the same `t` and `ui` keys and every key is used; no text is left in the wrong language; Spanish is from Spain and Galician is correct (for example "Seguranza").
-- `changes` describes this release in the three languages; `summary` and `description` stay within their limits.
+- `changes`, together with the shared note that `app.json` may ask for, describes this release in the three languages; `summary` and `description` stay within their limits.
 - Enum values, conditions and `where` values use the same placeholders so they match in every language.
 
 ## Agent
@@ -52,6 +52,7 @@ TREBELLO_DIR=../Trebello npm run test:app -- <id>
 
 ## Tests and versions
 
+- New screenshots come in their own PR, without other changes and without a new release, except those of a new app or of a view that is renamed or removed.
 - `release` raised (patch, minor or major as the README says) and `changes` updated.
 - The app has its own spec with two to five behaviour tests named in English, or a reasoned entry in `tests/smoke-only.json`; known view issues go in `tests/known-issues.json`.
 - New code, actions or tasks are covered: `tests/harness/modules.mjs` for view functions, `tests/harness/task-runtime.mjs` for tasks with fake connections.

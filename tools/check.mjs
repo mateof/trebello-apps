@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { botsProblems } from './bots.mjs';
 import { imageInfo } from './images.mjs';
-import { APP_ID, appIds, CATEGORIES, COLORS, DEFINITION_BYTES, ICON, LOCALE_SLOT, LOCALES, loadApp, MODULE_BYTES, MODULE_COUNT, modulePath, moduleSource, placeholders, readJson, SCREENSHOT_BYTES, SCREENSHOT_NAME, SCREENSHOTS_PER_LOCALE, screenshotsOf, SEMVER, sharedPaths, sharedTexts, TOTAL_CODE_BYTES, translate, uiTexts } from './source.mjs';
+import { APP_ID, appIds, CATEGORIES, changesOf, COLORS, DEFINITION_BYTES, ICON, LOCALE_SLOT, LOCALES, loadApp, MODULE_BYTES, MODULE_COUNT, modulePath, moduleSource, placeholders, readJson, SCREENSHOT_BYTES, SCREENSHOT_NAME, SCREENSHOTS_PER_LOCALE, screenshotsOf, SEMVER, SHARED_PREFIX, sharedPaths, sharedTexts, TOTAL_CODE_BYTES, translate, uiTexts, unreleasedPaths } from './source.mjs';
 
 const args = process.argv.slice(2);
 const base = args.includes('--base') ? args[args.indexOf('--base') + 1] : null;
@@ -21,6 +21,20 @@ function compare(a, b) {
 function textKeys(value, where) {
   for (const [key, item] of Object.entries(value ?? {})) if (typeof item !== 'string') fail(where, `"${key}" must be a string`);
   return Object.keys(value ?? {}).sort().join();
+}
+
+function commonNotesProblem({ changes }, locales) {
+  if (changes === undefined) return null;
+  if (typeof changes !== 'string' || !changes.startsWith(SHARED_PREFIX)) return `changes must name a shared folder, for example ${SHARED_PREFIX}juegos/novedades`;
+  try {
+    for (const locale of locales) {
+      const text = sharedTexts(changes, locale).changes;
+      if (typeof text !== 'string' || !text.trim()) return `${changes}/${locale}.json has no changes`;
+    }
+    return null;
+  } catch (error) {
+    return `the common changes cannot be read: ${error.message}`;
+  }
 }
 
 const config = readJson('catalog.config.json');
@@ -47,6 +61,11 @@ for (const id of appIds()) {
     continue;
   }
   const { app, definition, rules, locales, i18n } = entry;
+  const notes = commonNotesProblem(app, locales);
+  if (notes) {
+    fail(where, notes);
+    continue;
+  }
   if (app.id !== id || !APP_ID.test(id)) fail(where, 'app.json id must match the folder and use only a-z and 0-9');
   if (!SEMVER.test(app.release ?? '')) fail(where, 'release must be X.Y.Z');
   if (!SEMVER.test(app.minTrebello ?? '')) fail(where, 'minTrebello must be X.Y.Z');
@@ -69,7 +88,7 @@ for (const id of appIds()) {
     if ((texts.name ?? '').length > 120) fail(lw, 'name is longer than 120');
     if ((texts.summary ?? '').length > 200) fail(lw, 'summary is longer than 200');
     if ((texts.description ?? '').length > 4000) fail(lw, 'description is longer than 4000');
-    if ((texts.changes ?? '').length > 2000) fail(lw, 'changes is longer than 2000');
+    if (changesOf(entry, locale).length > 2000) fail(lw, 'changes is longer than 2000');
     const keys = textKeys(texts.t, lw);
     for (const key of needed) if (!Object.prototype.hasOwnProperty.call(texts.t ?? {}, key)) fail(lw, `missing text "${key}"`);
     if (keys !== reference) fail(lw, `the texts differ from ${locales[0]}.json`);
@@ -170,7 +189,7 @@ for (const id of appIds()) {
     } catch {
       before = null;
     }
-    const changed = execFileSync('git', ['diff', '--name-only', base, '--', entry.dir, ...sharedPaths(entry), `:(exclude)${join(entry.dir, 'tests')}`], { encoding: 'utf8' }).trim();
+    const changed = execFileSync('git', ['diff', '--name-only', base, '--', entry.dir, ...sharedPaths(entry), ...unreleasedPaths(entry).map((path) => `:(exclude)${path}`)], { encoding: 'utf8' }).trim();
     if (before && changed && compare(app.release, before.release) <= 0) fail(where, `changed since ${base} but the release is still ${app.release}; raise it (fix, minor or major)`);
   }
 }

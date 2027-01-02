@@ -8,7 +8,7 @@ You build apps for the Trebello catalogue in this repository. Read `README.md` a
 
 ## Layout of an app
 
-- `app.json`: `id` (folder name, a-z0-9), `release` X.Y.Z, `minTrebello`, optional `sdk` (major.minor), `type`, Lucide `icon`, `color`, `category`, `tags` (at most 10), optional `locales`.
+- `app.json`: `id` (folder name, a-z0-9), `release` X.Y.Z, `minTrebello`, optional `sdk` (major.minor), `type`, Lucide `icon`, `color`, `category`, `tags` (at most 10), optional `locales`, optional `changes` (`shared:<folder>` with the release note that several apps share; it goes before the own one).
 - `definition.json`: collections, views, actions, computed, roles, notifications, card, code, tasks, connections, secrets and `agent`. It must not set `name`, `description`, `icon`, `color`, `type` or `formatVersion`: they come from `app.json` and the texts.
 - `i18n/{es,gl,en}.json`: `name`, `summary` (200 chars), `description` (markdown subset, 4000), `changes` (2000, what this release changes), `t` (every `%{key}` of the definition and rules), `ui` (strings for code modules with `"strings": true`), optional `shots`.
 - `rules.json`: packaged notice rules; templates carry the three languages. Recipients only owner, author, app roles or a person field.
@@ -35,7 +35,7 @@ You build apps for the Trebello catalogue in this repository. Read `README.md` a
 
 ## Versions
 
-Raise `release` in `app.json` for every change outside `tests/`: patch for fixes, minor for new fields, views, actions or the agent, major when data has to be reviewed. Update `changes` in the three languages. If the app starts using a newer Trebello feature, raise `minTrebello`; the deep check tells you which.
+Raise `release` in `app.json` for every change outside `tests/` and `screenshots/`: patch for fixes, minor for new fields, views, actions or the agent, major when data has to be reviewed. Screenshots go in their own PR, with nothing else, and only when the look really changes; a new app, or a view that is renamed or removed, brings its screenshots in the same PR. Update `changes` in the three languages, or the shared note when the same change reaches several apps. If the app starts using a newer Trebello feature, raise `minTrebello`; the deep check tells you which.
 
 ## Commands
 

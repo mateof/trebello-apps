@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
-import { fileURLToPath } from 'node:url';
 import { BotLab } from '../../../tests/harness/bots.mjs';
 import { loadRules } from '../../../tests/harness/rules.mjs';
 import { parte, repartos, resumir, separados, torneo } from '../../../tools/juegos-torneo.mjs';
+import { pathOf } from './mesa.mjs';
 
 const match = { app: 'tablero', juego: 'cuatro', flojo: 'easy', fuerte: 'normal', partidas: 12, semilla: 4 };
 
@@ -20,13 +20,11 @@ test('two levels count as apart only when the score is beyond the statistical er
   expect(separados(resumir(games(600, 400)), 0.65)).toBe(false);
 });
 
-const rulesPath = (name) => fileURLToPath(new URL(`../code/reglas-${name}.js`, import.meta.url));
-
 function tableOfDominoes(seats, luck) {
   const heard = [];
   const lab = Object.assign(Object.create(BotLab.prototype), {
     gameId: 'domino',
-    rules: loadRules([rulesPath('comun'), rulesPath('domino')]).domino,
+    rules: loadRules(['reglas-comun', 'reglas-domino'].map(pathOf)).domino,
     ask(view, asked) {
       heard.push({ view, ...asked });
       const [play] = view.legal.plays ?? [];

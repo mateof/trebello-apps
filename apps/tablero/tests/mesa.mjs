@@ -1,16 +1,17 @@
 import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
 import { createContext, runInContext } from 'node:vm';
 import { loadRules, randomFrom, Table } from '../../../tests/harness/rules.mjs';
+import { loadApp, modulePath } from '../../../tools/source.mjs';
 
-const pathOf = (id) => fileURLToPath(new URL(`../code/reglas-${id}.js`, import.meta.url));
+const ENTRY = loadApp('tablero');
+export const pathOf = (id) => modulePath(ENTRY, ENTRY.definition.code.find((module) => module.id === id).file);
 
 export const IDS = ['ajedrez', 'damas', 'flota', 'cuatro', 'reversi', 'parchis', 'oca', 'domino', 'backgammon', 'molino'];
-export const GAMES = Object.fromEntries(IDS.map((id) => [id, loadRules([pathOf('comun'), pathOf(id)])[id]]));
+export const GAMES = Object.fromEntries(IDS.map((id) => [id, loadRules(['reglas-comun', `reglas-${id}`].map(pathOf))[id]]));
 
 export function engine(id, name) {
   const sandbox = createContext({ defineGame() {}, illegal: (code) => new Error(code) });
-  runInContext(`${readFileSync(pathOf('comun'), 'utf8')}\n;\n${readFileSync(pathOf(id), 'utf8')}`, sandbox);
+  runInContext(`${readFileSync(pathOf('reglas-comun'), 'utf8')}\n;\n${readFileSync(pathOf(`reglas-${id}`), 'utf8')}`, sandbox);
   return sandbox[name];
 }
 

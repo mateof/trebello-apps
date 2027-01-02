@@ -3,7 +3,7 @@ import { createContext, runInContext } from 'node:vm';
 import { expect, test } from '@playwright/test';
 import { randomFrom } from '../../../tests/harness/rules.mjs';
 import { abrirDuelo, MOVIL, partidaEntera } from './banco-duelos.mjs';
-import { quickTable } from './mesa.mjs';
+import { pathOf, quickTable } from './mesa.mjs';
 
 const de = (nombre) => (8 - Number(nombre[1])) * 8 + 'abcdefgh'.indexOf(nombre[0]);
 const tablero = (raiz) => Array.from({ length: 64 }, (_nada, i) => raiz.querySelector(`[data-casilla="${i}"] .ax-pieza`)?.dataset.letra ?? '.').join('');
@@ -11,7 +11,7 @@ const tablero = (raiz) => Array.from({ length: 64 }, (_nada, i) => raiz.querySel
 function cargarRepaso() {
   const contexto = createContext({ T: {}, Nucleo: { estilo() {} }, Mesa: { registrar() {} }, encodeURIComponent });
   contexto.T = new Proxy({}, { get: () => 'RDTAC' });
-  for (const modulo of ['duelo', 'juego-ajedrez']) runInContext(readFileSync(new URL(`../code/${modulo}.js`, import.meta.url), 'utf8'), contexto);
+  for (const modulo of ['duelo', 'juego-ajedrez']) runInContext(readFileSync(pathOf(modulo), 'utf8'), contexto);
   return runInContext('AjedrezPartida', contexto);
 }
 

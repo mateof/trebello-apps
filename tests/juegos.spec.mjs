@@ -204,6 +204,16 @@ test.describe('shared code', { tag: '@node' }, () => {
     }
   });
 
+  test('only tablero and masmesa take the duels, with their rules, rival and texts, and keep no copy', () => {
+    const comunes = ['duelo.js', 'i18n-duelo', 'reglas-comun.js', 'rival-comun.js'].map((nombre) => `shared/juegos/${nombre}`);
+    for (const id of ['tablero', 'masmesa']) {
+      const entrada = loadApp(id);
+      expect(sharedPaths(entrada), id).toEqual(expect.arrayContaining(comunes));
+      for (const idioma of LOCALES) expect(Object.keys(entrada.i18n[idioma].ui).filter((clave) => clave.startsWith('duelo.')), `${id}/${idioma}`).toEqual([]);
+    }
+    for (const id of ['baraja', 'francesa', 'fiesta']) expect(sharedPaths(loadApp(id)).filter((ruta) => comunes.includes(ruta)), id).toEqual([]);
+  });
+
   test('no sample game injects HTML', () => {
     for (const archivo of ['juego-cartaalta', 'juego-saltarana']) expect(readFileSync(`shared/juegos/demo/code/${archivo}.js`, 'utf8')).not.toMatch(/innerHTML|insertAdjacentHTML/);
   });
