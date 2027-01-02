@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { Banco } from '../tools/juegos-banco.mjs';
 import { LOCALES, sharedTexts } from '../tools/source.mjs';
+import { lobbyClashes } from './harness/games-geometry.mjs';
 
 const textos = Object.fromEntries(LOCALES.map((idioma) => [idioma, sharedTexts('shared:juegos/i18n', idioma)]));
 const SIN_PERSONAJES = { avatares: 'no' };
@@ -310,3 +311,12 @@ for (const idioma of LOCALES) {
     expect(titulo.alto).toBeLessThan(titulo.linea * 2);
   });
 }
+
+test('«Your character» leaves the twelve seats of a full table free at any width', async ({ page }) => {
+  for (const ancho of [360, 480, 554, 600, 680, 760]) {
+    const marco = await abrir(page, { app: 'masmesa', juego: 'una', fase: 'espera', asientos: 12 }, [ancho, 700]);
+    await expect(marco.locator('.mz-espera .mz-silla')).toHaveCount(12);
+    await expect(boton(marco)).toBeVisible();
+    await expect.poll(() => lobbyClashes(marco.locator('.mz-espera')), { message: `${ancho}` }).toEqual([]);
+  }
+});
