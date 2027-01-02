@@ -1,6 +1,7 @@
 {
   "id": "fiesta",
-  "release": "1.2.2",
+  "release": "1.2.3",
+  "changes": "shared:juegos/novedades",
   "minTrebello": "0.40.0",
   "sdk": "1.13",
   "type": "custom",

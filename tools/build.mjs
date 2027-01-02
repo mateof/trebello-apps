@@ -2,7 +2,7 @@ import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'no
 import { join } from 'node:path';
 import { canonicalJson, fingerprintOf, generatePair, keyIdOf, publicKeyFromPem, sha256Hex, signValue } from './lib.mjs';
 import { imageInfo } from './images.mjs';
-import { appIds, lastChange, loadApp, moduleSource, readJson, screenshotsOf, sharedPaths, translate } from './source.mjs';
+import { appIds, changesOf, lastChange, loadApp, moduleSource, readJson, screenshotsOf, sharedPaths, translate } from './source.mjs';
 
 const args = process.argv.slice(2);
 const out = args.includes('--out') ? args[args.indexOf('--out') + 1] : 'dist';
@@ -47,8 +47,8 @@ function rulesOf(entry, locale) {
   });
 }
 
-function localized(entry, key) {
-  const pairs = entry.locales.map((locale) => [locale, entry.i18n[locale][key]]).filter(([, text]) => typeof text === 'string' && text.trim());
+function localized(entry, key, textIn = (locale) => entry.i18n[locale][key]) {
+  const pairs = entry.locales.map((locale) => [locale, textIn(locale)]).filter(([, text]) => typeof text === 'string' && text.trim());
   return pairs.length ? Object.fromEntries(pairs) : undefined;
 }
 
@@ -124,6 +124,7 @@ for (const id of appIds()) {
     const tasks = definition.tasks ?? [];
     contents = { code: Boolean(definition.code?.length), tasks: tasks.length > 0, network: tasks.some((task) => task.hosts?.length), rules: rules.length };
   }
+  const changes = localized(entry, 'changes', (locale) => changesOf(entry, locale));
   apps.push({
     id,
     release: app.release,
@@ -136,7 +137,7 @@ for (const id of appIds()) {
     name: localized(entry, 'name'),
     summary: localized(entry, 'summary'),
     ...(localized(entry, 'description') ? { description: localized(entry, 'description') } : {}),
-    ...(localized(entry, 'changes') ? { changes: localized(entry, 'changes') } : {}),
+    ...(changes ? { changes } : {}),
     tags: app.tags ?? [],
     contents,
     packages,

@@ -8,7 +8,7 @@ export default defineConfig({
   forbidOnly: Boolean(process.env.CI),
   reporter: [['list']],
   projects: [
-    { name: 'es', testMatch: ['apps/*/tests/{reglas,rival}-*.spec.mjs', 'tests/juegos-sangrado.spec.mjs'] },
+    { name: 'es', testMatch: ['apps/*/tests/{reglas,rival}-*.spec.mjs', 'tests/juegos-sangrado.spec.mjs', 'tests/catalogo.spec.mjs'] },
     { name: 'node', testMatch: ['tests/juegos*.spec.mjs'], grep: /@node/ },
   ],
 });

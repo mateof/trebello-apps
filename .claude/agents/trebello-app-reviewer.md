@@ -40,7 +40,7 @@ TREBELLO_DIR=../Trebello npm run test:app -- <id>
 ## Texts
 
 - `es`, `gl` and `en` have the same `t` and `ui` keys and every key is used; no text is left in the wrong language; Spanish is from Spain and Galician is correct (for example "Seguranza").
-- `changes` describes this release in the three languages; `summary` and `description` stay within their limits.
+- `changes`, together with the shared note that `app.json` may ask for, describes this release in the three languages; `summary` and `description` stay within their limits.
 - Enum values, conditions and `where` values use the same placeholders so they match in every language.
 
 ## Agent

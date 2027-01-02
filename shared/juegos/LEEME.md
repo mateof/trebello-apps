@@ -15,6 +15,7 @@ Lo que comparten las apps de juegos multijugador: salón, sala de espera, partid
 | `guia.js` | `Guia` | la guía ilustrada «Cómo se juega»: pasos con escena, reglas y opciones de la mesa |
 | `i18n/` | textos `m.*`, `b.*` y `g.*` | los tres idiomas |
 | `i18n-francesa/` | palos y figuras de la francesa (`b.*`) | los tres idiomas |
+| `novedades/` | `changes`, la nota de versión común | las apps que la piden con `"changes": "shared:juegos/novedades"` en `app.json` |
 
 ## Montar una app
 
