@@ -1,12 +1,12 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { loadRules } from '../tests/harness/rules.mjs';
 import { botsLibrary } from './bots.mjs';
 import { agregar, esquemasReales, listar, revisar } from './juegos-contrato.mjs';
 import { Rival } from './juegos-rivales.mjs';
-import { Salas } from './juegos-salas.mjs';
+import { PERSONAJES, Salas } from './juegos-salas.mjs';
 import { appIds, loadApp, modulePath, moduleSource, translate } from './source.mjs';
 
 const AQUI = join(dirname(fileURLToPath(import.meta.url)), 'juegos-banco');
@@ -49,6 +49,13 @@ export function cargar(id, idioma = 'es', niveles = []) {
   const rivales = Object.fromEntries(conRival.map((juego) => [juego.id, { reglas: fuentes([...(juego.include ?? []), juego.module]), modulos: fuentes([...(juego.bots.include ?? []), juego.bots.module]) }]));
   const codigoDe = (vista) => [...(vista.include ?? []), vista.module].map((modulo) => moduleSource(entrada, modulos.get(modulo), idioma)).join('\n;\n');
   return { definicion, reglas, rivales, codigoDe, nombre: entrada.i18n[idioma].name, vistas: definicion.views.filter((vista) => vista.type === 'custom') };
+}
+
+const CARA_SENCILLA = [['circle', { cx: '32', cy: '34', r: '20', fill: '#f4a259' }], ['path', { d: 'M24 32v3M40 32v3M25 43Q32 48 39 43' }]];
+
+async function personajesReales(carpeta = process.env.TREBELLO_DIR) {
+  const fichero = carpeta && join(carpeta, 'web', 'src', 'apps', 'avatars', 'shapes.ts');
+  return fichero && existsSync(fichero) ? (await import(pathToFileURL(fichero).href)).avatarShape : () => CARA_SENCILLA;
 }
 
 const clavePersona = (nombre) => (nombre === NOMBRES[0] ? 'owner' : `participant:${NOMBRES.indexOf(nombre)}`);
@@ -197,7 +204,8 @@ export class Banco {
     if (['create', 'quick', 'join', 'open'].includes(op)) this.comprobar('roomStateSchema', { snapshot: valor, events: [] }, op);
     if (op === 'list') this.comprobar('roomListSchema', { items: valor }, op);
     if (op === 'can') this.comprobar('roomCanSchema', valor, op);
-    if (op === 'games') this.comprobar('roomInfoSchema', { games: valor, can: { play: true, watch: true, guest: false, name: null } }, op);
+    if (op === 'avatars') this.comprobar('roomAvatarsSchema', { avatars: valor }, op);
+    if (op === 'games') this.comprobar('roomInfoSchema', { games: valor, can: { play: true, watch: true, guest: false, name: null, avatar: null } }, op);
     if (op === 'records.list') this.comprobar('recordPageSchema', valor, op);
     if (op === 'records.aggregate') this.comprobar('aggregateResultSchema', valor, op);
   }
@@ -213,13 +221,20 @@ export class Banco {
     const llamarse = (name) => name && persona.guest && salas.persona(quien, { name });
     const ops = {
       games: () => this.catalogo.map(({ id, name, description = null, icon = null, minPlayers, maxPlayers, players, turnSeconds = [0], spectators = false, bots }) => ({ id, name, description, icon, minPlayers, maxPlayers, players: players ?? Array.from({ length: maxPlayers - minPlayers + 1 }, (_nada, i) => minPlayers + i), turnSeconds, spectators, botLevels: bots?.levels ?? [], botSeats: bots ? (bots.seats ?? (players ?? []).find((n) => n > 1) ?? Math.max(2, minPlayers)) : null })),
-      can: () => ({ play: persona.play, watch: persona.watch, guest: persona.guest, name: persona.guest ? null : persona.name }),
+      can: () => ({ play: persona.play, watch: persona.watch, guest: persona.guest, name: persona.guest ? null : persona.name, avatar: persona.avatar }),
       list: () => salas.lista(quien, args),
       create: () => (llamarse(args.name), salas.foto(salas.crear(quien, args), quien)),
       quick: () => (llamarse(args.name), salas.foto(salas.rapida(quien, args), quien)),
       join: () => (llamarse(args.opciones?.name), salas.foto(salas.unirse(quien, args.donde, args.opciones), quien)),
       open: () => salas.foto(salas.exigirMiembro(salas.buscar({ id: args.id }, quien), quien), quien),
       invite: () => null,
+      avatars: () => Object.fromEntries(args.personas.filter((clave) => !this.opciones.soloyo || clave === clavePersona(persona.name)).map((clave) => [clave, [...salas.personas.values()].find(({ name }) => clavePersona(name) === clave)?.avatar ?? PERSONAJES[0]])),
+      chooseAvatar: () => {
+        const avatar = args.avatar === undefined ? PERSONAJES[(PERSONAJES.indexOf(persona.avatar) + 1) % PERSONAJES.length] : args.avatar;
+        if (avatar) salas.elegirPersonaje(quien, avatar);
+        return avatar;
+      },
+      avatarShape: () => this.personaje(args.avatar),
       act: () => deSala((sala) => salas.actuar(sala, quien, args.valor)),
       ready: () => deSala((sala) => salas.listo(sala, quien, args.valor)),
       sit: () => deSala((sala) => {
@@ -311,6 +326,7 @@ export class Banco {
   async escuchar(puerto = 0) {
     this.reales = await esquemasReales();
     this.biblioteca = botsLibrary();
+    this.personaje = await personajesReales();
     this.servidor = createServer((peticion, respuesta) => this.atender(peticion, respuesta));
     return new Promise((listo) => this.servidor.listen(puerto, '127.0.0.1', () => listo(this.servidor.address().port)));
   }

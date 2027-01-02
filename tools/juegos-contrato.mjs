@@ -6,7 +6,7 @@ export const LIMITES = {
   aggregate: { groupBy: 2, metrics: 6, limit: 200, porDefecto: 100 },
   list: { limit: 500, order: 200, search: 200, cursor: 500, fields: 50 },
   where: { condiciones: 12, ramas: 20, niveles: 3, lista: 100 },
-  salas: { asientos: 12, segundos: 7 * 24 * 60 * 60, opciones: 8 * 1024, accion: 8 * 1024, nombre: 40, mensaje: 200, mirones: 50 },
+  salas: { asientos: 12, segundos: 7 * 24 * 60 * 60, opciones: 8 * 1024, accion: 8 * 1024, nombre: 40, mensaje: 200, mirones: 50, personajes: 50 },
 };
 
 const AGRUPABLES = ['string', 'enum', 'boolean', 'integer', 'number', 'relation', 'datetime'];
@@ -63,6 +63,7 @@ const ESQUEMAS = {
   'rooms.quick': objeto({ game: juego, seats: opcional(asientos), name: opcional(nombre) }),
   'rooms.join': objeto({ id: opcional(sala), code: opcional(codigo), spectate: opcional(booleano), name: opcional(nombre) }, soloUno('id', 'code')),
   'rooms.invite': codigo,
+  'rooms.avatars': lista(patron(/^[A-Za-z0-9][A-Za-z0-9_\-:.@]{0,79}$/), LIMITES.salas.personajes, 1),
   'rooms.command': alguna(
     (valor) => esObjeto(valor) && valor.do === 'act' && Object.hasOwn(valor, 'action') && Object.keys(valor).every((clave) => clave === 'do' || clave === 'action') && bytes(valor.action) <= LIMITES.salas.accion,
     mando('ready', { ready: booleano }),
@@ -80,7 +81,7 @@ const ESQUEMAS = {
   ),
 };
 
-const REALES = { 'records.list': 'recordQueryInputSchema', 'records.aggregate': 'aggregateInputSchema', 'rooms.list': 'roomListQuerySchema', 'rooms.create': 'roomCreateInputSchema', 'rooms.quick': 'roomQuickInputSchema', 'rooms.join': 'roomJoinInputSchema', 'rooms.invite': 'roomCodeSchema', 'rooms.command': 'roomCommandSchema' };
+const REALES = { 'records.list': 'recordQueryInputSchema', 'records.aggregate': 'aggregateInputSchema', 'rooms.list': 'roomListQuerySchema', 'rooms.create': 'roomCreateInputSchema', 'rooms.quick': 'roomQuickInputSchema', 'rooms.join': 'roomJoinInputSchema', 'rooms.invite': 'roomCodeSchema', 'rooms.avatars': 'roomPeopleSchema', 'rooms.command': 'roomCommandSchema' };
 
 export async function esquemasReales(carpeta = process.env.TREBELLO_DIR) {
   if (!carpeta) return null;
@@ -121,6 +122,7 @@ export function peticionDe(op, args = {}) {
     return { tipo: 'rooms.join', peticion: definidos({ id: id === undefined ? undefined : String(id), code: code === undefined ? undefined : String(code).slice(0, 20), spectate: spectate === true ? true : undefined, name: nombreDe(name) }) };
   }
   if (op === 'invite') return { tipo: 'rooms.invite', peticion: String(args.code).slice(0, 21) };
+  if (op === 'avatars') return { tipo: 'rooms.avatars', peticion: args.personas };
   return MANDOS[op] ? { tipo: 'rooms.command', peticion: { do: op, ...MANDOS[op](args.valor) } } : null;
 }
 

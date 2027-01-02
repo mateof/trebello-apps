@@ -8,6 +8,7 @@ const error = (code, detail) => Object.assign(new Error(code), { code, ...(detai
 const TOPE = 2 ** 31 - 1;
 const acotar = (ms) => Math.min(TOPE, Math.max(0, Number(ms) || 0));
 const PALABRAS_SUELTAS = ['mesa', 'luna', 'verde', 'tren', 'queso', 'lluvia', 'campana', 'zapato', 'sopa', 'nube', 'martillo', 'isla', 'reloj', 'limón', 'puente', 'gato'];
+export const PERSONAJES = ['fox', 'cat+glasses', 'owl', 'panda+scarf', 'frog', 'astronaut', 'penguin+tophat', 'dragon', 'avocado', 'octopus', 'wizard', 'rabbit+bow', 'ghost', 'cactus', 'lion+crown', 'donut'];
 const PIEZAS = ['q', 'r', 'b', 'n'];
 const NOMBRES_MAQUINA = ['Bip', 'Clac', 'Zum', 'Tac', 'Pling', 'Chas', 'Runrún', 'Tilín', 'Plof', 'Cric', 'Zas', 'Boing', 'Toc'];
 const RITMOS = { calm: 2, normal: 1, fast: 0.4 };
@@ -69,8 +70,13 @@ export class Salas {
   }
 
   persona(id, datos = {}) {
-    if (!this.personas.has(id)) this.personas.set(id, { id, name: id, guest: false, bot: false, connected: true, play: true, watch: true });
+    if (!this.personas.has(id)) this.personas.set(id, { id, name: id, guest: false, avatar: PERSONAJES[this.personas.size % PERSONAJES.length], bot: false, connected: true, play: true, watch: true });
     return Object.assign(this.personas.get(id), datos);
+  }
+
+  elegirPersonaje(quien, avatar) {
+    this.persona(quien, { avatar });
+    for (const sala of this.salas.values()) if (this.esMiembro(sala, quien)) this.difundir(sala);
   }
 
   buscar({ id, code }, quien) {
@@ -102,7 +108,7 @@ export class Salas {
   }
 
   quienEs(asiento) {
-    return asiento.maquina ? { name: asiento.maquina.name, guest: false, connected: true } : this.personas.get(asiento.persona);
+    return asiento.maquina ? { name: asiento.maquina.name, guest: false, avatar: null, connected: true } : this.personas.get(asiento.persona);
   }
 
   nivelDe(game, level) {
@@ -499,21 +505,21 @@ export class Salas {
 
   mensaje(sala, quien, kind, text) {
     const persona = this.personas.get(quien);
-    for (const destino of this.miembros(sala)) this.avisar(destino, { tipo: 'message', sala: sala.id, mensaje: { seat: this.asientoDe(sala, quien), name: persona.name, kind, text } });
+    for (const destino of this.miembros(sala)) this.avisar(destino, { tipo: 'message', sala: sala.id, mensaje: { seat: this.asientoDe(sala, quien), name: persona.name, avatar: persona.avatar, kind, text } });
   }
 
   asientos(sala) {
     return sala.seats.map((asiento) => {
       if (!asiento) return null;
-      const { name, guest, connected } = this.quienEs(asiento);
-      return { name, initials: iniciales(name), guest, connected, ready: asiento.ready, left: asiento.left, bot: asiento.maquina ? { level: asiento.maquina.level } : null };
+      const { name, guest, avatar, connected } = this.quienEs(asiento);
+      return { name, initials: iniciales(name), guest, avatar, connected, ready: asiento.ready, left: asiento.left, bot: asiento.maquina ? { level: asiento.maquina.level } : null };
     });
   }
 
   mirones(sala) {
     return [...sala.spectators].map((quien) => {
-      const { name, guest, connected } = this.personas.get(quien);
-      return { id: claveMiron(sala, quien), name, initials: iniciales(name), guest, connected };
+      const { name, guest, avatar, connected } = this.personas.get(quien);
+      return { id: claveMiron(sala, quien), name, initials: iniciales(name), guest, avatar, connected };
     });
   }
 
@@ -531,7 +537,7 @@ export class Salas {
         const libre = !mine && !sala.echadas?.has(quien);
         const canJoin = libre && play && sala.status === 'lobby' && this.huecoPara(sala) >= 0;
         const canWatch = libre && watch && this.admiteMirones(sala) && sala.status !== 'finished' && sala.spectators.size < 50;
-        return { id: sala.id, game: sala.game, status: sala.status, visibility: sala.visibility, seats: this.asientos(sala).map((asiento) => asiento && { name: asiento.name, initials: asiento.initials, guest: asiento.guest, bot: asiento.bot }), spectators: sala.spectators.size, options: sala.options, turnSeconds: sala.turnSeconds, createdAt: sala.createdAt, mine, canJoin, canWatch };
+        return { id: sala.id, game: sala.game, status: sala.status, visibility: sala.visibility, seats: this.asientos(sala).map((asiento) => asiento && { name: asiento.name, initials: asiento.initials, guest: asiento.guest, avatar: asiento.avatar, bot: asiento.bot }), spectators: sala.spectators.size, options: sala.options, turnSeconds: sala.turnSeconds, createdAt: sala.createdAt, mine, canJoin, canWatch };
       })
       .filter((sala) => {
         if (scope === 'mine') return sala.mine;
