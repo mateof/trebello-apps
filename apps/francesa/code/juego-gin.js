@@ -231,7 +231,7 @@
         api.vibrar(redondo ? [30, 40, 30, 40, 90] : 35);
         void fx.onda(monton, { color: '#ffd668', tam: 190 });
         fx.particulas(redondo ? 'confeti' : 'polvo', monton, { cuantas: redondo ? 40 : 20, fuerza: 1.5 });
-        if (redondo && seat === api.yo) mover.recibidas().forEach((carta, i) => void fx.animar(abajo.naipeDe(carta), [{ translate: '0px 0px' }, { translate: '0px -30px' }, { translate: '0px 0px' }], { ms: 460, retraso: i * 55 }));
+        if (redondo && seat === api.yo) mover.recibidas().forEach((carta, i) => void fx.mover(abajo.naipeDe(carta), [{}, { y: -30 }, {}], { ms: 460, retraso: i * 55 }));
         await api.cinta(T[redondo ? 'gin.canto' : 'gin.cierre'], { ms: redondo ? 900 : 420 });
       }
 

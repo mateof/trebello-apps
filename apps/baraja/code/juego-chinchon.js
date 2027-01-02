@@ -63,11 +63,12 @@
 .ch-mandos .mz-oro{flex:0 1 200px}
 .ch-pista{margin:0;font:650 .92rem/1.25 var(--t-font);text-align:center;text-wrap:balance}
 .ch-mano{grid-area:mano;position:relative;height:calc(var(--naipe)*1.54 + 38px);margin:0 6px 9px;touch-action:none}
-.ch .ch-mano .naipe{position:absolute;top:12px;left:var(--x);cursor:grab;touch-action:none;transition:left .2s cubic-bezier(.2,.9,.3,1),translate .2s cubic-bezier(.2,1.4,.4,1),box-shadow .2s,filter .2s}
-.ch .ch-mano .naipe.ch-alzada{translate:0 -13px;box-shadow:0 0 0 3px #ffd668,0 16px 20px -8px rgb(20 0 30/.7)}
+.ch .ch-mano .naipe{position:absolute;top:12px;left:0;translate:var(--lleva,var(--x)) var(--sube,0);cursor:grab;touch-action:none;transition:translate .2s cubic-bezier(.2,.9,.3,1)}
+.ch .ch-mano .naipe.ch-alzada{--sube:-13px;transition-timing-function:cubic-bezier(.2,1.4,.4,1);box-shadow:none}
+.ch-mano .ch-alzada:not(.ch-llevada)::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:0 0 0 3px #ffd668,0 16px 20px -8px rgb(20 0 30/.7);animation:naipe-aro .2s}
 .ch .ch-mano .naipe.ch-llevada{transition:none;z-index:60!important;scale:1.07;cursor:grabbing;box-shadow:0 0 0 3px #fff,0 26px 30px -10px rgb(20 0 30/.75)}
 .ch .ch-mano .naipe.ch-nueva{box-shadow:0 0 0 3px #8fe0c4,0 0 16px 3px rgb(143 224 196/.6)}
-.ch .ch-mano .naipe.ch-nueva.ch-alzada{box-shadow:0 0 0 3px #ffd668,0 16px 20px -8px rgb(20 0 30/.7)}
+.ch .ch-mano .naipe.ch-nueva.ch-alzada{box-shadow:none}
 .ch-bandeja{position:absolute;bottom:0;height:22px;left:var(--x);width:var(--w);display:grid;place-items:center;transition:left .2s cubic-bezier(.2,.9,.3,1),width .2s;font:750 .7rem/1 var(--t-font);color:rgb(255 243 218/.85);pointer-events:none;overflow:hidden;white-space:nowrap}
 .ch-bandeja::before{content:"";position:absolute;inset:0 0 auto;height:8px;border:2px solid rgb(255 243 218/.45);border-top:0;border-radius:0 0 8px 8px}
 .ch-bandeja span{padding:5px 5px 0}
@@ -237,10 +238,12 @@
           return;
         }
         const { sitios, paso, naipe } = posiciones(grupos);
+        const borde = abajo.getBoundingClientRect().left;
         sitios.forEach(({ carta, x }, i) => {
           const nodo = naipeDe(carta);
           if (!nodo) return;
-          nodo.style.setProperty('--x', `${x.toFixed(1)}px`);
+          if (!nodo.style.getPropertyValue('--x')) abajo.insertBefore(nodo, nodo.nextSibling);
+          nodo.style.setProperty('--x', `${(Math.round((borde + x) * devicePixelRatio) / devicePixelRatio - borde).toFixed(3)}px`);
           nodo.style.zIndex = String(i + 1);
         });
         const bandejas = [...abajo.querySelectorAll('.ch-bandeja')];
@@ -388,7 +391,7 @@
       const alBajar = (evento) => {
         const naipe = evento.target.closest('.naipe');
         if (!naipe || evento.button || gesto) return;
-        gesto = { id: evento.pointerId, carta: naipe.dataset.carta, naipe, x: evento.clientX, y: evento.clientY, izquierda: naipe.offsetLeft, arriba: naipe.offsetTop, activo: false };
+        gesto = { id: evento.pointerId, carta: naipe.dataset.carta, naipe, x: evento.clientX, y: evento.clientY, izquierda: parseFloat(naipe.style.getPropertyValue('--x')), arriba: naipe.offsetTop, activo: false };
       };
       const alMover = (evento) => {
         if (!gesto || evento.pointerId !== gesto.id) return;
@@ -403,7 +406,7 @@
           api.sonar('coger');
           refrescar();
         }
-        gesto.naipe.style.left = `${gesto.izquierda + dx}px`;
+        gesto.naipe.style.setProperty('--lleva', `${gesto.izquierda + dx}px`);
         gesto.naipe.style.top = `${gesto.arriba + dy}px`;
         const tirable = tirando() && sobreDescarte(evento);
         descarte.classList.toggle('fx-encima', tirable);
@@ -427,7 +430,7 @@
         callar = true;
         setTimeout(() => (callar = false), 60);
         const volver = () => fx.flip(abajo, () => {
-          naipe.style.left = '';
+          naipe.style.removeProperty('--lleva');
           naipe.style.top = '';
           naipe.classList.remove('ch-llevada');
           if (vista) componerMano(vista.hand);
@@ -617,7 +620,7 @@
         fx.particulas(redondo ? 'fuego' : 'polvo', monton, { cuantas: redondo ? 40 : 20, fuerza: 1.5 });
         if (redondo) {
           const siete = grupos.flat().filter((carta) => carta !== card);
-          if (seat === api.yo) siete.forEach((carta, i) => void fx.animar(naipeDe(carta), [{ translate: '0px 0px' }, { translate: '0px -34px' }, { translate: '0px 0px' }], { ms: 480, retraso: i * 70 }));
+          if (seat === api.yo) siete.forEach((carta, i) => void fx.mover(naipeDe(carta), [{}, { y: -34 }, {}], { ms: 480, retraso: i * 70 }));
           fx.particulas('confeti', monton, { fuerza: 1.2 });
           api.sonar('victoria');
         } else fx.particulas('chispas', monton);

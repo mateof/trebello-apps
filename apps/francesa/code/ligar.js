@@ -26,11 +26,12 @@ const Ligar = (() => {
 .li .li-ordenar:hover{background:rgb(12 10 26/.62)}
 .li-pista{margin:0;font:650 .9rem/1.25 var(--t-font);text-align:center;text-wrap:balance}
 .li-mano{position:relative;height:calc(var(--naipe)*(1.54 + var(--filas,1)*${SALTO} - ${SALTO}) + 38px);touch-action:none}
-.li .li-mano .naipe{position:absolute;top:calc(12px + var(--y,0px));left:var(--x);cursor:grab;touch-action:none;transition:left .2s cubic-bezier(.2,.9,.3,1),top .2s,translate .2s cubic-bezier(.2,1.4,.4,1),box-shadow .2s,filter .2s}
-.li .li-mano .naipe.li-alzada{translate:0 -13px;box-shadow:0 0 0 3px #ffd668,0 16px 20px -8px rgb(10 6 26/.7)}
+.li .li-mano .naipe{position:absolute;top:calc(12px + var(--y,0px));left:0;translate:var(--lleva,var(--x)) var(--sube,0);cursor:grab;touch-action:none;transition:translate .2s cubic-bezier(.2,.9,.3,1),top .2s}
+.li .li-mano .naipe.li-alzada{--sube:-13px;transition-timing-function:cubic-bezier(.2,1.4,.4,1);box-shadow:none}
+.li-mano .li-alzada:not(.li-llevada)::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:0 0 0 3px #ffd668,0 16px 20px -8px rgb(10 6 26/.7);animation:naipe-aro .2s}
 .li .li-mano .naipe.li-llevada{transition:none;z-index:90!important;scale:1.07;cursor:grabbing;box-shadow:0 0 0 3px #fff,0 26px 30px -10px rgb(10 6 26/.75)}
 .li .li-mano .naipe.li-nueva{box-shadow:0 0 0 3px #7fe3c2,0 0 16px 3px rgb(127 227 194/.6)}
-.li .li-mano .naipe.li-nueva.li-alzada{box-shadow:0 0 0 3px #ffd668,0 16px 20px -8px rgb(10 6 26/.7)}
+.li .li-mano .naipe.li-nueva.li-alzada{box-shadow:none}
 .li-bandeja{position:absolute;top:calc(12px + var(--y,0px) + var(--naipe)*1.54 + 3px);height:20px;left:var(--x);width:var(--w);display:grid;place-items:center;transition:left .2s cubic-bezier(.2,.9,.3,1),width .2s;font:750 .7rem/1 var(--t-font);color:rgb(255 243 218/.85);pointer-events:none;overflow:hidden;white-space:nowrap}
 .li-bandeja::before{content:"";position:absolute;inset:0 0 auto;height:8px;border:2px solid rgb(255 243 218/.45);border-top:0;border-radius:0 0 8px 8px}
 .li-bandeja span{padding:5px 5px 0}
@@ -178,11 +179,13 @@ const Ligar = (() => {
         return;
       }
       const { sitios, paso, naipe, filas } = posiciones(grupos);
+      const borde = nodo.getBoundingClientRect().left;
       nodo.style.setProperty('--filas', String(filas));
       sitios.forEach(({ carta, x, y }, i) => {
         const suyo = naipeDe(carta);
         if (!suyo) return;
-        suyo.style.setProperty('--x', `${x.toFixed(1)}px`);
+        if (!suyo.style.getPropertyValue('--x')) nodo.insertBefore(suyo, suyo.nextSibling);
+        suyo.style.setProperty('--x', `${(Math.round((borde + x) * devicePixelRatio) / devicePixelRatio - borde).toFixed(3)}px`);
         suyo.style.setProperty('--y', `${y.toFixed(1)}px`);
         suyo.style.zIndex = String(i + 1);
       });
@@ -302,7 +305,7 @@ const Ligar = (() => {
     const alBajar = (evento) => {
       const naipe = evento.target.closest('.naipe');
       if (!naipe || evento.button || gesto) return;
-      gesto = { id: evento.pointerId, carta: naipe.dataset.carta, naipe, x: evento.clientX, y: evento.clientY, izquierda: naipe.offsetLeft, arriba: naipe.offsetTop, activo: false };
+      gesto = { id: evento.pointerId, carta: naipe.dataset.carta, naipe, x: evento.clientX, y: evento.clientY, izquierda: parseFloat(naipe.style.getPropertyValue('--x')), arriba: naipe.offsetTop, activo: false };
     };
     const alMover = (evento) => {
       if (!gesto || evento.pointerId !== gesto.id) return;
@@ -314,7 +317,7 @@ const Ligar = (() => {
         gesto.naipe.classList.add('li-llevada');
         alzar(gesto.carta);
       }
-      gesto.naipe.style.left = `${gesto.izquierda + dx}px`;
+      gesto.naipe.style.setProperty('--lleva', `${gesto.izquierda + dx}px`);
       gesto.naipe.style.top = `${gesto.arriba + dy}px`;
       const destino = debajo(evento, gesto.carta);
       resaltar(destino);
@@ -337,7 +340,7 @@ const Ligar = (() => {
       callar = true;
       setTimeout(() => (callar = false), 60);
       const volver = () => fx.flip(nodo, () => {
-        naipe.style.left = '';
+        naipe.style.removeProperty('--lleva');
         naipe.style.top = '';
         naipe.classList.remove('li-llevada');
         componer();
