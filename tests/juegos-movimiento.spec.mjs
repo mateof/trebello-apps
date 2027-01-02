@@ -41,6 +41,20 @@ async function abrir(page, app, juego, asientos) {
   await page.waitForTimeout(2000);
 }
 
+for (const [app, juego, asientos, selector] of MANOS.filter(([, , , cual]) => cual.includes('-ficha'))) {
+  test(`a dragged tile of ${juego} keeps up with the pointer`, async ({ page }) => {
+    await abrir(page, app, juego, asientos);
+    const pieza = page.locator(selector).first();
+    const { x, y, width, height } = await pieza.boundingBox();
+    await page.mouse.move(x + width * 0.25, y + height * 0.4);
+    await page.mouse.down();
+    await page.mouse.move(x + width * 0.25 + 6, y + height * 0.4 - 70, { steps: 8 });
+    await expect(pieza).toHaveClass(/fx-cogida/);
+    await expect(pieza).not.toHaveCSS('transition-property', /translate|all/);
+    await page.mouse.up();
+  });
+}
+
 for (const [app, juego, asientos, selector] of MANOS) {
   test(`a piece of ${juego} dropped nowhere goes back from the finger, never farther away`, async ({ page }) => {
     await abrir(page, app, juego, asientos);

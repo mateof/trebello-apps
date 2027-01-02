@@ -48,7 +48,7 @@
 .cz .cz-atril .cz-ficha{width:var(--t,44px);height:var(--t,44px);min-height:0;padding:0;border:0;font-size:calc(var(--t,44px)*.58);touch-action:none;cursor:grab;transition:translate .15s}
 .cz-atril .cz-ficha[data-fuera]{opacity:0;pointer-events:none}
 .cz-atril .cz-ficha[aria-pressed=true]{translate:0 -9px;box-shadow:0 0 0 3px #ffd668,0 9px 8px rgb(0 0 0/.4)}
-.cz-atril .cz-ficha.fx-cogida{z-index:30}
+.cz .cz-atril .cz-ficha.fx-cogida{z-index:30;transition:scale .15s}
 .cz-casilla.fx-encima{box-shadow:inset 0 0 0 calc(var(--c)*.14) #ff8a3c;z-index:5}
 .cz-mando{display:none}
 .cz-voto{position:absolute;inset:auto 6px 9px;z-index:20;padding:12px 12px 13px;border-radius:22px;background:#fffaf0;color:#241a2e;box-shadow:0 0 0 3px #1d3b40,0 0 0 6px #ffd668,0 18px 34px rgb(0 0 0/.5);display:grid;gap:9px;justify-items:center;text-align:center}
