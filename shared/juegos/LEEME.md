@@ -239,6 +239,8 @@ Mismos métodos con otros identificadores: `p1` a `p13` picas, `h` corazones, `d
 - `volar(nodo, desde, hasta)`, `voltear(nodo, cambiar)`, `aparecer`, `latir`, `sacudir`, `posar`, `brillar`, `destello`, `onda`, `contar(nodo, desde, hasta)`.
 - `particulas('polvo' | 'chispas' | 'agua' | 'fuego' | 'humo' | 'confeti', donde)` y `fiesta()`.
 - `dado({ tam, valor })` da `{ nodo, tirar(valor) }`: el valor lo decide siempre el servidor.
+- `mover(nodo, [{ x, y, giro, escala, offset }], opciones)` mueve un nodo que ya tiene su propio `rotate`, `scale` o `transform`, sin perderlo. Úsalo en vez de `animar` con `translate` cuando la pieza esté colocada con `translate`.
+- Anima solo `transform`, `translate`, `rotate`, `scale` y `opacity`, y nunca en la raíz de un `<svg>`: envuélvelo en un elemento y gira ese. Lo demás se pinta en cada fotograma y gasta batería.
 - `pausa(ms)` respeta el ritmo de la cola. No uses `setTimeout` para encadenar animaciones.
 
 Muelles: `suave`, `vivo`, `rebote`. Con `prefers-reduced-motion` o la pestaña oculta todo llega a su estado final al momento, sin que hagas nada.
