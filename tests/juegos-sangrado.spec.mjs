@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { parse } from 'acorn';
 import { sangradoCorto } from '../tools/sangrado.mjs';
-import { loadApp, modulePath } from '../tools/source.mjs';
+import { INDENT, loadApp, modulePath, moduleSource } from '../tools/source.mjs';
 
 const fichas = (texto) => {
   const todas = [];
@@ -13,6 +13,10 @@ const lineas = (...todas) => todas.join('\n');
 
 test('halves the indent of the code', () => {
   expect(sangradoCorto(lineas('if (a) {', '  b();', '    c();', '   d();', '}'))).toBe(lineas('if (a) {', ' b();', '  c();', '  d();', '}'));
+});
+
+test('takes the whole indent away when a level is worth nothing, and only from the code', () => {
+  expect(sangradoCorto(lineas('if (a) {', '  b(`', '    texto`);', '    c();', '}'), 0)).toBe(lineas('if (a) {', 'b(`', '    texto`);', 'c();', '}'));
 });
 
 test('keeps every space inside a template that spans lines', () => {
@@ -50,7 +54,7 @@ for (const [nombre, linea] of [
   });
 }
 
-for (const id of ['baraja', 'fiesta', 'masmesa', 'tablero']) {
+for (const [id, porNivel] of Object.entries(INDENT)) {
   test(`acorn reads the same tokens and templates in every module of ${id} with the short indent`, () => {
     const entrada = loadApp(id);
     const ficheros = [...new Set(entrada.definition.code.map(({ file }) => modulePath(entrada, file)))];
@@ -58,10 +62,20 @@ for (const id of ['baraja', 'fiesta', 'masmesa', 'tablero']) {
     let ahorro = 0;
     for (const fichero of ficheros) {
       const texto = readFileSync(fichero, 'utf8');
-      const corto = sangradoCorto(texto);
+      const corto = sangradoCorto(texto, porNivel);
       ahorro += texto.length - corto.length;
       expect(fichas(corto), fichero).toEqual(fichas(texto));
     }
     expect(ahorro).toBeGreaterThan(10000);
+  });
+}
+
+for (const id of ['fiesta', 'tablero']) {
+  test(`the package of ${id} carries its code without indent`, () => {
+    const entrada = loadApp(id);
+    for (const modulo of entrada.definition.code) {
+      const fuente = moduleSource(entrada, modulo, 'es');
+      expect(fuente, modulo.id).toBe(sangradoCorto(fuente, 0));
+    }
   });
 }
