@@ -75,11 +75,13 @@ const Mesa = (() => {
 
   function galeria() {
     const colgados = new Map();
-    return (sitio, dato, medidas) => {
+    const colgado = (sitio, dato, medidas) => {
       const clave = [dato?.bot ? 'maquina' : '', dato?.avatar, dato?.initials, dato?.name].join('|');
       if (colgados.get(sitio)?.clave !== clave) colgados.set(sitio, { clave, nodo: retrato(dato, medidas) });
       return colgados.get(sitio).nodo;
     };
+    colgado.conservar = (salas) => [...colgados.keys()].forEach((sitio) => salas.has(sitio.split('|')[0]) || colgados.delete(sitio));
+    return colgado;
   }
 
   const colgar = (hueco, nodo) => nodo.parentNode === hueco || hueco.replaceChildren(nodo);
@@ -448,6 +450,7 @@ const Mesa = (() => {
       );
       const curso = vistas.playing.filter((resumen) => !resumen.mine && resumen.canWatch !== false);
       enJuego.replaceChildren(...(curso.length ? [el('h2', { class: 'mz-titulillo' }, texto('m.encurso')), el('ul', { class: 'mz-lista' }, curso.map((resumen) => fichaSala(resumen, { retratar })))] : []));
+      retratar.conservar(new Set([...libres, ...curso].map(({ id }) => id)));
       for (const [id, viva] of vivas) {
         const total = [...vistas.open, ...vistas.playing].filter((resumen) => resumen.game === id).length;
         viva.hidden = !total;
@@ -854,6 +857,8 @@ const Mesa = (() => {
   }
 
   let repaso = null;
+  let pintada = 0;
+  let personajesVistos = {};
 
   function avisoFalla(panel) {
     const boton = el('button', { type: 'button', class: 'mz-boton', onclick: () => { boton.disabled = true; void pintarClasificacion(panel); } }, icono('repetir'), texto('m.reintentar'));
@@ -862,6 +867,7 @@ const Mesa = (() => {
 
   async function pintarClasificacion(panel) {
     clasificacionActiva = panel;
+    const vez = (pintada += 1);
     const filtro = panel.dataset.filtro ?? '';
     const donde = filtro ? { juego: filtro } : {};
     const filtros = el('div', { class: 'mz-filtros', role: 'group', 'aria-label': texto('m.filtro') }, [{ id: '', name: texto('m.todos') }, ...juegos].map((juego) => el('button', { type: 'button', class: 'mz-filtro', 'aria-pressed': String(juego.id === filtro), style: juego.id ? conColor(juego.id) : {}, onclick: () => { panel.dataset.filtro = juego.id; void pintarClasificacion(panel); } }, juego.name)));
@@ -875,9 +881,14 @@ const Mesa = (() => {
     } catch {
       falla = true;
     }
-    const personajes = await personajesDe(filas);
-    const caraDe = ({ persona, nombre }, color, tam) => el('span', { class: 'mz-cara', style: { '--r': `${tam}px`, '--a': COLORES[color % COLORES.length] }, 'aria-hidden': 'true' }, retrato({ name: nombre, avatar: personajes[persona] }, { tam }));
-    if ((panel.dataset.filtro ?? '') !== filtro) return;
+    if (vez !== pintada) return;
+    const caras = [];
+    const caraDe = ({ persona, nombre }, color, tam) => {
+      const pinta = (avatar) => retrato({ name: nombre, avatar }, { tam });
+      const hueco = el('span', { class: 'mz-cara', style: { '--r': `${tam}px`, '--a': COLORES[color % COLORES.length] }, 'aria-hidden': 'true' }, pinta(personajesVistos[persona]));
+      caras.push({ hueco, persona, pinta });
+      return hueco;
+    };
     const partidas = new Map();
     for (const { data } of ultimas) {
       const clave = data.sala ? `${data.sala}|${data.fecha}` : `${data.juego}|${data.fecha}`;
@@ -913,6 +924,10 @@ const Mesa = (() => {
         : []),
     );
     panel.querySelector('.mz-filtros').scrollLeft = desplazado;
+    const personajes = await personajesDe(filas);
+    if (vez !== pintada) return;
+    for (const { hueco, persona, pinta } of caras) if (personajes[persona] !== personajesVistos[persona]) hueco.replaceChildren(pinta(personajes[persona]));
+    personajesVistos = personajes;
   }
 
   function abrirSala(nueva) {
@@ -1313,6 +1328,8 @@ const Mesa = (() => {
     guardar('plena', veces);
   }
 
+  const GESTOS = ['pointerdown', 'keydown'];
+
   function barra(dame, { titulo }) {
     const estado = el('p', { class: 'mz-estado' });
     const sonido = botonSonido('mz-redondo mz-solo-ancho');
@@ -1320,7 +1337,9 @@ const Mesa = (() => {
     const recoger = () => {
       ampliar.classList.remove('mz-invita');
       ampliar.querySelector('span')?.remove();
+      for (const gesto of GESTOS) document.removeEventListener(gesto, alTocar, true);
     };
+    const alTocar = ({ target }) => ampliar.contains(target) || recoger();
     const verAmpliar = () => {
       recoger();
       ampliar.hidden = plena || !trebello.sdk?.has?.('ui.overlay');
@@ -1342,6 +1361,7 @@ const Mesa = (() => {
       recordarPlena(vecesPlena + 1);
       ampliar.classList.add('mz-invita');
       ampliar.append(el('span', {}, texto('m.pantalla')));
+      for (const gesto of GESTOS) document.addEventListener(gesto, alTocar, true);
       void Efectos.animar(ampliar, [{ scale: 0.7 }, { scale: 1 }], { muelle: 'vivo' });
       setTimeout(recoger, 9000);
     };

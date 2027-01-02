@@ -312,11 +312,92 @@ for (const idioma of LOCALES) {
   });
 }
 
-test('«Your character» leaves the twelve seats of a full table free at any width', async ({ page }) => {
-  for (const ancho of [360, 480, 554, 600, 680, 760]) {
-    const marco = await abrir(page, { app: 'masmesa', juego: 'una', fase: 'espera', asientos: 12 }, [ancho, 700]);
-    await expect(marco.locator('.mz-espera .mz-silla')).toHaveCount(12);
-    await expect(boton(marco)).toBeVisible();
-    await expect.poll(() => lobbyClashes(marco.locator('.mz-espera')), { message: `${ancho}` }).toEqual([]);
+for (const [app, juego, asientos] of [['masmesa', 'una', 2], ['masmesa', 'una', 5], ['baraja', 'pocha', 5], ['masmesa', 'una', 7], ['francesa', 'ocholoco', 7], ['masmesa', 'una', 8], ['masmesa', 'una', 12]]) {
+  test(`«Your character» leaves ${asientos} seats of ${juego} free at any width`, async ({ page }) => {
+    for (const ancho of [360, 440, 479, 480, 540, 554, 570, 600, 640, 660, 680, 760]) {
+      const marco = await abrir(page, { app, juego, fase: 'espera', asientos }, [ancho, 700]);
+      await expect(marco.locator('.mz-espera .mz-silla')).toHaveCount(asientos);
+      await expect(boton(marco)).toBeVisible();
+      await page.waitForTimeout(600);
+      expect(await lobbyClashes(marco.locator('.mz-espera')), `${ancho}`).toEqual([]);
+    }
+  });
+}
+
+test('the offer of full screen goes away with the first touch and stays for whoever touches nothing', async ({ page }) => {
+  for (const toca of [true, false]) {
+    const marco = await abrir(page, { juego: 'oca', fase: 'partida', asientos: 4 });
+    const oferta = marco.locator('.mz-barra .mz-invita');
+    await expect(oferta).toBeVisible({ timeout: 6000 });
+    if (toca) await marco.locator('.mz-escena').click({ position: { x: 20, y: 120 } });
+    else await page.waitForTimeout(3000);
+    await expect(oferta).toHaveCount(toca ? 0 : 1, { timeout: 1000 });
   }
+});
+
+test('a move with the keyboard also takes the offer of full screen away', async ({ page }) => {
+  const marco = await abrir(page, { juego: 'oca', fase: 'partida', asientos: 4 });
+  const oferta = marco.locator('.mz-barra .mz-invita');
+  await expect(oferta).toBeVisible({ timeout: 6000 });
+  await marco.locator('.mz-barra button').first().press('ArrowRight');
+  await expect(oferta).toHaveCount(0, { timeout: 1000 });
+});
+
+test('the lounge forgets the faces of the tables that close', async ({ page }) => {
+  const marco = await abrir(page, { app: 'baraja' });
+  await marco.getByRole('tab').nth(1).click();
+  const caras = marco.locator('.mz-puestos .t-face');
+  await expect(caras.first()).toBeVisible();
+  const cuantas = await caras.count();
+  await caras.evaluateAll((nodos) => nodos.forEach((nodo) => (nodo.dataset.vieja = 'si')));
+  const publicas = [...banco.salas.salas.values()];
+  const conVisibilidad = (visibility) => {
+    publicas.forEach((sala) => (sala.visibility = visibility));
+    banco.salas.avisar(null, { tipo: 'rooms' });
+  };
+  conVisibilidad('private');
+  await expect(caras).toHaveCount(0);
+  conVisibilidad('public');
+  await expect(caras).toHaveCount(cuantas);
+  await expect(marco.locator('.mz-puestos .t-face[data-vieja]')).toHaveCount(0);
+});
+
+const retener = async (page) => {
+  const esperas = [];
+  await page.route('**/*', async (ruta) => {
+    if (JSON.parse(ruta.request().postData() ?? '{}').op !== 'avatars') return ruta.fallback();
+    const respuesta = await ruta.fetch();
+    await new Promise((soltar) => esperas.push(soltar));
+    return ruta.fulfill({ response: respuesta });
+  });
+  return esperas;
+};
+
+test('the ranking is shown at once and nothing moves when the characters arrive', async ({ page }) => {
+  const esperas = await retener(page);
+  const marco = await abrir(page, {});
+  await ranking(marco);
+  await expect(marco.locator('.mz-podio .mz-cara')).toHaveText([/^[A-Z]{1,2}$/, /^[A-Z]{1,2}$/, /^[A-Z]{1,2}$/]);
+  const medir = () => marco.locator('.mz-podio li, .mz-podio .mz-cara, .mz-tabla tr, .mz-tabla .mz-cara').evaluateAll((nodos) => nodos.map((nodo) => Object.values(nodo.getBoundingClientRect().toJSON()).map(Math.round)));
+  await page.waitForTimeout(600);
+  const antes = await medir();
+  esperas.forEach((soltar) => soltar());
+  await expect(marco.locator('.mz-podio .t-face')).toHaveCount(3);
+  expect(await medir()).toEqual(antes);
+});
+
+test('two rankings at the same time leave the newest character', async ({ page }) => {
+  const esperas = await retener(page);
+  const marco = await abrir(page, {});
+  await ranking(marco);
+  await expect.poll(() => esperas.length).toBe(1);
+  await elige(marco, 'unicorn');
+  await boton(marco).click();
+  await expect.poll(() => esperas.length).toBe(2);
+  const nueva = marco.locator(':is(.mz-podio,.mz-tabla) .t-face[data-personaje=unicorn]');
+  esperas[1]();
+  await expect(nueva).toHaveCount(1);
+  esperas[0]();
+  await page.waitForTimeout(600);
+  await expect(nueva).toHaveCount(1);
 });
