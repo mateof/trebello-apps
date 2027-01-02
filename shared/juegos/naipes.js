@@ -283,7 +283,7 @@ const Naipes = (() => {
   }
 
   const CSS = `
-.naipe{position:relative;display:inline-block;width:var(--naipe,72px);aspect-ratio:200/308;padding:0;min-height:0;border:0;border-radius:7.5%/4.9%;background:none;box-shadow:0 1px 1px rgb(20 10 0/.28),0 5px 10px -4px rgb(20 10 0/.45);transition:translate .22s cubic-bezier(.2,1.4,.4,1),filter .2s,box-shadow .2s;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;flex:none}
+.naipe{position:relative;display:inline-block;width:var(--naipe,72px);aspect-ratio:200/308;padding:0;min-height:0;border:0;border-radius:7.5%/4.9%;background:none;box-shadow:0 1px 1px rgb(20 10 0/.28),0 5px 10px -4px rgb(20 10 0/.45);transition:translate .22s cubic-bezier(.2,1.4,.4,1),filter .2s;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;flex:none}
 .naipe img{display:block;width:100%;height:100%;pointer-events:none;border-radius:inherit}
 .naipe.fx-alto,.naipe.fx-cogida{box-shadow:0 2px 2px rgb(20 10 0/.2),0 24px 30px -10px rgb(20 10 0/.6)}
 button.naipe:hover{background:none}
@@ -294,7 +294,9 @@ button.naipe:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:
 .naipes-mano .naipe-legal{margin-top:calc(var(--naipe,84px)*.1)}
 .naipes-mano .naipe-vetado{filter:brightness(.68) saturate(.7);margin-top:calc(var(--naipe,84px)*.2)}
 .naipes-mano .naipe:not(.naipe-legal):not(.naipe-vetado){margin-top:calc(var(--naipe,84px)*.16)}
-.naipes-mano .naipe-alzado{translate:0 calc(var(--naipe,84px)*-.26);box-shadow:0 0 0 3px #ffd668,0 18px 24px -8px rgb(20 10 0/.6)}
+.naipes-mano .naipe-alzado{translate:0 calc(var(--naipe,84px)*-.26);box-shadow:none}
+.naipes-mano .naipe-alzado::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:0 0 0 3px #ffd668,0 18px 24px -8px rgb(20 10 0/.6);animation:naipe-aro .2s}
+@keyframes naipe-aro{from{opacity:0}}
 @media (hover:hover){.naipes-mano .naipe-legal:not(.naipe-alzado):hover{translate:0 calc(var(--naipe,84px)*-.12)}}
 .naipes-mazo{position:relative;width:var(--naipe,72px);aspect-ratio:200/308}
 .naipes-mazo .naipe{position:absolute}
