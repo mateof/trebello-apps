@@ -47,7 +47,7 @@
 .im-reo{display:flex;flex-direction:column;align-items:center;gap:5px;font:800 1rem/1.1 var(--display);max-width:130px;overflow-wrap:anywhere}
 .im-reo>div{position:relative}
 .im-reo .gr-cara{width:62px;height:62px;font-size:1.3rem;box-shadow:0 0 0 3px #fff8e8,0 8px 14px rgb(0 0 0/.5)}
-.im-reo svg{position:absolute;left:50%;top:7px;width:58px;translate:-50% 0}
+.im-reo svg:not(.t-face){position:absolute;left:50%;top:7px;width:58px;translate:-50% 0}
 .im-palabras{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .im-palabras span{padding:5px 13px 7px;border-radius:13px;background:#fffaf0;color:#241a2e;font:800 1.12rem/1.1 var(--display)}
 .im-palabras span[data-otra]{background:#3b1c4e;color:#fff8e8}
@@ -72,7 +72,7 @@
 .im-fin{gap:5px}.im-fin h3{font-size:1.15rem}
 .im-fin .im-reo{flex-direction:row;text-align:left}
 .im-quien{flex-flow:row wrap;justify-content:center}
-.im-reo .gr-cara{width:46px;height:46px}.im-reo svg{width:44px;top:4px}
+.im-reo .gr-cara{width:46px;height:46px}.im-reo svg:not(.t-face){width:44px;top:4px}
 }
 @container (min-height:560px){.im-lista li,.im-dichas b{font-size:.98rem}.im-lista{grid-auto-rows:minmax(0,52px)}.im .im-voto{font-size:1.02rem}}
 `;

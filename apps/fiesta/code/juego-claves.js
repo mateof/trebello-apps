@@ -25,9 +25,9 @@
 .cl .cl-carta{position:relative;min-height:0;min-width:0;padding:2px 1px;border:0;border-radius:11px;background:linear-gradient(180deg,#fffaf0,#efe2c6);color:#1c2433;box-shadow:0 2.5px 0 #b39a6c,0 5px 8px -3px rgb(0 0 0/.5);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:750 var(--f)/1.05 var(--t-font);overflow:visible;container-type:inline-size}
 .cl .cl-carta:disabled{opacity:1;cursor:default}
 .cl .cl-carta>span{max-width:100%;white-space:nowrap;font-size:min(15cqh,calc(150cqw/var(--largo)),1.12rem)}
-.cl-carta svg{width:22px;height:22px;flex:none}
+.cl-carta>svg{width:22px;height:22px;flex:none}
 .cl .cl-carta[data-sabe]{background:var(--e);color:#fff;box-shadow:0 2.5px 0 color-mix(in oklab,var(--e) 58%,#000),inset 0 0 0 2px rgb(255 255 255/.5)}
-.cl .cl-carta[data-sabe] svg{position:absolute;right:1px;top:1px;width:17px;height:17px}
+.cl .cl-carta[data-sabe]>svg{position:absolute;right:1px;top:1px;width:17px;height:17px}
 .cl .cl-carta[data-abierta]{background:repeating-linear-gradient(135deg,rgb(255 255 255/.13) 0 5px,transparent 5px 12px),var(--e);color:#fff;box-shadow:inset 0 3px 6px rgb(0 0 0/.4)}
 .cl .cl-carta[data-abierta]>span{font-size:min(11cqh,calc(120cqw/var(--largo)),.8rem);opacity:.92}
 .cl .cl-carta[data-abierta][data-guia]{opacity:.55}

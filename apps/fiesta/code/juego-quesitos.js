@@ -71,7 +71,7 @@ var QuesitosDibujos = (() => {
 .qs .qs-categoria:disabled:not([aria-pressed=true]){background:color-mix(in oklab,var(--c) 32%,#211a33);color:#fff;box-shadow:inset 0 0 0 1px rgb(255 255 255/.22)}
 .qs .qs-categoria:focus-visible{outline:3px solid #fff;outline-offset:4px}
 .qs .qs-categoria[aria-pressed=true]{box-shadow:0 0 0 4px #fff,0 0 0 7px ${TINTA}}
-.qs-categoria svg{width:24px;height:24px}
+.qs-categoria>svg{width:24px;height:24px}
 .qs-categoria .tv-quienes{position:absolute;inset:-7px 2px auto auto}
 @container (max-width:479px){.qs-capa .tv-tema{width:min-content}.qs-capa .qs-responde{display:none}.qs-capa:not([data-panel]) .qs-nombre{display:block}}
 @container (max-width:719px){.qs-capa[data-resuelta] .tv-pregunta{font-size:min(var(--tv-letra),1.05rem)}}
@@ -91,7 +91,7 @@ var QuesitosDibujos = (() => {
 .qs-cuento{display:block;font-size:.84rem}
 }
 @container (min-aspect-ratio:6/5) and (min-width:700px){.qs-cuento{font-size:1.15rem}.qs-bandeja{gap:24px}}
-@container (min-width:720px) and (min-height:380px){.qs-capa .tv-juego{max-width:860px}.qs-capa[data-panel] .tv-juego{max-width:640px}.qs .qs-categoria{min-height:76px;font-size:16px}.qs-categoria svg{width:32px;height:32px}}
+@container (min-width:720px) and (min-height:380px){.qs-capa .tv-juego{max-width:860px}.qs-capa[data-panel] .tv-juego{max-width:640px}.qs .qs-categoria{min-height:76px;font-size:16px}.qs-categoria>svg{width:32px;height:32px}}
 @media (prefers-reduced-motion:no-preference){
 @keyframes qs-late{50%{scale:1.14}}
 .qs-destino{animation:qs-late 1.1s ease-in-out infinite}
