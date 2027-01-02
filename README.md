@@ -160,7 +160,7 @@ La CI comprueba cada PR, exige subir la versión de cada app que cambie, constru
 
 Cada app tiene su versión `X.Y.Z` en `app.json`. Cambiar solo `tests/` o `screenshots/` no la sube: el paquete sale igual, y cada captura se publica con parte de su huella en el nombre. Sube la de corrección si arreglas algo, la intermedia si añades campos o vistas y la mayor si cambias algo que obligue a revisar los datos. Escribe qué cambia en `changes` de cada idioma: Trebello lo enseña antes de actualizar.
 
-Si el mismo cambio llega a varias apps, escríbelo una sola vez en `shared/<carpeta>/{es,gl,en}.json`, también en `changes`, y pídelo en el `app.json` de cada una con `"changes": "shared:<carpeta>"`. La nota común va delante de la propia, que pasa a ser opcional, y entre las dos no pueden pasar de 2000 caracteres. Las apps de juegos usan `shared:juegos/novedades`. Una versión sin nada común no lleva ese campo.
+Si el mismo cambio llega a varias apps, escríbelo una sola vez en `shared/<carpeta>/{es,gl,en}.json`, también en `changes`, y pídelo en el `app.json` de cada una con `"changes": "shared:<carpeta>"`. La nota común va delante de la propia, que pasa a ser opcional, y entre las dos no pueden pasar de 2000 caracteres. La de las apps de juegos es `shared:juegos/novedades`. Una versión sin nada común no lleva ese campo.
 
 ## Tu propio catálogo
 
