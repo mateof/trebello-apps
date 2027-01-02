@@ -65,6 +65,50 @@ const Mesa = (() => {
   const seSienta = (foto) => foto.me !== null && foto.me !== undefined;
   const cuentaPara = (foto) => foto.counts !== false && !foto.seats.some((dato) => dato?.guest || esMaquina(dato));
 
+  const conPersonajes = () => Boolean(trebello.sdk?.has?.('rooms.avatars'));
+
+  function retrato(dato, { tam = 44, plain = tam <= 25 } = {}) {
+    if (pintaMaquina(dato)) return Maquinas.cara(dato);
+    if (dato?.avatar && conPersonajes()) return trebello.rooms.avatar(dato.avatar, { size: tam, plain });
+    return document.createTextNode(dato ? dato.initials || iniciales(dato.name) : '');
+  }
+
+  function galeria() {
+    const colgados = new Map();
+    return (sitio, dato, medidas) => {
+      const clave = [dato?.bot ? 'maquina' : '', dato?.avatar, dato?.initials, dato?.name].join('|');
+      if (colgados.get(sitio)?.clave !== clave) colgados.set(sitio, { clave, nodo: retrato(dato, medidas) });
+      return colgados.get(sitio).nodo;
+    };
+  }
+
+  const colgar = (hueco, nodo) => nodo.parentNode === hueco || hueco.replaceChildren(nodo);
+
+  async function elegirPersonaje() {
+    try {
+      const avatar = await trebello.rooms.chooseAvatar();
+      if (!avatar) return;
+      permiso = { ...permiso, avatar };
+      pantalla?.alElegirPersonaje?.();
+    } catch (error) {
+      if (error?.code !== 'busy') fallo(error);
+    }
+  }
+
+  function botonPersonaje(clase) {
+    if (!conPersonajes()) return null;
+    const hueco = el('span', { class: 'mz-mi-cara', 'aria-hidden': 'true' });
+    const cuelga = galeria();
+    return {
+      nodo: el('button', { type: 'button', class: `mz-boton mz-personaje ${clase}`, 'aria-label': texto('m.personaje'), title: texto('m.personaje'), onclick: () => void elegirPersonaje() }, hueco, el('span', {}, texto('m.personaje'))),
+      pintar(avatar = permiso.avatar, color = '#ffd668') {
+        hueco.style.setProperty('--a', color);
+        if (avatar) colgar(hueco, cuelga('yo', { avatar }, { tam: 32, plain: false }));
+        else if (!hueco.firstChild) hueco.append(icono('persona', { tam: 18 }));
+      },
+    };
+  }
+
   const portada = (id) => el('img', { src: fuente(id), alt: '', loading: 'lazy', draggable: 'false' });
   const conColor = (id) => ({ '--j': colorDe(id) });
 
@@ -248,11 +292,11 @@ const Mesa = (() => {
     return boton;
   }
 
-  function puestosDe(resumen) {
-    return el('span', { class: 'mz-puestos', 'aria-hidden': 'true' }, resumen.seats.map((asiento, i) => el('i', { class: asiento ? '' : 'mz-hueco', style: { '--a': COLORES[i % COLORES.length] } }, !asiento ? '' : pintaMaquina(asiento) ? Maquinas.cara(asiento) : asiento.initials || iniciales(asiento.name))));
+  function puestosDe(resumen, retratar) {
+    return el('span', { class: 'mz-puestos', 'aria-hidden': 'true' }, resumen.seats.map((asiento, i) => el('i', { class: asiento ? '' : 'mz-hueco', style: { '--a': COLORES[i % COLORES.length] } }, asiento ? retratar(`${resumen.id}|${i}`, asiento, { tam: 25 }) : '')));
   }
 
-  function fichaSala(resumen, { aMedias = false } = {}) {
+  function fichaSala(resumen, { aMedias = false, retratar = galeria() } = {}) {
     const juego = juegoDe(resumen.game);
     const nombres = resumen.seats.filter(Boolean).map(nombreCon).join(', ');
     const libres = resumen.seats.filter((asiento) => !asiento).length;
@@ -268,7 +312,7 @@ const Mesa = (() => {
       { class: `mz-ficha ${aMedias ? 'mz-sigue' : ''}`, style: conColor(resumen.game) },
       portada(resumen.game),
       el('strong', {}, juego.name),
-      el('span', { class: 'mz-ficha-gente' }, puestosDe(resumen), el('span', {}, situacion), el('span', { class: 'mz-voz' }, nombres)),
+      el('span', { class: 'mz-ficha-gente' }, puestosDe(resumen, retratar), el('span', {}, situacion), el('span', { class: 'mz-voz' }, nombres)),
       el('button', { type: 'button', class: `mz-boton ${accion.suave ? '' : 'mz-primario'}`, 'aria-label': `${accion.etiqueta}: ${juego.name}, ${nombres}`, disabled: !resumen.mine && (accion.suave ? resumen.canWatch === false : !permiso.play), onclick: () => { void entrarPlena(); void entrar(accion.hacer); } }, accion.etiqueta),
     );
   }
@@ -350,6 +394,10 @@ const Mesa = (() => {
       ? el('button', { type: 'button', class: 'mz-boton mz-cristal mz-yo-chip', 'aria-label': texto('m.nombre.cambiar'), onclick: async () => { const antes = nombreInvitado; nombreInvitado = ''; if (!(await pedirNombre())) nombreInvitado = antes; quien.querySelector('span').textContent = nombreInvitado || texto('m.invitado'); } }, icono('persona', { tam: 18 }), el('span', {}, nombreInvitado || texto('m.invitado')))
       : null;
 
+    const personaje = botonPersonaje('mz-cristal');
+    personaje?.pintar();
+    const retratar = galeria();
+
     const mesasAbiertas = () => vistas.mine.filter((resumen) => resumen.status !== 'finished');
     const cuantasMias = el('b', { 'aria-hidden': 'true' });
     let hojaMesas = null;
@@ -395,11 +443,11 @@ const Mesa = (() => {
       abiertas.replaceChildren(
         el('h2', { class: 'mz-titulillo' }, texto('m.abiertas')),
         libres.length
-          ? el('ul', { class: 'mz-lista' }, libres.map((resumen) => fichaSala(resumen)))
+          ? el('ul', { class: 'mz-lista' }, libres.map((resumen) => fichaSala(resumen, { retratar })))
           : el('div', { class: 'mz-nada' }, juegos[0] ? portada(juegos[Math.floor(juegos.length / 2)].id) : null, el('p', {}, texto('m.abiertas.nada'))),
       );
       const curso = vistas.playing.filter((resumen) => !resumen.mine && resumen.canWatch !== false);
-      enJuego.replaceChildren(...(curso.length ? [el('h2', { class: 'mz-titulillo' }, texto('m.encurso')), el('ul', { class: 'mz-lista' }, curso.map((resumen) => fichaSala(resumen)))] : []));
+      enJuego.replaceChildren(...(curso.length ? [el('h2', { class: 'mz-titulillo' }, texto('m.encurso')), el('ul', { class: 'mz-lista' }, curso.map((resumen) => fichaSala(resumen, { retratar })))] : []));
       for (const [id, viva] of vivas) {
         const total = [...vistas.open, ...vistas.playing].filter((resumen) => resumen.game === id).length;
         viva.hidden = !total;
@@ -426,7 +474,7 @@ const Mesa = (() => {
         { class: 'mz-cartel', style: { '--j': ajustes.color ?? (ajustes.tema === 'baraja' ? '#1e6b57' : '#85502c') } },
         adorno,
         el('div', { class: 'mz-cartel-texto' }, el('h1', {}, ajustes.titulo || trebello.context.app?.name || ''), ajustes.lema ? el('p', {}, ajustes.lema) : null),
-        el('div', { class: 'mz-cartel-pie' }, el('div', { class: 'mz-codigo-entrada' }, codigo, el('button', { type: 'button', class: 'mz-boton mz-oro', onclick: irCodigo }, texto('m.entrar'))), quien, botonMesas, botonSonido('mz-redondo mz-cristal')),
+        el('div', { class: 'mz-cartel-pie' }, el('div', { class: 'mz-codigo-entrada' }, codigo, el('button', { type: 'button', class: 'mz-boton mz-oro', onclick: irCodigo }, texto('m.entrar'))), quien, personaje?.nodo, botonMesas, botonSonido('mz-redondo mz-cristal')),
       ),
       permiso.play ? null : el('p', { class: 'mz-aviso' }, icono('ojo', { tam: 16 }), texto('m.solomirar')),
       lista,
@@ -438,6 +486,10 @@ const Mesa = (() => {
       alMontar: () => mostrarTira(ESTADO_SALON.tira),
       quitar: () => paradas.forEach((parar) => parar?.()),
       vistas,
+      alElegirPersonaje() {
+        personaje.pintar();
+        if (paneles.clasificacion && !paneles.clasificacion.hidden) void pintarClasificacion(paneles.clasificacion);
+      },
     };
   }
 
@@ -781,12 +833,24 @@ const Mesa = (() => {
     for (const { key, count } of grupos) {
       const nombre = String(key.nombre ?? '?');
       const clave = String(key.persona ?? nombre);
-      const fila = gente.get(clave) ?? { nombre, ganadas: 0, jugadas: 0 };
+      const fila = gente.get(clave) ?? { persona: key.persona, nombre, ganadas: 0, jugadas: 0 };
       fila.jugadas += count;
       if (key.ganada === true || key.ganada === 'true' || key.ganada === 1) fila.ganadas += count;
       gente.set(clave, fila);
     }
     return [...gente.values()].sort((a, b) => b.ganadas - a.ganadas || a.jugadas - b.jugadas || a.nombre.localeCompare(b.nombre));
+  }
+
+  const TOPE_PERSONAJES = 50;
+
+  async function personajesDe(filas) {
+    const personas = filas.slice(0, TOPE_PERSONAJES).flatMap(({ persona }) => persona ?? []);
+    if (!conPersonajes() || !personas.length) return {};
+    try {
+      return await trebello.rooms.avatars(personas);
+    } catch {
+      return {};
+    }
   }
 
   let repaso = null;
@@ -811,6 +875,8 @@ const Mesa = (() => {
     } catch {
       falla = true;
     }
+    const personajes = await personajesDe(filas);
+    const caraDe = ({ persona, nombre }, color, tam) => el('span', { class: 'mz-cara', style: { '--r': `${tam}px`, '--a': COLORES[color % COLORES.length] }, 'aria-hidden': 'true' }, retrato({ name: nombre, avatar: personajes[persona] }, { tam }));
     if ((panel.dataset.filtro ?? '') !== filtro) return;
     const partidas = new Map();
     for (const { data } of ultimas) {
@@ -829,9 +895,9 @@ const Mesa = (() => {
       ...(espera ? [el('p', { class: 'mz-porcontar', role: 'status' }, icono('reloj', { tam: 17 }), texto('m.clasificacion.espera'))] : []),
       ...(filas.length
         ? [
-            el('ol', { class: 'mz-podio' }, filas.slice(0, 3).map((fila, i) => el('li', {}, el('span', { class: 'mz-cara', style: { '--r': i ? '46px' : '58px', '--a': COLORES[i] }, 'aria-hidden': 'true' }, iniciales(fila.nombre)), el('strong', {}, fila.nombre), el('div', { class: 'mz-peldano' }, el('b', {}, String(i + 1)), el('span', {}, cuantos('m.victorias', fila.ganadas)), el('br'), el('small', {}, cuantos('m.partidas', fila.jugadas)))))),
+            el('ol', { class: 'mz-podio' }, filas.slice(0, 3).map((fila, i) => el('li', {}, caraDe(fila, i, i ? 46 : 58), el('strong', {}, fila.nombre), el('div', { class: 'mz-peldano' }, el('b', {}, String(i + 1)), el('span', {}, cuantos('m.victorias', fila.ganadas)), el('br'), el('small', {}, cuantos('m.partidas', fila.jugadas)))))),
             filas.length > 3
-              ? el('table', { class: 'mz-tabla' }, el('thead', {}, el('tr', {}, ['#', texto('m.persona'), texto('m.ganadas'), texto('m.jugadas'), '%'].map((titulo) => el('th', { scope: 'col' }, titulo)))), el('tbody', {}, filas.slice(3).map((fila, i) => el('tr', {}, el('td', {}, String(i + 4)), el('td', {}, fila.nombre), el('td', {}, String(fila.ganadas)), el('td', {}, String(fila.jugadas)), el('td', {}, `${Math.round((fila.ganadas / fila.jugadas) * 100)}`)))))
+              ? el('table', { class: 'mz-tabla' }, el('thead', {}, el('tr', {}, ['#', texto('m.persona'), texto('m.ganadas'), texto('m.jugadas'), '%'].map((titulo) => el('th', { scope: 'col' }, titulo)))), el('tbody', {}, filas.slice(3).map((fila, i) => el('tr', {}, el('td', {}, String(i + 4)), el('td', {}, conPersonajes() ? caraDe(fila, i + 3, 26) : null, fila.nombre), el('td', {}, String(fila.ganadas)), el('td', {}, String(fila.jugadas)), el('td', {}, `${Math.round((fila.ganadas / fila.jugadas) * 100)}`)))))
               : null,
           ].filter(Boolean)
         : falla ? [avisoFalla(panel)] : espera ? [] : [el('div', { class: 'mz-nada' }, icono('trofeo', { tam: 54, grosor: 1.5 }), el('p', {}, texto('m.clasificacion.nada')))]),
@@ -1008,6 +1074,7 @@ const Mesa = (() => {
   function verMirones() {
     const lista = el('ul', { class: 'mz-mirones' });
     const nadie = el('p', { class: 'mz-mirones-nadie', tabindex: '-1' }, texto('m.miran.nadie'));
+    const retratar = galeria();
     const pintar = (foto) => {
       const gente = foto.watchers ?? [];
       const enfocado = lista.contains(document.activeElement);
@@ -1016,7 +1083,7 @@ const Mesa = (() => {
           el(
             'li',
             { class: mira.connected ? '' : 'mz-ausente' },
-            el('span', { class: 'mz-cara', style: { '--a': COLORES[(i + 3) % COLORES.length] }, 'aria-hidden': 'true' }, mira.initials || iniciales(mira.name)),
+            el('span', { class: 'mz-cara', style: { '--a': COLORES[(i + 3) % COLORES.length] }, 'aria-hidden': 'true' }, retratar(mira.id, mira)),
             el('span', { class: 'mz-mirones-nombre' }, el('strong', {}, mira.name), el('small', {}, [mira.guest ? texto('m.invitado') : '', mira.connected ? '' : texto('m.sinconexion')].filter(Boolean).join(', '))),
             el('button', { type: 'button', class: 'mz-boton', 'aria-label': texto('m.miran.echar.a', { nombre: mira.name }), onclick: () => void echar(mira) }, texto('m.miran.echar')),
           ),
@@ -1036,7 +1103,7 @@ const Mesa = (() => {
     atenderHoja(abierta, (foto) => (foto.watchers ? pintar(foto) : abierta.cerrar(null)));
   }
 
-  function asiento(i, dato, { yo, bando, bandoMio, enGrupo, anfitrion } = {}) {
+  function asiento(i, dato, { yo, bando, bandoMio, enGrupo, anfitrion, retratar }) {
     const radio = 46;
     const largo = 2 * Math.PI * radio;
     const tiempo = svg('circle', { class: 'mz-aro-tiempo', cx: 50, cy: 50, r: radio, 'stroke-dasharray': largo.toFixed(1), 'stroke-dashoffset': 0 });
@@ -1056,13 +1123,10 @@ const Mesa = (() => {
       const nombre = nuevo?.name ?? texto('m.libre');
       const maquina = pintaMaquina(nuevo);
       nodo.classList.toggle('mz-maquina', maquina);
+      colgar(letras, retratar(`silla|${i}`, nuevo));
       if (maquina) {
-        letras.replaceChildren(Maquinas.cara(nuevo));
         chapa.replaceChildren(el('span', {}, nombre), Maquinas.barras(nuevo.bot.level));
-      } else {
-        letras.textContent = nuevo ? nuevo.initials || iniciales(nombre) : '';
-        chapa.textContent = i === yo ? texto('m.tu') : nombre;
-      }
+      } else chapa.textContent = i === yo ? texto('m.tu') : nombre;
       chapa.title = nombre;
       const perdido = Boolean(nuevo) && !nuevo.connected && !nuevo.left;
       nodo.classList.toggle('mz-ausente', perdido || Boolean(nuevo?.left));
@@ -1168,7 +1232,7 @@ const Mesa = (() => {
     return {
       panel,
       boton,
-      recibir({ seat, name, kind, text }) {
+      recibir({ seat, name, kind, text, avatar }) {
         const propio = seat !== null && seat === dameYo();
         if (kind === 'reaction') {
           avatares.get(seat)?.reaccion(text);
@@ -1178,7 +1242,7 @@ const Mesa = (() => {
         }
         nota.remove();
         const abajo = lista.scrollHeight - lista.scrollTop - lista.clientHeight < 60;
-        lista.append(el('li', { class: propio ? 'mz-mio' : '', style: { '--a': COLORES[(seat ?? 7) % COLORES.length] } }, propio ? null : el('strong', {}, name), text));
+        lista.append(el('li', { class: propio ? 'mz-mio' : '', style: { '--a': COLORES[(seat ?? 7) % COLORES.length] } }, propio ? null : el('strong', {}, avatar && conPersonajes() ? retrato({ avatar }, { tam: 24 }) : null, name), text));
         while (lista.childElementCount > 120) lista.firstElementChild.remove();
         if (abajo || propio) lista.scrollTop = lista.scrollHeight;
         if (propio) return;
@@ -1236,7 +1300,7 @@ const Mesa = (() => {
         foto.watchers?.length ? linea('ojo', cuantos('m.miran', foto.watchers.length), verMirones) : null,
         linea(Sonido.callado() ? 'sonido' : 'silencio', texto(Sonido.callado() ? 'm.sonido.poner' : 'm.sonido.quitar'), () => pantalla?.sonido?.click()),
         !plena && trebello.sdk?.has?.('ui.overlay') ? el('button', { type: 'button', onclick: () => { void entrarPlena(); abierta.cerrar(null); } }, icono('ampliar'), texto('m.pantalla')) : null,
-        ...(foto.status === 'playing' && foto.me !== null ? (pantalla?.menu?.() ?? []) : []).map((extra) => linea(extra.icono, extra.etiqueta, extra.alPulsar)),
+        ...(foto.status === 'lobby' || (foto.status === 'playing' && foto.me !== null) ? (pantalla?.menu?.() ?? []) : []).map((extra) => linea(extra.icono, extra.etiqueta, extra.alPulsar)),
         foto.status === 'playing' && aSolas(foto) && !conTiempo(foto) ? linea('reloj', texto('m.maq.luego'), dejarParaLuego) : null,
         linea('salir', texto(foto.status === 'playing' && foto.me !== null ? 'm.abandonar.si' : 'm.salir'), () => void abandonar(dame()), 'mz-rojo'),
       ),
@@ -1305,7 +1369,9 @@ const Mesa = (() => {
     const conversacion = charla(avatares, () => foto.me);
     const gestos = reaccionar();
     const mando = el('div', { class: 'mz-mando' });
-    const nodo = el('div', { class: 'mz-escenario', data: { juego: foto.game } }, barraSala.nodo, ronda, mando, conversacion.panel, aviso);
+    const personaje = botonPersonaje('mz-personaje-sala');
+    const retratar = galeria();
+    const nodo = el('div', { class: 'mz-escenario', data: { juego: foto.game } }, barraSala.nodo, personaje?.nodo, ronda, mando, conversacion.panel, aviso);
     let ayuda = null;
     const ponerAyuda = (nueva) => {
       const otra = Guia.invitacion({
@@ -1448,7 +1514,7 @@ const Mesa = (() => {
         const angulo = Math.PI / 2 + vuelta * Math.PI * 2 * (ajustes.antihorario ? -1 : 1);
         const x = Math.cos(angulo).toFixed(3);
         const y = Math.sin(angulo).toFixed(3);
-        const puesto = asiento(i, dato, { yo: foto.me, anfitrion: Boolean(dato) && foto.host === i, ...bandosDe(foto, i) });
+        const puesto = asiento(i, dato, { yo: foto.me, anfitrion: Boolean(dato) && foto.host === i, retratar, ...bandosDe(foto, i) });
         avatares.set(i, puesto);
         const cede = esMaquina(dato) && !soy() && permiso.play && foto.seats.every(Boolean);
         const quieta = (!dato || cede) && permiso.play && !(soy() && foto.seats[foto.me]?.ready);
@@ -1559,6 +1625,7 @@ const Mesa = (() => {
       const foco = document.activeElement?.closest?.('.mz-mando .mz-boton') ? [...mando.querySelectorAll('.mz-boton')].indexOf(document.activeElement.closest('.mz-boton')) : -1;
       pintarRonda();
       pintarMando();
+      personaje?.pintar(foto.seats[foto.me]?.avatar ?? permiso.avatar, COLORES[foto.me ?? 3]);
       if (foco >= 0) mando.querySelectorAll('.mz-boton')[foco]?.focus({ preventScroll: true });
     };
     pintar();
@@ -1576,6 +1643,8 @@ const Mesa = (() => {
       },
       alMensaje: conversacion.recibir,
       alConectar: ponerCorte,
+      menu: () => complementoDe(foto.game).menuEspera?.(),
+      alElegirPersonaje: pintar,
       alCambiarPlena: barraSala.verAmpliar,
       quitar: gestos.quitar,
     };
@@ -1618,8 +1687,9 @@ const Mesa = (() => {
     const avatares = new Map();
     const lados = { izquierda: el('div', { class: 'mz-lado', data: { lado: 'izquierda' } }), arriba: el('div', { class: 'mz-lado', data: { lado: 'arriba' } }), derecha: el('div', { class: 'mz-lado', data: { lado: 'derecha' } }) };
     const antihorario = complemento.antihorario ?? ajustes.antihorario;
+    const retratar = galeria();
     const crear = (i) => {
-      const nuevo = asiento(i, foto.seats[i], { yo, ...bandosDe(foto, i) });
+      const nuevo = asiento(i, foto.seats[i], { yo, retratar, ...bandosDe(foto, i) });
       avatares.set(i, nuevo);
       return nuevo.nodo;
     };
@@ -1635,6 +1705,7 @@ const Mesa = (() => {
     const pie = el('footer', { class: 'mz-pie' }, crear(yo ?? 0), el('div', { class: 'mz-pie-centro' }, yo === null ? el('span', { class: 'mz-aviso' }, icono('ojo', { tam: 15 }), texto('m.mirando')) : acciones), el('div', { class: 'mz-herramientas' }, yo === null ? null : gestos.nodo, conversacion.boton));
     const nodo = el('div', { class: 'mz-escenario', data: { juego: foto.game } }, barraSala.nodo, el('div', { class: 'mz-rivales' }, Object.values(lados)), tapete, pie, conversacion.panel, aviso);
     let eraTurno = false;
+    let turnoDicho = null;
     let finalMostrado = null;
     let plazo = null;
     let total = 0;
@@ -1657,6 +1728,7 @@ const Mesa = (() => {
       relativo: (i) => Nucleo.puestoRelativo(i, yo, asientos),
       lugar: (i) => (i === (yo ?? 0) ? 'abajo' : Object.entries(lados).find(([, lado]) => lado.contains(avatares.get(i)?.nodo))?.[0]),
       avatar: (i) => avatares.get(i)?.cara ?? null,
+      cara: (i, { sitio, ...medidas } = {}) => (sitio ? retratar(`${sitio}|${i}`, foto.seats[i], medidas) : retrato(foto.seats[i], medidas)),
       marcas: (i, datos) => avatares.get(i)?.marcas(datos),
       globo: (i, mensaje, ms) => avatares.get(i)?.globo(mensaje, ms),
       async actuar(accion) {
@@ -1760,7 +1832,7 @@ const Mesa = (() => {
       trebello.ui.toast(texto('m.error.pintar'), 'danger');
     }
 
-    function pintarMarco() {
+    function pintarMarco(eventos) {
       const jugando = foto.status === 'playing';
       for (const [i, avatar] of avatares) avatar.pintar(foto.seats[i], { turno: jugando && foto.turn.includes(i) });
       if (foto.deadline !== plazo) {
@@ -1777,11 +1849,13 @@ const Mesa = (() => {
       const nombres = foto.turn.map((i) => foto.seats[i]?.name).filter(Boolean);
       barraSala.estado.textContent = propio || (!jugando ? texto('m.acabada') : toca ? texto('m.tetoca') : nombres.length === 1 ? texto('m.turno', { nombre: nombres[0] }) : texto('m.turno.varios'));
       barraSala.estado.classList.toggle('mz-me-toca', toca);
+      const seDice = !toca && nombres.length === 1 && jugando && !esMaquina(foto.seats[foto.turn[0]]) && !complemento.callaTurnos?.(foto);
       if (toca && !eraTurno) {
         Sonido.tocar('turno');
         anunciar(texto('m.tetoca'), true);
         if (asientos > 2 || foto.turnSeconds) void Efectos.onda(avatares.get(yo).cara, { color: '#ffd668', tam: 130 });
-      } else if (!toca && nombres.length === 1 && jugando && !esMaquina(foto.seats[foto.turn[0]])) anunciar(texto('m.turno', { nombre: nombres[0] }));
+      } else if (seDice && (eventos.length || turnoDicho !== foto.turn[0])) anunciar(texto('m.turno', { nombre: nombres[0] }));
+      turnoDicho = seDice ? foto.turn[0] : null;
       vigilarMaquina(jugando && !propio ? foto.turn : []);
       eraTurno = toca;
       raiz.dataset.asientos = String(asientos);
@@ -1829,7 +1903,7 @@ const Mesa = (() => {
         if (finalMostrado && foto.status === 'playing') quitarFinal();
         const pintura = instancia?.pintar?.(nueva, eventos, { salto, entrada: !pintada && nueva.status === 'playing' && Boolean(nueva.startedAt) && api.ahora() - nueva.startedAt < 8000 });
         pintada = true;
-        pintarMarco();
+        pintarMarco(eventos);
         await pintura;
         if (activo && foto.status === 'finished' && !finalMostrado) await mostrarFinal();
         else if (finalMostrado) pintarRevancha();
@@ -1926,7 +2000,7 @@ const Mesa = (() => {
       const lista = el('ol', { class: 'mz-marcador' }, orden.map(({ dato, i, puntos, gana }) => {
         const cifra = el('b', {}, puntos === null ? '' : '0');
         if (puntos !== null) cifras.push([cifra, puntos]);
-        return el('li', { class: gana ? 'mz-campeon' : '' }, el('span', { class: 'mz-cara', style: { '--a': COLORES[i % COLORES.length] }, 'aria-hidden': 'true' }, pintaMaquina(dato) ? Maquinas.cara(dato) : dato.initials || iniciales(dato.name)), quienEs(dato, i), puntos === null && gana ? icono('corona', { etiqueta: texto('m.ganadora') }) : cifra);
+        return el('li', { class: gana ? 'mz-campeon' : '' }, el('span', { class: 'mz-cara', style: { '--a': COLORES[i % COLORES.length] }, 'aria-hidden': 'true' }, retrato(dato)), quienEs(dato, i), puntos === null && gana ? icono('corona', { etiqueta: texto('m.ganadora') }) : cifra);
       }));
       const avisoRevancha = el('p', { class: 'mz-final-motivo', role: 'status' });
       const boton = yo === null ? null : el('button', { type: 'button', class: 'mz-boton mz-oro mz-grande', onclick: () => sala.rematch().catch(fallo) }, icono('repetir'), document.createTextNode(texto('m.revancha')));

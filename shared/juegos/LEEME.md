@@ -63,7 +63,8 @@ Todo es opcional menos `montar`. El `id` es el del juego en `definition.json`: s
 - `motivos` traduce `result.reason`. Cada valor es un texto o una función `(foto) => texto`, para cuando depende de las opciones (a un juego, al mejor de 3). `errores` traduce el motivo de una jugada ilegal.
 - `estado` cambia la frase de la barra; si devuelve vacío, sale «Te toca» o «Turno de…».
 - `reloj(opciones)` dice si el juego lleva su propio reloj, como el ajedrez. Con reloj o con tiempo por turno, el menú no ofrece «Dejarla para luego».
-- `menu(api)` devuelve entradas `{ icono, etiqueta, alPulsar }` para el menú de la mesa mientras se juega.
+- `menu(api)` devuelve entradas `{ icono, etiqueta, alPulsar }` para el menú de la mesa mientras se juega. `menuEspera()` hace lo mismo en la espera, sin `api` porque la partida no está montada: abre su hoja con `Nucleo.hoja`.
+- `callaTurnos(foto)` devuelve verdadero si el lector de pantalla no debe oír «Turno de…» con esa foto. Sirve para un juego que resume él mismo los turnos, como Una desde 7 personas. «Te toca» se dice siempre.
 - Una opción de tipo `eleccion` puede llevar `contraMaquina`, otros `valores` con el mismo significado para jugar a solas de dos. Así «Puesto 1» y «Puesto 2» pasan a ser «Tú» y «La máquina».
 - `azar: true` es para un juego de pura suerte con un solo nivel, como la oca: donde irían los niveles, dice que todo es suerte.
 - `menosEsMejor`, `antihorario` y `sinRotulo` ajustan el marcador, el sentido y el nombre grabado en la mesa.
@@ -86,6 +87,7 @@ Todo es opcional menos `montar`. El `id` es el del juego en `definition.json`: s
 | `nombre(i)`, `color(i)`, `relativo(i)`, `lugar(i)` | nombre, color, puesto desde ti y lado (`abajo`, `izquierda`, `arriba`, `derecha`) |
 | `bando(i)`, `esPareja(i)` | equipo de un asiento y si va contigo |
 | `avatar(i)` | nodo de su cara: origen o destino de vuelos |
+| `cara(i, { tam, plain, sitio })` | dibujo nuevo de quien ocupa el asiento, para tus chapas y fichas: su personaje, un robot o un texto con sus iniciales |
 | `marcas(i, { cartas, puntos, texto, nodo })` | fichas pequeñas bajo el nombre |
 | `globo(i, mensaje, ms)`, `cinta(mensaje, { ms })` | bocadillo («¡Envido!») y cartel en el centro |
 | `actuar(accion)` | manda la jugada; enseña el error y devuelve `false` si no vale |
@@ -108,6 +110,7 @@ Ningún complemento tiene que ocuparse de esto:
 - **El código cambia** cada vez que se echa a alguien. La mesa pinta y comparte siempre el de la última foto. Si enseñas el código, léelo de `api.foto.code` cada vez.
 - **Invitar.** La hoja enseña el código y pide a Trebello su diálogo con `trebello.rooms.invite(code)`. El enlace y el QR los pone Trebello: la app nunca los ve.
 - **Solo mirar.** Quien no puede jugar pero sí mirar entra a mirar con cualquier código o enlace.
+- **Personajes.** Con `trebello.sdk.has('rooms.avatars')` (Trebello 0.44.0), cada persona sale con su personaje en sillas, partida, listas, quien mira, chat, final y clasificación, y hay un botón «Tu personaje» en el salón y en la espera. En un Trebello anterior salen las iniciales y no hay botón, así que no hace falta pedir otro SDK. No leas `seats[i].avatar` ni `initials`: usa `api.cara`. El fondo y el aro salen de `--a`, el color que pongas en el hueco, y cambian con él. Con `sitio`, un nombre tuyo, la mesa guarda el dibujo y te da el mismo nodo mientras la persona no cambie; cada asiento puede salir una sola vez por `sitio`. Sin `sitio` da un nodo nuevo cada vez.
 - **Nombre del invitado.** Se guarda en `prefs`. Si no se puede guardar, se juega igual, y al recargar vuelve a su silla sin preguntar porque se busca entre sus mesas (`rooms.list({ scope: 'mine' })`).
 - **Clasificación.** Suma por persona en dos consultas, porque Trebello agrupa por 2 campos y da 200 grupos como mucho. Si la respuesta viene cortada, sigue desde la última persona. Si falla, lo dice y deja reintentar.
 - **Invitados.** Si hay alguno sentado, la espera avisa de que esa partida no cuenta para la clasificación. Un resultado puede tardar hasta un minuto, y mientras tanto la clasificación lo dice.
@@ -313,6 +316,8 @@ Los asientos sin panel los llevan jugadores automáticos, que solo existen aquí
 
 Las máquinas de Trebello también se simulan: `bots`, `pace` y `start` al crear, `bot` y `fill`, los límites de partidas, el nombre repetido y la revancha que solo espera a personas. Si el juego tiene módulo de rival y está la copia de la biblioteca (`tools/bots.mjs`), juega ese rival. Si no, la máquina hace una jugada legal al azar. Con `maquinas=1` todos los juegos ofrecen los cuatro niveles aunque no declaren rival; con `maquinas=easy,hard`, solo esos; con `maquinas=no`, la plataforma no conoce las máquinas.
 
-Se controla con la dirección: `app`, `vista`, `juego`, `asientos` (2 a 12), `paneles`, `fase` (`salon`, `espera`, `partida`), `tema` (`claro`, `oscuro`), `idioma`, `tam` (`360x640`), `ritmo` (milisegundos por jugada automática), `semilla`, `opciones` (JSON), `tiempo`, `invitado` (`1`, todos menos la primera persona; `todos`, también ella), `maquinas`, `mirar` (`1` o la persona que solo puede mirar, como `p8`), `prefs=no` (guardar preferencias falla), `llena=1`, `vacio=1`, `plena=no`, `panel=1` (cabecera, barra de abajo y márgenes como en Trebello), `aislado=1` (el marco en otro origen, como en Trebello), `mirones` (0 a 4 personas mirando), `retraso` (milisegundos hasta que sale el resultado, 3000 si no lo dices), `fallo` (código con el que falla la primera orden, por ejemplo `rules_busy`) y `solo=1` (sin controles, para capturas).
+También se simulan los personajes: cada persona tiene uno, las máquinas no, y «Tu personaje» pasa al siguiente sin abrir un diálogo. En una prueba, `window.personajeElegido` dice cuál sale, o `null` si se cancela. Con `avatares=no`, la plataforma no los conoce; con `soloyo=1`, la clasificación solo da el tuyo. Sin `TREBELLO_DIR` todas las caras son el mismo dibujo sencillo; con él salen las de Trebello.
+
+Se controla con la dirección: `app`, `vista`, `juego`, `asientos` (2 a 12), `paneles`, `fase` (`salon`, `espera`, `partida`), `tema` (`claro`, `oscuro`), `idioma`, `tam` (`360x640`), `ritmo` (milisegundos por jugada automática), `semilla`, `opciones` (JSON), `tiempo`, `invitado` (`1`, todos menos la primera persona; `todos`, también ella), `maquinas`, `avatares`, `soloyo`, `mirar` (`1` o la persona que solo puede mirar, como `p8`), `prefs=no` (guardar preferencias falla), `llena=1`, `vacio=1`, `plena=no`, `panel=1` (cabecera, barra de abajo y márgenes como en Trebello), `aislado=1` (el marco en otro origen, como en Trebello), `mirones` (0 a 4 personas mirando), `retraso` (milisegundos hasta que sale el resultado, 3000 si no lo dices), `fallo` (código con el que falla la primera orden, por ejemplo `rules_busy`) y `solo=1` (sin controles, para capturas).
 
 `Banco`, en `tools/juegos-banco.mjs`, se usa también desde las pruebas: `tests/juegos.spec.mjs` tiene ejemplos con dedo, teclado y varios tamaños, y `tests/juegos-maquinas.spec.mjs`, los de jugar contra la máquina.
