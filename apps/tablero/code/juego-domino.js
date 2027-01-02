@@ -53,8 +53,8 @@
 }
 @container (min-aspect-ratio:1/1) and (min-width:760px){.dm-recuento{inset:8% 14%;padding:22px;gap:14px}.dm-cuento{font-size:1.02rem}.dm-restos .dm-ficha{width:22px;height:42px}}
 @media (prefers-reduced-motion:no-preference){
-.dm-hueco{animation:dm-late 1s ease-in-out infinite}
-@keyframes dm-late{50%{background:rgb(255 214 104/.5);border-color:#fff}}
+.dm-hueco:not(.fx-encima)::after{content:"";position:absolute;inset:-2.5px;z-index:-1;border:2.5px dashed #fff;border-radius:inherit;background:rgb(255 214 104/.342);opacity:0;animation:dm-late 1s ease-in-out infinite}
+@keyframes dm-late{50%{opacity:1}}
 }
 `);
 

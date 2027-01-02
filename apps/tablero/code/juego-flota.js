@@ -18,6 +18,9 @@
 .fl-mar[data-suyo]{--m1:#2a6fa8;--m2:#123a69;translate:104% 0}
 .fl-mar[data-visto]{translate:0 0}
 .fl-mar>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.fl-llamas,.fl-fuego i{position:absolute;inset:0;pointer-events:none}
+.fl-fuego{position:absolute;width:10%;height:10%}
+.fl-fuego svg{display:block;width:100%;height:100%;overflow:visible}
 .fl-casillas{position:absolute;inset:0;display:grid;grid-template:repeat(10,1fr)/repeat(10,1fr)}
 .fl-casilla.fl-casilla{min-height:0;min-width:0;padding:0;border:0;border-radius:4px;background:none;position:relative;cursor:default}
 .fl-casilla.fl-casilla:hover{background:none}
@@ -29,7 +32,8 @@
 .fl .fl-barco{position:absolute;padding:0;border:0;background:none;min-height:0;min-width:0;left:calc(var(--col)*var(--c));top:calc(var(--fila)*var(--c));width:calc(var(--an)*var(--c));height:calc(var(--al)*var(--c));cursor:grab;touch-action:none;transition:left .13s,top .13s;border-radius:9px;z-index:2}
 .fl .fl-barco:hover{background:none}
 .fl-barco::after{content:"";position:absolute;inset:-6px}
-.fl-barco svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 2px rgb(0 20 40/.5))}
+.fl-barco span{position:absolute;inset:0}
+.fl-barco svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 2px rgb(0 20 40/.5))}
 .fl-barco.fl-cogido{z-index:9;transition:none}
 .fl-barco.fl-cogido svg{scale:1.07;filter:drop-shadow(0 10px 7px rgb(0 20 40/.5))}
 .fl-barco[data-mal]{background:repeating-linear-gradient(45deg,rgb(210 30 30/.75) 0 5px,rgb(255 230 220/.7) 5px 9px);box-shadow:0 0 0 2px #d2251e}
@@ -53,16 +57,16 @@
 @container (min-aspect-ratio:1/1){.fl{grid-template:minmax(0,1fr)/auto minmax(110px,230px);justify-content:center;gap:15px;padding:8px 8px}.fl-pie{width:100%;grid-template-columns:minmax(0,1fr);justify-items:start;align-self:center}.fl-panel{width:100%}.fl-mando{display:flex}.fl-mando:empty{display:none}}
 @container (min-width:760px){.fl{grid-template-columns:auto 270px;gap:34px}.fl .fl-otro{--mini:190px}.fl-panel p{font-size:1.05rem}.fl-siluetas{--s:20px}}
 @media (prefers-reduced-motion:no-preference){
-@keyframes fl-olea{from{transform:translate(-7px,-1px)}to{transform:translate(7px,2px)}}
+@keyframes fl-olea{from{transform:translate(-1.75%,-.25%)}to{transform:translate(1.75%,.5%)}}
 @keyframes fl-brilla{0%,100%{opacity:.25}50%{opacity:.75}}
 @keyframes fl-arde{0%,100%{transform:scale(1,1)}50%{transform:scale(.86,1.13)}}
-@keyframes fl-gira{to{rotate:90deg}}
-@keyframes fl-mece{0%,100%{rotate:-1deg}50%{rotate:1deg}}
+@keyframes fl-gira{to{transform:rotate(90deg)}}
+@keyframes fl-mece{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}
 .fl-mar[data-visto] .fl-ola{animation:fl-olea 2.7s ease-in-out infinite alternate}
 .fl-mar[data-visto] .fl-ola+.fl-ola{animation-duration:3.9s;animation-direction:alternate-reverse}
-.fl-mar[data-visto] .fl-llama{animation:fl-arde .5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 90%}
-.fl-barco:not(.fl-cogido) svg{animation:fl-mece 3s ease-in-out infinite}
-.fl-mira svg{animation:fl-gira 2.4s linear infinite}
+.fl-mar[data-visto] .fl-fuego i:first-child{animation:fl-arde .5s ease-in-out infinite;transform-origin:50% 75.25%}
+.fl-barco:not(.fl-cogido) span{animation:fl-mece 3s ease-in-out infinite}
+.fl-mira{animation:fl-gira 2.4s linear infinite}
 }
 `);
 
@@ -84,19 +88,21 @@
 
   const puesto = ({ cell, dir }) => (dir === 'h' ? `translate(${(cell % N) * 40} ${Math.floor(cell / N) * 40})` : `translate(${(cell % N) * 40 + 40} ${Math.floor(cell / N) * 40}) rotate(90)`);
   const deCasillas = ({ size, cells }) => ({ size, cells, cell: cells[0], dir: cells.length > 1 && cells[1] - cells[0] === 1 ? 'h' : 'v' });
+  const ENTERO = 'position:absolute;inset:0;width:100%;height:100%;overflow:visible';
   const olas = () => {
     const una = (salto) => Array.from({ length: 26 }, (_nada, i) => `M${(i * 97 + salto) % 400} ${(i * 61 + salto * 2) % 400}q5-5 10 0t10 0`).join('');
-    return `<svg viewBox="0 0 400 400" aria-hidden="true"><path class="fl-ola" d="${una(11)}" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".28"/><path class="fl-ola" d="${una(53)}" fill="none" stroke="#04223f" stroke-width="2" stroke-linecap="round" opacity=".25"/><path d="${Array.from({ length: 9 }, (_nada, i) => `M${(i + 1) * 40} 0V400M0 ${(i + 1) * 40}H400`).join('')}" stroke="#eaf7ff" stroke-width="1.400" opacity=".42"/></svg>`;
+    return `<div style="${ENTERO};pointer-events:none" aria-hidden="true">${[`<path d="${una(11)}" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".28"/>`, `<path d="${una(53)}" fill="none" stroke="#04223f" stroke-width="2" stroke-linecap="round" opacity=".25"/>`].map((ola) => `<i class="fl-ola" style="${ENTERO}"><svg viewBox="0 0 400 400" style="${ENTERO}">${ola}</svg></i>`).join('')}<svg viewBox="0 0 400 400" style="${ENTERO}"><path d="${Array.from({ length: 9 }, (_nada, i) => `M${(i + 1) * 40} 0V400M0 ${(i + 1) * 40}H400`).join('')}" stroke="#eaf7ff" stroke-width="1.400" opacity=".42"/></svg></div>`;
   };
   const centro = (casilla) => [(casilla % N) * 40 + 20, Math.floor(casilla / N) * 40 + 20];
-  const LLAMA = '<path class="fl-llama" d="M0 13C-11 13-13 3-7-4C-6 0-4 0-3-2C-5-9 1-14 3-16C3-9 12-5 10 5C9 11 5 13 0 13Z" fill="#ff7a1f" stroke="#1d1a2b" stroke-width="2.400"/><path d="M0 11C-6 11-6 4-2 0C0 3 6 3 5 7C4 10 2 11 0 11Z" fill="#ffe27a"/>';
-  function marcar(tiros, ultimos) {
+  const LLAMA = ['<path d="M0 13C-11 13-13 3-7-4C-6 0-4 0-3-2C-5-9 1-14 3-16C3-9 12-5 10 5C9 11 5 13 0 13Z" fill="#ff7a1f" stroke="#1d1a2b" stroke-width="2.400"/>', '<path d="M0 11C-6 11-6 4-2 0C0 3 6 3 5 7C4 10 2 11 0 11Z" fill="#ffe27a"/>'];
+  const fuegos = (tiros) => [...tiros].map((marca, casilla) => (marca === 'x' ? `<i class="fl-fuego" style="left:${(casilla % N) * 10}%;top:${Math.floor(casilla / N) * 10}%">${LLAMA.map((trazo) => `<i><svg viewBox="-20 -20 40 40">${trazo}</svg></i>`).join('')}</i>` : '')).join('');
+  function marcar(tiros, ultimos, llama = LLAMA.join('')) {
     return [...tiros].map((marca, casilla) => {
       if (marca === '.') return '';
       const [x, y] = centro(casilla);
       const aro = ultimos.has(casilla) ? '<rect x="-18.500" y="-18.500" width="37" height="37" rx="6" fill="none" stroke="#ffd668" stroke-width="3"/>' : '';
       if (marca === 'o') return `<g transform="translate(${x} ${y})">${aro}<circle r="11" fill="#04223f" opacity=".32"/><circle r="10" fill="none" stroke="#dff4ff" stroke-width="2.400" opacity=".75"/><circle r="4.600" fill="#fff"/></g>`;
-      if (marca === 'x') return `<g transform="translate(${x} ${y})">${aro}<circle r="15" fill="#5a1410" opacity=".55"/>${LLAMA}</g>`;
+      if (marca === 'x') return `<g transform="translate(${x} ${y})">${aro}<circle r="15" fill="#5a1410" opacity=".55"/>${llama}</g>`;
       return `<g transform="translate(${x} ${y})">${aro}<path d="M-8-8L8 8M8-8L-8 8" stroke="#1d1a2b" stroke-width="8" stroke-linecap="round"/><path d="M-8-8L8 8M8-8L-8 8" stroke="#ff6a4d" stroke-width="4" stroke-linecap="round"/></g>`;
     }).join('');
   }
@@ -160,10 +166,11 @@
       const mares = [0, 1].map((asiento) => {
         const barcos = api.dibujo('<svg viewBox="0 0 400 400" aria-hidden="true"></svg>');
         const marcas = api.dibujo('<svg viewBox="0 0 400 400" aria-hidden="true"></svg>');
+        const llamas = el('div', { class: 'fl-llamas', 'aria-hidden': 'true' });
         const casillas = Array.from({ length: N * N }, (_nada, i) => el('button', { type: 'button', class: 'fl-casilla', data: { casilla: i, rotulo: rotulo(i) } }));
         const rejilla = el('div', { class: 'fl-casillas', role: 'group' }, casillas);
-        const nodo = el('div', { class: 'fl-mar', data: asiento === yo ? { mio: '' } : { suyo: '' } }, api.dibujo(olas()), barcos, rejilla, marcas);
-        return { asiento, nodo, barcos, marcas, casillas, rejilla };
+        const nodo = el('div', { class: 'fl-mar', data: asiento === yo ? { mio: '' } : { suyo: '' } }, api.dibujo(olas()), barcos, rejilla, marcas, llamas);
+        return { asiento, nodo, barcos, marcas, llamas, casillas, rejilla };
       });
       const letras = Array.from({ length: N }, (_nada, i) => [
         el('span', { class: 'fl-letra', 'aria-hidden': 'true', style: { left: `calc(15px + var(--c)*${i})`, top: '0', width: 'var(--c)', height: '15px' } }, String.fromCharCode(65 + i)),
@@ -224,7 +231,8 @@
       function pintarMar(asiento) {
         const mar = mares[asiento];
         mar.barcos.innerHTML = vista.phase === 'place' && asiento === yo && flota ? '' : pintarBarcos(asiento);
-        mar.marcas.innerHTML = marcar(tiros[asiento], ultimos.target === asiento ? ultimos.casillas : new Set());
+        mar.marcas.innerHTML = marcar(tiros[asiento], ultimos.target === asiento ? ultimos.casillas : new Set(), '');
+        mar.llamas.innerHTML = fuegos(tiros[asiento]);
         mar.casillas.forEach((nodo, i) => {
           const marca = tiros[asiento][i];
           nodo.toggleAttribute('data-libre', marca === '.');
@@ -384,7 +392,7 @@
           for (const [prop, valor] of Object.entries({ '--col': cell % N, '--fila': Math.floor(cell / N), '--an': tumbado ? size : 1, '--al': tumbado ? 1 : size })) nodo.style.setProperty(prop, valor);
           if (nodo.dataset.dir !== dir) {
             nodo.dataset.dir = dir;
-            nodo.replaceChildren(api.dibujo(`<svg viewBox="0 0 ${tumbado ? size * 40 : 40} ${tumbado ? 40 : size * 40}" aria-hidden="true"><g ${tumbado ? '' : 'transform="translate(40 0) rotate(90)"'}>${barco(size)}</g></svg>`));
+            nodo.replaceChildren(el('span', {}, api.dibujo(`<svg viewBox="0 0 ${tumbado ? size * 40 : 40} ${tumbado ? 40 : size * 40}" aria-hidden="true"><g ${tumbado ? '' : 'transform="translate(40 0) rotate(90)"'}>${barco(size)}</g></svg>`)));
           }
           nodo.toggleAttribute('data-mal', malos.has(i));
           nodo.setAttribute('aria-label', texto(malos.has(i) ? 'flota.a.mal' : 'flota.a.barco', { barco: nombreDe(size, i, vista.fleet), c: rotulo(cell), d: texto(tumbado ? 'flota.a.h' : 'flota.a.v') }));

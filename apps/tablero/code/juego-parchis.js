@@ -68,7 +68,7 @@
 @keyframes pc-late{50%{scale:1.16;opacity:.75}}
 .pc-ficha.pc-puede:not(.fx-elegida)::before,.pc-destino::before{animation:pc-late 1.1s ease-in-out infinite}
 .pc .pc-dados:enabled .fx-dado{animation:pc-mece 1.4s ease-in-out infinite}
-@keyframes pc-mece{50%{translate:0 -5px;rotate:6deg}}
+@keyframes pc-mece{50%{transform:translateY(-5px) rotate(6deg)}}
 }
 `);
 
