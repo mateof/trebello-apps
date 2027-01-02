@@ -11,6 +11,8 @@ const MANOS = [
   ['tablero', 'domino', 2, '.dm-mano .dm-ficha:not([data-no])'],
 ];
 
+const TOLERANCIA = 24;
+
 let banco;
 let errores;
 
@@ -60,13 +62,19 @@ for (const [app, juego, asientos, selector] of MANOS) {
         };
         requestAnimationFrame(mirar);
       }, { once: true, capture: true }));
-      return { x: caja.left + caja.width * 0.25, y: caja.top + caja.height * 0.4 };
+      return { x: caja.left + caja.width * 0.25, y: caja.top + caja.height * 0.4, cx: caja.left + caja.width / 2, cy: caja.top + caja.height / 2 };
     });
     await page.mouse.move(agarre.x, agarre.y);
     await page.mouse.down();
     await page.mouse.move(agarre.x + 6, agarre.y - 70, { steps: 8 });
     await page.waitForTimeout(250);
     await expect(pieza).toHaveClass(/fx-cogida|llevada/);
+    const llevada = await pieza.evaluate((nodo) => {
+      const caja = nodo.getBoundingClientRect();
+      return { x: caja.left + caja.width / 2, y: caja.top + caja.height / 2 };
+    });
+    expect(Math.abs(llevada.x - agarre.cx - 6), 'follows the pointer sideways').toBeLessThan(4);
+    expect(Math.abs(llevada.y - agarre.cy + 70), 'follows the pointer upwards').toBeLessThan(TOLERANCIA);
     await page.mouse.up();
     const [soltada, ...pasos] = await page.evaluate(() => window.vuelta);
     expect(Math.max(...pasos), 'farthest frame').toBeLessThan(soltada + 3);
