@@ -229,13 +229,14 @@ const MesaEstilos = (() => {
 .mz-cara{position:relative;width:var(--r);height:var(--r);border-radius:50%;display:grid;place-items:center;font:800 1.08rem/1 var(--t-font);color:#fff;background:radial-gradient(circle at 34% 26%,color-mix(in oklab,var(--a) 70%,#fff),var(--a) 52%,color-mix(in oklab,var(--a) 66%,#120a18));box-shadow:0 0 0 3px var(--caja),0 7px 12px -3px rgb(0 0 0/.5);transition:filter .3s}
 .mz-cara>span:first-child{border-radius:inherit}
 .mz-cara .t-face{position:absolute;inset:0;border-width:3px}.mz-asiento .t-face{border-radius:inherit}
-.mz-aro{position:absolute;inset:-7px;width:calc(100% + 14px);height:calc(100% + 14px);rotate:-90deg;overflow:visible;opacity:0;transition:opacity .25s;pointer-events:none}
-.mz-aro circle{fill:none;stroke-width:5;stroke-linecap:round}
-.mz-aro .mz-aro-fondo{stroke:rgb(255 255 255/.4)}
-.mz-aro .mz-aro-tiempo{stroke:#ffcf4a;transition:stroke-dashoffset 1s linear,stroke .3s}
+.mz-aro{position:absolute;inset:-7px;opacity:0;transition:opacity .25s;pointer-events:none}
+.mz-aro i{position:absolute;left:0;top:0;width:calc(var(--r) + 14px);height:calc(var(--r) + 14px)}
+.mz-aro svg{display:block;width:100%;height:100%;overflow:visible;fill:none;stroke-width:5;stroke-linecap:round;stroke:rgb(255 255 255/.4)}
+.mz-aro-tiempo svg{stroke:#ffcf4a;transition:stroke .3s}
+.mz-aro-tiempo span{position:absolute;inset:0 0 0 50%;overflow:hidden}.mz-aro-tiempo span+span{inset:0 50% 0 0}.mz-aro-tiempo span:first-child i{left:-100%}
 .mz-asiento.mz-turno .mz-aro{opacity:1}
 .mz-asiento.mz-turno .mz-cara::before{content:"";position:absolute;inset:-20px;border-radius:50%;z-index:-1;background:radial-gradient(closest-side,rgb(255 207 74/.75),transparent)}
-.mz-asiento.mz-apura .mz-aro-tiempo{stroke:#ff6a4d}
+.mz-asiento.mz-apura .mz-aro-tiempo svg{stroke:#ff6a4d}
 .mz-segundos{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;background:rgb(20 8 14/.68);font-size:1.25rem;font-variant-numeric:tabular-nums}
 .mz-segundos[hidden]{display:none}
 .mz-chapa{margin-top:-9px;max-width:100%;padding:.16rem .6rem;border-radius:99px;background:var(--caja);border:1px solid var(--filo);font-size:.78rem;font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative;z-index:2;box-shadow:0 2px 5px -1px rgb(0 0 0/.3)}
