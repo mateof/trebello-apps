@@ -100,7 +100,7 @@ export class Partida {
         return rango.getBoundingClientRect();
       };
       const caja = (nodos) => {
-        const cajas = nodos.flatMap((nodo) => [nodo, ...nodo.querySelectorAll('*')]).filter((nodo) => visible(nodo) && !nodo.closest('.mz-voz, svg svg')).flatMap((nodo) => (nodo.childElementCount || getComputedStyle(nodo).overflowX === 'hidden' ? [nodo.getBoundingClientRect()] : [nodo.getBoundingClientRect(), texto(nodo)])).filter(({ width, height }) => width > 0 && height > 0);
+        const cajas = nodos.flatMap((nodo) => [nodo, ...nodo.querySelectorAll('*')]).filter((nodo) => visible(nodo) && !nodo.closest('.mz-voz, svg svg, .mz-aro *')).flatMap((nodo) => (nodo.childElementCount || getComputedStyle(nodo).overflowX === 'hidden' ? [nodo.getBoundingClientRect()] : [nodo.getBoundingClientRect(), texto(nodo)])).filter(({ width, height }) => width > 0 && height > 0);
         return { izquierda: Math.min(...cajas.map(({ left }) => left)), derecha: Math.max(...cajas.map(({ right }) => right)), arriba: Math.min(...cajas.map(({ top }) => top)), abajo: Math.max(...cajas.map(({ bottom }) => bottom)) };
       };
       const borde = document.querySelector(marco).getBoundingClientRect();
