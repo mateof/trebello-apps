@@ -24,7 +24,8 @@
 .dm .dm-mano .dm-ficha{width:var(--t);height:calc(var(--t)*1.94);min-height:0;padding:0;border:0;background:none;filter:drop-shadow(0 4px 2px rgb(0 0 0/.45));touch-action:none;cursor:grab;transition:translate .16s,filter .2s,opacity .2s}
 .dm-mano[data-activa] .dm-ficha[data-no]{filter:drop-shadow(0 2px 1px rgb(0 0 0/.4)) brightness(.62) saturate(.6)}
 .dm-mano[data-activa] .dm-ficha:not([data-no]){translate:0 -3px}
-.dm-mano .dm-ficha.dm-elegida{translate:0 -13px!important;filter:drop-shadow(0 12px 6px rgb(0 0 0/.5));z-index:4}
+.dm .dm-mano .dm-ficha.dm-elegida{translate:0 -13px;filter:drop-shadow(0 12px 6px rgb(0 0 0/.5));z-index:4}
+.dm .dm-mano .dm-ficha.fx-cogida{transition:scale .15s}
 .dm-mano .dm-elegida::after{content:"";position:absolute;inset:-4px;border-radius:19%/10%;border:3px solid #ffd668}
 .dm-dorso{border-radius:16%/8.5%;background:repeating-linear-gradient(45deg,rgb(255 255 255/.1) 0 4px,transparent 4px 8px),linear-gradient(150deg,#8674b5,#4e3f78);box-shadow:0 0 0 1.6px #1d1a2b,inset 0 0 0 2.5px rgb(255 255 255/.25)}
 .dm-marca{display:inline-flex;align-items:center;gap:5px!important}
