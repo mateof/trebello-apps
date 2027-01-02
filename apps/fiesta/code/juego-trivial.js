@@ -37,10 +37,9 @@ var TrivialDibujos = (() => {
 .tv-cuenta i[data-es=pasada]{background:rgb(255 255 255/.75)}
 .tv-cuenta i[data-es=ahora]{background:#fff;scale:1.35}
 .tv-reloj{position:relative;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:rgb(16 8 46/.55);color:#fff;font:800 1.05rem/1 var(--display);font-variant-numeric:tabular-nums}
-.tv-reloj svg{position:absolute;inset:0;width:100%;height:100%;rotate:-90deg}
-.tv-reloj circle{fill:none;stroke-width:5;stroke:rgb(255 255 255/.2)}
-.tv-reloj circle+circle{stroke:#7df0a8;stroke-dasharray:100;transition:stroke .3s}
-.tv-reloj[data-prisa] circle+circle{stroke:#ff9b72}
+.tv-reloj i{position:absolute;left:0;top:0}.tv-reloj svg{display:block;width:46px;height:46px;fill:none;stroke-width:5;stroke:rgb(255 255 255/.2)}
+.tv-reloj b{position:absolute;inset:0 0 0 50%;overflow:hidden}.tv-reloj b+b{inset:0 50% 0 0}.tv-reloj b svg{stroke:#7df0a8;transition:stroke .3s}.tv-reloj b:not(b+b) i{left:-100%}
+.tv-reloj[data-prisa] b svg{stroke:#ff9b72}
 .tv-reloj[data-prisa]{animation:tv-prisa 1s infinite}
 @keyframes tv-prisa{0%,60%,100%{scale:1}15%{scale:1.13}}
 .tv-tarjeta{position:relative;display:grid;place-content:center;justify-items:center;gap:8px;padding:12px 16px;border-radius:22px;background:light-dark(#fffdf8,#241c40);color:light-dark(#22163f,#fbf7ff);text-align:center;box-shadow:inset 0 6px 0 var(--tv-c),0 10px 22px rgb(0 0 0/.28)}
@@ -215,18 +214,30 @@ var TrivialDibujos = (() => {
   }
 
   function crearReloj(api) {
-    const aro = api.dibujo('<svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="19.5"/><circle cx="23" cy="23" r="19.5" pathLength="100"/></svg>');
+    const trazo = (d) => api.el('i', {}, api.dibujo(`<svg viewBox="0 0 46 46"><path d="${d}"/></svg>`));
+    const MEDIO = 'M23 3.5a19.5 19.5 0 0 1 0 39';
+    const mitades = [trazo(MEDIO), trazo(MEDIO)];
     const cifra = api.el('span');
-    const nodo = api.el('div', { class: 'tv-reloj', 'aria-hidden': 'true' }, aro, cifra);
+    const nodo = api.el('div', { class: 'tv-reloj', 'aria-hidden': 'true' }, trazo(`${MEDIO}a19.5 19.5 0 0 1 0-39`), ...mitades.map((mitad) => api.el('b', {}, mitad)), cifra);
     let avisada = null;
+    let giros = [];
+    let dura = 0;
+    const girar = (queda, total) => {
+      if (total !== dura) {
+        dura = total;
+        giros.forEach((giro) => giro.cancel());
+        giros = [[0, 0, -180], [180, 0, 0]].map((grados, i) => mitades[i].animate(grados.map((g) => ({ transform: `rotate(${g}deg)` })), { duration: total, fill: 'both' }));
+      }
+      if (Math.abs(giros[0].currentTime - (total - queda)) > 50) giros.forEach((giro) => (giro.currentTime = total - queda));
+    };
     return {
       nodo,
       olvidar: () => (avisada = null),
       andar(queda, total, conAviso) {
         const segundos = Math.ceil(queda / 1000);
         const prisa = segundos > 0 && segundos <= AVISO_S;
-        cifra.textContent = segundos || '';
-        aro.lastChild.style.strokeDashoffset = 100 - (queda / total) * 100;
+        if (cifra.textContent !== String(segundos || '')) cifra.textContent = segundos || '';
+        girar(queda, total);
         nodo.toggleAttribute('data-prisa', prisa);
         if (!prisa || !conAviso || avisada === segundos) return;
         avisada = segundos;

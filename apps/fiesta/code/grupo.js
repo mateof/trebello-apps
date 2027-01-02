@@ -56,11 +56,11 @@ const Corro = (() => {
     const nodo = el('div', { class: 'gr-tiempo', 'aria-hidden': 'true', hidden: true }, relleno);
     let hasta = null;
     let total = 1;
+    let vacia = null;
     const pintar = () => {
       nodo.hidden = hasta === null;
       if (hasta === null) return;
       const queda = Math.max(0, hasta - api.ahora());
-      relleno.style.transform = `scaleX(${Math.min(1, queda / total).toFixed(4)})`;
       nodo.toggleAttribute('data-apura', queda < 10000);
     };
     const reloj = setInterval(pintar, 200);
@@ -68,7 +68,12 @@ const Corro = (() => {
       nodo,
       poner(nuevo, duracion) {
         if (nuevo !== hasta) total = duracion ?? Math.max(1000, (nuevo ?? 0) - api.ahora());
+        if (nuevo !== hasta) {
+          vacia?.cancel();
+          vacia = nuevo === null ? null : relleno.animate([{ transform: 'none' }, { transform: 'scaleX(0)' }], { duration: total, fill: 'both' });
+        }
         hasta = nuevo;
+        if (vacia) vacia.currentTime = total - Math.max(0, hasta - api.ahora());
         pintar();
       },
       quitar: () => clearInterval(reloj),

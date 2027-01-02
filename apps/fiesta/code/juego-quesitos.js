@@ -96,7 +96,7 @@ var QuesitosDibujos = (() => {
 @keyframes qs-late{50%{scale:1.14}}
 .qs-destino{animation:qs-late 1.1s ease-in-out infinite}
 .qs-dado:enabled .fx-dado{animation:qs-mece 1.4s ease-in-out infinite}
-@keyframes qs-mece{50%{translate:0 -4px;rotate:6deg}}
+@keyframes qs-mece{50%{transform:translateY(-4px) rotate(6deg)}}
 }
 `);
 
