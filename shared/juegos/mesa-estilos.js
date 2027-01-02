@@ -56,7 +56,7 @@ const MesaEstilos = (() => {
 .mz-personaje-sala{grid-area:ronda;align-self:start;justify-self:end;z-index:5;margin:2px 4px 0 0}:where(:has(>.mz-ronda .mz-ver-mirones))>.mz-personaje-sala{margin-right:52px}
 @media (max-width:559px){:where(:has(>.mz-ronda .mz-ver-mirones))>.mz-personaje-sala{width:44px;padding:0}:where(:has(>.mz-ronda .mz-ver-mirones))>.mz-personaje-sala>span+span{display:none}}
 @media (max-width:319px){.mz-personaje-sala{width:44px;padding:0}.mz-personaje-sala>span+span{display:none}}
-@media (min-width:480px) and (max-width:679px){[data-llenisima]>.mz-personaje-sala{width:44px;padding:0}[data-llenisima]>.mz-personaje-sala>span+span{display:none}}
+@media (min-width:480px) and (max-width:679px){[data-sillas=muchas]>.mz-personaje-sala{width:44px;padding:0}[data-sillas=muchas]>.mz-personaje-sala>span+span{display:none}}
 .mz-mismesas{min-height:44px;padding:.2rem .8rem;border-radius:99px;box-shadow:none;font-size:.92rem}
 .mz-mismesas b{min-width:22px;height:22px;padding:0 6px;border-radius:99px;display:grid;place-items:center;font-size:.78rem;background:#ffd668;color:#2b1a05}
 .mz-yo-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
