@@ -19,6 +19,26 @@
   estilo.textContent = `:root{color-scheme:${oscuro ? 'dark' : 'light'};${css};--t-app:#1e7a5a;--t-radius:12px;--t-font:'Inter Variable',Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}html,body{margin:0;padding:0;background:transparent;color:var(--t-fg);font-family:var(--t-font);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}body{padding:2px}html *,html *::before,html *::after{box-sizing:border-box}h1,h2,h3,h4{margin:0 0 .5rem;line-height:1.25;letter-spacing:-.01em}p{margin:0 0 .5rem}button,input,select,textarea{font:inherit;color:inherit}button{min-height:40px;border-radius:var(--t-radius);border:1px solid var(--t-border);background:var(--t-surface-strong);padding:.45rem .95rem;cursor:pointer;font-weight:500;transition:transform .15s ease,background-color .2s ease,box-shadow .2s ease}button:hover{background:var(--t-surface-sunken)}button:active{transform:scale(.97)}button:disabled{opacity:.5;cursor:not-allowed}input,select,textarea{min-height:40px;border-radius:var(--t-radius);border:1px solid var(--t-border);background:var(--t-surface-strong);padding:.45rem .75rem;outline:none}input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{box-shadow:0 0 0 4px var(--t-accent-soft);border-color:var(--t-accent)}@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}`;
   document.head.append(estilo);
 
+  const SVG = 'http://www.w3.org/2000/svg';
+  const dibujos = new Map();
+  function personaje(avatar, { size = 44, plain = false } = {}) {
+    const nodo = document.createElementNS(SVG, 'svg');
+    for (const [clave, valor] of Object.entries({ width: size, height: size, viewBox: '0 0 64 64', fill: 'none', stroke: '#241a2e', 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', class: 't-face', 'aria-hidden': 'true', 'data-personaje': avatar, 'data-sencillo': plain })) nodo.setAttribute(clave, valor);
+    const id = plain ? avatar.split('+')[0] : avatar;
+    const rellenar = (piezas) => nodo.replaceChildren(...piezas.map(([etiqueta, atributos]) => {
+      const pieza = document.createElementNS(SVG, etiqueta);
+      for (const [clave, valor] of Object.entries(atributos)) pieza.setAttribute(clave, valor);
+      return pieza;
+    }));
+    if (Array.isArray(dibujos.get(id))) rellenar(dibujos.get(id));
+    else {
+      if (!dibujos.has(id)) dibujos.set(id, llamar('avatarShape', { avatar: id }).then((piezas) => dibujos.set(id, piezas ?? []).get(id)));
+      dibujos.get(id).then(rellenar, () => nodo.setAttribute('data-missing', ''));
+    }
+    return nodo;
+  }
+  const conPersonajes = datos.get('avatares') !== 'no';
+
   let vista = null;
   let plena = false;
   let invitando = null;
@@ -104,7 +124,7 @@
 
   window.trebello = {
     version: 1,
-    sdk: { version: '1.13', features: [], has: (nombre) => ({ 'ui.overlay': datos.get('plena'), 'rooms.bots': datos.get('maquinas'), 'rooms.outOfTurn': datos.get('sinturno') })[nombre] !== 'no' },
+    sdk: { version: '1.13', features: [], has: (nombre) => ({ 'ui.overlay': datos.get('plena'), 'rooms.bots': datos.get('maquinas'), 'rooms.outOfTurn': datos.get('sinturno'), 'rooms.avatars': datos.get('avatares') })[nombre] !== 'no' },
     root: document.getElementById('app'),
     context: {
       app: { name: arranque.nombre, icon: 'spade', color: 'green' },
@@ -194,6 +214,7 @@
         if (parent !== window) await new Promise((listo) => (invitando = listo));
         invitando = null;
       },
+      ...(conPersonajes && { avatar: personaje, avatars: (personas) => llamar('avatars', { personas }), chooseAvatar: () => llamar('chooseAvatar', { avatar: window.personajeElegido }) }),
     },
   };
   new ResizeObserver(() => casa({ tipo: 'alto', alto: Math.ceil(document.body.getBoundingClientRect().height + 4) })).observe(document.body);

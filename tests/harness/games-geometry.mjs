@@ -12,6 +12,7 @@ export function lobbyClashes(root) {
       { name: 'code', nodes: [...lobby.querySelectorAll('.mz-tarjeta')] },
       ...[...lobby.querySelectorAll('.mz-botonera button')].map((button) => ({ name: button.ariaLabel, nodes: [button] })),
       { name: 'guide', nodes: [...lobby.querySelectorAll('.mz-ayuda')] },
+      { name: 'character', nodes: [...lobby.querySelectorAll('.mz-personaje')] },
       { name: 'watchers', nodes: [...lobby.querySelectorAll('.mz-ver-mirones')] },
       { name: 'panel', nodes: [...lobby.querySelectorAll('.mz-mando')] },
       { name: 'title', nodes: [...lobby.querySelectorAll('.mz-barra-texto > *,.mz-barra > button')] },
@@ -28,7 +29,7 @@ export function lobbyClashes(root) {
 
 export function blockedButtons(root) {
   return root.evaluate((lobby) =>
-    [...lobby.querySelectorAll('.mz-botonera button,.mz-mando .mz-mando-filas button,.mz-ayuda button')].filter((button) => {
+    [...lobby.querySelectorAll('.mz-botonera button,.mz-mando .mz-mando-filas button,.mz-ayuda button,.mz-personaje')].filter((button) => {
       if (!button.checkVisibility() || !button.getClientRects().length) return false;
       button.scrollIntoView({ block: 'center' });
       const { left, top, width, height } = button.getBoundingClientRect();

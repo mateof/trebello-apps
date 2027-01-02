@@ -315,7 +315,7 @@
       async function escena(clase, mensaje, i) {
         if (fx.reducido() || document.hidden) return;
         const [a, b] = TELONES[clase];
-        const actor = ACTOS[clase] ? el('span', { class: 'oc-actor', style: { '--c': api.color(i) } }, Nucleo.iniciales(api.foto.seats[i]?.name)) : null;
+        const actor = ACTOS[clase] ? el('span', { class: 'oc-actor', style: { '--a': api.color(i), '--c': api.color(i) } }, api.cara(i, { sitio: 'escena' })) : null;
         const cuadro = el('div', { class: 'oc-escena', 'aria-hidden': 'true', style: { '--a': a, '--b': b } }, api.dibujo(lienzo(ARTE[clase])), el('p', {}, mensaje), actor);
         tablero.append(cuadro);
         void fx.animar(cuadro, [{ opacity: 0, scale: 0.3, rotate: '-7deg' }, { opacity: 1, scale: 1, rotate: '0deg' }], { muelle: 'vivo' });
@@ -439,7 +439,7 @@
           cubos = Array.from({ length: foto.options?.dice === 2 ? 2 : 1 }, (_nada, i) => fx.dado({ tam: foto.options?.dice === 2 ? 32 : 40, valor: vista.last?.dice[i] ?? 1 }));
           dados.append(...cubos.map(({ nodo }) => nodo));
           vista.players.forEach((_jugador, i) => {
-            const nodo = el('div', { class: `oc-ficha ${i === api.yo ? 'oc-mia' : ''}`, 'aria-hidden': 'true', style: { '--c': api.color(i) } }, el('i', {}, Nucleo.iniciales(foto.seats[i]?.name)));
+            const nodo = el('div', { class: `oc-ficha ${i === api.yo ? 'oc-mia' : ''}`, 'aria-hidden': 'true', style: { '--a': api.color(i), '--c': api.color(i) } }, el('i'));
             fichas.push(nodo);
             raiz.querySelector('.oc').append(nodo);
           });
@@ -447,6 +447,10 @@
           tablero.append(...fichas);
           asentar();
         }
+        fichas.forEach(({ firstChild: hueco }, i) => {
+          const cara = api.cara(i, { tam: 24, sitio: 'ficha' });
+          if (cara.parentNode !== hueco) hueco.replaceChildren(cara);
+        });
         if (entrada) {
           api.sonar('barajar');
           await Promise.all([...casillas.values()].map((nodo, i) => fx.animar(nodo, [{ opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1 }], { ms: 260, retraso: i * 11 })).concat(fichas.map((nodo, i) => fx.animar(nodo, [{ opacity: 0, translate: '-50% -300%' }, { opacity: 1, translate: '-50% -50%' }], { muelle: 'rebote', retraso: 500 + i * 80 }))));

@@ -27,7 +27,7 @@
 .co .co-juego:hover{background:color-mix(in oklab,var(--a) 72%,rgb(0 0 0/.35))}
 .co-juego .naipe+.naipe{margin-left:calc(var(--naipe)*-${1 - MONTA})}
 .co-juego .naipe{box-shadow:-1px 1px 2px rgb(20 0 10/.45)}
-.co-juego>b{position:absolute;left:-4px;top:-6px;z-index:2;min-width:15px;height:15px;padding:0 3px;border-radius:9px;display:grid;place-items:center;font:800 .58rem/1 var(--t-font);color:#fff;background:var(--a);box-shadow:0 0 0 1.5px #fff8e8}
+.co-juego>b{position:absolute;left:-4px;top:-6px;z-index:2;min-width:15px;height:15px;padding:0 3px;border-radius:9px;display:grid;place-items:center;font:800 .58rem/1 var(--t-font);color:#fff;background:var(--a);box-shadow:0 0 0 1.5px #fff8e8}.co-juego>b:has(.t-face){width:20px;height:20px;padding:0}
 .co .co-juego.co-cabe{outline:3px solid #ffd668;outline-offset:1px;box-shadow:0 0 16px 3px rgb(255 208 110/.6)}
 .co .co-juego.fx-encima{outline:3px dashed #fff}
 .co-mandos{grid-area:mandos;display:flex;gap:7px;align-items:center;justify-content:center;padding:0 10px;min-width:0}
@@ -271,7 +271,7 @@
           } });
           nodo.style.setProperty('--a', api.color(juego.seat));
           nodo.setAttribute('aria-label', vozDe(juego));
-          nodo.replaceChildren(...naipes, el('b', { 'aria-hidden': 'true' }, Nucleo.iniciales(api.nombre(juego.seat)).slice(0, 2)));
+          nodo.replaceChildren(...naipes, el('b', { 'aria-hidden': 'true' }, api.cara(juego.seat, { tam: 20, sitio: `juego${i}` })));
           return nodo;
         });
         mesa.replaceChildren(...(nodos.length ? nodos : [el('p', { class: 'co-vacia' }, T['continental.vacia'])]));

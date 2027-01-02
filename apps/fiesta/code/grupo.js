@@ -93,7 +93,7 @@ const Corro = (() => {
     return () => soltar?.();
   }
 
-  const cara = (api, i) => el('i', { class: 'gr-cara', 'aria-hidden': 'true', style: { '--c': api.color(i) } }, Nucleo.iniciales(api.foto.seats[i]?.name));
+  const cara = (api, i, medidas = { tam: 24 }) => el('i', { class: 'gr-cara', 'aria-hidden': 'true', style: { '--a': api.color(i), '--c': api.color(i) } }, api.cara(i, medidas));
 
   function puntos(api, ganados) {
     const orden = [...ganados].sort((a, b) => b.points - a.points);

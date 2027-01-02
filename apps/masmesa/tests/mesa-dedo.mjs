@@ -44,7 +44,7 @@ export const test = base.extend({
       await marco.locator('.mz-vista').waitFor();
       const ampliar = marco.locator('.mz-barra button').last();
       if (await ampliar.count()) await ampliar.click();
-      await marco.locator('.mz-escena').waitFor();
+      await marco.locator(datos.fase === 'espera' ? '.mz-espera' : '.mz-escena').waitFor();
       await page.waitForTimeout(1300);
       const [sala] = [...banco.salas.salas.values()];
       return {

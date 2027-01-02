@@ -61,7 +61,7 @@ const Bazas = (() => {
 
   function chapa(api, i) {
     const amigo = api.bando(i) === null || i === api.yo || api.esPareja(i);
-    return el('span', { class: 'bz-chapa', style: { '--a': api.color(i) }, data: { bando: amigo ? 'mio' : 'suyo' }, 'aria-hidden': 'true' }, api.foto.seats[i]?.initials || Nucleo.iniciales(api.nombre(i)));
+    return el('span', { class: 'bz-chapa', style: { '--a': api.color(i) }, data: { bando: amigo ? 'mio' : 'suyo' }, 'aria-hidden': 'true' }, api.cara(i, { tam: 24 }));
   }
 
   function chuleta(conValor = true) {

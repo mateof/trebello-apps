@@ -39,7 +39,7 @@ function saltarPlantilla(texto, desde) {
   return { i, abierta: false };
 }
 
-export function sangradoCorto(texto) {
+export function sangradoCorto(texto, porNivel = 1) {
   let salida = '';
   let copiado = 0;
   let i = 0;
@@ -78,7 +78,7 @@ export function sangradoCorto(texto) {
   };
   const sangrar = () => {
     const [espacios] = /^ */.exec(texto.slice(i, i + 200));
-    salida += texto.slice(copiado, i) + ' '.repeat(Math.ceil(espacios.length / 2));
+    salida += texto.slice(copiado, i) + ' '.repeat(Math.ceil(espacios.length / 2) * porNivel);
     i += espacios.length;
     copiado = i;
   };

@@ -47,7 +47,7 @@
 .im-reo{display:flex;flex-direction:column;align-items:center;gap:5px;font:800 1rem/1.1 var(--display);max-width:130px;overflow-wrap:anywhere}
 .im-reo>div{position:relative}
 .im-reo .gr-cara{width:62px;height:62px;font-size:1.3rem;box-shadow:0 0 0 3px #fff8e8,0 8px 14px rgb(0 0 0/.5)}
-.im-reo svg{position:absolute;left:50%;top:7px;width:58px;translate:-50% 0}
+.im-reo svg:not(.t-face){position:absolute;left:50%;top:7px;width:58px;translate:-50% 0}
 .im-palabras{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .im-palabras span{padding:5px 13px 7px;border-radius:13px;background:#fffaf0;color:#241a2e;font:800 1.12rem/1.1 var(--display)}
 .im-palabras span[data-otra]{background:#3b1c4e;color:#fff8e8}
@@ -72,7 +72,7 @@
 .im-fin{gap:5px}.im-fin h3{font-size:1.15rem}
 .im-fin .im-reo{flex-direction:row;text-align:left}
 .im-quien{flex-flow:row wrap;justify-content:center}
-.im-reo .gr-cara{width:46px;height:46px}.im-reo svg{width:44px;top:4px}
+.im-reo .gr-cara{width:46px;height:46px}.im-reo svg:not(.t-face){width:44px;top:4px}
 }
 @container (min-height:560px){.im-lista li,.im-dichas b{font-size:.98rem}.im-lista{grid-auto-rows:minmax(0,52px)}.im .im-voto{font-size:1.02rem}}
 `;
@@ -203,7 +203,7 @@
           const dichas = dichasDe(i);
           if (!active && !dichas.length) return null;
           return el('li', { data: { ...(vista.speaker === i ? { habla: '' } : {}), ...(active ? {} : { fuera: '' }), silla: i } },
-            Corro.cara(api, i),
+            Corro.cara(api, i, { tam: 21, sitio: 'lista' }),
             el('span', {}, api.nombre(i)),
             el('span', { class: 'im-dichas' }, dichas.map(({ text }) => el('b', { data: text === null ? { nada: '' } : {} }, text ?? (api.foto.options.clues === 'spoken' ? '✓' : '…'))), vista.speaker === i ? Corro.espera() : null));
         }));
@@ -218,11 +218,11 @@
           api.sonar('ficha');
           for (const otro of centro.querySelectorAll('.im-voto')) otro.setAttribute('aria-checked', String(Number(otro.dataset.voto) === i));
           pintarAcciones();
-        } }, Corro.cara(api, i), el('span', {}, api.nombre(i)), el('small', {}, dichasDe(i).map(({ text }) => text).filter(Boolean).join(', '))))));
+        } }, Corro.cara(api, i, { tam: 30, sitio: 'voto' }), el('span', {}, api.nombre(i)), el('small', {}, dichasDe(i).map(({ text }) => text).filter(Boolean).join(', '))))));
       }
 
       function reos(asientos) {
-        return el('div', { class: 'im-reos' }, asientos.map((i) => el('div', { class: 'im-reo' }, el('div', {}, Corro.cara(api, i), mascara()), el('span', {}, api.nombre(i)))));
+        return el('div', { class: 'im-reos' }, asientos.map((i) => el('div', { class: 'im-reo' }, el('div', {}, Corro.cara(api, i, { tam: 62, sitio: 'reo' }), mascara()), el('span', {}, api.nombre(i)))));
       }
 
       function quienVoto() {
@@ -230,7 +230,7 @@
         for (const [de, a] of Object.entries(vista.votes ?? {})) porPersona.set(a, [...(porPersona.get(a) ?? []), Number(de)]);
         return el('div', { class: 'im-quien' }, [...porPersona].sort((a, b) => b[1].length - a[1].length).map(([a, votantes]) => el('div', {},
           el('span', { 'aria-hidden': 'true' }, texto('impostor.votos', { n: votantes.length, nombre: api.nombre(a) })),
-          el('span', { class: 'im-caras', role: 'img', 'aria-label': texto('impostor.voto', { de: votantes.map(api.nombre).join(', '), a: api.nombre(a) }) }, votantes.map((de) => Corro.cara(api, de))))));
+          el('span', { class: 'im-caras', role: 'img', 'aria-label': texto('impostor.voto', { de: votantes.map(api.nombre).join(', '), a: api.nombre(a) }) }, votantes.map((de) => Corro.cara(api, de, { tam: 21, sitio: 'de' }))))));
       }
 
       function pintarCentro() {

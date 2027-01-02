@@ -29,7 +29,9 @@ const MesaEstilos = (() => {
 .mz-grande{min-height:56px;font-size:1.1rem;border-radius:17px}
 .mz-redondo{display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;border:1px solid var(--filo);background:var(--caja);color:var(--letra);position:relative;flex:none}
 .mz-redondo:hover{background:var(--caja-2)}
-.mz-redondo.mz-invita{display:flex;align-items:center;gap:.4rem;width:auto;padding:0 .85rem 0 .7rem;border-radius:99px;font-weight:700;font-size:.84rem;white-space:nowrap;background:#ffd668;color:#2b1a05;border-color:#b77c14}
+.mz-redondo.mz-invita{background:#ffd668;color:#2b1a05;border-color:#b77c14}
+.mz-invita span{position:absolute;right:0;top:calc(100% + 5px);padding:.5rem .85rem;border-radius:14px 5px 14px 14px;font-weight:700;font-size:.84rem;line-height:1.2;white-space:nowrap;background:#ffd668;box-shadow:0 0 0 1px #b77c14,0 6px 12px -3px rgb(0 0 0/.5)}
+.t-face{width:100%;height:100%;display:block;border-radius:50%;border:2px solid var(--a);background:color-mix(in oklab,var(--a) 38%,#fffaf0)}
 .mz-campo{min-height:46px;border-radius:14px;border:1.5px solid var(--filo);background:light-dark(#fff,#17131f);color:var(--letra);padding:.4rem .9rem;font-size:1rem;width:100%}
 .mz-aviso{display:inline-flex;align-items:center;gap:.35rem;padding:.2rem .6rem;border-radius:99px;font-size:.78rem;font-weight:700;background:var(--caja-2);color:var(--letra)}
 
@@ -49,6 +51,12 @@ const MesaEstilos = (() => {
 .mz-cristal{background:rgb(12 6 18/.42);border-color:rgb(255 248 232/.3);color:#fff8e8}
 .mz-cristal:hover{background:rgb(12 6 18/.62)}
 .mz-yo-chip{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:.2rem .95rem .2rem .7rem;border-radius:99px;font-weight:650;max-width:170px}
+.mz-personaje{min-height:44px;padding:.2rem .85rem .2rem .35rem;gap:.45rem;border-radius:99px;box-shadow:none;font-size:.92rem;white-space:nowrap}
+.mz-mi-cara{width:34px;height:34px;flex:none;display:grid;place-items:center}
+.mz-personaje-sala{grid-area:ronda;align-self:start;justify-self:end;z-index:5;margin:2px 4px 0 0}:where(:has(>.mz-ronda .mz-ver-mirones))>.mz-personaje-sala{margin-right:52px}
+@media (max-width:559px){:where(:has(>.mz-ronda .mz-ver-mirones))>.mz-personaje-sala{width:44px;padding:0}:where(:has(>.mz-ronda .mz-ver-mirones))>.mz-personaje-sala>span+span{display:none}}
+@media (max-width:319px){.mz-personaje-sala{width:44px;padding:0}.mz-personaje-sala>span+span{display:none}}
+@media (min-width:480px) and (max-width:679px){[data-sillas=muchas]>.mz-personaje-sala{width:44px;padding:0}[data-sillas=muchas]>.mz-personaje-sala>span+span{display:none}}
 .mz-mismesas{min-height:44px;padding:.2rem .8rem;border-radius:99px;box-shadow:none;font-size:.92rem}
 .mz-mismesas b{min-width:22px;height:22px;padding:0 6px;border-radius:99px;display:grid;place-items:center;font-size:.78rem;background:#ffd668;color:#2b1a05}
 .mz-yo-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -110,6 +118,7 @@ const MesaEstilos = (() => {
 .mz-tabla th{font-size:.76rem;color:var(--t-muted);font-weight:650;text-align:end;padding:.4rem .5rem}
 .mz-tabla td{padding:.6rem .5rem;border-top:1px solid var(--t-border);text-align:end}
 .mz-tabla :is(th,td):nth-child(2){text-align:start}
+.mz-tabla td:has(.mz-cara){position:relative;padding-left:34px}.mz-tabla .mz-cara{position:absolute;left:0;top:50%;translate:0 -50%;font-size:.62rem;box-shadow:none}
 .mz-tabla :is(th,td):nth-child(1){text-align:center;width:2.4rem}
 .mz-historia{display:flex;flex-direction:column;list-style:none;margin:0;padding:0}
 .mz-historia li{display:grid;grid-template-columns:44px 1fr auto;gap:.7rem;align-items:center;padding:.6rem .1rem;border-top:1px solid var(--t-border)}
@@ -218,6 +227,8 @@ const MesaEstilos = (() => {
 
 .mz-asiento{--r:54px;position:relative;display:flex;flex-direction:column;align-items:center;width:84px;gap:0;color:var(--letra)}
 .mz-cara{position:relative;width:var(--r);height:var(--r);border-radius:50%;display:grid;place-items:center;font:800 1.08rem/1 var(--t-font);color:#fff;background:radial-gradient(circle at 34% 26%,color-mix(in oklab,var(--a) 70%,#fff),var(--a) 52%,color-mix(in oklab,var(--a) 66%,#120a18));box-shadow:0 0 0 3px var(--caja),0 7px 12px -3px rgb(0 0 0/.5);transition:filter .3s}
+.mz-cara>span:first-child{border-radius:inherit}
+.mz-cara .t-face{position:absolute;inset:0;border-width:3px}.mz-asiento .t-face{border-radius:inherit}
 .mz-aro{position:absolute;inset:-7px;width:calc(100% + 14px);height:calc(100% + 14px);rotate:-90deg;overflow:visible;opacity:0;transition:opacity .25s;pointer-events:none}
 .mz-aro circle{fill:none;stroke-width:5;stroke-linecap:round}
 .mz-aro .mz-aro-fondo{stroke:rgb(255 255 255/.4)}
@@ -274,7 +285,7 @@ const MesaEstilos = (() => {
 .mz-charla header h3{flex:1;font-size:1rem}
 .mz-charla ol{flex:1;margin:0;padding:.3rem .9rem;list-style:none;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:.45rem}
 .mz-charla li{max-width:86%;align-self:flex-start;padding:.45rem .75rem;border-radius:5px 16px 16px 16px;background:var(--caja-2);overflow-wrap:anywhere;line-height:1.35}
-.mz-charla li strong{display:block;font-size:.76rem;color:color-mix(in oklab,var(--a) 70%,var(--letra))}
+.mz-charla li strong{display:block;font-size:.76rem;color:color-mix(in oklab,var(--a) 70%,var(--letra))}.mz-charla .t-face{display:inline-block;width:24px;height:24px;margin-right:.4rem;vertical-align:middle}
 .mz-charla li.mz-mio{align-self:flex-end;border-radius:16px 5px 16px 16px;background:var(--j);color:#fff}
 .mz-charla li.mz-nota{align-self:center;background:none;color:var(--letra-2);font-size:.86rem;padding:0;text-align:center}
 .mz-charla-envio{display:flex;gap:.4rem;padding:.6rem}
@@ -367,6 +378,7 @@ const MesaEstilos = (() => {
 .mz-adorno>img{width:150px;top:-4px;right:-2px}
 }
 @media (min-width:561px) and (max-width:759px){.mz-adorno .naipe{--naipe:72px;right:60px}.mz-adorno>img{width:186px;right:8px}}
+@media (min-width:561px) and (max-width:959px){.mz-cartel:has(.mz-mi-cara) .mz-adorno{top:3px;scale:.62;transform-origin:100% 0}}
 @media (max-width:335px){
 .mz-cartel h1{font-size:1.5rem}
 .mz-codigo-entrada{flex-basis:188px;gap:0}
@@ -409,7 +421,8 @@ const MesaEstilos = (() => {
 .mz.mz-partida .mz-escenario{grid-template:"izquierda mesa derecha" minmax(0,1fr)/90px minmax(0,1fr) 96px;padding-top:max(6px,env(safe-area-inset-top,0px))}
 .mz-partida .mz-barra{grid-area:izquierda;align-self:start;min-height:0;padding:2px!important;z-index:8}
 .mz-partida .mz-barra-texto{display:none}
-.mz-partida .mz-redondo.mz-invita{width:44px;padding:0;justify-content:center}.mz-partida .mz-invita span{display:none}
+.mz-partida .mz-invita span{display:none}
+.mz-escenario .mz-personaje-sala{grid-area:barra;align-self:center;margin:0 139px 0 0;width:44px;padding:0}.mz-plena .mz-escenario .mz-personaje-sala{margin-right:205px}.mz-personaje-sala~.mz-ayuda span,.mz-personaje-sala>span+span{display:none}
 .mz-partida .mz-rivales{grid-area:izquierda}
 .mz-partida .mz-lado{margin:0;padding:0}
 .mz-partida .mz-asiento{--r:46px;width:84px}

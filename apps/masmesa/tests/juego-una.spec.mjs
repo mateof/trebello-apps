@@ -61,7 +61,7 @@ async function escuchar({ marco }) {
   });
   return async () => {
     const dichos = await cuerpo.evaluate(() => window.dichos.splice(0));
-    return dichos.filter((dicho) => !/^(Turno de|Te toca)/.test(dicho));
+    return dichos.filter((dicho) => !/^Te toca/.test(dicho));
   };
 }
 
@@ -492,13 +492,13 @@ test('a screen reader hears each move of somebody else once, with its card, its 
     await juego.page.waitForTimeout(1500);
     return oir();
   };
-  expect(await mueve(['r4a', 'g1b', 'g2b'], { current: 1 }, 1, { type: 'play', cards: ['r4a'] })).toEqual(['Lola Ferreiro echa 4 rojo.']);
-  expect(await mueve(['rda', 'g1b', 'g2b'], { current: 3 }, 3, { type: 'play', cards: ['rda'] })).toEqual(['Ana Belén echa Más dos rojo. Robas 2 cartas.']);
-  expect(await mueve(['w1', 'g1b', 'g2b'], { current: 1 }, 1, { type: 'play', cards: ['w1'], color: 'b' })).toEqual(['Lola Ferreiro echa Comodín. Se juega a azul.']);
-  expect(await mueve(['rsa', 'g1b', 'g2b'], { current: 3 }, 3, { type: 'play', cards: ['rsa'] })).toEqual(['Ana Belén echa Salta rojo. ¡Te saltan!']);
-  expect(await mueve(['r4a', 'g1b'], { current: 1 }, 1, { type: 'play', cards: ['r4a'], call: true })).toEqual(['Lola Ferreiro echa 4 rojo. 1 carta. ¡Una!']);
-  expect(await mueve(['r4a', 'g1b'], { current: 1 }, 1, { type: 'play', cards: ['r4a'] })).toEqual(['Lola Ferreiro echa 4 rojo. ¡No avisó! Lola Ferreiro roba 2 cartas.']);
-  expect(await mueve(['r9b', 'g1b', 'g2b'], { current: 1, discard: ['r9a'], chance: { seat: 3 } }, 2, { type: 'jump', card: 'r9b' })).toEqual(['Xurxo se cuela con 9 rojo.']);
+  expect(await mueve(['r4a', 'g1b', 'g2b'], { current: 1 }, 1, { type: 'play', cards: ['r4a'] })).toEqual(['Lola Ferreiro echa 4 rojo.', 'Turno de Xurxo']);
+  expect(await mueve(['rda', 'g1b', 'g2b'], { current: 3 }, 3, { type: 'play', cards: ['rda'] })).toEqual(['Ana Belén echa Más dos rojo. Robas 2 cartas.', 'Turno de Lola Ferreiro']);
+  expect(await mueve(['w1', 'g1b', 'g2b'], { current: 1 }, 1, { type: 'play', cards: ['w1'], color: 'b' })).toEqual(['Lola Ferreiro echa Comodín. Se juega a azul.', 'Turno de Xurxo']);
+  expect(await mueve(['rsa', 'g1b', 'g2b'], { current: 3 }, 3, { type: 'play', cards: ['rsa'] })).toEqual(['Ana Belén echa Salta rojo. ¡Te saltan!', 'Turno de Lola Ferreiro']);
+  expect(await mueve(['r4a', 'g1b'], { current: 1 }, 1, { type: 'play', cards: ['r4a'], call: true })).toEqual(['Lola Ferreiro echa 4 rojo. 1 carta. ¡Una!', 'Turno de Xurxo']);
+  expect(await mueve(['r4a', 'g1b'], { current: 1 }, 1, { type: 'play', cards: ['r4a'] })).toEqual(['Lola Ferreiro echa 4 rojo. ¡No avisó! Lola Ferreiro roba 2 cartas.', 'Turno de Xurxo']);
+  expect(await mueve(['r9b', 'g1b', 'g2b'], { current: 1, discard: ['r9a'], chance: { seat: 3 } }, 2, { type: 'jump', card: 'r9b' })).toEqual(['Xurxo se cuela con 9 rojo.', 'Turno de Ana Belén']);
   expect((await mueve(['g1b', 'g2b'], { current: 1 }, 1, { type: 'draw' }))[0]).toMatch(/^Lola Ferreiro roba 1 carta\.$/);
 });
 
@@ -513,14 +513,14 @@ test('whoever listens hears how many cards they draw for not calling, and only o
   const { juego, oir } = await olvida('auto');
   await echar(juego, 'r2a');
   await expect(juego.marco.locator('.naipes-mano .naipe')).toHaveCount(3);
-  expect(await oir()).toEqual(['¡No avisó! No pulsaste «¡Una!»: robas 2.']);
+  expect(await oir()).toEqual(['¡No avisó! No pulsaste «¡Una!»: robas 2.', 'Turno de Lola Ferreiro']);
   const otra = await olvida('catch');
   await echar(otra.juego, 'r2a');
   await otra.juego.page.waitForTimeout(600);
   await otra.oir();
   otra.juego.actuar(2, { type: 'catch', seat: 0 });
   await expect(otra.juego.marco.locator('.naipes-mano .naipe')).toHaveCount(3);
-  expect(await otra.oir()).toEqual(['¡Te pillan! Xurxo vio que no avisaste: robas 2.']);
+  expect(await otra.oir()).toEqual(['¡Te pillan! Xurxo vio que no avisaste: robas 2.', 'Turno de Lola Ferreiro']);
 });
 
 test('the end of a hand is heard once, with its reason, and again by whoever comes in to read it', async ({ abrir, page }) => {
@@ -593,6 +593,62 @@ test('at a table for twelve the moves of the others are summed up, and what touc
   expect((await cae(['r4a'], { current: 3 }, 3, { type: 'play', cards: ['r4a'] })).join(' ')).toMatch(/Ana Belén/);
 });
 
+const mueveOtra = async (juego, oir) => {
+  await juego.poner((estado) => {
+    reparte(['r2a', 'b8a', 'y4a'], { current: 1 })(estado);
+    estado.hands[1] = ['r4a', 'g1b', 'g2b'];
+  });
+  await oir();
+  juego.actuar(1, { type: 'play', cards: ['r4a'] });
+  await juego.page.waitForTimeout(900);
+};
+
+test('six people hear whose turn it is, and seven only hear the summary', async ({ abrir }) => {
+  for (const [asientos, dicho] of [[6, ['Lola Ferreiro echa 4 rojo.', 'Turno de Xurxo']], [7, []]]) {
+    const juego = await abrir('una', { asientos });
+    const oir = await escuchar(juego);
+    await mueveOtra(juego, oir);
+    expect(await oir(), `${asientos} people`).toEqual(dicho);
+  }
+});
+
+test('when somebody leaves a table for seven the summary that was waiting is heard at once, and only once', async ({ abrir }) => {
+  const juego = await abrir('una', { asientos: 7 });
+  const oir = await escuchar(juego);
+  await mueveOtra(juego, oir);
+  expect(await oir()).toEqual([]);
+  juego.abandonar(5);
+  await juego.page.waitForTimeout(900);
+  const dichos = await oir();
+  expect(dichos[0]).toMatch(/^Arriba, 4 rojo\./);
+  expect(dichos.at(-1)).toBe('Turno de Xurxo');
+  await juego.page.waitForTimeout(8500);
+  expect((await oir()).join(' ')).not.toContain('Arriba');
+});
+
+test('a summary that was waiting is not heard after going out of the table', async ({ abrir }) => {
+  const juego = await abrir('una', { asientos: 7 });
+  const oir = await escuchar(juego);
+  await mueveOtra(juego, oir);
+  await juego.marco.locator('.mz-barra button').first().click();
+  await juego.marco.locator('.mz-rojo').click();
+  await juego.marco.locator('.mz-hoja .mz-peligro').last().click();
+  await expect(juego.marco.locator('.mz-salon')).toBeVisible();
+  await oir();
+  await juego.page.waitForTimeout(8500);
+  expect(await oir()).toEqual([]);
+});
+
+test('the drawings of the cards are chosen while the table waits', async ({ abrir }) => {
+  const juego = await abrir('una', { asientos: 4, fase: 'espera' });
+  await juego.marco.locator('.mz-barra button').first().click();
+  await juego.boton('Dibujo de las cartas').click();
+  await expect(juego.marco.locator('.mz-hoja h2').last()).toHaveText('Dibujo de las cartas');
+  await juego.page.keyboard.press('Escape');
+  await expect(juego.marco.locator('.mz-hoja')).toHaveCount(0);
+  await expect(juego.marco.locator('.mz-espera')).toBeVisible();
+});
+
 test('where people have to be caught, nothing that is heard says who forgot to call', async ({ abrir }) => {
   const juego = await abrir('una', { asientos: 4, opciones: { ...A_MEDIDA, call: 'catch' } });
   const oir = await escuchar(juego);
@@ -604,10 +660,10 @@ test('where people have to be caught, nothing that is heard says who forgot to c
   juego.actuar(1, { type: 'play', cards: ['r4a'] });
   await expect(juego.marco.locator('.un-pilla')).toHaveCount(1);
   await juego.page.waitForTimeout(600);
-  expect(await oir()).toEqual(['Lola Ferreiro echa 4 rojo. 1 carta.']);
+  expect(await oir()).toEqual(['Lola Ferreiro echa 4 rojo. 1 carta.', 'Turno de Xurxo']);
   juego.actuar(2, { type: 'catch', seat: 1 });
   await juego.page.waitForTimeout(1200);
-  expect(await oir()).toEqual(['Xurxo pilla a Lola. Lola Ferreiro roba 2 cartas.']);
+  expect(await oir()).toEqual(['Xurxo pilla a Lola. Lola Ferreiro roba 2 cartas.', 'Turno de Xurxo']);
 });
 
 test('a +4 is explained once with the time there is, and takes the focus only from the game', async ({ abrir, page }) => {

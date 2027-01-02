@@ -29,11 +29,12 @@ var QuesitosDibujos = (() => {
 .qs{position:absolute;inset:0;border-radius:inherit;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr);place-items:center;gap:6px}
 .qs-tablero{position:relative;width:min(100cqw,100cqh - 62px);aspect-ratio:1;container-type:size;touch-action:manipulation}
 .qs-tablero svg,.qs-quien svg{display:block;width:100%;height:100%;overflow:visible}
+.qs-tablero .t-face,.qs-quien .t-face{position:absolute;inset:0;margin:auto;width:37%;height:37%}.qs-ficha .t-face{width:52%;height:52%}
 .qs-casilla{transition:opacity .2s}
 .qs-tablero[data-elige] .qs-casilla:not([data-va]){opacity:.5}
 .qs-rueda,.qs-ficha,.qs-destino,.qs-huella{position:absolute;translate:-50% -50%;aspect-ratio:1}
 .qs-rueda{width:20cqw}
-.qs-rueda[data-fuera] svg{opacity:.35}
+.qs-rueda[data-fuera]>svg{opacity:.35}
 .qs-rueda small{position:absolute;inset:64% 0 auto;text-align:center;font:800 max(10px,2.4cqw)/1 var(--t-font);color:#fff}
 .qs-ficha{width:calc(10.8cqw*var(--e,1));z-index:2;filter:drop-shadow(0 1cqw .6cqw rgb(0 0 0/.45))}
 .qs-ficha[data-turno]{z-index:3}
@@ -57,7 +58,7 @@ var QuesitosDibujos = (() => {
 .qs-capa .tv-juego{width:100%;max-width:640px;justify-self:center}
 .qs-capa .tv-tema{grid-column:1}.qs-capa .tv-reloj{grid-column:3}
 .qs-quien{grid-column:2;display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;color:#fff;font:750 .82rem/1.1 var(--t-font)}
-.qs-quien>i{flex:none;font-style:normal;width:44px;height:44px}
+.qs-quien>i{position:relative;flex:none;font-style:normal;width:44px;height:44px}
 .qs-nombre{display:none;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .qs-capa[data-panel] .qs-quien span{display:none}
 .qs-dicho{margin:0;font:750 .95rem/1.25 var(--t-font);text-wrap:balance}
@@ -70,7 +71,7 @@ var QuesitosDibujos = (() => {
 .qs .qs-categoria:disabled:not([aria-pressed=true]){background:color-mix(in oklab,var(--c) 32%,#211a33);color:#fff;box-shadow:inset 0 0 0 1px rgb(255 255 255/.22)}
 .qs .qs-categoria:focus-visible{outline:3px solid #fff;outline-offset:4px}
 .qs .qs-categoria[aria-pressed=true]{box-shadow:0 0 0 4px #fff,0 0 0 7px ${TINTA}}
-.qs-categoria svg{width:24px;height:24px}
+.qs-categoria>svg{width:24px;height:24px}
 .qs-categoria .tv-quienes{position:absolute;inset:-7px 2px auto auto}
 @container (max-width:479px){.qs-capa .tv-tema{width:min-content}.qs-capa .qs-responde{display:none}.qs-capa:not([data-panel]) .qs-nombre{display:block}}
 @container (max-width:719px){.qs-capa[data-resuelta] .tv-pregunta{font-size:min(var(--tv-letra),1.05rem)}}
@@ -90,7 +91,7 @@ var QuesitosDibujos = (() => {
 .qs-cuento{display:block;font-size:.84rem}
 }
 @container (min-aspect-ratio:6/5) and (min-width:700px){.qs-cuento{font-size:1.15rem}.qs-bandeja{gap:24px}}
-@container (min-width:720px) and (min-height:380px){.qs-capa .tv-juego{max-width:860px}.qs-capa[data-panel] .tv-juego{max-width:640px}.qs .qs-categoria{min-height:76px;font-size:16px}.qs-categoria svg{width:32px;height:32px}}
+@container (min-width:720px) and (min-height:380px){.qs-capa .tv-juego{max-width:860px}.qs-capa[data-panel] .tv-juego{max-width:640px}.qs .qs-categoria{min-height:76px;font-size:16px}.qs-categoria>svg{width:32px;height:32px}}
 @media (prefers-reduced-motion:no-preference){
 @keyframes qs-late{50%{scale:1.14}}
 .qs-destino{animation:qs-late 1.1s ease-in-out infinite}
@@ -223,8 +224,14 @@ var QuesitosDibujos = (() => {
 
     const segun = (asiento, clave, datos) => texto(`quesitos.n.${clave}${asiento === vista.me ? '.tu' : ''}`, { nombre: api.nombre(asiento), ...datos });
     const juegoYo = () => vista.current === vista.me;
-    const letrasDe = (asiento) => api.foto.seats[asiento]?.initials || Nucleo.iniciales(api.foto.seats[asiento]?.name);
-    const dibujarRueda = (asiento, mas) => api.dibujo(rueda({ tiene: gajos[asiento], color: api.color(asiento), iniciales: letrasDe(asiento), activa: asiento === vista.current, ...mas }));
+    const ruedaDe = (asiento, mas) => api.dibujo(rueda({ tiene: gajos[asiento], color: api.color(asiento), activa: asiento === vista.current, ...mas }));
+
+    function ruedaConCara(asiento, sitio, mas) {
+      const cara = api.cara(asiento, { plain: sitio === 'ficha', sitio });
+      if (cara.nodeType === Node.TEXT_NODE) return [ruedaDe(asiento, { iniciales: cara.data, ...mas })];
+      cara.style.setProperty('--a', api.color(asiento));
+      return [ruedaDe(asiento, mas), cara];
+    }
 
     function nombreCasilla(i) {
       const tipo = QuesitosTablero.tipo(i);
@@ -313,14 +320,14 @@ var QuesitosDibujos = (() => {
 
     function pintarRuedas() {
       vista.players.forEach(({ active }, asiento) => {
-        fichas[asiento].replaceChildren(dibujarRueda(asiento, { disco: 0.62, iconos: false }));
-        ruedas[asiento].replaceChildren(dibujarRueda(asiento), ...(active ? [] : [el('small', {}, texto('quesitos.fuera'))]));
+        fichas[asiento].replaceChildren(...ruedaConCara(asiento, 'ficha', { disco: 0.62, iconos: false }));
+        ruedas[asiento].replaceChildren(...ruedaConCara(asiento, 'rueda'), ...(active ? [] : [el('small', {}, texto('quesitos.fuera'))]));
         ruedas[asiento].toggleAttribute('data-fuera', !active);
-        const pequena = dibujarRueda(asiento, { iconos: false, iniciales: '', activa: false });
+        const pequena = ruedaDe(asiento, { iconos: false, activa: false });
         Object.assign(pequena.style, { width: '18px', height: '18px' });
         if (active) api.marcas(asiento, { nodo: el('span', {}, pequena, String(gajos[asiento].length)) });
       });
-      if (vista.current !== null) quien.replaceChildren(el('i', {}, dibujarRueda(vista.current, { activa: false })), ...(juegoYo() ? [] : [el('span', { class: 'qs-responde' }, texto('quesitos.n.responde', { nombre: api.nombre(vista.current) })), el('span', { class: 'qs-nombre', 'aria-hidden': 'true' }, api.nombre(vista.current))]));
+      if (vista.current !== null) quien.replaceChildren(el('i', {}, ruedaConCara(vista.current, 'turno', { activa: false })), ...(juegoYo() ? [] : [el('span', { class: 'qs-responde' }, texto('quesitos.n.responde', { nombre: api.nombre(vista.current) })), el('span', { class: 'qs-nombre', 'aria-hidden': 'true' }, api.nombre(vista.current))]));
     }
 
     function montarPiezas() {
@@ -515,7 +522,7 @@ var QuesitosDibujos = (() => {
         const { categoria } = boton.dataset;
         boton.disabled = !legal;
         if (vota) boton.setAttribute('aria-pressed', String(miVoto === categoria));
-        boton.lastChild.replaceChildren(...votes.flatMap((voto, asiento) => (voto === categoria ? [el('i', { class: 'tv-quien', style: { '--a': api.color(asiento) }, title: api.nombre(asiento) }, letrasDe(asiento))] : [])));
+        boton.lastChild.replaceChildren(...votes.flatMap((voto, asiento) => (voto === categoria ? [el('i', { class: 'tv-quien', style: { '--a': api.color(asiento) }, title: api.nombre(asiento) }, api.cara(asiento, { tam: 24, sitio: 'voto' }))] : [])));
       }
       if (abrirCapa(true)) api.anunciar(pregunta.textContent, Boolean(legal));
     }

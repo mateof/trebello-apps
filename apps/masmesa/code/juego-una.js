@@ -34,8 +34,8 @@
   const frase = (mensaje) => (/[.!?]$/.test(mensaje) ? mensaje : `${mensaje}.`);
   const iguales = (cartas, carta) => cartas.filter((otra) => Una.faceOf(otra) === Una.faceOf(carta));
 
-  function persona(api, i, clase = '') {
-    return el('span', { class: `un-chapa ${clase}`, style: { '--a': api.color(i) }, 'aria-hidden': 'true' }, api.foto.seats[i]?.initials || Nucleo.iniciales(api.nombre(i)));
+  function persona(api, i, clase = '', sitio) {
+    return el('span', { class: `un-chapa ${clase}`, style: { '--a': api.color(i) }, 'aria-hidden': 'true' }, api.cara(i, { tam: 22, sitio }));
   }
 
   function porQue(motivo, { final }, resumen) {
@@ -75,7 +75,9 @@
     return texto('una.esperando', { nombres: new Intl.ListFormat([document.documentElement.lang || 'es', 'es']).format(visibles) });
   }
 
-  const abrirCartas = (api) => api.hoja({ titulo: texto('una.cartas'), contenido: C.selector() });
+  const abrirCartas = () => Nucleo.hoja({ titulo: texto('una.cartas'), contenido: C.selector() });
+
+  const menuCartas = () => [{ icono: 'mazo', etiqueta: texto('una.cartas'), alPulsar: abrirCartas }];
 
   function abrirReglas(api, vista) {
     const { options } = api.foto;
@@ -250,7 +252,9 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
     portada,
     sinRotulo: true,
     antihorario: false,
-    menu: (api) => [{ icono: 'mazo', etiqueta: texto('una.cartas'), alPulsar: () => abrirCartas(api) }],
+    menu: menuCartas,
+    menuEspera: menuCartas,
+    callaTurnos: ({ view }) => Boolean(view) && esGrande(view),
     opciones: [
       { ...eleccion('mode', ['classic', 'house', 'custom'], 'classic'), get ayuda() { return resumen(); } },
       { ...eleccion('call', avisos, ({ call }) => (avisos.includes(call) ? call : 'auto'), fijas, ayudaAviso), id: 'presetCall' },
@@ -690,7 +694,7 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
         const faltan = lista.indexOf(yo);
         const visibles = lista.slice(0, 4);
         const frase = faltan === 0 ? texto('una.ahora') : faltan > 0 ? texto('una.faltan', { n: faltan }) : texto('una.sale', { nombre: corto(api.nombre(lista[0])) });
-        const tira = visibles.flatMap((i, puesto) => [puesto ? el('i', { class: puesto > 2 ? 'un-largo' : '' }) : null, persona(api, i, `${puesto ? '' : 'un-ahora'} ${puesto > 2 ? 'un-largo' : ''}`)]);
+        const tira = visibles.flatMap((i, puesto) => [puesto ? el('i', { class: puesto > 2 ? 'un-largo' : '' }) : null, persona(api, i, `${puesto ? '' : 'un-ahora'} ${puesto > 2 ? 'un-largo' : ''}`, 'orden')]);
         tabla.replaceChildren(el('span', { class: 'un-orden', 'aria-hidden': 'true' }, tira, lista.length > 4 ? el('small', {}, `+${lista.length - 4}`) : null), el('span', { 'aria-hidden': 'true' }, frase));
         tabla.setAttribute('aria-label', `${frase}. ${texto('una.orden')}: ${lista.map(api.nombre).join(', ')}`);
       }
@@ -957,8 +961,9 @@ ${[9, 10, 11, 12].map((n) => `${DE(n)} .mz-lado[data-lado=arriba]`).join()}{gap:
           anunciarFrases(abreviar(eventos, vista, antes));
           return;
         }
+        const calla = relojResumen === null || vista.phase === 'summary' || acabada || eventos.some(({ type }) => type === 'play');
         olvidarResumen();
-        anunciarFrases(narrar(eventos, vista, antes));
+        anunciarFrases([...(calla ? [] : loDeArriba(vista)), ...narrar(eventos, vista, antes)]);
       }
 
       const SUCESOS = {

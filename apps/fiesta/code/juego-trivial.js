@@ -293,7 +293,7 @@ var TrivialDibujos = (() => {
     let conFoco = false;
     let horaTabla = 0;
 
-    const ficha = (i) => el('i', { class: 'tv-quien', style: { '--a': api.color(i) }, title: api.nombre(i) }, Nucleo.iniciales(api.foto.seats[i]?.name ?? '?'));
+    const ficha = (i, sitio) => el('i', { class: 'tv-quien', style: { '--a': api.color(i) }, title: api.nombre(i) }, api.cara(i, { tam: 24, sitio }));
 
     function mostrar(nuevo) {
       if (paso === nuevo) return false;
@@ -364,7 +364,7 @@ var TrivialDibujos = (() => {
       const { reveal } = vista;
       botones.forEach((boton, i) => {
         marcarRespuesta(api, boton, i, estadoDe(i), vista.legal);
-        boton.children[2].replaceChildren(...(reveal ? reveal.picks.flatMap((pick, asiento) => (pick === i ? [ficha(asiento)] : [])) : []));
+        boton.children[2].replaceChildren(...(reveal ? reveal.picks.flatMap((pick, asiento) => (pick === i ? [ficha(asiento, 'voto')] : [])) : []));
       });
     }
 
