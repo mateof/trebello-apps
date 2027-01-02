@@ -3,7 +3,7 @@ import { Banco, cargar } from '../tools/juegos-banco.mjs';
 import { LOCALES, loadApp, sharedTexts, translate } from '../tools/source.mjs';
 
 const APPS = ['baraja', 'tablero'];
-const TAMANOS = [[360, 640], [320, 640], [640, 360]];
+const TAMANOS = [[360, 640], [320, 640], [640, 360], [800, 900]];
 const textosDe = Object.fromEntries(LOCALES.map((idioma) => [idioma, sharedTexts('shared:juegos/i18n', idioma)]));
 
 let banco;
