@@ -20,7 +20,7 @@
 .ho-tablero{display:flex;gap:clamp(4px,1.4cqw,10px)}
 .ho-hueco{width:var(--naipe);aspect-ratio:200/308;border-radius:7.5%/4.9%;box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.2);background:rgb(0 0 0/.12)}
 .ho-hueco .naipe{display:block}
-.ho :is(.ho-hueco,.ho-par) .naipe{transition:filter .25s,translate .25s,box-shadow .25s}
+.ho :is(.ho-hueco,.ho-par) .naipe{transition:filter .25s,translate .25s}
 .ho .naipe.ho-gana{box-shadow:0 0 0 2.5px #ffd668,0 0 18px 4px rgb(255 208 110/.6);translate:0 -5px;z-index:2}
 .ho .naipe.ho-apagada{filter:brightness(.62) saturate(.7)}
 .ho-ciegas{margin:0;font:650 .74rem/1.25 var(--t-font);color:rgb(255 248 226/.86);text-align:center;text-wrap:balance}

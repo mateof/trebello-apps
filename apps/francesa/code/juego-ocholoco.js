@@ -6,7 +6,7 @@
   const esOcho = (carta) => F.numeroDe(carta) === 8;
 
   const FONDO = '<svg viewBox="-100 -100 200 200" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M0-4C-26-14-40-30-40-50C-40-72-22-88 0-88S40-72 40-50C40-30 26-14 0-4C-32 6-50 24-50 48C-50 74-28 90 0 90S50 74 50 48C50 24 32 6 0-4Z"/><path d="M0-22C-14-28-22-38-22-50C-22-62-12-71 0-71S22-62 22-50C22-38 14-28 0-22ZM0 16C-20 22-31 34-31 48C-31 63-17 73 0 73S31 63 31 48C31 34 20 22 0 16Z" stroke-dasharray="5 5"/><path d="M-84-60L-66-46M84-60L66-46M-92 0H-68M92 0H68M-84 60L-66 48M84 60L66 48"/></svg>';
-  const RUEDA = '<svg viewBox="-100 -100 200 200" class="oc-rueda" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M-78-46A90 90 0 0 1 46-78"/><path d="M78 46A90 90 0 0 1-46 78"/></g><path d="M40-98L74-66L30-54Z" fill="#fff"/><path d="M-40 98L-74 66L-30 54Z" fill="#fff"/></svg>';
+  const RUEDA = '<svg viewBox="-100 -100 200 200" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M-78-46A90 90 0 0 1 46-78"/><path d="M78 46A90 90 0 0 1-46 78"/></g><path d="M40-98L74-66L30-54Z" fill="#fff"/><path d="M-40 98L-74 66L-30 54Z" fill="#fff"/></svg>';
 
   Nucleo.estilo('oc-estilo', `
 .oc-palo{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:60px;padding:6px 6px 5px;border-radius:16px;background:var(--papel);color:var(--letra5);font:750 .7rem/1.1 var(--t-font);box-shadow:0 6px 12px -4px rgb(0 0 0/.6)}
@@ -21,8 +21,8 @@
 .oc-orden .oc-largo{display:none}
 .oc-mesa{position:absolute;inset:0;padding-right:var(--aparte,0px);display:flex;align-items:center;justify-content:center;gap:calc(var(--naipe)*.32);--naipe:clamp(56px,min(25cqw,46cqh),132px)}
 .oc-rueda{position:absolute;left:50%;top:50%;height:min(100cqh,96cqw);width:min(100cqh,96cqw);translate:-50% -50%;opacity:.2;animation:oc-gira 26s linear infinite;pointer-events:none}
-.oc-mesa[data-sentido="-1"] .oc-rueda{scale:-1 1;animation-direction:reverse}
-@keyframes oc-gira{to{rotate:360deg}}
+.oc-mesa[data-sentido="-1"] .oc-rueda{scale:-1 1}
+@keyframes oc-gira{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.oc-rueda,.f5 .oc-voz{animation:none!important}}
 .f5 .oc-mazo{position:relative;padding:0;border:0;background:none;min-height:0;border-radius:10px;color:inherit}
 .oc-mazo .naipes-mazo{pointer-events:none}
@@ -82,7 +82,7 @@
       const carga = el('span', { class: 'oc-carga', hidden: true });
       const mazo = el('button', { type: 'button', class: 'oc-mazo', onclick: () => robar() }, montones.nodo, carga);
       const pila = el('div', { class: 'oc-pila' });
-      const tapete = el('div', { class: 'oc-mesa' }, dibujo(RUEDA), mazo, pila);
+      const tapete = el('div', { class: 'oc-mesa' }, el('div', { class: 'oc-rueda' }, dibujo(RUEDA)), mazo, pila);
       const voz = el('button', { type: 'button', class: 'oc-voz', 'aria-pressed': 'false', hidden: true, onclick: () => avisarUltima(!avisado) });
       let avisado = false;
       let soltarPalo = null;
